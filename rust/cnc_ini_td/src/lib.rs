@@ -391,10 +391,10 @@ pub fn set_scenario(v: u32) {
     *cell_mut!(Scenario_91) = v;
 }
 pub fn scenario_crc() -> u64 {
-    *cell_mut!(ScenarioCRC_92)
+    *cell_mut!(ScenarioCRC_92) as u64
 }
 pub fn set_scenario_crc(v: u64) {
-    *cell_mut!(ScenarioCRC_92) = v;
+    *cell_mut!(ScenarioCRC_92) = v as u32;
 }
 pub fn required_cd() -> i32 {
     *cell_mut!(RequiredCD_93)
@@ -1677,7 +1677,7 @@ pub extern "C" fn cnc_ini_td_shape_buffer() -> *mut std::ffi::c_char {
 }
 #[no_mangle]
 pub extern "C" fn cnc_ini_td_shape_buffer_size() -> u64 {
-    *cell_mut!(_ShapeBufferSize_89)
+    *cell_mut!(_ShapeBufferSize_89) as u64
 }
 
 #[no_mangle]
@@ -1709,7 +1709,7 @@ pub extern "C" fn cnc_ini_td_distance_cell(a: i32, b: i32) -> i32 {
 #[no_mangle]
 pub unsafe extern "C" fn cnc_ini_td_crc_add(ptr: *mut u64, val: u64) {
     if !ptr.is_null() {
-        Add_CRC_12(ptr, val);
+        Add_CRC_12(ptr as *mut u32, val as u32);
     }
 }
 #[no_mangle]

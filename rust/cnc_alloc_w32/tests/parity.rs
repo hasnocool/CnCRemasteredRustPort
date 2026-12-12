@@ -59,22 +59,27 @@ fn alloc_normal_writable_and_resize_preserves_prefix() {
 }
 
 #[test]
-fn failed_alloc_invokes_memory_error_and_returns_null() {
+fn huge_alloc_succeeds_without_memory_error() {
+    // Pinned cnc_ulong is u32: the largest request (u32::MAX) is a
+    // successful 4GiB malloc on Linux (overcommit), so the shipped
+    // failure branch (Memory_Error on null) is unreachable by size.
     let _g = lock();
     reset_globals();
     unsafe {
         ERROR_CALLS = 0;
     }
     set_memory_error(Some(count_error));
-    let p = alloc(u64::MAX, MEM_NORMAL);
-    assert!(p.is_null());
-    assert_eq!(unsafe { ERROR_CALLS }, 1);
-    // Memory_Calls increments even on failure (shipped WIN32 branch).
+    let p = alloc(u32::MAX, MEM_NORMAL);
+    assert!(!p.is_null());
+    assert_eq!(unsafe { ERROR_CALLS }, 0);
     assert_eq!(memory_calls(), 1);
+    free(p);
+    assert_eq!(memory_calls(), 0);
     set_memory_error(None);
-    let p2 = alloc(u64::MAX, MEM_NORMAL);
-    assert!(p2.is_null());
-    assert_eq!(unsafe { ERROR_CALLS }, 1);
+    let p2 = alloc(32, MEM_NORMAL);
+    assert!(!p2.is_null());
+    assert_eq!(unsafe { ERROR_CALLS }, 0);
+    free(p2);
 }
 
 #[test]

@@ -19,10 +19,11 @@ root="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$root"
 export PATH="$HOME/.cargo/bin:$PATH"
 
-cpp2rust="${CPP2RUST:-/tmp/opencode/cpp2rust/build/cpp2rust/cpp2rust}"
+cpp2rust="${CPP2RUST:-$root/tools/run_cpp2rust.sh}"
 [[ -x "$cpp2rust" ]] || { echo "cpp2rust not found (set CPP2RUST=...)" >&2; exit 1; }
 
 python3 "$root/tools/prepare_loaddlg_td.py" cpp/extracted/loaddlg_td
+find "$root/cpp/extracted/loaddlg_td" \( -name '*.cpp' -o -name '*.h' -o -name '*.hpp' \) -print0 | xargs -0 -r python3 "$root/tools/cnc_long.py"
 
 cd cpp/extracted/loaddlg_td
 cat > compile_commands.json <<JSON2
@@ -32,7 +33,7 @@ JSON2
 rm -f loaddlg.raw.rs
 "$cpp2rust" --model=unsafe --dir=. -o loaddlg.raw.rs
 cd "$root"
-python3 tools/normalize_cpp2rust.py cpp/extracted/loaddlg_td/loaddlg.raw.rs /tmp/cnc_loaddlg_td.1.rs
+python3 tools/normalize_cpp2rust.py cpp/extracted/loaddlg_td/loaddlg.raw.rs /tmp/cnc_loaddlg_td.1.rs --hierarchy cpp/extracted/loaddlg_td/hierarchy.json
 python3 tools/patch_loaddlg_td_output.py /tmp/cnc_loaddlg_td.1.rs /tmp/cnc_loaddlg_td.2.rs
 cp /tmp/cnc_loaddlg_td.2.rs rust/cnc_loaddlg_td/src/generated.rs
 mkdir -p rust/cnc_loaddlg_td/generated

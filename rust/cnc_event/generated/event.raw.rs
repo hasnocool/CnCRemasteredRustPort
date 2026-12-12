@@ -6,6 +6,14 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 #[repr(C)]
 #[derive(
     Copy,
@@ -532,7 +540,7 @@ pub struct anon_18 {
     Default,
 )]
 pub struct anon_19 {
-    pub CRC: u64,
+    pub CRC: u32,
     pub CommandCount: u16,
     pub Delay: u8,
 }
@@ -549,7 +557,7 @@ pub struct anon_19 {
 )]
 pub struct anon_20 {
     pub Pointer: *mut ::libc::c_void,
-    pub Size: u64,
+    pub Size: u32,
 }
 #[repr(C)]
 #[derive(
@@ -822,7 +830,7 @@ impl EventClass {
         this: *mut Self,
         mut type_: EventClass_EventType,
         mut ptr: *mut ::libc::c_void,
-        mut size: u64,
+        mut size: u32,
     ) {
         (&raw mut (*this).Type).write(0_u8);
         (&raw mut (*this).Frame).write(0_u32);
@@ -907,7 +915,7 @@ pub static mut EventLength_3: std::cell::LazyCell<[u8; 31]> = std::cell::LazyCel
         (::std::mem::size_of::<anon_19>() as u8),
         0_u8,
         (::std::mem::size_of::<anon_14>() as u8),
-        (::std::mem::size_of::<u64>() as u8),
+        (::std::mem::size_of::<u32>() as u8),
         (::std::mem::size_of::<anon_21>() as u8),
         (::std::mem::size_of::<anon_22>() as u8),
     ]

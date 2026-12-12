@@ -36,7 +36,7 @@ impl Default for TPoint2D {
         unsafe {
             {
                 let mut __v: TPoint2D = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -157,7 +157,7 @@ impl Default for RGBClass {
         unsafe {
             {
                 let mut __v: RGBClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -174,7 +174,7 @@ impl PaletteClass {
 pub unsafe fn construct_1(this: *mut Self, rgb: *const RGBClass) {
         (&raw mut (*this).Palette).write(std::array::from_fn::<_, 256, _>(|_| {
             let mut __v: RGBClass = std::mem::zeroed();
-            
+
             __v
         }));
         {
@@ -336,7 +336,7 @@ impl Default for PaletteClass {
         unsafe {
             {
                 let mut __v: PaletteClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -373,7 +373,7 @@ impl Default for HSVClass {
         unsafe {
             {
                 let mut __v: HSVClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -391,7 +391,7 @@ unsafe impl<T> Sync for BlackColor_1_SyncCell<T> {}
 unsafe impl<T> Send for BlackColor_1_SyncCell<T> {}
 
 unsafe fn __static_init_BlackColor_1() -> BlackColor_1_SyncCell<RGBClass> {
-    BlackColor_1_SyncCell(unsafe { 
+    BlackColor_1_SyncCell(unsafe {
     {
         let mut __v: RGBClass = std::mem::zeroed();
         RGBClass::construct_1(&raw mut __v, 0_u8, 0_u8, 0_u8);

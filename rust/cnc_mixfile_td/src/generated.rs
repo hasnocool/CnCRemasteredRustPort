@@ -148,10 +148,9 @@ pub struct MixFileClass_FileHeader {
 #[repr(C)]
 
 pub struct MixFileClass {
-    /// The `LinkClass` base, whose two links are the first two
-    /// fields of the shipped object.
-    pub Next: *mut LinkClass,
-    pub Prev: *mut LinkClass,
+    Next: *mut LinkClass,
+    Prev: *mut LinkClass,
+
     pub Filename: *const c_char,
     pub Count: i32,
     pub DataSize: i32,
@@ -232,7 +231,7 @@ pub unsafe fn Free_All() {
             {
                 let mut __p = (*First_6_get_mut());
                 if !__p.is_null() {
-                    
+
                     ::std::mem::drop(Box::from_raw(__p))
                 }
             };
@@ -399,7 +398,7 @@ unsafe impl<T> Sync for First_6_SyncCell<T> {}
 unsafe impl<T> Send for First_6_SyncCell<T> {}
 
 unsafe fn __static_init_First_6() -> First_6_SyncCell<*mut MixFileClass> {
-    First_6_SyncCell(unsafe {  std::ptr::null_mut() 
+    First_6_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -533,7 +532,7 @@ unsafe impl<T> Sync for RequiredCD_1_SyncCell<T> {}
 unsafe impl<T> Send for RequiredCD_1_SyncCell<T> {}
 
 unsafe fn __static_init_RequiredCD_1() -> RequiredCD_1_SyncCell<i32> {
-    RequiredCD_1_SyncCell(unsafe {  -1_i32 
+    RequiredCD_1_SyncCell(unsafe {  -1_i32
     })
 }
 
@@ -566,7 +565,7 @@ unsafe impl<T> Sync for RunningAsDLL_2_SyncCell<T> {}
 unsafe impl<T> Send for RunningAsDLL_2_SyncCell<T> {}
 
 unsafe fn __static_init_RunningAsDLL_2() -> RunningAsDLL_2_SyncCell<bool> {
-    RunningAsDLL_2_SyncCell(unsafe {  false 
+    RunningAsDLL_2_SyncCell(unsafe {  false
     })
 }
 

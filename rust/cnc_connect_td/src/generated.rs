@@ -152,13 +152,13 @@ unsafe impl<T> Sync for Commands_1_SyncCell<T> {}
 unsafe impl<T> Send for Commands_1_SyncCell<T> {}
 
 unsafe fn __static_init_Commands_1() -> Commands_1_SyncCell<[*mut c_char; 3]> {
-    Commands_1_SyncCell(unsafe { 
+    Commands_1_SyncCell(unsafe {
         [
             (c"ADATA".as_ptr()).cast_mut(),
             (c"NDATA".as_ptr()).cast_mut(),
             (c"ACK".as_ptr()).cast_mut(),
         ]
-    
+
     })
 }
 

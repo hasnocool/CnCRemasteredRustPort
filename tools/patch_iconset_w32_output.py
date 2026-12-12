@@ -38,6 +38,22 @@ def main():
     for name in NAMES:
         text = re.sub(r"\b%s_\d+\b" % name, name, text)
     text = re.sub(r"\b(CNC_ICONSET_W32_[A-Za-z]+?)_\d+\b", r"\1", text)
+    old_icons = "Add_Long_To_Pointer_1(iconset, (((*icontrol).Icons as i64) as i32))"
+    assert text.count(old_icons) == 1, "Icons pointer cast"
+    text = text.replace(old_icons, "((iconset as *mut u8).wrapping_add((*icontrol).Icons as usize) as *mut c_void)")
+    old_map = "Add_Long_To_Pointer_1(iconset, (((*icontrol).Map as i64) as i32))"
+    assert text.count(old_map) == 1, "Map pointer cast"
+    text = text.replace(old_map, "((iconset as *mut u8).wrapping_add((*icontrol).Map as usize) as *mut c_void)")
+    assert text.count("    pub Icons: i32,\n") == 1, "Icons field type"
+    text = text.replace("    pub Icons: i32,\n", "    pub Icons: i64,\n")
+    assert text.count("    pub Map: i32,\n") == 1, "Map field type"
+    text = text.replace("    pub Map: i32,\n", "    pub Map: i64,\n")
+    old_icons_block = "(*idata).Icons = ((((iconsetptr as i32) as usize)\n                    .wrapping_add((::std::mem::size_of::" + chr(60) + "IControl_Type" + chr(62) + "() as usize)))\n                    as i32);"
+    assert text.count(old_icons_block) == 1, "Icons assignment"
+    text = text.replace(old_icons_block, "(*idata).Icons = ((iconsetptr as usize).wrapping_add(::std::mem::size_of::" + chr(60) + "IControl_Type" + chr(62) + "() as usize) as i64);")
+    old_map_assign = "(*idata).Map = ((((*idata).Icons as u32).wrapping_add(size)) as i32);"
+    assert text.count(old_map_assign) == 1, "Map assignment"
+    text = text.replace(old_map_assign, "(*idata).Map = (((*idata).Icons as u64).wrapping_add(size as u64)) as i64;")
     text = text.rstrip() + "\n" + POSTLUDE
     dst.write_text(text)
     return 0

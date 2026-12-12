@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 #include "initstub.h"
 
 
@@ -155,7 +158,7 @@ bool PlayerLoses = false;
 bool IsTanyaDead = false;
 bool SaveTanya = false;
 int BuildLevel = 0;
-long Seed = 0;
+cnc_long Seed = 0;
 unsigned short CustomSeed = 0;
 HousesType Whom = HOUSE_GOOD;
 bool AntsEnabled = false;
@@ -246,21 +249,21 @@ int FindNextFile(HANDLE handle, WIN32_FIND_DATA * data)
 	return 0;
 }
 int FindClose(HANDLE handle) { (void)handle; return 1; }
-long RegOpenKeyEx(HKEY key, char const * subkey, DWORD options, DWORD sam, HKEY * result)
+cnc_long RegOpenKeyEx(HKEY key, char const * subkey, DWORD options, DWORD sam, HKEY * result)
 {
 	(void)key; (void)subkey; (void)options; (void)sam;
 	if (!StubRecord.RegInstalled) return 1;
 	if (result) *result = (HKEY)(intptr_t)1;
 	return 0;
 }
-long RegQueryValueEx(HKEY key, char const * name, DWORD * reserved, DWORD * type, LPBYTE data, DWORD * size)
+cnc_long RegQueryValueEx(HKEY key, char const * name, DWORD * reserved, DWORD * type, LPBYTE data, DWORD * size)
 {
 	(void)key; (void)name; (void)reserved; (void)type;
 	if (!StubRecord.RegInstalled) return 1;
 	if (data && size && *size >= sizeof(DWORD)) *(DWORD *)data = StubRecord.RegValue;
 	return 0;
 }
-long RegCloseKey(HKEY key) { (void)key; return 0; }
+cnc_long RegCloseKey(HKEY key) { (void)key; return 0; }
 
 void Hide_Mouse(void) {}
 void Show_Mouse(void) {}
@@ -279,7 +282,7 @@ void Fancy_Text_Print(int text, int x, int y, RemapControlType * scheme, int col
 	(void)text; (void)x; (void)y; (void)scheme; (void)color; (void)flags;
 }
 void Set_Font(char const * font) { (void)font; }
-void Set_Shape_Buffer(unsigned char * buffer, long size) { (void)buffer; (void)size; }
+void Set_Shape_Buffer(unsigned char * buffer, cnc_long size) { (void)buffer; (void)size; }
 void Play_Movie(VQType movie, ThemeType theme, bool captions)
 {
 	(void)captions;

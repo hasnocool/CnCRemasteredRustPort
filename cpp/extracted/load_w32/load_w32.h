@@ -1,3 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // Closure REDALERT/WIN32LIB/LOAD.CPP needs, narrowed to the reached slice
 // with shipped spellings (IFF.H CompHeaderType/CompressionType, FILE.H
 // Open/Read/Write/Close/Seek/File_Size, MEMFLAG.H MemoryFlagType, BUFFER.H
@@ -49,20 +54,20 @@ typedef enum {
 typedef struct {
 	char Method;
 	char pad;
-	long Size;
+	cnc_long Size;
 	short Skip;
 } CompHeaderType;
 
 class BufferClass {
 	public:
-		BufferClass(void *ptr, long size);
-		BufferClass(long size);
+		BufferClass(void *ptr, cnc_long size);
+		BufferClass(cnc_long size);
 		BufferClass();
 		~BufferClass();
 		void *Get_Buffer(void) { return(Buffer); }
-		long Get_Size(void) { return(Size); }
+		cnc_long Get_Size(void) { return(Size); }
 		void *Buffer;
-		long Size;
+		cnc_long Size;
 		BOOL Allocated;
 	private:
 		BufferClass(BufferClass const &);
@@ -71,24 +76,24 @@ class BufferClass {
 
 int __cdecl Open_File(char const *file_name, int mode);
 void __cdecl Close_File(int handle);
-long __cdecl Read_File(int handle, void *buf, unsigned long bytes);
-long __cdecl Write_File(int handle, void const *buf, unsigned long bytes);
-unsigned long __cdecl Seek_File(int handle, long offset, int starting);
-unsigned long __cdecl File_Size(int handle);
-void *Alloc(unsigned long bytes_to_alloc, MemoryFlagType flags);
+cnc_long __cdecl Read_File(int handle, void *buf, cnc_ulong bytes);
+cnc_long __cdecl Write_File(int handle, void const *buf, cnc_ulong bytes);
+cnc_ulong __cdecl Seek_File(int handle, cnc_long offset, int starting);
+cnc_ulong __cdecl File_Size(int handle);
+void *Alloc(cnc_ulong bytes_to_alloc, MemoryFlagType flags);
 void Free(void const *pointer);
-void Mem_Copy(void const *source, void *dest, unsigned long length);
-extern "C" unsigned long __cdecl LCW_Uncompress(void *source, void *dest, unsigned long length);
-inline void *Add_Long_To_Pointer(void const *ptr, long size)
+void Mem_Copy(void const *source, void *dest, cnc_ulong length);
+extern "C" cnc_ulong __cdecl LCW_Uncompress(void *source, void *dest, cnc_ulong length);
+inline void *Add_Long_To_Pointer(void const *ptr, cnc_long size)
 {
 	return((void *)((char const *)ptr + size));
 }
 
-unsigned long __cdecl Load_Data(char const *name, void *ptr, unsigned long size);
-unsigned long __cdecl Write_Data(char const *name, void *ptr, unsigned long size);
+cnc_ulong __cdecl Load_Data(char const *name, void *ptr, cnc_ulong size);
+cnc_ulong __cdecl Write_Data(char const *name, void *ptr, cnc_ulong size);
 void * __cdecl Load_Alloc_Data(char const *name, MemoryFlagType flags);
-unsigned long __cdecl Load_Uncompress(char const *file, BufferClass &uncomp_buff, BufferClass &dest_buff, void *reserved_data);
-unsigned long __cdecl Uncompress_Data(void const *src, void *dst);
+cnc_ulong __cdecl Load_Uncompress(char const *file, BufferClass &uncomp_buff, BufferClass &dest_buff, void *reserved_data);
+cnc_ulong __cdecl Uncompress_Data(void const *src, void *dst);
 
 void CNC_LOAD_W32_Reset(void);
 int CNC_LOAD_W32_LCWCalls(void);

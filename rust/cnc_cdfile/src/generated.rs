@@ -355,7 +355,7 @@ unsafe impl<T> Sync for First_2_SyncCell<T> {}
 unsafe impl<T> Send for First_2_SyncCell<T> {}
 
 unsafe fn __static_init_First_2() -> First_2_SyncCell<*mut CDFileClass_SearchDriveType> {
-    First_2_SyncCell(unsafe {  std::ptr::null_mut() 
+    First_2_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -388,7 +388,7 @@ unsafe impl<T> Sync for CurrentCDDrive_4_SyncCell<T> {}
 unsafe impl<T> Send for CurrentCDDrive_4_SyncCell<T> {}
 
 unsafe fn __static_init_CurrentCDDrive_4() -> CurrentCDDrive_4_SyncCell<i32> {
-    CurrentCDDrive_4_SyncCell(unsafe {  0 
+    CurrentCDDrive_4_SyncCell(unsafe {  0
     })
 }
 
@@ -421,7 +421,7 @@ unsafe impl<T> Sync for LastCDDrive_5_SyncCell<T> {}
 unsafe impl<T> Send for LastCDDrive_5_SyncCell<T> {}
 
 unsafe fn __static_init_LastCDDrive_5() -> LastCDDrive_5_SyncCell<i32> {
-    LastCDDrive_5_SyncCell(unsafe {  0 
+    LastCDDrive_5_SyncCell(unsafe {  0
     })
 }
 
@@ -454,7 +454,7 @@ unsafe impl<T> Sync for RawPath_3_SyncCell<T> {}
 unsafe impl<T> Send for RawPath_3_SyncCell<T> {}
 
 unsafe fn __static_init_RawPath_3() -> RawPath_3_SyncCell<[c_char; 512]> {
-    RawPath_3_SyncCell(unsafe {  [(0 as c_char); 512] 
+    RawPath_3_SyncCell(unsafe {  [(0 as c_char); 512]
     })
 }
 

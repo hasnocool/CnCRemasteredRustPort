@@ -38,7 +38,7 @@ import re
 import sys
 from pathlib import Path
 
-IMPL_PIPE_OPEN = re.compile(r"impl Pipe \n(\s*pub unsafe fn Put_To_6)")
+IMPL_PIPE_OPEN = re.compile(r"impl Pipe\n(\s*pub unsafe fn Put_To_6)")
 
 
 def fix_error_static(text: str) -> str:

@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // drawmisc.h -- REDALERT/WIN32LIB/DrawMisc.cpp's own declarations.
 //
 // DrawMisc.cpp has no shipped header of its own; its functions are declared
@@ -52,7 +55,7 @@ BOOL Bump_Color(void *pal, int color, int desired);
 void Buffer_Put_Pixel(void *this_object, int x_pixel, int y_pixel, unsigned char color);
 extern "C" int Clip_Rect(int *x, int *y, int *w, int *h, int width, int height);
 extern "C" int Confine_Rect(int *x, int *y, int w, int h, int width, int height);
-extern "C" unsigned long LCW_Uncompress(void *source, void *dest, unsigned long length_);
+extern "C" cnc_ulong LCW_Uncompress(void *source, void *dest, cnc_ulong length_);
 extern "C" cnc_long Buffer_To_Page(int x_pixel, int y_pixel, int pixel_width,
                                int pixel_height, void *src, void *dest);
 extern "C" int Buffer_Get_Pixel(void *this_object, int x_pixel, int y_pixel);

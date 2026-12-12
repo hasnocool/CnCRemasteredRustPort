@@ -13,11 +13,15 @@ unsafe fn block_word(data: *const u8, index: i32) -> u32 {
 }
 
 use std::ffi::{c_char, c_void};
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 #[repr(C)]
 
 pub struct Buffer {
     BufferPtr: *mut c_void,
-    Size: i64,
+    Size: i32,
     IsAllocated: bool,
 }
 impl Buffer {
@@ -30,32 +34,32 @@ pub unsafe fn to_pmutlibcc_char(this: *const Self) -> *mut c_char {
 pub unsafe fn Get_Buffer(this: *const Self) -> *mut c_void {
         return ((*this).BufferPtr);
     }
-pub unsafe fn Get_Size(this: *const Self) -> i64 {
+pub unsafe fn Get_Size(this: *const Self) -> i32 {
         return ((*this).Size);
     }
 pub unsafe fn Is_Valid(this: *const Self) -> bool {
         return (!(((*this).BufferPtr).is_null()));
     }
-pub unsafe fn construct_1(this: *mut Self, mut buffer: *mut c_char, mut size: i64) {
+pub unsafe fn construct_1(this: *mut Self, mut buffer: *mut c_char, mut size: i32) {
         (&raw mut (*this).BufferPtr).write((buffer as *mut c_void));
         (&raw mut (*this).Size).write(size);
         (&raw mut (*this).IsAllocated).write(false);
     }
-pub unsafe fn construct_2(this: *mut Self, mut buffer: *mut c_void, mut size: i64) {
+pub unsafe fn construct_2(this: *mut Self, mut buffer: *mut c_void, mut size: i32) {
         (&raw mut (*this).BufferPtr).write(buffer);
         (&raw mut (*this).Size).write(size);
         (&raw mut (*this).IsAllocated).write(false);
     }
-pub unsafe fn construct_3(this: *mut Self, mut buffer: *const c_void, mut size: i64) {
+pub unsafe fn construct_3(this: *mut Self, mut buffer: *const c_void, mut size: i32) {
         (&raw mut (*this).BufferPtr).write((buffer as *mut c_void));
         (&raw mut (*this).Size).write(size);
         (&raw mut (*this).IsAllocated).write(false);
     }
-pub unsafe fn construct_4(this: *mut Self, mut size: i64) {
+pub unsafe fn construct_4(this: *mut Self, mut size: i32) {
         (&raw mut (*this).BufferPtr).write(std::ptr::null_mut());
         (&raw mut (*this).Size).write(size);
         (&raw mut (*this).IsAllocated).write(false);
-        if ((size) > (0_i64)) {
+        if ((size) > (0)) {
             (*this).BufferPtr = (({ let mut __v: ::std::vec::Vec<c_char> = ::std::vec::from_elem((0 as c_char), (0..(size as usize)).count()); let __p = __v.as_mut_ptr(); ::std::mem::forget(__v); __p }) as *mut c_void);
             (*this).IsAllocated = true;
         }
@@ -74,7 +78,7 @@ pub unsafe fn Reset(this: *mut Self) {
             };
         }
         (*this).BufferPtr = std::ptr::null_mut();
-        (*this).Size = 0_i64;
+        (*this).Size = 0;
         (*this).IsAllocated = false;
     }
 }
@@ -174,7 +178,7 @@ impl GenericList {
             {
                 let mut __p = (unsafe { GenericNode::Next(&raw const (*this).FirstNode) });
                 if !__p.is_null() {
-                    
+
                     ::std::mem::drop(Box::from_raw(__p))
                 }
             };
@@ -363,8 +367,8 @@ pub unsafe fn construct_1(
         mut exponent: *const c_void,
         mut modulus: *const c_void,
     ) {
-        
-        
+
+
         (&raw mut (*this).BitPrecision).write(0_i32);
         (unsafe {
             Int_64_::DERDecode(&raw mut (*this).Modulus, (modulus as *mut u8))
@@ -504,12 +508,16 @@ impl Default for PKey {
         unsafe {
             {
                 let mut __v: PKey = std::mem::zeroed();
-                
+
                 __v
             }
         }
     }
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 #[repr(C)]
 #[derive(Copy, Clone, Default)]
 pub struct MixFileClass_SubBlock {
@@ -539,6 +547,7 @@ struct MixFileClass_FileHeader {
 pub struct MixFileClass {
     pub NextNode: *mut GenericNode,
     pub PrevNode: *mut GenericNode,
+
     pub Filename: *const c_char,
     pub Flags: u8,
     pub Count: i32,
@@ -581,7 +590,7 @@ pub unsafe fn construct(
         let mut fstraw: FileStubStraw = std::mem::zeroed();
     FileStubStraw::construct(&raw mut fstraw, &mut file);
         let mut pstraw: PKStraw = std::mem::zeroed();
-    PKStraw::construct(&raw mut pstraw, 
+    PKStraw::construct(&raw mut pstraw,
                 PKStraw_CryptControl_DECRYPT,
                 &mut (*crate::crypt_random_mut())
             );
@@ -739,9 +748,8 @@ pub unsafe fn Cache_6(this: *mut Self, mut buffer: *const Buffer) -> bool {
             return (true);
         }
         if !((buffer).is_null()) {
-            if ((unsafe { Buffer::Get_Size(&raw const (*buffer)) }) == (0_i64))
-                || ((unsafe { Buffer::Get_Size(&raw const (*buffer)) })
-                    >= ((*this).DataSize as i64))
+            if ((unsafe { Buffer::Get_Size(&raw const (*buffer)) }) == (0))
+                || ((unsafe { Buffer::Get_Size(&raw const (*buffer)) }) >= ((*this).DataSize))
             {
                 (*this).Data = (unsafe { Buffer::Get_Buffer(&raw const (*buffer)) });
             }
@@ -942,7 +950,7 @@ pub unsafe fn Free_All() {
             {
                 let mut __p = ptr;
                 if !__p.is_null() {
-                    
+
                     ::std::mem::drop(Box::from_raw(__p))
                 }
             };
@@ -1054,7 +1062,7 @@ pub unsafe fn Key(this: *mut Self, mut key: *const c_void, mut length: i32) {
         if ((*this).BF).is_null() {
             (*this).BF = {
                 let mut __p: *mut BlowfishEngine = Box::leak(Box::new(std::mem::zeroed()));
-                
+
                 __p
             };
         }
@@ -1065,7 +1073,7 @@ pub unsafe fn Key(this: *mut Self, mut key: *const c_void, mut length: i32) {
     }
 unsafe fn Get(&mut self, mut source: *mut c_void, mut slen: i32) -> i32 {
         let chain: *mut Straw = unsafe { std::ptr::from_mut(self).cast::<Straw>() };
-        
+
         if ((source).is_null()) || ((slen) <= (0)) {
             return (0);
         }
@@ -1563,7 +1571,7 @@ impl Default for SHAEngine {
         unsafe {
             {
                 let mut __v: SHAEngine = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1587,7 +1595,7 @@ impl Default for SHAStraw {
                 let mut __v: SHAStraw = std::mem::zeroed();
                 SHAStraw::init_shim(&raw mut __v);
                 SHAStraw::set_kind_shim(&raw mut __v);
-                
+
                 __v
             }
         }
@@ -1605,7 +1613,7 @@ unsafe impl<T> Sync for RunningAsDLL_18_SyncCell<T> {}
 unsafe impl<T> Send for RunningAsDLL_18_SyncCell<T> {}
 
 unsafe fn __static_init_RunningAsDLL_18() -> RunningAsDLL_18_SyncCell<bool> {
-    RunningAsDLL_18_SyncCell(unsafe {  false 
+    RunningAsDLL_18_SyncCell(unsafe {  false
     })
 }
 
@@ -1638,7 +1646,7 @@ unsafe impl<T> Sync for RequiredCD_16_SyncCell<T> {}
 unsafe impl<T> Send for RequiredCD_16_SyncCell<T> {}
 
 unsafe fn __static_init_RequiredCD_16() -> RequiredCD_16_SyncCell<i32> {
-    RequiredCD_16_SyncCell(unsafe {  -1_i32 
+    RequiredCD_16_SyncCell(unsafe {  -1_i32
     })
 }
 
@@ -2050,6 +2058,20 @@ pub unsafe fn compfunc_38(mut ptr1: *const c_void, mut ptr2: *const c_void) -> i
     }
     return (0);
 }
+
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 
 impl RandomStraw {
 pub unsafe fn Reset(this: *mut Self) {
@@ -2526,7 +2548,7 @@ unsafe impl<T> Sync for P_Init_26_SyncCell<T> {}
 unsafe impl<T> Send for P_Init_26_SyncCell<T> {}
 
 unsafe fn __static_init_P_Init_26() -> P_Init_26_SyncCell<[u32; 18]> {
-    P_Init_26_SyncCell(unsafe { 
+    P_Init_26_SyncCell(unsafe {
     [
         608135816_u32,
         2242054355_u32,
@@ -2580,7 +2602,7 @@ unsafe impl<T> Sync for S_Init_27_SyncCell<T> {}
 unsafe impl<T> Send for S_Init_27_SyncCell<T> {}
 
 unsafe fn __static_init_S_Init_27() -> S_Init_27_SyncCell<[[u32; 256]; 4]> {
-    S_Init_27_SyncCell(unsafe { 
+    S_Init_27_SyncCell(unsafe {
     [
         [
             3509652390_u32,
@@ -3697,12 +3719,12 @@ unsafe fn Plain_Key_Length(this: *const Self) -> i32 {
     }
 unsafe fn Get_From_3(&mut self, mut straw: *mut Straw) {
         let chain: *mut Straw = unsafe { std::ptr::from_mut(self).cast::<Straw>() };
-        
+
         (unsafe { self.Get_From_2((straw)) });
     }
 unsafe fn Get_From_2(&mut self, mut straw: *mut Straw) {
         let chain: *mut Straw = unsafe { std::ptr::from_mut(self).cast::<Straw>() };
-        
+
         if ((self.BF.ChainTo) != (straw)) {
             if (!((straw).is_null())) && (!(((*straw).ChainFrom).is_null())) {
                 (unsafe { (*(*straw).ChainFrom).Get_From_3(std::ptr::null_mut()) });
@@ -3721,7 +3743,7 @@ unsafe fn Get_From_2(&mut self, mut straw: *mut Straw) {
     }
 unsafe fn Get(&mut self, mut source: *mut c_void, mut length: i32) -> i32 {
         let chain: *mut Straw = unsafe { std::ptr::from_mut(self).cast::<Straw>() };
-        
+
         if (((source).is_null()) || ((length) < (1))) || ((self.CipherKey).is_null()) {
             return (unsafe { Straw::Get(&mut *chain, source, length) });
         }
@@ -4980,7 +5002,7 @@ unsafe impl<T> Sync for _modulus_shift_80_SyncCell<T> {}
 unsafe impl<T> Send for _modulus_shift_80_SyncCell<T> {}
 
 unsafe fn __static_init__modulus_shift_80() -> _modulus_shift_80_SyncCell<i32> {
-    _modulus_shift_80_SyncCell(unsafe {  0_i32 
+    _modulus_shift_80_SyncCell(unsafe {  0_i32
     })
 }
 
@@ -5013,7 +5035,7 @@ unsafe impl<T> Sync for _reciprical_high_digit_81_SyncCell<T> {}
 unsafe impl<T> Send for _reciprical_high_digit_81_SyncCell<T> {}
 
 unsafe fn __static_init__reciprical_high_digit_81() -> _reciprical_high_digit_81_SyncCell<u16> {
-    _reciprical_high_digit_81_SyncCell(unsafe {  0_u16 
+    _reciprical_high_digit_81_SyncCell(unsafe {  0_u16
     })
 }
 
@@ -5046,7 +5068,7 @@ unsafe impl<T> Sync for _reciprical_low_digit_82_SyncCell<T> {}
 unsafe impl<T> Send for _reciprical_low_digit_82_SyncCell<T> {}
 
 unsafe fn __static_init__reciprical_low_digit_82() -> _reciprical_low_digit_82_SyncCell<u16> {
-    _reciprical_low_digit_82_SyncCell(unsafe {  0_u16 
+    _reciprical_low_digit_82_SyncCell(unsafe {  0_u16
     })
 }
 
@@ -5079,7 +5101,7 @@ unsafe impl<T> Sync for _modulus_sub_precision_83_SyncCell<T> {}
 unsafe impl<T> Send for _modulus_sub_precision_83_SyncCell<T> {}
 
 unsafe fn __static_init__modulus_sub_precision_83() -> _modulus_sub_precision_83_SyncCell<i32> {
-    _modulus_sub_precision_83_SyncCell(unsafe {  0_i32 
+    _modulus_sub_precision_83_SyncCell(unsafe {  0_i32
     })
 }
 
@@ -5112,7 +5134,7 @@ unsafe impl<T> Sync for _modulus_bit_count_84_SyncCell<T> {}
 unsafe impl<T> Send for _modulus_bit_count_84_SyncCell<T> {}
 
 unsafe fn __static_init__modulus_bit_count_84() -> _modulus_bit_count_84_SyncCell<i32> {
-    _modulus_bit_count_84_SyncCell(unsafe {  0_i32 
+    _modulus_bit_count_84_SyncCell(unsafe {  0_i32
     })
 }
 
@@ -5145,7 +5167,7 @@ unsafe impl<T> Sync for _scratch_modulus_85_SyncCell<T> {}
 unsafe impl<T> Send for _scratch_modulus_85_SyncCell<T> {}
 
 unsafe fn __static_init__scratch_modulus_85() -> _scratch_modulus_85_SyncCell<[u32; 64]> {
-    _scratch_modulus_85_SyncCell(unsafe {  [0_u32; 64] 
+    _scratch_modulus_85_SyncCell(unsafe {  [0_u32; 64]
     })
 }
 
@@ -5178,7 +5200,7 @@ unsafe impl<T> Sync for _double_staging_number_86_SyncCell<T> {}
 unsafe impl<T> Send for _double_staging_number_86_SyncCell<T> {}
 
 unsafe fn __static_init__double_staging_number_86() -> _double_staging_number_86_SyncCell<[u32; 130]> {
-    _double_staging_number_86_SyncCell(unsafe {  [0_u32; 130] 
+    _double_staging_number_86_SyncCell(unsafe {  [0_u32; 130]
     })
 }
 
@@ -5211,7 +5233,7 @@ unsafe impl<T> Sync for _mod_quotient_87_SyncCell<T> {}
 unsafe impl<T> Send for _mod_quotient_87_SyncCell<T> {}
 
 unsafe fn __static_init__mod_quotient_87() -> _mod_quotient_87_SyncCell<[u32; 4]> {
-    _mod_quotient_87_SyncCell(unsafe {  [0_u32; 4] 
+    _mod_quotient_87_SyncCell(unsafe {  [0_u32; 4]
     })
 }
 
@@ -5244,7 +5266,7 @@ unsafe impl<T> Sync for _mod_divisor_88_SyncCell<T> {}
 unsafe impl<T> Send for _mod_divisor_88_SyncCell<T> {}
 
 unsafe fn __static_init__mod_divisor_88() -> _mod_divisor_88_SyncCell<[u32; 4]> {
-    _mod_divisor_88_SyncCell(unsafe {  [0_u32; 4] 
+    _mod_divisor_88_SyncCell(unsafe {  [0_u32; 4]
     })
 }
 
@@ -5949,7 +5971,7 @@ unsafe impl<T> Sync for primeTable_0_SyncCell<T> {}
 unsafe impl<T> Send for primeTable_0_SyncCell<T> {}
 
 unsafe fn __static_init_primeTable_0() -> primeTable_0_SyncCell<[u16; 3511]> {
-    primeTable_0_SyncCell(unsafe { 
+    primeTable_0_SyncCell(unsafe {
         [
             2_u16, 3_u16, 5_u16, 7_u16, 11_u16, 13_u16, 17_u16, 19_u16, 23_u16, 29_u16, 31_u16,
             37_u16, 41_u16, 43_u16, 47_u16, 53_u16, 59_u16, 61_u16, 67_u16, 71_u16, 73_u16, 79_u16,
@@ -6388,7 +6410,7 @@ unsafe fn __static_init_primeTable_0() -> primeTable_0_SyncCell<[u16; 3511]> {
             32573_u16, 32579_u16, 32587_u16, 32603_u16, 32609_u16, 32611_u16, 32621_u16, 32633_u16,
             32647_u16, 32653_u16, 32687_u16, 32693_u16, 32707_u16, 32713_u16, 32717_u16, 32719_u16,
         ]
-    
+
     })
 }
 
@@ -6421,7 +6443,7 @@ unsafe impl<T> Sync for Error_9_SyncCell<T> {}
 unsafe impl<T> Send for Error_9_SyncCell<T> {}
 
 unsafe fn __static_init_Error_9() -> Error_9_SyncCell<i32> {
-    Error_9_SyncCell(unsafe {  0 
+    Error_9_SyncCell(unsafe {  0
     })
 }
 
@@ -6454,7 +6476,7 @@ unsafe impl<T> Sync for Carry_10_SyncCell<T> {}
 unsafe impl<T> Send for Carry_10_SyncCell<T> {}
 
 unsafe fn __static_init_Carry_10() -> Carry_10_SyncCell<bool> {
-    Carry_10_SyncCell(unsafe {  false 
+    Carry_10_SyncCell(unsafe {  false
     })
 }
 
@@ -6487,7 +6509,7 @@ unsafe impl<T> Sync for Borrow_11_SyncCell<T> {}
 unsafe impl<T> Send for Borrow_11_SyncCell<T> {}
 
 unsafe fn __static_init_Borrow_11() -> Borrow_11_SyncCell<bool> {
-    Borrow_11_SyncCell(unsafe {  false 
+    Borrow_11_SyncCell(unsafe {  false
     })
 }
 
@@ -6519,7 +6541,7 @@ pub unsafe fn Result(this: *mut Self, mut result: *mut c_void) -> i32 {
     }
 unsafe fn Get(&mut self, mut source: *mut c_void, mut slen: i32) -> i32 {
         let chain: *mut Straw = unsafe { std::ptr::from_mut(self).cast::<Straw>() };
-        
+
         if ((source).is_null()) || ((slen) < (1)) {
             return (0);
         }

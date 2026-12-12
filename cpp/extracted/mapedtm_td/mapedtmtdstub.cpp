@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // mapedtmtdstub.cpp -- recorder definitions for TIBERIANDAWN/MAPEDTM.CPP
 // closure. Translated with the unit; lib.rs mirrors the record
 // accessors.
@@ -257,7 +260,7 @@ void GadgetClass::Add_Tail(GadgetClass &gadget)
 
 void GraphicBufferClass::Clear(void) { record.HidClearCalls++; }
 void MouseClass::Render(void) { record.RenderCalls++; }
-long TickCountClass::Time(void) { return (long)record.TickValue; }
+cnc_long TickCountClass::Time(void) { return (cnc_long)record.TickValue; }
 
 void GraphicViewPortClass::Fill_Rect(int x1, int y1, int x2, int y2, int color)
 {
@@ -429,7 +432,7 @@ void CNC_MAPEDTM_TD_Input_Clear(void)
 	record.InputSeqLen = 0;
 	record.InputPos = 0;
 }
-void CNC_MAPEDTM_TD_Tick_Set(long value)
+void CNC_MAPEDTM_TD_Tick_Set(cnc_long value)
 {
 	record.TickValue = value;
 }

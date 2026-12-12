@@ -6,6 +6,10 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub unsafe fn Cardinal_To_Fixed_0(mut base: u32, mut cardinal: u32) -> u32 {
     if ((base) == (0_u32)) {
         return ((65535) as u32);
@@ -533,7 +537,9 @@ impl OptionsClass {
                 (buffer).cast_const(),
             )
         });
-        if ((unsafe { Obfuscate_16((workbuf.as_mut_ptr()).cast_const()) }) == (2980267061_i64)) {
+        if (((unsafe { Obfuscate_16((workbuf.as_mut_ptr()).cast_const()) }) as u32)
+            == (2980267061_u32))
+        {
             (*std::cell::LazyCell::force_mut(&mut *&raw mut Special_7)).IsNamed = (true as u8);
         }
         (unsafe {
@@ -548,7 +554,9 @@ impl OptionsClass {
                 (buffer).cast_const(),
             )
         });
-        if ((unsafe { Obfuscate_16((workbuf.as_mut_ptr()).cast_const()) }) == (2628766011_i64)) {
+        if (((unsafe { Obfuscate_16((workbuf.as_mut_ptr()).cast_const()) }) as u32)
+            == (2628766011_u32))
+        {
             (*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerMax_8)) = 6;
         }
         (unsafe {
@@ -563,7 +571,7 @@ impl OptionsClass {
                 (buffer).cast_const(),
             )
         });
-        if ((unsafe { Obfuscate_16((workbuf.as_mut_ptr()).cast_const()) }) == (55912596_i64)) {
+        if ((unsafe { Obfuscate_16((workbuf.as_mut_ptr()).cast_const()) }) == (55912596)) {
             (*std::cell::LazyCell::force_mut(&mut *&raw mut Special_7)).IsThreePoint = (true as u8);
         }
         (unsafe {
@@ -578,7 +586,7 @@ impl OptionsClass {
                 (buffer).cast_const(),
             )
         });
-        if ((unsafe { Obfuscate_16((workbuf.as_mut_ptr()).cast_const()) }) == (1407970492_i64)) {
+        if ((unsafe { Obfuscate_16((workbuf.as_mut_ptr()).cast_const()) }) == (1407970492)) {
             (*std::cell::LazyCell::force_mut(&mut *&raw mut Special_7)).IsSeparate = (true as u8);
         }
         (unsafe {
@@ -593,7 +601,7 @@ impl OptionsClass {
                 (buffer).cast_const(),
             )
         });
-        if ((unsafe { Obfuscate_16((workbuf.as_mut_ptr()).cast_const()) }) == (273543439_i64)) {
+        if ((unsafe { Obfuscate_16((workbuf.as_mut_ptr()).cast_const()) }) == (273543439)) {
             (*std::cell::LazyCell::force_mut(&mut *&raw mut Special_7)).IsMCVDeploy = (true as u8);
         }
         (unsafe {
@@ -608,7 +616,9 @@ impl OptionsClass {
                 (buffer).cast_const(),
             )
         });
-        if ((unsafe { Obfuscate_16((workbuf.as_mut_ptr()).cast_const()) }) == (4152785904_i64)) {
+        if (((unsafe { Obfuscate_16((workbuf.as_mut_ptr()).cast_const()) }) as u32)
+            == (4152785904_u32))
+        {
             (*std::cell::LazyCell::force_mut(&mut *&raw mut Special_7)).IsRoad = (true as u8);
         }
         (unsafe {
@@ -623,7 +633,7 @@ impl OptionsClass {
                 (buffer).cast_const(),
             )
         });
-        if ((unsafe { Obfuscate_16((workbuf.as_mut_ptr()).cast_const()) }) == (11234287_i64)) {
+        if ((unsafe { Obfuscate_16((workbuf.as_mut_ptr()).cast_const()) }) == (11234287)) {
             (*std::cell::LazyCell::force_mut(&mut *&raw mut Special_7)).IsTreeTarget = (true as u8);
         }
         (unsafe {
@@ -638,7 +648,9 @@ impl OptionsClass {
                 (buffer).cast_const(),
             )
         });
-        if ((unsafe { Obfuscate_16((workbuf.as_mut_ptr()).cast_const()) }) == (3696739506_i64)) {
+        if (((unsafe { Obfuscate_16((workbuf.as_mut_ptr()).cast_const()) }) as u32)
+            == (3696739506_u32))
+        {
             (*std::cell::LazyCell::force_mut(&mut *&raw mut Special_7)).IsDefenderAdvantage =
                 (false as u8);
         }
@@ -654,7 +666,7 @@ impl OptionsClass {
                 (buffer).cast_const(),
             )
         });
-        if ((unsafe { Obfuscate_16((workbuf.as_mut_ptr()).cast_const()) }) == (2145266739_i64)) {
+        if ((unsafe { Obfuscate_16((workbuf.as_mut_ptr()).cast_const()) }) == (2145266739)) {
             (*std::cell::LazyCell::force_mut(&mut *&raw mut Special_7)).IsVariation = (true as u8);
         }
         (unsafe {
@@ -669,7 +681,9 @@ impl OptionsClass {
                 (buffer).cast_const(),
             )
         });
-        if ((unsafe { Obfuscate_16((workbuf.as_mut_ptr()).cast_const()) }) == (2654503352_i64)) {
+        if (((unsafe { Obfuscate_16((workbuf.as_mut_ptr()).cast_const()) }) as u32)
+            == (2654503352_u32))
+        {
             (*std::cell::LazyCell::force_mut(&mut *&raw mut Special_7)).IsSmartDefense =
                 (true as u8);
             (*std::cell::LazyCell::force_mut(&mut *&raw mut Special_7)).IsScatter = (true as u8);
@@ -686,7 +700,7 @@ impl OptionsClass {
                 (buffer).cast_const(),
             )
         });
-        if ((unsafe { Obfuscate_16((workbuf.as_mut_ptr()).cast_const()) }) == (1319304159_i64)) {
+        if ((unsafe { Obfuscate_16((workbuf.as_mut_ptr()).cast_const()) }) == (1319304159)) {
             (*std::cell::LazyCell::force_mut(&mut *&raw mut Special_7)).IsGross = (true as u8);
         }
         (unsafe {
@@ -701,7 +715,9 @@ impl OptionsClass {
                 (buffer).cast_const(),
             )
         });
-        if ((unsafe { Obfuscate_16((workbuf.as_mut_ptr()).cast_const()) }) == (2897579873_i64)) {
+        if (((unsafe { Obfuscate_16((workbuf.as_mut_ptr()).cast_const()) }) as u32)
+            == (2897579873_u32))
+        {
             (*std::cell::LazyCell::force_mut(&mut *&raw mut Special_7)).IsJuvenile = (true as u8);
         }
         (unsafe {
@@ -716,7 +732,9 @@ impl OptionsClass {
                 (buffer).cast_const(),
             )
         });
-        if ((unsafe { Obfuscate_16((workbuf.as_mut_ptr()).cast_const()) }) == (3229920898_i64)) {
+        if (((unsafe { Obfuscate_16((workbuf.as_mut_ptr()).cast_const()) }) as u32)
+            == (3229920898_u32))
+        {
             (*std::cell::LazyCell::force_mut(&mut *&raw mut Special_7)).IsScrollMod = (true as u8);
         }
     }

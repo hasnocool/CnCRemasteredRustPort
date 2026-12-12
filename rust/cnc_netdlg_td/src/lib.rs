@@ -111,10 +111,10 @@ fn lc<T>(p: &mut std::cell::LazyCell<T>) -> &mut T {
 // -- friendly wrappers over the shipped definitions -------------------------
 
 pub fn init_network() -> bool {
-    unsafe { Init_Network_173() }
+    unsafe { Init_Network_172() }
 }
 pub fn shutdown_network() {
-    unsafe { Shutdown_Network_174() }
+    unsafe { Shutdown_Network_173() }
 }
 /// # Safety: `packet`/`address` valid for the call (may be null-checked
 /// only where the shipped body dereferences unconditionally).
@@ -122,37 +122,37 @@ pub unsafe fn process_global_packet(
     packet: *mut GlobalPacketType,
     address: *mut IPXAddressClass,
 ) -> bool {
-    unsafe { Process_Global_Packet_175(packet, address) }
+    unsafe { Process_Global_Packet_174(packet, address) }
 }
 pub fn destroy_connection(id: i32, error: i32) {
-    unsafe { Destroy_Connection_178(id, error) }
+    unsafe { Destroy_Connection_177(id, error) }
 }
 pub fn remote_connect() -> bool {
-    unsafe { Remote_Connect_180() }
+    unsafe { Remote_Connect_179() }
 }
 pub fn server_remote_connect() -> bool {
-    unsafe { Server_Remote_Connect_183() }
+    unsafe { Server_Remote_Connect_182() }
 }
 pub fn client_remote_connect() -> bool {
-    unsafe { Client_Remote_Connect_185() }
+    unsafe { Client_Remote_Connect_184() }
 }
 /// # Safety: `name` NUL-terminated.
 pub unsafe fn compute_name_crc(name: *mut c_char) -> u32 {
-    unsafe { Compute_Name_CRC_177(name) }
+    unsafe { Compute_Name_CRC_176(name) }
 }
 pub fn net_reconnect_dialog(reconn: i32, fresh: i32, oldest_index: i32, timeval: u64) {
-    unsafe { Net_Reconnect_Dialog_199(reconn, fresh, oldest_index, timeval) }
+    unsafe { Net_Reconnect_Dialog_198(reconn, fresh, oldest_index, timeval as u32) }
 }
 pub fn wait_for_focus() {
-    unsafe { Wait_For_Focus_204() }
+    unsafe { Wait_For_Focus_203() }
 }
 /// # Safety: `gamelist` valid.
 pub unsafe fn clear_game_list(gamelist: *mut ListClass) {
-    unsafe { Clear_Game_List_192(gamelist) }
+    unsafe { Clear_Game_List_191(gamelist) }
 }
 /// # Safety: `playerlist` valid.
 pub unsafe fn clear_player_list(playerlist: *mut ListClass) {
-    unsafe { Clear_Player_List_189(playerlist) }
+    unsafe { Clear_Player_List_188(playerlist) }
 }
 /// # Safety: `playername`/`playerlist` valid.
 pub unsafe fn request_to_join(
@@ -162,10 +162,10 @@ pub unsafe fn request_to_join(
     house: HousesType,
     color: i32,
 ) -> i32 {
-    unsafe { Request_To_Join_190(playername, join_index, playerlist, house, color) }
+    unsafe { Request_To_Join_189(playername, join_index, playerlist, house, color) }
 }
 pub fn send_join_queries(curgame: i32, gamenow: i32, playernow: i32) {
-    unsafe { Send_Join_Queries_188(curgame, gamenow, playernow) }
+    unsafe { Send_Join_Queries_187(curgame, gamenow, playernow) }
 }
 /// # Safety: all pointers valid.
 pub unsafe fn get_join_responses(
@@ -174,23 +174,23 @@ pub unsafe fn get_join_responses(
     playerlist: *mut ColorListClass,
     join_index: i32,
 ) -> JoinEventType {
-    unsafe { Get_Join_Responses_191(joinstate, gamelist, playerlist, join_index) }
+    unsafe { Get_Join_Responses_190(joinstate, gamelist, playerlist, join_index) }
 }
 /// # Safety: `playerlist` valid.
 pub unsafe fn get_newgame_responses(playerlist: *mut ColorListClass) -> JoinEventType {
-    unsafe { Get_NewGame_Responses_198(playerlist) }
+    unsafe { Get_NewGame_Responses_197(playerlist) }
 }
 pub fn net_join_dialog() -> i32 {
-    unsafe { Net_Join_Dialog_181() }
+    unsafe { Net_Join_Dialog_180() }
 }
 pub fn net_new_dialog() -> i32 {
-    unsafe { Net_New_Dialog_182() }
+    unsafe { Net_New_Dialog_181() }
 }
 pub fn net_fake_new_dialog() -> i32 {
-    unsafe { Net_Fake_New_Dialog_184() }
+    unsafe { Net_Fake_New_Dialog_183() }
 }
 pub fn net_fake_join_dialog() -> i32 {
-    unsafe { Net_Fake_Join_Dialog_186() }
+    unsafe { Net_Fake_Join_Dialog_185() }
 }
 
 // -- stub controls (the same scripted closure the harness drives) ----------
@@ -215,7 +215,7 @@ pub fn stub_pending_global_packets() -> i32 {
     unsafe { Stub_PendingGlobalPackets_128() }
 }
 pub fn stub_set_tick(now: i64) {
-    unsafe { Stub_SetTick_132(now) }
+    unsafe { Stub_SetTick_132(now as i32) }
 }
 pub fn stub_set_mouse_state(count: i32) {
     unsafe { Stub_SetMouseState_133(count) }
@@ -550,9 +550,9 @@ pub unsafe extern "C" fn cnc_netdlg_td_stub_get_int(which: i32) -> i32 {
 pub unsafe extern "C" fn cnc_netdlg_td_stub_set_u64(which: i32, value: u64) {
     unsafe {
         match which {
-            0 => *MPlayerMaxAhead_68_get_mut() = value,
-            1 => (*Ipx_29_get_mut()).ResponseTimeScript = value,
-            2 => (*TickCount_17_get_mut()).Now = value as i64,
+            0 => *MPlayerMaxAhead_68_get_mut() = value as u32,
+            1 => (*Ipx_29_get_mut()).ResponseTimeScript = value as u32,
+            2 => (*TickCount_17_get_mut()).Now = value as i32,
             _ => {}
         }
     }
@@ -561,8 +561,8 @@ pub unsafe extern "C" fn cnc_netdlg_td_stub_set_u64(which: i32, value: u64) {
 pub unsafe extern "C" fn cnc_netdlg_td_stub_get_u64(which: i32) -> u64 {
     unsafe {
         match which {
-            0 => *MPlayerMaxAhead_68_get(),
-            1 => (*Ipx_29_get()).ResponseTimeScript,
+            0 => (*MPlayerMaxAhead_68_get()) as u64,
+            1 => (*Ipx_29_get()).ResponseTimeScript as u64,
             2 => (*TickCount_17_get()).Now as u64,
             _ => 0,
         }
@@ -705,7 +705,7 @@ pub unsafe extern "C" fn cnc_netdlg_td_stub_ipx_last_sent_gameinfo_isopen() -> i
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_ipx_last_sent_gameinfo_version() -> u64 {
-    unsafe { (*Ipx_29_get()).LastSent.U.GameInfo.Version }
+    unsafe { (*Ipx_29_get()).LastSent.U.GameInfo.Version as u64 }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_ipx_last_sent_player_house() -> i32 {
@@ -859,8 +859,8 @@ pub unsafe extern "C" fn cnc_netdlg_td_stub_add_game(
             std::ptr::copy_nonoverlapping(node, (*who).Address.NodeAddress.as_mut_ptr(), 6);
         }
         (*who).U.Game.IsOpen = isopen as u8;
-        (*who).U.Game.Version = version;
-        (*who).U.Game.LastTime = lasttime;
+        (*who).U.Game.Version = version as u32;
+        (*who).U.Game.LastTime = lasttime as u32;
         DynamicVectorClass_NodeNameType_ptr_::Add(&raw mut (*Games_80_get_mut()), who);
     }
 }
@@ -916,7 +916,7 @@ pub unsafe extern "C" fn cnc_netdlg_td_stub_game_version(i: i32) -> u64 {
             &raw mut (*Games_80_get_mut()),
             i,
         );
-        (*who).U.Game.Version
+        (*who).U.Game.Version as u64
     }
 }
 #[no_mangle]
@@ -926,7 +926,7 @@ pub unsafe extern "C" fn cnc_netdlg_td_stub_game_lasttime(i: i32) -> u64 {
             &raw mut (*Games_80_get_mut()),
             i,
         );
-        (*who).U.Game.LastTime
+        (*who).U.Game.LastTime as u64
     }
 }
 #[no_mangle]
@@ -1135,7 +1135,7 @@ pub unsafe extern "C" fn cnc_netdlg_td_stub_senddde_calls() -> i32 {
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_netdlg_td_stub_tick_now() -> i64 {
-    unsafe { (*TickCount_17_get()).Now }
+    unsafe { (*TickCount_17_get()).Now as i64 }
 }
 
 // -- safe Rust wrappers over the stub ABI (used by tests/parity.rs) ----------

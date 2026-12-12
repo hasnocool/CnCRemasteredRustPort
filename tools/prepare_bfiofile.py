@@ -41,9 +41,12 @@ Idempotent: it rewrites the checked-in extraction in place and asserts that no
 
 Usage: prepare_bfiofile.py [DIR]
 """
+import json
 import re
 import sys
 from pathlib import Path
+
+from class_hierarchy import scan_hierarchy
 
 DEFAULT = Path(__file__).resolve().parent.parent / "cpp" / "extracted" / "bfiofile"
 
@@ -52,6 +55,26 @@ def strip_comments(text):
     """Comments matter for readability, but not for `virtual` detection."""
     text = re.sub(r"/\*.*?\*/", "", text, flags=re.S)
     return re.sub(r"//[^\n]*", "", text)
+
+
+HOIST_ONLY_PAIRS = [
+    ("BufferIOFileClass", "RawFileClass"),
+]
+
+
+def write_hierarchy(root: Path) -> None:
+    """Write hierarchy.json from the module headers for normalize."""
+    texts = {
+        "bfiofile.h": (root / "bfiofile.h").read_text(),
+        "bfiostub.h": (root / "bfiostub.h").read_text(),
+    }
+    manifest = scan_hierarchy(texts, hoist_only_pairs=HOIST_ONLY_PAIRS)
+    keep = set(HOIST_ONLY_PAIRS)
+    manifest["pairs"] = [
+        p for p in manifest["pairs"]
+        if (p["derived"], p["base"]) in keep]
+    (root / "hierarchy.json").write_text(
+        json.dumps(manifest, indent=2) + "\n")
 
 
 def main():
@@ -111,6 +134,7 @@ def main():
                    "int32_t Write("):
         if marker not in htext:
             raise SystemExit("prepare_bfiofile: %r is missing from the header" % marker)
+    write_hierarchy(root)
     print("prepare_bfiofile: rawfile.h routed at the POSIX base stub, the class "
           "de-virtualised, `long` pinned to 32 bits")
     return 0

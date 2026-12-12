@@ -1,3 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // The definitions the `bullet_td` closure needs, and only those.
 #include "bullet_td.h"
 
@@ -415,7 +420,7 @@ void CC_Draw_Shape(void const * shapefile, int shapenum, int x, int y, WindowNum
 	DrawShapeLastGhost = ghostdata;
 }
 
-void CC_Draw_Shape(ObjectClass const * object, void const * shapefile, int shapenum, int x, int y, WindowNumberType window, ShapeFlags_Type flags, void const * fadingdata, void const * ghostdata, DirType rotation, long virtualscale, int width, int height)
+void CC_Draw_Shape(ObjectClass const * object, void const * shapefile, int shapenum, int x, int y, WindowNumberType window, ShapeFlags_Type flags, void const * fadingdata, void const * ghostdata, DirType rotation, cnc_long virtualscale, int width, int height)
 {
 	(void)rotation;
 	(void)virtualscale;
@@ -460,8 +465,8 @@ void BulletStub_SetExplosionVictim(void * victim)
 ** the restore writes the saved first word back over the pool slot). */
 void AbstractClass::Delete_This(void)
 {
-	unsigned long *this_ptr = (unsigned long *)this;
-	unsigned long vtable_ptr = *this_ptr;
+	cnc_ulong *this_ptr = (cnc_ulong *)this;
+	cnc_ulong vtable_ptr = *this_ptr;
 	delete this;
 	*this_ptr = vtable_ptr;
 }

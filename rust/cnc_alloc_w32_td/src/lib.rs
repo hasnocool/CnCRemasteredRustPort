@@ -50,7 +50,7 @@ pub const MEM_REAL: u32 = 4;
 pub const MEM_TEMP: u32 = 8;
 pub const MEM_LOCK: u32 = 16;
 
-pub fn alloc(bytes: u64, flags: u32) -> *mut c_void {
+pub fn alloc(bytes: u32, flags: u32) -> *mut c_void {
     unsafe { generated::Alloc(bytes, flags) }
 }
 pub fn free(pointer: *const c_void) {
@@ -58,38 +58,38 @@ pub fn free(pointer: *const c_void) {
         generated::Free(pointer);
     }
 }
-pub fn resize_alloc(original: *mut c_void, new_size: u64) -> *mut c_void {
+pub fn resize_alloc(original: *mut c_void, new_size: u32) -> *mut c_void {
     unsafe { generated::Resize_Alloc(original, new_size) }
 }
-pub fn ram_free(flags: u32) -> i64 {
+pub fn ram_free(flags: u32) -> i32 {
     unsafe { generated::Ram_Free(flags) }
 }
-pub fn heap_size(flags: u32) -> i64 {
+pub fn heap_size(flags: u32) -> i32 {
     unsafe { generated::Heap_Size(flags) }
 }
-pub fn total_ram_free(flags: u32) -> i64 {
+pub fn total_ram_free(flags: u32) -> i32 {
     unsafe { generated::Total_Ram_Free(flags) }
 }
-pub fn min_ram() -> u64 {
+pub fn min_ram() -> u32 {
     unsafe { *generated::MinRam_2_get() }
 }
-pub fn set_min_ram(v: u64) {
+pub fn set_min_ram(v: u32) {
     unsafe {
         *generated::MinRam_2_get_mut() = v;
     }
 }
-pub fn max_ram() -> u64 {
+pub fn max_ram() -> u32 {
     unsafe { *generated::MaxRam_3_get() }
 }
-pub fn set_max_ram(v: u64) {
+pub fn set_max_ram(v: u32) {
     unsafe {
         *generated::MaxRam_3_get_mut() = v;
     }
 }
-pub fn total_ram() -> u64 {
+pub fn total_ram() -> u32 {
     unsafe { *generated::TotalRam_4_get() }
 }
-pub fn memory_calls() -> u64 {
+pub fn memory_calls() -> u32 {
     unsafe { *generated::Memory_Calls_5_get() }
 }
 pub fn memory_error() -> Option<unsafe fn()> {
@@ -134,7 +134,7 @@ fn void_to_fn<T>(p: *mut c_void) -> Option<T> {
 }
 
 #[no_mangle]
-pub extern "C" fn cnc_alloc_w32_td_alloc(bytes: u64, flags: u32) -> *mut c_void {
+pub extern "C" fn cnc_alloc_w32_td_alloc(bytes: u32, flags: u32) -> *mut c_void {
     alloc(bytes, flags)
 }
 #[no_mangle]
@@ -144,36 +144,36 @@ pub extern "C" fn cnc_alloc_w32_td_free(pointer: *const c_void) {
 #[no_mangle]
 pub extern "C" fn cnc_alloc_w32_td_resize_alloc(
     original: *mut c_void,
-    new_size: u64,
+    new_size: u32,
 ) -> *mut c_void {
     resize_alloc(original, new_size)
 }
 #[no_mangle]
-pub extern "C" fn cnc_alloc_w32_td_ram_free(flags: u32) -> i64 {
+pub extern "C" fn cnc_alloc_w32_td_ram_free(flags: u32) -> i32 {
     ram_free(flags)
 }
 #[no_mangle]
-pub extern "C" fn cnc_alloc_w32_td_heap_size(flags: u32) -> i64 {
+pub extern "C" fn cnc_alloc_w32_td_heap_size(flags: u32) -> i32 {
     heap_size(flags)
 }
 #[no_mangle]
-pub extern "C" fn cnc_alloc_w32_td_total_ram_free(flags: u32) -> i64 {
+pub extern "C" fn cnc_alloc_w32_td_total_ram_free(flags: u32) -> i32 {
     total_ram_free(flags)
 }
 #[no_mangle]
-pub extern "C" fn cnc_alloc_w32_td_min_ram() -> u64 {
+pub extern "C" fn cnc_alloc_w32_td_min_ram() -> u32 {
     min_ram()
 }
 #[no_mangle]
-pub extern "C" fn cnc_alloc_w32_td_set_min_ram(v: u64) {
+pub extern "C" fn cnc_alloc_w32_td_set_min_ram(v: u32) {
     set_min_ram(v);
 }
 #[no_mangle]
-pub extern "C" fn cnc_alloc_w32_td_max_ram() -> u64 {
+pub extern "C" fn cnc_alloc_w32_td_max_ram() -> u32 {
     max_ram()
 }
 #[no_mangle]
-pub extern "C" fn cnc_alloc_w32_td_set_max_ram(v: u64) {
+pub extern "C" fn cnc_alloc_w32_td_set_max_ram(v: u32) {
     set_max_ram(v);
 }
 #[no_mangle]
@@ -193,11 +193,11 @@ pub extern "C" fn cnc_alloc_w32_td_set_memory_error_exit(p: *mut c_void) {
     set_memory_error_exit(void_to_fn(p));
 }
 #[no_mangle]
-pub extern "C" fn cnc_alloc_w32_td_memory_calls() -> u64 {
+pub extern "C" fn cnc_alloc_w32_td_memory_calls() -> u32 {
     memory_calls()
 }
 #[no_mangle]
-pub extern "C" fn cnc_alloc_w32_td_total_ram() -> u64 {
+pub extern "C" fn cnc_alloc_w32_td_total_ram() -> u32 {
     total_ram()
 }
 #[no_mangle]

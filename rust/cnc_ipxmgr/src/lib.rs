@@ -716,7 +716,7 @@ pub extern "C" fn cnc_ipxmgr_queue_get_send(slot: i32, index: i32) -> *mut c_voi
                 let mut e: Box<SendQueueType> = Box::new(SendQueueType {
                     IsActive: 1,
                     IsACK: s.is_ack,
-                    FirstTime: s.first_time,
+                    FirstTime: s.first_time as u32,
                     LastTime: 0,
                     SendCount: 0,
                     BufLen: buf_len as i32,
@@ -880,7 +880,12 @@ pub unsafe extern "C" fn cnc_ipxmgr_set_timing(
     maxretries: u64,
     timeout: u64,
 ) {
-    generated::IPXManagerClass::Set_Timing(handle as *mut _, retrydelta, maxretries, timeout);
+    generated::IPXManagerClass::Set_Timing(
+        handle as *mut _,
+        retrydelta as u32,
+        maxretries as u32,
+        timeout as u32,
+    );
 }
 
 /// `IPXManagerClass::Create_Connection` from raw address bytes.
@@ -1103,13 +1108,13 @@ pub unsafe extern "C" fn cnc_ipxmgr_set_socket(handle: *mut c_void, socket: u16)
 /// `IPXManagerClass::Response_Time`.
 #[no_mangle]
 pub unsafe extern "C" fn cnc_ipxmgr_response_time(handle: *mut c_void) -> u64 {
-    generated::IPXManagerClass::Response_Time(handle as *mut _)
+    generated::IPXManagerClass::Response_Time(handle as *mut _) as u64
 }
 
 /// `IPXManagerClass::Global_Response_Time`.
 #[no_mangle]
 pub unsafe extern "C" fn cnc_ipxmgr_global_response_time(handle: *mut c_void) -> u64 {
-    generated::IPXManagerClass::Global_Response_Time(handle as *mut _)
+    generated::IPXManagerClass::Global_Response_Time(handle as *mut _) as u64
 }
 
 /// `IPXManagerClass::Reset_Response_Time`.

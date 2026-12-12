@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // Recorder definitions for the `sidebarglyphx` closure -- see the header.
 //
 // Translated with the unit (rules pattern): the Rust half runs this same
@@ -33,7 +36,7 @@ static int StubPipeLastLen = 0;
 static int StubStrawGetCount = 0;
 static int StubStrawLastLen = 0;
 
-void const * ObjectTypeClass::PipShapes = (void const *)(unsigned long)0x9110000;
+void const * ObjectTypeClass::PipShapes = (void const *)(cnc_ulong)0x9110000;
 
 FactoryListClass Factories;
 EventListClass OutList;
@@ -150,7 +153,7 @@ HouseClass * HouseClass::As_Pointer(HousesType house)
 void * HouseClass::Remap_Table(bool a, int remap)
 {
 	(void)a;
-	return((void *)(unsigned long)(0x10000 + remap));
+	return((void *)(cnc_ulong)(0x10000 + remap));
 }
 
 FactoryClass * HouseClass::Fetch_Factory(RTTIType type)

@@ -6,6 +6,10 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 #[repr(C)]
 #[derive(
     Copy,
@@ -274,6 +278,10 @@ impl Default for WinTimerClass {
         }
     }
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 #[repr(C)]
 #[derive(
     Clone,
@@ -287,14 +295,14 @@ impl Default for WinTimerClass {
     MovableUnsafe,
 )]
 #[memberwise(copy_assign)]
-#[cpp_from(u64, construct_1, value)]
+#[cpp_from(u32, construct_1, value)]
 pub struct BasicTimerClass_SystemTimerClass_ {
     Timer: SystemTimerClass,
-    Started: u64,
+    Started: u32,
 }
 impl BasicTimerClass_SystemTimerClass_ {
-    pub unsafe fn Value(this: *const Self) -> u64 {
-        return (((unsafe { SystemTimerClass::operator_call(&raw const (*this).Timer) }) as u64)
+    pub unsafe fn Value(this: *const Self) -> u32 {
+        return (((unsafe { SystemTimerClass::operator_call(&raw const (*this).Timer) }) as u32)
             .wrapping_sub((*this).Started));
     }
 }
@@ -311,22 +319,22 @@ impl DestructibleUnsafe for BasicTimerClass_SystemTimerClass_ {
     DefaultConstructibleUnsafe,
     CopyableUnsafe,
 )]
-#[cpp_from(u64, construct_1, value)]
-#[cpp_into(u64, to_u64)]
+#[cpp_from(u32, construct_1, value)]
+#[cpp_into(u32, to_u32)]
 pub struct CDTimerClass_SystemTimerClass_ {
-    DelayTime: u64,
+    DelayTime: u32,
     WasStarted: bool,
 }
 impl CDTimerClass_SystemTimerClass_ {
-    pub unsafe fn to_u64(this: *const Self) -> u64 {
-        let mut remain: u64 = (*this).DelayTime;
-        if (((*this).Started) != (4294967295_u64)) {
-            let mut value: u64 =
+    pub unsafe fn to_u32(this: *const Self) -> u32 {
+        let mut remain: u32 = (*this).DelayTime;
+        if (((*this).Started) != (4294967295_u32)) {
+            let mut value: u32 =
                 (unsafe { BasicTimerClass_SystemTimerClass_::Value((this).cast_const()) });
             if ((value) < (remain)) {
                 return ((remain).wrapping_sub(value));
             } else {
-                return ((0) as u64);
+                return ((0) as u32);
             }
         }
         return (remain);
@@ -347,28 +355,28 @@ impl DestructibleUnsafe for CDTimerClass_SystemTimerClass_ {
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[cpp_into(i64, to_i64)]
+#[cpp_into(i32, to_i32)]
 pub struct SystemTimerClass {}
 impl SystemTimerClass {
-    pub unsafe fn operator_call(this: *const Self) -> i64 {
+    pub unsafe fn operator_call(this: *const Self) -> i32 {
         if !(!(*std::cell::LazyCell::force_mut(&mut *&raw mut WindowsTimer_4)).is_null()) {
-            return ((0) as i64);
+            return (0);
         }
         return ((unsafe {
             WinTimerClass::Get_System_Tick_Count(
                 &raw mut (*(*std::cell::LazyCell::force_mut(&mut *&raw mut WindowsTimer_4))),
             )
-        }) as i64);
+        }) as i32);
     }
-    pub unsafe fn to_i64(this: *const Self) -> i64 {
+    pub unsafe fn to_i32(this: *const Self) -> i32 {
         if !(!(*std::cell::LazyCell::force_mut(&mut *&raw mut WindowsTimer_4)).is_null()) {
-            return ((0) as i64);
+            return (0);
         }
         return ((unsafe {
             WinTimerClass::Get_System_Tick_Count(
                 &raw mut (*(*std::cell::LazyCell::force_mut(&mut *&raw mut WindowsTimer_4))),
             )
-        }) as i64);
+        }) as i32);
     }
 }
 pub static mut CurrentPalette_3: std::cell::LazyCell<*const PaletteClass> =
@@ -544,7 +552,7 @@ impl PaletteClass {
         let mut timer: CDTimerClass_SystemTimerClass_ = {
             let mut __v: CDTimerClass_SystemTimerClass_ =
                 <CDTimerClass_SystemTimerClass_>::zero_init();
-            CDTimerClass_SystemTimerClass_::construct_1(&raw mut __v, (time as u64));
+            CDTimerClass_SystemTimerClass_::construct_1(&raw mut __v, (time as u32));
             __v
         };
         let _dtor_timer = std::mem::DropGuard::new(&raw mut timer, |__p| unsafe {
@@ -552,16 +560,16 @@ impl PaletteClass {
         });
         let mut original: PaletteClass =
             (*(*std::cell::LazyCell::force_mut(&mut *&raw mut CurrentPalette_3)));
-        'loop_: while ((unsafe { CDTimerClass_SystemTimerClass_::to_u64(&raw const timer) }) != 0) {
+        'loop_: while ((unsafe { CDTimerClass_SystemTimerClass_::to_u32(&raw const timer) }) != 0) {
             let mut palette: PaletteClass = original;
-            let mut adjust: i32 = (((((time as u64).wrapping_sub(
-                (unsafe { CDTimerClass_SystemTimerClass_::to_u64(&raw const timer) }),
+            let mut adjust: i32 = (((((time as u32).wrapping_sub(
+                (unsafe { CDTimerClass_SystemTimerClass_::to_u32(&raw const timer) }),
             ))
-            .wrapping_mul(256_u64))
-            .wrapping_div((time as u64))) as i32);
+            .wrapping_mul(256_u32))
+            .wrapping_div((time as u32))) as i32);
             (unsafe { PaletteClass::Adjust_11(&raw mut palette, adjust, &(*this)) });
-            let mut holdtime: i64 =
-                ((unsafe { CDTimerClass_SystemTimerClass_::to_u64(&raw const timer) }) as i64);
+            let mut holdtime: i32 =
+                ((unsafe { CDTimerClass_SystemTimerClass_::to_u32(&raw const timer) }) as i32);
             (unsafe {
                 Set_Palette_6(
                     ((&mut (*(unsafe { PaletteClass::operator_index_3(&raw mut palette, 0_u32) }))
@@ -571,9 +579,9 @@ impl PaletteClass {
             if !(callback).is_none() {
                 (unsafe { (callback).unwrap()() });
             }
-            'loop_: while ((unsafe { CDTimerClass_SystemTimerClass_::to_u64(&raw const timer) })
-                == (holdtime as u64))
-                && ((holdtime) != (0_i64))
+            'loop_: while ((unsafe { CDTimerClass_SystemTimerClass_::to_u32(&raw const timer) })
+                == (holdtime as u32))
+                && ((holdtime) != (0))
             {
                 if !(callback).is_none() {
                     (unsafe { (callback).unwrap()() });

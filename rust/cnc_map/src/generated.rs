@@ -393,7 +393,7 @@ impl Default for TriggerClass {
         unsafe {
             {
                 let mut __v: TriggerClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -409,7 +409,7 @@ impl Default for ObjectTypeClass {
         unsafe {
             {
                 let mut __v: ObjectTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -467,7 +467,7 @@ impl Default for TechnoClass {
         unsafe {
             {
                 let mut __v: TechnoClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -509,7 +509,7 @@ impl Default for TemplateTypeClass {
         unsafe {
             {
                 let mut __v: TemplateTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -525,7 +525,7 @@ impl Default for OverlayTypeClass {
         unsafe {
             {
                 let mut __v: OverlayTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -605,7 +605,7 @@ impl Default for PlayerList {
         unsafe {
             {
                 let mut __v: PlayerList = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -622,7 +622,7 @@ impl Default for GameOptionsType {
         unsafe {
             {
                 let mut __v: GameOptionsType = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -640,7 +640,7 @@ impl Default for SessionClass {
         unsafe {
             {
                 let mut __v: SessionClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -659,7 +659,7 @@ impl Default for RulesClass {
         unsafe {
             {
                 let mut __v: RulesClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -677,7 +677,7 @@ impl Default for ScenarioClass {
         unsafe {
             {
                 let mut __v: ScenarioClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -693,7 +693,7 @@ impl Default for SpecialClass {
         unsafe {
             {
                 let mut __v: SpecialClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -716,7 +716,7 @@ impl Default for CrateClass {
         unsafe {
             {
                 let mut __v: CrateClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -879,7 +879,7 @@ impl Default for VectorClass_CellClass_ {
         unsafe {
             {
                 let mut __v: VectorClass_CellClass_ = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -925,7 +925,7 @@ impl Default for TriggerList {
         unsafe {
             {
                 let mut __v: TriggerList = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -957,7 +957,7 @@ impl Default for AircraftList {
         unsafe {
             {
                 let mut __v: AircraftList = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -992,7 +992,7 @@ impl Default for LayerClass {
         unsafe {
             {
                 let mut __v: LayerClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1009,7 +1009,7 @@ impl Default for GScreenClass {
         unsafe {
             {
                 let mut __v: GScreenClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1052,7 +1052,7 @@ pub unsafe fn construct_1(this: *mut Self, mut x: *const NoInitClass) {
         (&raw mut (*this).Size).write(0_i32);
         (&raw mut (*this).Crates).write(std::array::from_fn::<_, 256, _>(|_| {
             let mut __v: CrateClass = std::mem::zeroed();
-            
+
             __v
         }));
         (&raw mut (*this).TiberiumGrowth).write([0_i16; 64]);
@@ -1129,7 +1129,7 @@ pub unsafe fn Alloc_Cells(this: *mut Self) {
         {
             let __p: *mut VectorClass_CellClass_ =
                 Box::leak(Box::new(std::mem::zeroed()));
-            
+
             __p
         };
         (unsafe {
@@ -3597,7 +3597,7 @@ impl Default for MapClass {
         unsafe {
             {
                 let mut __v: MapClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -3657,7 +3657,7 @@ impl Default for DisplayClass {
         unsafe {
             {
                 let mut __v: DisplayClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -3706,7 +3706,7 @@ impl Default for MouseClass {
         unsafe {
             {
                 let mut __v: MouseClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -3724,7 +3724,7 @@ unsafe impl<T> Sync for RadiusOffset_33_SyncCell<T> {}
 unsafe impl<T> Send for RadiusOffset_33_SyncCell<T> {}
 
 unsafe fn __static_init_RadiusOffset_33() -> RadiusOffset_33_SyncCell<[i32; 309]> {
-    RadiusOffset_33_SyncCell(unsafe { 
+    RadiusOffset_33_SyncCell(unsafe {
     [
         0,
         (((-128_i32) * (1)) - (1)),
@@ -4069,7 +4069,7 @@ unsafe impl<T> Sync for RadiusCount_32_SyncCell<T> {}
 unsafe impl<T> Send for RadiusCount_32_SyncCell<T> {}
 
 unsafe fn __static_init_RadiusCount_32() -> RadiusCount_32_SyncCell<[i32; 11]> {
-    RadiusCount_32_SyncCell(unsafe {  [1, 9, 21, 37, 61, 89, 121, 161, 205, 253, 309] 
+    RadiusCount_32_SyncCell(unsafe {  [1, 9, 21, 37, 61, 89, 121, 161, 205, 253, 309]
     })
 }
 
@@ -4102,7 +4102,7 @@ unsafe impl<T> Sync for BlubCell_36_SyncCell<T> {}
 unsafe impl<T> Send for BlubCell_36_SyncCell<T> {}
 
 unsafe fn __static_init_BlubCell_36() -> BlubCell_36_SyncCell<*mut CellClass> {
-    BlubCell_36_SyncCell(unsafe {  std::ptr::null_mut() 
+    BlubCell_36_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -4136,7 +4136,7 @@ unsafe impl<T> Sync for _offsets_39_SyncCell<T> {}
 unsafe impl<T> Send for _offsets_39_SyncCell<T> {}
 
 unsafe fn __static_init__offsets_39() -> _offsets_39_SyncCell<[i32; 9]> {
-    _offsets_39_SyncCell(unsafe { 
+    _offsets_39_SyncCell(unsafe {
     [
         0,
         -1_i32,
@@ -4188,7 +4188,7 @@ unsafe impl<T> Sync for MAX_UPDATES_40_SyncCell<T> {}
 unsafe impl<T> Send for MAX_UPDATES_40_SyncCell<T> {}
 
 unsafe fn __static_init_MAX_UPDATES_40() -> MAX_UPDATES_40_SyncCell<i32> {
-    MAX_UPDATES_40_SyncCell(unsafe {  8 
+    MAX_UPDATES_40_SyncCell(unsafe {  8
     })
 }
 

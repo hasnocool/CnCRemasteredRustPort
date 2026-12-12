@@ -57,7 +57,7 @@ PUBLISHED = (
 # FIRST, which is the derived's shipped layout.
 FLATTEN = {
     "pub struct CDTimerClass_SystemTimerClass_ {":
-        [("Timer", "SystemTimerClass"), ("Started", "u64")],
+        [("Timer", "SystemTimerClass"), ("Started", "u32")],
 }
 
 # The shipped values, asserted as exact output fragments before any rewrite.
@@ -65,13 +65,13 @@ SHIPPED = (
     "pub const anon_2_COLOR_COUNT: anon_2 = 256;",
     "pub const anon_0_MAX_VALUE: anon_0 = 255;",
     "pub const anon_8_MAX_VALUE: anon_8 = 255;",
-    "if (((*this).Started) != (4294967295_u64)) {",
+    "if (((*this).Started) != (4294967295_u32)) {",
     '(&raw mut (*this).Red).write((((red as i32) >> (2)) as u8));',
     '((index).wrapping_rem((anon_2_COLOR_COUNT as u32)))',
     "WinTimerClass::construct(&raw mut __v, 60_u32);",
-    "WindowsTimer_4_SyncCell(unsafe {  std::ptr::null_mut() \n    })",
+    "WindowsTimer_4_SyncCell(unsafe {  std::ptr::null_mut()\n    })",
     "                768_usize,",
-    "CDTimerClass_SystemTimerClass_::construct_1(&raw mut __v, (time as u64));",
+    "CDTimerClass_SystemTimerClass_::construct_1(&raw mut __v, (time as u32));",
 )
 
 # The members the closure must carry, by the names the translation spells them.
@@ -107,12 +107,12 @@ MEMBERS = (
     "fn Red_Component(this: *const Self)",
     "fn Green_Component(this: *const Self)",
     "fn Blue_Component(this: *const Self)",
-    "fn operator_call(this: *const Self) -> i64",                      # SystemTimerClass::operator()
-    "fn to_i64(this: *const Self) -> i64",                             # SystemTimerClass conversion
+    "fn operator_call(this: *const Self) -> i32",                      # SystemTimerClass::operator() (cnc_long pinned)
+    "fn to_i32(this: *const Self) -> i32",                             # SystemTimerClass conversion
     "fn Update_Tick_Count(this: *mut Self)",                           # WinTimerClass
     "fn Get_System_Tick_Count(this: *mut Self) -> u32",                # WinTimerClass
-    "fn Value(this: *const Self) -> u64",                              # BasicTimerClass::Value
-    "fn to_u64(this: *const Self) -> u64",                             # CDTimerClass conversion
+    "fn Value(this: *const Self) -> u32",                              # BasicTimerClass::Value (cnc_ulong pinned)
+    "fn to_u32(this: *const Self) -> u32",                             # CDTimerClass conversion
     "pub unsafe fn Set_Palette_6(",
     "pub static CurrentPalette_3:",
     "pub static CurrentPalette_5:",
@@ -133,10 +133,10 @@ impl BasicTimerClass_SystemTimerClass_ {
     /// The member-init list is `Started(Timer()-set)`: it reads the clock
     /// *now* and back-dates the start, so a timer set to `set` reads `set`
     /// until the clock moves.
-    pub unsafe fn construct_1(this: *mut Self, mut set: u64) {
+    pub unsafe fn construct_1(this: *mut Self, mut set: u32) {
         (&raw mut (*this).Timer).write(Default::default());
         (&raw mut (*this).Started).write(
-            ((unsafe { SystemTimerClass::operator_call(&raw const (*this).Timer) }) as u64)
+            ((unsafe { SystemTimerClass::operator_call(&raw const (*this).Timer) }) as u32)
                 .wrapping_sub(set));
     }
 }
@@ -146,8 +146,8 @@ impl CDTimerClass_SystemTimerClass_ {
     ///
     /// The base is constructed with 0 (so it counts from now), the remaining
     /// ticks are `set`, and the timer has not been stopped.
-    pub unsafe fn construct_1(this: *mut Self, mut set: u64) {
-        BasicTimerClass_SystemTimerClass_::construct_1(this.cast(), 0_u64);
+    pub unsafe fn construct_1(this: *mut Self, mut set: u32) {
+        BasicTimerClass_SystemTimerClass_::construct_1(this.cast(), 0_u32);
         (&raw mut (*this).DelayTime).write(set);
         (&raw mut (*this).WasStarted).write(false);
     }
@@ -227,7 +227,7 @@ def add_missing_timer_bodies(text: str) -> str:
     call site is dangling until the body lands.
     """
     probe = text.split("impl BasicTimerClass_SystemTimerClass_ {")[0]
-    if re.search(r"fn construct_1\(this: \*mut Self, mut set: u64\)", probe):
+    if re.search(r"fn construct_1\(this: \*mut Self, mut set: u32\)", probe):
         raise SystemExit(
             "patch_palettec_output: the timer constructors are already present")
     # The bodies go in front of the `SystemTimerClass` struct, so the file
@@ -236,7 +236,7 @@ def add_missing_timer_bodies(text: str) -> str:
     if anchor not in text:
         raise SystemExit("patch_palettec_output: the system timer struct is missing")
     text = text.replace(anchor, TIMER_CTORS.strip() + "\n\n" + anchor, 1)
-    if text.count("fn construct_1(this: *mut Self, mut set: u64)") != 2:
+    if text.count("fn construct_1(this: *mut Self, mut set: u32)") != 2:
         raise SystemExit(
             "patch_palettec_output: the two timer constructors did not land")
     return text

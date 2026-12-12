@@ -197,9 +197,9 @@ pub fn snapshot_values() -> Vec<i64> {
         v.push(hash_bytes(&fixed_bytes(&r.LastFindWindowClass)));
         v.push(hash_bytes(&fixed_bytes(&r.LastFindWindowName)));
         v.push(r.QuitAfter as i64);
-        v.push(*StubRamFreeValue_41_get());
+        v.push(*StubRamFreeValue_41_get() as i64);
         v.push(*StubParseResult_42_get() as i64);
-        v.push(*StubDiskFreeValue_43_get());
+        v.push(*StubDiskFreeValue_43_get() as i64);
         v.push(*StubConfigAvailable_1_get() as i64);
         v.push(*StubAudioResult_44_get() as i64);
         v.push(*StubDDEGameInfo_45_get() as i64);
@@ -324,7 +324,7 @@ pub fn stub_record() -> StartupStubRecord {
     unsafe { std::ptr::read(StubRecord_2_get()) }
 }
 
-pub fn set_ram_free(value: i64) {
+pub fn set_ram_free(value: i32) {
     unsafe { *StubRamFreeValue_41_get_mut() = value }
 }
 
@@ -332,7 +332,7 @@ pub fn set_parse_result(value: bool) {
     unsafe { *StubParseResult_42_get_mut() = value }
 }
 
-pub fn set_disk_free(value: i64) {
+pub fn set_disk_free(value: i32) {
     unsafe { *StubDiskFreeValue_43_get_mut() = value }
 }
 
@@ -499,7 +499,7 @@ pub unsafe extern "C" fn cnc_startup_td_snapshot(out: *mut i64, len: i32) -> i32
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_startup_td_set_ram_free(value: i64) {
+pub unsafe extern "C" fn cnc_startup_td_set_ram_free(value: i32) {
     set_ram_free(value);
 }
 
@@ -509,7 +509,7 @@ pub unsafe extern "C" fn cnc_startup_td_set_parse_result(value: i32) {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_startup_td_set_disk_free(value: i64) {
+pub unsafe extern "C" fn cnc_startup_td_set_disk_free(value: i32) {
     set_disk_free(value);
 }
 

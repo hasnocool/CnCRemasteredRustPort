@@ -222,7 +222,7 @@ impl Default for SessionClass {
         unsafe {
             {
                 let mut __v: SessionClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -279,7 +279,7 @@ impl Default for TeamTypeClass {
         unsafe {
             {
                 let mut __v: TeamTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -296,7 +296,7 @@ impl Default for TeamClass {
         unsafe {
             {
                 let mut __v: TeamClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -329,7 +329,7 @@ impl Default for SpecialClass {
         unsafe {
             {
                 let mut __v: SpecialClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -358,7 +358,7 @@ impl Default for GraphicViewPortClass {
         unsafe {
             {
                 let mut __v: GraphicViewPortClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1772,7 +1772,7 @@ impl Default for FootClass {
         unsafe {
             {
                 let mut __v: FootClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1790,7 +1790,7 @@ unsafe impl<T> Sync for DrawPath_61_SyncCell<T> {}
 unsafe impl<T> Send for DrawPath_61_SyncCell<T> {}
 
 unsafe fn __static_init_DrawPath_61() -> DrawPath_61_SyncCell<bool> {
-    DrawPath_61_SyncCell(unsafe {  false 
+    DrawPath_61_SyncCell(unsafe {  false
     })
 }
 
@@ -1908,7 +1908,7 @@ unsafe impl<T> Sync for MainOverlap_65_SyncCell<T> {}
 unsafe impl<T> Send for MainOverlap_65_SyncCell<T> {}
 
 unsafe fn __static_init_MainOverlap_65() -> MainOverlap_65_SyncCell<[u32; 128]> {
-    MainOverlap_65_SyncCell(unsafe {  [0_u32; 128] 
+    MainOverlap_65_SyncCell(unsafe {  [0_u32; 128]
     })
 }
 
@@ -1941,7 +1941,7 @@ unsafe impl<T> Sync for LeftOverlap_66_SyncCell<T> {}
 unsafe impl<T> Send for LeftOverlap_66_SyncCell<T> {}
 
 unsafe fn __static_init_LeftOverlap_66() -> LeftOverlap_66_SyncCell<[u32; 128]> {
-    LeftOverlap_66_SyncCell(unsafe {  [0_u32; 128] 
+    LeftOverlap_66_SyncCell(unsafe {  [0_u32; 128]
     })
 }
 
@@ -1974,7 +1974,7 @@ unsafe impl<T> Sync for RightOverlap_67_SyncCell<T> {}
 unsafe impl<T> Send for RightOverlap_67_SyncCell<T> {}
 
 unsafe fn __static_init_RightOverlap_67() -> RightOverlap_67_SyncCell<[u32; 128]> {
-    RightOverlap_67_SyncCell(unsafe {  [0_u32; 128] 
+    RightOverlap_67_SyncCell(unsafe {  [0_u32; 128]
     })
 }
 
@@ -2007,7 +2007,7 @@ unsafe impl<T> Sync for DestLocation_68_SyncCell<T> {}
 unsafe impl<T> Send for DestLocation_68_SyncCell<T> {}
 
 unsafe fn __static_init_DestLocation_68() -> DestLocation_68_SyncCell<i16> {
-    DestLocation_68_SyncCell(unsafe {  0_i16 
+    DestLocation_68_SyncCell(unsafe {  0_i16
     })
 }
 
@@ -2040,7 +2040,7 @@ unsafe impl<T> Sync for StartLocation_69_SyncCell<T> {}
 unsafe impl<T> Send for StartLocation_69_SyncCell<T> {}
 
 unsafe fn __static_init_StartLocation_69() -> StartLocation_69_SyncCell<i16> {
-    StartLocation_69_SyncCell(unsafe {  0_i16 
+    StartLocation_69_SyncCell(unsafe {  0_i16
     })
 }
 
@@ -2085,7 +2085,7 @@ unsafe impl<T> Sync for path_71_SyncCell<T> {}
 unsafe impl<T> Send for path_71_SyncCell<T> {}
 
 unsafe fn __static_init_path_71() -> path_71_SyncCell<PathType> {
-    path_71_SyncCell(unsafe {  <PathType>::default() 
+    path_71_SyncCell(unsafe {  <PathType>::default()
     })
 }
 
@@ -2119,7 +2119,7 @@ unsafe impl<T> Sync for _trans_72_SyncCell<T> {}
 unsafe impl<T> Send for _trans_72_SyncCell<T> {}
 
 unsafe fn __static_init__trans_72() -> _trans_72_SyncCell<[FacingType; 8]> {
-    _trans_72_SyncCell(unsafe { 
+    _trans_72_SyncCell(unsafe {
     [
         ((0) as FacingType),
         ((0) as FacingType),
@@ -2164,7 +2164,7 @@ unsafe impl<T> Sync for _value_73_SyncCell<T> {}
 unsafe impl<T> Send for _value_73_SyncCell<T> {}
 
 unsafe fn __static_init__value_73() -> _value_73_SyncCell<[i32; 6]> {
-    _value_73_SyncCell(unsafe {  [1, 1, 3, 8, 10, 0] 
+    _value_73_SyncCell(unsafe {  [1, 1, 3, 8, 10, 0]
     })
 }
 

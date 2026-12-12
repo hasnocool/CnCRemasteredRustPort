@@ -1,3 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // Closure REDALERT/WIN32LIB/ICONSET.CPP needs, narrowed to the reached slice
 // with shipped spellings/layouts (TILE.H IControl_Type, IFF.H chunk
 // functions/MAKE_ID, FILE.H file functions, MEMFLAG.H MemoryFlagType,
@@ -26,7 +31,7 @@ typedef void VOID;
 #define WRITE 2
 #endif
 
-#define MAKE_ID(a,b,c,d) ((long)((long)d << 24) | ((long)c << 16) | ((long)b << 8) | (long)(a))
+#define MAKE_ID(a,b,c,d) ((cnc_long)((cnc_long)d << 24) | ((cnc_long)c << 16) | ((cnc_long)b << 8) | (cnc_long)(a))
 #define IFFize_LONG(a) Reverse_Long(a)
 template<class T> T MIN(T a, T b) { return (b < a) ? b : a; }
 
@@ -46,36 +51,36 @@ typedef struct {
 	short Allocated;
 	short MapWidth;
 	short MapHeight;
-	long Size;
-	long Icons;
-	long Palettes;
-	long Remaps;
-	long TransFlag;
-	long ColorMap;
-	long Map;
+	cnc_long Size;
+	cnc_long Icons;
+	cnc_long Palettes;
+	cnc_long Remaps;
+	cnc_long TransFlag;
+	cnc_long ColorMap;
+	cnc_long Map;
 } IControl_Type;
 
-long __cdecl Reverse_Long(long number);
+cnc_long __cdecl Reverse_Long(cnc_long number);
 int __cdecl Open_File(char const *file_name, int mode);
 void __cdecl Close_File(int handle);
-long __cdecl Read_File(int handle, void *buf, unsigned long bytes);
-long __cdecl Write_File(int handle, void const *buf, unsigned long bytes);
-unsigned long __cdecl Seek_File(int handle, long offset, int starting);
-void *Alloc(unsigned long bytes_to_alloc, MemoryFlagType flags);
+cnc_long __cdecl Read_File(int handle, void *buf, cnc_ulong bytes);
+cnc_long __cdecl Write_File(int handle, void const *buf, cnc_ulong bytes);
+cnc_ulong __cdecl Seek_File(int handle, cnc_long offset, int starting);
+void *Alloc(cnc_ulong bytes_to_alloc, MemoryFlagType flags);
 void Free(void const *pointer);
-inline void *Add_Long_To_Pointer(void const *ptr, long size)
+inline void *Add_Long_To_Pointer(void const *ptr, cnc_long size)
 {
 	return((void *)((char const *)ptr + size));
 }
 
 int __cdecl Open_Iff_File(char const *filename);
 void __cdecl Close_Iff_File(int fh);
-unsigned long __cdecl Get_Iff_Chunk_Size(int fh, long id);
-unsigned long __cdecl Read_Iff_Chunk(int fh, long id, void *buffer, unsigned long maxsize);
+cnc_ulong __cdecl Get_Iff_Chunk_Size(int fh, cnc_long id);
+cnc_ulong __cdecl Read_Iff_Chunk(int fh, cnc_long id, void *buffer, cnc_ulong maxsize);
 
-void *Load_Icon_Set(char const *filename, void *iconsetptr, long buffsize);
+void *Load_Icon_Set(char const *filename, void *iconsetptr, cnc_long buffsize);
 void Free_Icon_Set(void const *iconset);
-long Get_Icon_Set_Size(void const *iconset);
+cnc_long Get_Icon_Set_Size(void const *iconset);
 int Get_Icon_Set_Width(void const *iconset);
 int Get_Icon_Set_Height(void const *iconset);
 void *Get_Icon_Set_Icondata(void const *iconset);

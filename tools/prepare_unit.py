@@ -30,7 +30,7 @@ DEFAULT = Path(__file__).resolve().parent.parent / "cpp" / "extracted" / "unit"
 MEMBERS = (
     "void UnitClass::AI(void)",
     "FireErrorType UnitClass::Can_Fire(TARGET target, int which) const",
-    "RadioMessageType UnitClass::Receive_Message(RadioClass * from, RadioMessageType message, long & param)",
+    "RadioMessageType UnitClass::Receive_Message(RadioClass * from, RadioMessageType message, cnc_long & param)",
     "bool UnitClass::Unlimbo(COORDINATE coord, DirType dir)",
     "ResultType UnitClass::Take_Damage(int & damage, int distance, WarheadType warhead, TechnoClass * source, bool forced)",
     "void * UnitClass::operator new(size_t)",

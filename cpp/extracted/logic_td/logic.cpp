@@ -1,16 +1,19 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 /* $Header:   F:\projects\c&c\vcs\code\logic.cpv   2.17   16 Oct 1995 16:50:52   JOE_BOSTIC  $ */
@@ -117,7 +120,7 @@ void LogicClass::Debug_Dump(MonoClass *mono) const
 	/*
 	**	Fill in the data for the current frame's performance record.
 	*/
-	SpareTicks = MIN((long)SpareTicks, (long)TIMER_SECOND);
+	SpareTicks = MIN((cnc_long)SpareTicks, (cnc_long)TIMER_SECOND);
 	_record[RECORDCOUNT-1].Graphic = Fixed_To_Cardinal(RECORDHEIGHT, Cardinal_To_Fixed(TIMER_SECOND, SpareTicks));
 
 	/*
@@ -288,7 +291,7 @@ void LogicClass::AI(void)
 		}
 
 	} else {
-		
+
 		for (HousesType house = HOUSE_FIRST; house < HOUSE_COUNT; house = (HousesType)(house + 1)) {
 			HouseClass * hptr = HouseClass::As_Pointer(house);
 			if (hptr && hptr->IsActive) {
@@ -339,4 +342,3 @@ void LogicClass::Clear_Recently_Created_Bits(void)
 	}
 }
 
-			  

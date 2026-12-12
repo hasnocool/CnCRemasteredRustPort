@@ -120,7 +120,7 @@ pub unsafe fn construct(this: *mut Self, mut control: LCWPipe_CompControl, mut b
     }
 unsafe fn Flush(&mut self) -> i32 {
         let chain: *mut Pipe = unsafe { std::ptr::from_mut(self).cast::<Pipe>() };
-        
+
         assert!(!((self.Buffer).is_null()));
         let mut total: i32 = 0;
         if ((self.Counter) > (0)) {
@@ -175,7 +175,7 @@ unsafe fn Flush(&mut self) -> i32 {
     }
 unsafe fn Put(&mut self, mut source: *const c_void, mut slen: i32) -> i32 {
         let chain: *mut Pipe = unsafe { std::ptr::from_mut(self).cast::<Pipe>() };
-        
+
         if ((source).is_null()) || ((slen) < (1)) {
             return (unsafe { Pipe::Put(&mut *chain, source, slen) });
         }
@@ -251,7 +251,7 @@ unsafe fn Put(&mut self, mut source: *const c_void, mut slen: i32) -> i32 {
                             let _source: *const c_void =
                                 (self.Buffer as *const c_void);
                             let _dest: *mut c_void = (self.Buffer2 as *mut c_void);
-                            LCW_Uncomp_2(_source, _dest, 0_u64)
+                            LCW_Uncomp_2(_source, _dest, 0_u32)
                         });
                         total += (unsafe {
                             let _source: *const c_void =
@@ -346,10 +346,18 @@ unsafe fn Put(&mut self, mut source: *const c_void, mut slen: i32) -> i32 {
         return (total);
     }
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub unsafe fn LCW_Uncomp_2(
     mut source: *const c_void,
     mut dest: *mut c_void,
-    mut _a2: u64,
+    mut _a2: u32,
 ) -> i32 {
     let mut source_ptr: *mut u8 = std::ptr::null_mut();
     let mut dest_ptr: *mut u8 = std::ptr::null_mut();
@@ -377,7 +385,7 @@ pub unsafe fn LCW_Uncomp_2(
             if !(((op_code as i32) & (64)) != 0) {
                 if ((op_code as i32) == (128)) {
                     return (((((dest_ptr as usize - (dest as *mut u8) as usize)
-                        / ::std::mem::size_of::<u8>()) as i64) as u64)
+                        / ::std::mem::size_of::<u8>()) as i64) as u32)
                         as i32);
                 } else {
                     count = (((op_code as i32) & (63)) as u32);

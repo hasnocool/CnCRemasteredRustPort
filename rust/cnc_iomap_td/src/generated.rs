@@ -1,4 +1,12 @@
 use std::ffi::{c_char, c_void};
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub type TheaterType = c_char;
 pub const TheaterType_THEATER_NONE: TheaterType = -1;
 pub const TheaterType_THEATER_DESERT: TheaterType = 0;
@@ -31,7 +39,7 @@ impl Default for AnimClass {
         unsafe {
             {
                 let mut __v: AnimClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -40,14 +48,14 @@ impl Default for AnimClass {
 #[repr(C)]
 #[derive(Copy, Clone)]
 pub struct TriggerClass {
-    pub TargetValue: i64,
+    pub TargetValue: i32,
 }
 impl Default for TriggerClass {
     fn default() -> Self {
         unsafe {
             {
                 let mut __v: TriggerClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -57,7 +65,7 @@ impl Default for TriggerClass {
 #[derive(Copy, Clone)]
 pub struct ObjectClass {
     pub IsActive: bool,
-    pub TargetValue: i64,
+    pub TargetValue: i32,
     pub Id: i32,
 }
 impl Default for ObjectClass {
@@ -65,7 +73,7 @@ impl Default for ObjectClass {
         unsafe {
             {
                 let mut __v: ObjectClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -75,16 +83,16 @@ impl Default for ObjectClass {
 #[derive(Copy, Clone)]
 pub struct FileClass {
     pub Buffer: [u8; 65536],
-    pub Length: i64,
-    pub Pos: i64,
+    pub Length: i32,
+    pub Pos: i32,
 }
 impl Default for FileClass {
     fn default() -> Self {
         unsafe {
             FileClass {
                 Buffer: [0_u8; 65536],
-                Length: 0_i64,
-                Pos: 0_i64,
+                Length: 0_i32,
+                Pos: 0_i32,
             }
         }
     }
@@ -136,7 +144,7 @@ impl Default for VectorClass_CellClass_ {
         unsafe {
             {
                 let mut __v: VectorClass_CellClass_ = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -155,7 +163,7 @@ impl Default for GScreenClass {
         unsafe {
             {
                 let mut __v: GScreenClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -233,7 +241,7 @@ impl Default for MapClass {
         unsafe {
             {
                 let mut __v: MapClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -291,7 +299,7 @@ pub unsafe fn Code_Pointers(this: *mut Self) {
 pub unsafe fn Decode_Pointers(this: *mut Self) {
         if !((*this).PendingObjectPtr).is_null() {
             (*this).PendingObjectPtr =
-                (unsafe { As_Object(((*this).PendingObjectPtr as i64), false) });
+                (unsafe { As_Object(((*this).PendingObjectPtr as i32), false) });
             ();
         }
         if !((*this).CursorSize).is_null() {
@@ -305,7 +313,7 @@ impl Default for DisplayClass {
         unsafe {
             {
                 let mut __v: DisplayClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -334,7 +342,7 @@ impl Default for RadarClass {
         unsafe {
             {
                 let mut __v: RadarClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -363,7 +371,7 @@ impl Default for PowerClass {
         unsafe {
             {
                 let mut __v: PowerClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -379,7 +387,7 @@ impl Default for SidebarClass_StripClass {
         unsafe {
             {
                 let mut __v: SidebarClass_StripClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -399,7 +407,7 @@ impl SidebarClass {
 pub unsafe fn construct_1(this: *mut Self, x: *const NoInitClass) {
         (&raw mut (*this).Column).write(std::array::from_fn::<_, 2, _>(|_| {
             let mut __v: SidebarClass_StripClass = std::mem::zeroed();
-            
+
             __v
         }));
     }
@@ -441,7 +449,7 @@ impl Default for SidebarClass {
         unsafe {
             {
                 let mut __v: SidebarClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -471,7 +479,7 @@ impl Default for TabClass {
         unsafe {
             {
                 let mut __v: TabClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -501,7 +509,7 @@ impl Default for HelpClass {
         unsafe {
             {
                 let mut __v: HelpClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -531,7 +539,7 @@ impl Default for ScrollClass {
         unsafe {
             {
                 let mut __v: ScrollClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -556,7 +564,7 @@ pub unsafe fn Load(this: *mut Self, file: *mut FileClass) -> bool {
         if (((unsafe {
             let _buffer: *mut c_void =
                 ((&mut (*this).Theater as *mut TheaterType) as *mut c_void);
-            let _size: i64 = (::std::mem::size_of::<TheaterType>() as i64);
+            let _size: i32 = (::std::mem::size_of::<TheaterType>() as i32);
             FileClass::Read(&raw mut (*file), _buffer, _size)
         }) as usize)
             != (::std::mem::size_of::<TheaterType>()))
@@ -598,7 +606,7 @@ pub unsafe fn Load(this: *mut Self, file: *mut FileClass) -> bool {
         (unsafe { MapClass::Init_Cells(this as *mut MapClass) });
         if (((unsafe {
             let _buffer: *mut c_void = ((&mut count as *mut u32) as *mut c_void);
-            let _size: i64 = (::std::mem::size_of::<u32>() as i64);
+            let _size: i32 = (::std::mem::size_of::<u32>() as i32);
             FileClass::Read(&raw mut (*file), _buffer, _size)
         }) as usize)
             != (::std::mem::size_of::<u32>()))
@@ -611,7 +619,7 @@ pub unsafe fn Load(this: *mut Self, file: *mut FileClass) -> bool {
                 if (((unsafe {
                     let _buffer: *mut c_void =
                         ((&mut cell as *mut i16) as *mut c_void);
-                    let _size: i64 = (::std::mem::size_of::<i16>() as i64);
+                    let _size: i32 = (::std::mem::size_of::<i16>() as i32);
                     FileClass::Read(&raw mut (*file), _buffer, _size)
                 }) as usize)
                     != (::std::mem::size_of::<i16>()))
@@ -635,11 +643,11 @@ pub unsafe fn Load(this: *mut Self, file: *mut FileClass) -> bool {
     }
 pub unsafe fn Save(this: *mut Self, file: *mut FileClass) -> bool {
         let mut count: u32 = 0_u32;
-        let mut pos: i64 = 0_i64;
+        let mut pos: i32 = 0_i32;
         if (((unsafe {
             let _buffer: *const c_void =
                 ((&mut (*this).Theater as *mut TheaterType) as *const c_void);
-            let _size: i64 = (::std::mem::size_of::<TheaterType>() as i64);
+            let _size: i32 = (::std::mem::size_of::<TheaterType>() as i32);
             FileClass::Write(&raw mut (*file), _buffer, _size)
         }) as usize)
             != (::std::mem::size_of::<TheaterType>()))
@@ -655,11 +663,11 @@ pub unsafe fn Save(this: *mut Self, file: *mut FileClass) -> bool {
         }) {
             return (false);
         }
-        pos = (unsafe { FileClass::Seek(&raw mut (*file), 0_i64, 1) });
+        pos = (unsafe { FileClass::Seek(&raw mut (*file), 0, 1) });
         if (((unsafe {
             let _buffer: *const c_void =
                 ((&mut count as *mut u32) as *const c_void);
-            let _size: i64 = (::std::mem::size_of::<u32>() as i64);
+            let _size: i32 = (::std::mem::size_of::<u32>() as i32);
             FileClass::Write(&raw mut (*file), _buffer, _size)
         }) as usize)
             != (::std::mem::size_of::<u32>()))
@@ -681,7 +689,7 @@ pub unsafe fn Save(this: *mut Self, file: *mut FileClass) -> bool {
                         if (((unsafe {
                             let _buffer: *const c_void =
                                 ((&mut cell as *mut i16) as *const c_void);
-                            let _size: i64 = (::std::mem::size_of::<i16>() as i64);
+                            let _size: i32 = (::std::mem::size_of::<i16>() as i32);
                             FileClass::Write(&raw mut (*file), _buffer, _size)
                         }) as usize)
                             != (::std::mem::size_of::<i16>()))
@@ -708,14 +716,14 @@ pub unsafe fn Save(this: *mut Self, file: *mut FileClass) -> bool {
         if (((unsafe {
             let _buffer: *const c_void =
                 ((&mut count as *mut u32) as *const c_void);
-            let _size: i64 = (::std::mem::size_of::<u32>() as i64);
+            let _size: i32 = (::std::mem::size_of::<u32>() as i32);
             FileClass::Write(&raw mut (*file), _buffer, _size)
         }) as usize)
             != (::std::mem::size_of::<u32>()))
         {
             return (false);
         }
-        (unsafe { FileClass::Seek(&raw mut (*file), 0_i64, 2) });
+        (unsafe { FileClass::Seek(&raw mut (*file), 0, 2) });
         return (true);
     }
 pub unsafe fn Code_Pointers(this: *mut Self) {
@@ -730,7 +738,7 @@ impl Default for MouseClass {
         unsafe {
             {
                 let mut __v: MouseClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -799,7 +807,7 @@ pub unsafe fn Load(this: *mut Self, file: *mut FileClass) -> bool {
                 if (((unsafe {
                     let _buffer: *mut c_void =
                         ((&mut trig as *mut *mut TriggerClass) as *mut c_void);
-                    let _size: i64 = (::std::mem::size_of::<*mut TriggerClass>() as i64);
+                    let _size: i32 = (::std::mem::size_of::<*mut TriggerClass>() as i32);
                     FileClass::Read(&raw mut (*file), _buffer, _size)
                 }) as usize)
                     != (::std::mem::size_of::<*mut TriggerClass>()))
@@ -830,7 +838,7 @@ pub unsafe fn Save(this: *mut Self, file: *mut FileClass) -> bool {
                 if (((unsafe {
                     let _buffer: *const c_void =
                         ((&mut trig as *mut *mut TriggerClass) as *const c_void);
-                    let _size: i64 = (::std::mem::size_of::<*mut TriggerClass>() as i64);
+                    let _size: i32 = (::std::mem::size_of::<*mut TriggerClass>() as i32);
                     FileClass::Write(&raw mut (*file), _buffer, _size)
                 }) as usize)
                     != (::std::mem::size_of::<*mut TriggerClass>()))
@@ -884,7 +892,7 @@ pub unsafe fn Code_Pointers(this: *mut Self) {
 pub unsafe fn Decode_Pointers(this: *mut Self) {
         let mut bad: [c_char; 128] = [(0 as c_char); 128];
         if !((*this).OccupierPtr).is_null() {
-            (*this).OccupierPtr = (unsafe { As_Object(((*this).OccupierPtr as i64), false) });
+            (*this).OccupierPtr = (unsafe { As_Object(((*this).OccupierPtr as i32), false) });
             ();
             let mut optr: *mut ObjectClass =
                 (unsafe { CellClass::Cell_Occupier((this).cast_const()) });
@@ -911,17 +919,17 @@ pub unsafe fn Decode_Pointers(this: *mut Self) {
         }
         if !((*this).Overlapper[(0) as usize]).is_null() {
             (*this).Overlapper[(0) as usize] =
-                (unsafe { As_Object(((*this).Overlapper[(0) as usize] as i64), false) });
+                (unsafe { As_Object(((*this).Overlapper[(0) as usize] as i32), false) });
             ();
         }
         if !((*this).Overlapper[(1) as usize]).is_null() {
             (*this).Overlapper[(1) as usize] =
-                (unsafe { As_Object(((*this).Overlapper[(1) as usize] as i64), false) });
+                (unsafe { As_Object(((*this).Overlapper[(1) as usize] as i32), false) });
             ();
         }
         if !((*this).Overlapper[(2) as usize]).is_null() {
             (*this).Overlapper[(2) as usize] =
-                (unsafe { As_Object(((*this).Overlapper[(2) as usize] as i64), false) });
+                (unsafe { As_Object(((*this).Overlapper[(2) as usize] as i32), false) });
             ();
         }
         {
@@ -963,7 +971,7 @@ pub unsafe fn Decode_Pointers(this: *mut Self) {
                 As_Trigger(
                     ((*(*CellTriggers_get_mut())
                         .offset((unsafe { CellClass::Cell_Number((this).cast_const()) }) as isize))
-                        as i64),
+                        as i32),
                     false,
                 )
             });

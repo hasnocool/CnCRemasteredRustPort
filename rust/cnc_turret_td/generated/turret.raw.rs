@@ -6,6 +6,10 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub type HousesType = libc::c_char;
 pub const HousesType_HOUSE_NONE: HousesType = -1;
 pub const HousesType_HOUSE_GOOD: HousesType = 0;
@@ -357,50 +361,50 @@ pub unsafe fn Coord_Move_18(mut start: u32, mut dir: DirType, mut distance: u16)
     MovableUnsafe,
 )]
 #[memberwise(copy_assign)]
-#[cpp_from(i64, construct, value)]
-#[cpp_into(i64, to_i64)]
+#[cpp_from(i32, construct, value)]
+#[cpp_into(i32, to_i32)]
 pub struct TCountDownTimerClass {
-    pub Started: i64,
-    pub DelayTime: i64,
+    pub Started: i32,
+    pub DelayTime: i32,
 }
 impl TCountDownTimerClass {
-    pub unsafe fn construct(this: *mut Self, mut set: i64) {
-        (&raw mut (*this).Started).write(0_i64);
-        (&raw mut (*this).DelayTime).write(0_i64);
+    pub unsafe fn construct(this: *mut Self, mut set: i32) {
+        (&raw mut (*this).Started).write(0_i32);
+        (&raw mut (*this).DelayTime).write(0_i32);
         (unsafe { TCountDownTimerClass::Set(this, set) });
     }
-    pub unsafe fn operator_assign_3(this: *mut Self, mut set: i64) -> *mut TCountDownTimerClass {
+    pub unsafe fn operator_assign_3(this: *mut Self, mut set: i32) -> *mut TCountDownTimerClass {
         (unsafe { TCountDownTimerClass::Set(this, set) });
         return &mut (*this);
     }
-    pub unsafe fn to_i64(this: *const Self) -> i64 {
+    pub unsafe fn to_i32(this: *const Self) -> i32 {
         return (unsafe { TCountDownTimerClass::Time(this) });
     }
-    pub unsafe fn Set(this: *mut Self, mut set: i64) {
+    pub unsafe fn Set(this: *mut Self, mut set: i32) {
         (*this).Started = (*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_4));
         (*this).DelayTime = set;
     }
     pub unsafe fn Clear(this: *mut Self) {
-        (*this).Started = (-1_i32 as i64);
-        (*this).DelayTime = 0_i64;
+        (*this).Started = -1_i32;
+        (*this).DelayTime = 0;
     }
-    pub unsafe fn Get_Start(this: *const Self) -> i64 {
+    pub unsafe fn Get_Start(this: *const Self) -> i32 {
         return ((*this).Started);
     }
-    pub unsafe fn Get_Delay(this: *const Self) -> i64 {
+    pub unsafe fn Get_Delay(this: *const Self) -> i32 {
         return ((*this).DelayTime);
     }
     pub unsafe fn Active(this: *const Self) -> bool {
-        return (((*this).Started) != (-1_i32 as i64));
+        return (((*this).Started) != (-1_i32));
     }
     pub unsafe fn Expired(this: *const Self) -> i32 {
-        return (((unsafe { TCountDownTimerClass::Time(this) }) == (0_i64)) as i32);
+        return (((unsafe { TCountDownTimerClass::Time(this) }) == (0)) as i32);
     }
-    pub unsafe fn Time(this: *const Self) -> i64 {
-        let mut remain: i64 = (((*this).DelayTime)
+    pub unsafe fn Time(this: *const Self) -> i32 {
+        let mut remain: i32 = (((*this).DelayTime)
             - ((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_4)) - ((*this).Started)));
-        if ((remain) < (0_i64)) {
-            remain = 0_i64;
+        if ((remain) < (0)) {
+            remain = 0;
         }
         return (remain);
     }
@@ -411,7 +415,7 @@ impl DestructibleUnsafe for TCountDownTimerClass {
 impl DefaultConstructibleUnsafe for TCountDownTimerClass {
     unsafe fn default_constructor(this: *mut Self) {
         unsafe {
-            TCountDownTimerClass::construct(this, 0_i64);
+            TCountDownTimerClass::construct(this, 0);
         }
     }
 }
@@ -693,14 +697,14 @@ pub struct TurretClass {
 }
 impl TurretClass {
     unsafe fn construct_1(this: *mut Self, mut classid: UnitType, mut house: HousesType) {
-        TCountDownTimerClass::construct(&raw mut (*this).Reload, 0_i64);
+        TCountDownTimerClass::construct(&raw mut (*this).Reload, 0);
         DefaultConstructibleUnsafe::default_constructor(&raw mut (*this).SecondaryFacing);
-        (unsafe { TCountDownTimerClass::operator_assign_3(&raw mut (*this).Reload, 0_i64) });
+        (unsafe { TCountDownTimerClass::operator_assign_3(&raw mut (*this).Reload, 0) });
     }
 }
 impl DefaultConstructibleUnsafe for TurretClass {
     unsafe fn default_constructor(this: *mut Self) {
-        TCountDownTimerClass::construct(&raw mut (*this).Reload, 0_i64);
+        TCountDownTimerClass::construct(&raw mut (*this).Reload, 0);
         DefaultConstructibleUnsafe::default_constructor(&raw mut (*this).SecondaryFacing);
     }
 }
@@ -806,13 +810,12 @@ impl TurretClass {
             if !(bullet).is_null() {
                 if (((unsafe { DriveClass::to_UnitType(&raw const (*this)) }) as i32)
                     == (UnitType_UNIT_MSAM as i32))
-                    && ((unsafe { TCountDownTimerClass::to_i64(&raw const (*this).Reload) })
-                        == (0_i64))
+                    && ((unsafe { TCountDownTimerClass::to_i32(&raw const (*this).Reload) }) == (0))
                 {
                     (unsafe {
                         TCountDownTimerClass::operator_assign_3(
                             &raw mut (*this).Reload,
-                            (((15) * (30)) as i64),
+                            ((15) * (30)),
                         )
                     });
                 }

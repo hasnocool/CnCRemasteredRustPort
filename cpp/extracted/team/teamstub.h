@@ -1,3 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // Closure REDALERT/TEAM.CPP needs. Measured (shipped defines):
 // 1431 own live lines; classes AbstractClass, AircraftClass, BuildingClass,
 // CellClass, FootClass, HouseClass, InfantryClass, MissionClass, ObjectClass,
@@ -47,9 +52,9 @@
 #define MAX_TEAMS 64
 #define WAYPT_COUNT 101
 #define CNC_TEAM_MAX 64
-typedef long TARGET;
+typedef cnc_long TARGET;
 #define TARGET_NONE ((TARGET)0)
-typedef unsigned long COORDINATE;
+typedef cnc_ulong COORDINATE;
 typedef signed short CELL;
 typedef int WAYPOINT;
 typedef enum RTTIType : unsigned char {
@@ -182,39 +187,39 @@ inline bool Is_Target_Cell(TARGET t) { return Target_Kind(t) == RTTI_CELL; }
 inline bool Is_Target_Object(TARGET t) { return t != TARGET_NONE && Target_Kind(t) != RTTI_CELL; }
 inline int Coord_X(COORDINATE c) { return (int)(c & 0xFFFF); }
 inline int Coord_Y(COORDINATE c) { return (int)((c >> 16) & 0xFFFF); }
-inline COORDINATE XY_Coord(int x, int y) { return (COORDINATE)(((unsigned long)(x & 0xFFFF)) | (((unsigned long)(y & 0xFFFF)) << 16)); }
+inline COORDINATE XY_Coord(int x, int y) { return (COORDINATE)(((cnc_ulong)(x & 0xFFFF)) | (((cnc_ulong)(y & 0xFFFF)) << 16)); }
 inline int Cell_X(CELL cell) { return ((int)cell & 0x7F); }
 inline int Cell_Y(CELL cell) { return (((int)cell >> 7) & 0x7F); }
 inline CELL XY_Cell(int x, int y) { return (CELL)((x & 0x7F) | ((y & 0x7F) << 7)); }
 inline COORDINATE Cell_Coord(CELL cell) { return XY_Coord(Cell_X(cell) * CELL_LEPTON_W + CELL_LEPTON_W / 2, Cell_Y(cell) * CELL_LEPTON_W + CELL_LEPTON_W / 2); }
 inline CELL Coord_Cell(COORDINATE coord) { return XY_Cell((Coord_X(coord) >> 8) & 0xFF, (Coord_Y(coord) >> 8) & 0xFF); }
 inline int Distance(COORDINATE a, COORDINATE b) { int dx = Coord_X(a) - Coord_X(b); int dy = Coord_Y(a) - Coord_Y(b); return (int)(sqrt((double)(dx * dx + dy * dy)) / 256.0); }
-extern long Frame;
+extern cnc_long Frame;
 extern bool GameActive;
 extern int ScenarioInit;
 struct NoInitClass { public: void operator()(void) const {} };
-struct CNCRec { int Kind; void *Obj; long A; long B; };
+struct CNCRec { int Kind; void *Obj; cnc_long A; cnc_long B; };
 extern CNCRec CNC_Rec[512];
 extern int CNC_RecN;
-inline void CNC_Record(int kind, void *obj, long a, long b) { if (CNC_RecN < 512) { CNC_Rec[CNC_RecN].Kind = kind; CNC_Rec[CNC_RecN].Obj = obj; CNC_Rec[CNC_RecN].A = a; CNC_Rec[CNC_RecN].B = b; CNC_RecN++; } }
+inline void CNC_Record(int kind, void *obj, cnc_long a, cnc_long b) { if (CNC_RecN < 512) { CNC_Rec[CNC_RecN].Kind = kind; CNC_Rec[CNC_RecN].Obj = obj; CNC_Rec[CNC_RecN].A = a; CNC_Rec[CNC_RecN].B = b; CNC_RecN++; } }
 extern bool CNC_MissionRecruitable[64];
 class FrameTimerClass {
 	public:
 		FrameTimerClass(void) {}
-		unsigned long operator()(void) const { return (unsigned long)Frame; }
-		operator unsigned long(void) const { return (unsigned long)Frame; }
+		cnc_ulong operator()(void) const { return (cnc_ulong)Frame; }
+		operator cnc_ulong(void) const { return (cnc_ulong)Frame; }
 };
 template<class T>
 class CDTimerClass {
 	public:
-		CDTimerClass(unsigned long set = 0) : DelayTime(set), Started((unsigned long)Frame), WasStarted(false) {}
+		CDTimerClass(cnc_ulong set = 0) : DelayTime(set), Started((cnc_ulong)Frame), WasStarted(false) {}
 		CDTimerClass(NoInitClass const &) : DelayTime(0), Started(0), WasStarted(false) {}
-		unsigned long Value(void) const { unsigned long remain = DelayTime; if (Started != 0xFFFFFFFFU) { unsigned long value = (unsigned long)Frame - Started; if (value < remain) return (remain - value); return 0; } return remain; }
-		operator unsigned long(void) const { return Value(); }
-		unsigned long operator()(void) const { return Value(); }
-		CDTimerClass & operator=(unsigned long set) { DelayTime = set; Started = (unsigned long)Frame; WasStarted = true; return (*this); }
-		unsigned long DelayTime;
-		unsigned long Started;
+		cnc_ulong Value(void) const { cnc_ulong remain = DelayTime; if (Started != 0xFFFFFFFFU) { cnc_ulong value = (cnc_ulong)Frame - Started; if (value < remain) return (remain - value); return 0; } return remain; }
+		operator cnc_ulong(void) const { return Value(); }
+		cnc_ulong operator()(void) const { return Value(); }
+		CDTimerClass & operator=(cnc_ulong set) { DelayTime = set; Started = (cnc_ulong)Frame; WasStarted = true; return (*this); }
+		cnc_ulong DelayTime;
+		cnc_ulong Started;
 		bool WasStarted;
 };
 template<class T>
@@ -379,7 +384,7 @@ class ObjectClass : public AbstractClass {
 		int Distance(COORDINATE coord) const;
 		int Distance(AbstractClass const * obj) const;
 		HousesType Owner(void) const { return OwnerHouse; }
-		bool Mark(MarkType mark) { CNC_Record(9, this, (long)mark, 0); return true; }
+		bool Mark(MarkType mark) { CNC_Record(9, this, (cnc_long)mark, 0); return true; }
 };
 class MissionClass : public ObjectClass {
 	public:
@@ -389,7 +394,7 @@ class MissionClass : public ObjectClass {
 		int Status;
 		MissionClass(RTTIType rtti, int id) : ObjectClass(rtti, id), Mission(MISSION_NONE), SuspendedMission(MISSION_NONE), MissionQueue(MISSION_NONE), Status(0) {}
 		MissionClass(NoInitClass const & x) : ObjectClass(x), Mission(MISSION_NONE), SuspendedMission(MISSION_NONE), MissionQueue(MISSION_NONE), Status(0) {}
-		void Assign_Mission(MissionType m) { Mission = m; CNC_Record(1, this, (long)m, 0); }
+		void Assign_Mission(MissionType m) { Mission = m; CNC_Record(1, this, (cnc_long)m, 0); }
 		void Commence(void) { CNC_Record(6, this, 0, 0); }
 		static bool Is_Recruitable_Mission(MissionType m) { if (m == MISSION_NONE) return true; if ((int)m < 0 || (int)m >= 64) return true; return CNC_MissionRecruitable[(int)m]; }
 };
@@ -404,7 +409,7 @@ class TechnoClass : public MissionClass {
 		TechnoClass(NoInitClass const & x) : MissionClass(x), House(0), TarCom(TARGET_NONE), SuspendedTarCom(TARGET_NONE), Ammo(0), TypePtr(0) {}
 		TechnoTypeClass const & Class_Of(void) const { return (*TypePtr); }
 		TechnoTypeClass const * Techno_Type_Class(void) const { return TypePtr; }
-		void Assign_Target(TARGET t) { TarCom = t; CNC_Record(2, this, (long)t, 0); }
+		void Assign_Target(TARGET t) { TarCom = t; CNC_Record(2, this, (cnc_long)t, 0); }
 		bool In_Range(COORDINATE coord, int which) const { (void)coord; (void)which; return false; }
 		bool In_Radio_Contact(void) const { return false; }
 		int Risk(void) const { return 0; }
@@ -440,9 +445,9 @@ class FootClass : public TechnoClass {
 		FootClass * Attached;
 		FootClass(RTTIType rtti, int id) : TechnoClass(rtti, id), NavCom(TARGET_NONE), SuspendedNavCom(TARGET_NONE), ArchiveTarget(TARGET_NONE), Team(0), Member(0), Trigger(0), IsInitiated(0), IsFormationMove(0), IsScanLimited(0), IsALoaner(0), FootPad(0), IronCurtainCountDown(0), MoebiusCountDown(0), Group(0), XFormOffset(0), YFormOffset(0), FormationSpeed(SPEED_NONE), FormationMaxSpeed(MPH_IMMOBILE), RiskVal(0), InRadio(false), WeaponEquipped(false), GreatestThreatVal(TARGET_NONE), CanEnterResult(MOVE_OK), SafetyCell(-1), AdjustDestCell(-1), HasAdjustDest(false), Attached(0) {}
 		FootClass(NoInitClass const & x) : TechnoClass(x), NavCom(TARGET_NONE), SuspendedNavCom(TARGET_NONE), ArchiveTarget(TARGET_NONE), Team(0), Member(0), Trigger(0), IsInitiated(0), IsFormationMove(0), IsScanLimited(0), IsALoaner(0), FootPad(0), IronCurtainCountDown(0), MoebiusCountDown(0), Group(0), XFormOffset(0), YFormOffset(0), FormationSpeed(SPEED_NONE), FormationMaxSpeed(MPH_IMMOBILE), RiskVal(0), InRadio(false), WeaponEquipped(false), GreatestThreatVal(TARGET_NONE), CanEnterResult(MOVE_OK), SafetyCell(-1), AdjustDestCell(-1), HasAdjustDest(false), Attached(0) {}
-		void Assign_Destination(TARGET t) { NavCom = t; CNC_Record(3, this, (long)t, 0); }
+		void Assign_Destination(TARGET t) { NavCom = t; CNC_Record(3, this, (cnc_long)t, 0); }
 		void Enter_Idle_Mode(void) { Mission = MISSION_GUARD; CNC_Record(4, this, 0, 0); }
-		void Attach_Trigger(CCPtr<TriggerClass> t) { Trigger = t; CNC_Record(5, this, (long)(void*)t.Ptr, 0); }
+		void Attach_Trigger(CCPtr<TriggerClass> t) { Trigger = t; CNC_Record(5, this, (cnc_long)(void*)t.Ptr, 0); }
 		bool Is_Something_Attached(void) const { return Attached != 0; }
 		FootClass * Attached_Object(void) const { return Attached; }
 		bool In_Radio_Contact(void) const { return InRadio; }
@@ -452,7 +457,7 @@ class FootClass : public TechnoClass {
 		MoveType Can_Enter_Cell(CELL cell) const { (void)cell; return CanEnterResult; }
 		CELL Safety_Point(CELL from, CELL near_cell, int a, int b) const { (void)from; (void)near_cell; (void)a; (void)b; return SafetyCell; }
 		CELL Adjust_Dest(CELL cell) const { return HasAdjustDest ? AdjustDestCell : cell; }
-		void Transmit_Message(RadioMessageType msg) { CNC_Record(8, this, (long)msg, 0); }
+		void Transmit_Message(RadioMessageType msg) { CNC_Record(8, this, (cnc_long)msg, 0); }
 };
 class InfantryClass : public FootClass {
 	public:
@@ -461,7 +466,7 @@ class InfantryClass : public FootClass {
 		InfantryClass(int id) : FootClass(RTTI_INFANTRY, id), Type(INFANTRY_NONE), Class(0) {}
 		bool operator == (InfantryType t) const { return Type == t; }
 		bool operator != (InfantryType t) const { return Type != t; }
-		void Do_Action(DoType action) { CNC_Record(7, this, (long)action, 0); }
+		void Do_Action(DoType action) { CNC_Record(7, this, (cnc_long)action, 0); }
 };
 class UnitClass : public FootClass {
 	public:
@@ -470,7 +475,7 @@ class UnitClass : public FootClass {
 		UnitClass(int id) : FootClass(RTTI_UNIT, id), Type(UNIT_NONE), Class(0) {}
 		bool operator == (UnitType t) const { return Type == t; }
 		bool operator != (UnitType t) const { return Type != t; }
-		void Teleport_To(CELL cell) { Coord = Cell_Coord(cell); CNC_Record(11, this, (long)cell, 0); }
+		void Teleport_To(CELL cell) { Coord = Cell_Coord(cell); CNC_Record(11, this, (cnc_long)cell, 0); }
 };
 class AircraftClass : public FootClass {
 	public:
@@ -524,7 +529,7 @@ class ScenarioClass {
 	public:
 		CELL Waypoint[256];
 		ScenarioClass(void) { for (int i = 0; i < 256; i++) Waypoint[i] = 0; }
-		void Set_Global_To(int v, bool on) { CNC_Record(10, this, (long)v, on ? 1 : 0); }
+		void Set_Global_To(int v, bool on) { CNC_Record(10, this, (cnc_long)v, on ? 1 : 0); }
 		bool Do_BW_Fade(void) { CNC_Record(12, this, 0, 0); return true; }
 };
 extern ScenarioClass Scen;

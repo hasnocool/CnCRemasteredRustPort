@@ -71,7 +71,7 @@ impl Default for PowerClass_PowerButtonClass {
             {
                 let mut __v: PowerClass_PowerButtonClass =
                     std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -80,8 +80,10 @@ impl Default for PowerClass_PowerButtonClass {
 #[repr(C)]
 #[derive(Copy, Clone)]
 pub struct PowerClass {
-    pub IsToRedraw: u32,
-    IsActive: u32,
+    /// Packed bitfields: IsToRedraw bits 0..1.
+    pub Bits_IsToRedraw: u32,
+    /// Packed bitfields: IsActive bits 0..1.
+    Bits_IsActive: u32,
     FlashTimer: u32,
     RecordedDrain: i32,
     RecordedPower: i32,
@@ -94,12 +96,35 @@ pub struct PowerClass {
     PowerDir: i16,
     DrainDir: i16,
 }
+impl PowerClass {
+    #[inline]
+    pub fn get_IsToRedraw(&self) -> u32 {
+        (((self.Bits_IsToRedraw >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsToRedraw(&mut self, value: u32) {
+        self.Bits_IsToRedraw = (self.Bits_IsToRedraw & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsActive(&self) -> u32 {
+        (((self.Bits_IsActive >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsActive(&mut self, value: u32) {
+        self.Bits_IsActive = (self.Bits_IsActive & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+}
+
 impl Default for PowerClass {
     fn default() -> Self {
         unsafe {
             {
                 let mut __v: PowerClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -117,7 +142,7 @@ unsafe impl<T> Sync for _modtable_7_SyncCell<T> {}
 unsafe impl<T> Send for _modtable_7_SyncCell<T> {}
 
 unsafe fn __static_init__modtable_7() -> _modtable_7_SyncCell<[i32; 13]> {
-    _modtable_7_SyncCell(unsafe { 
+    _modtable_7_SyncCell(unsafe {
     [0, -1_i32, 0, 1, 0, -1_i32, -2_i32, -1_i32, 0, 1, 2, 1, 0]
 
     })
@@ -152,7 +177,7 @@ unsafe impl<T> Sync for PowerShape_5_SyncCell<T> {}
 unsafe impl<T> Send for PowerShape_5_SyncCell<T> {}
 
 unsafe fn __static_init_PowerShape_5() -> PowerShape_5_SyncCell<*const c_void> {
-    PowerShape_5_SyncCell(unsafe {  std::ptr::null() 
+    PowerShape_5_SyncCell(unsafe {  std::ptr::null()
     })
 }
 
@@ -185,7 +210,7 @@ unsafe impl<T> Sync for PowerBarShape_6_SyncCell<T> {}
 unsafe impl<T> Send for PowerBarShape_6_SyncCell<T> {}
 
 unsafe fn __static_init_PowerBarShape_6() -> PowerBarShape_6_SyncCell<*const c_void> {
-    PowerBarShape_6_SyncCell(unsafe {  std::ptr::null() 
+    PowerBarShape_6_SyncCell(unsafe {  std::ptr::null()
     })
 }
 
@@ -286,12 +311,12 @@ unsafe fn One_Time(&mut self) {
             (unsafe { crate::mfcd_retrieve(c"POWERBAR.SHP".as_ptr()) });
     }
 unsafe fn Draw_It(&mut self, complete: bool) {
-        if (complete) || (self.IsToRedraw != 0) {
+        if (complete) || (self.get_IsToRedraw() != 0) {
             if (unsafe {
                 crate::rec_lock(crate::LOCK_SUCCEEDS)
             }) {
                 if (crate::MAP.IsSidebarActive != 0) {
-                    self.IsToRedraw = (false as u32);
+                    self.set_IsToRedraw( (false as u32));
                     let mut flags: u16 = 0_u16;
                     let mut remap: *const c_void = std::ptr::null();
                     if ((self.FlashTimer) > (1_u32))
@@ -453,7 +478,7 @@ unsafe fn AI(&mut self, input: *mut i32, x: i32, y: i32) {
                 }
             }
             if (self.DrainBounce != 0) && ((self.DrainHeight) == (self.DesiredDrainHeight)) {
-                self.IsToRedraw = (true as u32);
+                self.set_IsToRedraw( (true as u32));
                 (unsafe { crate::rec_redraw(0) });
                 self.DrainBounce.postfix_dec();
             } else {
@@ -462,7 +487,7 @@ unsafe fn AI(&mut self, input: *mut i32, x: i32, y: i32) {
                 }
             }
             if (self.PowerBounce != 0) && ((self.PowerHeight) == (self.DesiredPowerHeight)) {
-                self.IsToRedraw = (true as u32);
+                self.set_IsToRedraw( (true as u32));
                 (unsafe { crate::rec_redraw(0) });
                 self.PowerBounce.postfix_dec();
             } else {
@@ -471,11 +496,11 @@ unsafe fn AI(&mut self, input: *mut i32, x: i32, y: i32) {
                 }
             }
             if ((olddrain) != (self.DrainHeight)) || ((oldpower) != (self.PowerHeight)) {
-                self.IsToRedraw = (true as u32);
+                self.set_IsToRedraw( (true as u32));
                 (unsafe { crate::rec_redraw(0) });
             }
             if ((self.FlashTimer) > (0_u32)) {
-                self.IsToRedraw = (true as u32);
+                self.set_IsToRedraw( (true as u32));
                 (unsafe { crate::rec_redraw(0) });
             }
         }
@@ -483,7 +508,7 @@ unsafe fn AI(&mut self, input: *mut i32, x: i32, y: i32) {
     }
 unsafe fn Refresh_Cells(&mut self, cell: i16, list: *const i16) {
         if (((*list) as i32) == (32766)) {
-            self.IsToRedraw = (true as u32);
+            self.set_IsToRedraw( (true as u32));
             (unsafe { crate::rec_redraw(0) });
         }
         (unsafe { crate::rec_base(5, 0, 0, 0, (cell as i32)) });
@@ -521,7 +546,7 @@ unsafe fn Power_Height(this: *mut Self, mut value: i32) -> i32 {
     }
 pub unsafe fn Flash_Power(this: *mut Self) {
         (*this).FlashTimer = 15_u32;
-        (*this).IsToRedraw = (true as u32);
+        (*this).set_IsToRedraw( (true as u32));
         (unsafe { crate::rec_redraw(0) });
     }
 }

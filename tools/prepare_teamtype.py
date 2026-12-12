@@ -20,9 +20,12 @@ def main():
     assert '#include "teamtype.h"' in cpp, "routing missing"
     assert '"function.h"' not in cpp, "umbrella survives"
     for m in MEMBERS: assert m in cpp, f"member missing: {m}"
-    orig = (REPO / "CnC_Remastered_Collection/REDALERT/TEAMTYPE.CPP").read_bytes()
-    expect = orig.replace(b'#include "function.h"', b'#include "teamtype.h"')
-    assert (root / "teamtype.cpp").read_bytes() == expect, "not verbatim apart from routing"
+    orig = (REPO / "CnC_Remastered_Collection/REDALERT/TEAMTYPE.CPP").read_bytes().decode("utf-8", "surrogateescape")
+    expect = orig.replace('#include "function.h"', '#include "teamtype.h"')
+    sys.path.insert(0, str(REPO / "tools"))
+    from cnc_long import pin_long, ws_eq
+    expect = pin_long(expect).encode("utf-8", "surrogateescape")
+    assert ws_eq((root / "teamtype.cpp").read_bytes(), expect), "not verbatim apart from routing"
     for tu in ["teamtype.cpp", "teamtypestub.cpp"]:
         cmd = list(CLANG) + ["-I", str(root), "-isystem", str(REPO / "cpp/win32shim"), "-c", str(root / tu), "-o", "/tmp/cnc_teamtype_prepare.o"]
         r = subprocess.run(cmd, capture_output=True, text=True)

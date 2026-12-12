@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // Stub closure for REDALERT/MAPEDTM.CPP (cnc_mapedtm): the reached
 // slice of the team-dialog machinery -- TeamTypeClass/TeamTypes
 // with scripted Edit results, the TListClass<CCPtr<TeamTypeClass>>
@@ -133,7 +136,7 @@ class TeamTypeClass {
 		static void *operator new(size_t size) throw();
 		static void operator delete(void *ptr);
 		bool Edit(void);
-		long As_Target(void);
+		cnc_long As_Target(void);
 };
 
 template<class T>
@@ -232,7 +235,7 @@ extern KeyboardClass *Keyboard;
 extern int WindowList[16][4];
 extern int WinW;
 extern int WinH;
-extern long TickCount;
+extern cnc_long TickCount;
 
 int Get_Mouse_X(void);
 int Get_Mouse_Y(void);
@@ -248,7 +251,7 @@ void Hide_Mouse(void);
 void Show_Mouse(void);
 void Call_Back(void);
 void Flag_To_Redraw(bool redraw);
-void Detach_This_From_All(long target, bool all);
+void Detach_This_From_All(cnc_long target, bool all);
 
 class WWMessageBoxClass {
 	public:
@@ -326,7 +329,7 @@ struct MapedtmStubRecord {
 	int LastChangeWindow;
 	int FillRectCalls;
 	int LastFillX1, LastFillY1, LastFillX2, LastFillY2, LastFillColor;
-	long TickValue;
+	cnc_long TickValue;
 };
 
 #ifdef __cplusplus
@@ -338,7 +341,7 @@ void CNC_MAPEDTM_Edit_Set(int result);
 void CNC_MAPEDTM_NewFails_Set(int value);
 void CNC_MAPEDTM_Input_Set(int index, int keynum);
 void CNC_MAPEDTM_Input_Clear(void);
-void CNC_MAPEDTM_Tick_Set(long value);
+void CNC_MAPEDTM_Tick_Set(cnc_long value);
 void CNC_MAPEDTM_Mouse_Set(int x, int y);
 void CNC_MAPEDTM_Win_Set(int w, int h);
 void CNC_MAPEDTM_Team_Set(int idx, int field, long long value);

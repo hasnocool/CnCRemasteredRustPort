@@ -6,6 +6,18 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub type FacingType = libc::c_char;
 pub const FacingType_FACING_NONE: FacingType = -1;
 pub const FacingType_FACING_N: FacingType = 0;
@@ -240,16 +252,16 @@ pub unsafe fn Distance_11(mut coord1: i16, mut coord2: i16) -> i32 {
     }
     return ((diff2) + ((diff1) >> (1)));
 }
-pub unsafe fn Add_CRC_12(mut crc: *mut u64, mut val: u64) {
+pub unsafe fn Add_CRC_12(mut crc: *mut u32, mut val: u32) {
     let mut hibit: i32 = 0_i32;
-    if (((*crc) & (2147483648_u64)) != 0) {
+    if ((((*crc) as u64) & (2147483648_u64)) != 0) {
         hibit = 1;
     } else {
         hibit = 0;
     }
     (*crc) <<= 1;
     (*crc) = (*crc).wrapping_add(val);
-    (*crc) = (*crc).wrapping_add((hibit as u64));
+    (*crc) = (*crc).wrapping_add((hibit as u32));
 }
 pub unsafe fn Cardinal_To_Fixed_13(mut base: u32, mut cardinal: u32) -> u32 {
     if (base != 0) {
@@ -258,11 +270,12 @@ pub unsafe fn Cardinal_To_Fixed_13(mut base: u32, mut cardinal: u32) -> u32 {
     return ((65535) as u32);
 }
 pub unsafe fn Fixed_To_Cardinal_14(mut base: u32, mut fixed: u32) -> u32 {
-    let mut temp: u64 = (((base).wrapping_mul(fixed)) as u64).wrapping_add((128_u64 as u64));
-    if ((((temp) >> (24)) & (255_u64)) != (0_u64)) {
+    let mut temp: u32 =
+        ((((((base).wrapping_mul(fixed)) as u32) as u64).wrapping_add((128_u64 as u64))) as u32);
+    if ((((temp) >> (24)) & (255_u32)) != (0_u32)) {
         return ((65535) as u32);
     }
-    return ((((temp) >> (8)) & (65535_u64)) as u32);
+    return ((((temp) >> (8)) & (65535_u32)) as u32);
 }
 pub unsafe fn MPlayerID_To_ColorIndex_15(mut id: u16) -> PlayerColorType {
     return (((id as i32) >> (4)) as PlayerColorType);
@@ -272,7 +285,7 @@ pub unsafe fn MPlayerID_To_HousesType_16(mut id: u16) -> HousesType {
 }
 pub unsafe fn Add_Long_To_Pointer_17(
     mut ptr: *mut ::libc::c_void,
-    mut off: i64,
+    mut off: i32,
 ) -> *mut libc::c_char {
     return ((ptr as *mut libc::c_char).offset((off) as isize));
 }
@@ -1475,7 +1488,7 @@ impl MapClass {
     pub unsafe fn Read_Binary(
         this: *mut Self,
         mut root: *mut libc::c_char,
-        mut crc: *mut u64,
+        mut crc: *mut u32,
     ) -> bool {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut CNC_Ini_MapReadBinaryCalls_50))
             .postfix_inc();
@@ -1484,7 +1497,7 @@ impl MapClass {
     pub unsafe fn Read_Binary_File(
         this: *mut Self,
         mut name: *mut libc::c_char,
-        mut crc: *mut u64,
+        mut crc: *mut u32,
     ) -> bool {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut CNC_Ini_MapReadBinaryFileCalls_51))
             .postfix_inc();
@@ -2001,12 +2014,12 @@ pub unsafe fn Read_Scenario_Ini_141(mut root: *mut libc::c_char, mut fresh: bool
             CCFileClass::Read(
                 &raw mut file,
                 (buffer as *mut ::libc::c_void),
-                (((*std::cell::LazyCell::force_mut(&mut *&raw mut _ShapeBufferSize_89))
-                    .wrapping_sub(1_u64)) as u32),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut _ShapeBufferSize_89))
+                    .wrapping_sub(1_u32),
             )
         });
     }
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut ScenarioCRC_92)) = 0_u64;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut ScenarioCRC_92)) = 0_u32;
     len = ((libc::strlen((buffer).cast_const())) as i32);
     {
         let mut i: i32 = 0;
@@ -2016,8 +2029,8 @@ pub unsafe fn Read_Scenario_Ini_141(mut root: *mut libc::c_char, mut fresh: bool
                 (unsafe {
                     Add_CRC_12(
                         (&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut ScenarioCRC_92))
-                            as *mut u64),
-                        (val as u64),
+                            as *mut u32),
+                        (val as u32),
                     )
                 });
             }
@@ -2310,7 +2323,7 @@ pub unsafe fn Read_Scenario_Ini_141(mut root: *mut libc::c_char, mut fresh: bool
                 &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Map_131)),
                 root,
                 (&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut ScenarioCRC_92))
-                    as *mut u64),
+                    as *mut u32),
             )
         }) {
             (unsafe { TemplateClass::Read_INI(buffer) });
@@ -2405,7 +2418,7 @@ pub unsafe fn Read_Scenario_Ini_141(mut root: *mut libc::c_char, mut fresh: bool
                     }),
                     ((*std::cell::LazyCell::force_mut(&mut *&raw mut _ShapeBuffer_88))
                         as *mut ::libc::c_void),
-                    ((*std::cell::LazyCell::force_mut(&mut *&raw mut _ShapeBufferSize_89)) as u32),
+                    (*std::cell::LazyCell::force_mut(&mut *&raw mut _ShapeBufferSize_89)),
                 )
             })
         };
@@ -2413,9 +2426,9 @@ pub unsafe fn Read_Scenario_Ini_141(mut root: *mut libc::c_char, mut fresh: bool
             let _ptr: *mut ::libc::c_void =
                 ((*std::cell::LazyCell::force_mut(&mut *&raw mut _ShapeBuffer_88))
                     as *mut ::libc::c_void);
-            let _off: i64 = ((libc::strlen(
+            let _off: i32 = ((libc::strlen(
                 (*std::cell::LazyCell::force_mut(&mut *&raw mut _ShapeBuffer_88)).cast_const(),
-            )) as i64);
+            )) as i32);
             Add_Long_To_Pointer_17(_ptr, _off)
         });
         let mut work: *mut libc::c_char =
@@ -2710,12 +2723,12 @@ pub unsafe fn Read_Scenario_Ini_File_144(
             CCFileClass::Read(
                 &raw mut file,
                 (buffer as *mut ::libc::c_void),
-                (((*std::cell::LazyCell::force_mut(&mut *&raw mut _ShapeBufferSize_89))
-                    .wrapping_sub(1_u64)) as u32),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut _ShapeBufferSize_89))
+                    .wrapping_sub(1_u32),
             )
         });
     }
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut ScenarioCRC_92)) = 0_u64;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut ScenarioCRC_92)) = 0_u32;
     len = ((libc::strlen((buffer).cast_const())) as i32);
     {
         let mut i: i32 = 0;
@@ -2725,8 +2738,8 @@ pub unsafe fn Read_Scenario_Ini_File_144(
                 (unsafe {
                     Add_CRC_12(
                         (&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut ScenarioCRC_92))
-                            as *mut u64),
-                        (val as u64),
+                            as *mut u32),
+                        (val as u32),
                     )
                 });
             }
@@ -2988,7 +3001,7 @@ pub unsafe fn Read_Scenario_Ini_File_144(
                 &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Map_131)),
                 bin_file_name,
                 (&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut ScenarioCRC_92))
-                    as *mut u64),
+                    as *mut u32),
             )
         }) {
             (unsafe { TemplateClass::Read_INI(buffer) });
@@ -3083,7 +3096,7 @@ pub unsafe fn Read_Scenario_Ini_File_144(
                     }),
                     ((*std::cell::LazyCell::force_mut(&mut *&raw mut _ShapeBuffer_88))
                         as *mut ::libc::c_void),
-                    ((*std::cell::LazyCell::force_mut(&mut *&raw mut _ShapeBufferSize_89)) as u32),
+                    (*std::cell::LazyCell::force_mut(&mut *&raw mut _ShapeBufferSize_89)),
                 )
             })
         };
@@ -3091,9 +3104,9 @@ pub unsafe fn Read_Scenario_Ini_File_144(
             let _ptr: *mut ::libc::c_void =
                 ((*std::cell::LazyCell::force_mut(&mut *&raw mut _ShapeBuffer_88))
                     as *mut ::libc::c_void);
-            let _off: i64 = ((libc::strlen(
+            let _off: i32 = ((libc::strlen(
                 (*std::cell::LazyCell::force_mut(&mut *&raw mut _ShapeBuffer_88)).cast_const(),
-            )) as i64);
+            )) as i32);
             Add_Long_To_Pointer_17(_ptr, _off)
         });
         let mut work: *mut libc::c_char =
@@ -3271,12 +3284,12 @@ pub unsafe fn Read_Movies_From_Scenario_Ini_145(
             CCFileClass::Read(
                 &raw mut file,
                 (buffer as *mut ::libc::c_void),
-                (((*std::cell::LazyCell::force_mut(&mut *&raw mut _ShapeBufferSize_89))
-                    .wrapping_sub(1_u64)) as u32),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut _ShapeBufferSize_89))
+                    .wrapping_sub(1_u32),
             )
         });
     }
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut ScenarioCRC_92)) = 0_u64;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut ScenarioCRC_92)) = 0_u32;
     len = ((libc::strlen((buffer).cast_const())) as i32);
     {
         let mut i: i32 = 0;
@@ -3286,8 +3299,8 @@ pub unsafe fn Read_Movies_From_Scenario_Ini_145(
                 (unsafe {
                     Add_CRC_12(
                         (&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut ScenarioCRC_92))
-                            as *mut u64),
-                        (val as u64),
+                            as *mut u32),
+                        (val as u32),
                     )
                 });
             }
@@ -3464,8 +3477,8 @@ pub unsafe fn Write_Scenario_Ini_146(mut root: *mut libc::c_char) {
             CCFileClass::Read(
                 &raw mut file,
                 (buffer as *mut ::libc::c_void),
-                (((*std::cell::LazyCell::force_mut(&mut *&raw mut _ShapeBufferSize_89))
-                    .wrapping_sub(1_u64)) as u32),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut _ShapeBufferSize_89))
+                    .wrapping_sub(1_u32),
             )
         });
     } else {
@@ -3656,8 +3669,8 @@ pub unsafe fn Write_Scenario_Ini_146(mut root: *mut libc::c_char) {
             CCFileClass::Read(
                 &raw mut file,
                 (buffer as *mut ::libc::c_void),
-                (((*std::cell::LazyCell::force_mut(&mut *&raw mut _ShapeBufferSize_89))
-                    .wrapping_sub(1_u64)) as u32),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut _ShapeBufferSize_89))
+                    .wrapping_sub(1_u32),
             )
         });
     } else {

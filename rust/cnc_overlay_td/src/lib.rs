@@ -364,7 +364,7 @@ pub unsafe extern "C" fn cnc_overlay_write_ini(buffer: *mut c_char) {
 /// # Safety
 /// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
 pub unsafe extern "C" fn cnc_overlay_shape_buffer_size() -> i64 {
-    *generated::overlay_shape_buffer_size_mut()
+    *generated::overlay_shape_buffer_size_mut() as i64
 }
 
 #[no_mangle]

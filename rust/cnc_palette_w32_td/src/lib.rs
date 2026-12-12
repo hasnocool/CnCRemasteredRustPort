@@ -90,14 +90,14 @@ pub fn recorder_rec_count() -> i32 {
 }
 pub fn recorder_set_tick(v: i64) {
     unsafe {
-        generated::CNC_PALETTE_W32_TD_SetTick(v);
+        generated::CNC_PALETTE_W32_TD_SetTick(v as i32);
     }
 }
 pub fn recorder_tick() -> i64 {
-    unsafe { generated::CNC_PALETTE_W32_TD_Tick() }
+    unsafe { generated::CNC_PALETTE_W32_TD_Tick() as i64 }
 }
 pub fn recorder_time_calls() -> i64 {
-    unsafe { generated::CNC_PALETTE_W32_TD_TimeCalls() }
+    unsafe { generated::CNC_PALETTE_W32_TD_TimeCalls() as i64 }
 }
 
 fn fn_to_void<T>(f: Option<T>) -> *mut c_void {

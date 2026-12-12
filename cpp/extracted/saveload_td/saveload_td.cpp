@@ -1,16 +1,19 @@
+#include <stdint.h>
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 /* $Header:   F:\projects\c&c\vcs\code\saveload.cpv   2.18   16 Oct 1995 16:48:44   JOE_BOSTIC  $ */
@@ -49,7 +52,7 @@
 extern bool DLLSave(FileClass &file);
 extern bool DLLLoad(FileClass &file);
 
-		
+
 /*
 ********************************** Defines **********************************
 */
@@ -146,7 +149,7 @@ bool Save_Game(const char *file_name, const char *descr)
 {
 	RawFileClass file;
 	int i;
-	unsigned long version;
+	cnc_ulong version;
 	unsigned scenario;
 	HousesType house;
 	char descr_buf[DESCRIP_MAX];
@@ -347,12 +350,12 @@ bool Save_Game(const char *file_name, const char *descr)
 bool Load_Game(int id)
 {
 	char name[_MAX_FNAME+_MAX_EXT];
-	
+
 	/*
 	**	Generate the filename to load
 	*/
 	sprintf(name, "SAVEGAME.%03d", id);
-	
+
 	return Load_Game(name);
 }
 
@@ -363,7 +366,7 @@ bool Load_Game(const char *file_name)
 {
 	RawFileClass file;
 	int i;
-	unsigned long version;
+	cnc_ulong version;
 	unsigned scenario;
 	HousesType house;
 	char descr_buf[DESCRIP_MAX];
@@ -950,7 +953,7 @@ void Decode_All_Pointers(void)
 			break;
 	}
 	Check_Ptr(PlayerPtr,__FILE__,__LINE__);
-	
+
 	if (PlayerPtr->ActLike == HOUSE_JP) {
 		ScenPlayer = SCEN_PLAYER_JP;
 	}
@@ -962,7 +965,7 @@ void Decode_All_Pointers(void)
 	for (i = 0; i < SelectedObjectsType::COUNT; i++) {
 		DynamicVectorClass<ObjectClass *>& selection = CurrentObject.Raw(i);
 		for (j = 0; j < selection.Count(); j++) {
-			unsigned long target_as_object_ptr = reinterpret_cast<unsigned long>(selection[j]);
+			cnc_ulong target_as_object_ptr = reinterpret_cast<cnc_ulong>(selection[j]);
 			TARGET target = (TARGET)target_as_object_ptr;
 			selection[j] = As_Object(target);
 			Check_Ptr(selection[j],__FILE__,__LINE__);
@@ -1011,14 +1014,14 @@ bool Read_Object(void *ptr, int class_size, FileClass & file, bool has_vtable)
 	if (file.Read(&size,sizeof(size)) != sizeof(size)) {
 		return(false);
 	}
-	
+
 	/*
 	**	Error if incorrect size.
 	*/
 	if (size != class_size) {
 		return false;
 	}
-	
+
 	int vtable_adjust = has_vtable ? 4 : 0;
 	unsigned char *object_ptr = static_cast<unsigned char *>(ptr);
 
@@ -1038,9 +1041,9 @@ bool Read_Object(void *ptr, int class_size, FileClass & file, bool has_vtable)
 	}
 
 	return true;
-}	
-		
-		
+}
+
+
 #if (0)
 /***********************************************************************************************
  * Write_Object -- writes an object to a file                                                  *
@@ -1073,7 +1076,7 @@ bool Write_Object(void *ptr, int class_size, FileClass & file)
 	*/
 	class TestClass {
 		virtual void Test(void) = 0;
-	};	
+	};
 
 	if (sizeof(TestClass) != 4) {
 		/*
@@ -1081,7 +1084,7 @@ bool Write_Object(void *ptr, int class_size, FileClass & file)
 		*/
 		*((int*)0) = 0;
 	}
-	
+
 	/*
 	**	Save size of this chunk.
 	*/
@@ -1101,10 +1104,10 @@ bool Write_Object(void *ptr, int class_size, FileClass & file)
 
 
 #endif
-		
-		
+
+
 #if (0)		//ST - 9/10/2019 12:43PM
-		  
+
 /***********************************************************************************************
  * Read_Object -- reads an object from disk                                                    *
  *                                                                                             *
@@ -1269,7 +1272,7 @@ bool Get_Savefile_Info(int id, char *buf, unsigned *scenp, HousesType *housep)
 {
 	RawFileClass file;
 	char name[_MAX_FNAME+_MAX_EXT];
-	unsigned long version;
+	cnc_ulong version;
 	char descr_buf[DESCRIP_MAX];
 
 	/*

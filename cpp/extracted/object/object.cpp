@@ -1,16 +1,19 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 /* $Header: /CounterStrike/OBJECT.CPP 1     3/03/97 10:25a Joe_bostic $ */
@@ -1134,17 +1137,17 @@ void ObjectClass::Unselect(void)
 	assert(this != 0);
 	assert(IsActive);
 
-	//if (IsSelected) { 
+	//if (IsSelected) {
 	// Updated to function for multiplayer - 6/26/2019 JAS
 	if (Is_Selected_By_Player()) {
-		
+
 		if (In_Which_Layer() == LAYER_GROUND) Mark(MARK_OVERLAP_UP);
-		
+
 		IsSelected = false;
-		
+
 		// Updated to function for multiplayer - 6/26/2019 JAS
 		Set_Unselected_By_Player();
-		
+
 		if (In_Which_Layer() == LAYER_GROUND) Mark(MARK_OVERLAP_DOWN);
 	}
 }
@@ -1293,9 +1296,9 @@ bool ObjectClass::Select(bool allow_mixed)
 	//IsSelected = true;
 	// Updated to function for multiplayer - 6/26/2019 JAS
 	Set_Selected_By_Player();
-	
+
 	if (In_Which_Layer() == LAYER_GROUND) Mark(MARK_OVERLAP_DOWN);
-	
+
 	return(true);
 }
 
@@ -1632,7 +1635,7 @@ void ObjectClass::Detach_All(bool all)
  * HISTORY:                                                                                    *
  *   09/24/1994 JLB : Created.                                                                 *
  *=============================================================================================*/
-RadioMessageType ObjectClass::Receive_Message(RadioClass *, RadioMessageType message, long & )
+RadioMessageType ObjectClass::Receive_Message(RadioClass *, RadioMessageType message, cnc_long & )
 {
 	assert(this != 0);
 	assert(IsActive);
@@ -1802,7 +1805,7 @@ ResultType ObjectClass::Take_Damage(int & damage, int distance, WarheadType warh
 		*/
 		//if (result != RESULT_NONE && IsSelected) {
 		// Updated to function for multiplayer - 6/26/2019 JAS
-		if (result != RESULT_NONE && Is_Selected_By_Player()) {			
+		if (result != RESULT_NONE && Is_Selected_By_Player()) {
 			Mark(MARK_CHANGE);
 		}
 	}

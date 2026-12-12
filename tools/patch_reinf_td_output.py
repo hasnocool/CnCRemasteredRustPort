@@ -139,8 +139,8 @@ impl AircraftClass {
     pub unsafe fn Greatest_Threat(this: *mut Self, threat: i32) -> u32 {
         crate::rec_greatest_threat(threat)
     }
-    pub unsafe fn Set_Reinforcement_Delay(this: *mut Self, delay: i64) {
-        crate::rec_set_reinforcement_delay(delay)
+    pub unsafe fn Set_Reinforcement_Delay(this: *mut Self, delay: i32) {
+        crate::rec_set_reinforcement_delay(delay as i64)
     }
 }
 impl BuildingClass {
@@ -243,7 +243,7 @@ def main():
     # TeamTypeClass construction in Create_Special.
     old_new = """        let mut team: *mut TeamTypeClass = {
             let mut __p: *mut TeamTypeClass = Box::leak(Box::new(std::mem::zeroed()));
-            
+
             __p
         };"""
     if old_new not in text:

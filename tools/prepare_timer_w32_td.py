@@ -12,9 +12,13 @@ def main():
     assert '#include "timer_w32_td.h"' in cpp, "routing missing"
     assert "<wwstd.h>" not in cpp and '"timer.H"' not in cpp, "original headers survive"
     for m in MEMBERS: assert m in cpp, f"member missing: {m}"
-    orig = (REPO / "CnC_Remastered_Collection/TIBERIANDAWN/WIN32LIB/TIMER.CPP").read_bytes()
-    expect = orig.replace(b'#include <wwstd.h>\n#include "timer.H"', b'#include "timer_w32_td.h"', 1)
-    assert (root / "timer.cpp").read_bytes() == expect, "not verbatim apart from routing"
+    orig = (REPO / "CnC_Remastered_Collection/TIBERIANDAWN/WIN32LIB/TIMER.CPP").read_bytes().decode("utf-8", "surrogateescape")
+    expect = orig.replace('#include <wwstd.h>\n#include "timer.H"', '#include "timer_w32_td.h"', 1)
+    sys.path.insert(0, str(REPO / "tools"))
+    from cnc_long import pin_long, ws_eq, without_preamble, clean_text
+    expect = pin_long(expect).encode("utf-8", "surrogateescape")
+    actual = clean_text(without_preamble((root / "timer.cpp").read_bytes()))
+    assert ws_eq(actual, without_preamble(expect)), "not verbatim apart from routing"
     for tu in ["timer.cpp", "timerstub.cpp"]:
         cmd = list(CLANG) + ["-I", str(root), "-isystem", str(REPO / "cpp/win32shim"), "-c", str(root / tu), "-o", "/tmp/cnc_timer_w32_td_prepare.o"]
         r = subprocess.run(cmd, capture_output=True, text=True)

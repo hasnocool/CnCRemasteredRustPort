@@ -1,53 +1,61 @@
 use std::ffi::{c_char, c_void};
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub type BaseTimerEnum = u32;
 pub const BaseTimerEnum_BT_SYSTEM: BaseTimerEnum = 0;
 pub const BaseTimerEnum_BT_USER: BaseTimerEnum = 1;
 #[repr(C)]
 #[derive(Clone)]
 pub struct TimerClass {
-    Started: i64,
-    Accumulated: i64,
+    Started: i32,
+    Accumulated: i32,
     TickType: BaseTimerEnum,
 }
 impl TimerClass {
 pub unsafe fn construct(this: *mut Self, mut timer: BaseTimerEnum, mut on: i32) {
-        (&raw mut (*this).Started).write(0_i64);
-        (&raw mut (*this).Accumulated).write(0_i64);
+        (&raw mut (*this).Started).write(0_i32);
+        (&raw mut (*this).Accumulated).write(0_i32);
         (&raw mut (*this).TickType).write(0_u32);
-        (*this).Accumulated = 0_i64;
-        (*this).Started = 0_i64;
+        (*this).Accumulated = 0;
+        (*this).Started = 0;
         (*this).TickType = timer;
         if (on != 0) {
             (unsafe { TimerClass::Start(this) });
         }
     }
-pub unsafe fn Reset(this: *mut Self, mut start: i32) -> i64 {
-        return (unsafe { TimerClass::Set(this, 0_i64, start) });
+pub unsafe fn Reset(this: *mut Self, mut start: i32) -> i32 {
+        return (unsafe { TimerClass::Set(this, 0, start) });
     }
-unsafe fn Get_Ticks(this: *mut Self) -> i64 {
+unsafe fn Get_Ticks(this: *mut Self) -> i32 {
         return ((*StubTick_2_get_mut()).postfix_inc());
     }
-pub unsafe fn Time(this: *mut Self) -> i64 {
+pub unsafe fn Time(this: *mut Self) -> i32 {
         if ((*this).Started != 0) {
-            let mut ticks: i64 = (unsafe { TimerClass::Get_Ticks(this) });
-            (*this).Accumulated += ((ticks) - (((*this).Started) - (1_i64)));
-            (*this).Started = ((ticks) + (1_i64));
+            let mut ticks: i32 = (unsafe { TimerClass::Get_Ticks(this) });
+            (*this).Accumulated += ((ticks) - (((*this).Started) - (1)));
+            (*this).Started = ((ticks) + (1));
         }
         return ((*this).Accumulated);
     }
-pub unsafe fn Stop(this: *mut Self) -> i64 {
-        let mut time: i64 = (unsafe { TimerClass::Time(this) });
-        (*this).Started = 0_i64;
+pub unsafe fn Stop(this: *mut Self) -> i32 {
+        let mut time: i32 = (unsafe { TimerClass::Time(this) });
+        (*this).Started = 0;
         return (time);
     }
-pub unsafe fn Start(this: *mut Self) -> i64 {
+pub unsafe fn Start(this: *mut Self) -> i32 {
         if !((*this).Started != 0) {
-            (*this).Started = ((unsafe { TimerClass::Get_Ticks(this) }) + (1_i64));
+            (*this).Started = ((unsafe { TimerClass::Get_Ticks(this) }) + (1));
         }
         return (unsafe { TimerClass::Time(this) });
     }
-pub unsafe fn Set(this: *mut Self, mut value: i64, mut start: i32) -> i64 {
-        (*this).Started = 0_i64;
+pub unsafe fn Set(this: *mut Self, mut value: i32, mut start: i32) -> i32 {
+        (*this).Started = 0;
         (*this).Accumulated = value;
         if (start != 0) {
             return (unsafe { TimerClass::Start(this) });
@@ -66,17 +74,17 @@ impl<T> std::ops::Deref for StubTick_2_SyncCell<T> {
 unsafe impl<T> Sync for StubTick_2_SyncCell<T> {}
 unsafe impl<T> Send for StubTick_2_SyncCell<T> {}
 
-unsafe fn __static_init_StubTick_2() -> StubTick_2_SyncCell<i64> {
-    StubTick_2_SyncCell(unsafe {  1000_i64 
+unsafe fn __static_init_StubTick_2() -> StubTick_2_SyncCell<i32> {
+    StubTick_2_SyncCell(unsafe {  1000
     })
 }
 
 /// The static, initialised exactly once.
-pub static StubTick_2: std::sync::OnceLock<StubTick_2_SyncCell<i64>> = std::sync::OnceLock::new();
+pub static StubTick_2: std::sync::OnceLock<StubTick_2_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn StubTick_2_get() -> &'static i64 {
+pub unsafe fn StubTick_2_get() -> &'static i32 {
     &StubTick_2.get_or_init(|| unsafe { __static_init_StubTick_2() }).0
 }
 
@@ -84,9 +92,9 @@ pub unsafe fn StubTick_2_get() -> &'static i64 {
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn StubTick_2_get_mut() -> &'static mut i64 {
+pub unsafe fn StubTick_2_get_mut() -> &'static mut i32 {
     let cell = StubTick_2.get_or_init(|| unsafe { __static_init_StubTick_2() });
-    &mut (*(cell as *const StubTick_2_SyncCell<i64> as *mut StubTick_2_SyncCell<i64>)).0
+    &mut (*(cell as *const StubTick_2_SyncCell<i32> as *mut StubTick_2_SyncCell<i32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
@@ -100,7 +108,7 @@ unsafe impl<T> Sync for SetPaletteCount_3_SyncCell<T> {}
 unsafe impl<T> Send for SetPaletteCount_3_SyncCell<T> {}
 
 unsafe fn __static_init_SetPaletteCount_3() -> SetPaletteCount_3_SyncCell<i32> {
-    SetPaletteCount_3_SyncCell(unsafe {  0 
+    SetPaletteCount_3_SyncCell(unsafe {  0
     })
 }
 
@@ -133,7 +141,7 @@ unsafe impl<T> Sync for LastPalettePtr_4_SyncCell<T> {}
 unsafe impl<T> Send for LastPalettePtr_4_SyncCell<T> {}
 
 unsafe fn __static_init_LastPalettePtr_4() -> LastPalettePtr_4_SyncCell<*mut c_void> {
-    LastPalettePtr_4_SyncCell(unsafe {  std::ptr::null_mut() 
+    LastPalettePtr_4_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -166,7 +174,7 @@ unsafe impl<T> Sync for LastPalette_5_SyncCell<T> {}
 unsafe impl<T> Send for LastPalette_5_SyncCell<T> {}
 
 unsafe fn __static_init_LastPalette_5() -> LastPalette_5_SyncCell<[u8; 768]> {
-    LastPalette_5_SyncCell(unsafe {  [0_u8; 768] 
+    LastPalette_5_SyncCell(unsafe {  [0_u8; 768]
     })
 }
 
@@ -200,7 +208,7 @@ unsafe impl<T> Sync for TickCount_0_SyncCell<T> {}
 unsafe impl<T> Send for TickCount_0_SyncCell<T> {}
 
 unsafe fn __static_init_TickCount_0() -> TickCount_0_SyncCell<TimerClass> {
-    TickCount_0_SyncCell(unsafe { 
+    TickCount_0_SyncCell(unsafe {
     {
         let mut __static = {
             let mut __v: TimerClass = std::mem::zeroed();
@@ -243,7 +251,7 @@ unsafe impl<T> Send for cb_ptr_1_SyncCell<T> {}
 
 unsafe fn __static_init_cb_ptr_1() -> cb_ptr_1_SyncCell<Option<
 unsafe fn()>> {
-    cb_ptr_1_SyncCell(unsafe {  None 
+    cb_ptr_1_SyncCell(unsafe {  None
     })
 }
 
@@ -289,7 +297,7 @@ pub unsafe fn Set_Palette(mut palette: *mut c_void) {
     }
 }
 pub unsafe fn CNC_MORPHPAL_W32_TD_Reset() {
-    (*StubTick_2_get_mut()) = 1000_i64;
+    (*StubTick_2_get_mut()) = 1000;
     (*SetPaletteCount_3_get_mut()) = 0;
     (*LastPalettePtr_4_get_mut()) = std::ptr::null_mut();
     {
@@ -305,7 +313,7 @@ pub unsafe fn CNC_MORPHPAL_W32_TD_Reset() {
     (unsafe {
         TimerClass::Set(
             &raw mut (*TickCount_0_get_mut()),
-            0_i64,
+            0,
             1,
         )
     });
@@ -324,6 +332,18 @@ pub unsafe fn CNC_MORPHPAL_W32_TD_CbPtr() -> *mut c_void {
         (*cb_ptr_1_get_mut()),
     ));
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub unsafe fn Morph_Palette(
     mut src_pal: *mut c_void,
     mut dst_pal: *mut c_void,
@@ -332,9 +352,9 @@ pub unsafe fn Morph_Palette(
 unsafe fn()>,
 ) {
     let mut result: i32 = 0_i32;
-    let mut pal_start: u64 = ((unsafe {
+    let mut pal_start: u32 = ((unsafe {
         TimerClass::Time(&raw mut (*TickCount_0_get_mut()))
-    }) as u64);
+    }) as u32);
     (*cb_ptr_1_get_mut()) = callback;
     'loop_: while true {
         if (!(src_pal).is_null()) && (!(dst_pal).is_null()) {
@@ -346,9 +366,9 @@ unsafe fn()>,
                         TimerClass::Time(
                             &raw mut (*TickCount_0_get_mut()),
                         )
-                    }) as u64)
+                    }) as u32)
                         .wrapping_sub(pal_start)),
-                    (delay as u64),
+                    (delay as u32),
                 )
             });
             if !(result != 0) {
@@ -364,8 +384,8 @@ unsafe fn()>,
 pub unsafe fn Palette_To_Palette(
     mut src_palette: *mut c_void,
     mut dst_palette: *mut c_void,
-    mut current_time: u64,
-    mut delay: u64,
+    mut current_time: u32,
+    mut delay: u32,
 ) -> i32 {
     let mut colour: c_char = (0 as c_char);
     let mut diff: c_char = (0 as c_char);
@@ -389,7 +409,7 @@ pub unsafe fn Palette_To_Palette(
                 if (diff != 0) {
                     change = 1;
                 }
-                chgval = ((((((((diff) as i64) << (8)) / ((delay) as i64)) as u64)
+                chgval = ((((((((diff) as i32) << (8)) / ((delay) as i32)) as u32)
                     .wrapping_mul((current_time)))
                     >> (8)) as i32);
                 colour = ((((*src_pal.offset((lp) as isize)) as i32)
@@ -424,7 +444,7 @@ unsafe impl<T> Sync for palette_14_SyncCell<T> {}
 unsafe impl<T> Send for palette_14_SyncCell<T> {}
 
 unsafe fn __static_init_palette_14() -> palette_14_SyncCell<[c_char; 768]> {
-    palette_14_SyncCell(unsafe {  [(0 as c_char); 768] 
+    palette_14_SyncCell(unsafe {  [(0 as c_char); 768]
     })
 }
 

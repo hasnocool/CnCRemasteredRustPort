@@ -47,19 +47,19 @@ from pathlib import Path
 FIELDS = (
     "ID", "X", "Y", "Width", "Height",
     "Flags", "IsToRepaint", "IsSticky", "IsDisabled",
-    "IsPressed", "IsOn", "IsToggleType",
+    "Bits",
 )
 
 CONSTRUCT_OLD = (
     "    ) {\n"
-    "        (&raw mut (*this).IsPressed).write(0_u32);"
+    "        (*this).set_IsPressed(0_u32);"
 )
 CONSTRUCT_NEW = """    ) {
         // `ToggleClass(unsigned id, int x, int y, int w, int h)`
         //   : ControlClass(id, x, y, w, h, LEFTPRESS|LEFTRELEASE, true)
         // from `TOGGLE.CPP:62-67`; the flattened layout is identical.
         ControlClass::construct(this as *mut ControlClass, id, x, y, w, h, 5_u32, 1);
-        (&raw mut (*this).IsPressed).write(0_u32);"""
+        (*this).set_IsPressed(0_u32);"""
 
 SELF_ACTION_OLD = "(unsafe { self.Action(flags, key) });"
 SELF_ACTION_NEW = (
@@ -101,7 +101,7 @@ def assert_shape(text: str) -> None:
     if len(re.findall(r"\n\s*pub \w+\s*:", body)) != len(FIELDS):
         raise SystemExit(
             "patch_toggle_td_output: ToggleClass does not carry exactly the "
-            "twelve flattened fields")
+            "ten flattened fields")
 
     for needle, why in (
             ("(1_u32)) != 0)", "the LEFTPRESS mask is not the shipped 1"),
@@ -113,7 +113,7 @@ def assert_shape(text: str) -> None:
             ("(*key) = 0;", "KN_NONE is not the shipped 0"),
             ("(*this).Flags |= (((1) | (4)) as u32);",
              "the constructor's sticky mask is not LEFTPRESS|LEFTRELEASE"),
-            ("self.IsOn = (((self.IsOn as i32) == (false as i32)) as u32);",
+            ("self.set_IsOn( (((self.get_IsOn() as i32) == (false as i32)) as u32));",
              "the toggle is not the shipped IsOn == false")):
         if needle not in text:
             raise SystemExit("patch_toggle_td_output: " + why)

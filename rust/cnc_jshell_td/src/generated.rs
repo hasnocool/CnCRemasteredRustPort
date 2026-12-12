@@ -64,7 +64,7 @@ impl Default for BufferClass {
         unsafe {
             {
                 let mut __v: BufferClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -137,7 +137,7 @@ impl Default for FileClass {
         unsafe {
             {
                 let mut __v: FileClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -208,7 +208,7 @@ unsafe impl<T> Sync for _icon_5_SyncCell<T> {}
 unsafe impl<T> Send for _icon_5_SyncCell<T> {}
 
 unsafe fn __static_init__icon_5() -> _icon_5_SyncCell<[u8; 9]> {
-    _icon_5_SyncCell(unsafe {  [0_u8; 9] 
+    _icon_5_SyncCell(unsafe {  [0_u8; 9]
     })
 }
 

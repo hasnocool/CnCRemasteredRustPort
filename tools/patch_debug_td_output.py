@@ -80,14 +80,13 @@ def main() -> int:
         raise SystemExit(
             "patch_debug_td: `Weapons` is not bound at WEAPON_COUNT=25")
 
-    if "Set(" not in text or ", 60" not in text and "60_i64" not in text \
-            and "(60" not in text:
-        # Self_Regulate sets the countdown to UPDATE_INTERVAL == TIMER_SECOND.
-        m = re.search(r"CountDownTimerClass::Set\([^)]*\)", text)
-        if not m or "60" not in m.group(0):
-            raise SystemExit(
-                "patch_debug_td: Self_Regulate does not set the countdown "
-                "to TIMER_SECOND (60)")
+    # Pinned raw spells the call multi-line (`Set(\n &raw mut (...),\n 60,\n)`),
+    # so match across lines instead of the old single-line `[^)]*` window.
+    if not re.search(r"CountDownTimerClass::Set\(.*?,\s*60(?:_i32)?\s*,",
+                     text, re.S):
+        raise SystemExit(
+            "patch_debug_td: Self_Regulate does not set the countdown "
+            "to TIMER_SECOND (60)")
 
     depth = text.count("{") - text.count("}")
     if depth != 0:

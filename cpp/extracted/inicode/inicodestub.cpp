@@ -1,3 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // inicodestub.cpp -- recorder definitions for REDALERT/INICODE.CPP
 // closure. Translated with the unit; lib.rs mirrors the record
 // accessors.
@@ -10,7 +15,7 @@ static WWMessageBoxClass messageBox;
 static HouseClass HouseTable[16];
 
 char _staging_buffer[32000];
-unsigned long ScenarioCRC = 0;
+cnc_ulong ScenarioCRC = 0;
 ScenarioClass Scen;
 ThemeClass Theme;
 SessionClass Session;
@@ -62,10 +67,10 @@ BigInt BigInt::exp_b_mod_c(BigInt const &exp, BigInt const &mod)
 	return r;
 }
 
-void SHAEngine::Hash(void const *data, long length)
+void SHAEngine::Hash(void const *data, cnc_long length)
 {
 	const unsigned char *p = (const unsigned char *)data;
-	for (long i = 0; i < length; i++) HashValue = HashValue * 33 + p[i];
+	for (cnc_long i = 0; i < length; i++) HashValue = HashValue * 33 + p[i];
 }
 
 int SHAEngine::Result(void *result) const
@@ -203,10 +208,10 @@ CCFileClass::CCFileClass(char const *filename)
 	if (filename) std::snprintf(FileName, sizeof(FileName), "%s", filename);
 }
 
-long CCFileClass::Read(void *buffer, long size)
+cnc_long CCFileClass::Read(void *buffer, cnc_long size)
 {
 	record.FileReadCalls++;
-	long n = size < record.FileContentLen ? size : record.FileContentLen;
+	cnc_long n = size < record.FileContentLen ? size : record.FileContentLen;
 	if (buffer && n > 0) memcpy(buffer, record.FileContent, (size_t)n);
 	return n;
 }
@@ -222,12 +227,12 @@ void CCFileClass::Set_Name(char const *filename)
 void CCFileClass::Cache(int size) { (void)size; record.FileCacheCalls++; }
 void CCFileClass::Open(int mode) { (void)mode; record.FileOpenCalls++; }
 
-long CCFileClass::Write(void const *buffer, long size)
+cnc_long CCFileClass::Write(void const *buffer, cnc_long size)
 {
 	record.FileWriteCalls++;
 	if (buffer && size > 0) {
-		long room = (long)sizeof(record.Written) - record.WrittenLen;
-		long n = size < room ? size : room;
+		cnc_long room = (cnc_long)sizeof(record.Written) - record.WrittenLen;
+		cnc_long n = size < room ? size : room;
 		if (n > 0) memcpy(record.Written + record.WrittenLen, buffer, (size_t)n);
 		record.WrittenLen += (int)n;
 		return n;
@@ -237,15 +242,15 @@ long CCFileClass::Write(void const *buffer, long size)
 
 void CCFileClass::Close(void) { record.FileCloseCalls++; }
 
-void Add_CRC(unsigned long *crc, unsigned long value)
+void Add_CRC(cnc_ulong *crc, cnc_ulong value)
 {
 	record.CRCCalls++;
 	if (crc) *crc = (*crc * 33) + value + 1;
 }
 
-unsigned long Ini_Binary_Version(void) { return record.IniVersion; }
+cnc_ulong Ini_Binary_Version(void) { return record.IniVersion; }
 
-void *Alloc(unsigned long size, int flags)
+void *Alloc(cnc_ulong size, int flags)
 {
 	(void)flags;
 	record.AllocCalls++;
@@ -272,7 +277,7 @@ static void bin_set_cursor(char *buffer, unsigned int n)
 	memcpy(buffer, &n, sizeof(n));
 }
 
-void Write_Bin_Init(char *buffer, unsigned long size)
+void Write_Bin_Init(char *buffer, cnc_ulong size)
 {
 	(void)size;
 	if (buffer) bin_set_cursor(buffer, 0);
@@ -337,7 +342,7 @@ HouseClass *HouseClass::As_Pointer(int house)
 
 void MapClass::Read_INI(char *ini) { (void)ini; record.ReadINICalls[3]++; }
 
-bool MapClass::Read_Binary(char *root, unsigned long *crc)
+bool MapClass::Read_Binary(char *root, cnc_ulong *crc)
 {
 	(void)root; (void)crc;
 	record.MapBinaryCalls++;
@@ -383,12 +388,12 @@ void CNC_INICODE_File_Set(char const *content)
 		record.FileContentLen = (int)strlen(record.FileContent);
 	}
 }
-void CNC_INICODE_IniVersion_Set(unsigned long value) { record.IniVersion = value; }
+void CNC_INICODE_IniVersion_Set(cnc_ulong value) { record.IniVersion = value; }
 void CNC_INICODE_Theme_Set(int value) { record.ThemeValue = value; }
 void CNC_INICODE_House_Set(int value) { record.HouseValue = value; }
 void CNC_INICODE_MapBinary_Set(int result) { record.MapBinaryResult = result; }
 void CNC_INICODE_BinLengthFail_Set(int value) { record.BinLengthFail = value; }
-void CNC_INICODE_HouseCredits_Set(int index, long credits, long initial)
+void CNC_INICODE_HouseCredits_Set(int index, cnc_long credits, cnc_long initial)
 {
 	if (index >= 0 && index < 16) {
 		HouseTable[index].Credits = credits;

@@ -6,6 +6,14 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub type RTTIType = u8;
 pub const RTTIType_RTTI_NONE: RTTIType = 0;
 pub const RTTIType_RTTI_INFANTRY: RTTIType = 1;
@@ -2384,8 +2392,8 @@ impl SmudgeClass {
     Default,
 )]
 pub struct FILETIME {
-    pub dwLowDateTime: u64,
-    pub dwHighDateTime: u64,
+    pub dwLowDateTime: u32,
+    pub dwHighDateTime: u32,
 }
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
@@ -2951,7 +2959,7 @@ impl AnimClass {
                 {
                     (unsafe {
                         let _object: *const ObjectClass = (self as *mut AnimClass);
-                        let _virtualscale: i64 = ((*self.Class).VirtualScale as i64);
+                        let _virtualscale: i32 = (*self.Class).VirtualScale;
                         CC_Draw_Shape_118(
                             _object,
                             shapefile,
@@ -3247,7 +3255,8 @@ impl AnimClass {
         if ((self.KillTime) > (0_u64)) {
             let ft: FILETIME = <FILETIME>::default();
             (unsafe { GetSystemTimeAsFileTime_119((&mut ft as *mut FILETIME)) });
-            let now: u64 = (ft.dwLowDateTime).wrapping_add(((ft.dwHighDateTime) << (32_u64)));
+            let now: u64 =
+                (ft.dwLowDateTime as u64).wrapping_add(((ft.dwHighDateTime as u64) << (32_u64)));
             if ((now) >= (self.KillTime)) {
                 self.IsToDelete = (true as u32);
             }
@@ -4068,6 +4077,22 @@ impl AnimClass {
         }
     }
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 impl SmudgeClass {
     pub unsafe fn construct_2(this: *mut Self, mut type_: SmudgeType, mut coord: u32) {
         (&raw mut (*this).Type).write(type_);
@@ -4520,7 +4545,7 @@ pub unsafe fn CC_Draw_Shape_118(
     mut flags: i32,
     mut fadingdata: *const ::libc::c_void,
     mut ghostdata: *const ::libc::c_void,
-    mut virtualscale: i64,
+    mut virtualscale: i32,
     mut width: i32,
     mut height: i32,
 ) {
@@ -4610,10 +4635,10 @@ pub unsafe fn Get_Build_Frame_Height_117(mut shape: *const ::libc::c_void) -> i3
 }
 pub static mut FileTimeCalls_152: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0 });
-pub static mut FileTimeLowFixture_153: std::cell::LazyCell<u64> =
-    std::cell::LazyCell::new(|| unsafe { 0_u64 });
-pub static mut FileTimeHighFixture_154: std::cell::LazyCell<u64> =
-    std::cell::LazyCell::new(|| unsafe { 0_u64 });
+pub static mut FileTimeLowFixture_153: std::cell::LazyCell<u32> =
+    std::cell::LazyCell::new(|| unsafe { 0_u32 });
+pub static mut FileTimeHighFixture_154: std::cell::LazyCell<u32> =
+    std::cell::LazyCell::new(|| unsafe { 0_u32 });
 pub unsafe fn GetSystemTimeAsFileTime_119(mut ft: *mut FILETIME) {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut FileTimeCalls_152)).postfix_inc();
     (*ft).dwLowDateTime = (*std::cell::LazyCell::force_mut(&mut *&raw mut FileTimeLowFixture_153));
@@ -5008,7 +5033,7 @@ unsafe impl ObjectClass for AnimClass {
                 {
                     (unsafe {
                         let _object: *const ObjectClass = (self as *mut AnimClass);
-                        let _virtualscale: i64 = ((*self.Class).VirtualScale as i64);
+                        let _virtualscale: i32 = (*self.Class).VirtualScale;
                         CC_Draw_Shape_118(
                             _object,
                             shapefile,
@@ -5062,7 +5087,8 @@ unsafe impl ObjectClass for AnimClass {
         if ((self.KillTime) > (0_u64)) {
             let ft: FILETIME = <FILETIME>::default();
             (unsafe { GetSystemTimeAsFileTime_119((&mut ft as *mut FILETIME)) });
-            let now: u64 = (ft.dwLowDateTime).wrapping_add(((ft.dwHighDateTime) << (32_u64)));
+            let now: u64 =
+                (ft.dwLowDateTime as u64).wrapping_add(((ft.dwHighDateTime as u64) << (32_u64)));
             if ((now) >= (self.KillTime)) {
                 self.IsToDelete = (true as u32);
             }

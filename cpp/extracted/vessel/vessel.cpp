@@ -1,16 +1,19 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 /* $Header: /CounterStrike/VESSEL.CPP 1     3/03/97 10:26a Joe_bostic $ */
@@ -622,7 +625,7 @@ void VesselClass::AI(void)
 			MoebiusCountDown = Rule.ReloadRate * TICKS_PER_MINUTE;
 			ObjectClass *obj = Attached_Object();
 			while (obj) {
-				long bogus;
+				cnc_long bogus;
 				((AircraftClass *)obj)->Receive_Message(this,RADIO_RELOAD,bogus);
 				obj = (obj->Next);
 			}
@@ -662,7 +665,7 @@ void VesselClass::AI(void)
 		**	Double check that there is a passenger that is trying to load or unload.
 		**	If not, then close the door.
 		*/
-		if (!Is_Door_Closed() && Mission != MISSION_UNLOAD && Transmit_Message(RADIO_TRYING_TO_LOAD) != RADIO_ROGER && !(long)DoorShutCountDown) {
+		if (!Is_Door_Closed() && Mission != MISSION_UNLOAD && Transmit_Message(RADIO_TRYING_TO_LOAD) != RADIO_ROGER && !(cnc_long)DoorShutCountDown) {
 			LST_Close_Door();
 		}
 	}
@@ -814,7 +817,7 @@ ActionType VesselClass::What_Action(ObjectClass const * object) const
 #ifdef FIXIT_CSII	//	checked - ajw 9/28/98
 	if (action == ACTION_ATTACK && object->What_Am_I() == RTTI_VESSEL &&
 		 (*this == VESSEL_MISSILESUB || *this == VESSEL_CA) ) {
-		 	action = ACTION_NOMOVE;
+			action = ACTION_NOMOVE;
 	}
 #endif
 	/*
@@ -1396,7 +1399,7 @@ void VesselClass::Enter_Idle_Mode(bool )
  * HISTORY:                                                                                    *
  *   05/31/1996 BWG : Created.                                                                 *
  *=============================================================================================*/
-RadioMessageType VesselClass::Receive_Message(RadioClass * from, RadioMessageType message, long & param)
+RadioMessageType VesselClass::Receive_Message(RadioClass * from, RadioMessageType message, cnc_long & param)
 {
 	assert(Vessels.ID(this) == ID);
 	assert(IsActive);
@@ -1516,7 +1519,7 @@ RadioMessageType VesselClass::Receive_Message(RadioClass * from, RadioMessageTyp
 						if (cell == 0) {
 							Transmit_Message(RADIO_OVER_OUT, from);
 						} else {
-							param = (long)::As_Target(cell);
+							param = (cnc_long)::As_Target(cell);
 
 							/*
 							**	If it is now facing the correct direction, then open the
@@ -1534,7 +1537,7 @@ RadioMessageType VesselClass::Receive_Message(RadioClass * from, RadioMessageTyp
 							*/
 							if (Transmit_Message(RADIO_MOVE_HERE, param, from) == RADIO_YEA_NOW_WHAT) {
 								if (Is_Door_Open()) {
-									param = (long)As_Target();
+									param = (cnc_long)As_Target();
 									Transmit_Message(RADIO_TETHER);
 									if (Transmit_Message(RADIO_MOVE_HERE, param, from) != RADIO_ROGER) {
 										Transmit_Message(RADIO_OVER_OUT, from);
@@ -1920,7 +1923,7 @@ void VesselClass::Assign_Destination(TARGET target)
 	**	cannot proceed. This is accomplished with a radio message to this effect.
 	*/
 	if (In_Radio_Contact() && Class->Max_Passengers() > 0 && (Contact_With_Whom()->Is_Infantry() || Contact_With_Whom()->What_Am_I() == RTTI_UNIT)) {
-		long param = TARGET_NONE;
+		cnc_long param = TARGET_NONE;
 		Transmit_Message(RADIO_MOVE_HERE, param);		// should stop objects heading toward this transport.
 		Transmit_Message(RADIO_OVER_OUT);
 		if (!Is_Door_Closed()) {

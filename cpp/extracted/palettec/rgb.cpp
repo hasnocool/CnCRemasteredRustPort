@@ -1,16 +1,16 @@
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 /* $Header: /CounterStrike/RGB.CPP 1     3/03/97 10:25a Joe_bostic $ */
@@ -185,27 +185,27 @@ RGBClass::operator HSVClass (void) const
 	*/
 	if (saturation != 0) {
 		unsigned int tmp = value - white;
-	 	unsigned int r1 = ((value - red) * 255) / tmp;
-	 	unsigned int g1 = ((value - green) * 255) / tmp;
-	 	unsigned int b1 = ((value - blue) * 255) / tmp;
+		unsigned int r1 = ((value - red) * 255) / tmp;
+		unsigned int g1 = ((value - green) * 255) / tmp;
+		unsigned int b1 = ((value - blue) * 255) / tmp;
 
 		// Find effect of second most predominant color.
 		// In which section of the hexagon of colors does the color lie?
 		if (value == red) {
-		 	if (white == green) {
+			if (white == green) {
 				tmp = 5 * 256 + b1;
 			} else {
 				tmp = 1 * 256 - g1;
 			}
 		} else {
 			if (value == green) {
-			 	if (white == blue) {
+				if (white == blue) {
 					tmp = 1 * 256 + r1;
 				} else {
 					tmp = 3 * 256 - b1;
 				}
 			} else {
-			 	if (white == red) {
+				if (white == red) {
 					tmp = 3 * 256 + g1;
 				} else {
 					tmp = 5 * 256 - r1;

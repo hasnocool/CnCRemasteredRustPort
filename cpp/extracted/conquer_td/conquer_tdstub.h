@@ -1,3 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // Closure for TIBERIANDAWN/CONQUER.CPP (cnc_conquer_td). Measured:
 // tools/measure_units.py --defines shipped TIBERIANDAWN/CONQUER.CPP
 // = 1229 own live lines, 21 *Class names. Enum values are shipped
@@ -273,9 +278,9 @@ const int SHAPE_GHOST = 0x1000;
 const int MOUSE_NORMAL = 0;
 typedef enum LayerType : char { LAYER_NONE=-1, LAYER_SURFACE, LAYER_GROUND, LAYER_AIR, LAYER_TOP, LAYER_COUNT, LAYER_FIRST=0 } LayerType;
 enum { TPF_6PT_GRAD=0x0006, TPF_FULLSHADOW=0x0040, TPF_USE_GRAD_PAL=0x4000 };
-typedef unsigned long COORDINATE;
+typedef cnc_ulong COORDINATE;
 typedef signed short CELL;
-typedef long TARGET;
+typedef cnc_long TARGET;
 inline int Cell_X(CELL cell) { return ((int)cell & 0x3F); }
 inline int Cell_Y(CELL cell) { return (((unsigned int)cell >> 6) & 0x3F); }
 inline CELL XY_Cell(int x, int y) { return (CELL)((x & 0x3F) | ((y & 0x3F) << 6)); }
@@ -286,7 +291,7 @@ inline CELL Coord_Cell(COORDINATE coord) {
 inline COORDINATE Cell_Coord(CELL cell) {
 	return (COORDINATE)(((((unsigned int)Cell_Y(cell) << 8) | 0x80u) << 16) | (((unsigned int)Cell_X(cell) << 8) | 0x80u));
 }
-inline void * Add_Long_To_Pointer(void * ptr, long off) { return (void *)((char *)ptr + off); }
+inline void * Add_Long_To_Pointer(void * ptr, cnc_long off) { return (void *)((char *)ptr + off); }
 
 // ---- recorder counters (defined in conquer_tdstub.cpp) ----
 extern int CNC_Rec_Select;
@@ -325,7 +330,7 @@ class CountDownTimerClass {
 	public:
 	int Remain;
 	CountDownTimerClass(void) : Remain(0) {}
-	CountDownTimerClass(int, long v) : Remain((int)v) {}
+	CountDownTimerClass(int, cnc_long v) : Remain((int)v) {}
 	void Set(int v) { Remain = v; }
 	void Set(int v, bool) { Remain = v; }
 	int Time(void) { if (Remain > 0) Remain--; return Remain; }
@@ -547,7 +552,7 @@ class EventClass {
 	EventClass(EventType t) : Type(t), Target(0), Mission(0), House(0) {}
 	EventClass(EventType t, TARGET tg) : Type(t), Target(tg), Mission(0), House(0) {}
 	EventClass(TARGET tg, MissionType m) : Type(EMPTY), Target(tg), Mission((int)m), House(0) {}
-	EventClass(EventType t, int h) : Type(t), Target(0), Mission(0), House(h) {}
+	EventClass(EventType t, HousesType h) : Type(t), Target(0), Mission(0), House(h) {}
 };
 class EventVector {
 	public:
@@ -694,7 +699,7 @@ class LogicClass {
 extern LogicClass Logic;
 class ScoreClass {
 	public:
-	unsigned long ElapsedTime;
+	cnc_ulong ElapsedTime;
 	ScoreClass(void) : ElapsedTime(0) {}
 };
 extern ScoreClass Score;
@@ -712,7 +717,7 @@ extern GraphicBufferClass SeenBuff;
 extern GraphicBufferClass SysMemPage;
 extern GraphicBufferClass VisiblePage;
 extern unsigned char * _ShapeBuffer;
-extern unsigned long _ShapeBufferSize;
+extern cnc_ulong _ShapeBufferSize;
 extern int WindowList[9][4];
 extern COORDINATE Views[4];
 extern bool RunningAsDLL;
@@ -734,7 +739,7 @@ extern bool SpawnedFromWChat;
 extern int TotalLocks;
 extern int DebugColour;
 extern int SampleType;
-extern unsigned long Frame;
+extern cnc_ulong Frame;
 extern int SpareTicks;
 extern SpecialDialogType SpecialDialog;
 extern GameType GameToPlay;
@@ -751,10 +756,10 @@ extern char MPlayerGameName[80];
 extern bool ModemService;
 extern int CommProtocol;
 extern int DesiredFrameRate;
-extern unsigned long TrapFrame;
+extern cnc_ulong TrapFrame;
 extern bool TrapCheckHeap;
-extern unsigned long ProcessTicks;
-extern unsigned long ProcessFrames;
+extern cnc_ulong ProcessTicks;
+extern cnc_ulong ProcessFrames;
 extern int EndCountDown;
 extern bool NetOpen;
 extern bool NetProtect;
@@ -814,7 +819,7 @@ bool Spawn_WChat(bool can_launch);
 int Get_Build_Frame_Width(void const * shapefile);
 int Get_Build_Frame_Height(void const * shapefile);
 int Get_Build_Frame_Count(void const * shapefile);
-unsigned long Build_Frame(void const * shapefile, int shapenum, void * buffer);
+cnc_ulong Build_Frame(void const * shapefile, int shapenum, void * buffer);
 int Get_Last_Frame_Length(void);
 int Get_Key(void);
 void Mono_Printf(char const * format, ...);
@@ -830,10 +835,10 @@ bool Get_Mouse_State(void);
 void DLL_Draw_Intercept(int shape_number, int x, int y, int width, int height, int flags, ObjectClass * object, char const * shape_file_name, char override_owner, int scale);
 void DLL_Draw_Pip_Intercept(ObjectClass const * object, int pip);
 void DLL_Draw_Line_Intercept(int x, int y, int x1, int y1, unsigned char color, int frame);
-BOOL GetVolumeInformation(char const * root, char * volume_name, unsigned long size, unsigned long * serial, unsigned long * max_len, unsigned long * flags, char * fs_name, unsigned long fs_size);
-HANDLE CreateFile(char const * name, unsigned long access, unsigned long share, void * sec, unsigned long disp, unsigned long attr, HANDLE tmpl);
+BOOL GetVolumeInformation(char const * root, char * volume_name, cnc_ulong size, cnc_ulong * serial, cnc_ulong * max_len, cnc_ulong * flags, char * fs_name, cnc_ulong fs_size);
+HANDLE CreateFile(char const * name, cnc_ulong access, cnc_ulong share, void * sec, cnc_ulong disp, cnc_ulong attr, HANDLE tmpl);
 BOOL CloseHandle(HANDLE h);
-unsigned long GetLastError(void);
+cnc_ulong GetLastError(void);
 void CNC_ConquerTD_RecReset(void);
 void CNC_ConquerTD_TablesInit(void);
 void CNC_ConquerTD_Units_Set(int idx, void * p);

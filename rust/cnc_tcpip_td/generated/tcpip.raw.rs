@@ -6,6 +6,10 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 #[repr(C)]
 #[derive(
     Copy,
@@ -190,8 +194,8 @@ pub static mut PlanetWestwoodIPAddress_1: std::cell::LazyCell<[libc::c_char; 40]
     std::cell::LazyCell::new(|| unsafe {
         std::mem::transmute(*b"206.154.108.87\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0")
     });
-pub static mut PlanetWestwoodPortNumber_2: std::cell::LazyCell<i64> =
-    std::cell::LazyCell::new(|| unsafe { 1234_i64 });
+pub static mut PlanetWestwoodPortNumber_2: std::cell::LazyCell<i32> =
+    std::cell::LazyCell::new(|| unsafe { 1234 });
 pub static mut PlanetWestwoodIsHost_3: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { false });
 pub static mut record_4: std::cell::LazyCell<CNC_TCPIP_Record> =
@@ -642,6 +646,14 @@ pub unsafe fn CNC_TCPIP_MainWindow_Set_42(mut window: *mut ::libc::c_void) {
 pub unsafe fn CNC_TCPIP_MainWindow_Get_43() -> *mut ::libc::c_void {
     return (*std::cell::LazyCell::force_mut(&mut *&raw mut MainWindow_0));
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub type TcpipManagerClass_ConnectStatusEnum = u32;
 pub const TcpipManagerClass_ConnectStatusEnum_CONNECTED_OK: TcpipManagerClass_ConnectStatusEnum = 0;
 pub const TcpipManagerClass_ConnectStatusEnum_NOT_CONNECTING: TcpipManagerClass_ConnectStatusEnum =
@@ -1611,24 +1623,24 @@ impl TcpipManagerClass {
 }
 impl TcpipManagerClass {
     pub unsafe fn Clear_Socket_Error(this: *mut Self, mut cnc_tcpip_socket: u32) {
-        let mut error_code: u64 = 0_u64;
+        let mut error_code: u32 = 0_u32;
         let mut length: i32 = 4;
         (unsafe {
             cnc_tcpip_getsockopt_11(
                 cnc_tcpip_socket,
                 libc::SOL_SOCKET,
                 libc::SO_ERROR,
-                ((&mut error_code as *mut u64) as *mut libc::c_char),
+                ((&mut error_code as *mut u32) as *mut libc::c_char),
                 (&mut length as *mut i32),
             )
         });
-        error_code = 0_u64;
+        error_code = 0_u32;
         (unsafe {
             cnc_tcpip_setsockopt_10(
                 cnc_tcpip_socket,
                 libc::SOL_SOCKET,
                 libc::SO_ERROR,
-                ((&mut error_code as *mut u64) as *mut libc::c_char).cast_const(),
+                ((&mut error_code as *mut u32) as *mut libc::c_char).cast_const(),
                 length,
             )
         });

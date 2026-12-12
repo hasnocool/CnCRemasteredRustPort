@@ -43,10 +43,13 @@ What this pre-pass does, deterministically from the pristine source:
 
 Usage: prepare_dllinterface.py [DIR]
 """
+import json
 import re
 import subprocess
 import sys
 from pathlib import Path
+
+from class_hierarchy import scan_hierarchy
 
 REPO = Path(__file__).resolve().parent.parent
 DEFAULT = REPO / "cpp" / "extracted" / "dllinterface"
@@ -142,11 +145,61 @@ def compile_all(root):
                   file=sys.stderr)
             raise SystemExit(1)
 
+HOIST_ONLY_PAIRS = [
+    ("TechnoClass", "ObjectClass"),
+    ("FootClass", "TechnoClass"),
+    ("InfantryClass", "FootClass"),
+    ("UnitClass", "FootClass"),
+    ("BuildingClass", "TechnoClass"),
+    ("AircraftClass", "TechnoClass"),
+    ("VesselClass", "TechnoClass"),
+    ("AnimClass", "ObjectClass"),
+    ("BulletClass", "ObjectClass"),
+    ("OverlayClass", "ObjectClass"),
+    ("SmudgeClass", "ObjectClass"),
+    ("TerrainClass", "ObjectClass"),
+    ("TechnoTypeClass", "ObjectTypeClass"),
+    ("FootTypeClass", "TechnoTypeClass"),
+    ("InfantryTypeClass", "FootTypeClass"),
+    ("UnitTypeClass", "FootTypeClass"),
+    ("BuildingTypeClass", "TechnoTypeClass"),
+    ("AircraftTypeClass", "TechnoTypeClass"),
+    ("VesselTypeClass", "TechnoTypeClass"),
+    ("OverlayTypeClass", "ObjectTypeClass"),
+    ("SmudgeTypeClass", "ObjectTypeClass"),
+    ("AnimTypeClass", "ObjectTypeClass"),
+    ("HouseTypeClass", "ObjectTypeClass"),
+    ("BulletTypeClass", "ObjectTypeClass"),
+    ("WeaponTypeClass", "ObjectTypeClass"),
+    ("MouseClass", "SidebarGlyphxClass"),
+]
+
+
+def write_hierarchy(root: Path) -> None:
+    """Write hierarchy.json from the module headers for normalize."""
+    texts = {
+        "dllinterface.h": (root / "dllinterface.h").read_text(),
+        "dllinterfacestub.h": (root / "dllinterfacestub.h").read_text(),
+    }
+    manifest = scan_hierarchy(texts, hoist_only_pairs=HOIST_ONLY_PAIRS)
+    keep = set(HOIST_ONLY_PAIRS)
+    manifest["pairs"] = [
+        p for p in manifest["pairs"]
+        if (p["derived"], p["base"]) in keep]
+    (root / "hierarchy.json").write_text(
+        json.dumps(manifest, indent=2) + "\n")
+
 
 def main():
     root = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT
+    # Pinned: Win32 `long` -> cnc_long/cnc_ulong in place (idempotent),
+    # so the derivation comparison below runs on pinned forms.
+    from cnc_long import pin_long, pin_long_file
+    for f in sorted(root.rglob("*")):
+        if f.suffix in (".cpp", ".h", ".hpp") and f.is_file():
+            pin_long_file(f)
     pristine = PRISTINE.read_text(errors="ignore")
-    derived = derive(pristine)
+    derived = pin_long(derive(pristine))
     on_disk = (root / "dllinterface.cpp").read_text(errors="ignore")
     if on_disk != derived:
         print("MISMATCH: dllinterface.cpp is not the routed derivation", file=sys.stderr)
@@ -168,6 +221,7 @@ def main():
         require(on_disk, re.escape(member), member)
 
     compile_all(root)
+    write_hierarchy(root)
     print("prepare_dllinterface: OK (%s)" % root)
     return 0
 

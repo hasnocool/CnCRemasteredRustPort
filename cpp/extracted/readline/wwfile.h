@@ -1,16 +1,21 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 /* $Header: /CounterStrike/WWFILE.H 1     3/03/97 10:26a Joe_bostic $ */
@@ -78,13 +83,13 @@ class FileClass
 		virtual int Is_Open(void) const = 0;
 		virtual int Open(char const *filename, int rights=READ) = 0;
 		virtual int Open(int rights=READ) = 0;
-		virtual long Read(void *buffer, long size) = 0;
-		virtual long Seek(long pos, int dir=SEEK_CUR) = 0;
-		virtual long Size(void) = 0;
-		virtual long Write(void const *buffer, long size) = 0;
+		virtual cnc_long Read(void *buffer, cnc_long size) = 0;
+		virtual cnc_long Seek(cnc_long pos, int dir=SEEK_CUR) = 0;
+		virtual cnc_long Size(void) = 0;
+		virtual cnc_long Write(void const *buffer, cnc_long size) = 0;
 		virtual void Close(void) = 0;
-		virtual unsigned long Get_Date_Time(void) {return(0);}
-		virtual bool Set_Date_Time(unsigned long ) {return(false);}
+		virtual cnc_ulong Get_Date_Time(void) {return(0);}
+		virtual bool Set_Date_Time(cnc_ulong ) {return(false);}
 		virtual void Error(int error, int canretry = false, char const * filename=NULL) = 0;
 
 		operator char const * () {return File_Name();};

@@ -1,3 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // The closure implementation for `TIBERIANDAWN/NETDLG.CPP`: see
 // netdlgstub_td.h for the measured slice. Everything here is a
 // deterministic recorder over harness-set inputs (scripted key and
@@ -151,7 +156,7 @@ int MPlayerGoodies;
 int MPlayerGhosts;
 int MPlayerSolo;
 int MPlayerUnitCount = 10;
-unsigned long MPlayerMaxAhead = 3;
+cnc_ulong MPlayerMaxAhead = 3;
 int MPlayerCountMin[2] = {1, 0};
 int MPlayerCountMax[2] = {50, 12};
 /* GLOBALS.CPP shipped GColors; TColors are the CC_* palette ids. */
@@ -166,7 +171,7 @@ DynamicVectorClass<int> MPlayerFilenum;
 
 static HouseClass HousePool[HOUSE_COUNT];
 
-void Stub_SetTick(long now)
+void Stub_SetTick(cnc_long now)
 {
 	TickCount.Now = now;
 }
@@ -756,12 +761,12 @@ TimerClass::TimerClass(void) : Now(0)
 {
 }
 
-long TimerClass::Time(void)
+cnc_long TimerClass::Time(void)
 {
 	return Now;
 }
 
-long TimerClass::Set(long value, int start)
+cnc_long TimerClass::Set(cnc_long value, int start)
 {
 	(void)start;
 	Now = value;
@@ -772,13 +777,13 @@ CountDownTimerClass::CountDownTimerClass(void) : DelayTime(0), Started(0), Activ
 {
 }
 
-CountDownTimerClass::CountDownTimerClass(int timer, long set, int on)
+CountDownTimerClass::CountDownTimerClass(int timer, cnc_long set, int on)
 	: DelayTime(set), Started(TickCount.Now), ActiveFlag(on ? 1 : 0)
 {
 	(void)timer;
 }
 
-long CountDownTimerClass::Set(long set, int start)
+cnc_long CountDownTimerClass::Set(cnc_long set, int start)
 {
 	(void)start;
 	DelayTime = set;
@@ -787,9 +792,9 @@ long CountDownTimerClass::Set(long set, int start)
 	return DelayTime;
 }
 
-long CountDownTimerClass::Time(void)
+cnc_long CountDownTimerClass::Time(void)
 {
-	long remain = DelayTime - (TickCount.Now - Started);
+	cnc_long remain = DelayTime - (TickCount.Now - Started);
 	if (remain < 0) {
 		remain = 0;
 	}
@@ -1021,28 +1026,28 @@ int stricmp(char const * first, char const * second)
 
 /* `TIBERIANDAWN/MiscAsm.cpp` Calculate_CRC reduced to C (the shipped
 ** rol-by-1/add over whole longwords plus the packed tail word). */
-long Calculate_CRC(void * buffer, long length)
+cnc_long Calculate_CRC(void * buffer, cnc_long length)
 {
 	uint32_t crc = 0;
 	unsigned char const * p = (unsigned char const *)buffer;
-	long words = length / 4;
-	for (long i = 0; i < words; i++) {
+	cnc_long words = length / 4;
+	for (cnc_long i = 0; i < words; i++) {
 		uint32_t word = (uint32_t)p[0] | ((uint32_t)p[1] << 8) |
 			((uint32_t)p[2] << 16) | ((uint32_t)p[3] << 24);
 		crc = (crc << 1) | (crc >> 31);
 		crc += word;
 		p += 4;
 	}
-	long rest = length & 3;
+	cnc_long rest = length & 3;
 	if (rest) {
 		uint32_t word = 0;
-		for (long i = 0; i < rest; i++) {
+		for (cnc_long i = 0; i < rest; i++) {
 			word |= (uint32_t)p[i] << (8 * i);
 		}
 		crc = (crc << 1) | (crc >> 31);
 		crc += word;
 	}
-	return (long)crc;
+	return (cnc_long)crc;
 }
 
 /* `QUEUE.CPP` Add_CRC verbatim, with the Win32 width pinned: the
@@ -1051,7 +1056,7 @@ long Calculate_CRC(void * buffer, long length)
 ** truncate the result to uint32_t so both builds agree bit for
 ** bit (the low 32 bits of `val` are the Win32
 ** `(unsigned long)(signed char)` byte conversion). */
-void Add_CRC(unsigned long * crc, unsigned long val)
+void Add_CRC(cnc_ulong * crc, cnc_ulong val)
 {
 	int hibit;
 	if ((*crc) & 0x80000000UL) {
@@ -1059,7 +1064,7 @@ void Add_CRC(unsigned long * crc, unsigned long val)
 	} else {
 		hibit = 0;
 	}
-	(*crc) = (unsigned long)(uint32_t)(((*crc) * 2) + val + (unsigned long)hibit);
+	(*crc) = (cnc_ulong)(uint32_t)(((*crc) * 2) + val + (cnc_ulong)hibit);
 }
 
 /* `COORDA.ASM` Cardinal_To_Fixed / Fixed_To_Cardinal. */
@@ -1176,7 +1181,7 @@ int IPXManagerClass::Is_IPX(void)
 	return InitResult;
 }
 
-void IPXManagerClass::Set_Timing(unsigned long retrydelta, unsigned long maxretries, unsigned long timeout)
+void IPXManagerClass::Set_Timing(cnc_ulong retrydelta, cnc_ulong maxretries, cnc_ulong timeout)
 {
 	TimingRetry = (int)retrydelta;
 	TimingMaxRetries = (int)maxretries;
@@ -1290,7 +1295,7 @@ int IPXManagerClass::Global_Num_Receive(void)
 	return Stub_PendingGlobalPackets();
 }
 
-unsigned long IPXManagerClass::Global_Response_Time(void)
+cnc_ulong IPXManagerClass::Global_Response_Time(void)
 {
 	return ResponseTimeScript;
 }

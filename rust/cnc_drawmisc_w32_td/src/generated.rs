@@ -1,4 +1,8 @@
 use std::ffi::{c_char, c_void};
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 #[repr(C)]
 #[derive(Copy, Clone, Default)]
 pub struct GraphicViewPortClass {
@@ -56,13 +60,13 @@ unsafe impl<T> Sync for CachedIcons_2_SyncCell<T> {}
 unsafe impl<T> Send for CachedIcons_2_SyncCell<T> {}
 
 unsafe fn __static_init_CachedIcons_2() -> CachedIcons_2_SyncCell<[IconCacheClass; 500]> {
-    CachedIcons_2_SyncCell(unsafe { 
+    CachedIcons_2_SyncCell(unsafe {
         std::array::from_fn::<_, 500, _>(|_| {
             let mut __v: IconCacheClass = std::mem::zeroed();
-            
+
             __v
         })
-    
+
     })
 }
 
@@ -95,7 +99,7 @@ unsafe impl<T> Sync for IconSetList_3_SyncCell<T> {}
 unsafe impl<T> Send for IconSetList_3_SyncCell<T> {}
 
 unsafe fn __static_init_IconSetList_3() -> IconSetList_3_SyncCell<[tIconSetType; 100]> {
-    IconSetList_3_SyncCell(unsafe {  [<tIconSetType>::default(); 100] 
+    IconSetList_3_SyncCell(unsafe {  [<tIconSetType>::default(); 100]
     })
 }
 
@@ -128,7 +132,7 @@ unsafe impl<T> Sync for IconCacheLookup_4_SyncCell<T> {}
 unsafe impl<T> Send for IconCacheLookup_4_SyncCell<T> {}
 
 unsafe fn __static_init_IconCacheLookup_4() -> IconCacheLookup_4_SyncCell<[i16; 3000]> {
-    IconCacheLookup_4_SyncCell(unsafe {  [0_i16; 3000] 
+    IconCacheLookup_4_SyncCell(unsafe {  [0_i16; 3000]
     })
 }
 
@@ -161,7 +165,7 @@ unsafe impl<T> Sync for CachedIconsDrawn_5_SyncCell<T> {}
 unsafe impl<T> Send for CachedIconsDrawn_5_SyncCell<T> {}
 
 unsafe fn __static_init_CachedIconsDrawn_5() -> CachedIconsDrawn_5_SyncCell<i32> {
-    CachedIconsDrawn_5_SyncCell(unsafe {  0 
+    CachedIconsDrawn_5_SyncCell(unsafe {  0
     })
 }
 
@@ -194,7 +198,7 @@ unsafe impl<T> Sync for UnCachedIconsDrawn_6_SyncCell<T> {}
 unsafe impl<T> Send for UnCachedIconsDrawn_6_SyncCell<T> {}
 
 unsafe fn __static_init_UnCachedIconsDrawn_6() -> UnCachedIconsDrawn_6_SyncCell<i32> {
-    UnCachedIconsDrawn_6_SyncCell(unsafe {  0 
+    UnCachedIconsDrawn_6_SyncCell(unsafe {  0
     })
 }
 
@@ -227,7 +231,7 @@ unsafe impl<T> Sync for CacheMemoryExhausted_7_SyncCell<T> {}
 unsafe impl<T> Send for CacheMemoryExhausted_7_SyncCell<T> {}
 
 unsafe fn __static_init_CacheMemoryExhausted_7() -> CacheMemoryExhausted_7_SyncCell<i32> {
-    CacheMemoryExhausted_7_SyncCell(unsafe {  0_i32 
+    CacheMemoryExhausted_7_SyncCell(unsafe {  0_i32
     })
 }
 
@@ -579,7 +583,7 @@ unsafe impl<T> Sync for _one_time_init_27_SyncCell<T> {}
 unsafe impl<T> Send for _one_time_init_27_SyncCell<T> {}
 
 unsafe fn __static_init__one_time_init_27() -> _one_time_init_27_SyncCell<i32> {
-    _one_time_init_27_SyncCell(unsafe {  0 
+    _one_time_init_27_SyncCell(unsafe {  0
     })
 }
 
@@ -612,7 +616,7 @@ unsafe impl<T> Sync for _clip_table_28_SyncCell<T> {}
 unsafe impl<T> Send for _clip_table_28_SyncCell<T> {}
 
 unsafe fn __static_init__clip_table_28() -> _clip_table_28_SyncCell<[*mut c_void; 16]> {
-    _clip_table_28_SyncCell(unsafe { 
+    _clip_table_28_SyncCell(unsafe {
         [
             std::ptr::null_mut(),
             std::ptr::null_mut(),
@@ -631,7 +635,7 @@ unsafe fn __static_init__clip_table_28() -> _clip_table_28_SyncCell<[*mut c_void
             std::ptr::null_mut(),
             std::ptr::null_mut(),
         ]
-    
+
     })
 }
 
@@ -1321,7 +1325,7 @@ unsafe impl<T> Sync for LastIconset_33_SyncCell<T> {}
 unsafe impl<T> Send for LastIconset_33_SyncCell<T> {}
 
 unsafe fn __static_init_LastIconset_33() -> LastIconset_33_SyncCell<u32> {
-    LastIconset_33_SyncCell(unsafe {  0_u32 
+    LastIconset_33_SyncCell(unsafe {  0_u32
     })
 }
 
@@ -1354,7 +1358,7 @@ unsafe impl<T> Sync for StampPtr_34_SyncCell<T> {}
 unsafe impl<T> Send for StampPtr_34_SyncCell<T> {}
 
 unsafe fn __static_init_StampPtr_34() -> StampPtr_34_SyncCell<u32> {
-    StampPtr_34_SyncCell(unsafe {  0_u32 
+    StampPtr_34_SyncCell(unsafe {  0_u32
     })
 }
 
@@ -1387,7 +1391,7 @@ unsafe impl<T> Sync for IsTrans_35_SyncCell<T> {}
 unsafe impl<T> Send for IsTrans_35_SyncCell<T> {}
 
 unsafe fn __static_init_IsTrans_35() -> IsTrans_35_SyncCell<u32> {
-    IsTrans_35_SyncCell(unsafe {  0_u32 
+    IsTrans_35_SyncCell(unsafe {  0_u32
     })
 }
 
@@ -1420,7 +1424,7 @@ unsafe impl<T> Sync for MapPtr_8_SyncCell<T> {}
 unsafe impl<T> Send for MapPtr_8_SyncCell<T> {}
 
 unsafe fn __static_init_MapPtr_8() -> MapPtr_8_SyncCell<u32> {
-    MapPtr_8_SyncCell(unsafe {  0_u32 
+    MapPtr_8_SyncCell(unsafe {  0_u32
     })
 }
 
@@ -1453,7 +1457,7 @@ unsafe impl<T> Sync for IconWidth_9_SyncCell<T> {}
 unsafe impl<T> Send for IconWidth_9_SyncCell<T> {}
 
 unsafe fn __static_init_IconWidth_9() -> IconWidth_9_SyncCell<u32> {
-    IconWidth_9_SyncCell(unsafe {  0_u32 
+    IconWidth_9_SyncCell(unsafe {  0_u32
     })
 }
 
@@ -1486,7 +1490,7 @@ unsafe impl<T> Sync for IconHeight_10_SyncCell<T> {}
 unsafe impl<T> Send for IconHeight_10_SyncCell<T> {}
 
 unsafe fn __static_init_IconHeight_10() -> IconHeight_10_SyncCell<u32> {
-    IconHeight_10_SyncCell(unsafe {  0_u32 
+    IconHeight_10_SyncCell(unsafe {  0_u32
     })
 }
 
@@ -1519,7 +1523,7 @@ unsafe impl<T> Sync for IconSize_11_SyncCell<T> {}
 unsafe impl<T> Send for IconSize_11_SyncCell<T> {}
 
 unsafe fn __static_init_IconSize_11() -> IconSize_11_SyncCell<u32> {
-    IconSize_11_SyncCell(unsafe {  0_u32 
+    IconSize_11_SyncCell(unsafe {  0_u32
     })
 }
 
@@ -1552,7 +1556,7 @@ unsafe impl<T> Sync for IconCount_12_SyncCell<T> {}
 unsafe impl<T> Send for IconCount_12_SyncCell<T> {}
 
 unsafe fn __static_init_IconCount_12() -> IconCount_12_SyncCell<u32> {
-    IconCount_12_SyncCell(unsafe {  0_u32 
+    IconCount_12_SyncCell(unsafe {  0_u32
     })
 }
 
@@ -2061,7 +2065,7 @@ unsafe impl<T> Sync for cnc_delta_dst_41_SyncCell<T> {}
 unsafe impl<T> Send for cnc_delta_dst_41_SyncCell<T> {}
 
 unsafe fn __static_init_cnc_delta_dst_41() -> cnc_delta_dst_41_SyncCell<*mut u8> {
-    cnc_delta_dst_41_SyncCell(unsafe {  std::ptr::null_mut() 
+    cnc_delta_dst_41_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -2094,7 +2098,7 @@ unsafe impl<T> Sync for cnc_delta_src_42_SyncCell<T> {}
 unsafe impl<T> Send for cnc_delta_src_42_SyncCell<T> {}
 
 unsafe fn __static_init_cnc_delta_src_42() -> cnc_delta_src_42_SyncCell<*const u8> {
-    cnc_delta_src_42_SyncCell(unsafe {  std::ptr::null() 
+    cnc_delta_src_42_SyncCell(unsafe {  std::ptr::null()
     })
 }
 
@@ -2127,7 +2131,7 @@ unsafe impl<T> Sync for cnc_delta_width_43_SyncCell<T> {}
 unsafe impl<T> Send for cnc_delta_width_43_SyncCell<T> {}
 
 unsafe fn __static_init_cnc_delta_width_43() -> cnc_delta_width_43_SyncCell<i32> {
-    cnc_delta_width_43_SyncCell(unsafe {  0_i32 
+    cnc_delta_width_43_SyncCell(unsafe {  0_i32
     })
 }
 
@@ -2512,7 +2516,7 @@ unsafe impl<T> Sync for CurrentPalette_13_SyncCell<T> {}
 unsafe impl<T> Send for CurrentPalette_13_SyncCell<T> {}
 
 unsafe fn __static_init_CurrentPalette_13() -> CurrentPalette_13_SyncCell<[u8; 768]> {
-    CurrentPalette_13_SyncCell(unsafe { 
+    CurrentPalette_13_SyncCell(unsafe {
         [
             255_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8,
             0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8,
@@ -2570,7 +2574,7 @@ unsafe fn __static_init_CurrentPalette_13() -> CurrentPalette_13_SyncCell<[u8; 7
             0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8,
             0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8,
         ]
-    
+
     })
 }
 
@@ -2603,7 +2607,7 @@ unsafe impl<T> Sync for PaletteTable_14_SyncCell<T> {}
 unsafe impl<T> Send for PaletteTable_14_SyncCell<T> {}
 
 unsafe fn __static_init_PaletteTable_14() -> PaletteTable_14_SyncCell<[u8; 1024]> {
-    PaletteTable_14_SyncCell(unsafe {  [0_u8; 1024] 
+    PaletteTable_14_SyncCell(unsafe {  [0_u8; 1024]
     })
 }
 
@@ -2805,9 +2809,9 @@ pub unsafe fn LCW_Uncompress_54(
     mut dest: *mut c_void,
     mut length_: u32,
 ) -> u32 {
-    let mut a1stdest: u64 = 0_u64;
-    let mut maxlen: u64 = 0_u64;
-    let mut lastbyte: u64 = 0_u64;
+    let mut a1stdest: u32 = 0_u32;
+    let mut maxlen: u32 = 0_u32;
+    let mut lastbyte: u32 = 0_u32;
     {
         let mut dst: *mut u8 = (dest as *mut u8);
         let mut dst_start: *mut u8 = dst;
@@ -2922,12 +2926,12 @@ pub unsafe fn Buffer_To_Page_55(
     mut src: *mut c_void,
     mut dest: *mut c_void,
 ) -> i32 {
-    let mut x1_pixel: u64 = 0_u64;
-    let mut y1_pixel: u64 = 0_u64;
-    let mut scr_x: u64 = 0_u64;
-    let mut scr_y: u64 = 0_u64;
-    let mut dest_ajust_width: u64 = 0_u64;
-    let mut scr_ajust_width: u64 = 0_u64;
+    let mut x1_pixel: u32 = 0_u32;
+    let mut y1_pixel: u32 = 0_u32;
+    let mut scr_x: u32 = 0_u32;
+    let mut scr_y: u32 = 0_u32;
+    let mut dest_ajust_width: u32 = 0_u32;
+    let mut scr_ajust_width: u32 = 0_u32;
     {
         if (src).is_null() {
             return 0;

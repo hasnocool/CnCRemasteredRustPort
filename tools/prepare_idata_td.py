@@ -149,7 +149,9 @@ int main()
 """
 
 EXPECTED = (
-    'size 16 40 104 376',
+    # Pinned: TechnoTypeClass/InfantryTypeClass shrink by 8 (cnc_long
+    # fields are 4 bytes; pre-pin LP64 `long` gave 104/376).
+    'size 16 40 96 368',
     'enum -1 0 19 20 25 34 21',
     'enum2 18 2 0 1',
     'ref 0 E1 101 1 1 1 1 0 0 0 1 0 50 0 0 1 1 0 0 0 0 0 1 0 0 1 100 1 1 0 24 10 8 -1 1019 0 3 -1 0 1 0 0 0 0 0 2 2 0 1 1 8 1 1 192 1 8 16 6 6 64 8 8 128 2 2 144 4 4 176 2 2 192 6 8 256 16 0 272 16 0 288 13 0 292 10 0 301 2 0 303 6 0 309 2 0 311 4 0 315 5 0 319 2 0 321 4 0 325 5 0 330 5 0 382 8 0 398 8 0 398 8 0 406 12 0 418 18 0 436 3 3 460 3 3 484 3 3 508 3 3 0 1 1 0 1 1 0 1 1',
@@ -346,6 +348,12 @@ def main() -> int:
     root = (Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT).resolve()
     if not (root / "idata.cpp").is_file():
         fail("%s does not hold the extraction" % root)
+    # Pinned: Win32 `long` -> cnc_long/cnc_ulong in place (idempotent),
+    # so the probe sizes above are the pinned sizes.
+    from cnc_long import pin_long_file
+    for f in sorted(root.rglob("*")):
+        if f.suffix in (".cpp", ".h", ".hpp") and f.is_file():
+            pin_long_file(f)
 
     assert_text(root)
     compile_extraction(root)

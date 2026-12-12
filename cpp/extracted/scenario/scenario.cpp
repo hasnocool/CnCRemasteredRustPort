@@ -1,16 +1,19 @@
+#include <stdint.h>
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 //Mono_Printf("%d %s\n",__LINE__,__FILE__);
@@ -505,7 +508,7 @@ bool Read_Scenario(char * name)
 		if(readini) {
 			/*
 			** Find out if the CD in the current drive is the Aftermath disc.
-		  	*/
+			*/
 #ifdef FIXIT_VERSION_3
 			int cd_index = Get_CD_Index(CCFileClass::Get_CD_Drive(), 1*60);
 			if( !( Using_DVD() && cd_index == 5 ) && cd_index != 3 ) {
@@ -526,7 +529,7 @@ bool Read_Scenario(char * name)
 					if (!RunningAsDLL) {	//PG
 						Emergency_Exit(EXIT_FAILURE);
 					}
-		     	}
+			}
 			}
 			CCINIClass ini;
 			if (ini.Load(CCFileClass("MPLAYER.INI"), false)) {
@@ -545,7 +548,7 @@ bool Read_Scenario(char * name)
 		Fill_In_Data();
 		Map.Set_View_Dimensions(0, 0, Map.MapCellWidth, Map.MapCellHeight);
 	} else {
-		
+
 #if (1)
 		char message[200];
 		if (name) {
@@ -554,14 +557,14 @@ bool Read_Scenario(char * name)
 		} else {
 			GlyphX_Debug_Print("Failed to load scenario");
 		}
-#else		
+#else
 		GamePalette.Set(FADE_PALETTE_FAST, Call_Back);
 //		Fade_Palette_To(GamePalette, FADE_PALETTE_FAST, Call_Back);
 		Show_Mouse();
 		WWMessageBox().Process(TXT_UNABLE_READ_SCENARIO);
 		Hide_Mouse();
 #endif
-		
+
 		BEnd(BENCH_SCENARIO);
 		return(false);
 	}
@@ -2079,7 +2082,7 @@ bool Read_Scenario_INI(char * fname, bool )
 		** If this is scenario 1 then it should be on all CDs unless its an ant scenario
 		*/
 		if (Scen.Scenario == 1 && Scen.ScenarioName[2] != 'A') {
-	   	RequiredCD = -1;
+		RequiredCD = -1;
 		} else {
 //			Mono_Printf("Read_SCen_INI scenario is: %s\n", Scen.ScenarioName);
 			/*
@@ -2116,10 +2119,10 @@ bool Read_Scenario_INI(char * fname, bool )
 				** This is a solo game. If the scenario number is >= 20 or its an ant mission
 				** then we need the counterstrike CD (2)
 				*/
-     			if (Scen.Scenario >= 20 || Scen.ScenarioName[2] == 'A') {
+			if (Scen.Scenario >= 20 || Scen.ScenarioName[2] == 'A') {
 					RequiredCD = 2;
 #ifdef FIXIT_CSII	//	checked - ajw 9/28/98
-     				if (Scen.Scenario >= 36 && Scen.ScenarioName[2] != 'A') {
+				if (Scen.Scenario >= 36 && Scen.ScenarioName[2] != 'A') {
 						RequiredCD = 3;
 #ifdef BOGUSCD
 	RequiredCD = -1;
@@ -2141,7 +2144,7 @@ bool Read_Scenario_INI(char * fname, bool )
 
 						}
 					}
-     			}
+			}
 			}
 		}
 #ifdef FIXIT_CSII	//	checked - ajw 9/28/98
@@ -2166,7 +2169,7 @@ bool Read_Scenario_INI(char * fname, bool )
 			if (!RunningAsDLL) {	//PG
 				Emergency_Exit(EXIT_FAILURE);
 			}
-     	}
+	}
 	} else {
 		/*
 		** This is a user scenario so any old CD will do.
@@ -2205,9 +2208,9 @@ bool Read_Scenario_INI(char * fname, bool )
 			**	maps will abort the scenario load.
 			*/
 			if (Scen.ScenarioName[2] != 'M' || Scen.Scenario >= 25) {
-#if (1)				
+#if (1)
 				GlyphX_Debug_Print("Scenario digest is wrong");
-#else				
+#else
 				GamePalette.Set();
 				WWMessageBox().Process(TXT_SCENARIO_ERROR, TXT_OK);
 #endif
@@ -2321,7 +2324,7 @@ bool Read_Scenario_INI(char * fname, bool )
 	len = strlen(buffer);
 	for (int i = 0; i < len; i++) {
 		val = (unsigned char)buffer[i];
-		Add_CRC(&ScenarioCRC, (unsigned long)val);
+		Add_CRC(&ScenarioCRC, (cnc_ulong)val);
 	}
 #endif
 
@@ -2450,7 +2453,7 @@ bool Read_Scenario_INI(char * fname, bool )
 	Base.Read_INI(ini);
 	Call_Back();
 
-      	/*
+	/*
 	**	Read in any normal overlay objects.
 	*/
 	OverlayClass::Read_INI(ini);
@@ -2670,7 +2673,7 @@ bool Read_Scenario_INI(char * fname, bool )
 		if (Session.Type == GAME_SKIRMISH || Session.Type == GAME_GLYPHX_MULTIPLAYER) {
 			bAftermathMultiplayer = NewUnitsEnabled = OverrideNewUnitsEnabled;
 		}
-	}	
+	}
 #endif
 	ScenarioInit--;
 	return(true);
@@ -3169,7 +3172,7 @@ static void Create_Units(bool official)
 	*/
 	int look_for = Session.Players.Count();
 #endif
-		
+
 	for (int waycount = 0; waycount < 26; waycount++) {
 //	for (int waycount = 0; waycount < max(4, Session.Players.Count()+Session.Options.AIPlayers); waycount++) {
 		if (Scen.Waypoint[waycount] != -1) {
@@ -3223,7 +3226,7 @@ static void Create_Units(bool official)
 		**	wapoint from the existing houses.
 		*/
 		if (!UseGlyphXStartLocations) {
-		
+
 			if (numtaken == 0) {
 				int pick = Random_Pick(0, num_waypts-1);
 				centroid = waypts[pick];
@@ -3282,7 +3285,7 @@ static void Create_Units(bool official)
 				numtaken++;
 			}
 		} else {
-			
+
 			/*
 			** New code that respects the start locations passed in from GlyphX.
 			**

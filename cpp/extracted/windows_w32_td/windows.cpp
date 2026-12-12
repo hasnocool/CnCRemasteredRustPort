@@ -1,16 +1,19 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 /* $Header: g:/library/source/rcs/./windows.c 1.12 1994/05/20 15:35:25 joe_bostic Exp $ */
@@ -444,7 +447,7 @@ void Window_Print(char const string[], ...)
 		*/
 		if (!AltSource) {
 			if (c == '%') {
-		 		switch(tolower(Char[0])) {
+				switch(tolower(Char[0])) {
 					case 's':
 						AltSource = va_arg(arg, char*);
 						if (AltSource) {
@@ -518,7 +521,7 @@ void Window_Print(char const string[], ...)
 				Flush_Line();
 				WinCy = Fetch_Char();
 				//WinCy = MAX(0, WinCy);
-				WinCy = MIN((long)WindowLines-1, (long)WinCy);
+				WinCy = MIN((cnc_long)WindowLines-1, (cnc_long)WinCy);
 				break;
 
 			/*
@@ -557,7 +560,7 @@ void Window_Print(char const string[], ...)
 					WinCy++;
 				}
 #else
-	  			WinCy++;
+				WinCy++;
 #endif
 
 				break;
@@ -609,7 +612,7 @@ void Window_Print(char const string[], ...)
 								x + WindowWidth - 1, y + (FontHeight+FontYSpacing) - 1, (unsigned char)WinB);
 
 					ScrollCounter++;
-		  			WinCy++;
+					WinCy++;
 				}
 				else {
 					WinCx = WPos * (FontWidth+FontXSpacing);

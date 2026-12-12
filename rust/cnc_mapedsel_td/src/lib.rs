@@ -208,7 +208,7 @@ pub fn object_set(idx: i32, field: i32, value: i64) {
     unsafe {
         let o = &mut *object_ptr(idx);
         match field {
-            0 => o.Coord = value,
+            0 => o.Coord = value as i32,
             1 => o.Strength = value as i32,
             2 => o.RTTI = value as i32,
             3 => o.IsTechnoFlag = value != 0,
@@ -231,7 +231,7 @@ pub fn object_get(idx: i32, field: i32) -> i64 {
     unsafe {
         let o = &*object_ptr(idx);
         match field {
-            0 => o.Coord,
+            0 => o.Coord as i64,
             1 => o.Strength as i64,
             2 => o.RTTI as i64,
             3 => o.IsTechnoFlag as i64,
@@ -276,7 +276,7 @@ pub fn base_add_node(obj_idx: i32, cell: i64) {
         if (*base).NodeCount < 4 {
             let n = (*base).NodeCount as usize;
             (*base).Nodes[n].Building = object_ptr(obj_idx);
-            (*base).Nodes[n].Coord = cell;
+            (*base).Nodes[n].Coord = cell as i32;
             (*base).NodeCount += 1;
         }
     }
@@ -354,7 +354,7 @@ pub fn set_field(m: *mut MapEditClass, field: i32, value: i64) {
     unsafe {
         match field {
             0 => (*m).ZoneCell = value as i32,
-            1 => (*m).TacticalCoord = value,
+            1 => (*m).TacticalCoord = value as i32,
             2 => (*m).TacPixelX = value as i32,
             3 => (*m).TacPixelY = value as i32,
             4 => (*m).TacLeptonWidth = value as i16,
@@ -428,7 +428,7 @@ pub fn snapshot_values(m: *const MapEditClass) -> [i64; SNAPSHOT_LEN] {
             out[2] = object_idx(this.GrabbedObject);
             out[3] = this.GrabOffset as i64;
             out[4] = this.ZoneCell as i64;
-            out[5] = this.TacticalCoord;
+            out[5] = this.TacticalCoord as i64;
             out[6] = this.TacPixelX as i64;
             out[7] = this.TacPixelY as i64;
             out[8] = this.TacLeptonWidth as i64;
@@ -499,7 +499,7 @@ pub fn snapshot_values(m: *const MapEditClass) -> [i64; SNAPSHOT_LEN] {
         out[106] = r.BaseGetNodeCalls as i64;
         let base = &*generated::Base_17_get();
         out[107] = if base.NodeCount > 0 {
-            base.Nodes[0].Coord
+            base.Nodes[0].Coord as i64
         } else {
             0
         };

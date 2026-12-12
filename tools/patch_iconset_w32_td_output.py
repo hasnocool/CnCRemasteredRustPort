@@ -38,6 +38,12 @@ def main():
     for name in NAMES:
         text = re.sub(r"\b%s_\d+\b" % name, name, text)
     text = re.sub(r"\b(CNC_ICONSET_W32_TD_[A-Za-z]+?)_\d+\b", r"\1", text)
+    old_icons = "Add_Long_To_Pointer_1(iconset, (((*icontrol).Icons as i64) as i32))"
+    assert text.count(old_icons) == 1, "Icons pointer cast"
+    text = text.replace(old_icons, "((iconset as *mut u8).wrapping_add((*icontrol).Icons as usize) as *mut c_void)")
+    old_map = "Add_Long_To_Pointer_1(iconset, (((*icontrol).Map as i64) as i32))"
+    assert text.count(old_map) == 1, "Map pointer cast"
+    text = text.replace(old_map, "((iconset as *mut u8).wrapping_add((*icontrol).Map as usize) as *mut c_void)")
     text = text.rstrip() + "\n" + POSTLUDE
     dst.write_text(text)
     return 0

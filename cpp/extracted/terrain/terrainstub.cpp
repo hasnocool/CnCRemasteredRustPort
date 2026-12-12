@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // Recorder/config TU for the terrain closure. Mirrors
 // `rust/cnc_terrain/src/lib.rs` record for record.
 #include "terrain.h"
@@ -8,7 +11,7 @@ extern "C" TerrainClass *CNC_Terrain_Pool_Slot(int index);
 bool GameActive = true;
 bool Debug_Map = false;
 bool IsTheaterShape = false;
-long Frame = 1000;
+cnc_long Frame = 1000;
 RuleStub Rule = { 2 };
 ScenStub Scen = { 0 };
 MapClass Map = {};
@@ -441,8 +444,8 @@ const CNC_Terrain_Record *CNC_Terrain_Record_Get(void)
 
 void CNC_Terrain_Set_GameActive(int value) { GameActive = value != 0; }
 void CNC_Terrain_Set_DebugMap(int value) { Debug_Map = value != 0; }
-void CNC_Terrain_Set_Frame(long value) { Frame = value; }
-void CNC_Terrain_Set_GrowthRate(long value) { Rule.GrowthRate = value; }
+void CNC_Terrain_Set_Frame(cnc_long value) { Frame = value; }
+void CNC_Terrain_Set_GrowthRate(cnc_long value) { Rule.GrowthRate = value; }
 void CNC_Terrain_Set_Theater(int value) { Scen.Theater = value; }
 
 void CNC_Terrain_Set_Type(int index, int type, unsigned center_base, int theater,

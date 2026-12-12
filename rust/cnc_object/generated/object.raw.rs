@@ -6,6 +6,22 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub type KindType = u8;
 pub const KindType_KIND_NONE: KindType = 0;
 pub const KindType_KIND_CELL: KindType = 1;
@@ -2157,46 +2173,46 @@ pub unsafe fn Distance_48(mut x1: i32, mut y1: i32, mut x2: i32, mut y2: i32) ->
     MovableUnsafe,
 )]
 #[memberwise(copy_assign)]
-#[cpp_from(i64, construct, value)]
-#[cpp_into(i64, to_i64)]
+#[cpp_from(i32, construct, value)]
+#[cpp_into(i32, to_i32)]
 pub struct TCountDownTimerClass {
-    pub Started: i64,
-    pub DelayTime: i64,
+    pub Started: i32,
+    pub DelayTime: i32,
 }
 impl TCountDownTimerClass {
-    pub unsafe fn construct(this: *mut Self, mut set: i64) {
-        (&raw mut (*this).Started).write(0_i64);
-        (&raw mut (*this).DelayTime).write(0_i64);
+    pub unsafe fn construct(this: *mut Self, mut set: i32) {
+        (&raw mut (*this).Started).write(0_i32);
+        (&raw mut (*this).DelayTime).write(0_i32);
         (unsafe { TCountDownTimerClass::Set(this, set) });
     }
-    pub unsafe fn to_i64(this: *const Self) -> i64 {
+    pub unsafe fn to_i32(this: *const Self) -> i32 {
         return (unsafe { TCountDownTimerClass::Time(this) });
     }
-    pub unsafe fn Set(this: *mut Self, mut set: i64) {
+    pub unsafe fn Set(this: *mut Self, mut set: i32) {
         (*this).Started = (*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_53));
         (*this).DelayTime = set;
     }
     pub unsafe fn Clear(this: *mut Self) {
-        (*this).Started = (-1_i32 as i64);
-        (*this).DelayTime = 0_i64;
+        (*this).Started = -1_i32;
+        (*this).DelayTime = 0;
     }
-    pub unsafe fn Get_Start(this: *const Self) -> i64 {
+    pub unsafe fn Get_Start(this: *const Self) -> i32 {
         return ((*this).Started);
     }
-    pub unsafe fn Get_Delay(this: *const Self) -> i64 {
+    pub unsafe fn Get_Delay(this: *const Self) -> i32 {
         return ((*this).DelayTime);
     }
     pub unsafe fn Active(this: *const Self) -> bool {
-        return (((*this).Started) != (-1_i32 as i64));
+        return (((*this).Started) != (-1_i32));
     }
     pub unsafe fn Expired(this: *const Self) -> i32 {
-        return (((unsafe { TCountDownTimerClass::Time(this) }) == (0_i64)) as i32);
+        return (((unsafe { TCountDownTimerClass::Time(this) }) == (0)) as i32);
     }
-    pub unsafe fn Time(this: *const Self) -> i64 {
-        let mut remain: i64 = (((*this).DelayTime)
+    pub unsafe fn Time(this: *const Self) -> i32 {
+        let mut remain: i32 = (((*this).DelayTime)
             - ((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_53)) - ((*this).Started)));
-        if ((remain) < (0_i64)) {
-            remain = 0_i64;
+        if ((remain) < (0)) {
+            remain = 0;
         }
         return (remain);
     }
@@ -2207,7 +2223,7 @@ impl DestructibleUnsafe for TCountDownTimerClass {
 impl DefaultConstructibleUnsafe for TCountDownTimerClass {
     unsafe fn default_constructor(this: *mut Self) {
         unsafe {
-            TCountDownTimerClass::construct(this, 0_i64);
+            TCountDownTimerClass::construct(this, 0);
         }
     }
 }
@@ -2215,14 +2231,14 @@ impl DefaultConstructibleUnsafe for TCountDownTimerClass {
 #[derive(
     Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, TriviallyCopyableUnsafe,
 )]
-#[cpp_into(u64, to_u64)]
+#[cpp_into(u32, to_u32)]
 pub struct FrameTimerClass {}
 impl FrameTimerClass {
-    pub unsafe fn operator_call(this: *const Self) -> u64 {
-        return ((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_53)) as u64);
+    pub unsafe fn operator_call(this: *const Self) -> u32 {
+        return ((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_53)) as u32);
     }
-    pub unsafe fn to_u64(this: *const Self) -> u64 {
-        return ((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_53)) as u64);
+    pub unsafe fn to_u32(this: *const Self) -> u32 {
+        return ((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_53)) as u32);
     }
 }
 impl DefaultConstructibleUnsafe for FrameTimerClass {
@@ -2374,8 +2390,8 @@ impl SuperClass {
     Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
 )]
 pub struct CreditClass {
-    pub Credits: i64,
-    pub Current: i64,
+    pub Credits: i32,
+    pub Current: i32,
     pub IsToRedraw: u32,
     pub IsUp: u32,
     pub IsAudible: u32,
@@ -2384,16 +2400,16 @@ pub struct CreditClass {
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
 pub struct RegionClass {
-    pub Threat: i64,
+    pub Threat: i32,
 }
 impl RegionClass {
     pub unsafe fn Clear(this: *mut Self) {
-        (*this).Threat = 0_i64;
+        (*this).Threat = 0;
     }
 }
 impl DefaultConstructibleUnsafe for RegionClass {
     unsafe fn default_constructor(this: *mut Self) {
-        (&raw mut (*this).Threat).write(0_i64);
+        (&raw mut (*this).Threat).write(0);
     }
 }
 impl Default for RegionClass {
@@ -2882,9 +2898,9 @@ impl DefaultConstructibleUnsafe for TeamClass {
         (&raw mut (*this).Target).write(0_u16);
         (&raw mut (*this).Total).write(0);
         (&raw mut (*this).Risk).write(0);
-        TCountDownTimerClass::construct(&raw mut (*this).SuspendTimer, 0_i64);
+        TCountDownTimerClass::construct(&raw mut (*this).SuspendTimer, 0);
         (&raw mut (*this).CurrentMission).write(0);
-        TCountDownTimerClass::construct(&raw mut (*this).TimeOut, 0_i64);
+        TCountDownTimerClass::construct(&raw mut (*this).TimeOut, 0);
         (&raw mut (*this).Member).write(std::ptr::null_mut());
         (&raw mut (*this).SaveLoadPadding).write([0_u8; 32]);
         (*this).RTTI = RTTIType_RTTI_TEAM;
@@ -3153,13 +3169,13 @@ pub struct TechnoTypeClass {
     pub SightRange: i32,
     pub Cost: i32,
     pub Level: u32,
-    pub Prerequisite: i64,
+    pub Prerequisite: i32,
     pub Risk: i32,
     pub Reward: i32,
     pub MaxSpeed: MPHType,
     pub Speed: SpeedType,
     pub MaxAmmo: i32,
-    pub Ownable: i64,
+    pub Ownable: i32,
     pub CameoData: *const ::libc::c_void,
     pub Rotation: i32,
     pub ROT: i32,
@@ -3199,13 +3215,13 @@ impl TechnoTypeClass {
         (&raw mut (*this).SightRange).write(0_i32);
         (&raw mut (*this).Cost).write(0_i32);
         (&raw mut (*this).Level).write(0_u32);
-        (&raw mut (*this).Prerequisite).write(0_i64);
+        (&raw mut (*this).Prerequisite).write(0_i32);
         (&raw mut (*this).Risk).write(0_i32);
         (&raw mut (*this).Reward).write(0_i32);
         (&raw mut (*this).MaxSpeed).write(0_u8);
         (&raw mut (*this).Speed).write((0 as libc::c_char));
         (&raw mut (*this).MaxAmmo).write(0_i32);
-        (&raw mut (*this).Ownable).write(0_i64);
+        (&raw mut (*this).Ownable).write(0_i32);
         (&raw mut (*this).CameoData).write(std::ptr::null());
         (&raw mut (*this).Rotation).write(0_i32);
         (&raw mut (*this).ROT).write(0_i32);
@@ -3249,13 +3265,13 @@ impl DefaultConstructibleUnsafe for TechnoTypeClass {
         (&raw mut (*this).SightRange).write(0_i32);
         (&raw mut (*this).Cost).write(0_i32);
         (&raw mut (*this).Level).write(0_u32);
-        (&raw mut (*this).Prerequisite).write(0_i64);
+        (&raw mut (*this).Prerequisite).write(0_i32);
         (&raw mut (*this).Risk).write(0_i32);
         (&raw mut (*this).Reward).write(0_i32);
         (&raw mut (*this).MaxSpeed).write(0_u8);
         (&raw mut (*this).Speed).write((0 as libc::c_char));
         (&raw mut (*this).MaxAmmo).write(0_i32);
-        (&raw mut (*this).Ownable).write(0_i64);
+        (&raw mut (*this).Ownable).write(0_i32);
         (&raw mut (*this).CameoData).write(std::ptr::null());
         (&raw mut (*this).Rotation).write(0_i32);
         (&raw mut (*this).ROT).write(0_i32);
@@ -3307,7 +3323,7 @@ pub struct BuildingTypeClass {
     pub ExitPoint: u32,
     pub ExitList: *const i16,
     pub Type: StructType,
-    pub CanEnter: u64,
+    pub CanEnter: u32,
     pub StartFace: DirType,
     pub Capacity: u32,
     pub Power: i32,
@@ -3572,7 +3588,7 @@ pub struct TeamTypeClass {
 )]
 #[cpp_from(i32, construct_1, value)]
 pub struct UnitTrackerClass {
-    pub UnitTotals: *mut i64,
+    pub UnitTotals: *mut i32,
     pub UnitCount: i32,
     pub InNetworkFormat: i32,
 }
@@ -3896,7 +3912,7 @@ pub struct MapClass {
     pub MapCellY: i32,
     pub MapCellWidth: i32,
     pub MapCellHeight: i32,
-    pub TotalValue: i64,
+    pub TotalValue: i32,
     pub XSize: i32,
     pub YSize: i32,
     pub Size: i32,
@@ -3947,7 +3963,7 @@ impl DefaultConstructibleUnsafe for MapClass {
         (&raw mut (*this).MapCellY).write(0);
         (&raw mut (*this).MapCellWidth).write(0);
         (&raw mut (*this).MapCellHeight).write(0);
-        (&raw mut (*this).TotalValue).write(0_i64);
+        (&raw mut (*this).TotalValue).write(0);
         (&raw mut (*this).XSize).write(0);
         (&raw mut (*this).YSize).write(0);
         (&raw mut (*this).Size).write(0);
@@ -4180,8 +4196,8 @@ pub struct HouseClass {
     pub UnitToTeleport: u16,
     pub WhoLastHurtMe: HousesType,
     pub BScan: i32,
-    pub Power: i64,
-    pub Drain: i64,
+    pub Power: i32,
+    pub Drain: i32,
     pub Control: HouseClass_HouseControl,
 }
 impl DefaultConstructibleUnsafe for HouseClass {
@@ -4217,8 +4233,8 @@ impl DefaultConstructibleUnsafe for HouseClass {
         (&raw mut (*this).UnitToTeleport).write(0_u16);
         (&raw mut (*this).WhoLastHurtMe).write(HousesType_HOUSE_NONE);
         (&raw mut (*this).BScan).write(0);
-        (&raw mut (*this).Power).write(0_i64);
-        (&raw mut (*this).Drain).write(0_i64);
+        (&raw mut (*this).Power).write(0);
+        (&raw mut (*this).Drain).write(0);
         (&raw mut (*this).Control).write(<HouseClass_HouseControl>::default());
         {
             let mut i: i32 = 0;
@@ -4415,7 +4431,7 @@ impl Default for SessionClass {
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
 pub struct ScenarioClass {
-    pub Scenario: i64,
+    pub Scenario: i32,
     pub Waypoint: [i32; 26],
     pub FadeTimer: i32,
     pub IsFadingColor: bool,
@@ -4423,7 +4439,7 @@ pub struct ScenarioClass {
 }
 impl DefaultConstructibleUnsafe for ScenarioClass {
     unsafe fn default_constructor(this: *mut Self) {
-        (&raw mut (*this).Scenario).write(0_i64);
+        (&raw mut (*this).Scenario).write(0);
         (&raw mut (*this).Waypoint).write([0_i32; 26]);
         (&raw mut (*this).FadeTimer).write(0_i32);
         (&raw mut (*this).IsFadingColor).write(false);
@@ -6300,7 +6316,7 @@ impl ObjectClass {
         this: *mut Self,
         mut _a0: *mut RadioClass,
         mut message: RadioMessageType,
-        _a2: *mut i64,
+        _a2: *mut i32,
     ) -> RadioMessageType {
         assert!(!((this).is_null()));
         assert!(((*this).IsActive != 0));

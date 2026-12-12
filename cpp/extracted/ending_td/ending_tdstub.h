@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // The closure `TIBERIANDAWN/ENDING.CPP` needs from the object model.
 //
 // The shipped unit includes `function.h`, the umbrella that pulls in the whole
@@ -82,10 +85,10 @@ class CountDownTimerClass {
 	public:
 		CountDownTimerClass(void);
 		~CountDownTimerClass(void);
-		long Set(long set, int start = TRUE);
-		long Time(void);
+		cnc_long Set(cnc_long set, int start = TRUE);
+		cnc_long Time(void);
 
-		long DelayTime;
+		cnc_long DelayTime;
 };
 
 /* `WIN32LIB/GBUFFER.H:364-371`, flattened from
@@ -193,9 +196,9 @@ void Clear_KeyBuffer(void);
 /* `FUNCTION.H:519-520`: the loader, with the shipped three-argument form the
 ** unit's `SATSEL.CPS` call uses and the four-argument form `ATTRACT2.CPS`
 ** uses. */
-long Load_Uncompress(CCFileClass const &file, GraphicBufferClass &uncomp_buff,
+cnc_long Load_Uncompress(CCFileClass const &file, GraphicBufferClass &uncomp_buff,
 	GraphicBufferClass &dest_buff);
-long Load_Uncompress(CCFileClass const &file, GraphicBufferClass &uncomp_buff,
+cnc_long Load_Uncompress(CCFileClass const &file, GraphicBufferClass &uncomp_buff,
 	GraphicBufferClass &dest_buff, void *reserved_data);
 void *Load_Alloc_Data(CCFileClass const &file);
 

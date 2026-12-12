@@ -1,16 +1,21 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 #ifdef WOLAPI_INTEGRATION
@@ -157,17 +162,17 @@ class RAChatEventSink : /////public CComObjectRoot, /////public IConnectionPoint
 	STDMETHOD(OnUserFlags)(HRESULT r, LPCSTR name, unsigned int flags, unsigned int mask);
 	STDMETHOD(OnChannelBan)(HRESULT r, LPCSTR name, int banned);
 
-	unsigned long	GetPlayerGameIP( const char* szPlayerName ) const;
+	cnc_ulong	GetPlayerGameIP( const char* szPlayerName ) const;
 	void			DeleteUserList();		//	Deletes from heap all users pointed to through pUserList.
 	void			DeleteUserIPList();
-	unsigned long	GetUserIP( const char* szName ) const;
-	
+	cnc_ulong	GetUserIP( const char* szName ) const;
+
 	void			ActionEggSound( const char* szMessage );
 
 public:
 	//	These vars are rather hackish. Basically, they are set before a callback is expected to be fired, and
 	//	then checked immediately afterwards. The rest of the time, their values are meaningless.
-	//	The idea is to force wolapi act in a modal way. In many places I "block" until a callback response to a 
+	//	The idea is to force wolapi act in a modal way. In many places I "block" until a callback response to a
 	//	wolapi request has been received.
 	bool	bRequestServerListWait;
 	bool	bRequestConnectionWait;
@@ -199,7 +204,7 @@ public:
 
 	char*			szMotd;					//	Message of the day.
 	HRESULT			hresRequestConnectionError;		//	Used to pass error hresult.
-	
+
 	HRESULT			hresRequestFindResult;	//	Used to pass hresult.
 	Channel			OnFindChannel;
 
@@ -225,12 +230,12 @@ protected:
 	void			InsertUserSorted( User* pUserNew );
 
 private:
-	long m_cRef;  // Reference Count
+	cnc_long m_cRef;  // Reference Count
 
 };
 
 //***********************************************************************************************
-class RADownloadEventSink : 
+class RADownloadEventSink :
 ///////////	public CComObjectRoot,
 	public IDownloadEvent
 {
@@ -268,7 +273,7 @@ public:
 	bool		bResumed;
 
 private:
-	long m_cRef;  // Ref count
+	cnc_long m_cRef;  // Ref count
 };
 
 //***********************************************************************************************
@@ -292,8 +297,8 @@ public:
 	// INetUtilEvent
 
 	STDMETHOD(OnGameresSent)(HRESULT res);
-	STDMETHOD(OnLadderList)(HRESULT res, Ladder *list, int totalCount, long timeStamp, int keyRung);
-	STDMETHOD(OnPing)(HRESULT res, int time, unsigned long ip, int handle);
+	STDMETHOD(OnLadderList)(HRESULT res, Ladder *list, int totalCount, cnc_long timeStamp, int keyRung);
+	STDMETHOD(OnPing)(HRESULT res, int time, cnc_ulong ip, int handle);
 
 
 	void			DeleteLadderList();		//	Deletes from heap all users pointed to through pUserList.
@@ -308,7 +313,7 @@ protected:
 	WolapiObject*	pOwner;					//	Link back to the object that contains me.
 
 private:
-	long m_cRef;  // Reference Count
+	cnc_long m_cRef;  // Reference Count
 };
 
 //***********************************************************************************************

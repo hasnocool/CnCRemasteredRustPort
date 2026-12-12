@@ -264,20 +264,20 @@ impl House {
     pub fn new(tiberium: i64, credits: i64) -> Self {
         Self {
             raw: generated::HouseClass {
-                Tiberium: tiberium,
-                Credits: credits,
+                Tiberium: tiberium as i32,
+                Credits: credits as i32,
             },
         }
     }
 
     /// Rewrite the two fields `Available_Money` sums.
     pub fn set_money(&mut self, tiberium: i64, credits: i64) {
-        self.raw.Tiberium = tiberium;
-        self.raw.Credits = credits;
+        self.raw.Tiberium = tiberium as i32;
+        self.raw.Credits = credits as i32;
     }
 
     pub fn available_money(&self) -> i64 {
-        self.raw.Credits + self.raw.Tiberium
+        self.raw.Credits as i64 + self.raw.Tiberium as i64
     }
 }
 
@@ -311,19 +311,19 @@ impl Credit {
     }
 
     pub fn credits(&self) -> i64 {
-        self.raw.Credits
+        self.raw.Credits as i64
     }
 
     pub fn set_credits(&mut self, value: i64) {
-        self.raw.Credits = value;
+        self.raw.Credits = value as i32;
     }
 
     pub fn current(&self) -> i64 {
-        self.raw.Current
+        self.raw.Current as i64
     }
 
     pub fn set_current(&mut self, value: i64) {
-        self.raw.Current = value;
+        self.raw.Current = value as i32;
     }
 
     pub fn is_to_redraw(&self) -> bool {

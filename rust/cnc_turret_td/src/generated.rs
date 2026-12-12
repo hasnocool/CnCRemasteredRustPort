@@ -1,4 +1,8 @@
 use std::ffi::{c_char};
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub type HousesType = c_char;
 pub const HousesType_HOUSE_NONE: HousesType = -1;
 pub const HousesType_HOUSE_GOOD: HousesType = 0;
@@ -179,13 +183,13 @@ unsafe impl<T> Sync for Pixel2Lepton_9_SyncCell<T> {}
 unsafe impl<T> Send for Pixel2Lepton_9_SyncCell<T> {}
 
 unsafe fn __static_init_Pixel2Lepton_9() -> Pixel2Lepton_9_SyncCell<[u8; 24]> {
-    Pixel2Lepton_9_SyncCell(unsafe { 
+    Pixel2Lepton_9_SyncCell(unsafe {
         [
             0_u8, 11_u8, 21_u8, 32_u8, 43_u8, 53_u8, 64_u8, 75_u8, 85_u8, 96_u8, 107_u8, 117_u8,
             128_u8, 139_u8, 149_u8, 160_u8, 171_u8, 181_u8, 192_u8, 203_u8, 213_u8, 224_u8, 235_u8,
             245_u8,
         ]
-    
+
     })
 }
 
@@ -218,7 +222,7 @@ unsafe impl<T> Sync for Facing32_10_SyncCell<T> {}
 unsafe impl<T> Send for Facing32_10_SyncCell<T> {}
 
 unsafe fn __static_init_Facing32_10() -> Facing32_10_SyncCell<[u8; 256]> {
-    Facing32_10_SyncCell(unsafe { 
+    Facing32_10_SyncCell(unsafe {
     [
         0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 2_u8,
         2_u8, 2_u8, 2_u8, 2_u8, 2_u8, 2_u8, 2_u8, 3_u8, 3_u8, 3_u8, 3_u8, 3_u8, 3_u8, 3_u8, 3_u8,
@@ -344,7 +348,7 @@ unsafe impl<T> Sync for CosTable_16_SyncCell<T> {}
 unsafe impl<T> Send for CosTable_16_SyncCell<T> {}
 
 unsafe fn __static_init_CosTable_16() -> CosTable_16_SyncCell<[u8; 256]> {
-    CosTable_16_SyncCell(unsafe { 
+    CosTable_16_SyncCell(unsafe {
     [
         0_u8, 3_u8, 6_u8, 9_u8, 12_u8, 15_u8, 18_u8, 21_u8, 24_u8, 27_u8, 30_u8, 33_u8, 36_u8,
         39_u8, 42_u8, 45_u8, 48_u8, 51_u8, 54_u8, 57_u8, 59_u8, 62_u8, 65_u8, 67_u8, 70_u8, 73_u8,
@@ -403,7 +407,7 @@ unsafe impl<T> Sync for SinTable_17_SyncCell<T> {}
 unsafe impl<T> Send for SinTable_17_SyncCell<T> {}
 
 unsafe fn __static_init_SinTable_17() -> SinTable_17_SyncCell<[u8; 256]> {
-    SinTable_17_SyncCell(unsafe { 
+    SinTable_17_SyncCell(unsafe {
     [
         127_u8, 126_u8, 126_u8, 126_u8, 126_u8, 126_u8, 125_u8, 125_u8, 124_u8, 123_u8, 123_u8,
         122_u8, 121_u8, 120_u8, 119_u8, 118_u8, 117_u8, 116_u8, 114_u8, 113_u8, 112_u8, 110_u8,
@@ -459,47 +463,47 @@ pub unsafe fn Coord_Move_18(mut start: u32, mut dir: DirType, mut distance: u16)
 #[repr(C)]
 #[derive(Clone)]
 pub struct TCountDownTimerClass {
-    pub Started: i64,
-    pub DelayTime: i64,
+    pub Started: i32,
+    pub DelayTime: i32,
 }
 impl TCountDownTimerClass {
-    pub unsafe fn construct(this: *mut Self, mut set: i64) {
-        (&raw mut (*this).Started).write(0_i64);
-        (&raw mut (*this).DelayTime).write(0_i64);
+    pub unsafe fn construct(this: *mut Self, mut set: i32) {
+        (&raw mut (*this).Started).write(0_i32);
+        (&raw mut (*this).DelayTime).write(0_i32);
         (unsafe { TCountDownTimerClass::Set(this, set) });
     }
-    pub unsafe fn operator_assign_3(this: *mut Self, mut set: i64) -> *mut TCountDownTimerClass {
+    pub unsafe fn operator_assign_3(this: *mut Self, mut set: i32) -> *mut TCountDownTimerClass {
         (unsafe { TCountDownTimerClass::Set(this, set) });
         return &mut (*this);
     }
-    pub unsafe fn to_i64(this: *const Self) -> i64 {
+    pub unsafe fn to_i32(this: *const Self) -> i32 {
         return (unsafe { TCountDownTimerClass::Time(this) });
     }
-    pub unsafe fn Set(this: *mut Self, mut set: i64) {
+    pub unsafe fn Set(this: *mut Self, mut set: i32) {
         (*this).Started = (crate::rec_frame());
         (*this).DelayTime = set;
     }
     pub unsafe fn Clear(this: *mut Self) {
-        (*this).Started = (-1_i32 as i64);
-        (*this).DelayTime = 0_i64;
+        (*this).Started = -1_i32;
+        (*this).DelayTime = 0;
     }
-    pub unsafe fn Get_Start(this: *const Self) -> i64 {
+    pub unsafe fn Get_Start(this: *const Self) -> i32 {
         return ((*this).Started);
     }
-    pub unsafe fn Get_Delay(this: *const Self) -> i64 {
+    pub unsafe fn Get_Delay(this: *const Self) -> i32 {
         return ((*this).DelayTime);
     }
     pub unsafe fn Active(this: *const Self) -> bool {
-        return (((*this).Started) != (-1_i32 as i64));
+        return (((*this).Started) != (-1_i32));
     }
     pub unsafe fn Expired(this: *const Self) -> i32 {
-        return (((unsafe { TCountDownTimerClass::Time(this) }) == (0_i64)) as i32);
+        return (((unsafe { TCountDownTimerClass::Time(this) }) == (0)) as i32);
     }
-    pub unsafe fn Time(this: *const Self) -> i64 {
-        let mut remain: i64 = (((*this).DelayTime)
+    pub unsafe fn Time(this: *const Self) -> i32 {
+        let mut remain: i32 = (((*this).DelayTime)
             - ((crate::rec_frame()) - ((*this).Started)));
-        if ((remain) < (0_i64)) {
-            remain = 0_i64;
+        if ((remain) < (0)) {
+            remain = 0;
         }
         return (remain);
     }
@@ -604,7 +608,7 @@ impl Default for FacingClass {
         unsafe {
             {
                 let mut __v: FacingClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -667,7 +671,7 @@ impl DriveClass {
     pub unsafe fn construct_1(this: *mut Self, mut classid: UnitType, mut house: HousesType) {
         (&raw mut (*this).Class).write(std::ptr::null());
         (&raw mut (*this).Coord).write(0_u32);
-        
+
         (&raw mut (*this).TarCom).write(0_u16);
         (&raw mut (*this).NavCom).write(0_u16);
         (&raw mut (*this).IsRotating).write(0_u32);
@@ -726,15 +730,15 @@ pub unsafe fn construct_1(this: *mut Self, mut classid: UnitType, mut house: Hou
         // DriveClass(classid, house)` + body `Reload = 0;` (TURRET.CPP).
         DriveClass::construct_1(this as *mut DriveClass, classid, house);
         FacingClass::construct(&raw mut (*this).SecondaryFacing);
-        TCountDownTimerClass::construct(&raw mut (*this).Reload, 0_i64);
-        (unsafe { TCountDownTimerClass::operator_assign_3(&raw mut (*this).Reload, 0_i64) });
+        TCountDownTimerClass::construct(&raw mut (*this).Reload, 0_i32);
+        (unsafe { TCountDownTimerClass::operator_assign_3(&raw mut (*this).Reload, 0_i32) });
     }
     pub unsafe fn construct(this: *mut Self) {
         // The shipped `TurretClass(void)` is empty and implicitly
         // default-constructs the base and both members.
         DriveClass::construct(this as *mut DriveClass);
         FacingClass::construct(&raw mut (*this).SecondaryFacing);
-        TCountDownTimerClass::construct(&raw mut (*this).Reload, 0_i64);
+        TCountDownTimerClass::construct(&raw mut (*this).Reload, 0_i32);
     }
 pub unsafe fn Ok_To_Move(&mut self, mut dir: DirType) -> bool {
         if ((*self.Class).IsLockTurret != 0) {
@@ -825,13 +829,12 @@ pub unsafe fn Fire_At(this: *mut Self, mut target: u16, mut which: i32) -> *mut 
             if !(bullet).is_null() {
                 if (((unsafe { DriveClass::to_UnitType((&raw const (*this)) as *const DriveClass) }) as i32)
                     == (UnitType_UNIT_MSAM as i32))
-                    && ((unsafe { TCountDownTimerClass::to_i64(&raw const (*this).Reload) })
-                        == (0_i64))
+                    && ((unsafe { TCountDownTimerClass::to_i32(&raw const (*this).Reload) }) == (0))
                 {
                     (unsafe {
                         TCountDownTimerClass::operator_assign_3(
                             &raw mut (*this).Reload,
-                            (((15) * (30)) as i64),
+                            ((15) * (30)),
                         )
                     });
                 }

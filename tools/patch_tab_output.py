@@ -68,9 +68,9 @@ def patch(text: str) -> str:
                 if line.strip()]
     expected = [
         "pub Credits: CreditClass,",
-        "pub FlasherTimer: u64,",
+        "pub FlasherTimer: u32,",  # cnc_long pin: unsigned long -> u32
         "IsToRedraw: u32,",
-        "MoneyFlashTimer: u64,",
+        "MoneyFlashTimer: u32,",
     ]
     if declared != expected:
         raise SystemExit(
@@ -184,7 +184,7 @@ def patch(text: str) -> str:
     text = replace_once(
         text,
         "(unsafe {\n"
-        "                MissionTimerClass::to_u64(\n"
+        "                MissionTimerClass::to_u32(\n"
         "                    &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut Scen_6))\n"
         "                        .MissionTimer,\n"
         "                )\n"
@@ -280,7 +280,7 @@ def patch(text: str) -> str:
     text = replace_once(
         text,
         "let mut __v: TabClass = std::mem::zeroed();\n"
-        "                \n"
+        "\n"
         "                __v",
         "let mut __v: TabClass = std::mem::zeroed();\n"
         "                // `TabClass::TabClass` (`TAB.CPP:60-65`) clears the\n"
@@ -294,8 +294,8 @@ def patch(text: str) -> str:
     # --- the wrapper's surface ---------------------------------------------
     text = replace_once(text, "    IsToRedraw: u32,", "    pub IsToRedraw: u32,",
                         "the redraw flag visibility")
-    text = replace_once(text, "    MoneyFlashTimer: u64,",
-                        "    pub MoneyFlashTimer: u64,",
+    text = replace_once(text, "    MoneyFlashTimer: u32,",
+                        "    pub MoneyFlashTimer: u32,",
                         "the money flash visibility")
     for method in ("Draw_It", "AI", "One_Time", "Set_Active"):
         text = replace_once(text, "unsafe fn %s" % method,

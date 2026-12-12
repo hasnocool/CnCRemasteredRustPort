@@ -18,12 +18,11 @@ shipped ``bib=false`` default. ``Distance`` is ``COORD.CPP:121-133``: signed
 
 What the translation still needs:
 
-1. **The de-virtualised virtuals.** cpp2rust does not emit bodies for virtual
-   inline members of the module's own class; it emits ``(*this).Center_Coord()``
-   calls with no method to answer them. The shipped bodies are appended:
-   ``Center_Coord``/``Target_Coord`` return ``Coord``, ``Owner`` returns
-   ``HOUSE_NONE``, ``Name`` returns the empty string, ``Can_Enter_Cell``
-   returns ``MOVE_OK``, ``AI`` is empty.
+1. **The de-virtualised virtuals.** ``prepare_abstract.py`` moves the six
+   inline virtual bodies (``Name``/``Owner``/``Center_Coord``/
+   ``Target_Coord``/``Can_Enter_Cell``/``AI``) out-of-line into
+   ``abstract.cpp`` (``tools/inline_virtuals.py``), so cpp2rust emits them
+   itself; this patch asserts all six are present on ``AbstractClass``.
 2. **The private one-line virtuals.** ``Coord_Fixup``, ``Full_Name`` and
    ``Get_Ownable`` are translated private; they are published so the crate
    wrapper and parity tests can drive them.
@@ -47,43 +46,7 @@ VIRTUAL_METHODS = (
     "unsafe fn Get_Ownable(&self) -> i32 {",
 )
 
-APPENDIX = """
-// ---------------------------------------------------------------------------
-// The module's own virtual members, de-virtualised as their shipped bodies.
-// cpp2rust leaves a virtual inline member of the module's own class as a
-// method call with no body; these are `ABSTRACT.H:96-139`'s bodies.
-// ---------------------------------------------------------------------------
-
-impl AbstractClass {
-    /// `ABSTRACT.H:96`: the virtual name is the empty string.
-    pub unsafe fn Name(&self) -> *const c_char {
-        b"\\0".as_ptr() as *const c_char
-    }
-
-    /// `ABSTRACT.H:97`: the base owner is `HOUSE_NONE`.
-    pub unsafe fn Owner(&self) -> HousesType {
-        HousesType_HOUSE_NONE
-    }
-
-    /// `ABSTRACT.H:111`: the virtual centre coordinate is the object's `Coord`.
-    pub unsafe fn Center_Coord(&self) -> u32 {
-        self.Coord
-    }
-
-    /// `ABSTRACT.H:112`: the virtual target coordinate is the same point.
-    pub unsafe fn Target_Coord(&self) -> u32 {
-        self.Coord
-    }
-
-    /// `ABSTRACT.H:129`: the base refuses nothing.
-    pub unsafe fn Can_Enter_Cell(&self, _cell: i16, _facing: FacingType) -> MoveType {
-        MoveType_MOVE_OK
-    }
-
-    /// `ABSTRACT.H:134`: the base has no AI.
-    pub unsafe fn AI(&mut self) {}
-}
-
+STABLE_APPENDIX = """
 // ---------------------------------------------------------------------------
 // Stable names for the lowered closure. cpp2rust numbers functions per
 // translation unit, and the crate wrapper must not depend on those numbers.
@@ -120,6 +83,71 @@ def struct_fields(text: str, name: str) -> list:
     return re.findall(r"\n\s*pub (\w+)\s*:", body)
 
 
+def struct_field_types(text: str, name: str) -> list:
+    start = text.index("pub struct %s {" % name)
+    end = text.index("\n}\n", start)
+    body = text[start:end]
+    return re.findall(r"\n\s*pub (\w+):\s*([^,\n]+),", body)
+
+
+# The de-virtualised layout is deliberate (docs/testing/TEST_WAIVERS.md): the
+# shipped classes are polymorphic, but nothing in this closure dispatches
+# through the vtable and every consumer crosses as an extern "C" call on an
+# opaque pointer. These are the repr(C) offsets the translation keeps; a regen
+# that changes the shape fails here instead of silently moving memory.
+FIELD_WIDTHS = {
+    "RTTIType": 1,
+    "c_char": 1,
+    "i32": 4,
+    "u32": 4,
+}
+
+ABSTRACT_LAYOUT = (
+    ("RTTI", "RTTIType", 0),
+    ("ID", "i32", 4),
+    ("Coord", "u32", 8),
+    ("Height", "i32", 12),
+    ("IsActive", "u32", 16),
+    ("IsRecentlyCreated", "u32", 20),
+)
+
+TYPE_LAYOUT = (
+    ("RTTI", "RTTIType", 0),
+    ("ID", "i32", 4),
+    ("IniName", "[c_char; 24]", 8),
+    ("FullName", "i32", 32),
+)
+
+
+def assert_layout(text: str, name: str, layout, size: int) -> None:
+    got = struct_field_types(text, name)
+    want = [(field, kind) for field, kind, _ in layout]
+    if got != want:
+        raise SystemExit(
+            "patch_abstract_output: %s carries %r, expected the shipped %r"
+            % (name, got, want))
+    offset = 0
+    for field, kind, want_offset in layout:
+        if kind.startswith("["):
+            inner = kind[1:kind.index("]")]
+            elem = FIELD_WIDTHS[inner.split(";")[0].strip()]
+            width = elem * int(inner.split(";")[1].strip())
+        else:
+            elem = FIELD_WIDTHS[kind.strip()]
+            width = elem
+        offset = (offset + elem - 1) // elem * elem
+        if offset != want_offset:
+            raise SystemExit(
+                "patch_abstract_output: %s.%s sits at offset %d, the shipped %d"
+                % (name, field, offset, want_offset))
+        offset += width
+    offset = (offset + 3) // 4 * 4
+    if offset != size:
+        raise SystemExit(
+            "patch_abstract_output: %s is %d bytes, the shipped %d"
+            % (name, offset, size))
+
+
 def assert_shape(text: str) -> None:
     for name, fields in (
             ("AbstractClass", ABSTRACT_FIELDS),
@@ -134,6 +162,10 @@ def assert_shape(text: str) -> None:
             raise SystemExit(
                 "patch_abstract_output: %s carries %r, expected %r"
                 % (name, got, list(fields)))
+
+    # The de-virtualised repr(C) offsets and sizes, byte for byte.
+    assert_layout(text, "AbstractClass", ABSTRACT_LAYOUT, 24)
+    assert_layout(text, "AbstractTypeClass", TYPE_LAYOUT, 36)
 
     for needle, why in (
             ("pub const RTTIType_RTTI_UNITTYPE: RTTIType = 29;",
@@ -202,13 +234,28 @@ def main() -> int:
                 "patch_abstract_output: the private method `%s` changed" % old)
         text = text.replace(old, old.replace("unsafe fn ", "pub unsafe fn ", 1))
 
-    # The virtual methods the header declares but cpp2rust does not emit.
-    for marker in ("pub unsafe fn Center_Coord(", "pub unsafe fn Target_Coord(",
-                   "pub unsafe fn Owner(", "pub unsafe fn Can_Enter_Cell(",
-                   "pub unsafe fn AI(", "pub unsafe fn Name(&self) -> *const c_char"):
-        if marker in text:
+    # The six virtuals prepare moved out-of-line: cpp2rust must now emit
+    # each exactly once on AbstractClass (Name also lives on
+    # AbstractTypeClass, hence the count of two).
+    for marker in ("fn Center_Coord(", "fn Target_Coord(", "fn Owner(",
+                   "fn Can_Enter_Cell(", "fn AI("):
+        if text.count(marker) != 1:
             raise SystemExit(
-                "patch_abstract_output: `%s` already exists" % marker)
+                "patch_abstract_output: `%s` is not emitted exactly once"
+                % marker)
+    if text.count("fn Name(") != 2:
+        raise SystemExit(
+            "patch_abstract_output: `fn Name(` is not emitted on both classes")
+
+    # cpp2rust emits them private; publish like VIRTUAL_METHODS above so
+    # the crate wrapper can drive them.
+    for name in ("Name", "Owner", "Center_Coord", "Target_Coord",
+                 "Can_Enter_Cell", "AI"):
+        pattern = re.compile(r"(?m)^([ \t]*)unsafe fn %s\(" % name)
+        if len(pattern.findall(text)) != 1:
+            raise SystemExit(
+                "patch_abstract_output: the private method `%s` changed" % name)
+        text = pattern.sub(r"\1pub unsafe fn %s(" % name, text, count=1)
 
     init = "pub unsafe fn __cpp2rust_init_globals() {"
     if text.count(init) != 1:
@@ -216,7 +263,7 @@ def main() -> int:
             "patch_abstract_output: the global initialiser is missing")
     start = text.index(init)
     end = text.index("\n}\n", start) + len("\n}\n")
-    text = text[:end] + "\n" + APPENDIX + text[end:]
+    text = text[:end] + "\n" + STABLE_APPENDIX + text[end:]
 
     for needle, why in (
             ("pub unsafe fn cnc_world_reset()",

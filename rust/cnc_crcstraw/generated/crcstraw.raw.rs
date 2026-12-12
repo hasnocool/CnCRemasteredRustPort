@@ -6,6 +6,14 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 #[repr(C)]
 #[derive(FnPtrArg, ZeroInitializationUnsafe, MoveAssignableUnsafe)]
 pub struct Straw {
@@ -120,8 +128,8 @@ impl Default for CRCStraw {
     }
 }
 impl CRCStraw {
-    pub unsafe fn Result(this: *const Self) -> i64 {
-        return ((unsafe { CRCEngine::operator_call_2(&raw const (*this).CRC) }) as i64);
+    pub unsafe fn Result(this: *const Self) -> i32 {
+        return (unsafe { CRCEngine::operator_call_2(&raw const (*this).CRC) });
     }
 }
 impl CRCEngine {

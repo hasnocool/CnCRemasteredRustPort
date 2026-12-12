@@ -268,7 +268,7 @@ impl Default for FieldClass {
         unsafe {
             {
                 let mut __v: FieldClass = std::mem::zeroed();
-                
+
                 __v
             }
         }

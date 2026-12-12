@@ -1,3 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // The closure `TIBERIANDAWN/MPLAYER.CPP` needs from the game object model.
 //
 // `MPLAYER.CPP` includes `function.h`. Measured with
@@ -353,7 +358,7 @@ class CCFileClass {
 		int Read(void * buffer, int size);
 		void Close(void);
 		char Name[64];
-		long Pos;
+		cnc_long Pos;
 };
 typedef enum HousesType : char {
 	HOUSE_NONE = -1, HOUSE_GOOD, HOUSE_BAD, HOUSE_NEUTRAL, HOUSE_JP,
@@ -398,11 +403,11 @@ int IRandom(int low, int high);
 int Sim_IRandom(int low, int high);
 int WWGetPrivateProfileString(char const * section, char const * entry, char const * def, char * retbuffer, int retlen, char * profile);
 extern char * _ShapeBuffer;
-extern long _ShapeBufferSize;
-void CNC_File_Put(const char * name, const unsigned char * data, long len);
-long CNC_File_Get(const char * name, unsigned char * buf, long cap);
+extern cnc_long _ShapeBufferSize;
+void CNC_File_Put(const char * name, const unsigned char * data, cnc_long len);
+cnc_long CNC_File_Get(const char * name, unsigned char * buf, cnc_long cap);
 void CNC_File_ClearAll(void);
 int CNC_File_Exists(const char * name);
-extern "C" void CNC_MPlayer_Random_Set(unsigned long value);
+extern "C" void CNC_MPlayer_Random_Set(cnc_ulong value);
 
 #endif

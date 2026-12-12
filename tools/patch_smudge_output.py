@@ -85,15 +85,6 @@ MEMBERS = (
     "fn construct_2(",
 )
 
-BASE_FIELDS = """\
-    pub RTTI: RTTIType,
-    pub ID: i32,
-    pub IniName: [c_char; 24],
-    pub FullName: i32,
-    pub IsSentient: bool,
-    pub IsFootprint: bool,
-"""
-
 CTOR_HEAD = """\
 pub unsafe fn construct_2(
         this: *mut Self,
@@ -303,13 +294,6 @@ def replace_once(text, needle, replacement, label):
     return text.replace(needle, replacement)
 
 
-def hoist_type_base(text):
-    """Copy `ObjectTypeClass`'s fields into `SmudgeTypeClass`."""
-    if "pub IniName: [c_char; 24]," in text.split("pub struct SmudgeTypeClass", 1)[-1].split("impl", 1)[0]:
-        return text          # already hoisted: idempotent for a re-run
-    anchor = "pub struct SmudgeTypeClass {\n"
-    expect(text, anchor, "the SmudgeTypeClass struct")
-    return text.replace(anchor, anchor + BASE_FIELDS, 1)
 
 
 def main():
@@ -338,8 +322,9 @@ def main():
     for member in MEMBERS:
         expect(text, member, "a SmudgeClass member")
 
-    # 3. The base fields cpp2rust dropped from the derived type.
-    text = hoist_type_base(text)
+    # 3. The base fields are hoisted by normalize --hierarchy
+    # (hoist_only pair (SmudgeTypeClass, ObjectTypeClass) in
+    # prepare_smudge.py).
 
     # 4. The shipped `ObjectClass` constructor does not touch `IsActive`: the
     #    pool operator new set it before construction. cpp2rust zeroes the two

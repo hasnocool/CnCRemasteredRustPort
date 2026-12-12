@@ -1,3 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // Stub closure for TIBERIANDAWN/MAPEDIT.CPP + included MAPEDSEL.CPP
 // (cnc_mapedit_td): the reached slice of the map-editor machinery --
 // MouseClass/MapClass state, the scripted object/techno/house/cell
@@ -26,12 +31,12 @@
 #define FALSE 0
 #endif
 
-typedef long COORDINATE;
+typedef cnc_long COORDINATE;
 typedef signed short LEPTON;
 typedef int CELL;
 typedef int KeyNumType;
 typedef int DirType;
-typedef long TARGET;
+typedef cnc_long TARGET;
 
 #define CELL_LEPTON_W 256
 #define CELL_LEPTON_H 256
@@ -133,7 +138,7 @@ inline unsigned Fixed_To_Cardinal(unsigned base, unsigned fixed)
 }
 inline COORDINATE XY_Coord(LEPTON x, LEPTON y)
 {
-	return (COORDINATE)(((long)(unsigned short)y << 16) | (unsigned short)x);
+	return (COORDINATE)(((cnc_long)(unsigned short)y << 16) | (unsigned short)x);
 }
 inline LEPTON Coord_X(COORDINATE coord) { return (LEPTON)(short)(coord & 0xFFFF); }
 inline LEPTON Coord_Y(COORDINATE coord) { return (LEPTON)(short)((coord >> 16) & 0xFFFF); }
@@ -230,7 +235,7 @@ class HouseClass {
 		static HouseClass *As_Pointer(int house);
 		void Flag_Attach(CELL cell, bool attach);
 		void Flag_Attach(UnitClass *unit, bool attach);
-		void Flag_Remove(long target, bool all);
+		void Flag_Remove(cnc_long target, bool all);
 };
 extern HouseClass *PlayerPtr;
 
@@ -297,7 +302,7 @@ class ObjectClass {
 		int Get_Mission(void) const { return Mission; }
 		int Health_Ratio(void) const { return HealthRatio; }
 		int Full_Name(void) const { return Idx; }
-		long As_Target(void);
+		cnc_long As_Target(void);
 		int Mark(int mark);
 		int Can_Enter_Cell(CELL cell);
 		void Move(int facing);
@@ -479,7 +484,7 @@ typedef KeyboardClass Keyboard;
 
 class TickCountClass {
 	public:
-		long Time(void);
+		cnc_long Time(void);
 };
 extern TickCountClass TickCount;
 
@@ -509,7 +514,7 @@ class MouseClass : public MapClass {
 		HousesType PendingHouse;
 		CELL CurrentCell;
 		CELL Waypoint[WAYPT_COUNT];
-		long TotalValue;
+		cnc_long TotalValue;
 		int CarryOverMoney;
 		static GadgetClass *Buttons;
 		MouseClass(void)
@@ -546,7 +551,7 @@ class MapEditClass : public MouseClass {
 		HousesType LastHouse;
 		ObjectClass *GrabbedObject;
 		CELL GrabOffset;
-		unsigned long LastClickTime;
+		cnc_ulong LastClickTime;
 		int NumType[NUM_EDIT_CLASSES];
 		int TypeOffset[NUM_EDIT_CLASSES];
 		TriggerClass *CurTrigger;
@@ -662,12 +667,12 @@ void Start_Scenario(char const *name);
 int WWGetPrivateProfileInt(char const *section, char const *key, int def, char *buffer);
 int WWWritePrivateProfileInt(char const *section, char const *key, int value, char *buffer);
 char const *Text_String(int text);
-long As_Target(CELL cell);
+cnc_long As_Target(CELL cell);
 void Hide_Mouse(void);
 void Show_Mouse(void);
 void Call_Back(void);
 void Fancy_Text_Print(char const *text, int x, int y, RemapControlType *fore, int back, int flags);
-void Fancy_Text_Print(char const *text, int x, int y, RemapControlType *fore, int back, int flags, long quant);
+void Fancy_Text_Print(char const *text, int x, int y, RemapControlType *fore, int back, int flags, cnc_long quant);
 void const *Hires_Retrieve(char const *filename);
 
 class CCMessageBoxClass {

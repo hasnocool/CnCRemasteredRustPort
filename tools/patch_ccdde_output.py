@@ -30,13 +30,13 @@ import sys
 from pathlib import Path
 
 TIMER_OLD = """pub struct TimerClass {
-    Started: i64,
-    Accumulated: i64,
+    Started: i32,
+    Accumulated: i32,
     TickType: BaseTimerEnum,
 }"""
 TIMER_NEW = """pub struct TimerClass {
-    pub Started: i64,
-    pub Accumulated: i64,
+    pub Started: i32,
+    pub Accumulated: i32,
     pub TickType: BaseTimerEnum,
 }"""
 

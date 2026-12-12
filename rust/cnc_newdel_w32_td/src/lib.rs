@@ -70,7 +70,7 @@ pub fn free_count() -> i32 {
     unsafe { generated::CNC_NEWDEL_W32_TD_FreeCount() }
 }
 pub fn last_alloc_size() -> u64 {
-    unsafe { generated::CNC_NEWDEL_W32_TD_LastAllocSize() }
+    unsafe { generated::CNC_NEWDEL_W32_TD_LastAllocSize() as u64 }
 }
 pub fn last_alloc_flags() -> i32 {
     unsafe { generated::CNC_NEWDEL_W32_TD_LastAllocFlags() }

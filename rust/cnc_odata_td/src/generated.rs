@@ -459,7 +459,7 @@ impl Default for ObjectClass {
         unsafe {
             {
                 let mut __v: ObjectClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -483,7 +483,7 @@ impl Default for MapClass {
         unsafe {
             {
                 let mut __v: MapClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -550,7 +550,7 @@ unsafe impl<T> Sync for Road_7_SyncCell<T> {}
 unsafe impl<T> Send for Road_7_SyncCell<T> {}
 
 unsafe fn __static_init_Road_7() -> Road_7_SyncCell<OverlayTypeClass> {
-    Road_7_SyncCell(unsafe { 
+    Road_7_SyncCell(unsafe {
         {
             let mut __v: OverlayTypeClass = std::mem::zeroed();
             OverlayTypeClass::construct(
@@ -573,7 +573,7 @@ unsafe fn __static_init_Road_7() -> Road_7_SyncCell<OverlayTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -606,7 +606,7 @@ unsafe impl<T> Sync for Concrete_8_SyncCell<T> {}
 unsafe impl<T> Send for Concrete_8_SyncCell<T> {}
 
 unsafe fn __static_init_Concrete_8() -> Concrete_8_SyncCell<OverlayTypeClass> {
-    Concrete_8_SyncCell(unsafe { 
+    Concrete_8_SyncCell(unsafe {
         {
             let mut __v: OverlayTypeClass = std::mem::zeroed();
             OverlayTypeClass::construct(
@@ -629,7 +629,7 @@ unsafe fn __static_init_Concrete_8() -> Concrete_8_SyncCell<OverlayTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -662,7 +662,7 @@ unsafe impl<T> Sync for Sandbag_9_SyncCell<T> {}
 unsafe impl<T> Send for Sandbag_9_SyncCell<T> {}
 
 unsafe fn __static_init_Sandbag_9() -> Sandbag_9_SyncCell<OverlayTypeClass> {
-    Sandbag_9_SyncCell(unsafe { 
+    Sandbag_9_SyncCell(unsafe {
         {
             let mut __v: OverlayTypeClass = std::mem::zeroed();
             OverlayTypeClass::construct(
@@ -685,7 +685,7 @@ unsafe fn __static_init_Sandbag_9() -> Sandbag_9_SyncCell<OverlayTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -718,7 +718,7 @@ unsafe impl<T> Sync for Cyclone_10_SyncCell<T> {}
 unsafe impl<T> Send for Cyclone_10_SyncCell<T> {}
 
 unsafe fn __static_init_Cyclone_10() -> Cyclone_10_SyncCell<OverlayTypeClass> {
-    Cyclone_10_SyncCell(unsafe { 
+    Cyclone_10_SyncCell(unsafe {
         {
             let mut __v: OverlayTypeClass = std::mem::zeroed();
             OverlayTypeClass::construct(
@@ -741,7 +741,7 @@ unsafe fn __static_init_Cyclone_10() -> Cyclone_10_SyncCell<OverlayTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -774,7 +774,7 @@ unsafe impl<T> Sync for Brick_11_SyncCell<T> {}
 unsafe impl<T> Send for Brick_11_SyncCell<T> {}
 
 unsafe fn __static_init_Brick_11() -> Brick_11_SyncCell<OverlayTypeClass> {
-    Brick_11_SyncCell(unsafe { 
+    Brick_11_SyncCell(unsafe {
         {
             let mut __v: OverlayTypeClass = std::mem::zeroed();
             OverlayTypeClass::construct(
@@ -797,7 +797,7 @@ unsafe fn __static_init_Brick_11() -> Brick_11_SyncCell<OverlayTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -830,7 +830,7 @@ unsafe impl<T> Sync for Barbwire_12_SyncCell<T> {}
 unsafe impl<T> Send for Barbwire_12_SyncCell<T> {}
 
 unsafe fn __static_init_Barbwire_12() -> Barbwire_12_SyncCell<OverlayTypeClass> {
-    Barbwire_12_SyncCell(unsafe { 
+    Barbwire_12_SyncCell(unsafe {
         {
             let mut __v: OverlayTypeClass = std::mem::zeroed();
             OverlayTypeClass::construct(
@@ -853,7 +853,7 @@ unsafe fn __static_init_Barbwire_12() -> Barbwire_12_SyncCell<OverlayTypeClass> 
             );
             __v
         }
-    
+
     })
 }
 
@@ -886,7 +886,7 @@ unsafe impl<T> Sync for Wood_13_SyncCell<T> {}
 unsafe impl<T> Send for Wood_13_SyncCell<T> {}
 
 unsafe fn __static_init_Wood_13() -> Wood_13_SyncCell<OverlayTypeClass> {
-    Wood_13_SyncCell(unsafe { 
+    Wood_13_SyncCell(unsafe {
         {
             let mut __v: OverlayTypeClass = std::mem::zeroed();
             OverlayTypeClass::construct(
@@ -909,7 +909,7 @@ unsafe fn __static_init_Wood_13() -> Wood_13_SyncCell<OverlayTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -942,7 +942,7 @@ unsafe impl<T> Sync for Tiberium1_14_SyncCell<T> {}
 unsafe impl<T> Send for Tiberium1_14_SyncCell<T> {}
 
 unsafe fn __static_init_Tiberium1_14() -> Tiberium1_14_SyncCell<OverlayTypeClass> {
-    Tiberium1_14_SyncCell(unsafe { 
+    Tiberium1_14_SyncCell(unsafe {
         {
             let mut __v: OverlayTypeClass = std::mem::zeroed();
             OverlayTypeClass::construct(
@@ -965,7 +965,7 @@ unsafe fn __static_init_Tiberium1_14() -> Tiberium1_14_SyncCell<OverlayTypeClass
             );
             __v
         }
-    
+
     })
 }
 
@@ -998,7 +998,7 @@ unsafe impl<T> Sync for Tiberium2_15_SyncCell<T> {}
 unsafe impl<T> Send for Tiberium2_15_SyncCell<T> {}
 
 unsafe fn __static_init_Tiberium2_15() -> Tiberium2_15_SyncCell<OverlayTypeClass> {
-    Tiberium2_15_SyncCell(unsafe { 
+    Tiberium2_15_SyncCell(unsafe {
         {
             let mut __v: OverlayTypeClass = std::mem::zeroed();
             OverlayTypeClass::construct(
@@ -1021,7 +1021,7 @@ unsafe fn __static_init_Tiberium2_15() -> Tiberium2_15_SyncCell<OverlayTypeClass
             );
             __v
         }
-    
+
     })
 }
 
@@ -1054,7 +1054,7 @@ unsafe impl<T> Sync for Tiberium3_16_SyncCell<T> {}
 unsafe impl<T> Send for Tiberium3_16_SyncCell<T> {}
 
 unsafe fn __static_init_Tiberium3_16() -> Tiberium3_16_SyncCell<OverlayTypeClass> {
-    Tiberium3_16_SyncCell(unsafe { 
+    Tiberium3_16_SyncCell(unsafe {
         {
             let mut __v: OverlayTypeClass = std::mem::zeroed();
             OverlayTypeClass::construct(
@@ -1077,7 +1077,7 @@ unsafe fn __static_init_Tiberium3_16() -> Tiberium3_16_SyncCell<OverlayTypeClass
             );
             __v
         }
-    
+
     })
 }
 
@@ -1110,7 +1110,7 @@ unsafe impl<T> Sync for Tiberium4_17_SyncCell<T> {}
 unsafe impl<T> Send for Tiberium4_17_SyncCell<T> {}
 
 unsafe fn __static_init_Tiberium4_17() -> Tiberium4_17_SyncCell<OverlayTypeClass> {
-    Tiberium4_17_SyncCell(unsafe { 
+    Tiberium4_17_SyncCell(unsafe {
         {
             let mut __v: OverlayTypeClass = std::mem::zeroed();
             OverlayTypeClass::construct(
@@ -1133,7 +1133,7 @@ unsafe fn __static_init_Tiberium4_17() -> Tiberium4_17_SyncCell<OverlayTypeClass
             );
             __v
         }
-    
+
     })
 }
 
@@ -1166,7 +1166,7 @@ unsafe impl<T> Sync for Tiberium5_18_SyncCell<T> {}
 unsafe impl<T> Send for Tiberium5_18_SyncCell<T> {}
 
 unsafe fn __static_init_Tiberium5_18() -> Tiberium5_18_SyncCell<OverlayTypeClass> {
-    Tiberium5_18_SyncCell(unsafe { 
+    Tiberium5_18_SyncCell(unsafe {
         {
             let mut __v: OverlayTypeClass = std::mem::zeroed();
             OverlayTypeClass::construct(
@@ -1189,7 +1189,7 @@ unsafe fn __static_init_Tiberium5_18() -> Tiberium5_18_SyncCell<OverlayTypeClass
             );
             __v
         }
-    
+
     })
 }
 
@@ -1222,7 +1222,7 @@ unsafe impl<T> Sync for Tiberium6_19_SyncCell<T> {}
 unsafe impl<T> Send for Tiberium6_19_SyncCell<T> {}
 
 unsafe fn __static_init_Tiberium6_19() -> Tiberium6_19_SyncCell<OverlayTypeClass> {
-    Tiberium6_19_SyncCell(unsafe { 
+    Tiberium6_19_SyncCell(unsafe {
         {
             let mut __v: OverlayTypeClass = std::mem::zeroed();
             OverlayTypeClass::construct(
@@ -1245,7 +1245,7 @@ unsafe fn __static_init_Tiberium6_19() -> Tiberium6_19_SyncCell<OverlayTypeClass
             );
             __v
         }
-    
+
     })
 }
 
@@ -1278,7 +1278,7 @@ unsafe impl<T> Sync for Tiberium7_20_SyncCell<T> {}
 unsafe impl<T> Send for Tiberium7_20_SyncCell<T> {}
 
 unsafe fn __static_init_Tiberium7_20() -> Tiberium7_20_SyncCell<OverlayTypeClass> {
-    Tiberium7_20_SyncCell(unsafe { 
+    Tiberium7_20_SyncCell(unsafe {
         {
             let mut __v: OverlayTypeClass = std::mem::zeroed();
             OverlayTypeClass::construct(
@@ -1301,7 +1301,7 @@ unsafe fn __static_init_Tiberium7_20() -> Tiberium7_20_SyncCell<OverlayTypeClass
             );
             __v
         }
-    
+
     })
 }
 
@@ -1334,7 +1334,7 @@ unsafe impl<T> Sync for Tiberium8_21_SyncCell<T> {}
 unsafe impl<T> Send for Tiberium8_21_SyncCell<T> {}
 
 unsafe fn __static_init_Tiberium8_21() -> Tiberium8_21_SyncCell<OverlayTypeClass> {
-    Tiberium8_21_SyncCell(unsafe { 
+    Tiberium8_21_SyncCell(unsafe {
         {
             let mut __v: OverlayTypeClass = std::mem::zeroed();
             OverlayTypeClass::construct(
@@ -1357,7 +1357,7 @@ unsafe fn __static_init_Tiberium8_21() -> Tiberium8_21_SyncCell<OverlayTypeClass
             );
             __v
         }
-    
+
     })
 }
 
@@ -1390,7 +1390,7 @@ unsafe impl<T> Sync for Tiberium9_22_SyncCell<T> {}
 unsafe impl<T> Send for Tiberium9_22_SyncCell<T> {}
 
 unsafe fn __static_init_Tiberium9_22() -> Tiberium9_22_SyncCell<OverlayTypeClass> {
-    Tiberium9_22_SyncCell(unsafe { 
+    Tiberium9_22_SyncCell(unsafe {
         {
             let mut __v: OverlayTypeClass = std::mem::zeroed();
             OverlayTypeClass::construct(
@@ -1413,7 +1413,7 @@ unsafe fn __static_init_Tiberium9_22() -> Tiberium9_22_SyncCell<OverlayTypeClass
             );
             __v
         }
-    
+
     })
 }
 
@@ -1446,7 +1446,7 @@ unsafe impl<T> Sync for Tiberium10_23_SyncCell<T> {}
 unsafe impl<T> Send for Tiberium10_23_SyncCell<T> {}
 
 unsafe fn __static_init_Tiberium10_23() -> Tiberium10_23_SyncCell<OverlayTypeClass> {
-    Tiberium10_23_SyncCell(unsafe { 
+    Tiberium10_23_SyncCell(unsafe {
         {
             let mut __v: OverlayTypeClass = std::mem::zeroed();
             OverlayTypeClass::construct(
@@ -1469,7 +1469,7 @@ unsafe fn __static_init_Tiberium10_23() -> Tiberium10_23_SyncCell<OverlayTypeCla
             );
             __v
         }
-    
+
     })
 }
 
@@ -1502,7 +1502,7 @@ unsafe impl<T> Sync for Tiberium11_24_SyncCell<T> {}
 unsafe impl<T> Send for Tiberium11_24_SyncCell<T> {}
 
 unsafe fn __static_init_Tiberium11_24() -> Tiberium11_24_SyncCell<OverlayTypeClass> {
-    Tiberium11_24_SyncCell(unsafe { 
+    Tiberium11_24_SyncCell(unsafe {
         {
             let mut __v: OverlayTypeClass = std::mem::zeroed();
             OverlayTypeClass::construct(
@@ -1525,7 +1525,7 @@ unsafe fn __static_init_Tiberium11_24() -> Tiberium11_24_SyncCell<OverlayTypeCla
             );
             __v
         }
-    
+
     })
 }
 
@@ -1558,7 +1558,7 @@ unsafe impl<T> Sync for Tiberium12_25_SyncCell<T> {}
 unsafe impl<T> Send for Tiberium12_25_SyncCell<T> {}
 
 unsafe fn __static_init_Tiberium12_25() -> Tiberium12_25_SyncCell<OverlayTypeClass> {
-    Tiberium12_25_SyncCell(unsafe { 
+    Tiberium12_25_SyncCell(unsafe {
         {
             let mut __v: OverlayTypeClass = std::mem::zeroed();
             OverlayTypeClass::construct(
@@ -1581,7 +1581,7 @@ unsafe fn __static_init_Tiberium12_25() -> Tiberium12_25_SyncCell<OverlayTypeCla
             );
             __v
         }
-    
+
     })
 }
 
@@ -1614,7 +1614,7 @@ unsafe impl<T> Sync for Squish_26_SyncCell<T> {}
 unsafe impl<T> Send for Squish_26_SyncCell<T> {}
 
 unsafe fn __static_init_Squish_26() -> Squish_26_SyncCell<OverlayTypeClass> {
-    Squish_26_SyncCell(unsafe { 
+    Squish_26_SyncCell(unsafe {
         {
             let mut __v: OverlayTypeClass = std::mem::zeroed();
             OverlayTypeClass::construct(
@@ -1637,7 +1637,7 @@ unsafe fn __static_init_Squish_26() -> Squish_26_SyncCell<OverlayTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -1670,7 +1670,7 @@ unsafe impl<T> Sync for V12_27_SyncCell<T> {}
 unsafe impl<T> Send for V12_27_SyncCell<T> {}
 
 unsafe fn __static_init_V12_27() -> V12_27_SyncCell<OverlayTypeClass> {
-    V12_27_SyncCell(unsafe { 
+    V12_27_SyncCell(unsafe {
         {
             let mut __v: OverlayTypeClass = std::mem::zeroed();
             OverlayTypeClass::construct(
@@ -1693,7 +1693,7 @@ unsafe fn __static_init_V12_27() -> V12_27_SyncCell<OverlayTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -1726,7 +1726,7 @@ unsafe impl<T> Sync for V13_28_SyncCell<T> {}
 unsafe impl<T> Send for V13_28_SyncCell<T> {}
 
 unsafe fn __static_init_V13_28() -> V13_28_SyncCell<OverlayTypeClass> {
-    V13_28_SyncCell(unsafe { 
+    V13_28_SyncCell(unsafe {
         {
             let mut __v: OverlayTypeClass = std::mem::zeroed();
             OverlayTypeClass::construct(
@@ -1749,7 +1749,7 @@ unsafe fn __static_init_V13_28() -> V13_28_SyncCell<OverlayTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -1782,7 +1782,7 @@ unsafe impl<T> Sync for V14_29_SyncCell<T> {}
 unsafe impl<T> Send for V14_29_SyncCell<T> {}
 
 unsafe fn __static_init_V14_29() -> V14_29_SyncCell<OverlayTypeClass> {
-    V14_29_SyncCell(unsafe { 
+    V14_29_SyncCell(unsafe {
         {
             let mut __v: OverlayTypeClass = std::mem::zeroed();
             OverlayTypeClass::construct(
@@ -1805,7 +1805,7 @@ unsafe fn __static_init_V14_29() -> V14_29_SyncCell<OverlayTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -1838,7 +1838,7 @@ unsafe impl<T> Sync for V15_30_SyncCell<T> {}
 unsafe impl<T> Send for V15_30_SyncCell<T> {}
 
 unsafe fn __static_init_V15_30() -> V15_30_SyncCell<OverlayTypeClass> {
-    V15_30_SyncCell(unsafe { 
+    V15_30_SyncCell(unsafe {
         {
             let mut __v: OverlayTypeClass = std::mem::zeroed();
             OverlayTypeClass::construct(
@@ -1861,7 +1861,7 @@ unsafe fn __static_init_V15_30() -> V15_30_SyncCell<OverlayTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -1894,7 +1894,7 @@ unsafe impl<T> Sync for V16_31_SyncCell<T> {}
 unsafe impl<T> Send for V16_31_SyncCell<T> {}
 
 unsafe fn __static_init_V16_31() -> V16_31_SyncCell<OverlayTypeClass> {
-    V16_31_SyncCell(unsafe { 
+    V16_31_SyncCell(unsafe {
         {
             let mut __v: OverlayTypeClass = std::mem::zeroed();
             OverlayTypeClass::construct(
@@ -1917,7 +1917,7 @@ unsafe fn __static_init_V16_31() -> V16_31_SyncCell<OverlayTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -1950,7 +1950,7 @@ unsafe impl<T> Sync for V17_32_SyncCell<T> {}
 unsafe impl<T> Send for V17_32_SyncCell<T> {}
 
 unsafe fn __static_init_V17_32() -> V17_32_SyncCell<OverlayTypeClass> {
-    V17_32_SyncCell(unsafe { 
+    V17_32_SyncCell(unsafe {
         {
             let mut __v: OverlayTypeClass = std::mem::zeroed();
             OverlayTypeClass::construct(
@@ -1973,7 +1973,7 @@ unsafe fn __static_init_V17_32() -> V17_32_SyncCell<OverlayTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -2006,7 +2006,7 @@ unsafe impl<T> Sync for V18_33_SyncCell<T> {}
 unsafe impl<T> Send for V18_33_SyncCell<T> {}
 
 unsafe fn __static_init_V18_33() -> V18_33_SyncCell<OverlayTypeClass> {
-    V18_33_SyncCell(unsafe { 
+    V18_33_SyncCell(unsafe {
         {
             let mut __v: OverlayTypeClass = std::mem::zeroed();
             OverlayTypeClass::construct(
@@ -2029,7 +2029,7 @@ unsafe fn __static_init_V18_33() -> V18_33_SyncCell<OverlayTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -2062,7 +2062,7 @@ unsafe impl<T> Sync for FlagSpot_34_SyncCell<T> {}
 unsafe impl<T> Send for FlagSpot_34_SyncCell<T> {}
 
 unsafe fn __static_init_FlagSpot_34() -> FlagSpot_34_SyncCell<OverlayTypeClass> {
-    FlagSpot_34_SyncCell(unsafe { 
+    FlagSpot_34_SyncCell(unsafe {
         {
             let mut __v: OverlayTypeClass = std::mem::zeroed();
             OverlayTypeClass::construct(
@@ -2085,7 +2085,7 @@ unsafe fn __static_init_FlagSpot_34() -> FlagSpot_34_SyncCell<OverlayTypeClass> 
             );
             __v
         }
-    
+
     })
 }
 
@@ -2118,7 +2118,7 @@ unsafe impl<T> Sync for WoodCrate_35_SyncCell<T> {}
 unsafe impl<T> Send for WoodCrate_35_SyncCell<T> {}
 
 unsafe fn __static_init_WoodCrate_35() -> WoodCrate_35_SyncCell<OverlayTypeClass> {
-    WoodCrate_35_SyncCell(unsafe { 
+    WoodCrate_35_SyncCell(unsafe {
         {
             let mut __v: OverlayTypeClass = std::mem::zeroed();
             OverlayTypeClass::construct(
@@ -2141,7 +2141,7 @@ unsafe fn __static_init_WoodCrate_35() -> WoodCrate_35_SyncCell<OverlayTypeClass
             );
             __v
         }
-    
+
     })
 }
 
@@ -2174,7 +2174,7 @@ unsafe impl<T> Sync for SteelCrate_36_SyncCell<T> {}
 unsafe impl<T> Send for SteelCrate_36_SyncCell<T> {}
 
 unsafe fn __static_init_SteelCrate_36() -> SteelCrate_36_SyncCell<OverlayTypeClass> {
-    SteelCrate_36_SyncCell(unsafe { 
+    SteelCrate_36_SyncCell(unsafe {
         {
             let mut __v: OverlayTypeClass = std::mem::zeroed();
             OverlayTypeClass::construct(
@@ -2197,7 +2197,7 @@ unsafe fn __static_init_SteelCrate_36() -> SteelCrate_36_SyncCell<OverlayTypeCla
             );
             __v
         }
-    
+
     })
 }
 
@@ -2230,7 +2230,7 @@ unsafe impl<T> Sync for Pointers_3_SyncCell<T> {}
 unsafe impl<T> Send for Pointers_3_SyncCell<T> {}
 
 unsafe fn __static_init_Pointers_3() -> Pointers_3_SyncCell<[*const OverlayTypeClass; 30]> {
-    Pointers_3_SyncCell(unsafe { 
+    Pointers_3_SyncCell(unsafe {
         [
             (&raw const (*Concrete_8_get_mut())
                 as *const OverlayTypeClass),
@@ -2293,7 +2293,7 @@ unsafe fn __static_init_Pointers_3() -> Pointers_3_SyncCell<[*const OverlayTypeC
             (&raw const (*SteelCrate_36_get_mut())
                 as *const OverlayTypeClass),
         ]
-    
+
     })
 }
 
@@ -2327,7 +2327,7 @@ unsafe impl<T> Sync for _simple_38_SyncCell<T> {}
 unsafe impl<T> Send for _simple_38_SyncCell<T> {}
 
 unsafe fn __static_init__simple_38() -> _simple_38_SyncCell<[i16; 2]> {
-    _simple_38_SyncCell(unsafe {  [0_i16, 32767_i16] 
+    _simple_38_SyncCell(unsafe {  [0_i16, 32767_i16]
     })
 }
 
@@ -2377,7 +2377,7 @@ unsafe impl<T> Sync for Record_42_SyncCell<T> {}
 unsafe impl<T> Send for Record_42_SyncCell<T> {}
 
 unsafe fn __static_init_Record_42() -> Record_42_SyncCell<CNC_Overlay_Record> {
-    Record_42_SyncCell(unsafe {  <CNC_Overlay_Record>::default() 
+    Record_42_SyncCell(unsafe {  <CNC_Overlay_Record>::default()
     })
 }
 
@@ -2410,7 +2410,7 @@ unsafe impl<T> Sync for CNC_Radar_Data_43_SyncCell<T> {}
 unsafe impl<T> Send for CNC_Radar_Data_43_SyncCell<T> {}
 
 unsafe fn __static_init_CNC_Radar_Data_43() -> CNC_Radar_Data_43_SyncCell<[u8; 64]> {
-    CNC_Radar_Data_43_SyncCell(unsafe {  [0_u8; 64] 
+    CNC_Radar_Data_43_SyncCell(unsafe {  [0_u8; 64]
     })
 }
 
@@ -2443,7 +2443,7 @@ unsafe impl<T> Sync for Theaters_1_SyncCell<T> {}
 unsafe impl<T> Send for Theaters_1_SyncCell<T> {}
 
 unsafe fn __static_init_Theaters_1() -> Theaters_1_SyncCell<[TheaterDataType; 4]> {
-    Theaters_1_SyncCell(unsafe { 
+    Theaters_1_SyncCell(unsafe {
         [
             TheaterDataType {
                 Name: std::mem::transmute(*b"DESERT\0\0\0\0\0\0\0\0\0\0"),
@@ -2466,7 +2466,7 @@ unsafe fn __static_init_Theaters_1() -> Theaters_1_SyncCell<[TheaterDataType; 4]
                 Suffix: std::mem::transmute(*b"WIN\0"),
             },
         ]
-    
+
     })
 }
 
@@ -2499,7 +2499,7 @@ unsafe impl<T> Sync for LastTheater_4_SyncCell<T> {}
 unsafe impl<T> Send for LastTheater_4_SyncCell<T> {}
 
 unsafe fn __static_init_LastTheater_4() -> LastTheater_4_SyncCell<TheaterType> {
-    LastTheater_4_SyncCell(unsafe {  TheaterType_THEATER_NONE 
+    LastTheater_4_SyncCell(unsafe {  TheaterType_THEATER_NONE
     })
 }
 
@@ -2532,7 +2532,7 @@ unsafe impl<T> Sync for IsTheaterShape_5_SyncCell<T> {}
 unsafe impl<T> Send for IsTheaterShape_5_SyncCell<T> {}
 
 unsafe fn __static_init_IsTheaterShape_5() -> IsTheaterShape_5_SyncCell<bool> {
-    IsTheaterShape_5_SyncCell(unsafe {  false 
+    IsTheaterShape_5_SyncCell(unsafe {  false
     })
 }
 
@@ -2565,10 +2565,10 @@ unsafe impl<T> Sync for Map_6_SyncCell<T> {}
 unsafe impl<T> Send for Map_6_SyncCell<T> {}
 
 unsafe fn __static_init_Map_6() -> Map_6_SyncCell<MapClass> {
-    Map_6_SyncCell(unsafe { 
+    Map_6_SyncCell(unsafe {
     {
         let mut __v: MapClass = std::mem::zeroed();
-        
+
         __v
     }
 

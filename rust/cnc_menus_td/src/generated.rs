@@ -1,4 +1,16 @@
 use std::ffi::{c_char};
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 #[repr(C)]
 #[derive(Copy, Clone, Default)]
 pub struct GraphicViewPortClass {
@@ -161,7 +173,7 @@ impl Default for GadgetClass {
         unsafe {
             {
                 let mut __v: GadgetClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -323,7 +335,7 @@ pub unsafe fn Set_Text_2(this: *mut Self, mut text: i32, mut resize: bool) {
     }
 }
 
-pub unsafe fn Main_Menu_21(mut timeout: u64) -> i32 {
+pub unsafe fn Main_Menu_21(mut timeout: u32) -> i32 {
     let mut starty: i32 = ((25) * (2));
     let mut expansions: bool = ((unsafe { crate::expansion_present() }) != 0);
     let mut input: i32 = 0_i32;
@@ -336,7 +348,7 @@ pub unsafe fn Main_Menu_21(mut timeout: u64) -> i32 {
         ystep -= ((2) * (2));
     }
     let mut expandbtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct(&raw mut expandbtn, 
+    TextButtonClass::construct(&raw mut expandbtn,
             (anon_23_BUTTON_EXPAND as u32),
             711,
             (((((256) | (6)) | (16384)) | (16)) as u16),
@@ -350,7 +362,7 @@ pub unsafe fn Main_Menu_21(mut timeout: u64) -> i32 {
         starty += ystep;
     }
     let mut startbtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct(&raw mut startbtn, 
+    TextButtonClass::construct(&raw mut startbtn,
             (anon_23_BUTTON_START as u32),
             25,
             (((((256) | (6)) | (16384)) | (16)) as u16),
@@ -362,7 +374,7 @@ pub unsafe fn Main_Menu_21(mut timeout: u64) -> i32 {
         );
     starty += ystep;
     let mut bonusbtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct(&raw mut bonusbtn, 
+    TextButtonClass::construct(&raw mut bonusbtn,
             (anon_23_BUTTON_BONUS as u32),
             749,
             (((((256) | (6)) | (16384)) | (16)) as u16),
@@ -374,7 +386,7 @@ pub unsafe fn Main_Menu_21(mut timeout: u64) -> i32 {
         );
     starty += ystep;
     let mut internetbutton: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct(&raw mut internetbutton, 
+    TextButtonClass::construct(&raw mut internetbutton,
             (anon_23_BUTTON_INTERNET as u32),
             732,
             (((((256) | (6)) | (16384)) | (16)) as u16),
@@ -386,7 +398,7 @@ pub unsafe fn Main_Menu_21(mut timeout: u64) -> i32 {
         );
     starty += ystep;
     let mut loadbtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct(&raw mut loadbtn, 
+    TextButtonClass::construct(&raw mut loadbtn,
             (anon_23_BUTTON_LOAD as u32),
             53,
             (((((256) | (6)) | (16384)) | (16)) as u16),
@@ -398,7 +410,7 @@ pub unsafe fn Main_Menu_21(mut timeout: u64) -> i32 {
         );
     starty += ystep;
     let mut multibtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct(&raw mut multibtn, 
+    TextButtonClass::construct(&raw mut multibtn,
             (anon_23_BUTTON_MULTI as u32),
             210,
             (((((256) | (6)) | (16384)) | (16)) as u16),
@@ -410,7 +422,7 @@ pub unsafe fn Main_Menu_21(mut timeout: u64) -> i32 {
         );
     starty += ystep;
     let mut introbtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct(&raw mut introbtn, 
+    TextButtonClass::construct(&raw mut introbtn,
             (anon_23_BUTTON_INTRO as u32),
             26,
             (((((256) | (6)) | (16384)) | (16)) as u16),
@@ -422,7 +434,7 @@ pub unsafe fn Main_Menu_21(mut timeout: u64) -> i32 {
         );
     starty += ystep;
     let mut exitbtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct(&raw mut exitbtn, 
+    TextButtonClass::construct(&raw mut exitbtn,
             (anon_23_BUTTON_EXIT as u32),
             64,
             (((((256) | (6)) | (16384)) | (16)) as u16),

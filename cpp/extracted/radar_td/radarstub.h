@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // The closure `radar.cpp` needs from the object model -- the Red Alert
 // copy.
 //
@@ -355,7 +358,7 @@ struct CNC_Radar_Record {
 	int MouseStateCalls;
 	int Overflow;
 	int DelayCalls;
-	long DelayTotal;
+	cnc_long DelayTotal;
 	int CallbackCalls;
 	int EventsCount;
 	CNC_Radar_Event Events[8192];
@@ -440,7 +443,7 @@ int Get_Mouse_X(void);
 int Get_Mouse_Y(void);
 
 // Coordinate helpers, shipped `INLINE.H` arithmetic.
-inline void * Add_Long_To_Pointer(void * ptr, long off) { return ((char *)ptr + off); }
+inline void * Add_Long_To_Pointer(void * ptr, cnc_long off) { return ((char *)ptr + off); }
 inline void Mem_Copy(void * dest, void const * source, size_t size) { memcpy(dest, source, size); }
 #ifndef MAX
 #define MAX(a, b) (((a) > (b)) ? (a) : (b))

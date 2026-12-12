@@ -1,10 +1,15 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // The recorder definitions and global state for `unit.cpp` -- the Tiberian
 // Dawn copy. This translation unit is the harness's second TU and is not
 // translated; the Rust side carries the same recorders in `lib.rs`.
 #include "unitstub.h"
 #include "unit.h"
 
-long Frame = 0;
+cnc_long Frame = 0;
 MapClass Map;
 DynamicVectorClass<HouseClass *> Houses;
 HouseClass * PlayerPtr = 0;
@@ -245,7 +250,7 @@ bool MapClass::Passes_Proximity_Check(TechnoTypeClass const * type, HousesType h
 
 bool TechnoTypeClass::Legal_Placement(CELL cell) const { (void)cell; return(false); }
 
-TeamTypeClass const * TeamTypeClass::Suggested_New_Team(HouseClass * house, unsigned long uscan, unsigned long iscan, bool alertcheck) { (void)house; (void)uscan; (void)iscan; (void)alertcheck; return(0); }
+TeamTypeClass const * TeamTypeClass::Suggested_New_Team(HouseClass * house, cnc_ulong uscan, cnc_ulong iscan, bool alertcheck) { (void)house; (void)uscan; (void)iscan; (void)alertcheck; return(0); }
 
 int GameOptionsClass::Normalize_Delay(int delay) { return(delay); }
 int IPXManagerClass::Num_Connections(void) { return(0); }
@@ -280,7 +285,7 @@ void TeamClass::Remove(AircraftClass * aircraft) { (void)aircraft; }
 void RegionClass::Adjust_Threat(int threat, bool negative) { Threat += negative ? -threat : threat; }
 bool FactoryClass::Set(int const & type, HouseClass & house) { (void)type; (void)&house; return(false); }
 
-RadioMessageType RadioClass::Receive_Message(RadioClass * from, RadioMessageType message, long & param) { (void)from; (void)message; (void)param; return((RadioMessageType)0); }
+RadioMessageType RadioClass::Receive_Message(RadioClass * from, RadioMessageType message, cnc_long & param) { (void)from; (void)message; (void)param; return((RadioMessageType)0); }
 bool RadioClass::In_Radio_Contact(void) const { return(false); }
 bool RadioClass::Is_Something_Attached(void) const { return(false); }
 int RadioClass::Transmit_Message(RadioMessageType message, RadioClass * source) { (void)message; (void)source; return(0); }
@@ -295,15 +300,15 @@ int TechnoClass::Fetch_Stage(void) const { return(0); }
 void TechnoClass::Techno_Draw_Object(void const * shapefile, int shapenum, int x, int y, WindowNumberType window) { (void)shapefile; (void)shapenum; (void)x; (void)y; (void)window; }
 int TechnoClass::Distance(TechnoClass const * other) const { (void)other; return(0); }
 int TechnoClass::Distance(RadioClass const * other) const { (void)other; return(0); }
-int TechnoClass::Transmit_Message(RadioMessageType message, long param) { (void)message; (void)param; return(0); }
-int RadioClass::Transmit_Message(RadioMessageType message, long param) { (void)message; (void)param; return(0); }
+int TechnoClass::Transmit_Message(RadioMessageType message, cnc_long param) { (void)message; (void)param; return(0); }
+int RadioClass::Transmit_Message(RadioMessageType message, cnc_long param) { (void)message; (void)param; return(0); }
 void RadioClass::Scatter(COORDINATE where, bool force) { (void)where; (void)force; }
 void RadioClass::Scatter(COORDINATE where, bool force, bool follow) { (void)where; (void)force; (void)follow; }
 InfantryClass::InfantryClass(InfantryType type, HousesType house) : Class(0), Doing((DoType)0), StopDriverFrame(0), Fear(0) { (void)type; (void)house; RTTI = RTTI_INFANTRY; }
 AircraftClass::AircraftClass(AircraftType type, HousesType house) : Class(0), Jitter(0), Altitude(0), AttacksRemaining(0), ReinforcementStart(0), SpeedAccum(0), SpeedAdd((MPHType)0) { (void)type; (void)house; RTTI = RTTI_AIRCRAFT; }
-long HouseClass::Available_Money(void) const { return(Credits); }
-void HouseClass::Spend_Money(unsigned money) { Credits -= (long)money; }
-void HouseClass::Refund_Money(unsigned money) { Credits += (long)money; }
+cnc_long HouseClass::Available_Money(void) const { return(Credits); }
+void HouseClass::Spend_Money(unsigned money) { Credits -= (cnc_long)money; }
+void HouseClass::Refund_Money(unsigned money) { Credits += (cnc_long)money; }
 int HouseClass::Power_Fraction(void) const { return(0); }
 void HouseClass::Adjust_Power(int adjust) { Power += adjust; }
 void HouseClass::Adjust_Drain(int adjust) { Drain += adjust; }
@@ -386,7 +391,7 @@ bool HouseClass::Flag_To_Win(void) { return(false); }
 DynamicVectorClass<EventClass> OutList;
 void Base_Is_Attacked(TechnoClass * source) { (void)source; }
 COORDINATE Coord_Scatter(COORDINATE coord, int scatter) { (void)scatter; return(coord); }
-COORDINATE Coord_Add(COORDINATE coord, long add) { return(coord + (COORDINATE)add); }
+COORDINATE Coord_Add(COORDINATE coord, cnc_long add) { return(coord + (COORDINATE)add); }
 void Shake_The_Screen(int shakes, HousesType house) { (void)shakes; (void)house; }
 bool TempleIoned = false;
 bool GameActive = true;
@@ -493,7 +498,7 @@ bool TechnoClass::Is_Selected_By_Player(void) const { return(false); }
 VisualType TechnoClass::Visual_Character(bool raw) const { (void)raw; return(VISUAL_NORMAL); }
 void TechnoClass::Kill_Cargo(TechnoClass * source) { (void)source; }
 int TechnoClass::Distance(AbstractClass const * other) const { (void)other; return(0); }
-int TechnoClass::Transmit_Message(RadioMessageType message, long param, RadioClass * source) { (void)message; (void)param; (void)source; return(RADIO_ROGER); }
+int TechnoClass::Transmit_Message(RadioMessageType message, cnc_long param, RadioClass * source) { (void)message; (void)param; (void)source; return(RADIO_ROGER); }
 BuildingClass * TechnoClass::As_Building(TARGET target, bool check_active) { (void)target; (void)check_active; return(0); }
 bool TechnoClass::Is_Door_Opening(void) const { return(false); }
 int TechnoClass::Rearm_Delay(bool forced) const { (void)forced; return(0); }

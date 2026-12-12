@@ -526,9 +526,9 @@ impl MapClass {
 impl RegionClass {
     pub unsafe fn Adjust_Threat(this: *mut Self, threat: i32, negative: bool) {
         if negative {
-            (*this).Threat -= threat as i64;
+            (*this).Threat -= threat;
         } else {
-            (*this).Threat += threat as i64;
+            (*this).Threat += threat;
         }
     }
 }
@@ -906,7 +906,7 @@ impl RadioClass {
         _this: *mut Self,
         _from: *mut RadioClass,
         _message: RadioMessageType,
-        _param: *mut i64,
+        _param: *mut i32,
     ) -> RadioMessageType {
         0
     }
@@ -1030,7 +1030,7 @@ impl TechnoClass {
     pub unsafe fn Transmit_Message_51(
         _this: *mut Self,
         _message: RadioMessageType,
-        _param: i64,
+        _param: i32,
         _source: *mut RadioClass,
     ) -> i32 {
         0
@@ -1284,7 +1284,7 @@ pub unsafe fn CC_Draw_Shape_134(
     _remapcolor: i32,
 ) {
 }
-pub unsafe fn Coord_Add_128(coord: u32, add: i64) -> u32 {
+pub unsafe fn Coord_Add_128(coord: u32, add: i32) -> u32 {
     coord.wrapping_add(add as u32)
 }
 pub unsafe fn Coord_Spillage_List_132(_coord: u32, _size: i32) -> *const i16 {
@@ -1561,7 +1561,7 @@ pub unsafe fn Cardinal_To_Fixed_160(base: u32, cardinal: u32) -> u32 {
         (cardinal << 8) / base
     }
 }
-pub unsafe fn Coord_Add_187(coord: u32, add: i64) -> u32 {
+pub unsafe fn Coord_Add_187(coord: u32, add: i32) -> u32 {
     coord.wrapping_add(add as u32)
 }
 pub unsafe fn Coord_Snap_176(coord: u32) -> u32 {
@@ -1679,11 +1679,11 @@ impl AircraftTypeClass {
 }
 
 impl HouseClass {
-    pub unsafe fn Available_Money(this: *const Self) -> i64 {
+    pub unsafe fn Available_Money(this: *const Self) -> i32 {
         (*this).Credits
     }
     pub unsafe fn Refund_Money(this: *mut Self, money: u32) {
-        (*this).Credits += money as i64;
+        (*this).Credits += money as i32;
     }
 }
 

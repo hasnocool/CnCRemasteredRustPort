@@ -1,4 +1,20 @@
 use std::ffi::{c_char, c_void};
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub type GameEnum = u32;
 pub const GameEnum_GAME_NORMAL: GameEnum = 0;
 pub const GameEnum_GAME_MODEM: GameEnum = 1;
@@ -48,7 +64,7 @@ impl Default for GraphicBufferClass {
         unsafe {
             {
                 let mut __v: GraphicBufferClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -64,7 +80,7 @@ impl Default for PaletteClass {
         unsafe {
             {
                 let mut __v: PaletteClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -80,7 +96,7 @@ impl Default for KeyboardClass {
         unsafe {
             {
                 let mut __v: KeyboardClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -219,7 +235,7 @@ impl Default for ControlClass {
         unsafe {
             {
                 let mut __v: ControlClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -285,7 +301,7 @@ impl Default for MapClass {
         unsafe {
             {
                 let mut __v: MapClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -301,7 +317,7 @@ impl Default for AllSurfacesClass {
         unsafe {
             {
                 let mut __v: AllSurfacesClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -317,7 +333,7 @@ impl Default for SessionClass {
         unsafe {
             {
                 let mut __v: SessionClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -336,7 +352,7 @@ impl Default for ListClass {
         unsafe {
             {
                 let mut __v: ListClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -352,7 +368,7 @@ impl Default for NodeNameType {
         unsafe {
             {
                 let mut __v: NodeNameType = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -370,7 +386,7 @@ impl Default for DynamicVectorClass_char_ptr_ {
             {
                 let mut __v: DynamicVectorClass_char_ptr_ =
                     std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -387,7 +403,7 @@ impl Default for DynamicVectorClass_int_ {
         unsafe {
             {
                 let mut __v: DynamicVectorClass_int_ = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -403,7 +419,7 @@ impl Default for IPXClass {
         unsafe {
             {
                 let mut __v: IPXClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -543,14 +559,14 @@ impl Default for MplayerStubRecord {
 #[derive(Copy, Clone)]
 pub struct CCFileClass {
     pub Name: [c_char; 64],
-    pub Pos: i64,
+    pub Pos: i32,
 }
 impl Default for CCFileClass {
     fn default() -> Self {
         unsafe {
             {
                 let mut __v: CCFileClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -588,7 +604,7 @@ impl Default for HouseClass {
         unsafe {
             {
                 let mut __v: HouseClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -602,7 +618,7 @@ impl Default for MessagesClass {
         unsafe {
             {
                 let mut __v: MessagesClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -644,7 +660,7 @@ unsafe impl<T> Sync for StubRecord_1_SyncCell<T> {}
 unsafe impl<T> Send for StubRecord_1_SyncCell<T> {}
 
 unsafe fn __static_init_StubRecord_1() -> StubRecord_1_SyncCell<MplayerStubRecord> {
-    StubRecord_1_SyncCell(unsafe {  <MplayerStubRecord>::default() 
+    StubRecord_1_SyncCell(unsafe {  <MplayerStubRecord>::default()
     })
 }
 
@@ -677,7 +693,7 @@ unsafe impl<T> Sync for StubKeys_12_SyncCell<T> {}
 unsafe impl<T> Send for StubKeys_12_SyncCell<T> {}
 
 unsafe fn __static_init_StubKeys_12() -> StubKeys_12_SyncCell<[i32; 64]> {
-    StubKeys_12_SyncCell(unsafe {  [0_i32; 64] 
+    StubKeys_12_SyncCell(unsafe {  [0_i32; 64]
     })
 }
 
@@ -710,7 +726,7 @@ unsafe impl<T> Sync for StubKeyCount_13_SyncCell<T> {}
 unsafe impl<T> Send for StubKeyCount_13_SyncCell<T> {}
 
 unsafe fn __static_init_StubKeyCount_13() -> StubKeyCount_13_SyncCell<i32> {
-    StubKeyCount_13_SyncCell(unsafe {  0_i32 
+    StubKeyCount_13_SyncCell(unsafe {  0_i32
     })
 }
 
@@ -743,7 +759,7 @@ unsafe impl<T> Sync for StubKeyIndex_14_SyncCell<T> {}
 unsafe impl<T> Send for StubKeyIndex_14_SyncCell<T> {}
 
 unsafe fn __static_init_StubKeyIndex_14() -> StubKeyIndex_14_SyncCell<i32> {
-    StubKeyIndex_14_SyncCell(unsafe {  0_i32 
+    StubKeyIndex_14_SyncCell(unsafe {  0_i32
     })
 }
 
@@ -776,7 +792,7 @@ unsafe impl<T> Sync for StubMainLoopResults_15_SyncCell<T> {}
 unsafe impl<T> Send for StubMainLoopResults_15_SyncCell<T> {}
 
 unsafe fn __static_init_StubMainLoopResults_15() -> StubMainLoopResults_15_SyncCell<[i32; 16]> {
-    StubMainLoopResults_15_SyncCell(unsafe {  [0_i32; 16] 
+    StubMainLoopResults_15_SyncCell(unsafe {  [0_i32; 16]
     })
 }
 
@@ -809,7 +825,7 @@ unsafe impl<T> Sync for StubMainLoopResultCount_16_SyncCell<T> {}
 unsafe impl<T> Send for StubMainLoopResultCount_16_SyncCell<T> {}
 
 unsafe fn __static_init_StubMainLoopResultCount_16() -> StubMainLoopResultCount_16_SyncCell<i32> {
-    StubMainLoopResultCount_16_SyncCell(unsafe {  0_i32 
+    StubMainLoopResultCount_16_SyncCell(unsafe {  0_i32
     })
 }
 
@@ -842,7 +858,7 @@ unsafe impl<T> Sync for StubMainLoopResultIndex_17_SyncCell<T> {}
 unsafe impl<T> Send for StubMainLoopResultIndex_17_SyncCell<T> {}
 
 unsafe fn __static_init_StubMainLoopResultIndex_17() -> StubMainLoopResultIndex_17_SyncCell<i32> {
-    StubMainLoopResultIndex_17_SyncCell(unsafe {  0_i32 
+    StubMainLoopResultIndex_17_SyncCell(unsafe {  0_i32
     })
 }
 
@@ -875,7 +891,7 @@ unsafe impl<T> Sync for StubSerialResult_18_SyncCell<T> {}
 unsafe impl<T> Send for StubSerialResult_18_SyncCell<T> {}
 
 unsafe fn __static_init_StubSerialResult_18() -> StubSerialResult_18_SyncCell<i32> {
-    StubSerialResult_18_SyncCell(unsafe {  0_i32 
+    StubSerialResult_18_SyncCell(unsafe {  0_i32
     })
 }
 
@@ -908,7 +924,7 @@ unsafe impl<T> Sync for StubColorScheme_19_SyncCell<T> {}
 unsafe impl<T> Send for StubColorScheme_19_SyncCell<T> {}
 
 unsafe fn __static_init_StubColorScheme_19() -> StubColorScheme_19_SyncCell<i32> {
-    StubColorScheme_19_SyncCell(unsafe {  0_i32 
+    StubColorScheme_19_SyncCell(unsafe {  0_i32
     })
 }
 
@@ -941,13 +957,13 @@ unsafe impl<T> Sync for VisiblePage_2_SyncCell<T> {}
 unsafe impl<T> Send for VisiblePage_2_SyncCell<T> {}
 
 unsafe fn __static_init_VisiblePage_2() -> VisiblePage_2_SyncCell<GraphicBufferClass> {
-    VisiblePage_2_SyncCell(unsafe { 
+    VisiblePage_2_SyncCell(unsafe {
         {
             let mut __v: GraphicBufferClass = std::mem::zeroed();
-            
+
             __v
         }
-    
+
     })
 }
 
@@ -980,13 +996,13 @@ unsafe impl<T> Sync for SeenBuff_4_SyncCell<T> {}
 unsafe impl<T> Send for SeenBuff_4_SyncCell<T> {}
 
 unsafe fn __static_init_SeenBuff_4() -> SeenBuff_4_SyncCell<GraphicBufferClass> {
-    SeenBuff_4_SyncCell(unsafe { 
+    SeenBuff_4_SyncCell(unsafe {
         {
             let mut __v: GraphicBufferClass = std::mem::zeroed();
-            
+
             __v
         }
-    
+
     })
 }
 
@@ -1019,13 +1035,13 @@ unsafe impl<T> Sync for HidPage_5_SyncCell<T> {}
 unsafe impl<T> Send for HidPage_5_SyncCell<T> {}
 
 unsafe fn __static_init_HidPage_5() -> HidPage_5_SyncCell<GraphicBufferClass> {
-    HidPage_5_SyncCell(unsafe { 
+    HidPage_5_SyncCell(unsafe {
         {
             let mut __v: GraphicBufferClass = std::mem::zeroed();
-            
+
             __v
         }
-    
+
     })
 }
 
@@ -1058,13 +1074,13 @@ unsafe impl<T> Sync for CCPalette_6_SyncCell<T> {}
 unsafe impl<T> Send for CCPalette_6_SyncCell<T> {}
 
 unsafe fn __static_init_CCPalette_6() -> CCPalette_6_SyncCell<PaletteClass> {
-    CCPalette_6_SyncCell(unsafe { 
+    CCPalette_6_SyncCell(unsafe {
         {
             let mut __v: PaletteClass = std::mem::zeroed();
-            
+
             __v
         }
-    
+
     })
 }
 
@@ -1097,7 +1113,7 @@ unsafe impl<T> Sync for Keyboard_7_SyncCell<T> {}
 unsafe impl<T> Send for Keyboard_7_SyncCell<T> {}
 
 unsafe fn __static_init_Keyboard_7() -> Keyboard_7_SyncCell<*mut KeyboardClass> {
-    Keyboard_7_SyncCell(unsafe {  std::ptr::null_mut() 
+    Keyboard_7_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -1130,10 +1146,10 @@ unsafe impl<T> Sync for Map_8_SyncCell<T> {}
 unsafe impl<T> Send for Map_8_SyncCell<T> {}
 
 unsafe fn __static_init_Map_8() -> Map_8_SyncCell<MapClass> {
-    Map_8_SyncCell(unsafe { 
+    Map_8_SyncCell(unsafe {
     {
         let mut __v: MapClass = std::mem::zeroed();
-        
+
         __v
     }
 
@@ -1169,13 +1185,13 @@ unsafe impl<T> Sync for AllSurfaces_9_SyncCell<T> {}
 unsafe impl<T> Send for AllSurfaces_9_SyncCell<T> {}
 
 unsafe fn __static_init_AllSurfaces_9() -> AllSurfaces_9_SyncCell<AllSurfacesClass> {
-    AllSurfaces_9_SyncCell(unsafe { 
+    AllSurfaces_9_SyncCell(unsafe {
         {
             let mut __v: AllSurfacesClass = std::mem::zeroed();
-            
+
             __v
         }
-    
+
     })
 }
 
@@ -1208,13 +1224,13 @@ unsafe impl<T> Sync for Session_10_SyncCell<T> {}
 unsafe impl<T> Send for Session_10_SyncCell<T> {}
 
 unsafe fn __static_init_Session_10() -> Session_10_SyncCell<SessionClass> {
-    Session_10_SyncCell(unsafe { 
+    Session_10_SyncCell(unsafe {
         {
             let mut __v: SessionClass = std::mem::zeroed();
-            
+
             __v
         }
-    
+
     })
 }
 
@@ -1247,10 +1263,10 @@ unsafe impl<T> Sync for Ipx_11_SyncCell<T> {}
 unsafe impl<T> Send for Ipx_11_SyncCell<T> {}
 
 unsafe fn __static_init_Ipx_11() -> Ipx_11_SyncCell<IPXClass> {
-    Ipx_11_SyncCell(unsafe { 
+    Ipx_11_SyncCell(unsafe {
     {
         let mut __v: IPXClass = std::mem::zeroed();
-        
+
         __v
     }
 
@@ -1311,13 +1327,13 @@ unsafe impl<T> Sync for StubHouses_32_SyncCell<T> {}
 unsafe impl<T> Send for StubHouses_32_SyncCell<T> {}
 
 unsafe fn __static_init_StubHouses_32() -> StubHouses_32_SyncCell<[HouseClass; 10]> {
-    StubHouses_32_SyncCell(unsafe { 
+    StubHouses_32_SyncCell(unsafe {
         std::array::from_fn::<_, 10, _>(|_| {
             let mut __v: HouseClass = std::mem::zeroed();
-            
+
             __v
         })
-    
+
     })
 }
 
@@ -1349,17 +1365,17 @@ impl<T> std::ops::Deref for StubRandomState_33_SyncCell<T> {
 unsafe impl<T> Sync for StubRandomState_33_SyncCell<T> {}
 unsafe impl<T> Send for StubRandomState_33_SyncCell<T> {}
 
-unsafe fn __static_init_StubRandomState_33() -> StubRandomState_33_SyncCell<u64> {
-    StubRandomState_33_SyncCell(unsafe {  12345_u64 
+unsafe fn __static_init_StubRandomState_33() -> StubRandomState_33_SyncCell<u32> {
+    StubRandomState_33_SyncCell(unsafe {  12345_u32
     })
 }
 
 /// The static, initialised exactly once.
-pub static StubRandomState_33: std::sync::OnceLock<StubRandomState_33_SyncCell<u64>> = std::sync::OnceLock::new();
+pub static StubRandomState_33: std::sync::OnceLock<StubRandomState_33_SyncCell<u32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn StubRandomState_33_get() -> &'static u64 {
+pub unsafe fn StubRandomState_33_get() -> &'static u32 {
     &StubRandomState_33.get_or_init(|| unsafe { __static_init_StubRandomState_33() }).0
 }
 
@@ -1367,9 +1383,9 @@ pub unsafe fn StubRandomState_33_get() -> &'static u64 {
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn StubRandomState_33_get_mut() -> &'static mut u64 {
+pub unsafe fn StubRandomState_33_get_mut() -> &'static mut u32 {
     let cell = StubRandomState_33.get_or_init(|| unsafe { __static_init_StubRandomState_33() });
-    &mut (*(cell as *const StubRandomState_33_SyncCell<u64> as *mut StubRandomState_33_SyncCell<u64>)).0
+    &mut (*(cell as *const StubRandomState_33_SyncCell<u32> as *mut StubRandomState_33_SyncCell<u32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
@@ -1382,17 +1398,17 @@ impl<T> std::ops::Deref for StubSimRandomState_34_SyncCell<T> {
 unsafe impl<T> Sync for StubSimRandomState_34_SyncCell<T> {}
 unsafe impl<T> Send for StubSimRandomState_34_SyncCell<T> {}
 
-unsafe fn __static_init_StubSimRandomState_34() -> StubSimRandomState_34_SyncCell<u64> {
-    StubSimRandomState_34_SyncCell(unsafe {  12345_u64 
+unsafe fn __static_init_StubSimRandomState_34() -> StubSimRandomState_34_SyncCell<u32> {
+    StubSimRandomState_34_SyncCell(unsafe {  12345_u32
     })
 }
 
 /// The static, initialised exactly once.
-pub static StubSimRandomState_34: std::sync::OnceLock<StubSimRandomState_34_SyncCell<u64>> = std::sync::OnceLock::new();
+pub static StubSimRandomState_34: std::sync::OnceLock<StubSimRandomState_34_SyncCell<u32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn StubSimRandomState_34_get() -> &'static u64 {
+pub unsafe fn StubSimRandomState_34_get() -> &'static u32 {
     &StubSimRandomState_34.get_or_init(|| unsafe { __static_init_StubSimRandomState_34() }).0
 }
 
@@ -1400,9 +1416,9 @@ pub unsafe fn StubSimRandomState_34_get() -> &'static u64 {
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn StubSimRandomState_34_get_mut() -> &'static mut u64 {
+pub unsafe fn StubSimRandomState_34_get_mut() -> &'static mut u32 {
     let cell = StubSimRandomState_34.get_or_init(|| unsafe { __static_init_StubSimRandomState_34() });
-    &mut (*(cell as *const StubSimRandomState_34_SyncCell<u64> as *mut StubSimRandomState_34_SyncCell<u64>)).0
+    &mut (*(cell as *const StubSimRandomState_34_SyncCell<u32> as *mut StubSimRandomState_34_SyncCell<u32>)).0
 }
 pub unsafe fn Stub_Reset_35() {
     {
@@ -1443,8 +1459,8 @@ pub unsafe fn Stub_Reset_35() {
         (0 as c_char);
     (*MPlayerScenarios_26_get_mut()).ItemCount = 0;
     (*MPlayerFilenum_27_get_mut()).ItemCount = 0;
-    (*StubRandomState_33_get_mut()) = 12345_u64;
-    (*StubSimRandomState_34_get_mut()) = 12345_u64;
+    (*StubRandomState_33_get_mut()) = 12345_u32;
+    (*StubSimRandomState_34_get_mut()) = 12345_u32;
     (*HiddenPage_3_get_mut()).Width = 320;
     (*HiddenPage_3_get_mut()).Height = 200;
     (*HiddenPage_3_get_mut()).ClearCalls = 0;
@@ -1493,7 +1509,7 @@ pub unsafe fn Stub_ListAdd_39(mut list: *mut ListClass, mut text: *const c_char)
 pub unsafe fn Stub_NewNodeName_41(mut name: *const c_char) -> *mut NodeNameType {
     let mut node: *mut NodeNameType = {
         let __p: *mut NodeNameType = Box::leak(Box::new(std::mem::zeroed()));
-        
+
         __p
     };
     (unsafe {
@@ -1724,7 +1740,7 @@ unsafe impl<T> Sync for buffer_52_SyncCell<T> {}
 unsafe impl<T> Send for buffer_52_SyncCell<T> {}
 
 unsafe fn __static_init_buffer_52() -> buffer_52_SyncCell<[c_char; 64]> {
-    buffer_52_SyncCell(unsafe {  [(0 as c_char); 64] 
+    buffer_52_SyncCell(unsafe {  [(0 as c_char); 64]
     })
 }
 
@@ -1763,13 +1779,13 @@ unsafe impl<T> Sync for HiddenPage_3_SyncCell<T> {}
 unsafe impl<T> Send for HiddenPage_3_SyncCell<T> {}
 
 unsafe fn __static_init_HiddenPage_3() -> HiddenPage_3_SyncCell<GraphicBufferClass> {
-    HiddenPage_3_SyncCell(unsafe { 
+    HiddenPage_3_SyncCell(unsafe {
         {
             let mut __v: GraphicBufferClass = std::mem::zeroed();
-            
+
             __v
         }
-    
+
     })
 }
 
@@ -1797,7 +1813,7 @@ pub unsafe fn Set_Name(this: *mut Self, mut name: *const c_char) {
             let _size: u32 = (::std::mem::size_of::<[c_char; 64]>() as u32);
             stub_copy_31(_dst, name, _size)
         });
-        (*this).Pos = 0_i64;
+        (*this).Pos = 0;
     }
 pub unsafe fn Is_Available(this: *mut Self) -> bool {
         (*StubRecord_1_get_mut())
@@ -1815,15 +1831,11 @@ pub unsafe fn Read(this: *mut Self, mut buffer: *mut c_void, mut size: i32) -> i
         if ((!(!(f).is_null())) || (!(!(buffer).is_null()))) || ((size) <= (0)) {
             return 0;
         }
-        let mut avail: i64 = (((*f).Len) - ((*this).Pos));
-        if ((avail) < (0_i64)) {
-            avail = 0_i64;
+        let mut avail: i32 = (((*f).Len) - ((*this).Pos));
+        if ((avail) < (0)) {
+            avail = 0;
         }
-        let mut n: i64 = if ((size as i64) < (avail)) {
-            (size as i64)
-        } else {
-            avail
-        };
+        let mut n: i32 = if ((size) < (avail)) { size } else { avail };
         {
             let mut __tmp_6 = {
                 ((*f).Data.as_mut_ptr().offset(((*this).Pos) as isize) as *const c_void)
@@ -1838,7 +1850,7 @@ pub unsafe fn Read(this: *mut Self, mut buffer: *mut c_void, mut size: i32) -> i
         return (n as i32);
     }
 pub unsafe fn Close(this: *mut Self) {
-        (*this).Pos = 0_i64;
+        (*this).Pos = 0;
     }
 }
 impl HouseClass {
@@ -1863,13 +1875,13 @@ unsafe impl<T> Sync for Messages_21_SyncCell<T> {}
 unsafe impl<T> Send for Messages_21_SyncCell<T> {}
 
 unsafe fn __static_init_Messages_21() -> Messages_21_SyncCell<MessagesClass> {
-    Messages_21_SyncCell(unsafe { 
+    Messages_21_SyncCell(unsafe {
         {
             let mut __v: MessagesClass = std::mem::zeroed();
-            
+
             __v
         }
-    
+
     })
 }
 
@@ -1929,7 +1941,7 @@ unsafe impl<T> Sync for MPlayerMax_22_SyncCell<T> {}
 unsafe impl<T> Send for MPlayerMax_22_SyncCell<T> {}
 
 unsafe fn __static_init_MPlayerMax_22() -> MPlayerMax_22_SyncCell<i32> {
-    MPlayerMax_22_SyncCell(unsafe {  6 
+    MPlayerMax_22_SyncCell(unsafe {  6
     })
 }
 
@@ -1962,7 +1974,7 @@ unsafe impl<T> Sync for MPlayerTColors_23_SyncCell<T> {}
 unsafe impl<T> Send for MPlayerTColors_23_SyncCell<T> {}
 
 unsafe fn __static_init_MPlayerTColors_23() -> MPlayerTColors_23_SyncCell<[i32; 6]> {
-    MPlayerTColors_23_SyncCell(unsafe {  [5, 8, 2, 1, 3, 10] 
+    MPlayerTColors_23_SyncCell(unsafe {  [5, 8, 2, 1, 3, 10]
     })
 }
 
@@ -1995,7 +2007,7 @@ unsafe impl<T> Sync for LastMessage_24_SyncCell<T> {}
 unsafe impl<T> Send for LastMessage_24_SyncCell<T> {}
 
 unsafe fn __static_init_LastMessage_24() -> LastMessage_24_SyncCell<[c_char; 84]> {
-    LastMessage_24_SyncCell(unsafe {  [(0 as c_char); 84] 
+    LastMessage_24_SyncCell(unsafe {  [(0 as c_char); 84]
     })
 }
 
@@ -2028,7 +2040,7 @@ unsafe impl<T> Sync for MPlayerDescriptions_25_SyncCell<T> {}
 unsafe impl<T> Send for MPlayerDescriptions_25_SyncCell<T> {}
 
 unsafe fn __static_init_MPlayerDescriptions_25() -> MPlayerDescriptions_25_SyncCell<[[c_char; 40]; 100]> {
-    MPlayerDescriptions_25_SyncCell(unsafe {  [[(0 as c_char); 40]; 100] 
+    MPlayerDescriptions_25_SyncCell(unsafe {  [[(0 as c_char); 40]; 100]
     })
 }
 
@@ -2061,13 +2073,13 @@ unsafe impl<T> Sync for MPlayerScenarios_26_SyncCell<T> {}
 unsafe impl<T> Send for MPlayerScenarios_26_SyncCell<T> {}
 
 unsafe fn __static_init_MPlayerScenarios_26() -> MPlayerScenarios_26_SyncCell<DynamicVectorClass_char_ptr_> {
-    MPlayerScenarios_26_SyncCell(unsafe { 
+    MPlayerScenarios_26_SyncCell(unsafe {
         {
             let mut __v: DynamicVectorClass_char_ptr_ = std::mem::zeroed();
-            
+
             __v
         }
-    
+
     })
 }
 
@@ -2100,13 +2112,13 @@ unsafe impl<T> Sync for MPlayerFilenum_27_SyncCell<T> {}
 unsafe impl<T> Send for MPlayerFilenum_27_SyncCell<T> {}
 
 unsafe fn __static_init_MPlayerFilenum_27() -> MPlayerFilenum_27_SyncCell<DynamicVectorClass_int_> {
-    MPlayerFilenum_27_SyncCell(unsafe { 
+    MPlayerFilenum_27_SyncCell(unsafe {
         {
             let mut __v: DynamicVectorClass_int_ = std::mem::zeroed();
-            
+
             __v
         }
-    
+
     })
 }
 
@@ -2139,7 +2151,7 @@ unsafe impl<T> Sync for ScenarioName_28_SyncCell<T> {}
 unsafe impl<T> Send for ScenarioName_28_SyncCell<T> {}
 
 unsafe fn __static_init_ScenarioName_28() -> ScenarioName_28_SyncCell<[c_char; 512]> {
-    ScenarioName_28_SyncCell(unsafe {  [(0 as c_char); 512] 
+    ScenarioName_28_SyncCell(unsafe {  [(0 as c_char); 512]
     })
 }
 
@@ -2172,7 +2184,7 @@ unsafe impl<T> Sync for StubShapeBufferData_54_SyncCell<T> {}
 unsafe impl<T> Send for StubShapeBufferData_54_SyncCell<T> {}
 
 unsafe fn __static_init_StubShapeBufferData_54() -> StubShapeBufferData_54_SyncCell<[c_char; 32768]> {
-    StubShapeBufferData_54_SyncCell(unsafe {  [(0 as c_char); 32768] 
+    StubShapeBufferData_54_SyncCell(unsafe {  [(0 as c_char); 32768]
     })
 }
 
@@ -2205,9 +2217,9 @@ unsafe impl<T> Sync for _ShapeBuffer_29_SyncCell<T> {}
 unsafe impl<T> Send for _ShapeBuffer_29_SyncCell<T> {}
 
 unsafe fn __static_init__ShapeBuffer_29() -> _ShapeBuffer_29_SyncCell<*mut c_char> {
-    _ShapeBuffer_29_SyncCell(unsafe { 
+    _ShapeBuffer_29_SyncCell(unsafe {
         (*StubShapeBufferData_54_get_mut()).as_mut_ptr()
-    
+
     })
 }
 
@@ -2239,17 +2251,17 @@ impl<T> std::ops::Deref for _ShapeBufferSize_30_SyncCell<T> {
 unsafe impl<T> Sync for _ShapeBufferSize_30_SyncCell<T> {}
 unsafe impl<T> Send for _ShapeBufferSize_30_SyncCell<T> {}
 
-unsafe fn __static_init__ShapeBufferSize_30() -> _ShapeBufferSize_30_SyncCell<i64> {
-    _ShapeBufferSize_30_SyncCell(unsafe {  32768_i64 
+unsafe fn __static_init__ShapeBufferSize_30() -> _ShapeBufferSize_30_SyncCell<i32> {
+    _ShapeBufferSize_30_SyncCell(unsafe {  32768
     })
 }
 
 /// The static, initialised exactly once.
-pub static _ShapeBufferSize_30: std::sync::OnceLock<_ShapeBufferSize_30_SyncCell<i64>> = std::sync::OnceLock::new();
+pub static _ShapeBufferSize_30: std::sync::OnceLock<_ShapeBufferSize_30_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn _ShapeBufferSize_30_get() -> &'static i64 {
+pub unsafe fn _ShapeBufferSize_30_get() -> &'static i32 {
     &_ShapeBufferSize_30.get_or_init(|| unsafe { __static_init__ShapeBufferSize_30() }).0
 }
 
@@ -2257,16 +2269,16 @@ pub unsafe fn _ShapeBufferSize_30_get() -> &'static i64 {
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn _ShapeBufferSize_30_get_mut() -> &'static mut i64 {
+pub unsafe fn _ShapeBufferSize_30_get_mut() -> &'static mut i32 {
     let cell = _ShapeBufferSize_30.get_or_init(|| unsafe { __static_init__ShapeBufferSize_30() });
-    &mut (*(cell as *const _ShapeBufferSize_30_SyncCell<i64> as *mut _ShapeBufferSize_30_SyncCell<i64>)).0
+    &mut (*(cell as *const _ShapeBufferSize_30_SyncCell<i32> as *mut _ShapeBufferSize_30_SyncCell<i32>)).0
 }
 #[repr(C)]
 #[derive(Copy, Clone)]
 pub struct StubMemFile {
     pub Name: [c_char; 64],
     pub Data: [u8; 32768],
-    pub Len: i64,
+    pub Len: i32,
     pub Used: bool,
 }
 impl Default for StubMemFile {
@@ -2275,7 +2287,7 @@ impl Default for StubMemFile {
             StubMemFile {
                 Name: [(0 as c_char); 64],
                 Data: [0_u8; 32768],
-                Len: 0_i64,
+                Len: 0_i32,
                 Used: false,
             }
         }
@@ -2293,9 +2305,9 @@ unsafe impl<T> Sync for StubMemFiles_55_SyncCell<T> {}
 unsafe impl<T> Send for StubMemFiles_55_SyncCell<T> {}
 
 unsafe fn __static_init_StubMemFiles_55() -> StubMemFiles_55_SyncCell<*mut StubMemFile> {
-    StubMemFiles_55_SyncCell(unsafe { 
+    StubMemFiles_55_SyncCell(unsafe {
         ({ let mut __v: ::std::vec::Vec<StubMemFile> = ::std::vec::from_elem(<StubMemFile>::default(), (0..16_usize).count()); let __p = __v.as_mut_ptr(); ::std::mem::forget(__v); __p })
-    
+
     })
 }
 
@@ -2358,7 +2370,7 @@ pub unsafe fn StubFindFile_56(mut name: *const c_char, mut create: bool) -> *mut
                 .Used = true;
                 (*(*StubMemFiles_55_get_mut())
                     .offset((i) as isize))
-                .Len = 0_i64;
+                .Len = 0;
                 (unsafe {
                     let _dst: *mut c_char =
                         (*(*StubMemFiles_55_get_mut())
@@ -2376,13 +2388,13 @@ pub unsafe fn StubFindFile_56(mut name: *const c_char, mut create: bool) -> *mut
     }
     return std::ptr::null_mut();
 }
-pub unsafe fn CNC_File_Put_57(mut name: *const c_char, mut data: *const u8, mut len: i64) {
+pub unsafe fn CNC_File_Put_57(mut name: *const c_char, mut data: *const u8, mut len: i32) {
     let mut f: *mut StubMemFile = (unsafe { StubFindFile_56(name, true) });
     if !(!(f).is_null()) {
         return;
     }
-    if ((len) > (32768_i64)) {
-        len = 32768_i64;
+    if ((len) > (32768)) {
+        len = 32768;
     }
     {
         let mut __tmp_0 = { ((*f).Data.as_mut_ptr() as *mut c_void) };
@@ -2398,13 +2410,13 @@ pub unsafe fn CNC_File_Put_57(mut name: *const c_char, mut data: *const u8, mut 
 pub unsafe fn CNC_File_Get_58(
     mut name: *const c_char,
     mut buf: *mut u8,
-    mut cap: i64,
-) -> i64 {
+    mut cap: i32,
+) -> i32 {
     let mut f: *mut StubMemFile = (unsafe { StubFindFile_56(name, false) });
     if !(!(f).is_null()) {
-        return (-1_i32 as i64);
+        return -1_i32;
     }
-    let mut n: i64 = if (((*f).Len) < (cap)) { (*f).Len } else { cap };
+    let mut n: i32 = if (((*f).Len) < (cap)) { (*f).Len } else { cap };
     {
         let mut __tmp_3 = { (buf as *mut c_void) };
         let mut __tmp_4 = { ((*f).Data.as_mut_ptr() as *const c_void) };
@@ -2590,7 +2602,7 @@ pub unsafe fn Set_Scenario_Name_63(
         });
     }
 }
-pub unsafe fn CNC_MPlayer_Random_Set_64(mut value: u64) {
+pub unsafe fn CNC_MPlayer_Random_Set_64(mut value: u32) {
     (*StubRandomState_33_get_mut()) = value;
     (*StubSimRandomState_34_get_mut()) = value;
 }
@@ -2599,33 +2611,41 @@ pub unsafe fn IRandom_65(mut low: i32, mut high: i32) -> i32 {
         .IRandomCalls
         .postfix_inc();
     (*StubRandomState_33_get_mut()) =
-        ((*StubRandomState_33_get_mut())
+        (((((*StubRandomState_33_get_mut()) as u64)
             .wrapping_mul((1103515245_u64 as u64)))
-        .wrapping_add((12345_u64 as u64));
+        .wrapping_add((12345_u64 as u64))) as u32);
     if ((high) < (low)) {
         return low;
     }
     return ((low)
         + (((((*StubRandomState_33_get_mut()) >> (16))
-            & (32767_u64))
-            .wrapping_rem(((((high) - (low)) + (1)) as u64))) as i32));
+            & (32767_u32))
+            .wrapping_rem(((((high) - (low)) + (1)) as u32))) as i32));
 }
 pub unsafe fn Sim_IRandom_66(mut low: i32, mut high: i32) -> i32 {
     (*StubRecord_1_get_mut())
         .SimIRandomCalls
         .postfix_inc();
     (*StubSimRandomState_34_get_mut()) =
-        ((*StubSimRandomState_34_get_mut())
+        (((((*StubSimRandomState_34_get_mut()) as u64)
             .wrapping_mul((1103515245_u64 as u64)))
-        .wrapping_add((12345_u64 as u64));
+        .wrapping_add((12345_u64 as u64))) as u32);
     if ((high) < (low)) {
         return low;
     }
     return ((low)
         + (((((*StubSimRandomState_34_get_mut()) >> (16))
-            & (32767_u64))
-            .wrapping_rem(((((high) - (low)) + (1)) as u64))) as i32));
+            & (32767_u32))
+            .wrapping_rem(((((high) - (low)) + (1)) as u32))) as i32));
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 impl DynamicVectorClass_char_ptr_ {
     pub unsafe fn Clear(this: *mut Self) {
         (*this).ItemCount = 0;
@@ -2756,8 +2776,7 @@ pub unsafe fn Read_Scenario_Descriptions_70() {
                 CCFileClass::Read(
                     &raw mut file,
                     (buffer as *mut c_void),
-                    (((*_ShapeBufferSize_30_get_mut())
-                        - (1_i64)) as i32),
+                    ((*_ShapeBufferSize_30_get_mut()) - (1)),
                 )
             });
             (unsafe { CCFileClass::Close(&raw mut file) });
@@ -2980,7 +2999,7 @@ pub unsafe fn Surrender_Dialog_77() -> i32 {
     let mut retcode: i32 = 0_i32;
     let mut commands: *mut ControlClass = std::ptr::null_mut();
     let mut okbtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct(&raw mut okbtn, 
+    TextButtonClass::construct(&raw mut okbtn,
             (anon_78_BUTTON_OK as u32),
             37,
             ((((256) | (6)) | (16384)) | (16)),
@@ -2990,7 +3009,7 @@ pub unsafe fn Surrender_Dialog_77() -> i32 {
             d_ok_h
         );
     let mut cancelbtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct(&raw mut cancelbtn, 
+    TextButtonClass::construct(&raw mut cancelbtn,
             (anon_78_BUTTON_CANCEL as u32),
             27,
             ((((256) | (6)) | (16384)) | (16)),

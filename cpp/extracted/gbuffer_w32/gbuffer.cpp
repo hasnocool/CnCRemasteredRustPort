@@ -1,16 +1,21 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 /***************************************************************************
@@ -108,7 +113,7 @@ GraphicViewPortClass::GraphicViewPortClass(void)
  *=========================================================================*/
 GraphicViewPortClass::~GraphicViewPortClass(void)
 {
- 	Offset			= 0;
+	Offset			= 0;
 	Width				= 0;										// Record width of Buffer
 	Height			= 0;										// Record height of Buffer
 	XAdd				= 0;										// Record XAdd of Buffer
@@ -169,18 +174,18 @@ void GraphicViewPortClass::Attach(GraphicBufferClass *gbuffer, int x, int y, int
 	/*======================================================================*/
 	/* Get a pointer to the top left edge of the buffer.							*/
 	/*======================================================================*/
- 	Offset 		= gbuffer->Get_Offset() + ((gbuffer->Get_Width()+gbuffer->Get_Pitch()) * y) + x;
+	Offset 		= gbuffer->Get_Offset() + ((gbuffer->Get_Width()+gbuffer->Get_Pitch()) * y) + x;
 
 	/*======================================================================*/
 	/* Copy over all of the variables that we need to store.						*/
 	/*======================================================================*/
- 	XPos			= x;
- 	YPos			= y;
- 	XAdd			= gbuffer->Get_Width() - w;
- 	Width			= w;
- 	Height		= h;
+	XPos			= x;
+	YPos			= y;
+	XAdd			= gbuffer->Get_Width() - w;
+	Width			= w;
+	Height		= h;
 	Pitch			= gbuffer->Get_Pitch();
- 	GraphicBuff = gbuffer;
+	GraphicBuff = gbuffer;
 	IsDirectDraw= gbuffer->IsDirectDraw;
 }
 
@@ -298,7 +303,7 @@ void GraphicBufferClass::Attach_DD_Surface (GraphicBufferClass * attach_buffer)
  * HISTORY:                                                                *
  *   10/09/1995     : Created.                                             *
  *=========================================================================*/
-void GraphicBufferClass::Init(int w, int h, void *buffer, long size, GBC_Enum flags)
+void GraphicBufferClass::Init(int w, int h, void *buffer, cnc_long size, GBC_Enum flags)
 {
 	Size			= size;									// find size of physical buffer
 	Width			= w;										// Record width of Buffer
@@ -320,7 +325,7 @@ void GraphicBufferClass::Init(int w, int h, void *buffer, long size, GBC_Enum fl
 			Buffer		= new BYTE[Size];				// otherwise allocate it and
 			Allocated	= TRUE;							//		mark it system alloced
 		}
-		Offset			= (long)Buffer;				// Get offset to the buffer
+		Offset			= (cnc_long)Buffer;				// Get offset to the buffer
 		IsDirectDraw	= FALSE;
 	}
 
@@ -404,7 +409,7 @@ GraphicBufferClass::GraphicBufferClass(void)
  * HISTORY:                                                                *
  *   05/13/1994 PWG : Created.                                             *
  *=========================================================================*/
-GraphicBufferClass::GraphicBufferClass(int w, int h, void *buffer, long size)
+GraphicBufferClass::GraphicBufferClass(int w, int h, void *buffer, cnc_long size)
 {
 	Init(w, h, buffer, size, GBC_NONE);
 }
@@ -569,7 +574,7 @@ BOOL GraphicBufferClass::Lock(void)
 
 			switch (result){
 				case DD_OK :
-					Offset	= (unsigned long)VideoSurfaceDescription.lpSurface;
+					Offset	= (cnc_ulong)VideoSurfaceDescription.lpSurface;
 					Pitch		= VideoSurfaceDescription.lPitch;
 					Pitch	  -= Width;
 					LockCount++;		// increment count so we can track if

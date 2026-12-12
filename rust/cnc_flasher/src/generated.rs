@@ -7,14 +7,37 @@ impl NoInitClass {
 #[repr(C)]
 #[derive(Clone)]
 pub struct FlasherClass {
-    pub FlashCount: u32,
-    pub IsBlushing: u32,
+    /// Packed bitfields: FlashCount bits 0..7, IsBlushing bits 7..8.
+    pub Bits: u32,
     pub FlashCountPerPlayer: [u32; 20],
 }
 impl FlasherClass {
+    #[inline]
+    pub fn get_FlashCount(&self) -> u32 {
+        (((self.Bits >> 0) & 0x7fu32) as u32)
+    }
+
+    #[inline]
+    pub fn set_FlashCount(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x7fu32) << 0)) | ((((value & 0x7fu32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsBlushing(&self) -> u32 {
+        (((self.Bits >> 7) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsBlushing(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 7)) | ((((value & 0x1u32) as u32)) << 7);
+    }
+
+}
+
+impl FlasherClass {
 pub unsafe fn construct_1(this: *mut Self, _a0: *const NoInitClass) {
-        (&raw mut (*this).FlashCount).write(0_u32);
-        (&raw mut (*this).IsBlushing).write(0_u32);
+        (*this).set_FlashCount(0_u32);
+        (*this).set_IsBlushing(0_u32);
         (&raw mut (*this).FlashCountPerPlayer).write([0_u32; 20]);
     }
 pub unsafe fn Process(this: *mut Self) -> bool {
@@ -29,11 +52,11 @@ pub unsafe fn Process(this: *mut Self) -> bool {
                 i.postfix_inc();
             }
         }
-        if ((*this).FlashCount != 0) {
-            (*this).FlashCount.postfix_dec();
-            (*this).IsBlushing = (false as u32);
-            if ((((*this).FlashCount as i32) & (1)) != 0) {
-                (*this).IsBlushing = (true as u32);
+        if ((*this).get_FlashCount() != 0) {
+            (*this).set_FlashCount((*this).get_FlashCount().wrapping_sub(1));
+            (*this).set_IsBlushing( (false as u32));
+            if ((((*this).get_FlashCount() as i32) & (1)) != 0) {
+                (*this).set_IsBlushing( (true as u32));
             }
             return (true);
         }

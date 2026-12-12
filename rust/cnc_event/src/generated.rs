@@ -1,4 +1,12 @@
 use std::ffi::{c_char, c_void};
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 #[repr(C)]
 #[derive(Copy, Clone, Default)]
 pub struct anon_0 {
@@ -181,7 +189,7 @@ impl Default for HouseClass {
         unsafe {
             {
                 let mut __v: HouseClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -305,7 +313,7 @@ pub struct anon_18 {
 #[repr(C)]
 #[derive(Copy, Clone, Default)]
 pub struct anon_19 {
-    pub CRC: u64,
+    pub CRC: u32,
     pub CommandCount: u16,
     pub Delay: u8,
 }
@@ -313,7 +321,7 @@ pub struct anon_19 {
 #[derive(Copy, Clone, Default)]
 pub struct anon_20 {
     pub Pointer: *mut c_void,
-    pub Size: u64,
+    pub Size: u32,
 }
 #[repr(C)]
 #[derive(Copy, Clone, Default)]
@@ -556,7 +564,7 @@ impl EventClass {
         this: *mut Self,
         mut type_: EventClass_EventType,
         mut ptr: *mut c_void,
-        mut size: u64,
+        mut size: u32,
     ) {
         (&raw mut (*this).Type).write(0_u8);
         (&raw mut (*this).Frame).write(0_u32);
@@ -595,7 +603,7 @@ impl Default for EventClass {
         unsafe {
             {
                 let mut __v: EventClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -613,7 +621,7 @@ unsafe impl<T> Sync for EventLength_3_SyncCell<T> {}
 unsafe impl<T> Send for EventLength_3_SyncCell<T> {}
 
 unsafe fn __static_init_EventLength_3() -> EventLength_3_SyncCell<[u8; 31]> {
-    EventLength_3_SyncCell(unsafe { 
+    EventLength_3_SyncCell(unsafe {
     [
         0_u8,
         (::std::mem::size_of::<anon_10>() as u8),
@@ -643,7 +651,7 @@ unsafe fn __static_init_EventLength_3() -> EventLength_3_SyncCell<[u8; 31]> {
         (::std::mem::size_of::<anon_19>() as u8),
         0_u8,
         (::std::mem::size_of::<anon_14>() as u8),
-        (::std::mem::size_of::<u64>() as u8),
+        (::std::mem::size_of::<u32>() as u8),
         (::std::mem::size_of::<anon_21>() as u8),
         (::std::mem::size_of::<anon_22>() as u8),
     ]
@@ -680,7 +688,7 @@ unsafe impl<T> Sync for EventNames_4_SyncCell<T> {}
 unsafe impl<T> Send for EventNames_4_SyncCell<T> {}
 
 unsafe fn __static_init_EventNames_4() -> EventNames_4_SyncCell<[*mut c_char; 31]> {
-    EventNames_4_SyncCell(unsafe { 
+    EventNames_4_SyncCell(unsafe {
         [
             (c"EMPTY".as_ptr()).cast_mut(),
             (c"ALLY".as_ptr()).cast_mut(),
@@ -714,7 +722,7 @@ unsafe fn __static_init_EventNames_4() -> EventNames_4_SyncCell<[*mut c_char; 31
             (c"TIMING".as_ptr()).cast_mut(),
             (c"PROCESS_TIME".as_ptr()).cast_mut(),
         ]
-    
+
     })
 }
 

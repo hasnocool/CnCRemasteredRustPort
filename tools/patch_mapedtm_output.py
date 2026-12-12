@@ -101,7 +101,7 @@ def main():
         """                        (*this).CurTeam = {
                             let mut __p: *mut TeamTypeClass =
                                 Box::leak(Box::new(std::mem::zeroed()));
-                            
+
                             __p
                         };""",
         """                        (*this).CurTeam = {

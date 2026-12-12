@@ -1,16 +1,19 @@
+#include <stdint.h>
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 /* $Header:   F:\projects\c&c\vcs\code\combuf.cpv   1.4   16 Oct 1995 16:50:16   JOE_BOSTIC  $ */
@@ -592,7 +595,7 @@ ReceiveQueueType * CommBufferClass::Get_Receive(int index)
  * HISTORY:                                                                *
  *   01/19/1995 BR : Created.                                              *
  *=========================================================================*/
-void CommBufferClass::Add_Delay(unsigned long delay)
+void CommBufferClass::Add_Delay(cnc_ulong delay)
 {
 	int roundoff = 0;
 
@@ -629,7 +632,7 @@ void CommBufferClass::Add_Delay(unsigned long delay)
  * HISTORY:                                                                *
  *   01/19/1995 BR : Created.                                              *
  *=========================================================================*/
-unsigned long CommBufferClass::Avg_Response_Time(void)
+cnc_ulong CommBufferClass::Avg_Response_Time(void)
 {
 	return(MeanDelay);
 
@@ -651,7 +654,7 @@ unsigned long CommBufferClass::Avg_Response_Time(void)
  * HISTORY:                                                                *
  *   01/19/1995 BR : Created.                                              *
  *=========================================================================*/
-unsigned long CommBufferClass::Max_Response_Time(void)
+cnc_ulong CommBufferClass::Max_Response_Time(void)
 {
 	return(MaxDelay);
 
@@ -747,7 +750,7 @@ void CommBufferClass::Mono_Debug_Print(int refresh)
 	struct CommHdr {									// this mirrors the CommHeaderType
 		unsigned short MagicNumber;
 		unsigned char Code;
-		unsigned long PacketID;
+		cnc_ulong PacketID;
 	} *hdr;
 
 	/*------------------------------------------------------------------------
@@ -881,7 +884,7 @@ void CommBufferClass::Mono_Debug_Print2(int refresh)
 	struct CommHdr {									// this mirrors the CommHeaderType
 		unsigned short MagicNumber;
 		unsigned char Code;
-		unsigned long PacketID;
+		cnc_ulong PacketID;
 	} *hdr;
 
 	/*------------------------------------------------------------------------

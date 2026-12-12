@@ -65,7 +65,7 @@ impl Default for NoInitClass {
         unsafe {
             {
                 let mut __v: NoInitClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -88,7 +88,7 @@ impl Default for LinkClass {
         unsafe {
             {
                 let mut __v: LinkClass = std::mem::zeroed();
-                
+
                 __v
             }
         }

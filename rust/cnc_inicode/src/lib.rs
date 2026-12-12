@@ -157,7 +157,7 @@ pub fn file_set(content: *const c_char) {
 }
 
 pub fn ini_version_set(value: u64) {
-    unsafe { generated::CNC_INICODE_IniVersion_Set(value) }
+    unsafe { generated::CNC_INICODE_IniVersion_Set(value as u32) }
 }
 
 pub fn theme_set(value: i32) {
@@ -177,7 +177,7 @@ pub fn bin_length_fail_set(value: i32) {
 }
 
 pub fn house_credits_set(index: i32, credits: i64, initial: i64) {
-    unsafe { generated::CNC_INICODE_HouseCredits_Set(index, credits, initial) }
+    unsafe { generated::CNC_INICODE_HouseCredits_Set(index, credits as i32, initial as i32) }
 }
 
 /// Field pokes for the harness: 0 CarryOverMoney, 1 CarryOverPercent,
@@ -281,8 +281,8 @@ pub fn snapshot_values() -> [i64; SNAPSHOT_LEN] {
         out[61] = pp.is_null() as i64;
         if !pp.is_null() {
             out[62] = (*pp).IsHuman as i64;
-            out[63] = (*pp).Credits;
-            out[64] = (*pp).Control.InitialCredits;
+            out[63] = (*pp).Credits as i64;
+            out[64] = (*pp).Control.InitialCredits as i64;
         }
         out[65] = hash_cstr(generated::_staging_buffer_0_get().as_ptr());
         out

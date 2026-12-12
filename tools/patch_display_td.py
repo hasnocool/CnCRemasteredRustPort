@@ -480,10 +480,12 @@ def main() -> None:
         raise SystemExit(f"patch_display_td: RemapTables src {_n}")
     # hindex==0 makes dst==src (identical ranges): ptr::copy, not
     # copy_nonoverlapping, or debug UB checks abort in One_Time.
-    _n = text.count("Mem_Copy_0(_dst, _src, 16_i64)")
+    # Pinned: Mem_Copy size is cnc_long (i32), so plain `16`
+    # (pre-pin: `16_i64`).
+    _n = text.count("Mem_Copy_0(_dst, _src, 16)")
     if _n != 1:
         raise SystemExit(f"patch_display_td: remap self-copy sites {_n}")
-    text = text.replace("Mem_Copy_0(_dst, _src, 16_i64)",
+    text = text.replace("Mem_Copy_0(_dst, _src, 16)",
                         "std::ptr::copy(_src as *const u8, _dst as *mut u8, 16)")
     # Last row (hindex=HOUSE_COUNT-1, fade=2) flat-overflows the
     # allocation by 80 bytes in C++ (into adjacent BSS); guard the
@@ -503,10 +505,12 @@ def main() -> None:
     # overflows into adjacent statics (zeroing ShadowShapes_132).
     # Clamp to the allocation size; compared state (Data[256]) is
     # identical to the C++ half.
-    _n = text.count("768_i64")
+    # Pinned: plain `768` size arg (pre-pin: `768_i64`); the prepare
+    # UB guard already clamps the C++ side to 256, so 0 sites is normal.
+    _n = text.count("Mem_Copy_0(_dst, _src, 768)")
     if _n not in (0, 2):
-        raise SystemExit(f"patch_display_td: 768_i64 sites {_n}")
-    text = text.replace("768_i64", "256_i64")
+        raise SystemExit(f"patch_display_td: 768 sites {_n}")
+    text = text.replace("Mem_Copy_0(_dst, _src, 768)", "Mem_Copy_0(_dst, _src, 256)")
     # TD-only extern global (DISPLAY.CPP:134) has uses but no definition:
     # supply the LazyCell static the lowering expects.
     if "TheaterIcons_250" in text and "static mut TheaterIcons_250" not in text:

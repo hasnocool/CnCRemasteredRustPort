@@ -67,7 +67,7 @@ unsafe impl<T> Sync for Record_0_SyncCell<T> {}
 unsafe impl<T> Send for Record_0_SyncCell<T> {}
 
 unsafe fn __static_init_Record_0() -> Record_0_SyncCell<CNC_MPLIB_Record> {
-    Record_0_SyncCell(unsafe {  <CNC_MPLIB_Record>::default() 
+    Record_0_SyncCell(unsafe {  <CNC_MPLIB_Record>::default()
     })
 }
 

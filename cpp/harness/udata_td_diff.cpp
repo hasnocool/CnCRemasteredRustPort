@@ -49,7 +49,7 @@ int cnc_udata_td_buildings_add(bool is_in_limbo, bool is_leader, bool radio,
 	signed char act_like, signed char mission, signed char house_type,
 	unsigned char to_build);
 void *cnc_udata_td_construct(signed char type, int name, char const *ininame,
-	int exp, unsigned char level, int64_t pre, bool is_goodie, bool is_leader,
+	int exp, unsigned char level, int32_t pre, bool is_goodie, bool is_leader,
 	bool is_eight, bool is_nominal, bool is_transporter, bool is_crushable,
 	bool is_crusher, bool is_harvest, bool is_stealthy, bool is_selectable,
 	bool is_legal_target, bool is_insignificant, bool is_immune,

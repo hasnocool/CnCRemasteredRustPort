@@ -23,10 +23,11 @@ root="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$root"
 export PATH="$HOME/.cargo/bin:$PATH"
 
-cpp2rust="${CPP2RUST:-/tmp/opencode/cpp2rust/build/cpp2rust/cpp2rust}"
+cpp2rust="${CPP2RUST:-$root/tools/run_cpp2rust.sh}"
 [[ -x "$cpp2rust" ]] || { echo "cpp2rust not found (set CPP2RUST=...)" >&2; exit 1; }
 
 python3 "$root/tools/prepare_nullconn.py" cpp/extracted/nullconn
+find "$root/cpp/extracted/nullconn" \( -name '*.cpp' -o -name '*.h' -o -name '*.hpp' \) -print0 | xargs -0 -r python3 "$root/tools/cnc_long.py"
 
 cd cpp/extracted/nullconn
 cat > compile_commands.json <<JSON
@@ -35,7 +36,7 @@ JSON
 rm -f nullconn.raw.rs
 "$cpp2rust" --model=unsafe --dir=. -o nullconn.raw.rs
 cd "$root"
-python3 tools/normalize_cpp2rust.py cpp/extracted/nullconn/nullconn.raw.rs /tmp/cnc_nullconn.1.rs
+python3 tools/normalize_cpp2rust.py cpp/extracted/nullconn/nullconn.raw.rs /tmp/cnc_nullconn.1.rs --hierarchy cpp/extracted/nullconn/hierarchy.json
 python3 tools/patch_nullconn_output.py /tmp/cnc_nullconn.1.rs /tmp/cnc_nullconn.2.rs
 mkdir -p rust/cnc_nullconn/generated
 cp /tmp/cnc_nullconn.2.rs rust/cnc_nullconn/src/generated.rs

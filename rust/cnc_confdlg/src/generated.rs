@@ -11,7 +11,7 @@ impl Default for ConfirmationClass {
         unsafe {
             {
                 let mut __v: ConfirmationClass = std::mem::zeroed();
-                
+
                 __v
             }
         }

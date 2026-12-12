@@ -1,3 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // Stub closure for REDALERT/WSPIPX.CPP (cnc_wspipx): the Winsock IPX
 // surface the unit reaches -- WinsockInterfaceClass over scripted
 // socket recorders, WinsockBufferType, IPXAddressClass, and the
@@ -23,7 +28,7 @@
 
 typedef void *HWND;
 typedef unsigned int UINT;
-typedef long LONG;
+typedef cnc_long LONG;
 typedef unsigned int SOCKET;
 #define SOCKET_ERROR (-1)
 #define INVALID_SOCKET ((SOCKET)~0u)
@@ -49,7 +54,7 @@ typedef struct _IPX_ADDRESS_DATA {
 	unsigned char wan;
 	unsigned char status;
 	int maxpkt;
-	unsigned long linkspeed;
+	cnc_ulong linkspeed;
 } IPX_ADDRESS_DATA;
 
 #define AF_IPX 6

@@ -1,3 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // Stub closure for REDALERT/QUEUE.CPP: recorder implementations of every
 // dependency QUEUE.CPP reaches. Semantics mirror the Rust patch postlude.
 #include "queue.h"
@@ -5,14 +10,14 @@
 
 int32_t Frame = 0;
 bool GameActive = false;
-unsigned long ScenarioCRC = 0;
+cnc_ulong ScenarioCRC = 0;
 GameType GameToPlay = GAME_NORMAL;
 int PlaybackGame = 0;
 int RecordGame = 0;
 int AllowAttract = 0;
 CommProtocolType CommProtocol = COMM_PROTOCOL_SINGLE_NO_COMP;
-unsigned long FrameSendRate = 1;
-unsigned long MPlayerMaxAhead = 0;
+cnc_ulong FrameSendRate = 1;
+cnc_ulong MPlayerMaxAhead = 0;
 int MPlayerMax = 0;
 int MPlayerCount = 0;
 unsigned char MPlayerLocalID = 0;
@@ -79,11 +84,11 @@ HouseClass * HouseClass::As_Pointer(HousesType h) {
 	if ((int)h < 0 || (int)h >= HOUSE_COUNT) return 0;
 	return &HouseObjs[h];
 }
-long CountDownTimerClass::Set(long set, int start) { DelayTime = set; Started = start != 0; return set; }
-long CountDownTimerClass::Time(void) const { return DelayTime; }
-long CountDownTimerClass::Reset(int start) { DelayTime = 0; Started = start != 0; return 0; }
-long CountDownTimerClass::Stop(void) { Started = false; return Time(); }
-long CountDownTimerClass::Start(void) { Started = true; return Time(); }
+cnc_long CountDownTimerClass::Set(cnc_long set, int start) { DelayTime = set; Started = start != 0; return set; }
+cnc_long CountDownTimerClass::Time(void) const { return DelayTime; }
+cnc_long CountDownTimerClass::Reset(int start) { DelayTime = 0; Started = start != 0; return 0; }
+cnc_long CountDownTimerClass::Stop(void) { Started = false; return Time(); }
+cnc_long CountDownTimerClass::Start(void) { Started = true; return Time(); }
 /* ---- EventClass ---- */
 unsigned char EventClass::EventLength[EventClass::LAST_EVENT] = {
 	0, size_of(EventClass, Data.General), size_of(EventClass, Data.MegaMission),
@@ -151,8 +156,8 @@ static int ConnIDs[8]; static int ConnNum = 0;
 static int ConnServiceCount = 0; static int ConnSendCount = 0;
 static int ConnLastLen = 0; static int ConnLastAck = 0;
 static unsigned char ConnSentBuf[65536]; static int ConnSentLen = 0;
-static unsigned long ConnRespTime = 0; static int ConnPrivNumSend = 0;
-static unsigned long ConnTimingRetry = 0; static int ConnTimingRetries = 0; static unsigned long ConnTimingTimeout = 0;
+static cnc_ulong ConnRespTime = 0; static int ConnPrivNumSend = 0;
+static cnc_ulong ConnTimingRetry = 0; static int ConnTimingRetries = 0; static cnc_ulong ConnTimingTimeout = 0;
 struct InMsg { unsigned char Data[4096]; int Len; int Id; };
 static InMsg InQueue[16]; static int InHead = 0; static int InTail = 0;
 int ConnManClass::Num_Connections(void) const { return ConnNum; }
@@ -169,8 +174,8 @@ void ConnManClass::Send_Private_Message(void *buf, int len, int ack_req) {
 	if (len > 0) { int n = len < 65536 ? len : 65536; memcpy(ConnSentBuf, buf, n); ConnSentLen = n; }
 }
 int ConnManClass::Private_Num_Send(void) const { return ConnPrivNumSend; }
-unsigned long ConnManClass::Response_Time(void) const { return ConnRespTime; }
-void ConnManClass::Set_Timing(unsigned long retry, int maxretries, unsigned long timeout) {
+cnc_ulong ConnManClass::Response_Time(void) const { return ConnRespTime; }
+void ConnManClass::Set_Timing(cnc_ulong retry, int maxretries, cnc_ulong timeout) {
 	ConnTimingRetry = retry; ConnTimingRetries = maxretries; ConnTimingTimeout = timeout;
 }
 void ConnManClass::Reset_Response_Time(void) {}
@@ -291,8 +296,8 @@ void CNC_Queue_SetFrame(int v) { Frame = v; }
 int CNC_Queue_GetFrame(void) { return Frame; }
 void CNC_Queue_SetGameActive(int v) { GameActive = v != 0; }
 int CNC_Queue_GetGameActive(void) { return GameActive ? 1 : 0; }
-void CNC_Queue_SetScenarioCRC(unsigned long v) { ScenarioCRC = v; }
-unsigned long CNC_Queue_GetScenarioCRC(void) { return ScenarioCRC; }
+void CNC_Queue_SetScenarioCRC(cnc_ulong v) { ScenarioCRC = v; }
+cnc_ulong CNC_Queue_GetScenarioCRC(void) { return ScenarioCRC; }
 void CNC_Queue_SetSpecialDialog(int v) { SpecialDialog = (SpecialDialogType)v; }
 void CNC_Queue_SetPlayerHouse(int idx) { if (idx >= 0 && idx < HOUSE_COUNT) PlayerPtr = &HouseObjs[idx]; }
 int CNC_Queue_GetPlayerHouseId(void) { return Houses.ID(PlayerPtr); }
@@ -310,7 +315,7 @@ void CNC_Queue_HouseGet(int house, int *ishuman, int *igaveup, int *remap, char 
 }
 void CNC_Queue_GlobalsSet(int gametoplay, int playback, int record, int attract, int protocol, int sendrate, int maxahead, int mplayermax, int mplayercount, int localid, int desiredrate, int processticks, int processframes) {
 	GameToPlay = (GameType)gametoplay; PlaybackGame = playback; RecordGame = record; AllowAttract = attract;
-	CommProtocol = (CommProtocolType)protocol; FrameSendRate = (unsigned long)sendrate; MPlayerMaxAhead = (unsigned long)maxahead;
+	CommProtocol = (CommProtocolType)protocol; FrameSendRate = (cnc_ulong)sendrate; MPlayerMaxAhead = (cnc_ulong)maxahead;
 	MPlayerMax = mplayermax; MPlayerCount = mplayercount; MPlayerLocalID = (unsigned char)localid;
 	DesiredFrameRate = desiredrate; ProcessTicks = processticks; ProcessFrames = processframes;
 }
@@ -344,9 +349,9 @@ int CNC_Queue_ConnSendCount(void) { return ConnSendCount; }
 int CNC_Queue_ConnLastSendLen(void) { return ConnLastLen; }
 int CNC_Queue_ConnLastAck(void) { return ConnLastAck; }
 int CNC_Queue_ConnSentBytes(void *buf, int cap) { int n = ConnSentLen < cap ? ConnSentLen : cap; memcpy(buf, ConnSentBuf, n); return ConnSentLen; }
-void CNC_Queue_SetResponseTime(unsigned long v) { ConnRespTime = v; }
+void CNC_Queue_SetResponseTime(cnc_ulong v) { ConnRespTime = v; }
 void CNC_Queue_SetPrivateNumSend(int v) { ConnPrivNumSend = v; }
-void CNC_Queue_ConnGetTiming(unsigned long *retry, int *maxretries, unsigned long *timeout) { *retry = ConnTimingRetry; *maxretries = ConnTimingRetries; *timeout = ConnTimingTimeout; }
+void CNC_Queue_ConnGetTiming(cnc_ulong *retry, int *maxretries, cnc_ulong *timeout) { *retry = ConnTimingRetry; *maxretries = ConnTimingRetries; *timeout = ConnTimingTimeout; }
 void CNC_Queue_KeyboardSet(int checkkeynum, int getkey, int checkkey, int getkeynum) {
 	KbdCheckKeyNumVal = checkkeynum; KbdGetKeyVal = getkey; KbdCheckKeyVal = checkkey; KbdGetKeyNumVal = getkeynum;
 }
@@ -415,7 +420,7 @@ int CNC_Queue_OutDest(int i) { return (i>=0&&i<OutList.Count)?(int)OutList[i].Da
 int CNC_Queue_DoDest(int i) { return (i>=0&&i<DoList.Count)?(int)DoList[i].Data.MegaMission.Destination:0; }
 int CNC_Queue_OutMPlayerId(int i) { return (i>=0&&i<OutList.Count)?(int)OutList[i].MPlayerID:0; }
 int CNC_Queue_DoMPlayerId(int i) { return (i>=0&&i<DoList.Count)?(int)DoList[i].MPlayerID:0; }
-unsigned long CNC_Queue_DoCRC(int i) { return (i>=0&&i<DoList.Count)?DoList[i].Data.FrameInfo.CRC:0; }
+cnc_ulong CNC_Queue_DoCRC(int i) { return (i>=0&&i<DoList.Count)?DoList[i].Data.FrameInfo.CRC:0; }
 int CNC_Queue_DoCmdCount(int i) { return (i>=0&&i<DoList.Count)?(int)DoList[i].Data.FrameInfo.CommandCount:0; }
 int CNC_Queue_DoDelay(int i) { return (i>=0&&i<DoList.Count)?(int)DoList[i].Data.FrameInfo.Delay:0; }
 void CNC_Queue_DoAddRaw(int type, unsigned int frame, unsigned int id, int mplayerid, int executed) {
@@ -428,7 +433,7 @@ void CNC_Queue_OutAddRaw(int type, unsigned int frame, unsigned int id, int mpla
 	ev.Type=(EventClass::EventType)type; ev.Frame=frame; ev.ID=id; ev.MPlayerID=(unsigned char)mplayerid; ev.IsExecuted=(unsigned)executed;
 	OutList.Add(ev);
 }
-void CNC_Queue_DoSetFrameInfo(int i, unsigned long crc, int cmdcount, int delay) {
+void CNC_Queue_DoSetFrameInfo(int i, cnc_ulong crc, int cmdcount, int delay) {
 	if (i<0||i>=DoList.Count) return;
 	DoList[i].Data.FrameInfo.CRC=crc; DoList[i].Data.FrameInfo.CommandCount=(unsigned short)cmdcount; DoList[i].Data.FrameInfo.Delay=(unsigned char)delay;
 }

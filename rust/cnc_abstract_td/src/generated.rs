@@ -1,4 +1,12 @@
 use std::ffi::{c_char, c_void};
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub type RTTIType = u8;
 pub const RTTIType_RTTI_NONE: RTTIType = 0;
 pub const RTTIType_RTTI_INFANTRY: RTTIType = 1;
@@ -73,10 +81,10 @@ pub const DirType_DIR_W: DirType = 192;
 pub const DirType_DIR_NW: DirType = 224;
 pub const DirType_DIR_MAX: DirType = 254;
 pub unsafe fn Coord_X_0(mut coord: u32) -> i32 {
-    return ((((((coord) as i64) & (65535_i64)) as u16) as i16) as i32);
+    return (((((((coord) as i32) as i64) & (65535_i64)) as u16) as i16) as i32);
 }
 pub unsafe fn Coord_Y_1(mut coord: u32) -> i32 {
-    return (((((coord) as u64) >> (16)) as i16) as i32);
+    return (((((coord) as u32) >> (16)) as i16) as i32);
 }
 pub unsafe fn Cell_X_2(mut cell: i16) -> i32 {
     return (((cell as u32) & (63_u32)) as i32);
@@ -194,7 +202,7 @@ impl Default for AbstractTypeClass {
         unsafe {
             {
                 let mut __v: AbstractTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -279,8 +287,29 @@ pub unsafe fn Delete_This(this: *mut Self) {
         (unsafe { CNC_Abstract_Destruct_12((this as *mut c_void)) });
         (*this_ptr) = vtable_ptr;
     }
+pub unsafe fn Owner(&self) -> HousesType {
+        return HousesType_HOUSE_NONE;
+    }
+pub unsafe fn Center_Coord(&self) -> u32 {
+        return self.Coord;
+    }
+pub unsafe fn Target_Coord(&self) -> u32 {
+        return self.Coord;
+    }
+pub unsafe fn Can_Enter_Cell(&self, _a0: i16, _a1: FacingType) -> MoveType {
+        return MoveType_MOVE_OK;
+    }
+pub unsafe fn AI(&mut self) {}
 }
 
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 impl BuildingTypeClass {
 pub unsafe fn Width(this: *const Self) -> i32 {
         return ((*width_13_get_mut())
@@ -303,7 +332,7 @@ unsafe impl<T> Sync for width_13_SyncCell<T> {}
 unsafe impl<T> Send for width_13_SyncCell<T> {}
 
 unsafe fn __static_init_width_13() -> width_13_SyncCell<[i32; 9]> {
-    width_13_SyncCell(unsafe {  [1, 2, 1, 2, 2, 3, 3, 4, 5] 
+    width_13_SyncCell(unsafe {  [1, 2, 1, 2, 2, 3, 3, 4, 5]
     })
 }
 
@@ -337,7 +366,7 @@ unsafe impl<T> Sync for height_14_SyncCell<T> {}
 unsafe impl<T> Send for height_14_SyncCell<T> {}
 
 unsafe fn __static_init_height_14() -> height_14_SyncCell<[i32; 9]> {
-    height_14_SyncCell(unsafe {  [1, 1, 2, 2, 3, 2, 3, 2, 5] 
+    height_14_SyncCell(unsafe {  [1, 1, 2, 2, 3, 2, 3, 2, 5]
     })
 }
 
@@ -370,7 +399,7 @@ unsafe impl<T> Sync for SLOTS_15_SyncCell<T> {}
 unsafe impl<T> Send for SLOTS_15_SyncCell<T> {}
 
 unsafe fn __static_init_SLOTS_15() -> SLOTS_15_SyncCell<i32> {
-    SLOTS_15_SyncCell(unsafe {  4 
+    SLOTS_15_SyncCell(unsafe {  4
     })
 }
 
@@ -414,7 +443,7 @@ unsafe impl<T> Sync for World_17_SyncCell<T> {}
 unsafe impl<T> Send for World_17_SyncCell<T> {}
 
 unsafe fn __static_init_World_17() -> World_17_SyncCell<Fixture_16> {
-    World_17_SyncCell(unsafe {  <Fixture_16>::default() 
+    World_17_SyncCell(unsafe {  <Fixture_16>::default()
     })
 }
 
@@ -447,7 +476,7 @@ unsafe impl<T> Sync for DestructCalls_18_SyncCell<T> {}
 unsafe impl<T> Send for DestructCalls_18_SyncCell<T> {}
 
 unsafe fn __static_init_DestructCalls_18() -> DestructCalls_18_SyncCell<i32> {
-    DestructCalls_18_SyncCell(unsafe {  0_i32 
+    DestructCalls_18_SyncCell(unsafe {  0_i32
     })
 }
 
@@ -600,37 +629,6 @@ pub unsafe fn __cpp2rust_init_globals() {
     *DestructCalls_18_get();
 }
 
-
-// ---------------------------------------------------------------------------
-// The module's own virtual members, de-virtualised as their shipped bodies.
-// cpp2rust leaves a virtual inline member of the module's own class as a
-// method call with no body; these are `ABSTRACT.H:86-104`'s bodies.
-// ---------------------------------------------------------------------------
-
-impl AbstractClass {
-    /// `ABSTRACT.H:93`: the virtual centre coordinate is the object's `Coord`.
-    pub unsafe fn Center_Coord(&self) -> u32 {
-        self.Coord
-    }
-
-    /// `ABSTRACT.H:94`: the virtual target coordinate is the same point.
-    pub unsafe fn Target_Coord(&self) -> u32 {
-        self.Coord
-    }
-
-    /// `ABSTRACT.H:86`: the base owner is `HOUSE_NONE`.
-    pub unsafe fn Owner(&self) -> HousesType {
-        HousesType_HOUSE_NONE
-    }
-
-    /// `ABSTRACT.H:110`: the base refuses nothing.
-    pub unsafe fn Can_Enter_Cell(&self, _cell: i16, _facing: FacingType) -> MoveType {
-        MoveType_MOVE_OK
-    }
-
-    /// `ABSTRACT.H:115`: the base has no AI.
-    pub unsafe fn AI(&mut self) {}
-}
 
 // ---------------------------------------------------------------------------
 // Stable names for the lowered closure. cpp2rust numbers functions per

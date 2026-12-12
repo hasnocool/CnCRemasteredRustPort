@@ -35,7 +35,7 @@ unsafe impl<T> Sync for IndexTable_0_SyncCell<T> {}
 unsafe impl<T> Send for IndexTable_0_SyncCell<T> {}
 
 unsafe fn __static_init_IndexTable_0() -> IndexTable_0_SyncCell<[u16; 1424]> {
-    IndexTable_0_SyncCell(unsafe { 
+    IndexTable_0_SyncCell(unsafe {
         [
             0_u16, 0_u16, 0_u16, 0_u16, 32_u16, 64_u16, 96_u16, 128_u16, 0_u16, 0_u16, 0_u16,
             0_u16, 32_u16, 64_u16, 96_u16, 128_u16, 0_u16, 0_u16, 0_u16, 0_u16, 48_u16, 80_u16,
@@ -201,7 +201,7 @@ unsafe fn __static_init_IndexTable_0() -> IndexTable_0_SyncCell<[u16; 1424]> {
             1408_u16, 1392_u16, 1392_u16, 1392_u16, 1392_u16, 1408_u16, 1408_u16, 1408_u16,
             1408_u16,
         ]
-    
+
     })
 }
 
@@ -234,7 +234,7 @@ unsafe impl<T> Sync for DiffTable_1_SyncCell<T> {}
 unsafe impl<T> Send for DiffTable_1_SyncCell<T> {}
 
 unsafe fn __static_init_DiffTable_1() -> DiffTable_1_SyncCell<[i32; 1424]> {
-    DiffTable_1_SyncCell(unsafe { 
+    DiffTable_1_SyncCell(unsafe {
         [
             0, 1, 3, 4, 7, 8, 10, 11, 0, -1_i32, -3_i32, -4_i32, -7_i32, -8_i32, -10_i32, -11_i32,
             1, 3, 5, 7, 9, 11, 13, 15, -1_i32, -3_i32, -5_i32, -7_i32, -9_i32, -11_i32, -13_i32,
@@ -365,7 +365,7 @@ unsafe fn __static_init_DiffTable_1() -> DiffTable_1_SyncCell<[i32; 1424]> {
             4095, 12286, 20478, 28669, 36862, 45053, 53245, 61436, -4095_i32, -12286_i32,
             -20478_i32, -28669_i32, -36862_i32, -45053_i32, -53245_i32, -61436_i32,
         ]
-    
+
     })
 }
 

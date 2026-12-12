@@ -319,7 +319,7 @@ def main() -> int:
     sel_old = """        std::array::from_fn::<_, 2, _>(|_| {
             let mut __v: SidebarClass_StripClass_SelectClass =
                 std::mem::zeroed();
-            
+
             __v
         })"""
     sel_new = """        std::array::from_fn::<_, 2, _>(|_| {
@@ -494,6 +494,38 @@ def main() -> int:
 
     # 4. Shims (appended last so signature checks above see raw output).
     src = src + SHIMS
+
+    # --- packed SIDEBAR.H bitfield word guards --------------------------------
+    # The normalize --bitfields pass (manifest from prepare_sidebar_td.py)
+    # lowered SidebarClass's two flag runs and nested StripClass's one run
+    # into Bits_* words with get_/set_ accessors. Assert the packed shape
+    # in both struct blocks (the IsToRedraw name exists on both structs,
+    # in different words, so a whole-text check would be meaningless).
+    for sname, words, flags in (
+            ("SidebarClass", ("Bits_IsSidebarActive", "Bits_IsRepairActive"),
+             ("IsSidebarActive", "IsRepairActive", "IsUpgradeActive",
+              "IsDemolishActive")),
+            ("SidebarClass_StripClass", ("Bits",),
+             ("IsBuilding", "IsScrollingDown", "IsScrolling"))):
+        m = re.search(r"pub struct %s \{([\s\S]*?)\n\}" % sname, src)
+        if not m:
+            raise SystemExit("patch_sidebar_td: the %s struct is missing" % sname)
+        body = m.group(1)
+        for word in words:
+            if "%s: u32," % word not in body:
+                raise SystemExit(
+                    "patch_sidebar_td: %s does not carry %s" % (sname, word))
+        for flag in flags:
+            if re.search(r"\n\s*(?:pub\s+)?%s\s*:" % flag, body):
+                raise SystemExit(
+                    "patch_sidebar_td: %s still declares %s unpacked"
+                    % (sname, flag))
+    for acc in ("get_IsSidebarActive", "set_IsSidebarActive",
+                "get_IsRepairActive", "set_IsRepairActive",
+                "get_IsBuilding", "set_IsBuilding",
+                "get_IsToRedraw", "set_IsToRedraw"):
+        if not re.search(r"pub fn %s\(&(?:mut )?self[,)]" % acc, src):
+            raise SystemExit("patch_sidebar_td: the bitfield accessor %s is missing" % acc)
 
     Path(sys.argv[2]).write_text(src)
     return 0

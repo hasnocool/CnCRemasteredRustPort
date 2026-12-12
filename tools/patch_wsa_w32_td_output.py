@@ -26,7 +26,7 @@ def main():
     assert "CNC_WSA_W32_TD_Reset" in text, "recorder missing"
     # Buffer_To_Page overloads: _0 is the inline (GraphicViewPortClass&),
     # _1 is the C form (void* view) defined in the stub TU.
-    assert "view: *mut GraphicViewPortClass,\n) -> i64 {\n    let mut return_code: i64 = 0_i64;" in text, "inline BTP shape"
+    assert "view: *mut GraphicViewPortClass,\n) -> i32 {\n    let mut return_code: i32 = 0;" in text, "inline BTP shape"
     m = re.search(r"pub unsafe fn Buffer_To_Page_(\d+)\(\s*mut x: i32,\s*mut y: i32,\s*mut w: i32,\s*mut h: i32,\s*mut Buffer: \*mut c_void,\s*mut view: \*mut c_void,", text)
     assert m, "C-form BTP shape"
     c_suffix = m.group(1)

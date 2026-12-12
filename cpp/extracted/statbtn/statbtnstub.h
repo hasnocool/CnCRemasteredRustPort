@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // The closure `statbtn.cpp` needs from the object model -- the Red Alert copy.
 //
 // `REDALERT/STATBTN.CPP` is 82 own live lines: `StaticButtonClass`'s two
@@ -76,7 +79,7 @@ typedef struct RemapControlType {
 /* `WIN32LIB/GBUFFER.H`'s display surface, narrowed to the members reached. */
 class GraphicViewPortClass {
 	public:
-		long To_Buffer(int x, int y, int w, int h, void *buff, long size);
+		cnc_long To_Buffer(int x, int y, int w, int h, void *buff, cnc_long size);
 		int Lock(void);
 		int Unlock(void);
 };
@@ -125,7 +128,7 @@ void Fancy_Text_Print(char const *text, unsigned x, unsigned y,
 	RemapControlType * fore, unsigned back, TextPrintType flag, ...);
 
 /* `WIN32LIB/DRAWBUFF.H:42`. */
-long Buffer_To_Page(int x, int y, int w, int h, void *Buffer,
+cnc_long Buffer_To_Page(int x, int y, int w, int h, void *Buffer,
 	GraphicViewPortClass &view);
 
 /* `GADGET.H:96`'s base class, narrowed to the closure.

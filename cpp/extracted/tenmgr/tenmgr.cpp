@@ -1,63 +1,68 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
-/*************************************************************************** 
- *                                                                         * 
- *                 Project Name : Command & Conquer                        * 
- *                                                                         * 
- *                    File Name : TENMGR.CPP                               * 
- *                                                                         * 
- *                   Programmer : Bill R. Randolph                         * 
- *                                                                         * 
- *                   Start Date : 06/26/96                                 * 
- *                                                                         * 
- *                  Last Update : July 22, 1996 [BRR]                      * 
- *                                                                         * 
- *-------------------------------------------------------------------------* 
- * Functions:                                                              * 
- *   TenConnManClass::TenConnManClass -- Class constructor                 * 
- *   TenConnManClass::~TenConnManClass -- Class destructor                 * 
- *   TenConnManClass::Init -- Inits TEN                                    * 
- *   TenConnManClass::Service -- Service routine                           * 
- *   TenConnManClass::Send_Private_Message -- Sends a "private" message    * 
+/***************************************************************************
+ *                                                                         *
+ *                 Project Name : Command & Conquer                        *
+ *                                                                         *
+ *                    File Name : TENMGR.CPP                               *
+ *                                                                         *
+ *                   Programmer : Bill R. Randolph                         *
+ *                                                                         *
+ *                   Start Date : 06/26/96                                 *
+ *                                                                         *
+ *                  Last Update : July 22, 1996 [BRR]                      *
+ *                                                                         *
+ *-------------------------------------------------------------------------*
+ * Functions:                                                              *
+ *   TenConnManClass::TenConnManClass -- Class constructor                 *
+ *   TenConnManClass::~TenConnManClass -- Class destructor                 *
+ *   TenConnManClass::Init -- Inits TEN                                    *
+ *   TenConnManClass::Service -- Service routine                           *
+ *   TenConnManClass::Send_Private_Message -- Sends a "private" message    *
  *   TenConnManClass::Get_Private_Message -- Gets the next private message	*
- *   TenConnManClass::Send_Global_Message -- Sends a "global" message      * 
+ *   TenConnManClass::Send_Global_Message -- Sends a "global" message      *
  *   TenConnManClass::Get_Global_Message -- Gets next global message			*
- *   TenConnManClass::Num_Connections -- Reports # connections             * 
- *   TenConnManClass::Connection_ID -- Reports a connection's ID           * 
- *   TenConnManClass::Connection_Index -- Gets a connection's index        * 
- *   TenConnManClass::Create_Connection -- Creates a new connection        * 
- *   TenConnManClass::Delete_Connection -- Deletes a connection            * 
- *   TenConnManClass::Connection_Name -- Reports a connection's name       * 
- *   TenConnManClass::Connection_Address -- Gets a connection's "address"  * 
- *   TenConnManClass::Global_Num_Send -- Reports # outgoing packets        * 
- *   TenConnManClass::Global_Num_Receive -- Reports # incoming packets     * 
- *   TenConnManClass::Private_Num_Send -- Reports # outgoing packets       * 
- *   TenConnManClass::Private_Num_Receive -- Reports # incoming packets    * 
- *   TenConnManClass::Flush_All -- Flushes all packets                     * 
- *   TenConnManClass::Reset_Response_Time -- Does nothing                  * 
- *   TenConnManClass::Response_Time -- Reports response time               * 
- *   TenConnManClass::Set_Timing -- Does nothing                           * 
- *   TenConnManClass::Configure_Debug -- Does nothing                      * 
- *   TenConnManClass::Mono_Debug_Print -- Does nothing                     * 
- *   terminateApp -- Callback: app terminates on error                     * 
- *   debugMessage -- outputs debug message                                 * 
- *   doAlert -- Outputs debug message                                      * 
- *   doPregameHook -- Callback: game is starting                           * 
- *   doIncomingPacket -- Callback: packet has arrived                      * 
- *   doPlayerJoins -- Callback: player joins                               * 
+ *   TenConnManClass::Num_Connections -- Reports # connections             *
+ *   TenConnManClass::Connection_ID -- Reports a connection's ID           *
+ *   TenConnManClass::Connection_Index -- Gets a connection's index        *
+ *   TenConnManClass::Create_Connection -- Creates a new connection        *
+ *   TenConnManClass::Delete_Connection -- Deletes a connection            *
+ *   TenConnManClass::Connection_Name -- Reports a connection's name       *
+ *   TenConnManClass::Connection_Address -- Gets a connection's "address"  *
+ *   TenConnManClass::Global_Num_Send -- Reports # outgoing packets        *
+ *   TenConnManClass::Global_Num_Receive -- Reports # incoming packets     *
+ *   TenConnManClass::Private_Num_Send -- Reports # outgoing packets       *
+ *   TenConnManClass::Private_Num_Receive -- Reports # incoming packets    *
+ *   TenConnManClass::Flush_All -- Flushes all packets                     *
+ *   TenConnManClass::Reset_Response_Time -- Does nothing                  *
+ *   TenConnManClass::Response_Time -- Reports response time               *
+ *   TenConnManClass::Set_Timing -- Does nothing                           *
+ *   TenConnManClass::Configure_Debug -- Does nothing                      *
+ *   TenConnManClass::Mono_Debug_Print -- Does nothing                     *
+ *   terminateApp -- Callback: app terminates on error                     *
+ *   debugMessage -- outputs debug message                                 *
+ *   doAlert -- Outputs debug message                                      *
+ *   doPregameHook -- Callback: game is starting                           *
+ *   doIncomingPacket -- Callback: packet has arrived                      *
+ *   doPlayerJoins -- Callback: player joins                               *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
 #include "tenmgr.h"
 
@@ -80,10 +85,10 @@ const int kMaxPlayers = 8;
 static void terminateApp(void);
 static void debugMessage(int msgLevel, char *msg);
 static void doAlert(int, int, char *);
-static void doPregameHook(char * joinType,  char *,  char *, 
+static void doPregameHook(char * joinType,  char *,  char *,
 	char *,  char *,  char *);
 void doIncomingPacket(int addr, void *buf, size_t size);
-void doPlayerEntered(int pid, int isYou, char *, char *, char *, long , char *);
+void doPlayerEntered(int pid, int isYou, char *, char *, char *, cnc_long , char *);
 
 
 //**************************************************************************
@@ -91,20 +96,20 @@ void doPlayerEntered(int pid, int isYou, char *, char *, char *, long , char *);
 //
 static int IgnoreIncoming = 0;
 
-/*************************************************************************** 
- * TenConnManClass::TenConnManClass -- Class constructor                   * 
- *                                                                         * 
- * INPUT:                                                                  * 
+/***************************************************************************
+ * TenConnManClass::TenConnManClass -- Class constructor                   *
+ *                                                                         *
+ * INPUT:                                                                  *
  *		none.																						*
- *                                                                         * 
- * OUTPUT:                                                                 * 
+ *                                                                         *
+ * OUTPUT:                                                                 *
  *		none.																						*
- *                                                                         * 
- * WARNINGS:                                                               * 
+ *                                                                         *
+ * WARNINGS:                                                               *
  *		none.																						*
- *                                                                         * 
- * HISTORY:                                                                * 
- *   07/22/1996 BRR : Created.                                             * 
+ *                                                                         *
+ * HISTORY:                                                                *
+ *   07/22/1996 BRR : Created.                                             *
  *=========================================================================*/
 TenConnManClass::TenConnManClass(void)
 {
@@ -125,20 +130,20 @@ TenConnManClass::TenConnManClass(void)
 }	// end of TenConnManClass
 
 
-/*************************************************************************** 
- * TenConnManClass::~TenConnManClass -- Class destructor                   * 
- *                                                                         * 
- * INPUT:                                                                  * 
+/***************************************************************************
+ * TenConnManClass::~TenConnManClass -- Class destructor                   *
+ *                                                                         *
+ * INPUT:                                                                  *
  *		none.																						*
- *                                                                         * 
- * OUTPUT:                                                                 * 
+ *                                                                         *
+ * OUTPUT:                                                                 *
  *		none.																						*
- *                                                                         * 
- * WARNINGS:                                                               * 
+ *                                                                         *
+ * WARNINGS:                                                               *
  *		none.																						*
- *                                                                         * 
- * HISTORY:                                                                * 
- *   07/22/1996 BRR : Created.                                             * 
+ *                                                                         *
+ * HISTORY:                                                                *
+ *   07/22/1996 BRR : Created.                                             *
  *=========================================================================*/
 TenConnManClass::~TenConnManClass()
 {
@@ -150,20 +155,20 @@ TenConnManClass::~TenConnManClass()
 }	// end of ~TenConnManClass
 
 
-/*************************************************************************** 
- * TenConnManClass::Init -- Inits TEN                                      * 
- *                                                                         * 
- * INPUT:                                                                  * 
+/***************************************************************************
+ * TenConnManClass::Init -- Inits TEN                                      *
+ *                                                                         *
+ * INPUT:                                                                  *
  *		none.																						*
- *                                                                         * 
- * OUTPUT:                                                                 * 
+ *                                                                         *
+ * OUTPUT:                                                                 *
  *		1.																							*
- *                                                                         * 
- * WARNINGS:                                                               * 
+ *                                                                         *
+ * WARNINGS:                                                               *
  *		none.																						*
- *                                                                         * 
- * HISTORY:                                                                * 
- *   07/22/1996 BRR : Created.                                             * 
+ *                                                                         *
+ * HISTORY:                                                                *
+ *   07/22/1996 BRR : Created.                                             *
  *=========================================================================*/
 int TenConnManClass::Init(void)
 {
@@ -184,27 +189,27 @@ int TenConnManClass::Init(void)
 
 	tenArSetPlayerEnteredRoutine(doPlayerEntered);
 
-	verifyNoErr(tenArInitArena("redalt"));	
+	verifyNoErr(tenArInitArena("redalt"));
 
 	return (1);
 
 }	// end of Init
 
 
-/*************************************************************************** 
- * TenConnManClass::Service -- Service routine                             * 
- *                                                                         * 
- * INPUT:                                                                  * 
+/***************************************************************************
+ * TenConnManClass::Service -- Service routine                             *
+ *                                                                         *
+ * INPUT:                                                                  *
  *		none.																						*
- *                                                                         * 
- * OUTPUT:                                                                 * 
+ *                                                                         *
+ * OUTPUT:                                                                 *
  *		1.																							*
- *                                                                         * 
- * WARNINGS:                                                               * 
+ *                                                                         *
+ * WARNINGS:                                                               *
  *		none.																						*
- *                                                                         * 
- * HISTORY:                                                                * 
- *   07/22/1996 BRR : Created.                                             * 
+ *                                                                         *
+ * HISTORY:                                                                *
+ *   07/22/1996 BRR : Created.                                             *
  *=========================================================================*/
 int TenConnManClass::Service(void)
 {
@@ -215,34 +220,34 @@ int TenConnManClass::Service(void)
 }	// Service
 
 
-/*************************************************************************** 
- * TenConnManClass::Send_Private_Message -- Sends a "private" message      * 
- *                                                                         * 
+/***************************************************************************
+ * TenConnManClass::Send_Private_Message -- Sends a "private" message      *
+ *                                                                         *
  * If Connection ID is -1, the packet is multicast; otherwise, it's sent	*
  * to only the specified connection.													*
- *                                                                         * 
+ *                                                                         *
  * Private & Global messages are sent via the same mechanism.  The only		*
  * way to tell the difference between them is that the Global Channel		*
  * packets have the 'kGlobalChannelFlag' bit set in the 1st byte (the		*
  * "Type" field for EventClass's, and the NetCommand field for Global		*
  * packets).																					*
- *                                                                         * 
- * INPUT:                                                                  * 
+ *                                                                         *
+ * INPUT:                                                                  *
  *		buf			packet to send															*
  *		buflen		size of packet															*
  *		reliable		1 = must be delivered reliably									*
  *		conn_id		connection ID to send to, -1 = all								*
- *                                                                         * 
- * OUTPUT:                                                                 * 
+ *                                                                         *
+ * OUTPUT:                                                                 *
  *		1 = OK, 0 = error																		*
- *                                                                         * 
- * WARNINGS:                                                               * 
+ *                                                                         *
+ * WARNINGS:                                                               *
  *		none.																						*
- *                                                                         * 
- * HISTORY:                                                                * 
- *   07/22/1996 BRR : Created.                                             * 
+ *                                                                         *
+ * HISTORY:                                                                *
+ *   07/22/1996 BRR : Created.                                             *
  *=========================================================================*/
-int TenConnManClass::Send_Private_Message(void *buf, int buflen, 
+int TenConnManClass::Send_Private_Message(void *buf, int buflen,
 	int reliable, int conn_id)
 {
 	int doBroadcast = conn_id == -1;
@@ -251,7 +256,7 @@ int TenConnManClass::Send_Private_Message(void *buf, int buflen,
 	//
 	// Ensure the global channel flag isn't set on this outgoing packet
 	//
-	(void)verify(!(ucbuf[0] & kGlobalChannelFlag));	
+	(void)verify(!(ucbuf[0] & kGlobalChannelFlag));
 
 	if (doBroadcast)
 	{
@@ -279,30 +284,30 @@ int TenConnManClass::Send_Private_Message(void *buf, int buflen,
 		}
 	}
 	return (1);
-	
+
 }	// end of Send_Private_Message
 
 
-/*************************************************************************** 
+/***************************************************************************
  * TenConnManClass::Get_Private_Message -- Gets the next private message	*
- *                                                                         * 
+ *                                                                         *
  * Retrieves the next-available "private" message, if there is one.			*
- *                                                                         * 
- * INPUT:                                                                  * 
+ *                                                                         *
+ * INPUT:                                                                  *
  *		buf			packet retrieved														*
  *		buflen		length of packet														*
  *		conn_id		ptr to store sender's connection ID								*
- *                                                                         * 
- * OUTPUT:                                                                 * 
+ *                                                                         *
+ * OUTPUT:                                                                 *
  *		1 = OK, 0 = error																		*
- *                                                                         * 
- * WARNINGS:                                                               * 
+ *                                                                         *
+ * WARNINGS:                                                               *
  *		none.																						*
- *                                                                         * 
- * HISTORY:                                                                * 
- *   07/22/1996 BRR : Created.                                             * 
+ *                                                                         *
+ * HISTORY:                                                                *
+ *   07/22/1996 BRR : Created.                                             *
  *=========================================================================*/
-int TenConnManClass::Get_Private_Message(void *buf, int *buflen, 
+int TenConnManClass::Get_Private_Message(void *buf, int *buflen,
 	int *conn_id)
 {
 	int addr;
@@ -315,7 +320,7 @@ int TenConnManClass::Get_Private_Message(void *buf, int *buflen,
 		(*conn_id) = CONNECTION_NONE;
 		for (i = 0; i < NumConnections; i++) {
 			if (addr == Connections[i]) {
-				(*conn_id) = ID[i]; 
+				(*conn_id) = ID[i];
 				return (1);
 			}
 		}
@@ -326,26 +331,26 @@ int TenConnManClass::Get_Private_Message(void *buf, int *buflen,
 }	// end of Get_Private_Message
 
 
-/*************************************************************************** 
- * TenConnManClass::Send_Global_Message -- Sends a "global" message        * 
- *                                                                         * 
- * INPUT:                                                                  * 
+/***************************************************************************
+ * TenConnManClass::Send_Global_Message -- Sends a "global" message        *
+ *                                                                         *
+ * INPUT:                                                                  *
  *		buf			packet to send															*
  *		buflen		length of packet														*
  *		reliable		1 = send reliably														*
  *		address		address to send to; -1 = broadcast it (for TEN, this		*
  *						means send to all connected players).							*
- *                                                                         * 
- * OUTPUT:                                                                 * 
+ *                                                                         *
+ * OUTPUT:                                                                 *
  *		1 = OK, 0 = error																		*
- *                                                                         * 
- * WARNINGS:                                                               * 
+ *                                                                         *
+ * WARNINGS:                                                               *
  *		none.																						*
- *                                                                         * 
- * HISTORY:                                                                * 
- *   07/22/1996 BRR : Created.                                             * 
+ *                                                                         *
+ * HISTORY:                                                                *
+ *   07/22/1996 BRR : Created.                                             *
  *=========================================================================*/
-int TenConnManClass::Send_Global_Message(void *buf, int buflen, 
+int TenConnManClass::Send_Global_Message(void *buf, int buflen,
 	int reliable, int address)
 {
 	int doBroadcast = address == -1;
@@ -354,7 +359,7 @@ int TenConnManClass::Send_Global_Message(void *buf, int buflen,
 	//
 	// Ensure the global channel flag isn't set on this outgoing packet
 	//
-	(void)verify(!(ucbuf[0] & kGlobalChannelFlag));	
+	(void)verify(!(ucbuf[0] & kGlobalChannelFlag));
 
 	//
 	// Set the global channel flag for this packet
@@ -397,24 +402,24 @@ int TenConnManClass::Send_Global_Message(void *buf, int buflen,
 }	// end of Send_Global_Message
 
 
-/*************************************************************************** 
+/***************************************************************************
  * TenConnManClass::Get_Global_Message -- Gets next global message			*
- *                                                                         * 
- * INPUT:                                                                  * 
+ *                                                                         *
+ * INPUT:                                                                  *
  *		buf			buffer to store packet in											*
  *		buflen		ptr filled in with packet length									*
  *		address		ptr filled in with address (Player ID) of sender			*
- *                                                                         * 
- * OUTPUT:                                                                 * 
+ *                                                                         *
+ * OUTPUT:                                                                 *
  *		1 = OK, 0 = error																		*
- *                                                                         * 
- * WARNINGS:                                                               * 
+ *                                                                         *
+ * WARNINGS:                                                               *
  *		none.																						*
- *                                                                         * 
- * HISTORY:                                                                * 
- *   07/22/1996 BRR : Created.                                             * 
+ *                                                                         *
+ * HISTORY:                                                                *
+ *   07/22/1996 BRR : Created.                                             *
  *=========================================================================*/
-int TenConnManClass::Get_Global_Message(void *buf, int *buflen, 
+int TenConnManClass::Get_Global_Message(void *buf, int *buflen,
 	int *address)
 {
 	int addrlen;
@@ -430,20 +435,20 @@ int TenConnManClass::Get_Global_Message(void *buf, int *buflen,
 }	// end of Get_Global_Message
 
 
-/*************************************************************************** 
- * TenConnManClass::Num_Connections -- Reports # connections               * 
- *                                                                         * 
- * INPUT:                                                                  * 
+/***************************************************************************
+ * TenConnManClass::Num_Connections -- Reports # connections               *
+ *                                                                         *
+ * INPUT:                                                                  *
  *		none.																						*
- *                                                                         * 
- * OUTPUT:                                                                 * 
+ *                                                                         *
+ * OUTPUT:                                                                 *
  *		# connections																			*
- *                                                                         * 
- * WARNINGS:                                                               * 
- *                                                                         * 
- *                                                                         * 
- * HISTORY:                                                                * 
- *   07/22/1996 BRR : Created.                                             * 
+ *                                                                         *
+ * WARNINGS:                                                               *
+ *                                                                         *
+ *                                                                         *
+ * HISTORY:                                                                *
+ *   07/22/1996 BRR : Created.                                             *
  *=========================================================================*/
 int TenConnManClass::Num_Connections(void)
 {
@@ -452,20 +457,20 @@ int TenConnManClass::Num_Connections(void)
 }	// end of Num_Connections
 
 
-/*************************************************************************** 
- * TenConnManClass::Connection_ID -- Reports a connection's ID             * 
- *                                                                         * 
- * INPUT:                                                                  * 
+/***************************************************************************
+ * TenConnManClass::Connection_ID -- Reports a connection's ID             *
+ *                                                                         *
+ * INPUT:                                                                  *
  *		index			index of connection to report										*
- *                                                                         * 
- * OUTPUT:                                                                 * 
+ *                                                                         *
+ * OUTPUT:                                                                 *
  *		connection ID for this connection												*
- *                                                                         * 
- * WARNINGS:                                                               * 
+ *                                                                         *
+ * WARNINGS:                                                               *
  *		none.																						*
- *                                                                         * 
- * HISTORY:                                                                * 
- *   07/22/1996 BRR : Created.                                             * 
+ *                                                                         *
+ * HISTORY:                                                                *
+ *   07/22/1996 BRR : Created.                                             *
  *=========================================================================*/
 int TenConnManClass::Connection_ID(int index)
 {
@@ -478,20 +483,20 @@ int TenConnManClass::Connection_ID(int index)
 }	// end of Connection_ID
 
 
-/*************************************************************************** 
- * TenConnManClass::Connection_Index -- Gets a connection's index          * 
- *                                                                         * 
- * INPUT:                                                                  * 
+/***************************************************************************
+ * TenConnManClass::Connection_Index -- Gets a connection's index          *
+ *                                                                         *
+ * INPUT:                                                                  *
  *		id			Connection ID to find index for										*
- *                                                                         * 
- * OUTPUT:                                                                 * 
+ *                                                                         *
+ * OUTPUT:                                                                 *
  *		index for that connection															*
- *                                                                         * 
- * WARNINGS:                                                               * 
+ *                                                                         *
+ * WARNINGS:                                                               *
  *		none.																						*
- *                                                                         * 
- * HISTORY:                                                                * 
- *   07/22/1996 BRR : Created.                                             * 
+ *                                                                         *
+ * HISTORY:                                                                *
+ *   07/22/1996 BRR : Created.                                             *
  *=========================================================================*/
 int TenConnManClass::Connection_Index(int id)
 {
@@ -508,22 +513,22 @@ int TenConnManClass::Connection_Index(int id)
 }	// end of Connection_Index
 
 
-/*************************************************************************** 
- * TenConnManClass::Create_Connection -- Creates a new connection          * 
- *                                                                         * 
- * INPUT:                                                                  * 
+/***************************************************************************
+ * TenConnManClass::Create_Connection -- Creates a new connection          *
+ *                                                                         *
+ * INPUT:                                                                  *
  *		id				ID of connection														*
  *		name			name of connection													*
  *		address		TEN address (player ID) to give this connection				*
- *                                                                         * 
- * OUTPUT:                                                                 * 
+ *                                                                         *
+ * OUTPUT:                                                                 *
  *		1 = OK, 0 = error
- *                                                                         * 
- * WARNINGS:                                                               * 
+ *                                                                         *
+ * WARNINGS:                                                               *
  *		none.																						*
- *                                                                         * 
- * HISTORY:                                                                * 
- *   07/22/1996 BRR : Created.                                             * 
+ *                                                                         *
+ * HISTORY:                                                                *
+ *   07/22/1996 BRR : Created.                                             *
  *=========================================================================*/
 int TenConnManClass::Create_Connection(int id, char *name, int address)
 {
@@ -537,20 +542,20 @@ int TenConnManClass::Create_Connection(int id, char *name, int address)
 }	// end of Create_Connection
 
 
-/*************************************************************************** 
- * TenConnManClass::Delete_Connection -- Deletes a connection              * 
- *                                                                         * 
- * INPUT:                                                                  * 
+/***************************************************************************
+ * TenConnManClass::Delete_Connection -- Deletes a connection              *
+ *                                                                         *
+ * INPUT:                                                                  *
  *		id		ID for connection to delete												*
- *                                                                         * 
- * OUTPUT:                                                                 * 
+ *                                                                         *
+ * OUTPUT:                                                                 *
  *		1 = OK, 0 = error
- *                                                                         * 
- * WARNINGS:                                                               * 
+ *                                                                         *
+ * WARNINGS:                                                               *
  *		none.																						*
- *                                                                         * 
- * HISTORY:                                                                * 
- *   07/22/1996 BRR : Created.                                             * 
+ *                                                                         *
+ * HISTORY:                                                                *
+ *   07/22/1996 BRR : Created.                                             *
  *=========================================================================*/
 int TenConnManClass::Delete_Connection(int id)
 {
@@ -573,20 +578,20 @@ int TenConnManClass::Delete_Connection(int id)
 }	// end of Delete_Connection
 
 
-/*************************************************************************** 
- * TenConnManClass::Connection_Name -- Reports a connection's name         * 
- *                                                                         * 
- * INPUT:                                                                  * 
+/***************************************************************************
+ * TenConnManClass::Connection_Name -- Reports a connection's name         *
+ *                                                                         *
+ * INPUT:                                                                  *
  *		id		ID of connection to report													*
- *                                                                         * 
- * OUTPUT:                                                                 * 
+ *                                                                         *
+ * OUTPUT:                                                                 *
  *		connection name																		*
- *                                                                         * 
- * WARNINGS:                                                               * 
+ *                                                                         *
+ * WARNINGS:                                                               *
  *		none.																						*
- *                                                                         * 
- * HISTORY:                                                                * 
- *   07/22/1996 BRR : Created.                                             * 
+ *                                                                         *
+ * HISTORY:                                                                *
+ *   07/22/1996 BRR : Created.                                             *
  *=========================================================================*/
 char * TenConnManClass::Connection_Name(int id)
 {
@@ -603,20 +608,20 @@ char * TenConnManClass::Connection_Name(int id)
 }	// end of Connection_Name
 
 
-/*************************************************************************** 
- * TenConnManClass::Connection_Address -- Gets a connection's "address"    * 
- *                                                                         * 
- * INPUT:                                                                  * 
+/***************************************************************************
+ * TenConnManClass::Connection_Address -- Gets a connection's "address"    *
+ *                                                                         *
+ * INPUT:                                                                  *
  *		id		ID of connection to report													*
- *                                                                         * 
- * OUTPUT:                                                                 * 
+ *                                                                         *
+ * OUTPUT:                                                                 *
  *		connection "address" (TEN player ID)											*
- *                                                                         * 
- * WARNINGS:                                                               * 
+ *                                                                         *
+ * WARNINGS:                                                               *
  *		none.																						*
- *                                                                         * 
- * HISTORY:                                                                * 
- *   07/22/1996 BRR : Created.                                             * 
+ *                                                                         *
+ * HISTORY:                                                                *
+ *   07/22/1996 BRR : Created.                                             *
  *=========================================================================*/
 int TenConnManClass::Connection_Address(int id)
 {
@@ -633,20 +638,20 @@ int TenConnManClass::Connection_Address(int id)
 }	// end of Connection_Address
 
 
-/*************************************************************************** 
- * TenConnManClass::Global_Num_Send -- Reports # outgoing packets          * 
- *                                                                         * 
- * INPUT:                                                                  * 
+/***************************************************************************
+ * TenConnManClass::Global_Num_Send -- Reports # outgoing packets          *
+ *                                                                         *
+ * INPUT:                                                                  *
  *		none.																						*
- *                                                                         * 
- * OUTPUT:                                                                 * 
+ *                                                                         *
+ * OUTPUT:                                                                 *
  *		0.																							*
- *                                                                         * 
- * WARNINGS:                                                               * 
+ *                                                                         *
+ * WARNINGS:                                                               *
  *		none.																						*
- *                                                                         * 
- * HISTORY:                                                                * 
- *   07/22/1996 BRR : Created.                                             * 
+ *                                                                         *
+ * HISTORY:                                                                *
+ *   07/22/1996 BRR : Created.                                             *
  *=========================================================================*/
 int TenConnManClass::Global_Num_Send(void)
 {
@@ -654,20 +659,20 @@ int TenConnManClass::Global_Num_Send(void)
 
 }	// end of Global_Num_Send
 
-/*************************************************************************** 
- * TenConnManClass::Global_Num_Receive -- Reports # incoming packets       * 
- *                                                                         * 
- * INPUT:                                                                  * 
+/***************************************************************************
+ * TenConnManClass::Global_Num_Receive -- Reports # incoming packets       *
+ *                                                                         *
+ * INPUT:                                                                  *
  *		none.																						*
- *                                                                         * 
- * OUTPUT:                                                                 * 
+ *                                                                         *
+ * OUTPUT:                                                                 *
  *		# packets waiting to be read														*
- *                                                                         * 
- * WARNINGS:                                                               * 
+ *                                                                         *
+ * WARNINGS:                                                               *
  *		none.																						*
- *                                                                         * 
- * HISTORY:                                                                * 
- *   07/22/1996 BRR : Created.                                             * 
+ *                                                                         *
+ * HISTORY:                                                                *
+ *   07/22/1996 BRR : Created.                                             *
  *=========================================================================*/
 int TenConnManClass::Global_Num_Receive(void)
 {
@@ -675,20 +680,20 @@ int TenConnManClass::Global_Num_Receive(void)
 
 }	// end of Global_Num_Receive
 
-/*************************************************************************** 
- * TenConnManClass::Private_Num_Send -- Reports # outgoing packets         * 
- *                                                                         * 
- * INPUT:                                                                  * 
+/***************************************************************************
+ * TenConnManClass::Private_Num_Send -- Reports # outgoing packets         *
+ *                                                                         *
+ * INPUT:                                                                  *
  *		none.																						*
- *                                                                         * 
- * OUTPUT:                                                                 * 
+ *                                                                         *
+ * OUTPUT:                                                                 *
  *		0.																							*
- *                                                                         * 
- * WARNINGS:                                                               * 
+ *                                                                         *
+ * WARNINGS:                                                               *
  *		none.																						*
- *                                                                         * 
- * HISTORY:                                                                * 
- *   07/22/1996 BRR : Created.                                             * 
+ *                                                                         *
+ * HISTORY:                                                                *
+ *   07/22/1996 BRR : Created.                                             *
  *=========================================================================*/
 int TenConnManClass::Private_Num_Send(int /*id*/)
 {
@@ -696,20 +701,20 @@ int TenConnManClass::Private_Num_Send(int /*id*/)
 
 }	// end of Private_Num_Send
 
-/*************************************************************************** 
- * TenConnManClass::Private_Num_Receive -- Reports # incoming packets      * 
- *                                                                         * 
- * INPUT:                                                                  * 
+/***************************************************************************
+ * TenConnManClass::Private_Num_Receive -- Reports # incoming packets      *
+ *                                                                         *
+ * INPUT:                                                                  *
  *		none.																						*
- *                                                                         * 
- * OUTPUT:                                                                 * 
+ *                                                                         *
+ * OUTPUT:                                                                 *
  *		# packets waiting to be read														*
- *                                                                         * 
- * WARNINGS:                                                               * 
+ *                                                                         *
+ * WARNINGS:                                                               *
  *		none.																						*
- *                                                                         * 
- * HISTORY:                                                                * 
- *   07/22/1996 BRR : Created.                                             * 
+ *                                                                         *
+ * HISTORY:                                                                *
+ *   07/22/1996 BRR : Created.                                             *
  *=========================================================================*/
 int TenConnManClass::Private_Num_Receive(int /*id*/)
 {
@@ -718,20 +723,20 @@ int TenConnManClass::Private_Num_Receive(int /*id*/)
 }	// end of Private_Num_Receive
 
 
-/*************************************************************************** 
- * TenConnManClass::Flush_All -- Flushes all packets                       * 
- *                                                                         * 
- * INPUT:                                                                  * 
+/***************************************************************************
+ * TenConnManClass::Flush_All -- Flushes all packets                       *
+ *                                                                         *
+ * INPUT:                                                                  *
  *		none.																						*
- *                                                                         * 
- * OUTPUT:                                                                 * 
+ *                                                                         *
+ * OUTPUT:                                                                 *
  *		none.																						*
- *                                                                         * 
- * WARNINGS:                                                               * 
+ *                                                                         *
+ * WARNINGS:                                                               *
  *		none.																						*
- *                                                                         * 
- * HISTORY:                                                                * 
- *   07/22/1996 BRR : Created.                                             * 
+ *                                                                         *
+ * HISTORY:                                                                *
+ *   07/22/1996 BRR : Created.                                             *
  *=========================================================================*/
 void TenConnManClass::Flush_All(void)
 {
@@ -745,7 +750,7 @@ void TenConnManClass::Flush_All(void)
 	// size.
 	//
 	maxqueuesize = 45;
-	rc = tenArSetOption(kTenArOptReadQueueSize, &maxqueuesize, 
+	rc = tenArSetOption(kTenArOptReadQueueSize, &maxqueuesize,
 		sizeof(maxqueuesize));
 
 	verifyNoErr(rc);
@@ -759,7 +764,7 @@ void TenConnManClass::Flush_All(void)
 
 	while (i++ < 1000) {
 		tenArIdleArena();
-		if (GlobalQueue->Num_Receive() == 0 && 
+		if (GlobalQueue->Num_Receive() == 0 &&
 			PrivateQueue->Num_Receive() == 0) {
 			break;
 		}
@@ -772,20 +777,20 @@ void TenConnManClass::Flush_All(void)
 }	// end of Flush_All
 
 
-/*************************************************************************** 
- * TenConnManClass::Reset_Response_Time -- Does nothing                    * 
- *                                                                         * 
- * INPUT:                                                                  * 
+/***************************************************************************
+ * TenConnManClass::Reset_Response_Time -- Does nothing                    *
+ *                                                                         *
+ * INPUT:                                                                  *
  *		none.																						*
- *                                                                         * 
- * OUTPUT:                                                                 * 
+ *                                                                         *
+ * OUTPUT:                                                                 *
  *		none.																						*
- *                                                                         * 
- * WARNINGS:                                                               * 
+ *                                                                         *
+ * WARNINGS:                                                               *
  *		none.																						*
- *                                                                         * 
- * HISTORY:                                                                * 
- *   07/22/1996 BRR : Created.                                             * 
+ *                                                                         *
+ * HISTORY:                                                                *
+ *   07/22/1996 BRR : Created.                                             *
  *=========================================================================*/
 void TenConnManClass::Reset_Response_Time(void)
 {
@@ -796,45 +801,45 @@ void TenConnManClass::Reset_Response_Time(void)
 }	// end of Reset_Response_Time
 
 
-/*************************************************************************** 
- * TenConnManClass::Response_Time -- Reports response time                 * 
- *                                                                         * 
- * INPUT:                                                                  * 
+/***************************************************************************
+ * TenConnManClass::Response_Time -- Reports response time                 *
+ *                                                                         *
+ * INPUT:                                                                  *
  *		none.																						*
- *                                                                         * 
- * OUTPUT:                                                                 * 
+ *                                                                         *
+ * OUTPUT:                                                                 *
  *		worst-case connection response time (round-trip)							*
- *                                                                         * 
- * WARNINGS:                                                               * 
+ *                                                                         *
+ * WARNINGS:                                                               *
  *		none.																						*
- *                                                                         * 
- * HISTORY:                                                                * 
- *   07/22/1996 BRR : Created.                                             * 
+ *                                                                         *
+ * HISTORY:                                                                *
+ *   07/22/1996 BRR : Created.                                             *
  *=========================================================================*/
-unsigned long TenConnManClass::Response_Time(void)
+cnc_ulong TenConnManClass::Response_Time(void)
 {
    return((Session.NetResponseTime * 60) / 1000);   // 300 milliseconds one way
 
 }	// end of Response_Time
 
 
-/*************************************************************************** 
- * TenConnManClass::Set_Timing -- Does nothing                             * 
- *                                                                         * 
- * INPUT:                                                                  * 
+/***************************************************************************
+ * TenConnManClass::Set_Timing -- Does nothing                             *
+ *                                                                         *
+ * INPUT:                                                                  *
  *		none.																						*
- *                                                                         * 
- * OUTPUT:                                                                 * 
+ *                                                                         *
+ * OUTPUT:                                                                 *
  *		none.																						*
- *                                                                         * 
- * WARNINGS:                                                               * 
+ *                                                                         *
+ * WARNINGS:                                                               *
  *		none.																						*
- *                                                                         * 
- * HISTORY:                                                                * 
- *   07/22/1996 BRR : Created.                                             * 
+ *                                                                         *
+ * HISTORY:                                                                *
+ *   07/22/1996 BRR : Created.                                             *
  *=========================================================================*/
-void TenConnManClass::Set_Timing(unsigned long /*retrydelta*/, 
-	unsigned long /*maxretries*/, unsigned long /*timeout*/)
+void TenConnManClass::Set_Timing(cnc_ulong /*retrydelta*/,
+	cnc_ulong /*maxretries*/, cnc_ulong /*timeout*/)
 {
 	//
 	// (This function intentionally left blank.)
@@ -843,22 +848,22 @@ void TenConnManClass::Set_Timing(unsigned long /*retrydelta*/,
 }	// end of Set_Timing
 
 
-/*************************************************************************** 
- * TenConnManClass::Configure_Debug -- Does nothing                        * 
- *                                                                         * 
- * INPUT:                                                                  * 
+/***************************************************************************
+ * TenConnManClass::Configure_Debug -- Does nothing                        *
+ *                                                                         *
+ * INPUT:                                                                  *
  *		none.																						*
- *                                                                         * 
- * OUTPUT:                                                                 * 
+ *                                                                         *
+ * OUTPUT:                                                                 *
  *		none.																						*
- *                                                                         * 
- * WARNINGS:                                                               * 
+ *                                                                         *
+ * WARNINGS:                                                               *
  *		none.																						*
- *                                                                         * 
- * HISTORY:                                                                * 
- *   07/22/1996 BRR : Created.                                             * 
+ *                                                                         *
+ * HISTORY:                                                                *
+ *   07/22/1996 BRR : Created.                                             *
  *=========================================================================*/
-void TenConnManClass::Configure_Debug(int /*index*/, int /*type_offset*/, 
+void TenConnManClass::Configure_Debug(int /*index*/, int /*type_offset*/,
 	int /*type_size*/, char **/*names*/, int /*namestart*/, int /*namecount*/)
 {
 	//
@@ -867,20 +872,20 @@ void TenConnManClass::Configure_Debug(int /*index*/, int /*type_offset*/,
 
 }	// end of Configure_Debug
 
-/*************************************************************************** 
- * TenConnManClass::Mono_Debug_Print -- Does nothing                       * 
- *                                                                         * 
- * INPUT:                                                                  * 
+/***************************************************************************
+ * TenConnManClass::Mono_Debug_Print -- Does nothing                       *
+ *                                                                         *
+ * INPUT:                                                                  *
  *		none.																						*
- *                                                                         * 
- * OUTPUT:                                                                 * 
+ *                                                                         *
+ * OUTPUT:                                                                 *
  *		none.																						*
- *                                                                         * 
- * WARNINGS:                                                               * 
+ *                                                                         *
+ * WARNINGS:                                                               *
  *		none.																						*
- *                                                                         * 
- * HISTORY:                                                                * 
- *   07/22/1996 BRR : Created.                                             * 
+ *                                                                         *
+ * HISTORY:                                                                *
+ *   07/22/1996 BRR : Created.                                             *
  *=========================================================================*/
 void TenConnManClass::Mono_Debug_Print(int /*index*/, int /*refresh*/)
 {
@@ -890,20 +895,20 @@ void TenConnManClass::Mono_Debug_Print(int /*index*/, int /*refresh*/)
 
 }	// end of Mono_Debug_Print
 
-/*************************************************************************** 
- * terminateApp -- Callback: app terminates on error                       * 
- *                                                                         * 
- * INPUT:                                                                  * 
+/***************************************************************************
+ * terminateApp -- Callback: app terminates on error                       *
+ *                                                                         *
+ * INPUT:                                                                  *
  *		none.																						*
- *                                                                         * 
- * OUTPUT:                                                                 * 
+ *                                                                         *
+ * OUTPUT:                                                                 *
  *		none.																						*
- *                                                                         * 
- * WARNINGS:                                                               * 
+ *                                                                         *
+ * WARNINGS:                                                               *
  *		none.																						*
- *                                                                         * 
- * HISTORY:                                                                * 
- *   07/22/1996 BRR : Created.                                             * 
+ *                                                                         *
+ * HISTORY:                                                                *
+ *   07/22/1996 BRR : Created.                                             *
  *=========================================================================*/
 static void terminateApp(void)
 {
@@ -914,21 +919,21 @@ static void terminateApp(void)
 }	// end of terminateApp
 
 
-/*************************************************************************** 
- * debugMessage -- outputs debug message                                   * 
- *                                                                         * 
- * INPUT:                                                                  * 
+/***************************************************************************
+ * debugMessage -- outputs debug message                                   *
+ *                                                                         *
+ * INPUT:                                                                  *
  *		msgLevel			not used																*
  *		msg				message to print													*
- *                                                                         * 
- * OUTPUT:                                                                 * 
+ *                                                                         *
+ * OUTPUT:                                                                 *
  *		none.																						*
- *                                                                         * 
- * WARNINGS:                                                               * 
+ *                                                                         *
+ * WARNINGS:                                                               *
  *		none.																						*
- *                                                                         * 
- * HISTORY:                                                                * 
- *   07/22/1996 BRR : Created.                                             * 
+ *                                                                         *
+ * HISTORY:                                                                *
+ *   07/22/1996 BRR : Created.                                             *
  *=========================================================================*/
 static void debugMessage(int /*msgLevel*/, char *msg)
 {
@@ -961,20 +966,20 @@ static void debugMessage(int /*msgLevel*/, char *msg)
 }	// end of debugMessage
 
 
-/*************************************************************************** 
- * doAlert -- Outputs debug message                                        * 
- *                                                                         * 
- * INPUT:                                                                  * 
+/***************************************************************************
+ * doAlert -- Outputs debug message                                        *
+ *                                                                         *
+ * INPUT:                                                                  *
  *		msg			message to print														*
- *                                                                         * 
- * OUTPUT:                                                                 * 
+ *                                                                         *
+ * OUTPUT:                                                                 *
  *		none.																						*
- *                                                                         * 
- * WARNINGS:                                                               * 
+ *                                                                         *
+ * WARNINGS:                                                               *
  *		none.																						*
- *                                                                         * 
- * HISTORY:                                                                * 
- *   07/22/1996 BRR : Created.                                             * 
+ *                                                                         *
+ * HISTORY:                                                                *
+ *   07/22/1996 BRR : Created.                                             *
  *=========================================================================*/
 static void doAlert(int, int, char * msg)
 {
@@ -1001,28 +1006,28 @@ static void doAlert(int, int, char * msg)
 	if (GameActive) {
 		WWMessageBox().Process(msg);
 	}
-	
+
 	recurse = 0;
 
 }	// end of doAlert
 
 
-/*************************************************************************** 
- * doPregameHook -- Callback: game is starting                             * 
- *                                                                         * 
- * INPUT:                                                                  * 
+/***************************************************************************
+ * doPregameHook -- Callback: game is starting                             *
+ *                                                                         *
+ * INPUT:                                                                  *
  *		joinType		if "create", we're the game host									*
- *                                                                         * 
- * OUTPUT:                                                                 * 
+ *                                                                         *
+ * OUTPUT:                                                                 *
  *		none.																						*
- *                                                                         * 
- * WARNINGS:                                                               * 
+ *                                                                         *
+ * WARNINGS:                                                               *
  *		none.																						*
- *                                                                         * 
- * HISTORY:                                                                * 
- *   07/22/1996 BRR : Created.                                             * 
+ *                                                                         *
+ * HISTORY:                                                                *
+ *   07/22/1996 BRR : Created.                                             *
  *=========================================================================*/
-static void doPregameHook(char * joinType,  char *,  char *, 
+static void doPregameHook(char * joinType,  char *,  char *,
 	char *,  char *,  char *)
 {
 	char typeToken[16];
@@ -1041,20 +1046,20 @@ static void doPregameHook(char * joinType,  char *,  char *,
 }	// end of doPregameHook
 
 
-/*************************************************************************** 
- * doIncomingPacket -- Callback: packet has arrived                        * 
- *                                                                         * 
- * INPUT:                                                                  * 
+/***************************************************************************
+ * doIncomingPacket -- Callback: packet has arrived                        *
+ *                                                                         *
+ * INPUT:                                                                  *
  *		addr			player ID of sender													*
  *		buf			buffer containing incoming packet								*
  *		size			size of incoming packet												*
- *                                                                         * 
- * OUTPUT:                                                                 * 
- *                                                                         * 
- * WARNINGS:                                                               * 
- *                                                                         * 
- * HISTORY:                                                                * 
- *   07/22/1996 BRR : Created.                                             * 
+ *                                                                         *
+ * OUTPUT:                                                                 *
+ *                                                                         *
+ * WARNINGS:                                                               *
+ *                                                                         *
+ * HISTORY:                                                                *
+ *   07/22/1996 BRR : Created.                                             *
  *=========================================================================*/
 void doIncomingPacket(int addr, void *buf, size_t size)
 {
@@ -1067,7 +1072,7 @@ void doIncomingPacket(int addr, void *buf, size_t size)
 	byte = (unsigned char *)buf;
 
 	//
-	// If the global channel flag is set in this packet, queue it onto the 
+	// If the global channel flag is set in this packet, queue it onto the
 	// Global Channel queue.  Ignore any errors if "IgnoreIncoming" is set,
 	// which means we're in the process of flushing the queues.
 	//
@@ -1087,24 +1092,24 @@ void doIncomingPacket(int addr, void *buf, size_t size)
 }	// end of doIncomingPacket
 
 
-/*************************************************************************** 
- * doPlayerJoins -- Callback: player joins                                 * 
- *                                                                         * 
- * INPUT:                                                                  * 
+/***************************************************************************
+ * doPlayerJoins -- Callback: player joins                                 *
+ *                                                                         *
+ * INPUT:                                                                  *
  *		pid		player ID of the player joining										*
  *		isYou		true = this is you														*
- *                                                                         * 
- * OUTPUT:                                                                 * 
+ *                                                                         *
+ * OUTPUT:                                                                 *
  *		none.																						*
- *                                                                         * 
- * WARNINGS:                                                               * 
+ *                                                                         *
+ * WARNINGS:                                                               *
  *		none.																						*
- *                                                                         * 
- * HISTORY:                                                                * 
- *   07/22/1996 BRR : Created.                                             * 
+ *                                                                         *
+ * HISTORY:                                                                *
+ *   07/22/1996 BRR : Created.                                             *
  *=========================================================================*/
-void doPlayerEntered(int pid, int isYou, char * /*options*/, 
-	char */*termOptions*/, char */*address*/, long /*uniqueId*/, 
+void doPlayerEntered(int pid, int isYou, char * /*options*/,
+	char */*termOptions*/, char */*address*/, cnc_long /*uniqueId*/,
 	char */*joinType*/)
 {
 	if (isYou) {

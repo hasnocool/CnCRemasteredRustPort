@@ -136,7 +136,7 @@ class FileClass
 				Error(EBADF, false, Filename);
 				return (-1);
 			}
-			if (fseek(Handle, (long)pos, dir) != 0) {
+			if (fseek(Handle, (cnc_long)pos, dir) != 0) {
 				Error(errno, false, Filename);
 				return (-1);
 			}

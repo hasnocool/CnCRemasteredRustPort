@@ -18,3 +18,5 @@ path = "src/main.rs"
 eframe = "0.29"
 cnc_dllinterface = { path = "../cnc_dllinterface" }
 cnc_dllinterface_td = { path = "../cnc_dllinterface_td" }
+cnc-map = { path = "../../../cnc-asset-tools/crates/map" }
+cnc-mix = { path = "../../../cnc-asset-tools/crates/mix" }

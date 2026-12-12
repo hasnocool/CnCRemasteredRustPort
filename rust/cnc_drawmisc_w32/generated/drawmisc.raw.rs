@@ -6,6 +6,14 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 #[repr(C)]
 #[derive(
     Copy,
@@ -2186,12 +2194,12 @@ pub unsafe fn Buffer_To_Page_53(
     mut src: *mut ::libc::c_void,
     mut dest: *mut ::libc::c_void,
 ) -> i32 {
-    let mut x1_pixel: u64 = 0_u64;
-    let mut y1_pixel: u64 = 0_u64;
-    let mut scr_x: u64 = 0_u64;
-    let mut scr_y: u64 = 0_u64;
-    let mut dest_ajust_width: u64 = 0_u64;
-    let mut scr_ajust_width: u64 = 0_u64;
+    let mut x1_pixel: u32 = 0_u32;
+    let mut y1_pixel: u32 = 0_u32;
+    let mut scr_x: u32 = 0_u32;
+    let mut scr_y: u32 = 0_u32;
+    let mut dest_ajust_width: u32 = 0_u32;
+    let mut scr_ajust_width: u32 = 0_u32;
     {
         if (src).is_null() {
             return 0;

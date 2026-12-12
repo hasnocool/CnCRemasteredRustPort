@@ -11,7 +11,7 @@
 extern "C" {
 void *cnc_vortex_new(void);
 void cnc_vortex_destroy(void *);
-void cnc_vortex_appear(void *, long long);
+void cnc_vortex_appear(void *, int32_t);
 void cnc_vortex_disappear(void *);
 void cnc_vortex_hide(void *);
 void cnc_vortex_show(void *);

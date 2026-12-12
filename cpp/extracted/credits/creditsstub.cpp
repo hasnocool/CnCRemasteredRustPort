@@ -1,3 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // The behaviour the credit display's closure carries -- recorders, not paint.
 //
 // `CREDITS.CPP`'s `Graphic_Logic` asks the display layer to print the current
@@ -24,7 +29,7 @@ struct CNC_Credits_Record {
 	int PrintFore[4];
 	int PrintBack[4];
 	int PrintFlag[4];
-	long PrintData[4];
+	cnc_long PrintData[4];
 
 	int MapCalls;
 	int MapComplete[4];
@@ -41,7 +46,7 @@ GraphicViewPortClass SeenBuff = { 640 };
 ScenarioClass Scen;
 
 /* `JSHELL.H:344`'s frame counter, driven by the harness. */
-long Frame = 0;
+cnc_long Frame = 0;
 
 /* The map screen global (`EXTERNS.H:190`). */
 MouseClass Map;
@@ -57,15 +62,15 @@ extern "C" void CNC_Credits_Seen_Width_Set(int width)
 	SeenBuff.Width = width;
 }
 
-extern "C" void CNC_Credits_Frame_Set(long frame)
+extern "C" void CNC_Credits_Frame_Set(cnc_long frame)
 {
 	Frame = frame;
 }
 
-extern "C" void CNC_Credits_Timer_Set(long started, long delay, int was_started)
+extern "C" void CNC_Credits_Timer_Set(cnc_long started, cnc_long delay, int was_started)
 {
-	Scen.MissionTimer.Started = (unsigned long)started;
-	Scen.MissionTimer.DelayTime = (unsigned long)delay;
+	Scen.MissionTimer.Started = (cnc_ulong)started;
+	Scen.MissionTimer.DelayTime = (cnc_ulong)delay;
 	Scen.MissionTimer.WasStarted = was_started ? true : false;
 }
 
@@ -95,11 +100,11 @@ int Sound_Effect(VocType voc, fixed volume)
 }
 
 void Fancy_Text_Print(char const *text, unsigned x, unsigned y,
-	RemapControlType * fore, unsigned back, TextPrintType flag, long value)
+	RemapControlType * fore, unsigned back, TextPrintType flag, cnc_long value)
 {
 	(void)fore;
 	(void)back;
-	long data = value;
+	cnc_long data = value;
 
 	int i = Record.PrintCalls;
 	if (i < 4) {

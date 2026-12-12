@@ -6,6 +6,14 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 #[repr(C)]
 #[derive(
     Copy,
@@ -221,7 +229,7 @@ pub struct TenmgrStubRecord {
             *mut libc::c_char,
             *mut libc::c_char,
             *mut libc::c_char,
-            i64,
+            i32,
             *mut libc::c_char,
         ),
     >,
@@ -567,7 +575,7 @@ pub unsafe fn tenArSetPlayerEnteredRoutine_16(
             *mut libc::c_char,
             *mut libc::c_char,
             *mut libc::c_char,
-            i64,
+            i32,
             *mut libc::c_char,
         ),
     >,
@@ -790,6 +798,26 @@ pub unsafe fn CNC_TENMGR_TenSize_Set_38(mut value: i32) {
 pub unsafe fn CNC_TENMGR_NetResponse_Set_39(mut value: i32) {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut Session_2)).NetResponseTime = value;
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 #[repr(C)]
 #[derive(Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CopyableUnsafe)]
 pub struct TenConnManClass {
@@ -846,6 +874,14 @@ impl DefaultConstructibleUnsafe for TenConnManClass {
         }
     }
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub static mut kGlobalChannelFlag_40: std::cell::LazyCell<u8> =
     std::cell::LazyCell::new(|| unsafe { 128_u8 });
 pub static mut kMaxPlayers_41: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 8 });
@@ -1199,7 +1235,7 @@ pub unsafe fn doPlayerEntered_48(
     mut _a2: *mut libc::c_char,
     mut _a3: *mut libc::c_char,
     mut _a4: *mut libc::c_char,
-    mut _a5: i64,
+    mut _a5: i32,
     mut _a6: *mut libc::c_char,
 ) {
     if (isYou != 0) {
@@ -1330,12 +1366,12 @@ unsafe impl ConnManClass for TenConnManClass {
         return (unsafe { CommBufferClass::Num_Receive(&raw mut (*self.PrivateQueue)) });
     }
     unsafe fn Reset_Response_Time(&mut self) {}
-    unsafe fn Response_Time(&mut self) -> u64 {
+    unsafe fn Response_Time(&mut self) -> u32 {
         return (((((*std::cell::LazyCell::force_mut(&mut *&raw mut Session_2)).NetResponseTime)
             * (60))
-            / (1000)) as u64);
+            / (1000)) as u32);
     }
-    unsafe fn Set_Timing(&mut self, _a0: u64, _a1: u64, _a2: u64) {}
+    unsafe fn Set_Timing(&mut self, _a0: u32, _a1: u32, _a2: u32) {}
     unsafe fn Configure_Debug(
         &mut self,
         _a0: i32,
@@ -1470,12 +1506,12 @@ unsafe impl ConnManClass for TenConnManClass {
         return (unsafe { CommBufferClass::Num_Receive(&raw mut (*self.PrivateQueue)) });
     }
     unsafe fn Reset_Response_Time(&mut self) {}
-    unsafe fn Response_Time(&mut self) -> u64 {
+    unsafe fn Response_Time(&mut self) -> u32 {
         return (((((*std::cell::LazyCell::force_mut(&mut *&raw mut Session_2)).NetResponseTime)
             * (60))
-            / (1000)) as u64);
+            / (1000)) as u32);
     }
-    unsafe fn Set_Timing(&mut self, _a0: u64, _a1: u64, _a2: u64) {}
+    unsafe fn Set_Timing(&mut self, _a0: u32, _a1: u32, _a2: u32) {}
     unsafe fn Configure_Debug(
         &mut self,
         _a0: i32,

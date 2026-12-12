@@ -269,7 +269,7 @@ impl Event {
     /// `EventClass(EventType, void *, unsigned long)` (`EVENT.CPP:471`).
     pub fn new_variable(type_: u8, ptr: *mut c_void, size: u64) -> Self {
         let e = Self::alloc();
-        unsafe { generated::EventClass::construct_13(e.raw, type_, ptr, size) };
+        unsafe { generated::EventClass::construct_13(e.raw, type_, ptr, size as u32) };
         e
     }
 
@@ -379,7 +379,7 @@ impl Event {
         unsafe {
             (
                 (*self.raw).Data.Variable.Pointer,
-                (*self.raw).Data.Variable.Size,
+                (*self.raw).Data.Variable.Size.into(),
             )
         }
     }

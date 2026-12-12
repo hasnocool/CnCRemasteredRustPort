@@ -18,6 +18,9 @@ What cpp2rust leaves for this post-pass:
 3. **The derived-to-base call sites.** ``Set_Logic_Page`` takes a
    ``GraphicViewPortClass *``; the buffer pointers are cast to it.
 4. **Published members** for the crate wrapper and the differential harness.
+   The inline `AI`/`Draw_It` virtuals are emitted by cpp2rust itself:
+   prepare moves their bodies out-of-line into `gscreen.cpp`
+   (`tools/inline_virtuals.py`), so this patch only publishes them.
 
 Usage: patch_gscreen_output.py IN.rs OUT.rs
 """
@@ -57,16 +60,6 @@ impl GScreenClass {
         (*this).IsToRedraw = (true as u32);
     }
 
-    /// `GSCREEN.H`'s inline empty body; the stub seam records the dispatch.
-    /// cpp2rust drops this inline virtual because the class is polymorphic.
-    pub unsafe fn AI(&mut self, key: *mut i32, _x: i32, _y: i32) {
-        cnc_gscreen_rec_ai((*key) as i32);
-    }
-
-    /// `GSCREEN.H`'s inline empty body, recorded the same way.
-    pub unsafe fn Draw_It(&mut self, forced: bool) {
-        cnc_gscreen_rec_draw_it(forced as i32);
-    }
 }
 
 pub unsafe fn cnc_gscreen_flags(this: *const GScreenClass) -> i32 {
@@ -134,6 +127,10 @@ def assert_shape(text: str) -> None:
         (r"Shadow_Blit_\d+\(", "Blit_Display does not blit"),
         (r"BStart_\d+\(", "the render bracket is missing"),
         (r"BEnd_\d+\(", "the render bracket is missing"),
+        (r"unsafe fn AI\(&mut self, key: \*mut i32",
+         "the emitted AI body is missing"),
+        (r"unsafe fn Draw_It\(&mut self, forced: bool\)",
+         "the emitted Draw_It body is missing"),
         (r"Session_\d+_get_mut\(\)", "the session messages are not read"),
     )
     for pattern, why in required:
@@ -156,7 +153,7 @@ def assert_shape(text: str) -> None:
 
 def flatten_buffer(text: str) -> str:
     pattern = re.compile(
-        r"pub struct GraphicBufferClass \{\n(?:    pub [^\n]*\n)*\}")
+        r"pub struct GraphicBufferClass \{\n(?:    pub [^\n]*\n|\n)*\}")
     matches = pattern.findall(text)
     if len(matches) != 1:
         raise SystemExit(
@@ -238,6 +235,8 @@ PUBLISH = (
     ("unsafe fn Remove_A_Button(", "the Remove_A_Button body"),
     ("unsafe fn Render(&mut self)", "the Render body"),
     ("unsafe fn Blit_Display(", "the Blit_Display body"),
+    ("unsafe fn AI(&mut self, key: *mut i32", "the AI body"),
+    ("unsafe fn Draw_It(&mut self, forced: bool)", "the Draw_It body"),
 )
 
 

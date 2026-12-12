@@ -70,6 +70,10 @@ impl From<u64> for VaArg {
     fn from(value: u64) -> Self { VaArg::UInt(value) }
 }
 
+impl From<u32> for VaArg {
+    fn from(value: u32) -> Self { VaArg::UInt(value as u64) }
+}
+
 impl From<*mut c_char> for VaArg {
     fn from(value: *mut c_char) -> Self { VaArg::Str(value as *const c_char) }
 }
@@ -221,6 +225,14 @@ def restore_default_ctor(text: str) -> str:
     return text
 
 
+def cast_avg_response_time(text: str) -> str:
+    old = "return (unsafe { crate::cnc_ipxmgr_queue_avg_response_time((*this).ScriptSlot) });"
+    new = "return (unsafe { crate::cnc_ipxmgr_queue_avg_response_time((*this).ScriptSlot) } as u32);"
+    if text.count(old) != 1:
+        raise SystemExit("patch_ipxmgr_output: Avg_Response_Time cast anchor missing")
+    return text.replace(old, new, 1)
+
+
 def main() -> int:
     if len(sys.argv) != 3:
         print("usage: patch_ipxmgr_output.py IN.rs OUT.rs", file=sys.stderr)
@@ -230,6 +242,7 @@ def main() -> int:
     text = route_externs(text)
     text = route_winsock(text)
     text = restore_default_ctor(text)
+    text = cast_avg_response_time(text)
     init_anchor = "pub unsafe fn Init(this: *mut Self) -> i32 {"
     if init_anchor not in text:
         raise SystemExit("patch_ipxmgr_output: Init anchor missing")

@@ -477,7 +477,7 @@ unsafe impl<T> Sync for bmp8_recorder_inited_1_SyncCell<T> {}
 unsafe impl<T> Send for bmp8_recorder_inited_1_SyncCell<T> {}
 
 unsafe fn __static_init_bmp8_recorder_inited_1() -> bmp8_recorder_inited_1_SyncCell<i32> {
-    bmp8_recorder_inited_1_SyncCell(unsafe {  0 
+    bmp8_recorder_inited_1_SyncCell(unsafe {  0
     })
 }
 

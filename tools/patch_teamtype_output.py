@@ -54,7 +54,7 @@ def main():
     del_old = """                        {
                             let mut __p = team;
                             if !__p.is_null() {
-                                
+
                                 ::std::mem::drop(Box::from_raw(__p))
                             }
                         };"""
@@ -155,7 +155,7 @@ pub unsafe fn cnc_team_delete(p: *mut TeamClass) {
 pub unsafe fn CNC_TriggerType_ID_9(p: *const TriggerTypeClass) -> i32 {
     TriggerTypeHeap::ID(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut TriggerTypes_20)), p)
 }
-pub unsafe fn As_TriggerType_25(a: i64) -> *mut TriggerTypeClass {
+pub unsafe fn As_TriggerType_25(a: i32) -> *mut TriggerTypeClass {
     if !Is_Target_TriggerType_8(a) { return std::ptr::null_mut(); }
     TriggerTypeHeap::Ptr(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut TriggerTypes_20)), Target_Value_5(a) as i32)
 }

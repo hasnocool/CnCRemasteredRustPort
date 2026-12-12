@@ -24,7 +24,7 @@ impl Default for RGBClass {
         unsafe {
             {
                 let mut __v: RGBClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -55,7 +55,7 @@ impl Default for PaletteClass {
         unsafe {
             {
                 let mut __v: PaletteClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -143,7 +143,7 @@ unsafe impl<T> Sync for antmission_5_SyncCell<T> {}
 unsafe impl<T> Send for antmission_5_SyncCell<T> {}
 
 unsafe fn __static_init_antmission_5() -> antmission_5_SyncCell<[*const c_char; 5]> {
-    antmission_5_SyncCell(unsafe { 
+    antmission_5_SyncCell(unsafe {
         [
             std::ptr::null(),
             c"SCA01EA.INI".as_ptr(),
@@ -151,7 +151,7 @@ unsafe fn __static_init_antmission_5() -> antmission_5_SyncCell<[*const c_char; 
             c"SCA03EA.INI".as_ptr(),
             c"SCA04EA.INI".as_ptr(),
         ]
-    
+
     })
 }
 
@@ -190,7 +190,7 @@ unsafe impl<T> Sync for MapCoords_6_SyncCell<T> {}
 unsafe impl<T> Send for MapCoords_6_SyncCell<T> {}
 
 unsafe fn __static_init_MapCoords_6() -> MapCoords_6_SyncCell<[[[point; 3]; 14]; 2]> {
-    MapCoords_6_SyncCell(unsafe { 
+    MapCoords_6_SyncCell(unsafe {
         [
             [
                 [
@@ -466,7 +466,7 @@ unsafe fn __static_init_MapCoords_6() -> MapCoords_6_SyncCell<[[[point; 3]; 14];
                 ],
             ],
         ]
-    
+
     })
 }
 
@@ -568,10 +568,10 @@ pub unsafe fn Cycle_Call_Back_Delay_12(mut time: i32, pal: *mut PaletteClass) {
                         (ColorType_WHITE as u32),
                     )
                 }));
-                
+
                     (*(unsafe { PaletteClass::operator_index_2(&raw mut (*pal), 254_u32,) })) =
                         *_rgb
-                
+
             });
             (unsafe {
                 RGBClass::Adjust(
@@ -599,7 +599,7 @@ unsafe impl<T> Sync for _ftimer_13_SyncCell<T> {}
 unsafe impl<T> Send for _ftimer_13_SyncCell<T> {}
 
 unsafe fn __static_init__ftimer_13() -> _ftimer_13_SyncCell<CDTimerClass_SystemTimerClass_> {
-    _ftimer_13_SyncCell(unsafe { 
+    _ftimer_13_SyncCell(unsafe {
         {
             let mut __static = {
                 let mut __v: CDTimerClass_SystemTimerClass_ =
@@ -609,7 +609,7 @@ unsafe fn __static_init__ftimer_13() -> _ftimer_13_SyncCell<CDTimerClass_SystemT
             };
             __static
         }
-    
+
     })
 }
 
@@ -642,7 +642,7 @@ unsafe impl<T> Sync for _up_14_SyncCell<T> {}
 unsafe impl<T> Send for _up_14_SyncCell<T> {}
 
 unsafe fn __static_init__up_14() -> _up_14_SyncCell<bool> {
-    _up_14_SyncCell(unsafe {  false 
+    _up_14_SyncCell(unsafe {  false
     })
 }
 
@@ -675,7 +675,7 @@ unsafe impl<T> Sync for val_15_SyncCell<T> {}
 unsafe impl<T> Send for val_15_SyncCell<T> {}
 
 unsafe fn __static_init_val_15() -> val_15_SyncCell<i32> {
-    val_15_SyncCell(unsafe {  255 
+    val_15_SyncCell(unsafe {  255
     })
 }
 

@@ -15,10 +15,11 @@
 #                               construct/`Host_To_Net` spellings
 set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
+export REPO_ROOT="$root"
 cd "$root"
 export PATH="$HOME/.cargo/bin:$PATH"
 
-cpp2rust="${CPP2RUST:-/tmp/opencode/cpp2rust/build/cpp2rust/cpp2rust}"
+cpp2rust="${CPP2RUST:-$root/tools/run_cpp2rust.sh}"
 [[ -x "$cpp2rust" ]] || { echo "cpp2rust not found (set CPP2RUST=...)" >&2; exit 1; }
 
 cd cpp/extracted/field
@@ -29,7 +30,7 @@ json.dump(
     [{"directory": os.getcwd(), "file": "field.cpp",
       "arguments": ["clang", "-x", "c++", "-std=gnu++14", "-fms-extensions", "-w",
                     "-DTRUE_FALSE_DEFINED", "-I.",
-                    "-isystem", "/home/hyperion/Projects/CnCRemasteredRustMigration/cpp/win32shim",
+                    "-isystem", os.path.join(os.environ["REPO_ROOT"], "cpp", "win32shim"),
                     "-c", "field.cpp", "-o", "field.o"]}],
     open("compile_commands.json", "w"), indent=1,
 )

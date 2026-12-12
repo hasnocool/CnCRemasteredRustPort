@@ -1,16 +1,21 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 /* $Header:   F:\projects\c&c\vcs\code\house.h_v   2.21   16 Oct 1995 16:46:14   JOE_BOSTIC  $ */
@@ -217,12 +222,12 @@ class HouseClass {
 		**	accumulated over time, the "New" element contains the under-construction
 		**	version.
 		*/
-		unsigned long BScan;
-		unsigned long ActiveBScan;
-		unsigned long NewBScan;
-		unsigned long NewActiveBScan;
+		cnc_ulong BScan;
+		cnc_ulong ActiveBScan;
+		cnc_ulong NewBScan;
+		cnc_ulong NewActiveBScan;
 #ifdef USE_RA_AI
-		unsigned long OldBScan;
+		cnc_ulong OldBScan;
 #endif
 
 		/*
@@ -231,26 +236,26 @@ class HouseClass {
 		**	the scan bits are being constructed, they are built into the "New" element
 		**	and then duplicated into the regular element at the end of every logic cycle.
 		*/
-		unsigned long UScan;
-		unsigned long ActiveUScan;
-		unsigned long NewUScan;
-		unsigned long NewActiveUScan;
+		cnc_ulong UScan;
+		cnc_ulong ActiveUScan;
+		cnc_ulong NewUScan;
+		cnc_ulong NewActiveUScan;
 
 		/*
 		**	Infantry type existence bits. Similar to unit and building bits.
 		*/
-		unsigned long IScan;
-		unsigned long ActiveIScan;
-		unsigned long NewIScan;
-		unsigned long NewActiveIScan;
+		cnc_ulong IScan;
+		cnc_ulong ActiveIScan;
+		cnc_ulong NewIScan;
+		cnc_ulong NewActiveIScan;
 
 		/*
 		**	Aircraft type existence bits. Similar to unit and building buts.
 		*/
-		unsigned long AScan;
-		unsigned long ActiveAScan;
-		unsigned long NewAScan;
-		unsigned long NewActiveAScan;
+		cnc_ulong AScan;
+		cnc_ulong ActiveAScan;
+		cnc_ulong NewAScan;
+		cnc_ulong NewActiveAScan;
 
 		/*
 		**	Record of gains and losses for this house during the course of the
@@ -284,10 +289,10 @@ class HouseClass {
 		/*
 		**	This is the running total of the number of credits this house has accumulated.
 		*/
-		long Tiberium;
-		long Credits;
-		long InitialCredits;
-		long Capacity;
+		cnc_long Tiberium;
+		cnc_long Credits;
+		cnc_long InitialCredits;
+		cnc_long Capacity;
 
 		/*
 		** Did this house lose via resignation?
@@ -404,7 +409,7 @@ class HouseClass {
 		** Start location (waypoint index) passed in from GlyphX
 		*/
 		int StartLocationOverride;
-				
+
 		/*---------------------------------------------------------------------
 		**	Constructors, Destructors, and overloaded operators.
 		*/
@@ -456,12 +461,12 @@ class HouseClass {
 		TechnoTypeClass const *  Suggest_New_Object(RTTIType objectype) const;
 		bool  Does_Enemy_Building_Exist(StructType) const;
 		void  Harvested(unsigned tiberium);
-		long  Available_Money(void) const;
+		cnc_long  Available_Money(void) const;
 		void  Spend_Money(unsigned money);
 		void  Refund_Money(unsigned money);
 		void  Attacked(BuildingClass* source);
 #ifndef USE_RA_AI
-		void  Adjust_Power(int adjust) {Power += adjust;};  // Replaced by function from RA. ST - 7/17/2019 11:51AM		
+		void  Adjust_Power(int adjust) {Power += adjust;};  // Replaced by function from RA. ST - 7/17/2019 11:51AM
 		void  Adjust_Drain(int adjust) {Drain += adjust;};  // Replaced by function from RA. ST - 7/17/2019 11:51AM
 #endif
 		int  Adjust_Capacity(int adjust, bool inanger=false);
@@ -675,7 +680,7 @@ class HouseClass {
 		TCountDownTimerClass ScreenShakeTime;
 
 	private:
-		void Silo_Redraw_Check(long oldtib, long oldcap);
+		void Silo_Redraw_Check(cnc_long oldtib, cnc_long oldcap);
 
 		/*
 		**	This is a bit field record of all the other houses that are allies with
@@ -724,10 +729,10 @@ class HouseClass {
 #ifdef USE_RA_AI
 
 		/***************************************************************************************
-		** 
+		**
 		** AI data imported from RA. ST - 7/17/2019 11:35AM
-		** 
-		** 
+		**
+		**
 		*/
 
 	public:

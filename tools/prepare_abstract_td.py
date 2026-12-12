@@ -28,11 +28,16 @@ Idempotent: every rewrite is guarded and the *post* state is asserted.
 
 Usage: prepare_abstract_td.py [DIR]
 """
+import json
 import re
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from class_hierarchy import scan_hierarchy
+from inline_virtuals import rewrite_inline_virtuals
 
 DEFAULT = Path(__file__).resolve().parent.parent / "cpp" / "extracted" / "abstract_td"
 
@@ -132,6 +137,32 @@ def route(root: Path) -> bool:
 
     return changed
 
+def apply_inline_virtuals(root: Path) -> bool:
+    """Move AbstractClass's inline virtual bodies into abstract.cpp."""
+    header = root / "abstract.h"
+    source = root / "abstract.cpp"
+    header_text, tu_text = header.read_text(), source.read_text()
+    new_header, new_tu, report = rewrite_inline_virtuals(header_text, tu_text)
+    if report["moved"]:
+        print("prepare_abstract_td: moved inline virtuals to abstract.cpp: %s"
+              % ", ".join(report["moved"]))
+    if new_header != header_text:
+        header.write_text(new_header)
+    if new_tu != tu_text:
+        source.write_text(new_tu)
+    return bool(report["moved"])
+
+
+def write_hierarchy(root: Path) -> None:
+    """Write hierarchy.json from the module headers for normalize."""
+    texts = {
+        "abstract.h": (root / "abstract.h").read_text(),
+        "abstractstub.h": (root / "abstractstub.h").read_text(),
+    }
+    manifest = scan_hierarchy(texts)
+    (root / "hierarchy.json").write_text(
+        json.dumps(manifest, indent=2) + "\n")
+
 
 def compile_one(root: Path, name: str) -> None:
     repo = Path(__file__).resolve().parent.parent
@@ -202,7 +233,8 @@ def assert_closure(root: Path) -> None:
             ("CNC_Abstract_Destruct(this);", source),
             ("uint32_t *this_ptr = (uint32_t*) this;", source),
             ("uint32_t vtable_ptr = *this_ptr;", source),
-            ("virtual COORDINATE Center_Coord(void) const", header),
+            ("virtual COORDINATE Center_Coord(void) const;", header),
+            ("COORDINATE AbstractClass::Center_Coord(void) const", source),
             ("void Set_Active(void)", header)):
         if member not in where:
             raise SystemExit("prepare_abstract_td: `%s` is missing" % member)
@@ -246,6 +278,8 @@ def main() -> int:
         return 1
 
     changed = route(root)
+    changed = apply_inline_virtuals(root) or changed
+    write_hierarchy(root)
     compile_one(root, "abstract.cpp")
     compile_one(root, "abstractstub.cpp")
     compile_probe(root)

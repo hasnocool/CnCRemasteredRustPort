@@ -1,16 +1,19 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 /* $Header: /CounterStrike/RADIO.CPP 1     3/03/97 10:25a Joe_bostic $ */
@@ -149,7 +152,7 @@ void RadioClass::Debug_Dump(MonoClass * mono) const
  *   05/22/1995 JLB : Recognized who is sending the message                                    *
  *   06/05/1996 JLB : Radio message history tracking.                                          *
  *=============================================================================================*/
-RadioMessageType RadioClass::Receive_Message(RadioClass * from, RadioMessageType message, long & param)
+RadioMessageType RadioClass::Receive_Message(RadioClass * from, RadioMessageType message, cnc_long & param)
 {
 	assert(IsActive);
 
@@ -211,7 +214,7 @@ RadioMessageType RadioClass::Receive_Message(RadioClass * from, RadioMessageType
  * HISTORY:                                                                                    *
  *   05/22/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
-RadioMessageType RadioClass::Transmit_Message(RadioMessageType message, long & param, RadioClass * to)
+RadioMessageType RadioClass::Transmit_Message(RadioMessageType message, cnc_long & param, RadioClass * to)
 {
 	assert(IsActive);
 

@@ -84,20 +84,20 @@ fn load_alloc_data_returns_file_contents() {
     let _ = std::fs::remove_file(&path);
 }
 
-// Host-layout CompHeaderType: Method@0, Size(i64)@8, Skip(i16)@16, data@24.
+// Pinned CompHeaderType (cnc_long=i32): Method@0, Size(i32)@4, Skip(i16)@8, data@12.
 fn make_uncomp_fixture(
     method: u8,
-    size: i64,
+    size: i32,
     skip: i16,
     skip_bytes: &[u8],
     payload: &[u8],
 ) -> Vec<u8> {
-    let mut buf = vec![0u8; 24 + skip_bytes.len() + payload.len()];
+    let mut buf = vec![0u8; 12 + skip_bytes.len() + payload.len()];
     buf[0] = method;
-    buf[8..16].copy_from_slice(&size.to_le_bytes());
-    buf[16..18].copy_from_slice(&skip.to_le_bytes());
-    buf[24..24 + skip_bytes.len()].copy_from_slice(skip_bytes);
-    buf[24 + skip_bytes.len()..].copy_from_slice(payload);
+    buf[4..8].copy_from_slice(&size.to_le_bytes());
+    buf[8..10].copy_from_slice(&skip.to_le_bytes());
+    buf[12..12 + skip_bytes.len()].copy_from_slice(skip_bytes);
+    buf[12 + skip_bytes.len()..].copy_from_slice(payload);
     buf
 }
 
@@ -189,24 +189,24 @@ fn uncompress_null_returns_zero() {
     );
 }
 
-// Load_Uncompress file fixture under the host CompHeaderType layout (both
-// sides compile the same stub header): [u16 total][8 hdr bytes with the
-// skip length at bytes 6..8][skip bytes][region: Size i64, Skip i16, pad,
-// data]. Total counts everything after the 2-byte size field.
+// Load_Uncompress file fixture under pinned CompHeaderType (both sides
+// compile the same stub header): [u16 total][8 hdr bytes: Size i32 low at
+// 4..6, skip length at 6..8 (zeroed by Load_Uncompress)][skip bytes]
+// [region: Skip i16, pad2, data]. Total counts everything after size field.
 fn make_load_uncompress_file() -> Vec<u8> {
     let mut file = Vec::new();
-    file.extend_from_slice(&35u16.to_le_bytes());
+    file.extend_from_slice(&23u16.to_le_bytes());
     let mut hdr = [0u8; 8];
     hdr[0] = 0; // NOCOMPRESS
+    hdr[4] = 5; // Size i32 at dest header +4 (bytes 6..8 zeroed by loader)
     hdr[6..8].copy_from_slice(&3u16.to_le_bytes()); // skip length at short[3]
     file.extend_from_slice(&hdr);
     file.extend_from_slice(b"XYZ");
-    file.extend_from_slice(&5i64.to_le_bytes()); // Size at region+8 in dest header view
-    file.extend_from_slice(&0i16.to_le_bytes());
-    file.extend_from_slice(&[0u8; 6]);
+    file.extend_from_slice(&0i16.to_le_bytes()); // Skip at dest header +8
+    file.extend_from_slice(&[0u8; 2]);
     file.extend_from_slice(b"HELLO");
-    file.extend_from_slice(&[0u8; 3]);
-    assert_eq!(file.len(), 37);
+    file.extend_from_slice(&[0u8; 3]); // pad: aligns dest header (offset 44) for i32 Size deref
+    assert_eq!(file.len(), 25);
     file
 }
 

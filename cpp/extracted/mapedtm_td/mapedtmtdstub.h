@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // Stub closure for TIBERIANDAWN/MAPEDTM.CPP (cnc_mapedtm_td): the
 // reached slice of the team-dialog machinery -- TeamTypeClass /
 // TeamTypes with scripted allocation failure, the ListClass team
@@ -269,7 +272,7 @@ extern KeyboardClass *Keyboard;
 
 class TickCountClass {
 	public:
-		long Time(void);
+		cnc_long Time(void);
 };
 extern TickCountClass TickCount;
 
@@ -408,7 +411,7 @@ void CNC_MAPEDTM_TD_Record_Reset(void);
 void CNC_MAPEDTM_TD_NewFails_Set(int value);
 void CNC_MAPEDTM_TD_Input_Set(int index, int keynum);
 void CNC_MAPEDTM_TD_Input_Clear(void);
-void CNC_MAPEDTM_TD_Tick_Set(long value);
+void CNC_MAPEDTM_TD_Tick_Set(cnc_long value);
 void CNC_MAPEDTM_TD_Mouse_Set(int x, int y);
 void CNC_MAPEDTM_TD_Win_Set(int w, int h);
 void CNC_MAPEDTM_TD_Team_Set(int idx, int field, long long value);

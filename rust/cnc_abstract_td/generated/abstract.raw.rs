@@ -6,6 +6,14 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub type RTTIType = u8;
 pub const RTTIType_RTTI_NONE: RTTIType = 0;
 pub const RTTIType_RTTI_INFANTRY: RTTIType = 1;
@@ -80,10 +88,10 @@ pub const DirType_DIR_W: DirType = 192;
 pub const DirType_DIR_NW: DirType = 224;
 pub const DirType_DIR_MAX: DirType = 254;
 pub unsafe fn Coord_X_0(mut coord: u32) -> i32 {
-    return ((((((coord) as i64) & (65535_i64)) as u16) as i16) as i32);
+    return (((((((coord) as i32) as i64) & (65535_i64)) as u16) as i16) as i32);
 }
 pub unsafe fn Coord_Y_1(mut coord: u32) -> i32 {
-    return (((((coord) as u64) >> (16)) as i16) as i32);
+    return (((((coord) as u32) >> (16)) as i16) as i32);
 }
 pub unsafe fn Cell_X_2(mut cell: i16) -> i32 {
     return (((cell as u32) & (63_u32)) as i32);
@@ -357,6 +365,37 @@ impl AbstractClass {
         (*this_ptr) = vtable_ptr;
     }
 }
+impl AbstractClass {
+    unsafe fn Owner(&self) -> HousesType {
+        return HousesType_HOUSE_NONE;
+    }
+}
+impl AbstractClass {
+    unsafe fn Center_Coord(&self) -> u32 {
+        return self.Coord;
+    }
+}
+impl AbstractClass {
+    unsafe fn Target_Coord(&self) -> u32 {
+        return self.Coord;
+    }
+}
+impl AbstractClass {
+    unsafe fn Can_Enter_Cell(&self, _a0: i16, _a1: FacingType) -> MoveType {
+        return MoveType_MOVE_OK;
+    }
+}
+impl AbstractClass {
+    unsafe fn AI(&mut self) {}
+}
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 impl BuildingTypeClass {
     pub unsafe fn Width(this: *const Self) -> i32 {
         return ((*std::cell::LazyCell::force_mut(&mut *&raw mut width_13))

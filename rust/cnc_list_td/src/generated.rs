@@ -254,7 +254,7 @@ impl Default for DynamicVectorClass_const_char_ptr_ {
             {
                 let mut __v: DynamicVectorClass_const_char_ptr_ =
                     std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -271,7 +271,7 @@ impl Default for LinkClass {
         unsafe {
             {
                 let mut __v: LinkClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -918,7 +918,7 @@ pub unsafe fn construct(
         (unsafe { ControlClass::construct(this as *mut ControlClass, id as u32, x, y, w, h, (((anon_1_LEFTPRESS as i32) | (anon_1_LEFTRELEASE as i32)) | (anon_1_KEYBOARD as i32)) as u32, (false as i32)) });
         (&raw mut (*this).TextFlags).write(0_u16);
         (&raw mut (*this).Tabs).write(std::ptr::null());
-        
+
         (&raw mut (*this).LineHeight).write(0_i32);
         (&raw mut (*this).LineCount).write(0_i32);
         (&raw mut (*this).IsScrollActive).write(0_u32);
@@ -1420,7 +1420,7 @@ unsafe impl<T> Sync for Record_25_SyncCell<T> {}
 unsafe impl<T> Send for Record_25_SyncCell<T> {}
 
 unsafe fn __static_init_Record_25() -> Record_25_SyncCell<CNC_List_Record> {
-    Record_25_SyncCell(unsafe {  <CNC_List_Record>::default() 
+    Record_25_SyncCell(unsafe {  <CNC_List_Record>::default()
     })
 }
 
@@ -1453,7 +1453,7 @@ unsafe impl<T> Sync for ThePage_26_SyncCell<T> {}
 unsafe impl<T> Send for ThePage_26_SyncCell<T> {}
 
 unsafe fn __static_init_ThePage_26() -> ThePage_26_SyncCell<GraphicViewPortClass> {
-    ThePage_26_SyncCell(unsafe {  <GraphicViewPortClass>::default() 
+    ThePage_26_SyncCell(unsafe {  <GraphicViewPortClass>::default()
     })
 }
 
@@ -1486,7 +1486,7 @@ unsafe impl<T> Sync for TheScheme_27_SyncCell<T> {}
 unsafe impl<T> Send for TheScheme_27_SyncCell<T> {}
 
 unsafe fn __static_init_TheScheme_27() -> TheScheme_27_SyncCell<RemapControlType> {
-    TheScheme_27_SyncCell(unsafe {  <RemapControlType>::default() 
+    TheScheme_27_SyncCell(unsafe {  <RemapControlType>::default()
     })
 }
 
@@ -1519,7 +1519,7 @@ unsafe impl<T> Sync for TheMouseY_28_SyncCell<T> {}
 unsafe impl<T> Send for TheMouseY_28_SyncCell<T> {}
 
 unsafe fn __static_init_TheMouseY_28() -> TheMouseY_28_SyncCell<i32> {
-    TheMouseY_28_SyncCell(unsafe {  0_i32 
+    TheMouseY_28_SyncCell(unsafe {  0_i32
     })
 }
 
@@ -1552,7 +1552,7 @@ unsafe impl<T> Sync for TheFrameWidth_29_SyncCell<T> {}
 unsafe impl<T> Send for TheFrameWidth_29_SyncCell<T> {}
 
 unsafe fn __static_init_TheFrameWidth_29() -> TheFrameWidth_29_SyncCell<u16> {
-    TheFrameWidth_29_SyncCell(unsafe {  12_u16 
+    TheFrameWidth_29_SyncCell(unsafe {  12_u16
     })
 }
 
@@ -1585,7 +1585,7 @@ unsafe impl<T> Sync for TheFrameHeight_30_SyncCell<T> {}
 unsafe impl<T> Send for TheFrameHeight_30_SyncCell<T> {}
 
 unsafe fn __static_init_TheFrameHeight_30() -> TheFrameHeight_30_SyncCell<u16> {
-    TheFrameHeight_30_SyncCell(unsafe {  9_u16 
+    TheFrameHeight_30_SyncCell(unsafe {  9_u16
     })
 }
 
@@ -1618,7 +1618,7 @@ unsafe impl<T> Sync for TheTextStringBuf_31_SyncCell<T> {}
 unsafe impl<T> Send for TheTextStringBuf_31_SyncCell<T> {}
 
 unsafe fn __static_init_TheTextStringBuf_31() -> TheTextStringBuf_31_SyncCell<[c_char; 128]> {
-    TheTextStringBuf_31_SyncCell(unsafe {  [(0 as c_char); 128] 
+    TheTextStringBuf_31_SyncCell(unsafe {  [(0 as c_char); 128]
     })
 }
 
@@ -1651,7 +1651,7 @@ unsafe impl<T> Sync for FontHeight_4_SyncCell<T> {}
 unsafe impl<T> Send for FontHeight_4_SyncCell<T> {}
 
 unsafe fn __static_init_FontHeight_4() -> FontHeight_4_SyncCell<c_char> {
-    FontHeight_4_SyncCell(unsafe {  (10 as c_char) 
+    FontHeight_4_SyncCell(unsafe {  (10 as c_char)
     })
 }
 
@@ -1684,7 +1684,7 @@ unsafe impl<T> Sync for FontYSpacing_5_SyncCell<T> {}
 unsafe impl<T> Send for FontYSpacing_5_SyncCell<T> {}
 
 unsafe fn __static_init_FontYSpacing_5() -> FontYSpacing_5_SyncCell<i32> {
-    FontYSpacing_5_SyncCell(unsafe {  1 
+    FontYSpacing_5_SyncCell(unsafe {  1
     })
 }
 
@@ -1717,7 +1717,7 @@ unsafe impl<T> Sync for SeenBuff_3_SyncCell<T> {}
 unsafe impl<T> Send for SeenBuff_3_SyncCell<T> {}
 
 unsafe fn __static_init_SeenBuff_3() -> SeenBuff_3_SyncCell<GraphicViewPortClass> {
-    SeenBuff_3_SyncCell(unsafe {  <GraphicViewPortClass>::default() 
+    SeenBuff_3_SyncCell(unsafe {  <GraphicViewPortClass>::default()
     })
 }
 
@@ -1750,10 +1750,10 @@ unsafe impl<T> Sync for LogicPage_2_SyncCell<T> {}
 unsafe impl<T> Send for LogicPage_2_SyncCell<T> {}
 
 unsafe fn __static_init_LogicPage_2() -> LogicPage_2_SyncCell<*mut GraphicViewPortClass> {
-    LogicPage_2_SyncCell(unsafe { 
+    LogicPage_2_SyncCell(unsafe {
         (&raw mut (*ThePage_26_get_mut())
             as *mut GraphicViewPortClass)
-    
+
     })
 }
 
@@ -1786,7 +1786,7 @@ unsafe impl<T> Sync for ColorScheme_10_SyncCell<T> {}
 unsafe impl<T> Send for ColorScheme_10_SyncCell<T> {}
 
 unsafe fn __static_init_ColorScheme_10() -> ColorScheme_10_SyncCell<*mut RemapControlType> {
-    ColorScheme_10_SyncCell(unsafe {  std::ptr::null_mut() 
+    ColorScheme_10_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -1819,7 +1819,7 @@ unsafe impl<T> Sync for LastList_11_SyncCell<T> {}
 unsafe impl<T> Send for LastList_11_SyncCell<T> {}
 
 unsafe fn __static_init_LastList_11() -> LastList_11_SyncCell<*mut GadgetClass> {
-    LastList_11_SyncCell(unsafe {  std::ptr::null_mut() 
+    LastList_11_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -1852,7 +1852,7 @@ unsafe impl<T> Sync for Focused_12_SyncCell<T> {}
 unsafe impl<T> Send for Focused_12_SyncCell<T> {}
 
 unsafe fn __static_init_Focused_12() -> Focused_12_SyncCell<*mut GadgetClass> {
-    Focused_12_SyncCell(unsafe {  std::ptr::null_mut() 
+    Focused_12_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -1885,7 +1885,7 @@ unsafe impl<T> Sync for StuckOn_13_SyncCell<T> {}
 unsafe impl<T> Send for StuckOn_13_SyncCell<T> {}
 
 unsafe fn __static_init_StuckOn_13() -> StuckOn_13_SyncCell<*mut GadgetClass> {
-    StuckOn_13_SyncCell(unsafe {  std::ptr::null_mut() 
+    StuckOn_13_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 

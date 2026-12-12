@@ -30,16 +30,6 @@ def main():
     text = Path(src).read_text()
     for n in ["pub struct ObjectClass", "Main_Game_221", "KN_To_Facing_262", "Map_148", "CurrentObject_125"]:
         if n not in text: fail(f"missing marker {n}")
-    obj_fields = [ln for _, ln in field_lines(struct_body(text, "ObjectClass"))]
-    for derived in ["TechnoClass", "FootClass", "BuildingClass", "UnitClass", "InfantryClass", "AircraftClass", "AnimClass", "BulletClass"]:
-        marker = f"pub struct {derived} {{"
-        at = text.index(marker) + len(marker)
-        text = text[:at] + "\n    " + ",\n    ".join(obj_fields) + ",\n" + text[at:]
-    tech_fields = [ln for _, ln in field_lines(struct_body(text, "TechnoTypeClass"))]
-    for derived in ["UnitTypeClass", "BuildingTypeClass", "InfantryTypeClass", "AircraftTypeClass"]:
-        marker = f"pub struct {derived} {{"
-        at = text.index(marker) + len(marker)
-        text = text[:at] + "\n    " + ",\n    ".join(tech_fields) + ",\n" + text[at:]
     text, n1 = re.subn(r"(ObjectClass::\w+\()&raw mut \(\*(\w+)\)([,)])", r"\1&raw mut (*\2) as *mut ObjectClass\3", text)
     text, n2 = re.subn(r"(ObjectClass::\w+\()&raw const \(\*(\w+)\)([,)])", r"\1&raw const (*\2) as *const ObjectClass\3", text)
     for tn, en in [("UnitTypeClass", "UnitType"), ("BuildingTypeClass", "StructType"), ("InfantryTypeClass", "InfantryType"), ("AircraftTypeClass", "AircraftType")]:
@@ -196,7 +186,7 @@ cnc_lazy_zeroed!(Debug_Trap_Check_Heap_179, bool);
 cnc_lazy_zeroed!(DesiredFrameRate_203, i32);
 cnc_lazy_zeroed!(EndCountDown_208, i32);
 cnc_lazy_zeroed!(FrameTimer_212, CountDownTimerClass);
-cnc_lazy_zeroed!(Frame_187, u64);
+cnc_lazy_zeroed!(Frame_187, u32);
 cnc_lazy_zeroed!(GAddress_143, IPXAddressClass);
 cnc_lazy_zeroed!(GPacket_141, GPacketStruct);
 cnc_lazy_zeroed!(GPacketlen_142, i32);
@@ -232,8 +222,8 @@ cnc_lazy_zeroed!(PlayerLoses_173, bool);
 cnc_lazy_zeroed!(PlayerPtr_157, *mut HouseClass);
 cnc_lazy_zeroed!(PlayerRestarts_174, bool);
 cnc_lazy_zeroed!(PlayerWins_172, bool);
-cnc_lazy_zeroed!(ProcessFrames_207, u64);
-cnc_lazy_zeroed!(ProcessTicks_206, u64);
+cnc_lazy_zeroed!(ProcessFrames_207, u32);
+cnc_lazy_zeroed!(ProcessTicks_206, u32);
 cnc_lazy_zeroed!(ProcessTimer_213, CountDownTimerClass);
 cnc_lazy_zeroed!(RecordFile_138, CCFileClass);
 cnc_lazy_zeroed!(RecordGame_192, bool);
@@ -250,18 +240,18 @@ cnc_lazy_zeroed!(SysMemPage_162, GraphicBufferClass);
 cnc_lazy_zeroed!(Theme_149, ThemeClass);
 cnc_lazy_zeroed!(TotalLocks_184, i32);
 cnc_lazy_zeroed!(TrapCheckHeap_205, bool);
-cnc_lazy_zeroed!(TrapCoord_134, u64);
-cnc_lazy_zeroed!(TrapFrame_204, u64);
+cnc_lazy_zeroed!(TrapCoord_134, u32);
+cnc_lazy_zeroed!(TrapFrame_204, u32);
 cnc_lazy_zeroed!(TrapObjType_133, RTTIType);
 cnc_lazy_zeroed!(TrapObject_132, TrapObjectStruct);
 cnc_lazy_zeroed!(TrapThis_135, *mut ObjectClass);
 cnc_lazy_zeroed!(Units_127, UnitHeap);
-cnc_lazy_zeroed!(Views_167, [u64; 4]);
+cnc_lazy_zeroed!(Views_167, [u32; 4]);
 cnc_lazy_zeroed!(VisiblePage_163, GraphicBufferClass);
 cnc_lazy_zeroed!(WWMouse_154, *mut WWMouseClass);
 cnc_lazy_zeroed!(WindowList_166, [[i32; 4]; 9]);
 cnc_lazy_zeroed!(_ShapeBuffer_164, *mut u8);
-cnc_lazy_zeroed!(_ShapeBufferSize_165, u64);
+cnc_lazy_zeroed!(_ShapeBufferSize_165, u32);
 pub static mut AllowVoice_175: std::cell::LazyCell<bool> = std::cell::LazyCell::new(|| true);
 pub static mut GameActive_170: std::cell::LazyCell<bool> = std::cell::LazyCell::new(|| true);
 pub static mut GameInFocus_171: std::cell::LazyCell<bool> = std::cell::LazyCell::new(|| true);
@@ -319,7 +309,7 @@ pub unsafe fn cnc_strcat(dst: *mut c_char, src: *const c_char) -> *mut c_char {
     dst
 }
 pub unsafe fn Get_Shape_Header_Data_298(ptr: *mut c_void) -> *mut c_void { ptr }
-pub unsafe fn As_Object_329(target: i64) -> *mut ObjectClass {
+pub unsafe fn As_Object_329(target: i32) -> *mut ObjectClass {
     let cur = std::cell::LazyCell::force_mut(&mut *&raw mut CurrentObject_125);
     for i in 0..(*cur).N {
         let o = (*cur).P[i as usize];
@@ -380,7 +370,7 @@ pub unsafe fn GlyphX_Debug_Print_287(_txt: *const c_char) { CNC_Rec_GlyphDebug_P
 pub unsafe fn Get_Build_Frame_Width_294(_shapefile: *const c_void) -> i32 { 0 }
 pub unsafe fn Get_Build_Frame_Height_295(_shapefile: *const c_void) -> i32 { 0 }
 pub unsafe fn Get_Build_Frame_Count_296(_shapefile: *const c_void) -> i32 { 0 }
-pub unsafe fn Build_Frame_297(_shapefile: *const c_void, _shapenum: i32, _buffer: *mut c_void) -> u64 { 0 }
+pub unsafe fn Build_Frame_297(_shapefile: *const c_void, _shapenum: i32, _buffer: *mut c_void) -> u32 { 0 }
 pub unsafe fn Get_Last_Frame_Length_300() -> i32 { 0 }
 pub type VaArg = CrtArg;
 pub unsafe fn Mono_Printf_301(_fmt: *const c_char, _args: Box<[VaArg]>) -> i32 { 0 }
@@ -392,10 +382,10 @@ pub unsafe fn Buffer_Frame_To_Page_311(_x: i32, _y: i32, _width: i32, _height: i
 pub unsafe fn Buffer_Frame_To_Page_312(_x: i32, _y: i32, _width: i32, _height: i32, _buffer: *mut c_char, _window: *mut GraphicViewPortClass, _flags: i32, _fadingdata: *const c_void, _scale: i32, _predoffset: i32) {}
 pub unsafe fn Buffer_Frame_To_Page_313(_x: i32, _y: i32, _width: i32, _height: i32, _buffer: *mut c_char, _window: *mut GraphicViewPortClass, _flags: i32, _predoffset: i32) {}
 pub unsafe fn Buffer_Frame_To_Page_314(_x: i32, _y: i32, _width: i32, _height: i32, _buffer: *mut c_char, _window: *mut GraphicViewPortClass, _flags: i32, _ghostdata: *const c_void, _predoffset: i32) {}
-pub unsafe fn GetVolumeInformation_321(_root: *const c_char, _volume_name: *mut c_char, _size: u64, _serial: *mut u64, _max_len: *mut u64, _flags: *mut u64, _fs_name: *mut c_char, _fs_size: u64) -> i32 { 0 }
-pub unsafe fn CreateFile_322(_name: *const c_char, _access: u64, _share: u64, _sec: *mut c_void, _disp: u64, _attr: u64, _tmpl: *mut c_void) -> *mut c_void { (-1_isize) as *mut c_void }
+pub unsafe fn GetVolumeInformation_321(_root: *const c_char, _volume_name: *mut c_char, _size: u32, _serial: *mut u32, _max_len: *mut u32, _flags: *mut u32, _fs_name: *mut c_char, _fs_size: u32) -> i32 { 0 }
+pub unsafe fn CreateFile_322(_name: *const c_char, _access: u32, _share: u32, _sec: *mut c_void, _disp: u32, _attr: u32, _tmpl: *mut c_void) -> *mut c_void { (-1_isize) as *mut c_void }
 pub unsafe fn CloseHandle_323(_h: *mut c_void) -> i32 { 1 }
-pub unsafe fn GetLastError_324() -> u64 { 0 }
+pub unsafe fn GetLastError_324() -> u32 { 0 }
 '''
 
 if __name__ == "__main__":

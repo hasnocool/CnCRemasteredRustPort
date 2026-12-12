@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
@@ -94,8 +97,8 @@ class RadioClass : public MissionClass {
 		TechnoClass * Contact_With_Whom(void) const {return (TechnoClass*)Radio;};
 
 		// Inherited from base class(es).
-		virtual RadioMessageType Receive_Message(RadioClass * from, RadioMessageType message, long & param);
-		virtual RadioMessageType Transmit_Message(RadioMessageType message, long & param=LParam, RadioClass * to=NULL);
+		virtual RadioMessageType Receive_Message(RadioClass * from, RadioMessageType message, cnc_long & param);
+		virtual RadioMessageType Transmit_Message(RadioMessageType message, cnc_long & param=LParam, RadioClass * to=NULL);
 		virtual RadioMessageType Transmit_Message(RadioMessageType message, RadioClass * to);
 		#ifdef CHEAT_KEYS
 		virtual void Debug_Dump(MonoClass *mono) const;

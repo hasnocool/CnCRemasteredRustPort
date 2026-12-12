@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // Stub closure for REDALERT/TEVENT.CPP (cnc_tevent): the reached
 // slice of the object model -- HouseClass/TeamClass/TeamTypeClass
 // recorders over scripted tables, ScenarioClass globals, the
@@ -136,11 +139,11 @@ class ObjectClass {
 class HouseClass {
 	public:
 		int Money;
-		unsigned long BScan;
-		unsigned long ActiveBScan;
-		unsigned long ActiveUScan;
-		unsigned long ActiveIScan;
-		unsigned long ActiveVScan;
+		cnc_ulong BScan;
+		cnc_ulong ActiveBScan;
+		cnc_ulong ActiveUScan;
+		cnc_ulong ActiveIScan;
+		cnc_ulong ActiveVScan;
 		bool IsCivEvacuated;
 		bool IsThieved;
 		bool IsDiscovered;
@@ -148,8 +151,8 @@ class HouseClass {
 		UnitType JustBuiltUnit;
 		InfantryType JustBuiltInfantry;
 		AircraftType JustBuiltAircraft;
-		unsigned long BuildingsLost;
-		unsigned long UnitsLost;
+		cnc_ulong BuildingsLost;
+		cnc_ulong UnitsLost;
 		double PowerFractionValue;
 		HouseClass(void)
 			: Money(0), BScan(0), ActiveBScan(0), ActiveUScan(0), ActiveIScan(0),

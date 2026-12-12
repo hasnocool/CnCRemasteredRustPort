@@ -54,7 +54,7 @@ impl Default for GadgetClass {
         unsafe {
             {
                 let mut __v: GadgetClass = std::mem::zeroed();
-                
+
                 __v
             }
         }

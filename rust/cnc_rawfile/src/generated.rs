@@ -1,4 +1,8 @@
 use std::ffi::{c_char, c_void};
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
@@ -11,7 +15,7 @@ unsafe impl<T> Sync for cnc_errno_slot_0_SyncCell<T> {}
 unsafe impl<T> Send for cnc_errno_slot_0_SyncCell<T> {}
 
 unsafe fn __static_init_cnc_errno_slot_0() -> cnc_errno_slot_0_SyncCell<i32> {
-    cnc_errno_slot_0_SyncCell(unsafe {  0_i32 
+    cnc_errno_slot_0_SyncCell(unsafe {  0_i32
     })
 }
 
@@ -44,7 +48,7 @@ unsafe impl<T> Sync for Hard_Error_Occured_1_SyncCell<T> {}
 unsafe impl<T> Send for Hard_Error_Occured_1_SyncCell<T> {}
 
 unsafe fn __static_init_Hard_Error_Occured_1() -> Hard_Error_Occured_1_SyncCell<i16> {
-    Hard_Error_Occured_1_SyncCell(unsafe {  0_i16 
+    Hard_Error_Occured_1_SyncCell(unsafe {  0_i16
     })
 }
 
@@ -134,11 +138,15 @@ pub unsafe fn filelength_7(mut handle: *mut c_void) -> i32 {
         return (-1_i32);
     }
     end = ((cnc_ftell(handle) as i64) as i32);
-    cnc_fseek(handle, (here as i64) as i64, 0 /* SEEK_SET */);
+    cnc_fseek(
+        handle,
+        ((here as i32) as i64) as i64,
+        0 /* SEEK_SET */,
+    );
     return (end);
 }
 pub unsafe fn lseek_8(mut handle: *mut c_void, mut pos: i32, mut dir: i32) -> i32 {
-    if ((cnc_fseek(handle, (pos as i64) as i64, dir)) != (0)) {
+    if ((cnc_fseek(handle, ((pos as i32) as i64) as i64, dir)) != (0)) {
         return (-1_i32);
     }
     return ((cnc_ftell(handle) as i64) as i32);

@@ -1,16 +1,19 @@
+#include <stdint.h>
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 /* $Header:   F:\projects\c&c0\vcs\code\inicode.cpv   4.38   03 Jul 1996 05:14:04   JOE_BOSTIC  $ */
@@ -149,7 +152,7 @@ bool Read_Scenario_INI_Write_INB( char *root, bool fresh)
 	len = strlen(buffer);
 	for (int i = 0; i < len; i++) {
 		val = (unsigned char)buffer[i];
-		Add_CRC(&ScenarioCRC, (unsigned long)val);
+		Add_CRC(&ScenarioCRC, (cnc_ulong)val);
 	}
 
 	sprintf(fname,"%s.INB",root);
@@ -157,7 +160,7 @@ bool Read_Scenario_INI_Write_INB( char *root, bool fresh)
 	file.Cache(16384);
 	file.Open(WRITE);
 
-	unsigned long crc = Ini_Binary_Version();
+	cnc_ulong crc = Ini_Binary_Version();
 
 	file.Write( (char *)&crc, sizeof(crc) );
 

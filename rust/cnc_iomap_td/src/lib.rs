@@ -110,9 +110,11 @@ static mut CURSOR_BUF: [i16; 256] = [0; 256];
 static mut TRIGGER_TABLE: [TriggerClass; 64] = [TriggerClass { TargetValue: 0 }; 64];
 static mut CELL_TRIGGER_TABLE: [*mut TriggerClass; 4096] = [std::ptr::null_mut(); 4096];
 
-pub unsafe fn As_Object(target: i64, _check_active: bool) -> *mut ObjectClass {
+pub unsafe fn As_Object(target: i32, _check_active: bool) -> *mut ObjectClass {
     AS_OBJECT_COUNT += 1;
-    AS_OBJECT_CHECKSUM = AS_OBJECT_CHECKSUM.wrapping_mul(31).wrapping_add(target);
+    AS_OBJECT_CHECKSUM = AS_OBJECT_CHECKSUM
+        .wrapping_mul(31)
+        .wrapping_add(target as i64);
     let mut idx = target % 64;
     if idx < 0 {
         idx += 64;
@@ -130,9 +132,11 @@ pub unsafe extern "C" fn cnc_iomap_td_trigger(index: i32) -> *mut TriggerClass {
 pub unsafe fn Reset_Theater_Shapes() {
     RESET_SHAPES_COUNT += 1;
 }
-pub unsafe fn As_Trigger(target: i64, _check_active: bool) -> *mut TriggerClass {
+pub unsafe fn As_Trigger(target: i32, _check_active: bool) -> *mut TriggerClass {
     AS_TRIGGER_COUNT += 1;
-    AS_TRIGGER_CHECKSUM = AS_TRIGGER_CHECKSUM.wrapping_mul(31).wrapping_add(target);
+    AS_TRIGGER_CHECKSUM = AS_TRIGGER_CHECKSUM
+        .wrapping_mul(31)
+        .wrapping_add(target as i64);
     let mut idx = target % 64;
     if idx < 0 {
         idx += 64;
@@ -146,11 +150,11 @@ pub unsafe fn Read_Object(
     _unused: bool,
 ) -> bool {
     READ_OBJECT_COUNT += 1;
-    FileClass::Read(file, obj, size as i64) == size as i64
+    FileClass::Read(file, obj, size) == size
 }
 pub unsafe fn Write_Object(obj: *const c_void, size: i32, file: *mut FileClass) -> bool {
     WRITE_OBJECT_COUNT += 1;
-    FileClass::Write(file, obj, size as i64) == size as i64
+    FileClass::Write(file, obj, size) == size
 }
 pub unsafe fn GlyphX_Debug_Print(_text: *const c_char) {}
 
@@ -164,7 +168,7 @@ impl FileClass {
         (*this).Pos = 0;
         (*this).Buffer[0] = 0;
     }
-    pub unsafe fn Read(this: *mut Self, dest: *mut c_void, size: i64) -> i64 {
+    pub unsafe fn Read(this: *mut Self, dest: *mut c_void, size: i32) -> i32 {
         let mut size = size;
         if size < 0 {
             size = 0;
@@ -184,7 +188,7 @@ impl FileClass {
         (*this).Pos += n;
         n
     }
-    pub unsafe fn Write(this: *mut Self, source: *const c_void, size: i64) -> i64 {
+    pub unsafe fn Write(this: *mut Self, source: *const c_void, size: i32) -> i32 {
         let mut size = size;
         if size < 0 {
             size = 0;
@@ -205,7 +209,7 @@ impl FileClass {
         }
         size
     }
-    pub unsafe fn Seek(this: *mut Self, offset: i64, origin: i32) -> i64 {
+    pub unsafe fn Seek(this: *mut Self, offset: i32, origin: i32) -> i32 {
         // SEEK_SET=0, SEEK_CUR=1, SEEK_END=2 (stdio values).
         let base = if origin == 0 {
             0
@@ -231,12 +235,12 @@ impl ObjectClass {
         (*this).Id = 0;
     }
     pub unsafe fn As_Target(this: *const Self) -> i64 {
-        (*this).TargetValue
+        (*this).TargetValue as i64
     }
 }
 impl TriggerClass {
     pub unsafe fn As_Target(this: *const Self) -> i64 {
-        (*this).TargetValue
+        (*this).TargetValue as i64
     }
 }
 impl CellClass {
@@ -543,7 +547,7 @@ pub unsafe extern "C" fn cnc_iomap_td_new_object() -> *mut ObjectClass {
 pub unsafe extern "C" fn cnc_iomap_td_object_set(obj: *mut ObjectClass, field: i32, value: i64) {
     match field {
         0 => (*obj).IsActive = value != 0,
-        1 => (*obj).TargetValue = value,
+        1 => (*obj).TargetValue = value as i32,
         2 => (*obj).Id = value as i32,
         _ => {}
     }
@@ -552,7 +556,7 @@ pub unsafe extern "C" fn cnc_iomap_td_object_set(obj: *mut ObjectClass, field: i
 pub unsafe extern "C" fn cnc_iomap_td_object_get(obj: *mut ObjectClass, field: i32) -> i64 {
     match field {
         0 => (*obj).IsActive as i64,
-        1 => (*obj).TargetValue,
+        1 => (*obj).TargetValue as i64,
         2 => (*obj).Id as i64,
         _ => 0,
     }
@@ -595,7 +599,7 @@ pub unsafe extern "C" fn cnc_iomap_td_cell_snapshot(cell: i16, out: *mut i64, le
         } else if (ptr as usize) < 65536 {
             ptr as i64
         } else {
-            (*ptr).TargetValue
+            (*ptr).TargetValue as i64
         }
     };
     let trig_id = {
@@ -607,7 +611,7 @@ pub unsafe extern "C" fn cnc_iomap_td_cell_snapshot(cell: i16, out: *mut i64, le
         } else if (tp as usize) < 65536 {
             tp as i64
         } else {
-            (*tp).TargetValue
+            (*tp).TargetValue as i64
         }
     };
     let mut values = [0i64; 16];
@@ -643,7 +647,7 @@ pub unsafe extern "C" fn cnc_iomap_td_map_snapshot(out: *mut i64, len: i32) -> i
     } else if ((*d).PendingObjectPtr as usize) < 65536 {
         (*d).PendingObjectPtr as i64
     } else {
-        (*(*d).PendingObjectPtr).TargetValue
+        (*(*d).PendingObjectPtr).TargetValue as i64
     };
     values[2] = if (*d).CursorSize.is_null() { -1 } else { 1 };
     values[3] = (*d).CursorShapeSave[0] as i64;
@@ -673,7 +677,7 @@ pub unsafe extern "C" fn cnc_iomap_td_file_bytes(
     out: *mut u8,
     len: i32,
 ) -> i32 {
-    let n = if (len as i64) < (*file).Length {
+    let n = if len < (*file).Length {
         len
     } else {
         (*file).Length as i32
@@ -692,7 +696,7 @@ pub unsafe extern "C" fn cnc_iomap_td_file_load(file: *mut FileClass, data: *con
     if n > 0 {
         std::ptr::copy_nonoverlapping(data, (*file).Buffer.as_mut_ptr(), n as usize);
     }
-    (*file).Length = n as i64;
+    (*file).Length = n;
     (*file).Pos = 0;
 }
 #[no_mangle]
@@ -747,12 +751,12 @@ pub unsafe extern "C" fn cnc_iomap_td_new_trigger() -> *mut TriggerClass {
 
 #[no_mangle]
 pub unsafe extern "C" fn cnc_iomap_td_trigger_set(trig: *mut TriggerClass, value: i64) {
-    (*trig).TargetValue = value;
+    (*trig).TargetValue = value as i32;
 }
 
 #[no_mangle]
 pub unsafe extern "C" fn cnc_iomap_td_trigger_get(trig: *mut TriggerClass) -> i64 {
-    (*trig).TargetValue
+    (*trig).TargetValue as i64
 }
 
 #[no_mangle]

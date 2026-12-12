@@ -97,9 +97,11 @@ static mut OBJECT_TABLE: [ObjectClass; 64] = [ObjectClass {
 }; 64];
 static mut CURSOR_BUF: [i16; 256] = [0; 256];
 
-pub unsafe fn As_Object(target: i64, _check_active: bool) -> *mut ObjectClass {
+pub unsafe fn As_Object(target: i32, _check_active: bool) -> *mut ObjectClass {
     AS_OBJECT_COUNT += 1;
-    AS_OBJECT_CHECKSUM = AS_OBJECT_CHECKSUM.wrapping_mul(31).wrapping_add(target);
+    AS_OBJECT_CHECKSUM = AS_OBJECT_CHECKSUM
+        .wrapping_mul(31)
+        .wrapping_add(target as i64);
     let mut idx = target % 64;
     if idx < 0 {
         idx += 64;
@@ -168,7 +170,7 @@ impl ObjectClass {
         (*this).Id = 0;
     }
     pub unsafe fn As_Target(this: *const Self) -> i64 {
-        (*this).TargetValue
+        (*this).TargetValue as i64
     }
 }
 impl CellClass {
@@ -413,7 +415,7 @@ pub unsafe extern "C" fn cnc_iomap_set_map_field(field: i32, value: i64) {
         1 => (*m).MapCellY = value as i32,
         2 => (*m).MapCellWidth = value as i32,
         3 => (*m).MapCellHeight = value as i32,
-        4 => (*m).TotalValue = value,
+        4 => (*m).TotalValue = value as i32,
         5 => (*m).XSize = value as i32,
         6 => (*m).YSize = value as i32,
         7 => (*m).Size = value as i32,
@@ -464,7 +466,7 @@ pub unsafe extern "C" fn cnc_iomap_new_object() -> *mut ObjectClass {
 pub unsafe extern "C" fn cnc_iomap_object_set(obj: *mut ObjectClass, field: i32, value: i64) {
     match field {
         0 => (*obj).IsActive = value != 0,
-        1 => (*obj).TargetValue = value,
+        1 => (*obj).TargetValue = value as i32,
         2 => (*obj).Id = value as i32,
         _ => {}
     }
@@ -473,7 +475,7 @@ pub unsafe extern "C" fn cnc_iomap_object_set(obj: *mut ObjectClass, field: i32,
 pub unsafe extern "C" fn cnc_iomap_object_get(obj: *mut ObjectClass, field: i32) -> i64 {
     match field {
         0 => (*obj).IsActive as i64,
-        1 => (*obj).TargetValue,
+        1 => (*obj).TargetValue as i64,
         2 => (*obj).Id as i64,
         _ => 0,
     }
@@ -508,7 +510,7 @@ pub unsafe extern "C" fn cnc_iomap_cell_snapshot(cell: i16, out: *mut i64, len: 
         } else if (ptr as usize) < 65536 {
             ptr as i64
         } else {
-            (*ptr).TargetValue
+            (*ptr).TargetValue as i64
         }
     };
     let mut values = [0i64; 16];
@@ -537,7 +539,7 @@ pub unsafe extern "C" fn cnc_iomap_map_snapshot(out: *mut i64, len: i32) -> i32 
     values[1] = (*m).MapCellY as i64;
     values[2] = (*m).MapCellWidth as i64;
     values[3] = (*m).MapCellHeight as i64;
-    values[4] = (*m).TotalValue;
+    values[4] = (*m).TotalValue as i64;
     values[5] = (*m).XSize as i64;
     values[6] = (*m).YSize as i64;
     values[7] = (*m).Size as i64;
@@ -546,7 +548,7 @@ pub unsafe extern "C" fn cnc_iomap_map_snapshot(out: *mut i64, len: i32) -> i32 
     } else if ((*d).PendingObjectPtr as usize) < 65536 {
         (*d).PendingObjectPtr as i64
     } else {
-        (*(*d).PendingObjectPtr).TargetValue
+        (*(*d).PendingObjectPtr).TargetValue as i64
     };
     values[9] = if (*d).CursorSize.is_null() { -1 } else { 1 };
     values[10] = (*d).CursorShapeSave[0] as i64;

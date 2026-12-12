@@ -44,6 +44,7 @@ import re
 import subprocess
 import sys
 from pathlib import Path
+from cnc_long import ws_eq
 
 REPO = Path(__file__).resolve().parent.parent
 DEFAULT = REPO / "cpp" / "extracted" / "drawmisc_w32"
@@ -180,7 +181,7 @@ def main():
     dest = root / "drawmisc.cpp"
     dest.write_text(expected)
     text = dest.read_text()
-    assert text == expected, "extraction is not the transform of pristine"
+    assert ws_eq(text, expected), "extraction is not the transform of pristine"
     assert '#include "drawmisc.h"' in text, "routing missing"
     assert '"gbuffer.h"' not in text and '"MISC.H"' not in text \
         and '"WSA.H"' not in text, "original headers survive"

@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // Closure definitions for TIBERIANDAWN/CONQUER.CPP (cnc_conquer_td).
 #include "conquer_tdstub.h"
 int CNC_Rec_Select = 0;
@@ -73,7 +76,7 @@ GraphicBufferClass SeenBuff;
 GraphicBufferClass SysMemPage;
 GraphicBufferClass VisiblePage;
 unsigned char * _ShapeBuffer = NULL;
-unsigned long _ShapeBufferSize = 0;
+cnc_ulong _ShapeBufferSize = 0;
 int WindowList[9][4];
 COORDINATE Views[4];
 bool RunningAsDLL = false;
@@ -95,7 +98,7 @@ bool SpawnedFromWChat = false;
 int TotalLocks = 0;
 int DebugColour = 0;
 int SampleType = 0;
-unsigned long Frame = 0;
+cnc_ulong Frame = 0;
 int SpareTicks = 0;
 SpecialDialogType SpecialDialog = SDLG_NONE;
 GameType GameToPlay = GAME_NORMAL;
@@ -112,10 +115,10 @@ char MPlayerGameName[80];
 bool ModemService = false;
 int CommProtocol = COMM_PROTOCOL_MULTI_E_COMP;
 int DesiredFrameRate = 0;
-unsigned long TrapFrame = 0;
+cnc_ulong TrapFrame = 0;
 bool TrapCheckHeap = false;
-unsigned long ProcessTicks = 0;
-unsigned long ProcessFrames = 0;
+cnc_ulong ProcessTicks = 0;
+cnc_ulong ProcessFrames = 0;
 int EndCountDown = 0;
 bool NetOpen = true;
 bool NetProtect = false;
@@ -204,7 +207,7 @@ bool Spawn_WChat(bool) { return false; }
 int Get_Build_Frame_Width(void const *) { return 0; }
 int Get_Build_Frame_Height(void const *) { return 0; }
 int Get_Build_Frame_Count(void const *) { return 0; }
-unsigned long Build_Frame(void const *, int, void *) { return 0; }
+cnc_ulong Build_Frame(void const *, int, void *) { return 0; }
 int Get_Last_Frame_Length(void) { return 0; }
 int Get_Key(void) { return 0; }
 void Mono_Printf(char const *, ...) {}
@@ -220,10 +223,10 @@ bool Get_Mouse_State(void) { return false; }
 void DLL_Draw_Intercept(int, int, int, int, int, int, ObjectClass *, char const *, char, int) { CNC_Rec_DLLDraw++; }
 void DLL_Draw_Pip_Intercept(ObjectClass const *, int) { CNC_Rec_DLLDraw++; }
 void DLL_Draw_Line_Intercept(int, int, int, int, unsigned char, int) { CNC_Rec_DLLDraw++; }
-BOOL GetVolumeInformation(char const *, char *, unsigned long, unsigned long *, unsigned long *, unsigned long *, char *, unsigned long) { return 0; }
-HANDLE CreateFile(char const *, unsigned long, unsigned long, void *, unsigned long, unsigned long, HANDLE) { return INVALID_HANDLE_VALUE; }
+BOOL GetVolumeInformation(char const *, char *, cnc_ulong, cnc_ulong *, cnc_ulong *, cnc_ulong *, char *, cnc_ulong) { return 0; }
+HANDLE CreateFile(char const *, cnc_ulong, cnc_ulong, void *, cnc_ulong, cnc_ulong, HANDLE) { return INVALID_HANDLE_VALUE; }
 BOOL CloseHandle(HANDLE) { return 1; }
-unsigned long GetLastError(void) { return 0; }
+cnc_ulong GetLastError(void) { return 0; }
 void * Get_Shape_Header_Data(void * ptr) { return ptr; }
 void Buffer_Frame_To_Page(int, int, int, int, char *, GraphicViewPortClass &, int, void const *, void const *, int, int) {}
 void Buffer_Frame_To_Page(int, int, int, int, char *, GraphicViewPortClass &, int, void const *, int, int) {}

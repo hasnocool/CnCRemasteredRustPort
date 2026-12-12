@@ -11,7 +11,7 @@ unsafe impl<T> Sync for _ShapeBuffer_0_SyncCell<T> {}
 unsafe impl<T> Send for _ShapeBuffer_0_SyncCell<T> {}
 
 unsafe fn __static_init__ShapeBuffer_0() -> _ShapeBuffer_0_SyncCell<*mut u8> {
-    _ShapeBuffer_0_SyncCell(unsafe {  std::ptr::null_mut() 
+    _ShapeBuffer_0_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -44,7 +44,7 @@ unsafe impl<T> Sync for _ShapeBufferSize_1_SyncCell<T> {}
 unsafe impl<T> Send for _ShapeBufferSize_1_SyncCell<T> {}
 
 unsafe fn __static_init__ShapeBufferSize_1() -> _ShapeBufferSize_1_SyncCell<i32> {
-    _ShapeBufferSize_1_SyncCell(unsafe {  0 
+    _ShapeBufferSize_1_SyncCell(unsafe {  0
     })
 }
 

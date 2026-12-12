@@ -1,5 +1,21 @@
 use std::ffi::{c_char, c_void};
-pub unsafe fn MIN_0(mut a: u64, mut b: u64) -> u64 {
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+pub unsafe fn MIN_0(mut a: u32, mut b: u32) -> u32 {
     return if ((b) < (a)) { b } else { a };
 }
 pub type MemoryFlagType = u32;
@@ -16,16 +32,16 @@ pub struct IControl_Type {
     pub Height: i16,
     pub Count: i16,
     pub Allocated: i16,
-    pub Size: i64,
+    pub Size: i32,
     pub Icons: *mut u8,
-    pub Palettes: i64,
-    pub Remaps: i64,
-    pub TransFlag: i64,
+    pub Palettes: i32,
+    pub Remaps: i32,
+    pub TransFlag: i32,
     pub Map: *mut u8,
 }
 pub unsafe fn Add_Long_To_Pointer_1(
     mut ptr: *const c_void,
-    mut size: i64,
+    mut size: i32,
 ) -> *mut c_void {
     return (((ptr as *const c_char).offset((size) as isize)) as *mut c_void);
 }
@@ -41,7 +57,7 @@ unsafe impl<T> Sync for Files_2_SyncCell<T> {}
 unsafe impl<T> Send for Files_2_SyncCell<T> {}
 
 unsafe fn __static_init_Files_2() -> Files_2_SyncCell<[*mut c_void; 16]> {
-    Files_2_SyncCell(unsafe {  [std::ptr::null_mut(); 16] 
+    Files_2_SyncCell(unsafe {  [std::ptr::null_mut(); 16]
     })
 }
 
@@ -74,7 +90,7 @@ unsafe impl<T> Sync for OpenCalls_3_SyncCell<T> {}
 unsafe impl<T> Send for OpenCalls_3_SyncCell<T> {}
 
 unsafe fn __static_init_OpenCalls_3() -> OpenCalls_3_SyncCell<i32> {
-    OpenCalls_3_SyncCell(unsafe {  0 
+    OpenCalls_3_SyncCell(unsafe {  0
     })
 }
 
@@ -95,12 +111,12 @@ pub unsafe fn OpenCalls_3_get_mut() -> &'static mut i32 {
     let cell = OpenCalls_3.get_or_init(|| unsafe { __static_init_OpenCalls_3() });
     &mut (*(cell as *const OpenCalls_3_SyncCell<i32> as *mut OpenCalls_3_SyncCell<i32>)).0
 }
-pub unsafe fn Reverse_Long(mut number: i64) -> i64 {
-    let mut n: u64 = (number as u64);
-    let mut r: u64 = ((((((n) & (255_u64)) << (24)) | (((n) & (65280_u64)) << (8)))
-        | (((n) & (16711680_u64)) >> (8)))
-        | (((n) & (4278190080_u64)) >> (24)));
-    return (r as i64);
+pub unsafe fn Reverse_Long(mut number: i32) -> i32 {
+    let mut n: u32 = (number as u32);
+    let mut r: u32 = (((((((n as u64) & (255_u64)) << (24)) | (((n as u64) & (65280_u64)) << (8)))
+        | (((n as u64) & (16711680_u64)) >> (8)))
+        | (((n as u64) & (4278190080_u64)) >> (24))) as u32);
+    return (r as i32);
 }
 pub unsafe fn Open_File(mut file_name: *const c_char, mut mode: i32) -> i32 {
     let mut f: *mut c_void = std::ptr::null_mut();
@@ -142,51 +158,51 @@ pub unsafe fn Close_File(mut handle: i32) {
             std::ptr::null_mut();
     }
 }
-pub unsafe fn Read_File(mut handle: i32, mut buf: *mut c_void, mut bytes: u64) -> i64 {
+pub unsafe fn Read_File(mut handle: i32, mut buf: *mut c_void, mut bytes: u32) -> i32 {
     if (((handle) < (0)) || ((handle) >= (16)))
         || (!(!((*Files_2_get_mut())[(handle) as usize])
             .is_null()))
     {
-        return ((0) as i64);
+        return (0);
     }
     return ((cnc_fread(
         buf,
         1_usize,
         (bytes as usize),
         (*Files_2_get_mut())[(handle) as usize],
-    )) as i64);
+    )) as i32);
 }
-pub unsafe fn Write_File(mut handle: i32, mut buf: *const c_void, mut bytes: u64) -> i64 {
+pub unsafe fn Write_File(mut handle: i32, mut buf: *const c_void, mut bytes: u32) -> i32 {
     if (((handle) < (0)) || ((handle) >= (16)))
         || (!(!((*Files_2_get_mut())[(handle) as usize])
             .is_null()))
     {
-        return ((0) as i64);
+        return (0);
     }
     return ((cnc_fwrite(
         buf,
         1_usize,
         (bytes as usize),
         (*Files_2_get_mut())[(handle) as usize],
-    )) as i64);
+    )) as i32);
 }
-pub unsafe fn Seek_File(mut handle: i32, mut offset: i64, mut starting: i32) -> u64 {
+pub unsafe fn Seek_File(mut handle: i32, mut offset: i32, mut starting: i32) -> u32 {
     if (((handle) < (0)) || ((handle) >= (16)))
         || (!(!((*Files_2_get_mut())[(handle) as usize])
             .is_null()))
     {
-        return ((0) as u64);
+        return ((0) as u32);
     }
     cnc_fseek(
         (*Files_2_get_mut())[(handle) as usize],
-        offset as i64,
+        (offset as i64) as i64,
         starting,
     );
     return ((cnc_ftell(
         (*Files_2_get_mut())[(handle) as usize],
-    ) as i64) as u64);
+    ) as i64) as u32);
 }
-pub unsafe fn Alloc(mut bytes_to_alloc: u64, mut flags: MemoryFlagType) -> *mut c_void {
+pub unsafe fn Alloc(mut bytes_to_alloc: u32, mut flags: MemoryFlagType) -> *mut c_void {
     let mut p: *mut c_void = malloc_unsafe((bytes_to_alloc as usize));
     if (!(p).is_null()) && (((flags as i32) & (MemoryFlagType_MEM_CLEAR as i32)) != 0) {
         {
@@ -204,16 +220,16 @@ pub unsafe fn Free(mut pointer: *const c_void) {
 }
 pub unsafe fn Open_Iff_File(mut filename: *const c_char) -> i32 {
     let mut fh: i32 = 0_i32;
-    let mut type_: i64 = 0_i64;
+    let mut type_: i32 = 0;
     fh = (unsafe { Open_File(filename, 1) });
-    (unsafe { Read_File(fh, ((&mut type_ as *mut i64) as *mut c_void), 4_u64) });
+    (unsafe { Read_File(fh, ((&mut type_ as *mut i32) as *mut c_void), 4_u32) });
     if ((type_)
-        == (((((('M' as c_char) as i64) << (24))
-            | ((('R' as c_char) as i64) << (16)))
-            | ((('O' as c_char) as i64) << (8)))
-            | (('F' as c_char) as i64)))
+        == (((((('M' as c_char) as i32) << (24))
+            | ((('R' as c_char) as i32) << (16)))
+            | ((('O' as c_char) as i32) << (8)))
+            | (('F' as c_char) as i32)))
     {
-        (unsafe { Seek_File(fh, 4_i64, 1) });
+        (unsafe { Seek_File(fh, 4_i32, 1) });
     } else {
         (unsafe { Close_File(fh) });
         fh = -1_i32;
@@ -225,81 +241,85 @@ pub unsafe fn Close_Iff_File(mut fh: i32) {
         (unsafe { Close_File(fh) });
     }
 }
-pub unsafe fn Get_Iff_Chunk_Size(mut fh: i32, mut id: i64) -> u64 {
-    let mut form: i64 = 0_i64;
-    let mut chunksize: i64 = 0_i64;
+pub unsafe fn Get_Iff_Chunk_Size(mut fh: i32, mut id: i32) -> u32 {
+    let mut form: i32 = 0;
+    let mut chunksize: i32 = 0;
     let mut first_iteration: c_char = (1 as c_char);
     'loop_: while true {
-        if ((unsafe { Read_File(fh, ((&mut form as *mut i64) as *mut c_void), 4_u64) })
+        if (((unsafe { Read_File(fh, ((&mut form as *mut i32) as *mut c_void), 4_u32) })
+            as i64)
             != (4_i64))
             && (!(first_iteration != 0))
         {
             break;
         }
-        if ((unsafe {
+        if (((unsafe {
             Read_File(
                 fh,
-                (((&mut chunksize as *mut i64) as *mut c_char) as *mut c_void),
-                4_u64,
+                (((&mut chunksize as *mut i32) as *mut c_char) as *mut c_void),
+                4_u32,
             )
-        }) != (4_i64))
+        }) as i64)
+            != (4_i64))
             && (!(first_iteration != 0))
         {
             break;
         }
         chunksize = (unsafe { Reverse_Long(chunksize) });
         if ((id) == (form)) {
-            (unsafe { Seek_File(fh, -8_i64, 1) });
-            return (chunksize as u64);
+            (unsafe { Seek_File(fh, (-8_i64 as i32), 1) });
+            return (chunksize as u32);
         } else {
             if (first_iteration != 0) {
-                (unsafe { Seek_File(fh, 12_i64, 0) });
+                (unsafe { Seek_File(fh, 12_i32, 0) });
                 first_iteration = (0 as c_char);
             } else {
-                chunksize = (((chunksize) + (1_i64)) & (4294967294_i64));
+                chunksize = (((((chunksize) + (1)) as i64) & (4294967294_i64)) as i32);
                 (unsafe { Seek_File(fh, chunksize, 1) });
             }
         };
     }
-    return ((0_i64) as u64);
+    return ((0_i64) as u32);
 }
 pub unsafe fn Read_Iff_Chunk(
     mut fh: i32,
-    mut id: i64,
+    mut id: i32,
     mut buffer: *mut c_void,
-    mut maxsize: u64,
-) -> u64 {
-    let mut form: i64 = 0_i64;
-    let mut chunksize: u64 = 0_u64;
+    mut maxsize: u32,
+) -> u32 {
+    let mut form: i32 = 0;
+    let mut chunksize: u32 = 0_u32;
     let mut first_iteration: c_char = (1 as c_char);
     'loop_: while true {
-        if ((unsafe { Read_File(fh, ((&mut form as *mut i64) as *mut c_void), 4_u64) })
+        if (((unsafe { Read_File(fh, ((&mut form as *mut i32) as *mut c_void), 4_u32) })
+            as i64)
             != (4_i64))
             && (!(first_iteration != 0))
         {
             break;
         }
-        if ((unsafe {
+        if (((unsafe {
             Read_File(
                 fh,
-                (((&mut chunksize as *mut u64) as *mut c_char) as *mut c_void),
-                4_u64,
+                (((&mut chunksize as *mut u32) as *mut c_char) as *mut c_void),
+                4_u32,
             )
-        }) != (4_i64))
+        }) as i64)
+            != (4_i64))
             && (!(first_iteration != 0))
         {
             break;
         }
-        chunksize = ((unsafe { Reverse_Long((chunksize as i64)) }) as u64);
+        chunksize = ((unsafe { Reverse_Long((chunksize as i32)) }) as u32);
         if ((id) == (form)) {
             maxsize = (unsafe { MIN_0(maxsize, chunksize) });
             (unsafe { Read_File(fh, buffer, maxsize) });
-            chunksize = (((chunksize).wrapping_add(1_u64)) & (4294967294_u64));
+            chunksize = (((((chunksize).wrapping_add(1_u32)) as i64) & (4294967294_i64)) as u32);
             if ((maxsize) < (chunksize)) {
                 (unsafe {
                     Seek_File(
                         fh,
-                        (((chunksize).wrapping_sub(maxsize)) as i64),
+                        (((chunksize).wrapping_sub(maxsize)) as i32),
                         1,
                     )
                 });
@@ -307,15 +327,16 @@ pub unsafe fn Read_Iff_Chunk(
             return (maxsize);
         } else {
             if (first_iteration != 0) {
-                (unsafe { Seek_File(fh, 12_i64, 0) });
+                (unsafe { Seek_File(fh, 12_i32, 0) });
                 first_iteration = (0 as c_char);
             } else {
-                chunksize = (((chunksize).wrapping_add(1_u64)) & (4294967294_u64));
-                (unsafe { Seek_File(fh, (chunksize as i64), 1) });
+                chunksize =
+                    (((((chunksize).wrapping_add(1_u32)) as i64) & (4294967294_i64)) as u32);
+                (unsafe { Seek_File(fh, (chunksize as i32), 1) });
             }
         };
     }
-    return ((0_i64) as u64);
+    return ((0_i64) as u32);
 }
 pub unsafe fn CNC_ICONSET_W32_TD_Reset() {
     let mut i: i32 = 0_i32;
@@ -338,6 +359,22 @@ pub unsafe fn CNC_ICONSET_W32_TD_Reset() {
 pub unsafe fn CNC_ICONSET_W32_TD_OpenCalls() -> i32 {
     return (*OpenCalls_3_get_mut());
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
@@ -350,7 +387,7 @@ unsafe impl<T> Sync for Misc_18_SyncCell<T> {}
 unsafe impl<T> Send for Misc_18_SyncCell<T> {}
 
 unsafe fn __static_init_Misc_18() -> Misc_18_SyncCell<i32> {
-    Misc_18_SyncCell(unsafe {  0_i32 
+    Misc_18_SyncCell(unsafe {  0_i32
     })
 }
 
@@ -374,46 +411,46 @@ pub unsafe fn Misc_18_get_mut() -> &'static mut i32 {
 pub unsafe fn Load_Icon_Set(
     mut filename: *const c_char,
     mut iconsetptr: *mut c_void,
-    mut buffsize: i64,
+    mut buffsize: i32,
 ) -> *mut c_void {
     let mut fh: i32 = 0_i32;
     let mut bytespericon: i32 = 0_i32;
-    let mut icons: u64 = 0_u64;
-    let mut size: u64 = 0_u64;
-    let mut transsize: u64 = 0_u64;
+    let mut icons: u32 = 0_u32;
+    let mut size: u32 = 0_u32;
+    let mut transsize: u32 = 0_u32;
     let mut transptr: *mut c_void = std::ptr::null_mut();
-    let mut mapsize: u64 = 0_u64;
+    let mut mapsize: u32 = 0_u32;
     let mut mapptr: *mut c_void = std::ptr::null_mut();
     let mut returnptr: *mut c_void = std::ptr::null_mut();
     let mut allocated: i32 = 0;
     let mut idata: *mut IControl_Type = std::ptr::null_mut();
-    let mut id: i64 = 0_i64;
+    let mut id: i32 = 0_i32;
     let mut sinf: anon_20 = <anon_20>::default();
     fh = (unsafe { Open_Iff_File(filename) });
     if ((fh) != (-1_i32)) {
         (unsafe {
             Read_File(
                 fh,
-                ((&mut id as *mut i64) as *mut c_void),
-                (::std::mem::size_of::<i64>() as u64),
+                ((&mut id as *mut i32) as *mut c_void),
+                (::std::mem::size_of::<i32>() as u32),
             )
         });
         if ((id)
-            == (((((('N' as c_char) as i64) << (24))
-                | ((('O' as c_char) as i64) << (16)))
-                | ((('C' as c_char) as i64) << (8)))
-                | (('I' as c_char) as i64)))
+            == (((((('N' as c_char) as i32) << (24))
+                | ((('O' as c_char) as i32) << (16)))
+                | ((('C' as c_char) as i32) << (8)))
+                | (('I' as c_char) as i32)))
         {
             (unsafe {
                 let _buffer: *mut c_void =
                     ((&mut sinf as *mut anon_20) as *mut c_void);
-                let _maxsize: u64 = (::std::mem::size_of::<anon_20>() as u64);
+                let _maxsize: u32 = (::std::mem::size_of::<anon_20>() as u32);
                 Read_Iff_Chunk(
                     fh,
-                    (((((('F' as c_char) as i64) << (24))
-                        | ((('N' as c_char) as i64) << (16)))
-                        | ((('I' as c_char) as i64) << (8)))
-                        | (('S' as c_char) as i64)),
+                    (((((('F' as c_char) as i32) << (24))
+                        | ((('N' as c_char) as i32) << (16)))
+                        | ((('I' as c_char) as i32) << (8)))
+                        | (('S' as c_char) as i32)),
                     _buffer,
                     _maxsize,
                 )
@@ -424,43 +461,43 @@ pub unsafe fn Load_Icon_Set(
             size = (unsafe {
                 Get_Iff_Chunk_Size(
                     fh,
-                    (((((('T' as c_char) as i64) << (24))
-                        | ((('E' as c_char) as i64) << (16)))
-                        | ((('S' as c_char) as i64) << (8)))
-                        | (('S' as c_char) as i64)),
+                    (((((('T' as c_char) as i32) << (24))
+                        | ((('E' as c_char) as i32) << (16)))
+                        | ((('S' as c_char) as i32) << (8)))
+                        | (('S' as c_char) as i32)),
                 )
             });
             transsize = (unsafe {
                 Get_Iff_Chunk_Size(
                     fh,
-                    (((((('S' as c_char) as i64) << (24))
-                        | ((('N' as c_char) as i64) << (16)))
-                        | ((('R' as c_char) as i64) << (8)))
-                        | (('T' as c_char) as i64)),
+                    (((((('S' as c_char) as i32) << (24))
+                        | ((('N' as c_char) as i32) << (16)))
+                        | ((('R' as c_char) as i32) << (8)))
+                        | (('T' as c_char) as i32)),
                 )
             });
             mapsize = (unsafe {
                 Get_Iff_Chunk_Size(
                     fh,
-                    ((((((' ' as c_char) as i64) << (24))
-                        | ((('P' as c_char) as i64) << (16)))
-                        | ((('A' as c_char) as i64) << (8)))
-                        | (('M' as c_char) as i64)),
+                    ((((((' ' as c_char) as i32) << (24))
+                        | ((('P' as c_char) as i32) << (16)))
+                        | ((('A' as c_char) as i32) << (8)))
+                        | (('M' as c_char) as i32)),
                 )
             });
             allocated = 0;
             if !(!(iconsetptr).is_null()) {
-                buffsize = (((((size).wrapping_add(transsize)).wrapping_add(mapsize))
-                    .wrapping_add((::std::mem::size_of::<IControl_Type>() as u64)))
-                    as i64);
-                (*Misc_18_get_mut()) = (buffsize as i32);
-                iconsetptr = (unsafe { Alloc((buffsize as u64), MemoryFlagType_MEM_NORMAL) });
+                buffsize = ((((((size).wrapping_add(transsize)).wrapping_add(mapsize)) as usize)
+                    .wrapping_add((::std::mem::size_of::<IControl_Type>() as usize)))
+                    as i32);
+                (*Misc_18_get_mut()) = buffsize;
+                iconsetptr = (unsafe { Alloc((buffsize as u32), MemoryFlagType_MEM_NORMAL) });
                 allocated = ((!((iconsetptr).is_null())) as i32);
             }
             if (!(iconsetptr).is_null())
-                && (((((size).wrapping_add(transsize)).wrapping_add(mapsize))
-                    .wrapping_add((::std::mem::size_of::<IControl_Type>() as u64)))
-                    <= (buffsize as u64))
+                && ((((((size).wrapping_add(transsize)).wrapping_add(mapsize)) as usize)
+                    .wrapping_add((::std::mem::size_of::<IControl_Type>() as usize)))
+                    <= ((buffsize as u32) as usize))
             {
                 idata = (iconsetptr as *mut IControl_Type);
                 {
@@ -477,42 +514,43 @@ pub unsafe fn Load_Icon_Set(
                 (*idata).Icons = (iconsetptr as *mut u8)
                     .offset((::std::mem::size_of::<IControl_Type>()) as isize);
                 (*idata).Map = ((*idata).Icons.offset((size) as isize));
-                (*idata).TransFlag = ((((::std::mem::size_of::<IControl_Type>() as u64)
-                    .wrapping_add(size))
-                .wrapping_add(mapsize)) as i64);
+                (*idata).TransFlag = ((((::std::mem::size_of::<IControl_Type>() as usize)
+                    .wrapping_add((size as usize)))
+                .wrapping_add((mapsize as usize))) as i32);
                 (*idata).Size = buffsize;
                 {
-                    let mut val: i64 = 0_i64;
+                    let mut val: i32 = 0_i32;
                     val = ((unsafe {
                         Read_Iff_Chunk(
                             fh,
-                            (((((('T' as c_char) as i64) << (24))
-                                | ((('E' as c_char) as i64) << (16)))
-                                | ((('S' as c_char) as i64) << (8)))
-                                | (('S' as c_char) as i64)),
+                            (((((('T' as c_char) as i32) << (24))
+                                | ((('E' as c_char) as i32) << (16)))
+                                | ((('S' as c_char) as i32) << (8)))
+                                | (('S' as c_char) as i32)),
                             (unsafe {
                                 Add_Long_To_Pointer_1(
                                     (iconsetptr).cast_const(),
-                                    (::std::mem::size_of::<IControl_Type>() as i64),
+                                    (::std::mem::size_of::<IControl_Type>() as i32),
                                 )
                             }),
                             size,
                         )
-                    }) as i64);
-                    icons = ((((val) / (bytespericon as i64)) as i32) as u64);
+                    }) as i32);
+                    icons = ((((val) / (bytespericon as i32)) as i32) as u32);
                     idata = (iconsetptr as *mut IControl_Type);
                 }
                 if (mapsize != 0) {
                     icons = mapsize;
                 }
                 (*idata).Count = (icons as i16);
-                if ((buffsize as u64)
-                    > ((((size).wrapping_add(transsize)).wrapping_add(mapsize))
-                        .wrapping_add((::std::mem::size_of::<IControl_Type>() as u64))))
+                if (((buffsize as u32) as usize)
+                    > (((((size).wrapping_add(transsize)).wrapping_add(mapsize)) as usize)
+                        .wrapping_add((::std::mem::size_of::<IControl_Type>() as usize))))
                 {
-                    buffsize = (((((size).wrapping_add(transsize)).wrapping_add(mapsize))
-                        .wrapping_add((::std::mem::size_of::<IControl_Type>() as u64)))
-                        as i64);
+                    buffsize = ((((((size).wrapping_add(transsize)).wrapping_add(mapsize))
+                        as usize)
+                        .wrapping_add((::std::mem::size_of::<IControl_Type>() as usize)))
+                        as i32);
                 }
                 transptr = (unsafe {
                     Add_Long_To_Pointer_1((iconsetptr).cast_const(), (*idata).TransFlag)
@@ -520,10 +558,10 @@ pub unsafe fn Load_Icon_Set(
                 (unsafe {
                     Read_Iff_Chunk(
                         fh,
-                        (((((('S' as c_char) as i64) << (24))
-                            | ((('N' as c_char) as i64) << (16)))
-                            | ((('R' as c_char) as i64) << (8)))
-                            | (('T' as c_char) as i64)),
+                        (((((('S' as c_char) as i32) << (24))
+                            | ((('N' as c_char) as i32) << (16)))
+                            | ((('R' as c_char) as i32) << (8)))
+                            | (('T' as c_char) as i32)),
                         transptr,
                         transsize,
                     )
@@ -533,10 +571,10 @@ pub unsafe fn Load_Icon_Set(
                 (unsafe {
                     Read_Iff_Chunk(
                         fh,
-                        ((((((' ' as c_char) as i64) << (24))
-                            | ((('P' as c_char) as i64) << (16)))
-                            | ((('A' as c_char) as i64) << (8)))
-                            | (('M' as c_char) as i64)),
+                        ((((((' ' as c_char) as i32) << (24))
+                            | ((('P' as c_char) as i32) << (16)))
+                            | ((('A' as c_char) as i32) << (8)))
+                            | (('M' as c_char) as i32)),
                         mapptr,
                         mapsize,
                     )
@@ -565,9 +603,9 @@ pub unsafe fn Free_Icon_Set(mut iconset: *const c_void) {
         }
     }
 }
-pub unsafe fn Get_Icon_Set_Size(mut iconset: *const c_void) -> i64 {
+pub unsafe fn Get_Icon_Set_Size(mut iconset: *const c_void) -> i32 {
     let mut icontrol: *mut IControl_Type = std::ptr::null_mut();
-    let mut size: i64 = 0_i64;
+    let mut size: i32 = 0;
     icontrol = (iconset as *mut IControl_Type);
     if !(icontrol).is_null() {
         size = (*icontrol).Size;
@@ -596,7 +634,7 @@ pub unsafe fn Get_Icon_Set_Icondata(mut iconset: *const c_void) -> *mut c_void {
     let mut icontrol: *mut IControl_Type = std::ptr::null_mut();
     icontrol = (iconset as *mut IControl_Type);
     if !(icontrol).is_null() {
-        return (unsafe { Add_Long_To_Pointer_1(iconset, ((*icontrol).Icons as i64)) });
+        return (unsafe { ((iconset as *mut u8).wrapping_add((*icontrol).Icons as usize) as *mut c_void) });
     }
     return std::ptr::null_mut();
 }
@@ -627,7 +665,7 @@ pub unsafe fn Get_Icon_Set_Map(mut iconset: *const c_void) -> *mut c_void {
     let mut icontrol: *mut IControl_Type = std::ptr::null_mut();
     icontrol = (iconset as *mut IControl_Type);
     if !(icontrol).is_null() {
-        return (unsafe { Add_Long_To_Pointer_1(iconset, ((*icontrol).Map as i64)) });
+        return (unsafe { ((iconset as *mut u8).wrapping_add((*icontrol).Map as usize) as *mut c_void) });
     }
     return std::ptr::null_mut();
 }

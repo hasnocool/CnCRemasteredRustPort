@@ -36,15 +36,22 @@
 
 #include "winstubstub.h"
 
+// Win32 width pins: both sides must carry the shipped 32-bit widths.
+static_assert(sizeof(WPARAM) == 4, "WPARAM must be Win32 32-bit");
+static_assert(sizeof(LPARAM) == 4, "LPARAM must be Win32 32-bit");
+static_assert(sizeof(UINT) == 4, "UINT must be Win32 32-bit");
+static_assert(sizeof(HANDLE) == sizeof(void *), "HANDLE must be pointer-sized");
+static_assert(sizeof(DLGPROC) == sizeof(void *), "DLGPROC must be pointer-sized");
+
 // Module globals/functions (defined in winstub.cpp).
-extern unsigned long CCFocusMessage;
+extern cnc_ulong CCFocusMessage;
 extern HANDLE DebugFile;
 extern int DebugColour;
 struct ColourListH { char Red; char Green; char Blue; };
 extern ColourListH ColourLookup[9];
 extern unsigned char *VQPalette;
-extern long VQNumBytes;
-extern unsigned long VQSlowpal;
+extern cnc_long VQNumBytes;
+extern cnc_ulong VQSlowpal;
 extern bool VQPaletteChange;
 extern ThemeType OldTheme;
 
@@ -57,12 +64,12 @@ void Create_Main_Window(HANDLE instance, int command_show, int width, int height
 void Window_Dialog_Box(HANDLE hinst, LPCTSTR lpszTemplate, HWND hwndOwner, DLGPROC dlgprc);
 void Colour_Debug(int call_number);
 BOOL Any_Locked(void);
-void Flag_To_Set_Palette(unsigned char *palette, long numbytes, unsigned long slowpal);
+void Flag_To_Set_Palette(unsigned char *palette, cnc_long numbytes, cnc_ulong slowpal);
 void Check_VQ_Palette_Set(void);
-extern "C" void __cdecl SetPalette(unsigned char *palette, long numbytes, unsigned long slowpal);
+extern "C" void __cdecl SetPalette(unsigned char *palette, cnc_long numbytes, cnc_ulong slowpal);
 void Memory_Error_Handler(void);
 void Load_Title_Screen(char *name, GraphicViewPortClass *video_page, unsigned char *palette);
-GraphicBufferClass *Read_PCX_File(char *name, char *palette, void *Buff, long Size);
+GraphicBufferClass *Read_PCX_File(char *name, char *palette, void *Buff, cnc_long Size);
 
 extern "C" {
 void cnc_winstub_td_output(int16_t a, int16_t b);
@@ -71,15 +78,15 @@ void cnc_winstub_td_focus_restore(void);
 void cnc_winstub_td_check_for_focus_loss(void);
 void cnc_winstub_td_ccdebug_string(char *s);
 void cnc_winstub_td_create_main_window(void *instance, int32_t cmd, int32_t w, int32_t h);
-void cnc_winstub_td_window_dialog_box(void *hinst, char const *tmpl, void *owner, int64_t dlg);
+void cnc_winstub_td_window_dialog_box(void *hinst, char const *tmpl, void *owner, void *dlg);
 void cnc_winstub_td_colour_debug(int32_t n);
 int32_t cnc_winstub_td_any_locked(void);
-void cnc_winstub_td_flag_to_set_palette(uint8_t *palette, int64_t numbytes, uint64_t slowpal);
+void cnc_winstub_td_flag_to_set_palette(uint8_t *palette, int32_t numbytes, uint32_t slowpal);
 void cnc_winstub_td_check_vq_palette_set(void);
-void cnc_winstub_td_set_palette(uint8_t *palette, int64_t numbytes, uint64_t slowpal);
+void cnc_winstub_td_set_palette(uint8_t *palette, int32_t numbytes, uint32_t slowpal);
 void cnc_winstub_td_memory_error_handler(void);
 void cnc_winstub_td_load_title_screen(char *name, void *viewport, uint8_t *palette);
-void *cnc_winstub_td_read_pcx_file(char *name, char *palette, void *buff, int64_t size);
+void *cnc_winstub_td_read_pcx_file(char *name, char *palette, void *buff, int32_t size);
 uint8_t *cnc_winstub_td_pic_buffer(void *pic);
 int32_t cnc_winstub_td_pic_width(void *pic);
 int32_t cnc_winstub_td_pic_height(void *pic);

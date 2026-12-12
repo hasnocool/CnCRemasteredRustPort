@@ -197,21 +197,6 @@ def publish_fields(text: str) -> str:
     return text
 
 
-def hoist_link_fields(text: str) -> str:
-    """Put the `LinkClass` subobject back at offset zero of `MixFileClass`."""
-    anchor = "pub struct MixFileClass {\n"
-    if "pub Next: *mut LinkClass" in text:
-        return text
-    if anchor not in text:
-        raise SystemExit(
-            "patch_mixfile_td_output: the MixFileClass struct declaration was not found")
-    fields = ("    /// The `LinkClass` base, whose two links are the first two\n"
-              "    /// fields of the shipped object.\n"
-              "    pub Next: *mut LinkClass,\n"
-              "    pub Prev: *mut LinkClass,\n")
-    return text.replace(anchor, anchor + fields, 1)
-
-
 def publish_link_methods(text: str) -> str:
     for method in ("Zap", "Get_Next", "Head_Of_List_8", "Tail_Of_List_10",
                    "Add_Tail", "Remove"):
@@ -326,7 +311,7 @@ def main() -> int:
 
     text = pack_file_header(text)
     text = publish_fields(text)
-    text = hoist_link_fields(text)
+    # LinkClass fields hoisted by normalize --hierarchy (hoist_only).
     text = publish_link_methods(text)
     text = fix_overload_numbering(text)
     text = init_base_links(text)

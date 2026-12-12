@@ -375,7 +375,7 @@ unsafe impl<T> Sync for is_sel_7_SyncCell<T> {}
 unsafe impl<T> Send for is_sel_7_SyncCell<T> {}
 
 unsafe fn __static_init_is_sel_7() -> is_sel_7_SyncCell<i32> {
-    is_sel_7_SyncCell(unsafe {  0 
+    is_sel_7_SyncCell(unsafe {  0
     })
 }
 

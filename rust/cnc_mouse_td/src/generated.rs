@@ -1,4 +1,8 @@
 use std::ffi::{c_char, c_void};
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub type MouseType = c_char;
 pub const MouseType_MOUSE_NORMAL: MouseType = 0;
 pub const MouseType_MOUSE_N: MouseType = 1;
@@ -41,35 +45,35 @@ pub const KeyNumType_KN_BUTTON: KeyNumType = 32768;
 #[repr(C)]
 #[derive(Copy, Clone)]
 pub struct CountDownTimerClass {
-    Started: i64,
-    Accumulated: i64,
-    DelayTime: i64,
+    Started: i32,
+    Accumulated: i32,
+    DelayTime: i32,
 }
 impl CountDownTimerClass {
-    pub unsafe fn Set(this: *mut Self, mut set: i64, mut start: bool) -> i64 {
+    pub unsafe fn Set(this: *mut Self, mut set: i32, mut start: bool) -> i32 {
         (*this).DelayTime = set;
-        (*this).Started = 0_i64;
-        (*this).Accumulated = 0_i64;
+        (*this).Started = 0;
+        (*this).Accumulated = 0;
         if start {
             (unsafe { CountDownTimerClass::Start(this) });
         }
         return (unsafe { CountDownTimerClass::Time(this) });
     }
-    pub unsafe fn Start(this: *mut Self) -> i64 {
+    pub unsafe fn Start(this: *mut Self) -> i32 {
         if !((*this).Started != 0) {
-            (*this).Started = ((unsafe { Get_Ticks_0() }) + (1_i64));
+            (*this).Started = ((unsafe { Get_Ticks_0() }) + (1));
         }
         return (unsafe { CountDownTimerClass::Time(this) });
     }
-    pub unsafe fn Time(this: *mut Self) -> i64 {
+    pub unsafe fn Time(this: *mut Self) -> i32 {
         if ((*this).Started != 0) {
-            let mut ticks: i64 = (unsafe { Get_Ticks_0() });
-            (*this).Accumulated += ((ticks) - (((*this).Started) - (1_i64)));
-            (*this).Started = ((ticks) + (1_i64));
+            let mut ticks: i32 = (unsafe { Get_Ticks_0() });
+            (*this).Accumulated += ((ticks) - (((*this).Started) - (1)));
+            (*this).Started = ((ticks) + (1));
         }
-        let mut remain: i64 = (((*this).DelayTime) - ((*this).Accumulated));
-        if ((remain) < (0_i64)) {
-            remain = 0_i64;
+        let mut remain: i32 = (((*this).DelayTime) - ((*this).Accumulated));
+        if ((remain) < (0)) {
+            remain = 0;
         }
         return (remain);
     }
@@ -79,7 +83,7 @@ impl Default for CountDownTimerClass {
         unsafe {
             {
                 let mut __v: CountDownTimerClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -96,7 +100,7 @@ impl Default for ScrollClass {
         unsafe {
             {
                 let mut __v: ScrollClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -113,6 +117,10 @@ pub struct RawFileClass {
 #[repr(C)]
 #[derive(Copy, Clone, Default)]
 pub struct MixFileClass {}
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 #[repr(C)]
 #[derive(Copy, Clone, Default)]
 pub struct MouseClass_MouseStruct {
@@ -136,7 +144,7 @@ impl Default for MouseClass {
         unsafe {
             {
                 let mut __v: MouseClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -154,7 +162,7 @@ unsafe impl<T> Sync for startup_9_SyncCell<T> {}
 unsafe impl<T> Send for startup_9_SyncCell<T> {}
 
 unsafe fn __static_init_startup_9() -> startup_9_SyncCell<bool> {
-    startup_9_SyncCell(unsafe {  false 
+    startup_9_SyncCell(unsafe {  false
     })
 }
 
@@ -187,7 +195,7 @@ unsafe impl<T> Sync for MouseShapes_2_SyncCell<T> {}
 unsafe impl<T> Send for MouseShapes_2_SyncCell<T> {}
 
 unsafe fn __static_init_MouseShapes_2() -> MouseShapes_2_SyncCell<*const c_void> {
-    MouseShapes_2_SyncCell(unsafe {  std::ptr::null() 
+    MouseShapes_2_SyncCell(unsafe {  std::ptr::null()
     })
 }
 
@@ -220,13 +228,13 @@ unsafe impl<T> Sync for Timer_3_SyncCell<T> {}
 unsafe impl<T> Send for Timer_3_SyncCell<T> {}
 
 unsafe fn __static_init_Timer_3() -> Timer_3_SyncCell<CountDownTimerClass> {
-    Timer_3_SyncCell(unsafe { 
+    Timer_3_SyncCell(unsafe {
         {
             let mut __v: CountDownTimerClass = std::mem::zeroed();
-            
+
             __v
         }
-    
+
     })
 }
 
@@ -259,7 +267,7 @@ unsafe impl<T> Sync for VTable_4_SyncCell<T> {}
 unsafe impl<T> Send for VTable_4_SyncCell<T> {}
 
 unsafe fn __static_init_VTable_4() -> VTable_4_SyncCell<*mut c_void> {
-    VTable_4_SyncCell(unsafe {  std::ptr::null_mut() 
+    VTable_4_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -366,7 +374,7 @@ pub unsafe fn Override_Mouse_Shape(&mut self, mouse: MouseType, mut wwsmall: boo
             (unsafe {
                 CountDownTimerClass::Set(
                     &raw mut (*Timer_3_get_mut()),
-                    ((*control).FrameRate as i64),
+                    (*control).FrameRate,
                     true,
                 )
             });
@@ -427,14 +435,14 @@ pub unsafe fn AI(&mut self, input: *mut KeyNumType, x: i32, y: i32) {
                 CountDownTimerClass::Time(
                     &raw mut (*Timer_3_get_mut()),
                 )
-            }) == (0_i64))
+            }) == (0))
         {
             self.Frame.postfix_inc();
             self.Frame %= (*control).FrameCount;
             (unsafe {
                 CountDownTimerClass::Set(
                     &raw mut (*Timer_3_get_mut()),
-                    ((*control).FrameRate as i64),
+                    (*control).FrameRate,
                     true,
                 )
             });
@@ -478,7 +486,7 @@ unsafe impl<T> Sync for MouseControl_1_SyncCell<T> {}
 unsafe impl<T> Send for MouseControl_1_SyncCell<T> {}
 
 unsafe fn __static_init_MouseControl_1() -> MouseControl_1_SyncCell<[MouseClass_MouseStruct; 34]> {
-    MouseControl_1_SyncCell(unsafe { 
+    MouseControl_1_SyncCell(unsafe {
         [
             MouseClass_MouseStruct {
                 StartFrame: 0,
@@ -753,7 +761,7 @@ unsafe fn __static_init_MouseControl_1() -> MouseControl_1_SyncCell<[MouseClass_
                 Y: 12,
             },
         ]
-    
+
     })
 }
 
@@ -788,8 +796,8 @@ pub unsafe fn __cpp2rust_init_globals() {
 // reference. These route the translated calls onto the crate's recorders.
 // ---------------------------------------------------------------------------
 
-unsafe fn Get_Ticks_0() -> i64 {
-    crate::rec_ticks()
+unsafe fn Get_Ticks_0() -> i32 {
+    crate::rec_ticks() as i32
 }
 
 unsafe fn Load_Alloc_Data_5(_file: *mut RawFileClass) -> *mut c_void {

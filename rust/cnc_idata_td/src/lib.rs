@@ -245,7 +245,7 @@ pub unsafe fn snapshot(unit: *const InfantryTypeClass) -> [i64; SNAPSHOT_LEN] {
     at += 1;
     out[at] = u.Level as i64;
     at += 1;
-    out[at] = u.Pre;
+    out[at] = u.Pre as i64;
     at += 1;
     out[at] = u.Risk as i64;
     at += 1;

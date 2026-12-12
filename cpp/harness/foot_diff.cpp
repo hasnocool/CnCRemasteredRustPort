@@ -10,6 +10,7 @@
 #include <cstdint>
 #include <cstdio>
 #include <cstring>
+#include <cstddef>
 
 #define protected public
 #define private public
@@ -69,7 +70,7 @@ struct CNC_Foot_Record {
 	int OutListAdd_LastType;
 	int OutListAdd_LastHouse;
 	int OutListAdd_LastCoord;
-	long OutListAdd_LastData;
+	int OutListAdd_LastData;
 	int OverlapList_Calls;
 	int TargetLegal_Calls;
 	int TargetLegal_Last;
@@ -95,7 +96,7 @@ struct CNC_Foot_Record {
 extern "C" {
 const CNC_Foot_Record *CNC_Foot_Record_Get(void);
 void CNC_Foot_Record_Reset(void);
-void CNC_Foot_Set_Frame(long);
+void CNC_Foot_Set_Frame(int);
 void CNC_Foot_Set_GameActive(int);
 void CNC_Foot_Set_SpecialFlag(int);
 void CNC_Foot_Set_MPlayerBlitz(int);
@@ -115,9 +116,12 @@ void CNC_Foot_Set_PlayerPtr(void*);
 void *cnc_foot_create(int8_t);
 void *cnc_foot_create_default(void);
 void cnc_foot_destroy(void*);
+unsigned cnc_foot_flag_word(const void*);
+void cnc_foot_set_flag_word(void*,unsigned);
+unsigned cnc_foot_flag_word_bytes(void);
 void cnc_foot_record_reset(void);
 void cnc_foot_record_get(CNC_Foot_Record*);
-void cnc_foot_set_frame(long);
+void cnc_foot_set_frame(int);
 void cnc_foot_set_game_active(int);
 void cnc_foot_set_special_flag(int);
 void cnc_foot_set_mplayer_blitz(int);
@@ -166,9 +170,9 @@ void cnc_foot_set_path(void*,unsigned long,int8_t);
 int8_t cnc_foot_get_path(const void*,unsigned long);
 void cnc_foot_set_head_to_coord(void*,unsigned);
 unsigned cnc_foot_get_head_to_coord(const void*);
-void cnc_foot_set_path_delay(void*,long,long);
-long cnc_foot_get_path_delay_started(const void*);
-long cnc_foot_get_path_delay_delay(const void*);
+void cnc_foot_set_path_delay(void*,int,int);
+int cnc_foot_get_path_delay_started(const void*);
+int cnc_foot_get_path_delay_delay(const void*);
 int cnc_foot_get_try_try_again(const void*);
 void cnc_foot_set_speed(void*,int);
 int cnc_foot_mark(void*,unsigned char);
@@ -193,7 +197,7 @@ unsigned char cnc_foot_take_damage(void*,int*,int,int8_t,void*,int);
 void cnc_foot_per_cell_process(void*,int);
 void cnc_foot_override_mission(void*,int8_t,uint16_t,uint16_t);
 int cnc_foot_restore_mission(void*);
-unsigned char cnc_foot_receive_message(void*,void*,unsigned char,long*);
+unsigned char cnc_foot_receive_message(void*,void*,unsigned char,int*);
 void cnc_foot_assign_destination(void*,uint16_t);
 void cnc_foot_detach_all(void*,int);
 void cnc_foot_detach(void*,uint16_t,int);
@@ -668,7 +672,7 @@ int main(void)
 		c.Coord = XY_Coord(100,200); cnc_foot_set_coord(r,XY_Coord(100,200));
 		c.Per_Cell_Process(PCP_DURING); cnc_foot_per_cell_process(r,1);
 		c.NavCom = 77; cnc_foot_set_navcom(r,77);
-		long p1 = -1, p2 = -1;
+		int p1 = -1, p2 = -1;
 		CHECK_EQ("radio.ret", cnc_foot_receive_message(r,NULL,RADIO_NEED_TO_MOVE,&p2), (long)c.Receive_Message(NULL,RADIO_NEED_TO_MOVE,p1));
 		CHECK_EQ("radio.param", p2, p1);
 		CHECK_EQ("unlimbo.ret", cnc_foot_unlimbo(r,999,DIR_E), c.Unlimbo(999,DIR_E)?1:0);
@@ -684,6 +688,102 @@ int main(void)
 		TeardownHouses();
 	}
 	CheckRecords("misc");
+
+	// --- FOOT.H:64..155 packed bitfield word (FOOT.H:64 IsScanLimited ..
+	// FOOT.H:155 IsMovingOntoBridge, 13x `unsigned :1`) -------------------
+	// The shipped C++ declares one contiguous same-type bitfield run, so
+	// MSVC x86 packs all 13 flags into a single unsigned allocation unit;
+	// this toolchain lays the same run out byte-packed immediately before
+	// ArmorBias. Pin that layout truth, then prove the Rust side's single
+	// `Bits` word decodes, isolates and round-trips all 13 flags.
+	std::printf("==> the FOOT.H 13-flag packed bitfield word\n");
+	static_assert(sizeof(FootClass) == 776,
+		"FootClass size drifted; the 13-bit IsScanLimited..IsMovingOntoBridge run must stay one unsigned container");
+	static_assert(offsetof(FootClass, Crew) == 384,
+		"Crew must sit at 384; TechnoClass's own 13 one-bit flags occupy the bytes before ArmorBias at 386..388");
+	static_assert(offsetof(FootClass, ArmorBias) == 388,
+		"ArmorBias pins TechnoClass's 13-flag run right after Crew");
+	static_assert(offsetof(FootClass, Speed) == 644,
+		"Speed must follow the FOOT.H flag run (640..642 byte-packed) plus 2 bytes of int alignment at 644");
+	static_assert(offsetof(FootClass, HeadToCoord) == 756,
+		"HeadToCoord pins the Foot tail offset");
+	static_assert(offsetof(FootClass, SaveLoadPadding) == 760 &&
+		sizeof(FootClass) - offsetof(FootClass, SaveLoadPadding) == 16,
+		"the Foot tail SaveLoadPadding must stay the last 16 bytes");
+	ResetBoth(); SetupHouses(0);
+	{
+		// which-to-bit map: cnc_foot_set_flag's `which` follows the
+		// wrapper's IsInitiated-first order; the word's bit positions
+		// follow the FOOT.H declaration order IsScanLimited-first.
+		static const unsigned which_bit[13] =
+			{1, 2, 3, 4, 5, 6, 7, 8, 0, 9, 10, 11, 12};
+		void *r = cnc_foot_create_default();
+		CHECK_EQ("bf.word_bytes", cnc_foot_flag_word_bytes(), 4u);
+		CHECK_EQ("bf.word_init", cnc_foot_flag_word(r), 0u);
+		for (unsigned which = 0; which < 13; which++) {
+			cnc_foot_set_flag_word(r, 0);
+			cnc_foot_set_flag(r, which, 1);
+			char nm[64];
+			snprintf(nm, sizeof nm, "bf.set%u", which);
+			CHECK_EQ(nm, cnc_foot_get_flag(r, which), 1u);
+			unsigned others = 0;
+			for (unsigned j = 0; j < 13; j++)
+				if (j != which) others |= cnc_foot_get_flag(r, j);
+			snprintf(nm, sizeof nm, "bf.set%u.others", which);
+			CHECK_EQ(nm, others, 0u);
+			snprintf(nm, sizeof nm, "bf.set%u.word", which);
+			CHECK_EQ(nm, cnc_foot_flag_word(r), 1u << which_bit[which]);
+			cnc_foot_set_flag(r, which, 0);
+			snprintf(nm, sizeof nm, "bf.clr%u", which);
+			CHECK_EQ(nm, cnc_foot_get_flag(r, which), 0u);
+			snprintf(nm, sizeof nm, "bf.clr%u.word", which);
+			CHECK_EQ(nm, cnc_foot_flag_word(r), 0u);
+		}
+		cnc_foot_set_flag_word(r, 0x1555u);	// 0b1010101010101, 13 flags
+		for (unsigned which = 0; which < 13; which++) {
+			char nm[64];
+			snprintf(nm, sizeof nm, "bf.pat%u", which);
+			CHECK_EQ(nm, cnc_foot_get_flag(r, which),
+				(0x1555u >> which_bit[which]) & 1u);
+		}
+		CHECK_EQ("bf.pat.mask", cnc_foot_flag_word(r) & 0x1FFFu, 0x1555u);
+		cnc_foot_set_flag_word(r, 0x1FFFu);
+		unsigned all = 0;
+		for (unsigned which = 0; which < 13; which++)
+			all |= cnc_foot_get_flag(r, which);
+		CHECK_EQ("bf.all", all, 1u);
+		cnc_foot_set_flag_word(r, 0);
+		unsigned any = 0;
+		for (unsigned which = 0; which < 13; which++)
+			any |= cnc_foot_get_flag(r, which);
+		CHECK_EQ("bf.zero", any, 0u);
+
+		// C++ truth: the same bit pattern through the shipped bitfields
+		// lands in exactly the run bytes (the 2 bytes before Speed),
+		// with no neighbour clobbered.
+		FootClass c(RTTI_NONE, 0, HOUSE_GOOD);
+		c.IsScanLimited = 1;
+		c.IsDriving = 1;
+		unsigned short run = 0;
+		memcpy(&run, reinterpret_cast<const char *>(&c) +
+			offsetof(FootClass, Speed) - 4, sizeof run);	// run bytes 640..642
+		run &= 0x1FFFu;	// the 5 trailing run bits are padding: indeterminate
+		CHECK_EQ("bf.cpp.run", run, (unsigned)((1u << 0) | (1u << 7)));
+		CHECK_EQ("bf.cpp.scan", (unsigned)c.IsScanLimited, 1u);
+		CHECK_EQ("bf.cpp.drive", (unsigned)c.IsDriving, 1u);
+		CHECK_EQ("bf.cpp.init", (unsigned)c.IsInitiated, 0u);
+		CHECK_EQ("bf.cpp.moving", (unsigned)c.IsMovingOntoBridge, 0u);
+		unsigned sbraw = 0;
+		memcpy(&sbraw, &c.SpeedBias, sizeof sbraw);
+		CHECK_EQ("bf.cpp.speedbias", sbraw, 1u);	// fixed(1) = Whole 1, untouched by the run
+		// and the Rust word mirrors the C++ run for the same flags
+		cnc_foot_set_flag_word(r, run);
+		CHECK_EQ("bf.cross.scan", cnc_foot_get_flag(r, 8), (unsigned)c.IsScanLimited);
+		CHECK_EQ("bf.cross.drive", cnc_foot_get_flag(r, 6), (unsigned)c.IsDriving);
+		CHECK_EQ("bf.cross.init", cnc_foot_get_flag(r, 0), (unsigned)c.IsInitiated);
+		cnc_foot_destroy(r);
+		TeardownHouses();
+	}
 
 	printf("foot_diff: %d checks, %d failures\n", Checks, Failures);
 	return Failures ? 1 : 0;

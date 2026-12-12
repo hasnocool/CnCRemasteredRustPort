@@ -218,6 +218,17 @@ pub fn reset_engine() {
     unsafe {
         SLOW_PALETTE = 0;
     }
+    set_session_type(generated::GameType_GAME_NORMAL);
+}
+
+/// `Session.Type` (`SESSION.H:519`): the word `Save_Settings`'s
+/// FIXIT_VERSION_3 guard reads to decide whether `ScoreVolume` is saved
+/// (GAME_NORMAL only). The generated static is zero-initialised, which is
+/// GAME_NORMAL (0), matching the stub's constructor.
+pub fn set_session_type(game_type: generated::GameType) {
+    unsafe {
+        (*generated::Session_49_get_mut()).Type = game_type;
+    }
 }
 
 pub fn set_score_vol(volume: i32) {
@@ -390,6 +401,9 @@ impl Options {
     pub fn score_volume_raw(&self) -> u32 {
         fixed_to_raw(&self.raw.ScoreVolume)
     }
+    pub fn multi_score_volume_raw(&self) -> u32 {
+        fixed_to_raw(&self.raw.MultiScoreVolume)
+    }
     pub fn brightness_raw(&self) -> u32 {
         fixed_to_raw(&self.raw.Brightness)
     }
@@ -403,16 +417,16 @@ impl Options {
         fixed_to_raw(&self.raw.Tint)
     }
     pub fn auto_scroll(&self) -> bool {
-        self.raw.AutoScroll != 0
+        self.raw.get_AutoScroll() != 0
     }
     pub fn is_score_repeat(&self) -> bool {
-        self.raw.IsScoreRepeat != 0
+        self.raw.get_IsScoreRepeat() != 0
     }
     pub fn is_score_shuffle(&self) -> bool {
-        self.raw.IsScoreShuffle != 0
+        self.raw.get_IsScoreShuffle() != 0
     }
     pub fn is_palette_scroll(&self) -> bool {
-        self.raw.IsPaletteScroll != 0
+        self.raw.get_IsPaletteScroll() != 0
     }
     pub fn key_force_move1(&self) -> u32 {
         self.raw.KeyForceMove1
@@ -565,6 +579,44 @@ pub fn ini_lookup_bool(section: &str, entry: &str) -> i32 {
 // C ABI for the harness.
 // ---------------------------------------------------------------------------
 
+/// `sizeof(OptionsClass)` on the Rust side.
+///
+/// `OPTIONS.H:91-94`'s four flags share one packed `Bits: u32` word, so the
+/// Rust struct must match the C++ `sizeof(OptionsClass)` exactly. The
+/// harness compares the two; a translator regression that gave each flag
+/// its own `u32` would inflate the struct by 12 bytes and shift every
+/// `Key*` hotkey field off its shipped offset.
+#[no_mangle]
+pub extern "C" fn cnc_options_struct_size() -> usize {
+    std::mem::size_of::<generated::OptionsClass>()
+}
+
+/// Byte offset of a named `OptionsClass` field on the Rust side.
+///
+/// The harness uses this to pin the field offsets that the packed bitfield
+/// word affects: `KeyForceMove1` is the first member after the flags, so its
+/// offset proves the four flags did not inflate the struct.
+#[no_mangle]
+pub extern "C" fn cnc_options_field_offset(field: i32) -> usize {
+    use generated::OptionsClass;
+    match field {
+        0 => std::mem::offset_of!(OptionsClass, GameSpeed),
+        1 => std::mem::offset_of!(OptionsClass, ScrollRate),
+        2 => std::mem::offset_of!(OptionsClass, Volume),
+        3 => std::mem::offset_of!(OptionsClass, ScoreVolume),
+        4 => std::mem::offset_of!(OptionsClass, MultiScoreVolume),
+        5 => std::mem::offset_of!(OptionsClass, Brightness),
+        6 => std::mem::offset_of!(OptionsClass, Tint),
+        7 => std::mem::offset_of!(OptionsClass, Saturation),
+        8 => std::mem::offset_of!(OptionsClass, Contrast),
+        9 => std::mem::offset_of!(OptionsClass, Bits),
+        10 => std::mem::offset_of!(OptionsClass, KeyForceMove1),
+        11 => std::mem::offset_of!(OptionsClass, KeyPrevious),
+        12 => std::mem::offset_of!(OptionsClass, KeyBookmark1),
+        _ => usize::MAX,
+    }
+}
+
 #[no_mangle]
 pub extern "C" fn cnc_options_create() -> *mut Options {
     Box::into_raw(Box::new(Options::new()))
@@ -584,6 +636,10 @@ pub extern "C" fn cnc_options_record() -> OptionsRecord {
 #[no_mangle]
 pub extern "C" fn cnc_options_reset_engine() {
     reset_engine()
+}
+#[no_mangle]
+pub extern "C" fn cnc_options_set_session_type(game_type: i32) {
+    set_session_type(game_type as generated::GameType)
 }
 #[no_mangle]
 pub extern "C" fn cnc_options_set_file_available(on: i32) {
@@ -675,6 +731,7 @@ getter!(cnc_options_game_speed, game_speed, u32);
 getter!(cnc_options_scroll_rate, scroll_rate, i32);
 getter!(cnc_options_volume, volume_raw, u32);
 getter!(cnc_options_score_volume, score_volume_raw, u32);
+getter!(cnc_options_multi_score_volume, multi_score_volume_raw, u32);
 getter!(cnc_options_brightness, brightness_raw, u32);
 getter!(cnc_options_saturation, saturation_raw, u32);
 getter!(cnc_options_contrast, contrast_raw, u32);

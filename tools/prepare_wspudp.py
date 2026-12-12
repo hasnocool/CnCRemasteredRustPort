@@ -240,6 +240,10 @@ def main() -> int:
     cpp_path.write_text(cpp)
     header = rewrite_header(header_path.read_text())
     header_path.write_text(header)
+    from cnc_long import pin_long_file
+    for f in sorted(directory.rglob("*")):
+        if f.suffix in (".cpp", ".h", ".hpp") and f.is_file():
+            pin_long_file(f)
 
     cpp = cpp_path.read_text()
     header = header_path.read_text()

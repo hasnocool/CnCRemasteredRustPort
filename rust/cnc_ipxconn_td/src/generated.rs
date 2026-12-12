@@ -137,7 +137,7 @@ impl Default for IPXAddressClass {
         unsafe {
             {
                 let mut __v: IPXAddressClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -194,7 +194,7 @@ pub unsafe fn construct(
         mut id: i32,
         mut name: *mut c_char,
     ) {
-        
+
         IPXAddressClass::construct_0(&raw mut (*this).Address);
         (&raw mut (*this).ImmediateAddress).write(<[u8; 6]>::default());
         (&raw mut (*this).Immed_Set).write(0_i32);
@@ -516,7 +516,7 @@ unsafe impl<T> Sync for Socket_18_SyncCell<T> {}
 unsafe impl<T> Send for Socket_18_SyncCell<T> {}
 
 unsafe fn __static_init_Socket_18() -> Socket_18_SyncCell<u16> {
-    Socket_18_SyncCell(unsafe {  0_u16 
+    Socket_18_SyncCell(unsafe {  0_u16
     })
 }
 
@@ -549,7 +549,7 @@ unsafe impl<T> Sync for ConnectionNum_19_SyncCell<T> {}
 unsafe impl<T> Send for ConnectionNum_19_SyncCell<T> {}
 
 unsafe fn __static_init_ConnectionNum_19() -> ConnectionNum_19_SyncCell<i32> {
-    ConnectionNum_19_SyncCell(unsafe {  0_i32 
+    ConnectionNum_19_SyncCell(unsafe {  0_i32
     })
 }
 
@@ -582,7 +582,7 @@ unsafe impl<T> Sync for ListenECB_21_SyncCell<T> {}
 unsafe impl<T> Send for ListenECB_21_SyncCell<T> {}
 
 unsafe fn __static_init_ListenECB_21() -> ListenECB_21_SyncCell<*mut ECB> {
-    ListenECB_21_SyncCell(unsafe {  std::ptr::null_mut() 
+    ListenECB_21_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -615,7 +615,7 @@ unsafe impl<T> Sync for ListenHeader_22_SyncCell<T> {}
 unsafe impl<T> Send for ListenHeader_22_SyncCell<T> {}
 
 unsafe fn __static_init_ListenHeader_22() -> ListenHeader_22_SyncCell<*mut IPXHEADER> {
-    ListenHeader_22_SyncCell(unsafe {  std::ptr::null_mut() 
+    ListenHeader_22_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -648,7 +648,7 @@ unsafe impl<T> Sync for ListenBuf_23_SyncCell<T> {}
 unsafe impl<T> Send for ListenBuf_23_SyncCell<T> {}
 
 unsafe fn __static_init_ListenBuf_23() -> ListenBuf_23_SyncCell<*mut c_char> {
-    ListenBuf_23_SyncCell(unsafe {  std::ptr::null_mut() 
+    ListenBuf_23_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -681,7 +681,7 @@ unsafe impl<T> Sync for SendECB_24_SyncCell<T> {}
 unsafe impl<T> Send for SendECB_24_SyncCell<T> {}
 
 unsafe fn __static_init_SendECB_24() -> SendECB_24_SyncCell<*mut ECB> {
-    SendECB_24_SyncCell(unsafe {  std::ptr::null_mut() 
+    SendECB_24_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -714,7 +714,7 @@ unsafe impl<T> Sync for SendHeader_25_SyncCell<T> {}
 unsafe impl<T> Send for SendHeader_25_SyncCell<T> {}
 
 unsafe fn __static_init_SendHeader_25() -> SendHeader_25_SyncCell<*mut IPXHEADER> {
-    SendHeader_25_SyncCell(unsafe {  std::ptr::null_mut() 
+    SendHeader_25_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -747,7 +747,7 @@ unsafe impl<T> Sync for SendBuf_26_SyncCell<T> {}
 unsafe impl<T> Send for SendBuf_26_SyncCell<T> {}
 
 unsafe fn __static_init_SendBuf_26() -> SendBuf_26_SyncCell<*mut c_char> {
-    SendBuf_26_SyncCell(unsafe {  std::ptr::null_mut() 
+    SendBuf_26_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -780,7 +780,7 @@ unsafe impl<T> Sync for Handler_27_SyncCell<T> {}
 unsafe impl<T> Send for Handler_27_SyncCell<T> {}
 
 unsafe fn __static_init_Handler_27() -> Handler_27_SyncCell<i32> {
-    Handler_27_SyncCell(unsafe {  0_i32 
+    Handler_27_SyncCell(unsafe {  0_i32
     })
 }
 
@@ -813,7 +813,7 @@ unsafe impl<T> Sync for Configured_28_SyncCell<T> {}
 unsafe impl<T> Send for Configured_28_SyncCell<T> {}
 
 unsafe fn __static_init_Configured_28() -> Configured_28_SyncCell<i32> {
-    Configured_28_SyncCell(unsafe {  0 
+    Configured_28_SyncCell(unsafe {  0
     })
 }
 
@@ -846,7 +846,7 @@ unsafe impl<T> Sync for SocketOpen_29_SyncCell<T> {}
 unsafe impl<T> Send for SocketOpen_29_SyncCell<T> {}
 
 unsafe fn __static_init_SocketOpen_29() -> SocketOpen_29_SyncCell<i32> {
-    SocketOpen_29_SyncCell(unsafe {  0 
+    SocketOpen_29_SyncCell(unsafe {  0
     })
 }
 
@@ -879,7 +879,7 @@ unsafe impl<T> Sync for Listening_30_SyncCell<T> {}
 unsafe impl<T> Send for Listening_30_SyncCell<T> {}
 
 unsafe fn __static_init_Listening_30() -> Listening_30_SyncCell<i32> {
-    Listening_30_SyncCell(unsafe {  0 
+    Listening_30_SyncCell(unsafe {  0
     })
 }
 
@@ -912,7 +912,7 @@ unsafe impl<T> Sync for PacketLen_20_SyncCell<T> {}
 unsafe impl<T> Send for PacketLen_20_SyncCell<T> {}
 
 unsafe fn __static_init_PacketLen_20() -> PacketLen_20_SyncCell<i32> {
-    PacketLen_20_SyncCell(unsafe {  0_i32 
+    PacketLen_20_SyncCell(unsafe {  0_i32
     })
 }
 

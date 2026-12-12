@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // The behaviour the scroll's closure carries -- the countdown clock, the base
 // help/sidebar input hooks, and the pointer-code overrides, recorded rather
 // than painted.
@@ -17,7 +20,7 @@
 #include "scroll.h"
 
 /* `TIMER.CPP`'s tick source, pinned to the harness knob. */
-long CountDownStubTicks = 0;
+cnc_long CountDownStubTicks = 0;
 int TimerSystemOn = 1;
 
 /* `TIMER.CPP:63-73`. */
@@ -30,16 +33,16 @@ TimerClass::TimerClass(BaseTimerEnum timer, int on)
 }
 
 /* `TIMER.CPP:91-106`: the shipped read, routed at the writable knob. */
-long TimerClass::Get_Ticks(void)
+cnc_long TimerClass::Get_Ticks(void)
 {
 	return(CountDownStubTicks);
 }
 
 /* `TIMER.CPP:124-132`. */
-long TimerClass::Time(void)
+cnc_long TimerClass::Time(void)
 {
 	if (Started) {
-		long ticks = Get_Ticks();
+		cnc_long ticks = Get_Ticks();
 		Accumulated += ticks - (Started-1);
 		Started = ticks+1;
 	}
@@ -47,15 +50,15 @@ long TimerClass::Time(void)
 }
 
 /* `TIMER.CPP:149-155`. */
-long TimerClass::Stop(void)
+cnc_long TimerClass::Stop(void)
 {
-	long time = Time();
+	cnc_long time = Time();
 	Started = 0;
 	return(time);
 }
 
 /* `TIMER.CPP:170-177`. */
-long TimerClass::Start(void)
+cnc_long TimerClass::Start(void)
 {
 	if (!Started) {
 		Started = Get_Ticks()+1;
@@ -64,7 +67,7 @@ long TimerClass::Start(void)
 }
 
 /* `TIMER.CPP:194-201`. */
-long TimerClass::Set(long value, int start)
+cnc_long TimerClass::Set(cnc_long value, int start)
 {
 	Started = 0;
 	Accumulated = value;
@@ -72,7 +75,7 @@ long TimerClass::Set(long value, int start)
 	return(Time());
 }
 
-inline long TimerClass::Reset(int start)
+inline cnc_long TimerClass::Reset(int start)
 {
 	return(Set(0, start));
 }
@@ -86,9 +89,9 @@ CountDownTimerClass::CountDownTimerClass(BaseTimerEnum timer, int on)
 }
 
 /* `TIMERDWN.CPP:90-99`. */
-long CountDownTimerClass::Time(void)
+cnc_long CountDownTimerClass::Time(void)
 {
-	long ticks = DelayTime - TimerClass::Time();
+	cnc_long ticks = DelayTime - TimerClass::Time();
 	if (ticks < 0) {
 		ticks = 0;
 	}
@@ -96,7 +99,7 @@ long CountDownTimerClass::Time(void)
 }
 
 /* `TIMERDWN.CPP:115-121`. */
-long CountDownTimerClass::Set(long value, int start)
+cnc_long CountDownTimerClass::Set(cnc_long value, int start)
 {
 	DelayTime = value;
 	TimerClass::Reset(start);
@@ -104,19 +107,19 @@ long CountDownTimerClass::Set(long value, int start)
 }
 
 /* `TIMER.H:118-133`. */
-long CountDownTimerClass::Stop(void)
+cnc_long CountDownTimerClass::Stop(void)
 {
 	TimerClass::Stop();
 	return(Time());
 }
 
-long CountDownTimerClass::Start(void)
+cnc_long CountDownTimerClass::Start(void)
 {
 	TimerClass::Start();
 	return(Time());
 }
 
-inline long CountDownTimerClass::Reset(int start)
+inline cnc_long CountDownTimerClass::Reset(int start)
 {
 	return(TimerClass::Reset(start));
 }
@@ -196,12 +199,12 @@ extern "C" void CNC_Scroll_Base_Record_Reset(void)
 }
 
 /* The harness's clock knob, beside the read the Rust side mirrors. */
-extern "C" void CNC_Scroll_Set_Ticks(long ticks)
+extern "C" void CNC_Scroll_Set_Ticks(cnc_long ticks)
 {
 	CountDownStubTicks = ticks;
 }
 
-extern "C" long CNC_Scroll_Get_Ticks(void)
+extern "C" cnc_long CNC_Scroll_Get_Ticks(void)
 {
 	return(CountDownStubTicks);
 }

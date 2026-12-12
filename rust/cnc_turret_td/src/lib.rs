@@ -149,7 +149,7 @@ static mut RECORD: Record = Record {
     DriveCtor_LastHouse: -1,
 };
 
-static mut FRAME: i64 = 1000;
+static mut FRAME: i32 = 1000; // cnc_long pin: long -> i32
 static mut UNIT_TYPE_TABLE: [UnitTypeClass; 64] = [UnitTypeClass {
     Type: 0,
     IsTurretEquipped: 0,
@@ -176,11 +176,11 @@ pub fn record_ptr() -> *const Record {
     &raw const RECORD
 }
 
-pub fn set_frame(value: i64) {
+pub fn set_frame(value: i32) {
     unsafe { FRAME = value }
 }
 
-pub fn get_frame() -> i64 {
+pub fn get_frame() -> i32 {
     unsafe { FRAME }
 }
 
@@ -238,7 +238,7 @@ pub fn dummy_bullet_ptr() -> *mut BulletClass {
 
 // -- hooks called from the generated code -----------------------------------
 
-pub unsafe fn rec_frame() -> i64 {
+pub unsafe fn rec_frame() -> i32 {
     unsafe { *(&raw const FRAME) }
 }
 
@@ -383,7 +383,7 @@ impl Turret {
     pub fn set_is_turret_locked_down(&mut self, value: u32) {
         self.inner.IsTurretLockedDown = value;
     }
-    pub fn set_reload(&mut self, started: i64, delay: i64) {
+    pub fn set_reload(&mut self, started: i32, delay: i32) {
         self.inner.Reload.Started = started;
         self.inner.Reload.DelayTime = delay;
     }
@@ -403,13 +403,13 @@ impl Turret {
     pub fn is_rotating(&self) -> u32 {
         self.inner.IsRotating
     }
-    pub fn reload_time(&self) -> i64 {
+    pub fn reload_time(&self) -> i32 {
         unsafe { TCountDownTimerClass::Time(&raw const self.inner.Reload) }
     }
-    pub fn reload_started(&self) -> i64 {
+    pub fn reload_started(&self) -> i32 {
         self.inner.Reload.Started
     }
-    pub fn reload_delay(&self) -> i64 {
+    pub fn reload_delay(&self) -> i32 {
         self.inner.Reload.DelayTime
     }
 
@@ -583,24 +583,24 @@ pub unsafe extern "C" fn cnc_turret_td_set_is_turret_locked_down(
 #[no_mangle]
 pub unsafe extern "C" fn cnc_turret_td_set_reload(
     turret: *mut TurretHandle,
-    started: i64,
-    delay: i64,
+    started: i32,
+    delay: i32,
 ) {
     (*turret).set_reload(started, delay)
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_turret_td_get_reload_time(turret: *const TurretHandle) -> i64 {
+pub unsafe extern "C" fn cnc_turret_td_get_reload_time(turret: *const TurretHandle) -> i32 {
     (*turret).reload_time()
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_turret_td_get_reload_started(turret: *const TurretHandle) -> i64 {
+pub unsafe extern "C" fn cnc_turret_td_get_reload_started(turret: *const TurretHandle) -> i32 {
     (*turret).reload_started()
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_turret_td_get_reload_delay(turret: *const TurretHandle) -> i64 {
+pub unsafe extern "C" fn cnc_turret_td_get_reload_delay(turret: *const TurretHandle) -> i32 {
     (*turret).reload_delay()
 }
 
@@ -635,12 +635,12 @@ pub extern "C" fn cnc_turret_td_record_get() -> *const Record {
 }
 
 #[no_mangle]
-pub extern "C" fn cnc_turret_td_set_frame(value: i64) {
+pub extern "C" fn cnc_turret_td_set_frame(value: i32) {
     set_frame(value)
 }
 
 #[no_mangle]
-pub extern "C" fn cnc_turret_td_get_frame() -> i64 {
+pub extern "C" fn cnc_turret_td_get_frame() -> i32 {
     get_frame()
 }
 

@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // Closure TIBERIANDAWN/WIN32LIB/KEYBOARD.CPP needs, narrowed to the reached
 // slice with shipped spellings (KEYBOARD.H WWKeyboardClass/WWKEY bits/VK
 // codes). The Win32 keyboard/message APIs (VkKeyScan, GetKeyState,
@@ -110,8 +113,8 @@ class WWKeyboardClass {
 		unsigned char AsciiRemap[2048];
 		unsigned short Buffer[256];
 		unsigned char ToggleKeys[256];
-		long Head;
-		long Tail;
+		cnc_long Head;
+		cnc_long Tail;
 		int MState;
 		int Conditional;
 		HANDLE CurrentCursor;

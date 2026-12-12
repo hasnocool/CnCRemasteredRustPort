@@ -92,9 +92,9 @@ fn shipped_constants_and_tables() {
         assert_eq!(text_of(event_name(i)), *want, "name {i}");
     }
     // size_of(EventClass, Data.X) per index, over the stub layout (the
-    // Linux host's `unsigned long` CRC widens FRAMEINFO to 16).
+    // pinned `cnc_ulong` CRC keeps FRAMEINFO at 8).
     let lengths = [
-        0, 4, 8, 2, 2, 0, 0, 4, 0, 4, 8, 1, 1, 2, 8, 0, 12, 2, 2, 4, 0, 0, 1, 16, 4, 4, 2,
+        0, 4, 8, 2, 2, 0, 0, 4, 0, 4, 8, 1, 1, 2, 8, 0, 12, 2, 2, 4, 0, 0, 1, 8, 4, 4, 2,
     ];
     for (i, want) in lengths.iter().enumerate() {
         assert_eq!(event_length(i) as i32, *want, "length {i}");

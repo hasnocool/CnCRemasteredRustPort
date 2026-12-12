@@ -1,3 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // Bounded stub-routing attempt for `TIBERIANDAWN/DLLInterface.cpp` (4543 own
 // live lines, shipped defines; Lane H2), extended in the dllinterface_td
 // unblock wave.
@@ -71,13 +76,13 @@
 
 /* Win32 word packing used by the FUNCTION.H coordinate helpers. */
 #ifndef MAKE_LONG
-#define MAKE_LONG(l, h) ((unsigned long)(((unsigned short)(l)) | (((unsigned long)(unsigned short)(h)) << 16)))
+#define MAKE_LONG(l, h) ((cnc_ulong)(((unsigned short)(l)) | (((cnc_ulong)(unsigned short)(h)) << 16)))
 #endif
 #ifndef LOW_WORD
 #define LOW_WORD(l) ((unsigned short)(l))
 #endif
 #ifndef HIGH_WORD
-#define HIGH_WORD(l) ((unsigned short)(((unsigned long)(l)) >> 16))
+#define HIGH_WORD(l) ((unsigned short)(((cnc_ulong)(l)) >> 16))
 #endif
 
 typedef short CELL;
@@ -2321,7 +2326,7 @@ inline int Coord_Y(COORDINATE coord) {return (short)(HIGH_WORD(coord));}
 inline int Cell_X(CELL cell) {return (int)(((unsigned)cell) & 0x3F);}
 inline int Cell_Y(CELL cell) {return (int)(((unsigned)cell) >> 6);}
 inline COORDINATE Cell_Coord(CELL cell) {return (COORDINATE) MAKE_LONG( (((cell & 0x0FC0)<<2)|0x80), ((((cell & 0x003F)<<1)+1)<<7) );}
-inline COORDINATE XYPixel_Coord(int x, int y) {return ((COORDINATE)MAKE_LONG((int)(((long)y*(long)ICON_LEPTON_H)/(long)ICON_PIXEL_H), (int)(((long)x*(long)ICON_LEPTON_W)/(long)ICON_PIXEL_W)));}
+inline COORDINATE XYPixel_Coord(int x, int y) {return ((COORDINATE)MAKE_LONG((int)(((cnc_long)y*(cnc_long)ICON_LEPTON_H)/(cnc_long)ICON_PIXEL_H), (int)(((cnc_long)x*(cnc_long)ICON_LEPTON_W)/(cnc_long)ICON_PIXEL_W)));}
 CELL Coord_Cell(COORDINATE coord);
 inline FacingType Dir_Facing(DirType facing) {return (FacingType)(((unsigned char)(facing+0x10)&0xFF)>>5);}
 inline DirType Facing_Dir(FacingType facing) {return (DirType)((int)facing << 5);}

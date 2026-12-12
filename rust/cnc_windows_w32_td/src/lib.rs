@@ -241,10 +241,10 @@ pub fn more_text() -> String {
     }
 }
 pub fn more_space() -> i32 {
-    unsafe { *generated::MoreSpace_73_get() }
+    unsafe { *generated::MoreSpace_72_get() }
 }
 pub fn scroll_counter() -> i32 {
-    unsafe { *generated::ScrollCounter_63_get() }
+    unsafe { *generated::ScrollCounter_62_get() }
 }
 pub fn recorder_reset() {
     unsafe {

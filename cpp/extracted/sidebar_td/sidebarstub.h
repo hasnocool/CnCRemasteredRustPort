@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // The closure `sidebar.cpp` needs from the object model -- Red Alert copy.
 //
 // `REDALERT/SIDEBAR.CPP` includes `function.h`, the umbrella that pulls in
@@ -306,7 +309,7 @@ extern int Stub_Gadget_Zap_Count;
 extern int Stub_Gadget_Flag_Redraw_Count;
 extern int Stub_Control_Action_Count;
 extern int Stub_Shape_Draw_Count;
-extern unsigned long Stub_Shape_Last_Data;
+extern cnc_ulong Stub_Shape_Last_Data;
 
 /* `GADGET.H:96-110`'s base, narrowed to the closure. */
 class GadgetClass {
@@ -500,7 +503,7 @@ inline void ShapeButtonClass::Set_Shape(void const * data)
 inline int ShapeButtonClass::Draw_Me(int forced)
 {
 	Stub_Shape_Draw_Count++;
-	Stub_Shape_Last_Data = (unsigned long)ShapeData;
+	Stub_Shape_Last_Data = (cnc_ulong)ShapeData;
 	return(ToggleClass::Draw_Me(forced));
 }
 
@@ -759,9 +762,9 @@ int Stub_Power_Refresh_Count(void);
 int Stub_Flag_Redraw_Count(void);
 int Stub_Flag_Redraw_Last(void);
 int Stub_Add_Button_Count(void);
-unsigned long Stub_Add_Button_Last(void);
+cnc_ulong Stub_Add_Button_Last(void);
 int Stub_Remove_Button_Count(void);
-unsigned long Stub_Remove_Button_Last(void);
+cnc_ulong Stub_Remove_Button_Last(void);
 int Stub_View_Dims_Count(void);
 int Stub_View_Dims_Last_X(void);
 int Stub_View_Dims_Last_Y(void);
@@ -793,7 +796,7 @@ int Stub_BStart_Count(void);
 int Stub_BEnd_Count(void);
 int Stub_Bench_Last(void);
 int Stub_Draw_Count(void);
-unsigned long Stub_Draw_Last_Shape(void);
+cnc_ulong Stub_Draw_Last_Shape(void);
 int Stub_Draw_Last_Num(void);
 int Stub_Draw_Last_X(void);
 int Stub_Draw_Last_Y(void);

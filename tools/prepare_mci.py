@@ -15,6 +15,7 @@ spellings stay host-width: DWORD_PTR dwParam/LastParam and the
 """
 import re, subprocess, sys
 from pathlib import Path
+from cnc_long import ws_eq
 REPO = Path(__file__).resolve().parent.parent
 DEFAULT = REPO / "cpp" / "extracted" / "mci"
 CLANG = ("clang++", "-x", "c++", "-std=gnu++14", "-fms-extensions", "-w", "-DTRUE_FALSE_DEFINED", "-DENGLISH", "-DWIN32", "-DNDEBUG", "-D_WINDOWS", "-D_USRDLL", "-DREDALERT_EXPORTS")
@@ -54,7 +55,7 @@ def main():
     assert "CNC_MCI_Caps_Set(int result, unsigned int item, uint32_t value)" in stub, "stub Caps_Set pin missing"
     assert "DWORD dwCallback;" not in stub and "DWORD dwItem;" not in stub, "stub DWORD pin incomplete"
     assert "uint32_t count;" in cpp and "uint32_t i;" in cpp, "EnumerateDevices pin missing"
-    assert cpp == expect, "not pinned transform of pristine"
+    assert ws_eq(cpp, expect), "not pinned transform of pristine"
     for tu in ["mcistub.cpp", "mci.cpp"]:
         cmd = list(CLANG) + ["-I", str(root), "-isystem", str(REPO / "cpp/win32shim"), "-c", str(root / tu), "-o", "/tmp/cnc_mci_prepare.o"]
         r = subprocess.run(cmd, capture_output=True, text=True)

@@ -57,7 +57,7 @@ pub fn call_count() -> i32 {
     unsafe { generated::CNC_LOADPAL_W32_TD_CallCount() }
 }
 pub fn last_size() -> u64 {
-    unsafe { generated::CNC_LOADPAL_W32_TD_LastSize() }
+    unsafe { generated::CNC_LOADPAL_W32_TD_LastSize() as u64 }
 }
 pub fn last_ptr() -> *mut c_void {
     unsafe { generated::CNC_LOADPAL_W32_TD_LastPtr() }

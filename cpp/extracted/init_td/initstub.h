@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // The closure `init.cpp` needs from the rest of the game -- Red Alert copy.
 //
 // `REDALERT/INIT.CPP` includes `function.h` (the umbrella), `loaddlg.h`,
@@ -445,8 +448,8 @@ extern int CurrentCD;
 
 class Buffer {
 	public:
-		long BufferSize;
-		Buffer(long size = 0) : BufferSize(size) {}
+		cnc_long BufferSize;
+		Buffer(cnc_long size = 0) : BufferSize(size) {}
 		Buffer(void) : BufferSize(0) {}
 };
 extern Buffer * TheaterBuffer;
@@ -467,8 +470,8 @@ class CDFileClass {
 class CCFileClass : public CDFileClass {
 	public:
 		unsigned char Data[8192];
-		long DataLen;
-		long Pos;
+		cnc_long DataLen;
+		cnc_long Pos;
 		char NameBuf[260];
 		CCFileClass(char const * filename) : DataLen(0), Pos(0) {
 			memset(Data, 0, sizeof(Data));
@@ -478,24 +481,24 @@ class CCFileClass : public CDFileClass {
 		CCFileClass(void) : DataLen(0), Pos(0) { memset(Data, 0, sizeof(Data)); NameBuf[0] = 0; }
 		int Is_Available(void) { return StubRecord.RegInstalled ? 1 : 0; }
 		int Open(int rights = READ) { (void)rights; Pos = 0; return 1; }
-		long Read(void * buffer, long size) {
-			long n = size;
+		cnc_long Read(void * buffer, cnc_long size) {
+			cnc_long n = size;
 			if (Pos + n > DataLen) n = DataLen - Pos;
 			if (n < 0) n = 0;
 			memcpy(buffer, Data + Pos, (size_t)n);
 			Pos += n;
 			return n;
 		}
-		long Write(void const * buffer, long size) {
-			long n = size;
-			if (Pos + n > (long)sizeof(Data)) n = (long)sizeof(Data) - Pos;
+		cnc_long Write(void const * buffer, cnc_long size) {
+			cnc_long n = size;
+			if (Pos + n > (cnc_long)sizeof(Data)) n = (cnc_long)sizeof(Data) - Pos;
 			if (n < 0) n = 0;
 			memcpy(Data + Pos, buffer, (size_t)n);
 			Pos += n;
 			if (Pos > DataLen) DataLen = Pos;
 			return n;
 		}
-		long Size(void) { return DataLen; }
+		cnc_long Size(void) { return DataLen; }
 		static int Set_Search_Drives(char const * drives = NULL);
 		static int Clear_Search_Drives(void);
 		void Close(void) {}
@@ -505,45 +508,45 @@ class CCFileClass : public CDFileClass {
 class RAMFileClass {
 	public:
 		unsigned char Data[8192];
-		long DataLen;
-		long Pos;
-		RAMFileClass(void const * data, long size) : DataLen(0), Pos(0) {
+		cnc_long DataLen;
+		cnc_long Pos;
+		RAMFileClass(void const * data, cnc_long size) : DataLen(0), Pos(0) {
 			memset(Data, 0, sizeof(Data));
 			if (data && size > 0) {
-				long n = size < (long)sizeof(Data) ? size : (long)sizeof(Data);
+				cnc_long n = size < (cnc_long)sizeof(Data) ? size : (cnc_long)sizeof(Data);
 				memcpy(Data, data, (size_t)n);
 				DataLen = n;
 			}
 		}
-		long Read(void * buffer, long size) {
-			long n = size;
+		cnc_long Read(void * buffer, cnc_long size) {
+			cnc_long n = size;
 			if (Pos + n > DataLen) n = DataLen - Pos;
 			if (n < 0) n = 0;
 			memcpy(buffer, Data + Pos, (size_t)n);
 			Pos += n;
 			return n;
 		}
-		long Size(void) { return DataLen; }
+		cnc_long Size(void) { return DataLen; }
 };
 class RawFileClass {
 	public:
 		unsigned char Data[8192];
-		long DataLen;
-		long Pos;
+		cnc_long DataLen;
+		cnc_long Pos;
 		RawFileClass(char const * filename) : DataLen(0), Pos(0) {
 			(void)filename;
 			memset(Data, 0, sizeof(Data));
 		}
 		int Is_Available(void) { return 0; }
-		long Read(void * buffer, long size) {
-			long n = size;
+		cnc_long Read(void * buffer, cnc_long size) {
+			cnc_long n = size;
 			if (Pos + n > DataLen) n = DataLen - Pos;
 			if (n < 0) n = 0;
 			memcpy(buffer, Data + Pos, (size_t)n);
 			Pos += n;
 			return n;
 		}
-		long Size(void) { return DataLen; }
+		cnc_long Size(void) { return DataLen; }
 };
 
 class INIClass {
@@ -759,7 +762,7 @@ class ScenarioClass {
 		int CarryOverMoney;
 		char ScenarioName[32];
 		int Scenario;
-		long RandomNumber;
+		cnc_long RandomNumber;
 		ScenarioClass(void) : Theater(THEATER_TEMPERATE), CDifficulty(DIFF_NORMAL),
 			Difficulty(DIFF_NORMAL), CarryOverMoney(0), Scenario(0), RandomNumber(0) {
 			ScenarioName[0] = 0;
@@ -1006,7 +1009,7 @@ class StubRandomClass {
 	public:
 		int ByteCount;
 		int BitCount;
-		long Accum;
+		cnc_long Accum;
 		StubRandomClass(void) : ByteCount(0), BitCount(0), Accum(0) {}
 		void Seed_Byte(int v) { ByteCount++; Accum += v; }
 		void Seed_Bit(int v) { BitCount++; Accum += v; }
@@ -1016,7 +1019,7 @@ extern StubRandomClass CryptRandom;
 /* Win32 surface the DVD / expansion / internet bodies reach. */
 typedef void * HANDLE;
 typedef void * HWND;
-typedef unsigned long DWORD;
+typedef cnc_ulong DWORD;
 typedef unsigned char * LPBYTE;
 typedef void * HKEY;
 #define INVALID_HANDLE_VALUE ((HANDLE)(intptr_t)-1)
@@ -1034,9 +1037,9 @@ struct WIN32_FIND_DATA {
 HANDLE FindFirstFile(char const * path, WIN32_FIND_DATA * data);
 int FindNextFile(HANDLE handle, WIN32_FIND_DATA * data);
 int FindClose(HANDLE handle);
-long RegOpenKeyEx(HKEY key, char const * subkey, DWORD options, DWORD sam, HKEY * result);
-long RegQueryValueEx(HKEY key, char const * name, DWORD * reserved, DWORD * type, LPBYTE data, DWORD * size);
-long RegCloseKey(HKEY key);
+cnc_long RegOpenKeyEx(HKEY key, char const * subkey, DWORD options, DWORD sam, HKEY * result);
+cnc_long RegQueryValueEx(HKEY key, char const * name, DWORD * reserved, DWORD * type, LPBYTE data, DWORD * size);
+cnc_long RegCloseKey(HKEY key);
 extern HKEY HKEY_LOCAL_MACHINE;
 
 /* Free functions the live bodies call. */
@@ -1048,7 +1051,7 @@ void Load_Title_Screen(char const * name, GraphicBufferClass * page, unsigned ch
 void Load_Picture(char const * name, GraphicBufferClass & dest, GraphicBufferClass & src, PaletteClass * palette, int mode);
 void Fancy_Text_Print(int text, int x, int y, RemapControlType * scheme, int color, int flags);
 void Set_Font(char const * font);
-void Set_Shape_Buffer(unsigned char * buffer, long size);
+void Set_Shape_Buffer(unsigned char * buffer, cnc_long size);
 void Play_Movie(VQType movie, ThemeType theme, bool captions = false);
 int Main_Menu(int timeout);
 bool Force_CD_Available(int cd);
@@ -1080,7 +1083,7 @@ void Fade_Palette_To(unsigned char * palette, int fade, void (*callback)(void));
 void Blit_Hid_Page_To_Seen_Buff(void);
 void Clear_KeyBuffer(void);
 extern bool AreThingiesEnabled;
-long Load_Uncompress(CCFileClass file, GraphicBufferClass & uncomp_buff, GraphicBufferClass & dest_buff, void * reserved_data);
+cnc_long Load_Uncompress(CCFileClass file, GraphicBufferClass & uncomp_buff, GraphicBufferClass & dest_buff, void * reserved_data);
 void *Load_Alloc_Data(CCFileClass file);
 void *Load_Alloc_Data(RAMFileClass file);
 void *Load_Alloc_Data(RawFileClass file);
@@ -1089,7 +1092,7 @@ void Play_Movie(char const * name, ThemeType theme, bool captions = false);
 void Play_Movie(char const * name);
 void Fancy_Text_Print(char const * fmt, int x, int y, unsigned fore, unsigned back, int flags, ...);
 int Version_Number(void);
-unsigned long timeGetTime(void);
+cnc_ulong timeGetTime(void);
 void Wait_Vert_Blank(void);
 void WWDOS_Shutdown(void);
 void Read_Scenario_Descriptions(void);
@@ -1138,7 +1141,7 @@ extern bool PlayerLoses;
 extern bool IsTanyaDead;
 extern bool SaveTanya;
 extern int BuildLevel;
-extern long Seed;
+extern cnc_long Seed;
 extern unsigned short CustomSeed;
 extern HousesType Whom;
 extern bool AntsEnabled;
@@ -1188,8 +1191,8 @@ extern CommProtocolType CommProtocol;
 extern int PlaybackGame;
 extern int RecordGame;
 extern int AllowAttract;
-extern unsigned long FrameSendRate;
-extern unsigned long MPlayerMaxAhead;
+extern cnc_ulong FrameSendRate;
+extern cnc_ulong MPlayerMaxAhead;
 extern char VersionText[16];
 extern void const * Green12FontPtr;
 extern void const * Green12GradFontPtr;

@@ -1,3 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // The closure `TIBERIANDAWN/DLLInterfaceEditor.cpp` needs from the game
 // core.
 //
@@ -188,7 +193,7 @@ extern GameType GameToPlay;
 extern unsigned int Scenario;
 extern ScenarioDirType ScenDir;
 extern char ScenarioName[_MAX_FNAME + _MAX_EXT];
-extern unsigned long ScenarioCRC;
+extern cnc_ulong ScenarioCRC;
 extern int BuildLevel;
 extern char IntroMovie[_MAX_FNAME + _MAX_EXT];
 extern char ActionMovie[_MAX_FNAME + _MAX_EXT];
@@ -198,15 +203,15 @@ extern char LoseMovie[_MAX_FNAME + _MAX_EXT];
 extern char MovieThemeName[_MAX_FNAME + _MAX_EXT];
 
 /* COM surface the editor host consumes. */
-typedef long HRESULT;
+typedef cnc_long HRESULT;
 typedef struct tagSAFEARRAYBOUND {
-	long lLbound;
-	unsigned long cElements;
+	cnc_long lLbound;
+	cnc_ulong cElements;
 } SAFEARRAYBOUND;
 typedef struct tagSAFEARRAY {
 	unsigned short vt;
 	unsigned int dims;
-	unsigned long cElements;
+	cnc_ulong cElements;
 	void *data;
 } SAFEARRAY;
 #define VT_UI1 17
@@ -217,7 +222,7 @@ HRESULT SafeArrayAccessData(SAFEARRAY *psa, void **ppvData);
 HRESULT SafeArrayUnaccessData(SAFEARRAY *psa);
 extern int Stub_SafeArrayCreateCount;
 extern int Stub_SafeArrayLastVT;
-extern unsigned long Stub_SafeArrayLastElements;
+extern cnc_ulong Stub_SafeArrayLastElements;
 extern int Stub_SafeArrayAccessCount;
 extern int Stub_SafeArrayUnaccessCount;
 extern int Stub_SafeArrayFailAccess;
@@ -297,7 +302,7 @@ public:
 	void One_Time_Editor(void);
 	void Init_Clear(void);
 	void Read_INI(char *ini);
-	bool Read_Binary(char const *root, unsigned long *crc);
+	bool Read_Binary(char const *root, cnc_ulong *crc);
 	CellClass &operator[](CELL cell);
 	CellClass &operator[](int cell);
 	CellClass *Ensure_Cells(void);
@@ -312,10 +317,10 @@ extern MapClass Map;
 extern int Stub_MapOneTimeEditorCount;
 extern int Stub_MapInitClearCount;
 extern int Stub_MapReadINICount;
-extern unsigned long Stub_MapReadINIChecksum;
+extern cnc_ulong Stub_MapReadINIChecksum;
 extern int Stub_MapReadBinaryCount;
 extern int Stub_MapReadBinaryOK;
-extern unsigned long Stub_MapReadBinaryCRC;
+extern cnc_ulong Stub_MapReadBinaryCRC;
 extern char Stub_MapReadBinaryLastRoot[512];
 
 /* Free-function recorders the TD body reaches. */

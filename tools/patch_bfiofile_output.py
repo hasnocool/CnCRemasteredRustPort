@@ -28,11 +28,11 @@ is the closure it needs.
    `*mut BufferIOFileClass` as `*mut RawFileClass`, which is only sound when the
    base's six fields sit at the derived's offset zero in the same order. C++'s
    single inheritance gives exactly that, and so does a `#[repr(C)]` struct that
-   declares them first. The same flatten `normalize_cpp2rust.py`'s
-   `hoist_base_fields` performs, applied here because the normaliser recovers the
-   base/derived pairs from an `unsafe impl Base for Derived` marker, and this
-   translation has none: the base is a real `impl RawFileClass` instead of a
-   trait impl.
+   declares them first. The normaliser's `hoist_base_fields` performs
+   this flatten via `hierarchy.json` (hoist_only pair), since it recovers
+   the base/derived pairs from the manifest when this translation has no
+   `unsafe impl Base for Derived` marker: the base is a real
+   `impl RawFileClass` instead of a trait impl.
 2. **The receiver cast.** `RawFileClass::X(this, ...)` inside `impl
    BufferIOFileClass` spells `this as *mut RawFileClass`. Inside `impl
    RawFileClass` nothing changes: there the receiver already has that type.
@@ -111,31 +111,34 @@ BASE = "RawFileClass"
 DERIVED = "BufferIOFileClass"
 
 
-def field_lines(text: str, struct_name: str) -> list:
-    """The lines of one struct's body, in declaration order."""
-    marker = "pub struct %s {" % struct_name
-    i = text.index(marker)
-    body = text[i:text.index("\n}\n", i)]
-    out = []
-    for line in body.splitlines():
-        m = re.match(r"\s*(?:pub\s+)?(\w+)\s*:", line)
-        if m:
-            out.append((m.group(1), line.strip().rstrip(",")))
-    return out
 
 
-def hoist_base_fields(text: str) -> str:
-    """Put the base's fields at the derived's offset zero, in order."""
-    base = field_lines(text, BASE)
-    if [n for n, _ in base] != list(BASE_FIELDS):
-        raise SystemExit(
-            "patch_bfiofile_output: the base's fields are not the six expected "
-            "(%s)" % ", ".join(n for n, _ in base))
-    marker = "pub struct %s {" % DERIVED
-    i = text.index(marker)
-    hoisted = ["    pub %s: %s," % (name, decl.split(":", 1)[1].strip())
-               for name, decl in base]
-    return text[:i] + marker + "\n" + "\n".join(hoisted) + text[i + len(marker):]
+def strip_hoist_blank_lines(text: str, expected: dict) -> str:
+    """Remove blank lines the normaliser's hoist inserted in derived
+    struct bodies (one after each hoisted block)."""
+    for name, count in expected.items():
+        marker = "pub struct %s {" % name
+        i = text.index(marker)
+        brace = i + len(marker) - 1
+        depth = 0
+        for k in range(brace, len(text)):
+            if text[k] == "{":
+                depth += 1
+            elif text[k] == "}":
+                depth -= 1
+                if depth == 0:
+                    break
+        lines = text[brace + 1:k].split("\n")
+        inner = lines[1:-1]
+        kept = [line for line in inner if line.strip()]
+        removed = len(inner) - len(kept)
+        if removed != count:
+            raise SystemExit(
+                "patch_bfiofile_output: %s has %d hoist blank lines, "
+                "expected %d" % (name, removed, count))
+        text = (text[:brace + 1] + "\n" + "\n".join(kept) + "\n"
+                + text[k:])
+    return text
 
 
 def impl_blocks(text: str):
@@ -264,7 +267,7 @@ def main() -> int:
             raise SystemExit(
                 "patch_bfiofile_output: the base method `%s` is missing" % method)
 
-    text = hoist_base_fields(text)
+    text = strip_hoist_blank_lines(text, {DERIVED: 1})
     text = cast_receiver(text)
     text = publish_state(text)
     text = spell_the_free(text)

@@ -1,16 +1,19 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 /* $Header: /CounterStrike/BULLET.CPP 1     3/03/97 10:24a Joe_bostic $ */
@@ -399,7 +402,7 @@ void BulletClass::AI(void)
 		case IMPACT_EDGE:
 			Mark();
 			if (Payback != NULL && Class->Type == BULLET_GPS_SATELLITE) {
-				
+
 				bool reveal = false;
 				if (Session.Type != GAME_GLYPHX_MULTIPLAYER) {
 					if (Payback->House == PlayerPtr) {
@@ -524,7 +527,7 @@ int BulletClass::Shape_Number(void) const
 	**	For tumbling projectiles, fetch offset stage.
 	*/
 	if (Class->Tumble > 0) {
-		shapenum += (long)Frame % Class->Tumble;
+		shapenum += (cnc_long)Frame % Class->Tumble;
 	}
 
 	return(shapenum);
@@ -595,7 +598,7 @@ void BulletClass::Draw_It(int x, int y, WindowNumberType window) const
 	if (Class->IsTranslucent) {
 		flags = SHAPE_GHOST;
 	}
-	if (Class->IsSubSurface) 
+	if (Class->IsSubSurface)
 	{
 		// Add 'this' parameter to call new shape draw intercept. ST - 5/22/2019
 		CC_Draw_Shape(this, shapeptr, shapenum, x, y, window, flags|SHAPE_PREDATOR|SHAPE_CENTER|SHAPE_WIN_REL|SHAPE_FADING, NULL, DisplayClass::FadingShade);
@@ -1082,7 +1085,7 @@ void BulletClass::Bullet_Explodes(bool forced)
 
 //				if (Payback && Payback->House == PlayerPtr && stricmp(Class->Name(), "GPSSATELLITE") == 0) {
 	if (Payback && Class->Type == BULLET_GPS_SATELLITE) {
-		
+
 		bool reveal = false;
 		if (Session.Type != GAME_GLYPHX_MULTIPLAYER) {
 			if (Payback->House == PlayerPtr) {
@@ -1093,7 +1096,7 @@ void BulletClass::Bullet_Explodes(bool forced)
 				reveal = true;
 			}
 		}
-		
+
 		if (reveal) {
 			if (!Map.Is_Radar_Active()) {
 				Map.Radar_Activate(1);

@@ -26,6 +26,7 @@ Idempotent: every rewrite is guarded and the *post* state is asserted.
 
 Usage: prepare_mouse.py [DIR]
 """
+import json
 import re
 import subprocess
 import sys
@@ -190,11 +191,18 @@ def assert_closure(root: Path) -> None:
                 "prepare_mouse: the closure spelling `%s` is no longer reached"
                 % name)
 
+    # Pin-aware: regen's cnc_long pass rewrites the stub in place
+    # (`unsigned long` -> `cnc_ulong`, `long` -> `cnc_long`), so accept
+    # either spelling by normalising the pinned forms back for the check.
+    def _unpin(text):
+        text = re.sub(r"\bcnc_ulong\b", "unsigned long", text)
+        return re.sub(r"\bcnc_long\b", "long", text)
+
     for name in STUB_NAMES:
-        if name not in stub_h:
+        if name not in _unpin(stub_h):
             raise SystemExit("prepare_mouse: the stub is missing `%s`" % name)
     for name in STUB_DEFINES:
-        if name not in stub_cpp:
+        if name not in _unpin(stub_cpp):
             raise SystemExit(
                 "prepare_mouse: the stub TU is missing `%s`" % name)
 
@@ -217,6 +225,41 @@ def assert_closure(root: Path) -> None:
         raise SystemExit("prepare_mouse: the MOUSE.SHP spelling is gone")
 
 
+def write_bitfield_manifest(root: Path) -> None:
+    """Write bitfields.json from the module header for normalize.
+
+    `MOUSE.H:101` declares `MouseClass`'s `IsSmall` as a one-bit
+    `unsigned` member. MSVC x86 allocates it in a 32-bit `unsigned` unit,
+    so the shipped layout is one packed word holding bit 0. The translator
+    lowers the flag to a full `u32` field, which coincidentally keeps the
+    size but lets any stray upper bits read as "small mouse"; the shared
+    `normalize_cpp2rust.py --bitfields` pass lowers it to one
+    `pub Bits: u32` word with get_/set_ accessors (the cell/target/coord
+    precedent), restoring the shipped one-bit semantics.
+
+    The manifest is scanned out of the module's own header (the same file
+    the harness compiles), so a change to the shipped width fails here.
+    """
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import scan_bitfields
+    scanned = scan_bitfields.scan(root / "mouse.h")
+    want = ["IsSmall"]
+    mouse = [e for e in scanned
+             if e.get("struct_name") == "MouseClass"
+             and [f["name"] for f in e["fields"]] == want]
+    if (len(mouse) != 1 or mouse[0]["status"] != "ok"
+            or mouse[0]["storage"] != "u32" or mouse[0]["total_bits"] != 1):
+        raise SystemExit(
+            "prepare_mouse: expected one ok MouseClass 1-bit bitfield "
+            "entry, got %s" % [(e.get("struct_name"), e["status"]) for e in mouse])
+    widths = [(f["name"], f["width"], f["offset"]) for f in mouse[0]["fields"]]
+    if widths != [("IsSmall", 1, 0)]:
+        raise SystemExit(
+            "prepare_mouse: MouseClass flag widths moved: %s" % (widths,))
+    (root / "bitfields.json").write_text(
+        json.dumps(mouse, indent=2) + "\n")
+
+
 def main() -> int:
     root = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT
     if not root.is_dir():
@@ -227,6 +270,7 @@ def main() -> int:
     compile_one(root, "mouse.cpp")
     compile_one(root, "mousestub.cpp")
     assert_closure(root)
+    write_bitfield_manifest(root)
 
     print("prepare_mouse: umbrella routed at mousestub.h; "
           "0 errors, 2 TUs, %d closure names verified%s"

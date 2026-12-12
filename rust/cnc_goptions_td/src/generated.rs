@@ -310,7 +310,7 @@ impl Default for OptionsClass {
         unsafe {
             {
                 let mut __v: OptionsClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -480,7 +480,7 @@ impl Default for GadgetClass {
         unsafe {
             {
                 let mut __v: GadgetClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -682,7 +682,7 @@ impl Default for GameOptionsClass {
         unsafe {
             {
                 let mut __v: GameOptionsClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1428,7 +1428,7 @@ unsafe impl<T> Sync for _constants_32_SyncCell<T> {}
 unsafe impl<T> Send for _constants_32_SyncCell<T> {}
 
 unsafe fn __static_init__constants_32() -> _constants_32_SyncCell<[anon_31; 7]> {
-    _constants_32_SyncCell(unsafe { 
+    _constants_32_SyncCell(unsafe {
     [
         anon_31 {
             ID: (GameOptionsClass_GameOptionsButtonEnum_BUTTON_LOAD as i32),

@@ -1786,7 +1786,7 @@ bg_compile clang++ -std=c++14 -O2 -w -fms-extensions -DTRUE_FALSE_DEFINED -Icpp/
 defer_run "==> running Team" $BIN_DIR/cnc_team_diff
 
 echo "==> compiling Team (Tiberian Dawn) differential harness"
-bg_compile clang++ -std=c++14 -O2 -w -fms-extensions -DTRUE_FALSE_DEFINED -Icpp/extracted/team_td -isystem cpp/win32shim cpp/harness/team_td_diff.cpp cpp/extracted/team_td/team_td.cpp cpp/extracted/team_td/teamstub.cpp rust/target/release/libcnc_team_td.a -lpthread -ldl -lm -o $BIN_DIR/cnc_team_td_diff
+bg_compile clang++ -std=c++14 -O2 -w -fms-extensions -mms-bitfields -DTRUE_FALSE_DEFINED -Icpp/extracted/team_td -isystem cpp/win32shim cpp/harness/team_td_diff.cpp cpp/extracted/team_td/team_td.cpp cpp/extracted/team_td/teamstub.cpp rust/target/release/libcnc_team_td.a -lpthread -ldl -lm -o $BIN_DIR/cnc_team_td_diff
 defer_run "==> running Team (Tiberian Dawn)" $BIN_DIR/cnc_team_td_diff
 
 echo "==> compiling NetDlg differential harness"
@@ -2390,11 +2390,11 @@ bg_compile clang++ -std=c++14 -O2 -w -DTRUE_FALSE_DEFINED -Icpp/extracted/odata_
 defer_run "==> running Odata (Tiberian Dawn)" $BIN_DIR/cnc_odata_td_diff
 
 echo "==> compiling Options differential harness"
-bg_compile clang++ -std=c++14 -O2 -w -fms-extensions -DTRUE_FALSE_DEFINED -Icpp/extracted/options -isystem cpp/win32shim cpp/harness/options_diff.cpp cpp/extracted/options/options.cpp rust/target/release/libcnc_options.a -lpthread -ldl -lm -o $BIN_DIR/cnc_options_diff
+bg_compile clang++ -std=c++14 -O2 -w -fms-extensions -mms-bitfields -DTRUE_FALSE_DEFINED -Icpp/extracted/options -isystem cpp/win32shim cpp/harness/options_diff.cpp cpp/extracted/options/options.cpp rust/target/release/libcnc_options.a -lpthread -ldl -lm -o $BIN_DIR/cnc_options_diff
 defer_run "==> running Options" $BIN_DIR/cnc_options_diff
 
 echo "==> compiling Options (Tiberian Dawn) differential harness"
-bg_compile clang++ -std=c++14 -O2 -w -fms-extensions -DTRUE_FALSE_DEFINED -Icpp/extracted/options_td -isystem cpp/win32shim cpp/harness/options_td_diff.cpp cpp/extracted/options_td/options.cpp cpp/extracted/options_td/optionsstub.cpp rust/target/release/libcnc_options_td.a -lpthread -ldl -lm -o $BIN_DIR/cnc_options_td_diff
+bg_compile clang++ -std=c++14 -O2 -w -fms-extensions -mms-bitfields -DTRUE_FALSE_DEFINED -Icpp/extracted/options_td -isystem cpp/win32shim cpp/harness/options_td_diff.cpp cpp/extracted/options_td/options.cpp cpp/extracted/options_td/optionsstub.cpp rust/target/release/libcnc_options_td.a -lpthread -ldl -lm -o $BIN_DIR/cnc_options_td_diff
 defer_run "==> running Options (Tiberian Dawn)" $BIN_DIR/cnc_options_td_diff
 
 echo "==> compiling Pk differential harness"

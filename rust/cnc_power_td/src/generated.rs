@@ -84,7 +84,7 @@ impl Default for PowerClass_PowerButtonClass {
             {
                 let mut __v: PowerClass_PowerButtonClass =
                     std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -117,7 +117,7 @@ impl Default for PowerClass {
         unsafe {
             {
                 let mut __v: PowerClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -135,7 +135,7 @@ unsafe impl<T> Sync for _modtable_10_SyncCell<T> {}
 unsafe impl<T> Send for _modtable_10_SyncCell<T> {}
 
 unsafe fn __static_init__modtable_10() -> _modtable_10_SyncCell<[i32; 13]> {
-    _modtable_10_SyncCell(unsafe { 
+    _modtable_10_SyncCell(unsafe {
     [0, -1_i32, 0, 1, 0, -1_i32, -2_i32, -1_i32, 0, 1, 2, 1, 0]
 
     })
@@ -170,7 +170,7 @@ unsafe impl<T> Sync for PowerShape_6_SyncCell<T> {}
 unsafe impl<T> Send for PowerShape_6_SyncCell<T> {}
 
 unsafe fn __static_init_PowerShape_6() -> PowerShape_6_SyncCell<*const c_void> {
-    PowerShape_6_SyncCell(unsafe {  std::ptr::null() 
+    PowerShape_6_SyncCell(unsafe {  std::ptr::null()
     })
 }
 
@@ -203,7 +203,7 @@ unsafe impl<T> Sync for PowerBarShape_7_SyncCell<T> {}
 unsafe impl<T> Send for PowerBarShape_7_SyncCell<T> {}
 
 unsafe fn __static_init_PowerBarShape_7() -> PowerBarShape_7_SyncCell<*const c_void> {
-    PowerBarShape_7_SyncCell(unsafe {  std::ptr::null() 
+    PowerBarShape_7_SyncCell(unsafe {  std::ptr::null()
     })
 }
 

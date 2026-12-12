@@ -56,7 +56,7 @@ pub const DDERR_WASSTILLDRAWING: i64 = make_ddhr(540);
 
 pub fn process_dd_result(result: i64, display_ok_msg: i32) {
     unsafe {
-        generated::Process_DD_Result_67(result, display_ok_msg);
+        generated::Process_DD_Result_67(result as i32, display_ok_msg);
     }
 }
 pub fn check_overlapped_blit_capability() {
@@ -244,27 +244,27 @@ pub fn recorder_dd() -> *mut DirectDrawStub {
 }
 pub fn recorder_set_get_caps_result(v: i64) {
     unsafe {
-        generated::CNC_DDRAW_W32_SetGetCapsResult_32(v);
+        generated::CNC_DDRAW_W32_SetGetCapsResult_32(v as i32);
     }
 }
 pub fn recorder_set_caps(caps: u64, vid_mem_free: u64) {
     unsafe {
-        generated::CNC_DDRAW_W32_SetCaps_33(caps, vid_mem_free);
+        generated::CNC_DDRAW_W32_SetCaps_33(caps as u32, vid_mem_free as u32);
     }
 }
 pub fn recorder_set_wait_result(v: i64) {
     unsafe {
-        generated::CNC_DDRAW_W32_SetWaitResult_34(v);
+        generated::CNC_DDRAW_W32_SetWaitResult_34(v as i32);
     }
 }
 pub fn recorder_set_restore_result(v: i64) {
     unsafe {
-        generated::CNC_DDRAW_W32_SetRestoreResult_35(v);
+        generated::CNC_DDRAW_W32_SetRestoreResult_35(v as i32);
     }
 }
 pub fn recorder_set_blt_busy(v: i64) {
     unsafe {
-        generated::CNC_DDRAW_W32_SetBltStatusBusy_36(v);
+        generated::CNC_DDRAW_W32_SetBltStatusBusy_36(v as i32);
     }
 }
 pub fn recorder_set_blt_lost(v: i32) {
@@ -311,7 +311,7 @@ pub fn recorder_wait_calls() -> i32 {
     unsafe { generated::CNC_DDRAW_W32_WaitCalls_47() }
 }
 pub fn recorder_wait_flags() -> u64 {
-    unsafe { generated::CNC_DDRAW_W32_WaitFlags_48() }
+    unsafe { generated::CNC_DDRAW_W32_WaitFlags_48().into() }
 }
 pub fn recorder_set_palette_calls() -> i32 {
     unsafe { generated::CNC_DDRAW_W32_SetPaletteCalls_49() }
@@ -325,7 +325,7 @@ pub fn recorder_set_entries_last(out: *mut PALETTEENTRY) {
     }
 }
 pub fn recorder_blt_status_calls() -> i64 {
-    unsafe { *generated::BltStatusCalls_7_get() }
+    unsafe { (*generated::BltStatusCalls_7_get()).into() }
 }
 
 #[no_mangle]

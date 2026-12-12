@@ -67,7 +67,7 @@ TARCOM_STRUCT_NEW = "pub struct TarComClass {\n" + DRIVE_FIELDS + "\n}"
 
 TURRET_CONSTRUCT_OLD = """impl TurretClass {
 pub unsafe fn construct_1(this: *mut Self, mut classid: UnitType, mut house: HousesType) {
-        
+
     }"""
 
 TURRET_CONSTRUCT_NEW = """impl TurretClass {

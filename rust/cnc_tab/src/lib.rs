@@ -73,7 +73,7 @@ mod generated {
 }
 
 use std::ffi::{c_char, c_void};
-use std::sync::atomic::{AtomicI32, AtomicU32, AtomicU64, Ordering};
+use std::sync::atomic::{AtomicI32, AtomicU32, Ordering}; // cnc_long pin: timers u32
 
 /// `WIN32LIB/KEYBOARD.H:119,518,587`: `KN_NONE` = 0 and `KN_LMOUSE` =
 /// `KA_LMOUSE` = `VK_LBUTTON | WWKEY_VK_BIT` = 0x1001.
@@ -261,8 +261,8 @@ static WIDTH: AtomicI32 = AtomicI32::new(640);
 static DEBUG_MAP: AtomicI32 = AtomicI32::new(0);
 static MISSION_TIMER_ACTIVE: AtomicI32 = AtomicI32::new(0);
 static MISSION_TIMER_VALUE: AtomicI32 = AtomicI32::new(0);
-static MAP_MONEY_FLASH_TIMER: AtomicU64 = AtomicU64::new(0);
-static MAP_FLASHER_TIMER: AtomicU64 = AtomicU64::new(0);
+static MAP_MONEY_FLASH_TIMER: AtomicU32 = AtomicU32::new(0);
+static MAP_FLASHER_TIMER: AtomicU32 = AtomicU32::new(0);
 static TIMER_WARNING: AtomicI32 = AtomicI32::new(SHIPPED_TIMER_WARNING);
 static METAL_SCHEME_COLOR: AtomicU32 = AtomicU32::new(0);
 
@@ -311,11 +311,11 @@ pub fn set_mission_timer(value: i32, active: bool) {
     }
 }
 
-pub fn set_map_money_flash_timer(value: u64) {
+pub fn set_map_money_flash_timer(value: u32) {
     MAP_MONEY_FLASH_TIMER.store(value, Ordering::Relaxed);
 }
 
-pub fn set_map_flasher_timer(value: u64) {
+pub fn set_map_flasher_timer(value: u32) {
     MAP_FLASHER_TIMER.store(value, Ordering::Relaxed);
 }
 
@@ -335,15 +335,15 @@ pub(crate) fn mission_timer_active() -> bool {
     MISSION_TIMER_ACTIVE.load(Ordering::Relaxed) != 0
 }
 
-pub(crate) fn mission_timer_value() -> u64 {
-    MISSION_TIMER_VALUE.load(Ordering::Relaxed) as u64
+pub(crate) fn mission_timer_value() -> u32 {
+    MISSION_TIMER_VALUE.load(Ordering::Relaxed) as u32
 }
 
-pub(crate) fn map_money_flash_timer() -> u64 {
+pub(crate) fn map_money_flash_timer() -> u32 {
     MAP_MONEY_FLASH_TIMER.load(Ordering::Relaxed)
 }
 
-pub(crate) fn map_flasher_timer() -> u64 {
+pub(crate) fn map_flasher_timer() -> u32 {
     MAP_FLASHER_TIMER.load(Ordering::Relaxed)
 }
 
@@ -564,21 +564,21 @@ impl Tab {
         self.raw.IsToRedraw != 0
     }
 
-    pub fn money_flash_timer(&self) -> u64 {
+    pub fn money_flash_timer(&self) -> u32 {
         self.raw.MoneyFlashTimer
     }
 
-    pub fn flasher_timer(&self) -> u64 {
+    pub fn flasher_timer(&self) -> u32 {
         self.raw.FlasherTimer
     }
 
     /// The AI's `MoneyFlashTimer == 1` branch is an input to the
     /// differential because the shipped game reaches 1 through the tick.
-    pub fn set_money_flash_timer(&mut self, value: u64) {
+    pub fn set_money_flash_timer(&mut self, value: u32) {
         self.raw.MoneyFlashTimer = value;
     }
 
-    pub fn set_flasher_timer(&mut self, value: u64) {
+    pub fn set_flasher_timer(&mut self, value: u32) {
         self.raw.FlasherTimer = value;
     }
 }
@@ -685,7 +685,7 @@ pub unsafe extern "C" fn cnc_tab_get_to_redraw(tab: *mut Tab) -> i32 {
 /// # Safety
 /// `tab` must be a live pointer from `cnc_tab_create`.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_tab_get_money_flash_timer(tab: *mut Tab) -> u64 {
+pub unsafe extern "C" fn cnc_tab_get_money_flash_timer(tab: *mut Tab) -> u32 {
     if tab.is_null() {
         return 0;
     }
@@ -695,7 +695,7 @@ pub unsafe extern "C" fn cnc_tab_get_money_flash_timer(tab: *mut Tab) -> u64 {
 /// # Safety
 /// `tab` must be a live pointer from `cnc_tab_create`.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_tab_get_flasher_timer(tab: *mut Tab) -> u64 {
+pub unsafe extern "C" fn cnc_tab_get_flasher_timer(tab: *mut Tab) -> u32 {
     if tab.is_null() {
         return 0;
     }
@@ -705,7 +705,7 @@ pub unsafe extern "C" fn cnc_tab_get_flasher_timer(tab: *mut Tab) -> u64 {
 /// # Safety
 /// `tab` must be a live pointer from `cnc_tab_create`.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_tab_set_money_flash_timer(tab: *mut Tab, value: u64) {
+pub unsafe extern "C" fn cnc_tab_set_money_flash_timer(tab: *mut Tab, value: u32) {
     if !tab.is_null() {
         (*tab).set_money_flash_timer(value);
     }
@@ -714,7 +714,7 @@ pub unsafe extern "C" fn cnc_tab_set_money_flash_timer(tab: *mut Tab, value: u64
 /// # Safety
 /// `tab` must be a live pointer from `cnc_tab_create`.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_tab_set_flasher_timer(tab: *mut Tab, value: u64) {
+pub unsafe extern "C" fn cnc_tab_set_flasher_timer(tab: *mut Tab, value: u32) {
     if !tab.is_null() {
         (*tab).set_flasher_timer(value);
     }
@@ -741,12 +741,12 @@ pub extern "C" fn cnc_tab_set_timer_warning(value: i32) {
 }
 
 #[no_mangle]
-pub extern "C" fn cnc_tab_set_map_money_flash_timer(value: u64) {
+pub extern "C" fn cnc_tab_set_map_money_flash_timer(value: u32) {
     set_map_money_flash_timer(value);
 }
 
 #[no_mangle]
-pub extern "C" fn cnc_tab_set_map_flasher_timer(value: u64) {
+pub extern "C" fn cnc_tab_set_map_flasher_timer(value: u32) {
     set_map_flasher_timer(value);
 }
 

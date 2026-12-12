@@ -40,6 +40,7 @@ one of the module's members is still present.
 
 Usage: prepare_door.py [DIR]
 """
+import json
 import re
 import subprocess
 import sys
@@ -53,6 +54,23 @@ DEFAULT = Path(__file__).resolve().parent.parent / "cpp" / "extracted" / "door"
 # stay as they are.
 QUALIFIED_SITES = (317, 345, 373, 399, 401, 423, 424, 448,
                    566, 598, 630, 661, 663, 688, 689, 713)
+
+# Explicit hoist-only pair (no scan_hierarchy): CDTimerClass derives from
+# BasicTimerClass in ftimer.h; cpp2rust drops the base's Timer/Started from
+# the derived struct. Names are the generated Rust structs, verbatim from
+# patch_door_output.py's former flatten_base_into_derived.
+HOIST_ONLY_PAIRS = [
+    ("CDTimerClass_FrameTimerClass_", "BasicTimerClass_FrameTimerClass_"),
+]
+
+
+def write_hierarchy(root: Path) -> None:
+    """Write hierarchy.json explicitly for normalize --hierarchy."""
+    manifest = {"pairs": [
+        {"derived": d, "base": b, "kind": "hoist_only"}
+        for d, b in HOIST_ONLY_PAIRS]}
+    (root / "hierarchy.json").write_text(
+        json.dumps(manifest, indent=2) + "\n")
 
 # The seven members the shipped source defines.
 MEMBERS = ("DoorClass::DoorClass", "DoorClass::AI", "DoorClass::Open_Door",
@@ -174,6 +192,7 @@ def main():
         if marker.replace("::", "::") not in source:
             raise SystemExit(
                 "prepare_door: %r is missing from the source" % marker)
+    write_hierarchy(root)
     print("prepare_door: function.h routed at the closure stub; the "
           "FTIMER.H dependent-base defect repaired (%d errors to 0)"
           % before)

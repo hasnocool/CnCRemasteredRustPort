@@ -48,7 +48,7 @@ MEMBERS = (
     "void TriggerClass::Init(void)",
     "bool TriggerClass::Spring(EventType event, ObjectClass *obj)",
     "bool TriggerClass::Spring(EventType event, CELL cell)",
-    "bool TriggerClass::Spring(EventType event, HousesType house, long data)",
+    "bool TriggerClass::Spring(EventType event, HousesType house, cnc_long data)",  # cnc_long pin
     "bool TriggerClass::Remove(void)",
     "void TriggerClass::Read_INI(char *buffer)",
     "void TriggerClass::Fill_In(char * name, char *entry)",
@@ -73,6 +73,12 @@ def strip_comments(text: str) -> str:
 
 def main() -> int:
     root = (Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT).resolve()
+    # cnc_long pin: rewrite bare long to 32-bit typedefs before asserts
+    # (regen re-pins idempotently after prepare).
+    from cnc_long import pin_long_file
+    for f in sorted(root.rglob("*")):
+        if f.suffix in (".cpp", ".h", ".hpp") and f.is_file():
+            pin_long_file(f)
     files = sorted(p.name for p in root.iterdir() if p.suffix in (".cpp", ".h"))
     expected = ["trigger.cpp", "trigger.h", "triggerstub.cpp", "triggerstub.h"]
     if files != expected:
@@ -103,7 +109,7 @@ def main() -> int:
     for field in ("EVENT_NONE=-1,", "EVENT_COUNT,", "ACTION_NONE=-1,",
                   "ACTION_ALLOWWIN,", "VOLATILE = 0,", "SEMIPERSISTANT = 1,",
                   "PERSISTANT = 2,", "unsigned IsActive:1;", "int AttachCount;",
-                  "long Data;"):
+                  "cnc_long Data;"):
         if field not in header_text:
             raise SystemExit("prepare_trigger_td: the header lost %r" % field)
 

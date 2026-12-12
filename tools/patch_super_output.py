@@ -100,7 +100,7 @@ DEFAULT_BLOCK = '''impl Default for SuperClass {
         unsafe {
             {
                 let mut __v: SuperClass = std::mem::zeroed();
-                
+
                 __v
             }
         }

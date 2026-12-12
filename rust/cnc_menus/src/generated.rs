@@ -1,4 +1,16 @@
 use std::ffi::{c_char, c_void};
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub type BoxStyleEnum = u32;
 pub const BoxStyleEnum_BOXSTYLE_DOWN: BoxStyleEnum = 0;
 pub const BoxStyleEnum_BOXSTYLE_RAISED: BoxStyleEnum = 1;
@@ -418,6 +430,7 @@ pub struct ControlClass {
     pub Prev: *mut GadgetClass,
     pub CNC_Kind: u32,
     pub CNC_ID: u32,
+
     pub ID: u32,
     pub Peer: *mut GadgetClass,
 }
@@ -454,8 +467,10 @@ pub struct ToggleClass {
     pub Prev: *mut GadgetClass,
     pub CNC_Kind: u32,
     pub CNC_ID: u32,
+
     pub ID: u32,
     pub Peer: *mut GadgetClass,
+
     pub IsPressed: u32,
     pub IsOn: u32,
     pub IsToggleType: u32,
@@ -502,11 +517,14 @@ pub struct TextButtonClass {
     pub Prev: *mut GadgetClass,
     pub CNC_Kind: u32,
     pub CNC_ID: u32,
+
     pub ID: u32,
     pub Peer: *mut GadgetClass,
+
     pub IsPressed: u32,
     pub IsOn: u32,
     pub IsToggleType: u32,
+
     pub IsBlackBorder: u32,
     pub String: *const c_char,
     pub PrintFlags: u16,
@@ -561,6 +579,10 @@ pub unsafe fn Set_Text_2(this: *mut Self, mut text: i32, mut resize: bool) {
     }
 }
 
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
@@ -573,7 +595,7 @@ unsafe impl<T> Sync for UnknownKey_14_SyncCell<T> {}
 unsafe impl<T> Send for UnknownKey_14_SyncCell<T> {}
 
 unsafe fn __static_init_UnknownKey_14() -> UnknownKey_14_SyncCell<i32> {
-    UnknownKey_14_SyncCell(unsafe {  0_i32 
+    UnknownKey_14_SyncCell(unsafe {  0_i32
     })
 }
 
@@ -606,7 +628,7 @@ unsafe impl<T> Sync for MenuUpdate_29_SyncCell<T> {}
 unsafe impl<T> Send for MenuUpdate_29_SyncCell<T> {}
 
 unsafe fn __static_init_MenuUpdate_29() -> MenuUpdate_29_SyncCell<i32> {
-    MenuUpdate_29_SyncCell(unsafe {  1 
+    MenuUpdate_29_SyncCell(unsafe {  1
     })
 }
 
@@ -639,7 +661,7 @@ unsafe impl<T> Sync for MenuSkip_30_SyncCell<T> {}
 unsafe impl<T> Send for MenuSkip_30_SyncCell<T> {}
 
 unsafe fn __static_init_MenuSkip_30() -> MenuSkip_30_SyncCell<i32> {
-    MenuSkip_30_SyncCell(unsafe {  0_i32 
+    MenuSkip_30_SyncCell(unsafe {  0_i32
     })
 }
 
@@ -660,19 +682,19 @@ pub unsafe fn MenuSkip_30_get_mut() -> &'static mut i32 {
     let cell = MenuSkip_30.get_or_init(|| unsafe { __static_init_MenuSkip_30() });
     &mut (*(cell as *const MenuSkip_30_SyncCell<i32> as *mut MenuSkip_30_SyncCell<i32>)).0
 }
-pub unsafe fn Select_To_Entry_31(mut select: i32, mut bitfield: u64, mut index: i32) -> i32 {
+pub unsafe fn Select_To_Entry_31(mut select: i32, mut bitfield: u32, mut index: i32) -> i32 {
     let mut placement: i32 = 0_i32;
-    if ((bitfield) == (4294967295_u64)) {
+    if ((bitfield as i64) == (4294967295_i64)) {
         return (select);
     }
     placement = 0;
     'loop_: while (select != 0) {
-        if (((bitfield) & (((1_i64) << ((placement) + (index))) as u64)) != 0) {
+        if (((bitfield as i64) & ((1_i64) << ((placement) + (index)))) != 0) {
             select.postfix_dec();
         }
         placement.postfix_inc();
     }
-    'loop_: while !(((bitfield) & (((1_i64) << ((placement) + (index))) as u64)) != 0) {
+    'loop_: while !(((bitfield as i64) & ((1_i64) << ((placement) + (index)))) != 0) {
         placement.postfix_inc();
     }
     return (placement);
@@ -712,7 +734,7 @@ pub unsafe fn Coordinates_In_Region_37(
 pub unsafe fn Setup_Menu_38(
     mut menu: i32,
     mut text: *mut *const c_char,
-    mut field: u64,
+    mut field: u32,
     mut index: i32,
     mut skip: i32,
 ) {
@@ -777,7 +799,7 @@ pub unsafe fn Check_Menu_39(
     mut menu: i32,
     mut text: *mut *const c_char,
     mut _a2: *mut c_char,
-    mut field: i64,
+    mut field: i32,
     mut index: i32,
 ) -> i32 {
     let mut maxitem: i32 = 0_i32;
@@ -910,7 +932,7 @@ pub unsafe fn Check_Menu_39(
                     if ((unsafe {
                         cnc_toupper_23(
                             ((*(*text.offset(
-                                (unsafe { Select_To_Entry_31(idx, (field as u64), index) })
+                                (unsafe { Select_To_Entry_31(idx, (field as u32), index) })
                                     as isize,
                             ))) as i32),
                         )
@@ -939,7 +961,7 @@ pub unsafe fn Check_Menu_39(
     } };
     if ((newitem) != (item)) {
         (unsafe { Hide_Mouse_33() });
-        idx = (unsafe { Select_To_Entry_31(item, (field as u64), index) });
+        idx = (unsafe { Select_To_Entry_31(item, (field as u32), index) });
         drawy = ((menuy) + ((item) * (menuskip)));
         (unsafe {
             Plain_Text_Print_34(
@@ -951,7 +973,7 @@ pub unsafe fn Check_Menu_39(
                 (((2) | (32)) as u16),
             )
         });
-        idx = (unsafe { Select_To_Entry_31(newitem, (field as u64), index) });
+        idx = (unsafe { Select_To_Entry_31(newitem, (field as u32), index) });
         drawy = ((menuy) + ((newitem) * (menuskip)));
         (unsafe {
             Plain_Text_Print_34(
@@ -966,7 +988,7 @@ pub unsafe fn Check_Menu_39(
         (unsafe { Show_Mouse_36() });
     }
     if ((select) != (-1_i32)) {
-        idx = (unsafe { Select_To_Entry_31(select, (field as u64), index) });
+        idx = (unsafe { Select_To_Entry_31(select, (field as u32), index) });
         (unsafe { Hide_Mouse_33() });
         drawy = ((menuy) + ((newitem) * (menuskip)));
         (unsafe {
@@ -1047,7 +1069,7 @@ pub unsafe fn Do_Menu_42(mut strings: *mut *const c_char, mut _a1: bool) -> i32 
     (unsafe { Change_Window_44(2) });
     (unsafe { Show_Mouse_36() });
     (unsafe { Window_Box_45(2, BoxStyleEnum_BOXSTYLE_RAISED) });
-    (unsafe { Setup_Menu_38(0, strings, 65535_u64, 0, 0) });
+    (unsafe { Setup_Menu_38(0, strings, 65535_u32, 0, 0) });
     (unsafe {
         KeyboardClass::Clear(
             &raw mut (*(*Keyboard_0_get_mut())),
@@ -1057,7 +1079,7 @@ pub unsafe fn Do_Menu_42(mut strings: *mut *const c_char, mut _a1: bool) -> i32 
     (*UnknownKey_14_get_mut()) = 0;
     'loop_: while ((selection) == (-1_i32)) {
         (unsafe { Call_Back_46() });
-        selection = (unsafe { Check_Menu_39(0, strings, std::ptr::null_mut(), 255_i64, 0) });
+        selection = (unsafe { Check_Menu_39(0, strings, std::ptr::null_mut(), 255_i32, 0) });
         if ((((*UnknownKey_14_get_mut()) != (0))
             || ((*UnknownKey_14_get_mut()) == (4123)))
             || ((*UnknownKey_14_get_mut()) == (4097)))
@@ -1087,7 +1109,7 @@ pub unsafe fn Do_Menu_42(mut strings: *mut *const c_char, mut _a1: bool) -> i32 
     });
     return (selection);
 }
-pub unsafe fn Main_Menu_47(mut _a0: u64) -> i32 {
+pub unsafe fn Main_Menu_47(mut _a0: u32) -> i32 {
     let mut d_dialog_w: i32 = ((152) * (2));
     let mut d_dialog_h: i32 = ((100) * (2));
     let mut d_dialog_x: i32 = ((85) * (2));
@@ -1117,14 +1139,14 @@ pub unsafe fn Main_Menu_47(mut _a0: u64) -> i32 {
     let mut retval: i32 = 0_i32;
     let mut curbutton: i32 = 0_i32;
     let mut buttons: [*mut TextButtonClass; 7] = [std::ptr::null_mut(); 7];
-    let mut starttime: u64 = 0_u64;
+    let mut starttime: u32 = 0_u32;
     let mut commands: *mut ControlClass = std::ptr::null_mut();
     let mut ystep: i32 = ((12) * (2));
     if expansions {
         ystep = ((10) * (2));
     }
     let mut expandbtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct(&raw mut expandbtn, 
+    TextButtonClass::construct(&raw mut expandbtn,
             (anon_49_BUTTON_EXPAND as u32),
             362,
             ((((256) | (6)) | (16)) as u16),
@@ -1138,7 +1160,7 @@ pub unsafe fn Main_Menu_47(mut _a0: u64) -> i32 {
         starty += ystep;
     }
     let mut startbtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct(&raw mut startbtn, 
+    TextButtonClass::construct(&raw mut startbtn,
             (anon_49_BUTTON_START as u32),
             17,
             ((((256) | (6)) | (16)) as u16),
@@ -1150,7 +1172,7 @@ pub unsafe fn Main_Menu_47(mut _a0: u64) -> i32 {
         );
     starty += ystep;
     let mut internetbutton: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct(&raw mut internetbutton, 
+    TextButtonClass::construct(&raw mut internetbutton,
             (anon_49_BUTTON_INTERNET as u32),
             479,
             ((((256) | (6)) | (16)) as u16),
@@ -1162,7 +1184,7 @@ pub unsafe fn Main_Menu_47(mut _a0: u64) -> i32 {
         );
     starty += ystep;
     let mut loadbtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct(&raw mut loadbtn, 
+    TextButtonClass::construct(&raw mut loadbtn,
             (anon_49_BUTTON_LOAD as u32),
             35,
             ((((256) | (6)) | (16)) as u16),
@@ -1174,7 +1196,7 @@ pub unsafe fn Main_Menu_47(mut _a0: u64) -> i32 {
         );
     starty += ystep;
     let mut multibtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct(&raw mut multibtn, 
+    TextButtonClass::construct(&raw mut multibtn,
             (anon_49_BUTTON_MULTI as u32),
             154,
             ((((256) | (6)) | (16)) as u16),
@@ -1186,7 +1208,7 @@ pub unsafe fn Main_Menu_47(mut _a0: u64) -> i32 {
         );
     starty += ystep;
     let mut introbtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct(&raw mut introbtn, 
+    TextButtonClass::construct(&raw mut introbtn,
             (anon_49_BUTTON_INTRO as u32),
             18,
             ((((256) | (6)) | (16)) as u16),
@@ -1198,7 +1220,7 @@ pub unsafe fn Main_Menu_47(mut _a0: u64) -> i32 {
         );
     starty += ystep;
     let mut exitbtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct(&raw mut exitbtn, 
+    TextButtonClass::construct(&raw mut exitbtn,
             (anon_49_BUTTON_EXIT as u32),
             46,
             ((((256) | (6)) | (16)) as u16),
@@ -1473,7 +1495,7 @@ unsafe impl<T> Sync for max_buttons_48_SyncCell<T> {}
 unsafe impl<T> Send for max_buttons_48_SyncCell<T> {}
 
 unsafe fn __static_init_max_buttons_48() -> max_buttons_48_SyncCell<i32> {
-    max_buttons_48_SyncCell(unsafe {  7 
+    max_buttons_48_SyncCell(unsafe {  7
     })
 }
 
@@ -1502,6 +1524,14 @@ pub const anon_49_BUTTON_LOAD: anon_49 = 103;
 pub const anon_49_BUTTON_MULTI: anon_49 = 104;
 pub const anon_49_BUTTON_INTRO: anon_49 = 105;
 pub const anon_49_BUTTON_EXIT: anon_49 = 106;
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
@@ -1514,7 +1544,7 @@ unsafe impl<T> Sync for Record_57_SyncCell<T> {}
 unsafe impl<T> Send for Record_57_SyncCell<T> {}
 
 unsafe fn __static_init_Record_57() -> Record_57_SyncCell<CNC_Menus_Record> {
-    Record_57_SyncCell(unsafe {  <CNC_Menus_Record>::default() 
+    Record_57_SyncCell(unsafe {  <CNC_Menus_Record>::default()
     })
 }
 
@@ -1547,7 +1577,7 @@ unsafe impl<T> Sync for InputQueue_58_SyncCell<T> {}
 unsafe impl<T> Send for InputQueue_58_SyncCell<T> {}
 
 unsafe fn __static_init_InputQueue_58() -> InputQueue_58_SyncCell<[i32; 64]> {
-    InputQueue_58_SyncCell(unsafe {  [0_i32; 64] 
+    InputQueue_58_SyncCell(unsafe {  [0_i32; 64]
     })
 }
 
@@ -1580,7 +1610,7 @@ unsafe impl<T> Sync for InputHead_59_SyncCell<T> {}
 unsafe impl<T> Send for InputHead_59_SyncCell<T> {}
 
 unsafe fn __static_init_InputHead_59() -> InputHead_59_SyncCell<i32> {
-    InputHead_59_SyncCell(unsafe {  0_i32 
+    InputHead_59_SyncCell(unsafe {  0_i32
     })
 }
 
@@ -1613,7 +1643,7 @@ unsafe impl<T> Sync for InputTail_60_SyncCell<T> {}
 unsafe impl<T> Send for InputTail_60_SyncCell<T> {}
 
 unsafe fn __static_init_InputTail_60() -> InputTail_60_SyncCell<i32> {
-    InputTail_60_SyncCell(unsafe {  0_i32 
+    InputTail_60_SyncCell(unsafe {  0_i32
     })
 }
 
@@ -1646,7 +1676,7 @@ unsafe impl<T> Sync for KeyboardInstance_61_SyncCell<T> {}
 unsafe impl<T> Send for KeyboardInstance_61_SyncCell<T> {}
 
 unsafe fn __static_init_KeyboardInstance_61() -> KeyboardInstance_61_SyncCell<KeyboardClass> {
-    KeyboardInstance_61_SyncCell(unsafe {  <KeyboardClass>::default() 
+    KeyboardInstance_61_SyncCell(unsafe {  <KeyboardClass>::default()
     })
 }
 
@@ -1679,12 +1709,12 @@ unsafe impl<T> Sync for SeenBuff_1_SyncCell<T> {}
 unsafe impl<T> Send for SeenBuff_1_SyncCell<T> {}
 
 unsafe fn __static_init_SeenBuff_1() -> SeenBuff_1_SyncCell<GraphicViewPortClass> {
-    SeenBuff_1_SyncCell(unsafe { 
+    SeenBuff_1_SyncCell(unsafe {
         GraphicViewPortClass {
             Width: 320,
             Height: 200,
         }
-    
+
     })
 }
 
@@ -1717,12 +1747,12 @@ unsafe impl<T> Sync for HidPage_2_SyncCell<T> {}
 unsafe impl<T> Send for HidPage_2_SyncCell<T> {}
 
 unsafe fn __static_init_HidPage_2() -> HidPage_2_SyncCell<GraphicViewPortClass> {
-    HidPage_2_SyncCell(unsafe { 
+    HidPage_2_SyncCell(unsafe {
         GraphicViewPortClass {
             Width: 320,
             Height: 200,
         }
-    
+
     })
 }
 
@@ -1755,12 +1785,12 @@ unsafe impl<T> Sync for SeenPage_3_SyncCell<T> {}
 unsafe impl<T> Send for SeenPage_3_SyncCell<T> {}
 
 unsafe fn __static_init_SeenPage_3() -> SeenPage_3_SyncCell<GraphicViewPortClass> {
-    SeenPage_3_SyncCell(unsafe { 
+    SeenPage_3_SyncCell(unsafe {
         GraphicViewPortClass {
             Width: 320,
             Height: 200,
         }
-    
+
     })
 }
 
@@ -1793,11 +1823,11 @@ unsafe impl<T> Sync for AllSurfaces_4_SyncCell<T> {}
 unsafe impl<T> Send for AllSurfaces_4_SyncCell<T> {}
 
 unsafe fn __static_init_AllSurfaces_4() -> AllSurfaces_4_SyncCell<SurfaceMonitorClass> {
-    AllSurfaces_4_SyncCell(unsafe { 
+    AllSurfaces_4_SyncCell(unsafe {
         SurfaceMonitorClass {
             SurfacesRestored: 0,
         }
-    
+
     })
 }
 
@@ -1830,7 +1860,7 @@ unsafe impl<T> Sync for Map_5_SyncCell<T> {}
 unsafe impl<T> Send for Map_5_SyncCell<T> {}
 
 unsafe fn __static_init_Map_5() -> Map_5_SyncCell<MouseClass> {
-    Map_5_SyncCell(unsafe {  <MouseClass>::default() 
+    Map_5_SyncCell(unsafe {  <MouseClass>::default()
     })
 }
 
@@ -1863,7 +1893,7 @@ unsafe impl<T> Sync for Theme_6_SyncCell<T> {}
 unsafe impl<T> Send for Theme_6_SyncCell<T> {}
 
 unsafe fn __static_init_Theme_6() -> Theme_6_SyncCell<ThemeClass> {
-    Theme_6_SyncCell(unsafe {  <ThemeClass>::default() 
+    Theme_6_SyncCell(unsafe {  <ThemeClass>::default()
     })
 }
 
@@ -1896,7 +1926,7 @@ unsafe impl<T> Sync for CCPalette_7_SyncCell<T> {}
 unsafe impl<T> Send for CCPalette_7_SyncCell<T> {}
 
 unsafe fn __static_init_CCPalette_7() -> CCPalette_7_SyncCell<PaletteClass> {
-    CCPalette_7_SyncCell(unsafe {  <PaletteClass>::default() 
+    CCPalette_7_SyncCell(unsafe {  <PaletteClass>::default()
     })
 }
 
@@ -1929,7 +1959,7 @@ unsafe impl<T> Sync for CryptRandom_8_SyncCell<T> {}
 unsafe impl<T> Send for CryptRandom_8_SyncCell<T> {}
 
 unsafe fn __static_init_CryptRandom_8() -> CryptRandom_8_SyncCell<RandomStraw> {
-    CryptRandom_8_SyncCell(unsafe {  <RandomStraw>::default() 
+    CryptRandom_8_SyncCell(unsafe {  <RandomStraw>::default()
     })
 }
 
@@ -1962,10 +1992,10 @@ unsafe impl<T> Sync for Options_9_SyncCell<T> {}
 unsafe impl<T> Send for Options_9_SyncCell<T> {}
 
 unsafe fn __static_init_Options_9() -> Options_9_SyncCell<OptionsClass> {
-    Options_9_SyncCell(unsafe { 
+    Options_9_SyncCell(unsafe {
     {
         let mut __v: OptionsClass = std::mem::zeroed();
-        
+
         __v
     }
 
@@ -2001,10 +2031,10 @@ unsafe impl<T> Sync for Keyboard_0_SyncCell<T> {}
 unsafe impl<T> Send for Keyboard_0_SyncCell<T> {}
 
 unsafe fn __static_init_Keyboard_0() -> Keyboard_0_SyncCell<*mut KeyboardClass> {
-    Keyboard_0_SyncCell(unsafe { 
+    Keyboard_0_SyncCell(unsafe {
         (&raw mut (*KeyboardInstance_61_get_mut())
             as *mut KeyboardClass)
-    
+
     })
 }
 
@@ -2037,7 +2067,7 @@ unsafe impl<T> Sync for DDEServer_22_SyncCell<T> {}
 unsafe impl<T> Send for DDEServer_22_SyncCell<T> {}
 
 unsafe fn __static_init_DDEServer_22() -> DDEServer_22_SyncCell<DDEServerClass> {
-    DDEServer_22_SyncCell(unsafe {  <DDEServerClass>::default() 
+    DDEServer_22_SyncCell(unsafe {  <DDEServerClass>::default()
     })
 }
 
@@ -2069,17 +2099,17 @@ impl<T> std::ops::Deref for TickCount_10_SyncCell<T> {
 unsafe impl<T> Sync for TickCount_10_SyncCell<T> {}
 unsafe impl<T> Send for TickCount_10_SyncCell<T> {}
 
-unsafe fn __static_init_TickCount_10() -> TickCount_10_SyncCell<u64> {
-    TickCount_10_SyncCell(unsafe {  0_u64 
+unsafe fn __static_init_TickCount_10() -> TickCount_10_SyncCell<u32> {
+    TickCount_10_SyncCell(unsafe {  0_u32
     })
 }
 
 /// The static, initialised exactly once.
-pub static TickCount_10: std::sync::OnceLock<TickCount_10_SyncCell<u64>> = std::sync::OnceLock::new();
+pub static TickCount_10: std::sync::OnceLock<TickCount_10_SyncCell<u32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn TickCount_10_get() -> &'static u64 {
+pub unsafe fn TickCount_10_get() -> &'static u32 {
     &TickCount_10.get_or_init(|| unsafe { __static_init_TickCount_10() }).0
 }
 
@@ -2087,9 +2117,9 @@ pub unsafe fn TickCount_10_get() -> &'static u64 {
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn TickCount_10_get_mut() -> &'static mut u64 {
+pub unsafe fn TickCount_10_get_mut() -> &'static mut u32 {
     let cell = TickCount_10.get_or_init(|| unsafe { __static_init_TickCount_10() });
-    &mut (*(cell as *const TickCount_10_SyncCell<u64> as *mut TickCount_10_SyncCell<u64>)).0
+    &mut (*(cell as *const TickCount_10_SyncCell<u32> as *mut TickCount_10_SyncCell<u32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
@@ -2103,7 +2133,7 @@ unsafe impl<T> Sync for RequiredCD_11_SyncCell<T> {}
 unsafe impl<T> Send for RequiredCD_11_SyncCell<T> {}
 
 unsafe fn __static_init_RequiredCD_11() -> RequiredCD_11_SyncCell<i32> {
-    RequiredCD_11_SyncCell(unsafe {  0_i32 
+    RequiredCD_11_SyncCell(unsafe {  0_i32
     })
 }
 
@@ -2136,7 +2166,7 @@ unsafe impl<T> Sync for RunningAsDLL_12_SyncCell<T> {}
 unsafe impl<T> Send for RunningAsDLL_12_SyncCell<T> {}
 
 unsafe fn __static_init_RunningAsDLL_12() -> RunningAsDLL_12_SyncCell<i32> {
-    RunningAsDLL_12_SyncCell(unsafe {  0_i32 
+    RunningAsDLL_12_SyncCell(unsafe {  0_i32
     })
 }
 
@@ -2169,7 +2199,7 @@ unsafe impl<T> Sync for AntsEnabled_13_SyncCell<T> {}
 unsafe impl<T> Send for AntsEnabled_13_SyncCell<T> {}
 
 unsafe fn __static_init_AntsEnabled_13() -> AntsEnabled_13_SyncCell<bool> {
-    AntsEnabled_13_SyncCell(unsafe {  false 
+    AntsEnabled_13_SyncCell(unsafe {  false
     })
 }
 
@@ -2202,7 +2232,7 @@ unsafe impl<T> Sync for MenuList_15_SyncCell<T> {}
 unsafe impl<T> Send for MenuList_15_SyncCell<T> {}
 
 unsafe fn __static_init_MenuList_15() -> MenuList_15_SyncCell<[[i32; 8]; 8]> {
-    MenuList_15_SyncCell(unsafe {  [[0_i32; 8]; 8] 
+    MenuList_15_SyncCell(unsafe {  [[0_i32; 8]; 8]
     })
 }
 
@@ -2235,7 +2265,7 @@ unsafe impl<T> Sync for WindowList_16_SyncCell<T> {}
 unsafe impl<T> Send for WindowList_16_SyncCell<T> {}
 
 unsafe fn __static_init_WindowList_16() -> WindowList_16_SyncCell<[[i32; 9]; 9]> {
-    WindowList_16_SyncCell(unsafe {  [[0_i32; 9]; 9] 
+    WindowList_16_SyncCell(unsafe {  [[0_i32; 9]; 9]
     })
 }
 
@@ -2268,7 +2298,7 @@ unsafe impl<T> Sync for WinX_17_SyncCell<T> {}
 unsafe impl<T> Send for WinX_17_SyncCell<T> {}
 
 unsafe fn __static_init_WinX_17() -> WinX_17_SyncCell<u32> {
-    WinX_17_SyncCell(unsafe {  0_u32 
+    WinX_17_SyncCell(unsafe {  0_u32
     })
 }
 
@@ -2301,7 +2331,7 @@ unsafe impl<T> Sync for WinY_18_SyncCell<T> {}
 unsafe impl<T> Send for WinY_18_SyncCell<T> {}
 
 unsafe fn __static_init_WinY_18() -> WinY_18_SyncCell<u32> {
-    WinY_18_SyncCell(unsafe {  0_u32 
+    WinY_18_SyncCell(unsafe {  0_u32
     })
 }
 
@@ -2334,7 +2364,7 @@ unsafe impl<T> Sync for FontWidth_19_SyncCell<T> {}
 unsafe impl<T> Send for FontWidth_19_SyncCell<T> {}
 
 unsafe fn __static_init_FontWidth_19() -> FontWidth_19_SyncCell<i32> {
-    FontWidth_19_SyncCell(unsafe {  8 
+    FontWidth_19_SyncCell(unsafe {  8
     })
 }
 
@@ -2367,7 +2397,7 @@ unsafe impl<T> Sync for FontHeight_20_SyncCell<T> {}
 unsafe impl<T> Send for FontHeight_20_SyncCell<T> {}
 
 unsafe fn __static_init_FontHeight_20() -> FontHeight_20_SyncCell<i32> {
-    FontHeight_20_SyncCell(unsafe {  8 
+    FontHeight_20_SyncCell(unsafe {  8
     })
 }
 
@@ -2400,7 +2430,7 @@ unsafe impl<T> Sync for FontYSpacing_21_SyncCell<T> {}
 unsafe impl<T> Send for FontYSpacing_21_SyncCell<T> {}
 
 unsafe fn __static_init_FontYSpacing_21() -> FontYSpacing_21_SyncCell<i32> {
-    FontYSpacing_21_SyncCell(unsafe {  2 
+    FontYSpacing_21_SyncCell(unsafe {  2
     })
 }
 
@@ -2805,12 +2835,12 @@ unsafe impl<T> Sync for Scheme_66_SyncCell<T> {}
 unsafe impl<T> Send for Scheme_66_SyncCell<T> {}
 
 unsafe fn __static_init_Scheme_66() -> Scheme_66_SyncCell<RemapControlType> {
-    Scheme_66_SyncCell(unsafe { 
+    Scheme_66_SyncCell(unsafe {
         RemapControlType {
             BrightColor: 15_u8,
             Color: 0_u8,
         }
-    
+
     })
 }
 
@@ -2867,7 +2897,7 @@ pub unsafe fn CNC_Menus_Record_Reset_67() {
     (*FontWidth_19_get_mut()) = 8;
     (*FontHeight_20_get_mut()) = 8;
     (*FontYSpacing_21_get_mut()) = 2;
-    (*TickCount_10_get_mut()) = 0_u64;
+    (*TickCount_10_get_mut()) = 0_u32;
     (*RequiredCD_11_get_mut()) = 0;
     (*RunningAsDLL_12_get_mut()) = 0;
     (*AntsEnabled_13_get_mut()) = false;
@@ -2956,14 +2986,14 @@ pub unsafe fn cnc_menus_impl_set_expansions(on: i32) { CNC_Menus_Set_Expansions_
 pub unsafe fn cnc_menus_impl_set_running_as_dll(on: i32) { CNC_Menus_Set_Running_As_DLL_72(on) }
 pub unsafe fn cnc_menus_impl_set_required_cd(cd: i32) { CNC_Menus_Set_Required_CD_73(cd) }
 pub unsafe fn cnc_menus_impl_set_options_volume(volume: i32) { CNC_Menus_Set_Options_Volume_74(volume) }
-pub unsafe fn cnc_menus_impl_setup_menu(menu: i32, text: *mut *const c_char, field: u64, index: i32, skip: i32) { Setup_Menu_38(menu, text, field, index, skip) }
-pub unsafe fn cnc_menus_impl_check_menu(menu: i32, text: *mut *const c_char, selection: *mut c_char, field: i64, index: i32) -> i32 { Check_Menu_39(menu, text, selection, field, index) }
+pub unsafe fn cnc_menus_impl_setup_menu(menu: i32, text: *mut *const c_char, field: u32, index: i32, skip: i32) { Setup_Menu_38(menu, text, field, index, skip) }
+pub unsafe fn cnc_menus_impl_check_menu(menu: i32, text: *mut *const c_char, selection: *mut c_char, field: i32, index: i32) -> i32 { Check_Menu_39(menu, text, selection, field, index) }
 pub unsafe fn cnc_menus_impl_do_menu(text: *mut *const c_char) -> i32 { Do_Menu_42(text, false) }
-pub unsafe fn cnc_menus_impl_main_menu(timeout: u64) -> i32 { Main_Menu_47(timeout) }
-pub unsafe fn cnc_menus_impl_select(select: i32, bitfield: u64, index: i32) -> i32 { Select_To_Entry_31(select, bitfield, index) }
+pub unsafe fn cnc_menus_impl_main_menu(timeout: u32) -> i32 { Main_Menu_47(timeout) }
+pub unsafe fn cnc_menus_impl_select(select: i32, bitfield: u32, index: i32) -> i32 { Select_To_Entry_31(select, bitfield, index) }
 pub unsafe fn cnc_menus_impl_coords(x: i32, y: i32, inx1: i32, iny1: i32, inx2: i32, iny2: i32) -> i32 { Coordinates_In_Region_37(x, y, inx1, iny1, inx2, iny2) }
 pub unsafe fn cnc_menus_impl_flash(text: *const c_char, x: i32, y: i32, nfgc: u32, hfgc: u32, bgc: u32) { Flash_Line_32(text, x, y, nfgc, hfgc, bgc) }
-pub unsafe fn cnc_menus_tick_count_mut() -> &'static mut u64 { TickCount_10_get_mut() }
+pub unsafe fn cnc_menus_tick_count_mut() -> &'static mut u32 { TickCount_10_get_mut() }
 pub unsafe fn cnc_menus_win_x_mut() -> &'static mut u32 { WinX_17_get_mut() }
 pub unsafe fn cnc_menus_win_y_mut() -> &'static mut u32 { WinY_18_get_mut() }
 pub unsafe fn cnc_menus_font_width_mut() -> &'static mut i32 { FontWidth_19_get_mut() }

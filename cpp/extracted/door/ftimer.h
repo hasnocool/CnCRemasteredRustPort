@@ -1,16 +1,19 @@
+#include <stdint.h>
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 /* $Header: /CounterStrike/FTIMER.H 1     3/03/97 10:24a Joe_bostic $ */
@@ -99,25 +102,25 @@ struct NoInitClass {
 //lint -esym(1509,BasicTimerClass)
 template<class T>
 class BasicTimerClass {
- 	public:
+	public:
 		// Constructor allows assignment as if class was integral 'long' type.
-		BasicTimerClass(unsigned long set=0);
+		BasicTimerClass(cnc_ulong set=0);
 		BasicTimerClass(NoInitClass const & );
 
 		~BasicTimerClass(void);
 
 		// Fetch current value of timer.
-		unsigned long Value(void) const;
+		cnc_ulong Value(void) const;
 
 		// Conversion operator to allow consistent treatment with integral types.
-		operator unsigned long(void) const;
+		operator cnc_ulong(void) const;
 
 		// Function operator to allow timer object definition to be cascaded.
-		unsigned long operator () (void) const;
+		cnc_ulong operator () (void) const;
 
 	protected:
 		T Timer;			// Timer regulator (ticks at constant rate).
-		unsigned long Started;	// Time started.
+		cnc_ulong Started;	// Time started.
 };
 
 
@@ -146,7 +149,7 @@ inline BasicTimerClass<T>::BasicTimerClass(NoInitClass const & )
 //lint -esym(1403,BasicTimerClass<class FrameTimerClass>::Timer)
 //lint -esym(1403,BasicTimerClass<class SystemTimerClass>::Timer)
 template<class T>
-inline BasicTimerClass<T>::BasicTimerClass(unsigned long set) :
+inline BasicTimerClass<T>::BasicTimerClass(cnc_ulong set) :
 	Started(Timer()-set)
 {
 }
@@ -173,7 +176,7 @@ inline BasicTimerClass<T>::~BasicTimerClass(void)
 
 
 template<class T>
-inline unsigned long BasicTimerClass<T>::Value(void) const
+inline cnc_ulong BasicTimerClass<T>::Value(void) const
 {
 	return(Timer()-Started);
 }
@@ -196,7 +199,7 @@ inline unsigned long BasicTimerClass<T>::Value(void) const
  *   02/05/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
 template<class T>
-inline BasicTimerClass<T>::operator unsigned long(void) const
+inline BasicTimerClass<T>::operator cnc_ulong(void) const
 {
 	return(Timer()-Started);
 }
@@ -219,7 +222,7 @@ inline BasicTimerClass<T>::operator unsigned long(void) const
  *   02/05/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
 template<class T>
-inline unsigned long BasicTimerClass<T>::operator () (void) const
+inline cnc_ulong BasicTimerClass<T>::operator () (void) const
 {
 	return(Timer()-Started);
 }
@@ -233,21 +236,21 @@ inline unsigned long BasicTimerClass<T>::operator () (void) const
 */
 template<class T>
 class TTimerClass : public BasicTimerClass<T> {
- 	public:
+	public:
 		// Constructor allows assignment as if class was integral 'long' type.
-		TTimerClass(unsigned long set=0);
+		TTimerClass(cnc_ulong set=0);
 		TTimerClass(NoInitClass const & x);
 
 		~TTimerClass(void) {};
 
 		// Fetches current value of timer.
-		unsigned long Value(void) const;
+		cnc_ulong Value(void) const;
 
 		// Conversion operator to allow consistent treatment with integral types.
-		operator unsigned long(void) const;
+		operator cnc_ulong(void) const;
 
 		// Function operator to allow timer object definition to be cascaded.
-		unsigned long operator () (void) const;
+		cnc_ulong operator () (void) const;
 
 		// Stops (pauses) the timer.
 		void Stop(void);
@@ -259,7 +262,7 @@ class TTimerClass : public BasicTimerClass<T> {
 		bool Is_Active(void) const;
 
 	private:
-		unsigned long Accumulated;				//	Total accumulated ticks.
+		cnc_ulong Accumulated;				//	Total accumulated ticks.
 };
 
 
@@ -287,7 +290,7 @@ inline TTimerClass<T>::TTimerClass(NoInitClass const & x) :
  *   02/05/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
 template<class T>
-inline TTimerClass<T>::TTimerClass(unsigned long set) :
+inline TTimerClass<T>::TTimerClass(cnc_ulong set) :
 	BasicTimerClass<T>(set),
 	Accumulated(0)
 {
@@ -311,9 +314,9 @@ inline TTimerClass<T>::TTimerClass(unsigned long set) :
  *   07/06/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
 template<class T>
-inline unsigned long TTimerClass<T>::Value(void) const
+inline cnc_ulong TTimerClass<T>::Value(void) const
 {
-	unsigned long value = Accumulated;
+	cnc_ulong value = Accumulated;
 	if (this->Started != 0xFFFFFFFFU) {
 		value += BasicTimerClass<T>::Value();
 	}
@@ -339,9 +342,9 @@ inline unsigned long TTimerClass<T>::Value(void) const
  *   02/05/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
 template<class T>
-inline TTimerClass<T>::operator unsigned long(void) const
+inline TTimerClass<T>::operator cnc_ulong(void) const
 {
-	unsigned long value = Accumulated;
+	cnc_ulong value = Accumulated;
 	if (this->Started != 0xFFFFFFFFU) {
 		value += BasicTimerClass<T>::Value();
 	}
@@ -367,9 +370,9 @@ inline TTimerClass<T>::operator unsigned long(void) const
  *   02/05/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
 template<class T>
-inline unsigned long TTimerClass<T>::operator () (void) const
+inline cnc_ulong TTimerClass<T>::operator () (void) const
 {
-	unsigned long value = Accumulated;
+	cnc_ulong value = Accumulated;
 	if (this->Started != 0xFFFFFFFFU) {
 		value += BasicTimerClass<T>::Value();
 	}
@@ -397,7 +400,7 @@ template<class T>
 void TTimerClass<T>::Stop(void)
 {
 	if (this->Started != 0xFFFFFFFFU) {
-		Accumulated += BasicTimerClass<T>::operator unsigned long();
+		Accumulated += BasicTimerClass<T>::operator cnc_ulong();
 		this->Started = 0xFFFFFFFFU;
 	}
 }
@@ -460,19 +463,19 @@ template<class T>
 class CDTimerClass : public BasicTimerClass<T> {
 	public:
 		// Constructor allows assignment as if class was integral 'long' type.
-		CDTimerClass(unsigned long set=0);
+		CDTimerClass(cnc_ulong set=0);
 		CDTimerClass(NoInitClass const & x);
 
 		~CDTimerClass(void);
 
 		// Fetches current value of count down timer.
-		unsigned long Value(void) const;
+		cnc_ulong Value(void) const;
 
 		// Conversion operator to allow consistent treatment with integral types.
-		operator unsigned long(void) const;
+		operator cnc_ulong(void) const;
 
 		// Function operator to allow timer object definition to be cascaded.
-		unsigned long operator () (void) const;
+		cnc_ulong operator () (void) const;
 
 		// Stops (pauses) the timer.
 		void Stop(void);
@@ -486,7 +489,7 @@ class CDTimerClass : public BasicTimerClass<T> {
 		bool Was_Started(void) const { return WasStarted; }
 
 	private:
-		unsigned long DelayTime;			// Ticks remaining before countdown timer expires.
+		cnc_ulong DelayTime;			// Ticks remaining before countdown timer expires.
 		bool WasStarted;
 };
 
@@ -515,7 +518,7 @@ inline CDTimerClass<T>::CDTimerClass(NoInitClass const & x) :
  *   02/06/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
 template<class T>
-inline CDTimerClass<T>::CDTimerClass(unsigned long set) :
+inline CDTimerClass<T>::CDTimerClass(cnc_ulong set) :
 	BasicTimerClass<T>(0),
 	DelayTime(set),
 	WasStarted(false)
@@ -560,11 +563,11 @@ inline CDTimerClass<T>::~CDTimerClass(void)
  *   07/06/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
 template<class T>
-inline unsigned long CDTimerClass<T>::Value(void) const
+inline cnc_ulong CDTimerClass<T>::Value(void) const
 {
-	unsigned long remain = DelayTime;
+	cnc_ulong remain = DelayTime;
 	if (this->Started != 0xFFFFFFFFU) {
-		unsigned long value = BasicTimerClass<T>::Value();
+		cnc_ulong value = BasicTimerClass<T>::Value();
 		if (value < remain) {
 			return(remain - value);
 		} else {
@@ -592,11 +595,11 @@ inline unsigned long CDTimerClass<T>::Value(void) const
  *   02/06/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
 template<class T>
-inline CDTimerClass<T>::operator unsigned long(void) const
+inline CDTimerClass<T>::operator cnc_ulong(void) const
 {
-	unsigned long remain = DelayTime;
+	cnc_ulong remain = DelayTime;
 	if (this->Started != 0xFFFFFFFFU) {
-		unsigned long value = BasicTimerClass<T>::Value();
+		cnc_ulong value = BasicTimerClass<T>::Value();
 		if (value < remain) {
 			return(remain - value);
 		} else {
@@ -624,11 +627,11 @@ inline CDTimerClass<T>::operator unsigned long(void) const
  *   02/06/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
 template<class T>
-inline unsigned long CDTimerClass<T>::operator () (void) const
+inline cnc_ulong CDTimerClass<T>::operator () (void) const
 {
-	unsigned long remain = DelayTime;
+	cnc_ulong remain = DelayTime;
 	if (this->Started != 0xFFFFFFFFU) {
-		unsigned long value = BasicTimerClass<T>::Value();
+		cnc_ulong value = BasicTimerClass<T>::Value();
 		if (value < remain) {
 			return(remain - value);
 		} else {

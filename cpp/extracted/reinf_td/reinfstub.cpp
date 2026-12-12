@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // Recorder/config TU for the reinf closure (Tiberian Dawn). Mirrors
 // `rust/cnc_reinf_td/src/lib.rs` record for record.
 #include "reinf.h"
@@ -95,7 +98,7 @@ struct CNC_Reinf_Record {
 	int GreatestThreat_LastThreat;
 	unsigned GreatestThreat_Return;
 	int SetReinfDelay_Calls;
-	long SetReinfDelay_LastDelay;
+	cnc_long SetReinfDelay_LastDelay;
 	int SomethingAttached_Calls;
 	int SomethingAttached_Return;
 	int CellGenerallyClear_Calls;
@@ -336,7 +339,7 @@ TARGET AircraftClass::Greatest_Threat(int threat)
 	return (TARGET)Record.GreatestThreat_Return;
 }
 
-void AircraftClass::Set_Reinforcement_Delay(long delay)
+void AircraftClass::Set_Reinforcement_Delay(cnc_long delay)
 {
 	Record.SetReinfDelay_Calls++;
 	Record.SetReinfDelay_LastDelay = delay;

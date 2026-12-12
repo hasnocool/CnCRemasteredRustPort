@@ -178,7 +178,7 @@ pub fn input_clear() {
 }
 
 pub fn tick_set(value: i64) {
-    unsafe { generated::CNC_MAPEDTM_Tick_Set(value) }
+    unsafe { generated::CNC_MAPEDTM_Tick_Set(value as i32) }
 }
 
 pub fn mouse_set(x: i32, y: i32) {
@@ -323,7 +323,7 @@ pub fn snapshot_values(m: *const MapEditClass) -> [i64; SNAPSHOT_LEN] {
         out[67] = r.LastFillX2 as i64;
         out[68] = r.LastFillY2 as i64;
         out[69] = r.LastFillColor as i64;
-        out[70] = r.TickValue;
+        out[70] = r.TickValue as i64;
         out
     }
 }

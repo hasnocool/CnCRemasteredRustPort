@@ -1,3 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 #include "writepcx_w32.h"
 #include <stdio.h>
 #include <string.h>
@@ -6,14 +11,14 @@ static FILE *Files[16];
 static int MemCopyCalls = 0;
 static int OpenCalls = 0;
 
-GraphicBufferClass::GraphicBufferClass(void *buffer, long size)
+GraphicBufferClass::GraphicBufferClass(void *buffer, cnc_long size)
 {
 	Buffer = buffer;
 	Size = size;
 	Allocated = FALSE;
 }
 
-GraphicViewPortClass::GraphicViewPortClass(void *buffer, long size, int width, int height, int xpos, int ypos, int xadd)
+GraphicViewPortClass::GraphicViewPortClass(void *buffer, cnc_long size, int width, int height, int xpos, int ypos, int xadd)
 	: GraphicBuffer(buffer, size)
 {
 	Width = width;
@@ -48,13 +53,13 @@ void __cdecl Close_File(int handle)
 	}
 }
 
-long __cdecl Write_File(int handle, void const *buf, unsigned long bytes)
+cnc_long __cdecl Write_File(int handle, void const *buf, cnc_ulong bytes)
 {
 	if (handle < 0 || handle >= 16 || !Files[handle]) return(0);
-	return((long)fwrite(buf, 1, bytes, Files[handle]));
+	return((cnc_long)fwrite(buf, 1, bytes, Files[handle]));
 }
 
-void Mem_Copy(void const *source, void *dest, unsigned long length)
+void Mem_Copy(void const *source, void *dest, cnc_ulong length)
 {
 	MemCopyCalls++;
 	memcpy(dest, source, length);

@@ -1,9 +1,17 @@
 /// `winerror.h`'s `typedef long HRESULT;`, narrowed to the 32-bit
 /// `long` the game's Windows target has (this host's is 64).
 pub type HRESULT = i32;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 #[repr(C)]
 #[derive(Clone)]
 pub struct ComInit {}
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
@@ -16,16 +24,16 @@ unsafe impl<T> Sync for Global_COM_Initializer_4_SyncCell<T> {}
 unsafe impl<T> Send for Global_COM_Initializer_4_SyncCell<T> {}
 
 unsafe fn __static_init_Global_COM_Initializer_4() -> Global_COM_Initializer_4_SyncCell<ComInit> {
-    Global_COM_Initializer_4_SyncCell(unsafe { 
+    Global_COM_Initializer_4_SyncCell(unsafe {
         {
             let mut __static = {
                 let mut __v: ComInit = ComInit::construct();
-                
+
                 __v
             };
             __static
         }
-    
+
     })
 }
 

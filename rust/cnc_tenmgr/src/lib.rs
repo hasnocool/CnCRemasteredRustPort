@@ -240,11 +240,11 @@ impl TenConn {
         unsafe { (*self.raw).Reset_Response_Time() }
     }
 
-    pub fn response_time(&mut self) -> u64 {
+    pub fn response_time(&mut self) -> u32 {
         unsafe { (*self.raw).Response_Time() }
     }
 
-    pub fn set_timing(&mut self, retrydelta: u64, maxretries: u64, timeout: u64) {
+    pub fn set_timing(&mut self, retrydelta: u32, maxretries: u32, timeout: u32) {
         unsafe { (*self.raw).Set_Timing(retrydelta, maxretries, timeout) }
     }
 
@@ -295,7 +295,7 @@ pub fn do_player_entered(
     a: *mut c_char,
     b: *mut c_char,
     c: *mut c_char,
-    uid: i64,
+    uid: i32,
     d: *mut c_char,
 ) {
     init();
@@ -618,16 +618,16 @@ pub unsafe extern "C" fn cnc_tenmgr_reset_response_time(ptr: *mut c_void) {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_tenmgr_response_time(ptr: *mut c_void) -> u64 {
+pub unsafe extern "C" fn cnc_tenmgr_response_time(ptr: *mut c_void) -> u32 {
     (*(ptr as *mut TenConn)).response_time()
 }
 
 #[no_mangle]
 pub unsafe extern "C" fn cnc_tenmgr_set_timing(
     ptr: *mut c_void,
-    retrydelta: u64,
-    maxretries: u64,
-    timeout: u64,
+    retrydelta: u32,
+    maxretries: u32,
+    timeout: u32,
 ) {
     (*(ptr as *mut TenConn)).set_timing(retrydelta, maxretries, timeout)
 }
@@ -678,7 +678,7 @@ pub unsafe extern "C" fn cnc_tenmgr_do_player_entered(
     a: *mut c_char,
     b: *mut c_char,
     c: *mut c_char,
-    uid: i64,
+    uid: i32,
     d: *mut c_char,
 ) {
     do_player_entered(pid, is_you, a, b, c, uid, d)

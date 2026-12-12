@@ -98,7 +98,9 @@ def assert_shape(text: str) -> None:
              "KN_LMOUSE is not VK_LBUTTON|WWKEY_VK_BIT = 0x1001"),
             ("pub const KeyNumType_KN_RLSE_BIT: KeyNumType = 2048;",
              "KN_RLSE_BIT is not WWKEY_RLS_BIT = 0x800"),
-            ("((60) * (3)) as i64", "TIMER_SECOND*3 is not the shipped 180"),
+            # Pinned: CountDownTimerClass::Set takes cnc_long (i32), so
+            # cpp2rust emits a plain `((60) * (3))` (pre-pin: `as i64`).
+            ("((60) * (3))", "TIMER_SECOND*3 is not the shipped 180"),
             ("((60) / (4)) as u32", "FADE_PALETTE_MEDIUM is not TIMER_SECOND/4"),
             ("(22) * (2)", "the shipped top selection bound is missing"),
             ("(177) * (2)", "the shipped bottom selection bound is missing"),

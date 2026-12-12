@@ -1,4 +1,20 @@
 use std::ffi::{c_char, c_void};
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 #[repr(C)]
 #[derive(Copy, Clone)]
 pub struct BigInt {
@@ -93,7 +109,7 @@ impl Default for BigInt {
         unsafe {
             {
                 let mut __v: BigInt = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -109,7 +125,7 @@ impl Default for SHAEngine {
         unsafe {
             {
                 let mut __v: SHAEngine = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -133,18 +149,18 @@ pub unsafe fn construct(this: *mut Self, mut filename: *const c_char) {
             });
         }
     }
-pub unsafe fn Read(this: *mut Self, mut buffer: *mut c_void, mut size: i64) -> i64 {
+pub unsafe fn Read(this: *mut Self, mut buffer: *mut c_void, mut size: i32) -> i32 {
         (*record_9_get_mut())
             .FileReadCalls
             .postfix_inc();
-        let mut n: i64 = if ((size)
-            < ((*record_9_get_mut()).FileContentLen as i64))
+        let mut n: i32 = if ((size)
+            < ((*record_9_get_mut()).FileContentLen))
         {
             size
         } else {
-            ((*record_9_get_mut()).FileContentLen as i64)
+            (*record_9_get_mut()).FileContentLen
         };
-        if (!(buffer).is_null()) && ((n) > (0_i64)) {
+        if (!(buffer).is_null()) && ((n) > (0)) {
             {
                 let mut __tmp_7 = { (n as usize) };
                 if __tmp_7 != 0 {
@@ -187,15 +203,15 @@ pub unsafe fn Open(this: *mut Self, mut mode: i32) {
             .FileOpenCalls
             .postfix_inc();
     }
-pub unsafe fn Write(this: *mut Self, mut buffer: *const c_void, mut size: i64) -> i64 {
+pub unsafe fn Write(this: *mut Self, mut buffer: *const c_void, mut size: i32) -> i32 {
         (*record_9_get_mut())
             .FileWriteCalls
             .postfix_inc();
-        if (!(buffer).is_null()) && ((size) > (0_i64)) {
-            let mut room: i64 = ((::std::mem::size_of::<[u8; 8192]>() as i64)
-                - ((*record_9_get_mut()).WrittenLen as i64));
-            let mut n: i64 = if ((size) < (room)) { size } else { room };
-            if ((n) > (0_i64)) {
+        if (!(buffer).is_null()) && ((size) > (0)) {
+            let mut room: i32 = ((::std::mem::size_of::<[u8; 8192]>() as i32)
+                - ((*record_9_get_mut()).WrittenLen));
+            let mut n: i32 = if ((size) < (room)) { size } else { room };
+            if ((n) > (0)) {
                 {
                     let mut __tmp_8 = {
                         ((*record_9_get_mut())
@@ -216,7 +232,7 @@ pub unsafe fn Write(this: *mut Self, mut buffer: *const c_void, mut size: i64) -
             (*record_9_get_mut()).WrittenLen += (n as i32);
             return n;
         }
-        return 0_i64;
+        return 0;
     }
 pub unsafe fn Close(this: *mut Self) {
         (*record_9_get_mut())
@@ -252,7 +268,7 @@ impl Default for ScenarioClass {
         unsafe {
             {
                 let mut __v: ScenarioClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -274,7 +290,7 @@ impl Default for SessionClass {
         unsafe {
             {
                 let mut __v: SessionClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -283,13 +299,13 @@ impl Default for SessionClass {
 #[repr(C)]
 #[derive(Copy, Clone, Default)]
 pub struct anon_5 {
-    pub InitialCredits: i64,
+    pub InitialCredits: i32,
 }
 #[repr(C)]
 #[derive(Copy, Clone)]
 pub struct HouseClass {
     pub IsHuman: bool,
-    pub Credits: i64,
+    pub Credits: i32,
     pub Control: anon_5,
 }
 impl Default for HouseClass {
@@ -297,7 +313,7 @@ impl Default for HouseClass {
         unsafe {
             {
                 let mut __v: HouseClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -372,7 +388,7 @@ pub struct InicodeStubRecord {
     pub HouseValue: i32,
     pub HouseFromNameCalls: i32,
     pub LastHouseNameHash: i64,
-    pub IniVersion: u64,
+    pub IniVersion: u32,
     pub PlayerHouseIdx: i32,
     pub ErrorExitCalls: i32,
     pub LastErrorHash: i64,
@@ -411,7 +427,7 @@ impl Default for InicodeStubRecord {
                 HouseValue: 0_i32,
                 HouseFromNameCalls: 0_i32,
                 LastHouseNameHash: 0_i64,
-                IniVersion: 0_u64,
+                IniVersion: 0_u32,
                 PlayerHouseIdx: 0_i32,
                 ErrorExitCalls: 0_i32,
                 LastErrorHash: 0_i64,
@@ -431,7 +447,7 @@ unsafe impl<T> Sync for record_9_SyncCell<T> {}
 unsafe impl<T> Send for record_9_SyncCell<T> {}
 
 unsafe fn __static_init_record_9() -> record_9_SyncCell<InicodeStubRecord> {
-    record_9_SyncCell(unsafe {  <InicodeStubRecord>::default() 
+    record_9_SyncCell(unsafe {  <InicodeStubRecord>::default()
     })
 }
 
@@ -464,7 +480,7 @@ unsafe impl<T> Sync for messageBox_10_SyncCell<T> {}
 unsafe impl<T> Send for messageBox_10_SyncCell<T> {}
 
 unsafe fn __static_init_messageBox_10() -> messageBox_10_SyncCell<WWMessageBoxClass> {
-    messageBox_10_SyncCell(unsafe {  <WWMessageBoxClass>::default() 
+    messageBox_10_SyncCell(unsafe {  <WWMessageBoxClass>::default()
     })
 }
 
@@ -497,13 +513,13 @@ unsafe impl<T> Sync for HouseTable_11_SyncCell<T> {}
 unsafe impl<T> Send for HouseTable_11_SyncCell<T> {}
 
 unsafe fn __static_init_HouseTable_11() -> HouseTable_11_SyncCell<[HouseClass; 16]> {
-    HouseTable_11_SyncCell(unsafe { 
+    HouseTable_11_SyncCell(unsafe {
         std::array::from_fn::<_, 16, _>(|_| {
             let mut __v: HouseClass = std::mem::zeroed();
-            
+
             __v
         })
-    
+
     })
 }
 
@@ -536,7 +552,7 @@ unsafe impl<T> Sync for _staging_buffer_0_SyncCell<T> {}
 unsafe impl<T> Send for _staging_buffer_0_SyncCell<T> {}
 
 unsafe fn __static_init__staging_buffer_0() -> _staging_buffer_0_SyncCell<[c_char; 32000]> {
-    _staging_buffer_0_SyncCell(unsafe {  [(0 as c_char); 32000] 
+    _staging_buffer_0_SyncCell(unsafe {  [(0 as c_char); 32000]
     })
 }
 
@@ -568,17 +584,17 @@ impl<T> std::ops::Deref for ScenarioCRC_1_SyncCell<T> {
 unsafe impl<T> Sync for ScenarioCRC_1_SyncCell<T> {}
 unsafe impl<T> Send for ScenarioCRC_1_SyncCell<T> {}
 
-unsafe fn __static_init_ScenarioCRC_1() -> ScenarioCRC_1_SyncCell<u64> {
-    ScenarioCRC_1_SyncCell(unsafe {  0_u64 
+unsafe fn __static_init_ScenarioCRC_1() -> ScenarioCRC_1_SyncCell<u32> {
+    ScenarioCRC_1_SyncCell(unsafe {  0_u32
     })
 }
 
 /// The static, initialised exactly once.
-pub static ScenarioCRC_1: std::sync::OnceLock<ScenarioCRC_1_SyncCell<u64>> = std::sync::OnceLock::new();
+pub static ScenarioCRC_1: std::sync::OnceLock<ScenarioCRC_1_SyncCell<u32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn ScenarioCRC_1_get() -> &'static u64 {
+pub unsafe fn ScenarioCRC_1_get() -> &'static u32 {
     &ScenarioCRC_1.get_or_init(|| unsafe { __static_init_ScenarioCRC_1() }).0
 }
 
@@ -586,9 +602,9 @@ pub unsafe fn ScenarioCRC_1_get() -> &'static u64 {
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn ScenarioCRC_1_get_mut() -> &'static mut u64 {
+pub unsafe fn ScenarioCRC_1_get_mut() -> &'static mut u32 {
     let cell = ScenarioCRC_1.get_or_init(|| unsafe { __static_init_ScenarioCRC_1() });
-    &mut (*(cell as *const ScenarioCRC_1_SyncCell<u64> as *mut ScenarioCRC_1_SyncCell<u64>)).0
+    &mut (*(cell as *const ScenarioCRC_1_SyncCell<u32> as *mut ScenarioCRC_1_SyncCell<u32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
@@ -602,10 +618,10 @@ unsafe impl<T> Sync for Scen_2_SyncCell<T> {}
 unsafe impl<T> Send for Scen_2_SyncCell<T> {}
 
 unsafe fn __static_init_Scen_2() -> Scen_2_SyncCell<ScenarioClass> {
-    Scen_2_SyncCell(unsafe { 
+    Scen_2_SyncCell(unsafe {
     {
         let mut __v: ScenarioClass = std::mem::zeroed();
-        
+
         __v
     }
 
@@ -641,7 +657,7 @@ unsafe impl<T> Sync for Theme_3_SyncCell<T> {}
 unsafe impl<T> Send for Theme_3_SyncCell<T> {}
 
 unsafe fn __static_init_Theme_3() -> Theme_3_SyncCell<ThemeClass> {
-    Theme_3_SyncCell(unsafe {  <ThemeClass>::default() 
+    Theme_3_SyncCell(unsafe {  <ThemeClass>::default()
     })
 }
 
@@ -674,10 +690,10 @@ unsafe impl<T> Sync for Session_4_SyncCell<T> {}
 unsafe impl<T> Send for Session_4_SyncCell<T> {}
 
 unsafe fn __static_init_Session_4() -> Session_4_SyncCell<SessionClass> {
-    Session_4_SyncCell(unsafe { 
+    Session_4_SyncCell(unsafe {
     {
         let mut __v: SessionClass = std::mem::zeroed();
-        
+
         __v
     }
 
@@ -713,7 +729,7 @@ unsafe impl<T> Sync for PlayerPtr_6_SyncCell<T> {}
 unsafe impl<T> Send for PlayerPtr_6_SyncCell<T> {}
 
 unsafe fn __static_init_PlayerPtr_6() -> PlayerPtr_6_SyncCell<*mut HouseClass> {
-    PlayerPtr_6_SyncCell(unsafe {  std::ptr::null_mut() 
+    PlayerPtr_6_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -746,7 +762,7 @@ unsafe impl<T> Sync for Map_7_SyncCell<T> {}
 unsafe impl<T> Send for Map_7_SyncCell<T> {}
 
 unsafe fn __static_init_Map_7() -> Map_7_SyncCell<MapClass> {
-    Map_7_SyncCell(unsafe {  <MapClass>::default() 
+    Map_7_SyncCell(unsafe {  <MapClass>::default()
     })
 }
 
@@ -779,7 +795,7 @@ unsafe impl<T> Sync for Base_8_SyncCell<T> {}
 unsafe impl<T> Send for Base_8_SyncCell<T> {}
 
 unsafe fn __static_init_Base_8() -> Base_8_SyncCell<BaseClass> {
-    Base_8_SyncCell(unsafe {  <BaseClass>::default() 
+    Base_8_SyncCell(unsafe {  <BaseClass>::default()
     })
 }
 
@@ -820,10 +836,10 @@ impl SHAEngine {
 pub unsafe fn construct(this: *mut Self) {
         (&raw mut (*this).HashValue).write(5381_u64);
     }
-pub unsafe fn Hash(this: *mut Self, mut data: *const c_void, mut length: i64) {
+pub unsafe fn Hash(this: *mut Self, mut data: *const c_void, mut length: i32) {
         let mut p: *const u8 = (data as *const u8);
         {
-            let mut i: i64 = 0_i64;
+            let mut i: i32 = 0;
             'loop_: while ((i) < (length)) {
                 'for_body: {
                     (*this).HashValue = (((*this).HashValue).wrapping_mul(33_u64))
@@ -1141,18 +1157,18 @@ pub unsafe fn WWMessageBox() -> *mut WWMessageBoxClass {
     return &mut (*messageBox_10_get_mut());
 }
 
-pub unsafe fn Add_CRC(mut crc: *mut u64, mut value: u64) {
+pub unsafe fn Add_CRC(mut crc: *mut u32, mut value: u32) {
     (*record_9_get_mut())
         .CRCCalls
         .postfix_inc();
     if !(crc).is_null() {
-        (*crc) = (((*crc).wrapping_mul(33_u64)).wrapping_add(value)).wrapping_add(1_u64);
+        (*crc) = (((*crc).wrapping_mul(33_u32)).wrapping_add(value)).wrapping_add(1_u32);
     }
 }
-pub unsafe fn Ini_Binary_Version() -> u64 {
+pub unsafe fn Ini_Binary_Version() -> u32 {
     return (*record_9_get_mut()).IniVersion;
 }
-pub unsafe fn Alloc(mut size: u64, mut flags: i32) -> *mut c_void {
+pub unsafe fn Alloc(mut size: u32, mut flags: i32) -> *mut c_void {
     (*record_9_get_mut())
         .AllocCalls
         .postfix_inc();
@@ -1190,7 +1206,7 @@ pub unsafe fn bin_set_cursor(mut buffer: *mut c_char, mut n: u32) {
         __tmp_12
     };
 }
-pub unsafe fn Write_Bin_Init(mut buffer: *mut c_char, mut size: u64) {
+pub unsafe fn Write_Bin_Init(mut buffer: *mut c_char, mut size: u32) {
     if !(buffer).is_null() {
         (unsafe { bin_set_cursor(buffer, 0_u32) });
     }
@@ -1350,7 +1366,7 @@ pub unsafe fn Read_INI(this: *mut Self, mut ini: *mut c_char) {
 pub unsafe fn Read_Binary(
         this: *mut Self,
         mut root: *mut c_char,
-        mut crc: *mut u64,
+        mut crc: *mut u32,
     ) -> bool {
         (*record_9_get_mut())
             .MapBinaryCalls
@@ -1439,7 +1455,7 @@ pub unsafe fn CNC_INICODE_Record_Reset() {
         ((&raw mut (*Session_4_get_mut()) as *mut SessionClass)
             as *mut c_void)
     };
-    (*ScenarioCRC_1_get_mut()) = 0_u64;
+    (*ScenarioCRC_1_get_mut()) = 0_u32;
     (*PlayerPtr_6_get_mut()) = std::ptr::null_mut();
 }
 pub unsafe fn CNC_INICODE_File_Set(mut content: *const c_char) {
@@ -1461,7 +1477,7 @@ pub unsafe fn CNC_INICODE_File_Set(mut content: *const c_char) {
             as i32);
     }
 }
-pub unsafe fn CNC_INICODE_IniVersion_Set(mut value: u64) {
+pub unsafe fn CNC_INICODE_IniVersion_Set(mut value: u32) {
     (*record_9_get_mut()).IniVersion = value;
 }
 pub unsafe fn CNC_INICODE_Theme_Set(mut value: i32) {
@@ -1476,7 +1492,7 @@ pub unsafe fn CNC_INICODE_MapBinary_Set(mut result: i32) {
 pub unsafe fn CNC_INICODE_BinLengthFail_Set(mut value: i32) {
     (*record_9_get_mut()).BinLengthFail = value;
 }
-pub unsafe fn CNC_INICODE_HouseCredits_Set(mut index: i32, mut credits: i64, mut initial: i64) {
+pub unsafe fn CNC_INICODE_HouseCredits_Set(mut index: i32, mut credits: i32, mut initial: i32) {
     if ((index) >= (0)) && ((index) < (16)) {
         (*HouseTable_11_get_mut())[(index) as usize].Credits =
             credits;
@@ -1485,6 +1501,18 @@ pub unsafe fn CNC_INICODE_HouseCredits_Set(mut index: i32, mut credits: i64, mut
             .InitialCredits = initial;
     }
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub unsafe fn Get_Scenario_Digest(mut digest: *mut c_char, mut buffer: *mut c_char) {
     let mut buf: [c_char; 128] = [(0 as c_char); 128];
     let mut stage: [c_char; 64] = [(0 as c_char); 64];
@@ -1618,7 +1646,7 @@ pub unsafe fn Read_Scenario_INI_Write_INB(mut root: *mut c_char, mut fresh: bool
             &raw mut file,
             (buffer as *mut c_void),
             (((::std::mem::size_of::<[c_char; 32000]>() as usize).wrapping_sub(1_usize))
-                as i64),
+                as i32),
         )
     });
     let mut digest: [c_char; 20] = [(0 as c_char); 20];
@@ -1628,7 +1656,7 @@ pub unsafe fn Read_Scenario_INI_Write_INB(mut root: *mut c_char, mut fresh: bool
     (unsafe { SHAEngine::construct(&raw mut digest_engine) });
     (unsafe {
         let _data: *const c_void = (buffer as *const c_void);
-        let _length: i64 = ((cnc_strlen((buffer).cast_const())) as i64);
+        let _length: i32 = ((cnc_strlen((buffer).cast_const())) as i32);
         SHAEngine::Hash(&raw mut digest_engine, _data, _length)
     });
     (unsafe {
@@ -1660,7 +1688,7 @@ pub unsafe fn Read_Scenario_INI_Write_INB(mut root: *mut c_char, mut fresh: bool
             WWMessageBoxClass::Process(&raw mut (*(unsafe { WWMessageBox() })), 9001, 9002)
         });
     }
-    (*ScenarioCRC_1_get_mut()) = 0_u64;
+    (*ScenarioCRC_1_get_mut()) = 0_u32;
     len = ((cnc_strlen((buffer).cast_const())) as i32);
     {
         let mut i: i32 = 0;
@@ -1670,8 +1698,8 @@ pub unsafe fn Read_Scenario_INI_Write_INB(mut root: *mut c_char, mut fresh: bool
                 (unsafe {
                     Add_CRC(
                         (&raw mut (*ScenarioCRC_1_get_mut())
-                            as *mut u64),
-                        (val as u64),
+                            as *mut u32),
+                        (val as u32),
                     )
                 });
             }
@@ -1688,20 +1716,20 @@ pub unsafe fn Read_Scenario_INI_Write_INB(mut root: *mut c_char, mut fresh: bool
     (unsafe { CCFileClass::Set_Name(&raw mut file, (fname.as_mut_ptr()).cast_const()) });
     (unsafe { CCFileClass::Cache(&raw mut file, 16384) });
     (unsafe { CCFileClass::Open(&raw mut file, 1) });
-    let mut crc: u64 = (unsafe { Ini_Binary_Version() });
+    let mut crc: u32 = (unsafe { Ini_Binary_Version() });
     (unsafe {
         let _buffer: *const c_void =
-            (((&mut crc as *mut u64) as *mut c_char) as *const c_void);
-        let _size: i64 = (::std::mem::size_of::<u64>() as i64);
+            (((&mut crc as *mut u32) as *mut c_char) as *const c_void);
+        let _size: i32 = (::std::mem::size_of::<u32>() as i32);
         CCFileClass::Write(&raw mut file, _buffer, _size)
     });
-    binbuf = ((unsafe { Alloc((::std::mem::size_of::<[c_char; 32000]>() as u64), 0) })
+    binbuf = ((unsafe { Alloc((::std::mem::size_of::<[c_char; 32000]>() as u32), 0) })
         as *mut c_char);
     if !(binbuf).is_null() {
         (unsafe {
             Write_Bin_Init(
                 binbuf,
-                (::std::mem::size_of::<[c_char; 32000]>() as u64),
+                (::std::mem::size_of::<[c_char; 32000]>() as u32),
             )
         });
     } else {
@@ -2012,11 +2040,10 @@ pub unsafe fn Read_Scenario_INI_Write_INB(mut root: *mut c_char, mut fresh: bool
                 Fixed_To_Cardinal(_base, _fixed)
             }) as i32);
         }
-        (*(*PlayerPtr_6_get_mut())).Credits +=
-            (carryover as i64);
+        (*(*PlayerPtr_6_get_mut())).Credits += carryover;
         (*(*PlayerPtr_6_get_mut()))
             .Control
-            .InitialCredits += (carryover as i64);
+            .InitialCredits += carryover;
     } else {
         (unsafe { Assign_Houses() });
     }
@@ -2035,7 +2062,7 @@ pub unsafe fn Read_Scenario_INI_Write_INB(mut root: *mut c_char, mut fresh: bool
                 &raw mut (*Map_7_get_mut()),
                 root,
                 (&raw mut (*ScenarioCRC_1_get_mut())
-                    as *mut u64),
+                    as *mut u32),
             )
         }) {
             return (false);
@@ -2098,13 +2125,7 @@ pub unsafe fn Read_Scenario_INI_Write_INB(mut root: *mut c_char, mut fresh: bool
     }
     len = (unsafe { Write_Bin_Length(binbuf) });
     if ((len) != (-1_i32)) {
-        (unsafe {
-            CCFileClass::Write(
-                &raw mut file,
-                (binbuf as *const c_void),
-                (len as i64),
-            )
-        });
+        (unsafe { CCFileClass::Write(&raw mut file, (binbuf as *const c_void), len) });
     }
     (unsafe { Free((binbuf as *mut c_void)) });
     (unsafe { CCFileClass::Close(&raw mut file) });

@@ -6,6 +6,10 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 #[repr(C)]
 #[derive(
     Copy,
@@ -619,13 +623,13 @@ pub struct TechnoTypeClass {
     pub SightRange: i32,
     pub Cost: i32,
     pub Level: u32,
-    pub Prerequisite: i64,
+    pub Prerequisite: i32,
     pub Risk: i32,
     pub Reward: i32,
     pub MaxSpeed: MPHType,
     pub Speed: SpeedType,
     pub MaxAmmo: i32,
-    pub Ownable: i64,
+    pub Ownable: i32,
     pub CameoData: *const ::libc::c_void,
     pub Rotation: i32,
     pub ROT: i32,
@@ -661,13 +665,13 @@ impl TechnoTypeClass {
         (&raw mut (*this).SightRange).write(0_i32);
         (&raw mut (*this).Cost).write(0_i32);
         (&raw mut (*this).Level).write(0_u32);
-        (&raw mut (*this).Prerequisite).write(0_i64);
+        (&raw mut (*this).Prerequisite).write(0_i32);
         (&raw mut (*this).Risk).write(0_i32);
         (&raw mut (*this).Reward).write(0_i32);
         (&raw mut (*this).MaxSpeed).write(0_u8);
         (&raw mut (*this).Speed).write((0 as libc::c_char));
         (&raw mut (*this).MaxAmmo).write(0_i32);
-        (&raw mut (*this).Ownable).write(0_i64);
+        (&raw mut (*this).Ownable).write(0_i32);
         (&raw mut (*this).CameoData).write(std::ptr::null());
         (&raw mut (*this).Rotation).write(0_i32);
         (&raw mut (*this).ROT).write(0_i32);
@@ -727,13 +731,13 @@ impl TechnoTypeClass {
         (&raw mut (*this).SightRange).write(0);
         (&raw mut (*this).Cost).write(0);
         (&raw mut (*this).Level).write((-1_i32 as u32));
-        (&raw mut (*this).Prerequisite).write(0_i64);
+        (&raw mut (*this).Prerequisite).write(0_i32);
         (&raw mut (*this).Risk).write(0);
         (&raw mut (*this).Reward).write(0);
         (&raw mut (*this).MaxSpeed).write(MPHType_MPH_IMMOBILE);
         (&raw mut (*this).Speed).write(speed);
         (&raw mut (*this).MaxAmmo).write(-1_i32);
-        (&raw mut (*this).Ownable).write(0_i64);
+        (&raw mut (*this).Ownable).write(0);
         (&raw mut (*this).CameoData).write(std::ptr::null());
         (&raw mut (*this).Rotation).write(rotation);
         (&raw mut (*this).ROT).write(0);
@@ -1300,6 +1304,10 @@ impl AircraftTypeClass {
         }));
     }
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub static mut AircraftTypes_6: std::cell::LazyCell<TFixedIHeapClass> =
     std::cell::LazyCell::new(|| unsafe {
         {

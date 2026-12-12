@@ -1,16 +1,16 @@
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 /* $Header:   F:\projects\c&c\vcs\code\scenario.cpv   2.17   16 Oct 1995 16:52:08   JOE_BOSTIC  $ */
@@ -122,11 +122,11 @@ bool Start_Scenario(char *root, bool briefing)
 			*/
 			bool oldinmain = InMainLoop;
 			InMainLoop = true;
-			
+
 			// TO_FIX - Covert ops missions want to pop up a dialog box. ST - 9/6/2019 1:48PM
 			//Restate_Mission(ScenarioName, TXT_OK, TXT_NONE);
-			
-			
+
+
 			InMainLoop = oldinmain;
 //			Hide_Mouse();
 			if (TransitTheme == THEME_NONE) {
@@ -235,7 +235,7 @@ bool Read_Scenario(char *root)
 		} else {
 			GlyphX_Debug_Print("Failed to load scenario");
 		}
-#else		  
+#else
 		Fade_Palette_To(GamePalette, FADE_PALETTE_FAST, Call_Back);
 		Show_Mouse();
 		CCMessageBox().Process(TXT_UNABLE_READ_SCENARIO);

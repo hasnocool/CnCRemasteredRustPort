@@ -1,42 +1,58 @@
 use std::ffi::{c_char, c_void};
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub type BaseTimerEnum = u32;
 pub const BaseTimerEnum_BT_SYSTEM: BaseTimerEnum = 0;
 pub const BaseTimerEnum_BT_USER: BaseTimerEnum = 1;
 #[repr(C)]
 #[derive(Clone)]
 pub struct TimerClass {
-    pub Started: i64,
-    pub Accumulated: i64,
+    pub Started: i32,
+    pub Accumulated: i32,
     pub TickType: BaseTimerEnum,
 }
 impl TimerClass {
 pub unsafe fn construct(this: *mut Self, mut timer: BaseTimerEnum, mut start: i32) {
-        (&raw mut (*this).Started).write(0_i64);
-        (&raw mut (*this).Accumulated).write(0_i64);
+        (&raw mut (*this).Started).write(0_i32);
+        (&raw mut (*this).Accumulated).write(0_i32);
         (&raw mut (*this).TickType).write(0_u32);
-        (*this).Started = 0_i64;
-        (*this).Accumulated = 0_i64;
+        (*this).Started = 0;
+        (*this).Accumulated = 0;
         (*this).TickType = timer;
     }
-pub unsafe fn Start(this: *mut Self) -> i64 {
+pub unsafe fn Start(this: *mut Self) -> i32 {
         (*StartCalls_18_get_mut()).postfix_inc();
         return (unsafe { TimerClass::Time(this) });
     }
-pub unsafe fn Time(this: *mut Self) -> i64 {
+pub unsafe fn Time(this: *mut Self) -> i32 {
         return ((*this).Accumulated);
     }
 }
 #[repr(C)]
 #[derive(Clone)]
 pub struct CountDownTimerClass {
-    pub DelayTime: i64,
+    pub DelayTime: i32,
     pub Base: TimerClass,
 }
 impl CountDownTimerClass {
     pub unsafe fn construct(this: *mut Self, mut timer: BaseTimerEnum, mut on: i32) {
-        (&raw mut (*this).DelayTime).write(0_i64);
+        (&raw mut (*this).DelayTime).write(0_i32);
         TimerClass::construct(&raw mut (*this).Base, timer, 0);
-        (*this).DelayTime = 0_i64;
+        (*this).DelayTime = 0;
     }
 }
 #[repr(C)]
@@ -61,7 +77,7 @@ unsafe impl<T> Sync for BeginCalls_6_SyncCell<T> {}
 unsafe impl<T> Send for BeginCalls_6_SyncCell<T> {}
 
 unsafe fn __static_init_BeginCalls_6() -> BeginCalls_6_SyncCell<i32> {
-    BeginCalls_6_SyncCell(unsafe {  0 
+    BeginCalls_6_SyncCell(unsafe {  0
     })
 }
 
@@ -94,7 +110,7 @@ unsafe impl<T> Sync for BeginPeriod_7_SyncCell<T> {}
 unsafe impl<T> Send for BeginPeriod_7_SyncCell<T> {}
 
 unsafe fn __static_init_BeginPeriod_7() -> BeginPeriod_7_SyncCell<u32> {
-    BeginPeriod_7_SyncCell(unsafe {  0_u32 
+    BeginPeriod_7_SyncCell(unsafe {  0_u32
     })
 }
 
@@ -127,7 +143,7 @@ unsafe impl<T> Sync for EndCalls_8_SyncCell<T> {}
 unsafe impl<T> Send for EndCalls_8_SyncCell<T> {}
 
 unsafe fn __static_init_EndCalls_8() -> EndCalls_8_SyncCell<i32> {
-    EndCalls_8_SyncCell(unsafe {  0 
+    EndCalls_8_SyncCell(unsafe {  0
     })
 }
 
@@ -160,7 +176,7 @@ unsafe impl<T> Sync for EndPeriod_9_SyncCell<T> {}
 unsafe impl<T> Send for EndPeriod_9_SyncCell<T> {}
 
 unsafe fn __static_init_EndPeriod_9() -> EndPeriod_9_SyncCell<u32> {
-    EndPeriod_9_SyncCell(unsafe {  0_u32 
+    EndPeriod_9_SyncCell(unsafe {  0_u32
     })
 }
 
@@ -193,7 +209,7 @@ unsafe impl<T> Sync for SetCalls_10_SyncCell<T> {}
 unsafe impl<T> Send for SetCalls_10_SyncCell<T> {}
 
 unsafe fn __static_init_SetCalls_10() -> SetCalls_10_SyncCell<i32> {
-    SetCalls_10_SyncCell(unsafe {  0 
+    SetCalls_10_SyncCell(unsafe {  0
     })
 }
 
@@ -226,7 +242,7 @@ unsafe impl<T> Sync for SetDelay_11_SyncCell<T> {}
 unsafe impl<T> Send for SetDelay_11_SyncCell<T> {}
 
 unsafe fn __static_init_SetDelay_11() -> SetDelay_11_SyncCell<u32> {
-    SetDelay_11_SyncCell(unsafe {  0_u32 
+    SetDelay_11_SyncCell(unsafe {  0_u32
     })
 }
 
@@ -259,7 +275,7 @@ unsafe impl<T> Sync for SetResolution_12_SyncCell<T> {}
 unsafe impl<T> Send for SetResolution_12_SyncCell<T> {}
 
 unsafe fn __static_init_SetResolution_12() -> SetResolution_12_SyncCell<u32> {
-    SetResolution_12_SyncCell(unsafe {  0_u32 
+    SetResolution_12_SyncCell(unsafe {  0_u32
     })
 }
 
@@ -292,7 +308,7 @@ unsafe impl<T> Sync for SetEvent_13_SyncCell<T> {}
 unsafe impl<T> Send for SetEvent_13_SyncCell<T> {}
 
 unsafe fn __static_init_SetEvent_13() -> SetEvent_13_SyncCell<u32> {
-    SetEvent_13_SyncCell(unsafe {  0_u32 
+    SetEvent_13_SyncCell(unsafe {  0_u32
     })
 }
 
@@ -325,7 +341,7 @@ unsafe impl<T> Sync for KillCalls_14_SyncCell<T> {}
 unsafe impl<T> Send for KillCalls_14_SyncCell<T> {}
 
 unsafe fn __static_init_KillCalls_14() -> KillCalls_14_SyncCell<i32> {
-    KillCalls_14_SyncCell(unsafe {  0 
+    KillCalls_14_SyncCell(unsafe {  0
     })
 }
 
@@ -358,7 +374,7 @@ unsafe impl<T> Sync for KillId_15_SyncCell<T> {}
 unsafe impl<T> Send for KillId_15_SyncCell<T> {}
 
 unsafe fn __static_init_KillId_15() -> KillId_15_SyncCell<u32> {
-    KillId_15_SyncCell(unsafe {  0_u32 
+    KillId_15_SyncCell(unsafe {  0_u32
     })
 }
 
@@ -391,7 +407,7 @@ unsafe impl<T> Sync for NextTimerId_16_SyncCell<T> {}
 unsafe impl<T> Send for NextTimerId_16_SyncCell<T> {}
 
 unsafe fn __static_init_NextTimerId_16() -> NextTimerId_16_SyncCell<u32> {
-    NextTimerId_16_SyncCell(unsafe {  42_u32 
+    NextTimerId_16_SyncCell(unsafe {  42_u32
     })
 }
 
@@ -423,17 +439,17 @@ impl<T> std::ops::Deref for LastErrorValue_17_SyncCell<T> {
 unsafe impl<T> Sync for LastErrorValue_17_SyncCell<T> {}
 unsafe impl<T> Send for LastErrorValue_17_SyncCell<T> {}
 
-unsafe fn __static_init_LastErrorValue_17() -> LastErrorValue_17_SyncCell<u64> {
-    LastErrorValue_17_SyncCell(unsafe {  0_u64 
+unsafe fn __static_init_LastErrorValue_17() -> LastErrorValue_17_SyncCell<u32> {
+    LastErrorValue_17_SyncCell(unsafe {  0_u32
     })
 }
 
 /// The static, initialised exactly once.
-pub static LastErrorValue_17: std::sync::OnceLock<LastErrorValue_17_SyncCell<u64>> = std::sync::OnceLock::new();
+pub static LastErrorValue_17: std::sync::OnceLock<LastErrorValue_17_SyncCell<u32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn LastErrorValue_17_get() -> &'static u64 {
+pub unsafe fn LastErrorValue_17_get() -> &'static u32 {
     &LastErrorValue_17.get_or_init(|| unsafe { __static_init_LastErrorValue_17() }).0
 }
 
@@ -441,9 +457,9 @@ pub unsafe fn LastErrorValue_17_get() -> &'static u64 {
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn LastErrorValue_17_get_mut() -> &'static mut u64 {
+pub unsafe fn LastErrorValue_17_get_mut() -> &'static mut u32 {
     let cell = LastErrorValue_17.get_or_init(|| unsafe { __static_init_LastErrorValue_17() });
-    &mut (*(cell as *const LastErrorValue_17_SyncCell<u64> as *mut LastErrorValue_17_SyncCell<u64>)).0
+    &mut (*(cell as *const LastErrorValue_17_SyncCell<u32> as *mut LastErrorValue_17_SyncCell<u32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
@@ -457,7 +473,7 @@ unsafe impl<T> Sync for StartCalls_18_SyncCell<T> {}
 unsafe impl<T> Send for StartCalls_18_SyncCell<T> {}
 
 unsafe fn __static_init_StartCalls_18() -> StartCalls_18_SyncCell<i32> {
-    StartCalls_18_SyncCell(unsafe {  0 
+    StartCalls_18_SyncCell(unsafe {  0
     })
 }
 
@@ -490,7 +506,7 @@ unsafe impl<T> Sync for DebugBuf_19_SyncCell<T> {}
 unsafe impl<T> Send for DebugBuf_19_SyncCell<T> {}
 
 unsafe fn __static_init_DebugBuf_19() -> DebugBuf_19_SyncCell<[c_char; 256]> {
-    DebugBuf_19_SyncCell(unsafe {  [(0 as c_char); 256] 
+    DebugBuf_19_SyncCell(unsafe {  [(0 as c_char); 256]
     })
 }
 
@@ -523,7 +539,7 @@ unsafe impl<T> Sync for WindowsTimer_0_SyncCell<T> {}
 unsafe impl<T> Send for WindowsTimer_0_SyncCell<T> {}
 
 unsafe fn __static_init_WindowsTimer_0() -> WindowsTimer_0_SyncCell<*mut WinTimerClass> {
-    WindowsTimer_0_SyncCell(unsafe {  std::ptr::null_mut() 
+    WindowsTimer_0_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -601,7 +617,7 @@ pub unsafe fn CNC_TIMERINI_W32_Reset() {
     (*KillCalls_14_get_mut()) = 0;
     (*KillId_15_get_mut()) = 0_u32;
     (*NextTimerId_16_get_mut()) = 42_u32;
-    (*LastErrorValue_17_get_mut()) = 0_u64;
+    (*LastErrorValue_17_get_mut()) = 0_u32;
     (*StartCalls_18_get_mut()) = 0;
     (*DebugBuf_19_get_mut())[(0) as usize] =
         ('\0' as c_char);
@@ -640,7 +656,7 @@ pub unsafe fn CNC_TIMERINI_W32_KillId() -> u32 {
 pub unsafe fn CNC_TIMERINI_W32_SetNextTimerId(mut value: u32) {
     (*NextTimerId_16_get_mut()) = value;
 }
-pub unsafe fn CNC_TIMERINI_W32_SetLastError(mut value: u64) {
+pub unsafe fn CNC_TIMERINI_W32_SetLastError(mut value: u32) {
     (*LastErrorValue_17_get_mut()) = value;
 }
 pub unsafe fn CNC_TIMERINI_W32_StartCalls() -> i32 {
@@ -657,6 +673,14 @@ pub unsafe fn CNC_TIMERINI_W32_DebugString(mut buf: *mut c_char, mut cap: i32) {
     });
     (*buf.offset(((cap) - (1)) as isize)) = ('\0' as c_char);
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 impl WinTimerClass {
 pub unsafe fn construct(this: *mut Self, mut freq: u32, mut partial: i32) {
         (&raw mut (*this).TimerHandle).write(0_u32);
@@ -715,6 +739,14 @@ pub unsafe fn Get_User_Tick_Count(this: *mut Self) -> u32 {
         return ((*this).UserTicks);
     }
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
@@ -727,7 +759,7 @@ unsafe impl<T> Sync for TimerSystemOn_1_SyncCell<T> {}
 unsafe impl<T> Send for TimerSystemOn_1_SyncCell<T> {}
 
 unsafe fn __static_init_TimerSystemOn_1() -> TimerSystemOn_1_SyncCell<i32> {
-    TimerSystemOn_1_SyncCell(unsafe {  0 
+    TimerSystemOn_1_SyncCell(unsafe {  0
     })
 }
 
@@ -760,7 +792,7 @@ unsafe impl<T> Sync for TickCount_2_SyncCell<T> {}
 unsafe impl<T> Send for TickCount_2_SyncCell<T> {}
 
 unsafe fn __static_init_TickCount_2() -> TickCount_2_SyncCell<TimerClass> {
-    TickCount_2_SyncCell(unsafe { 
+    TickCount_2_SyncCell(unsafe {
     {
         let mut __static = {
             let mut __v: TimerClass = std::mem::zeroed();
@@ -802,7 +834,7 @@ unsafe impl<T> Sync for CountDown_3_SyncCell<T> {}
 unsafe impl<T> Send for CountDown_3_SyncCell<T> {}
 
 unsafe fn __static_init_CountDown_3() -> CountDown_3_SyncCell<CountDownTimerClass> {
-    CountDown_3_SyncCell(unsafe { 
+    CountDown_3_SyncCell(unsafe {
         {
             let mut __static = {
                 let mut __v: CountDownTimerClass = std::mem::zeroed();
@@ -811,7 +843,7 @@ unsafe fn __static_init_CountDown_3() -> CountDown_3_SyncCell<CountDownTimerClas
             };
             __static
         }
-    
+
     })
 }
 
@@ -844,7 +876,7 @@ unsafe impl<T> Sync for TimerThreadHandle_4_SyncCell<T> {}
 unsafe impl<T> Send for TimerThreadHandle_4_SyncCell<T> {}
 
 unsafe fn __static_init_TimerThreadHandle_4() -> TimerThreadHandle_4_SyncCell<*mut c_void> {
-    TimerThreadHandle_4_SyncCell(unsafe {  std::ptr::null_mut() 
+    TimerThreadHandle_4_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -877,7 +909,7 @@ unsafe impl<T> Sync for InTimerCallback_5_SyncCell<T> {}
 unsafe impl<T> Send for InTimerCallback_5_SyncCell<T> {}
 
 unsafe fn __static_init_InTimerCallback_5() -> InTimerCallback_5_SyncCell<i32> {
-    InTimerCallback_5_SyncCell(unsafe {  0 
+    InTimerCallback_5_SyncCell(unsafe {  0
     })
 }
 

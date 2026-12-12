@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // The closure `scroll.cpp` needs from the object model -- the Tiberian Dawn
 // copy.
 //
@@ -56,7 +59,7 @@ typedef enum BaseTimerEnum {
 
 /* The harness's clock source; `TimerClass::Get_Ticks` reads it, exactly as
 ** the shipped class reads `WindowsTimer`. Defined in `scrollstub.cpp`. */
-extern long CountDownStubTicks;
+extern cnc_long CountDownStubTicks;
 extern int TimerSystemOn;
 
 /* `WIN32LIB/TIMER.H:64-88`, bodies from `TIMER.CPP`. */
@@ -64,17 +67,17 @@ class TimerClass {
 	public:
 		TimerClass(BaseTimerEnum timer=BT_SYSTEM, int start=0);
 
-		long Set(long value, int start=1);
-		long Stop(void);
-		long Start(void);
-		long Reset(int start=1);
-		long Time(void);
+		cnc_long Set(cnc_long value, int start=1);
+		cnc_long Stop(void);
+		cnc_long Start(void);
+		cnc_long Reset(int start=1);
+		cnc_long Time(void);
 
 	protected:
-		long Started;
-		long Accumulated;
+		cnc_long Started;
+		cnc_long Accumulated;
 		BaseTimerEnum TickType;
-		long Get_Ticks(void);
+		cnc_long Get_Ticks(void);
 };
 
 /* `WIN32LIB/TIMER.H:97-116`, bodies from `TIMERDWN.CPP` / `TIMER.CPP`. */
@@ -82,14 +85,14 @@ class CountDownTimerClass : private TimerClass {
 	public:
 		CountDownTimerClass(BaseTimerEnum timer=BT_SYSTEM, int on=0);
 
-		long Set(long set, int start=1);
-		long Reset(int start=1);
-		long Stop(void);
-		long Start(void);
-		long Time(void);
+		cnc_long Set(cnc_long set, int start=1);
+		cnc_long Reset(int start=1);
+		cnc_long Stop(void);
+		cnc_long Start(void);
+		cnc_long Time(void);
 
 		/* Exposed so the harness can read the shipped storage. */
-		long DelayTime;
+		cnc_long DelayTime;
 };
 
 /* `HELP.H:40-129`'s base, flattened to the reached members. The bodies are

@@ -754,13 +754,13 @@ unsafe impl<T> Sync for Handles_5_SyncCell<T> {}
 unsafe impl<T> Send for Handles_5_SyncCell<T> {}
 
 unsafe fn __static_init_Handles_5() -> Handles_5_SyncCell<[CCFileClass; 10]> {
-    Handles_5_SyncCell(unsafe { 
+    Handles_5_SyncCell(unsafe {
         std::array::from_fn::<_, 10, _>(|_| {
             let mut __v: CCFileClass = std::mem::zeroed();
             CCFileClass::construct(&raw mut __v);
             __v
         })
-    
+
     })
 }
 
@@ -900,7 +900,7 @@ unsafe impl<T> Sync for RequiredCD_0_SyncCell<T> {}
 unsafe impl<T> Send for RequiredCD_0_SyncCell<T> {}
 
 unsafe fn __static_init_RequiredCD_0() -> RequiredCD_0_SyncCell<i32> {
-    RequiredCD_0_SyncCell(unsafe {  -1_i32 
+    RequiredCD_0_SyncCell(unsafe {  -1_i32
     })
 }
 
@@ -933,7 +933,7 @@ unsafe impl<T> Sync for RunningAsDLL_1_SyncCell<T> {}
 unsafe impl<T> Send for RunningAsDLL_1_SyncCell<T> {}
 
 unsafe fn __static_init_RunningAsDLL_1() -> RunningAsDLL_1_SyncCell<i32> {
-    RunningAsDLL_1_SyncCell(unsafe {  0 
+    RunningAsDLL_1_SyncCell(unsafe {  0
     })
 }
 
@@ -967,7 +967,7 @@ unsafe impl<T> Sync for CNC_Mix_Payload_16_SyncCell<T> {}
 unsafe impl<T> Send for CNC_Mix_Payload_16_SyncCell<T> {}
 
 unsafe fn __static_init_CNC_Mix_Payload_16() -> CNC_Mix_Payload_16_SyncCell<[c_char; 16]> {
-    CNC_Mix_Payload_16_SyncCell(unsafe { 
+    CNC_Mix_Payload_16_SyncCell(unsafe {
         [
             ('M' as c_char),
             ('I' as c_char),
@@ -986,7 +986,7 @@ unsafe fn __static_init_CNC_Mix_Payload_16() -> CNC_Mix_Payload_16_SyncCell<[c_c
             ('2' as c_char),
             ('3' as c_char),
         ]
-    
+
     })
 }
 
@@ -1019,13 +1019,13 @@ unsafe impl<T> Sync for CNC_Mix_Archive_17_SyncCell<T> {}
 unsafe impl<T> Send for CNC_Mix_Archive_17_SyncCell<T> {}
 
 unsafe fn __static_init_CNC_Mix_Archive_17() -> CNC_Mix_Archive_17_SyncCell<MixFileClass> {
-    CNC_Mix_Archive_17_SyncCell(unsafe { 
+    CNC_Mix_Archive_17_SyncCell(unsafe {
         {
             let mut __v: MixFileClass = std::mem::zeroed();
             MixFileClass::construct(&raw mut __v, c"ARCHIVE.MIX".as_ptr());
             __v
         }
-    
+
     })
 }
 

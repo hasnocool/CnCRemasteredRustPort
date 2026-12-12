@@ -1,3 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // The closure TIBERIANDAWN/INTERNET.CPP needs from the object model.
 //
 // INTERNET.CPP is live under the shipped defines (WIN32; measured 198
@@ -186,8 +191,8 @@ class RawFileClass {
 		RawFileClass(char const *filename);
 		char const *Set_Name(char const *filename);
 		int Is_Available(int forced = false);
-		long Read(void *buffer, long size);
-		long Size(void);
+		cnc_long Read(void *buffer, cnc_long size);
+		cnc_long Size(void);
 	private:
 		char FileName[256];
 };
@@ -198,7 +203,7 @@ class CCFileClass {
 		CCFileClass(char const *filename);
 		CCFileClass(void);
 		int Is_Available(int forced = false);
-		long Read(void *buffer, long size);
+		cnc_long Read(void *buffer, cnc_long size);
 		void Close(void);
 		static int Get_CD_Drive(void);
 	private:
@@ -229,7 +234,7 @@ void Emergency_Exit(int code);
 
 /* The PlanetWestwood globals INTERNET.CPP defines (externs from TCPIP.H). */
 extern char PlanetWestwoodIPAddress[IP_ADDRESS_MAX];
-extern long PlanetWestwoodPortNumber;
+extern cnc_long PlanetWestwoodPortNumber;
 extern bool PlanetWestwoodIsHost;
 
 /* The recorder the stub TU, lib.rs and the harness share. */
@@ -418,8 +423,8 @@ extern int MPlayerTiberium;
 extern int MPlayerGoodies;
 extern int MPlayerGhosts;
 extern int MPlayerUnitCount;
-extern unsigned long MPlayerMaxAhead;
-extern unsigned long FrameSendRate;
+extern cnc_ulong MPlayerMaxAhead;
+extern cnc_ulong FrameSendRate;
 extern int ScenarioIdx;
 extern unsigned Scenario;
 extern bool GameStatisticsPacketSent;

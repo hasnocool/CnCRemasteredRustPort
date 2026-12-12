@@ -33,10 +33,40 @@ pub const RTTIType_RTTI_VESSEL: RTTIType = 30;
 pub const RTTIType_RTTI_VESSELTYPE: RTTIType = 31;
 pub const RTTIType_RTTI_COUNT: RTTIType = 32;
 #[repr(C)]
+#[derive(Copy, Clone, Default)]
+pub struct anon_0 {
+    /// Packed bitfields: Mantissa bits 0..24, Exponent bits 24..32.
+    pub Bits: u32,
+}
+
+impl anon_0 {
+    #[inline]
+    pub fn get_Mantissa(&self) -> u32 {
+        (((self.Bits >> 0) & 0xffffffu32) as u32)
+    }
+
+    #[inline]
+    pub fn set_Mantissa(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0xffffffu32) << 0)) | ((((value & 0xffffffu32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_Exponent(&self) -> u32 {
+        (((self.Bits >> 24) & 0xffu32) as u32)
+    }
+
+    #[inline]
+    pub fn set_Exponent(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0xffu32) << 24)) | ((((value & 0xffu32) as u32)) << 24);
+    }
+
+}
+
+#[repr(C)]
 #[derive(Copy, Clone)]
 pub union TARGET_COMPOSITE {
     pub Target: i32,
-    pub Sub: u32,
+    pub Sub: anon_0,
 }
 impl Default for TARGET_COMPOSITE {
     fn default() -> Self {
@@ -46,8 +76,8 @@ impl Default for TARGET_COMPOSITE {
 pub unsafe fn Build_Target_1(mut kind: RTTIType, mut value: i32) -> i32 {
     let mut target: TARGET_COMPOSITE = <TARGET_COMPOSITE>::default();
     target.Target = 0;
-    target.Sub = ((target.Sub & 0x00FFFFFF) | ((((kind as u32)) & 0xFF) << 24));
-    target.Sub = ((target.Sub & 0xFF000000) | (((value as u32)) & 0x00FFFFFF));
+    target.Sub.set_Exponent( (kind as u32));
+    target.Sub.set_Mantissa( (value as u32));
     return (target.Target);
 }
 #[repr(C)]
@@ -85,10 +115,40 @@ impl Default for COORD_COMPOSITE {
     }
 }
 #[repr(C)]
+#[derive(Copy, Clone, Default)]
+pub struct anon_4 {
+    /// Packed bitfields: X bits 0..7, Y bits 7..14.
+    pub Bits: u32,
+}
+
+impl anon_4 {
+    #[inline]
+    pub fn get_X(&self) -> u32 {
+        (((self.Bits >> 0) & 0x7fu32) as u32)
+    }
+
+    #[inline]
+    pub fn set_X(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x7fu32) << 0)) | ((((value & 0x7fu32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_Y(&self) -> u32 {
+        (((self.Bits >> 7) & 0x7fu32) as u32)
+    }
+
+    #[inline]
+    pub fn set_Y(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x7fu32) << 7)) | ((((value & 0x7fu32) as u32)) << 7);
+    }
+
+}
+
+#[repr(C)]
 #[derive(Copy, Clone)]
 pub union CELL_COMPOSITE {
     pub Cell: i16,
-    pub Sub: u16,
+    pub Sub: anon_4,
 }
 impl Default for CELL_COMPOSITE {
     fn default() -> Self {
@@ -793,8 +853,8 @@ pub unsafe fn Coord_X_31(mut coord: u32) -> u16 {
 }pub unsafe fn Coord_Cell_36(mut coord: u32) -> i16 {
     let mut cell: CELL_COMPOSITE = <CELL_COMPOSITE>::default();
     cell.Cell = 0_i16;
-    cell.Sub = ((cell.Sub & 0x3F80) | ((((coord & 0x0000FFFF) >> 8) & 0x7F) as u16));
-    cell.Sub = ((cell.Sub & 0x007F) | (((((coord >> 24) & 0x000000FF) & 0x7F) as u16) << 7));
+    cell.Sub.set_X( ((((coord & 0x0000FFFF) >> 8) & 0x7F) as u32));
+    cell.Sub.set_Y( ((((coord >> 24) & 0x000000FF) & 0x7F) as u32));
     return (cell.Cell);
 }pub unsafe fn Target_Kind_37(mut a: i32) -> RTTIType {
     return (((a as u32) >> 24) as RTTIType);
@@ -857,7 +917,7 @@ pub struct xTargetClass {
 }
 impl xTargetClass {
 pub unsafe fn to_RTTIType(this: *const Self) -> RTTIType {
-        return (((((*this).Target.Sub >> 24) & 0xFF)) as RTTIType);
+        return (((*this).Target.Sub.get_Exponent()) as RTTIType);
     }
 pub unsafe fn operator_eq(this: *mut Self, tgt: *mut xTargetClass) -> i32 {
         return (if (((*tgt).Target.Target) == ((*this).Target.Target)) {
@@ -870,14 +930,14 @@ pub unsafe fn As_TARGET(this: *const Self) -> i32 {
         return ((*this).Target.Target);
     }
 pub unsafe fn Value(this: *const Self) -> u32 {
-        return ((((*this).Target.Sub) & 0x00FFFFFF));
+        return ((*this).Target.Sub.get_Mantissa());
     }
 pub unsafe fn Invalidate(this: *mut Self) {
-        (*this).Target.Sub = (((*this).Target.Sub & 0x00FFFFFF) | ((((RTTIType_RTTI_NONE as u32)) & 0xFF) << 24));
-        (*this).Target.Sub = (((*this).Target.Sub & 0xFF000000) | (((-1_i32 as u32)) & 0x00FFFFFF));
+        (*this).Target.Sub.set_Exponent( (RTTIType_RTTI_NONE as u32));
+        (*this).Target.Sub.set_Mantissa( (-1_i32 as u32));
     }
 pub unsafe fn Is_Valid(this: *const Self) -> bool {
-        return (((((*this).Target.Sub >> 24) & 0xFF) as i32) != (RTTIType_RTTI_NONE as i32));
+        return (((*this).Target.Sub.get_Exponent() as i32) != (RTTIType_RTTI_NONE as i32));
     }
 pub unsafe fn As_Target(this: *const Self) -> i32 {
         return ((*this).Target.Target);
@@ -976,11 +1036,11 @@ pub unsafe fn As_Vessel(this: *const Self, mut check_active: bool) -> *mut Vesse
         return std::ptr::null_mut();
     }
 pub unsafe fn As_Cell(this: *const Self) -> *mut CellClass {
-        if (((((*this).Target.Sub >> 24) & 0xFF) as i32) == (RTTIType_RTTI_CELL as i32)) {
+        if (((*this).Target.Sub.get_Exponent() as i32) == (RTTIType_RTTI_CELL as i32)) {
             return (&mut (*(unsafe {
                 MapEditClass::operator_index(
                     &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Map_15)),
-                    ((((*this).Target.Sub) & 0x00FFFFFF) as i16),
+                    ((*this).Target.Sub.get_Mantissa() as i16),
                 )
             })) as *mut CellClass);
         }
@@ -1365,38 +1425,38 @@ pub struct TargetClass {
 impl TargetClass {
     pub unsafe fn construct_1(this: *mut Self, _a0: *const NoInitClass) {}
     pub unsafe fn construct_7(this: *mut Self, mut rtti: RTTIType, mut id: i32) {
-        (*this).Target.Sub = (((*this).Target.Sub & 0x00FFFFFF) | ((((rtti as u32)) & 0xFF) << 24));
-        (*this).Target.Sub = (((*this).Target.Sub & 0xFF000000) | (((id as u32)) & 0x00FFFFFF));
+        (*this).Target.Sub.set_Exponent( (rtti as u32));
+        (*this).Target.Sub.set_Mantissa( (id as u32));
     }
     pub unsafe fn construct_2(this: *mut Self, mut cell: i16) {
-        (*this).Target.Sub = (((*this).Target.Sub & 0x00FFFFFF) | ((((RTTIType_RTTI_CELL as u32)) & 0xFF) << 24));
-        (*this).Target.Sub = (((*this).Target.Sub & 0xFF000000) | (((cell as u32)) & 0x00FFFFFF));
+        (*this).Target.Sub.set_Exponent( (RTTIType_RTTI_CELL as u32));
+        (*this).Target.Sub.set_Mantissa( (cell as u32));
     }
     pub unsafe fn construct_3(this: *mut Self, mut target: i32) {
         (*this).Target.Target = target;
     }
     pub unsafe fn construct_4(this: *mut Self, mut ptr: *const AbstractClass) {
         if !((ptr).is_null()) {
-            (*this).Target.Sub = (((*this).Target.Sub & 0x00FFFFFF) | (((((*ptr).RTTI as u32)) & 0xFF) << 24));
-            (*this).Target.Sub = (((*this).Target.Sub & 0xFF000000) | ((((*ptr).ID as u32)) & 0x00FFFFFF));
+            (*this).Target.Sub.set_Exponent( ((*ptr).RTTI as u32));
+            (*this).Target.Sub.set_Mantissa( ((*ptr).ID as u32));
         } else {
-            (*this).Target.Sub = (((*this).Target.Sub & 0x00FFFFFF) | ((((RTTIType_RTTI_NONE as u32)) & 0xFF) << 24));
+            (*this).Target.Sub.set_Exponent( (RTTIType_RTTI_NONE as u32));
         }
     }
     pub unsafe fn construct_5(this: *mut Self, mut ptr: *const AbstractTypeClass) {
         if !((ptr).is_null()) {
-            (*this).Target.Sub = (((*this).Target.Sub & 0x00FFFFFF) | (((((*ptr).RTTI as u32)) & 0xFF) << 24));
-            (*this).Target.Sub = (((*this).Target.Sub & 0xFF000000) | ((((*ptr).ID as u32)) & 0x00FFFFFF));
+            (*this).Target.Sub.set_Exponent( ((*ptr).RTTI as u32));
+            (*this).Target.Sub.set_Mantissa( ((*ptr).ID as u32));
         } else {
-            (*this).Target.Sub = (((*this).Target.Sub & 0x00FFFFFF) | ((((RTTIType_RTTI_NONE as u32)) & 0xFF) << 24));
+            (*this).Target.Sub.set_Exponent( (RTTIType_RTTI_NONE as u32));
         }
     }
     pub unsafe fn construct_6(this: *mut Self, mut ptr: *const CellClass) {
         if !((ptr).is_null()) {
-            (*this).Target.Sub = (((*this).Target.Sub & 0x00FFFFFF) | ((((RTTIType_RTTI_CELL as u32)) & 0xFF) << 24));
-            (*this).Target.Sub = (((*this).Target.Sub & 0xFF000000) | ((((*ptr).ID as u32)) & 0x00FFFFFF));
+            (*this).Target.Sub.set_Exponent( (RTTIType_RTTI_CELL as u32));
+            (*this).Target.Sub.set_Mantissa( ((*ptr).ID as u32));
         } else {
-            (*this).Target.Sub = (((*this).Target.Sub & 0x00FFFFFF) | ((((RTTIType_RTTI_NONE as u32)) & 0xFF) << 24));
+            (*this).Target.Sub.set_Exponent( (RTTIType_RTTI_NONE as u32));
         }
     }
 }
@@ -1405,7 +1465,7 @@ impl Default for TargetClass {
         unsafe {
             {
                 let mut __v: TargetClass = std::mem::zeroed();
-                
+
                 __v
             }
         }

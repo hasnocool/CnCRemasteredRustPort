@@ -1,3 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // The closure `anim.cpp` needs from the object model.
 //
 // `REDALERT/ANIM.CPP` is `AnimClass` + `StageClass`: shape-animation
@@ -657,8 +662,8 @@ class CCPtr {
 		bool operator != (T * rvalue) const { return(Ptr != rvalue); };
 		CCPtr<T> & operator = (T * ptr) { Ptr = ptr; return(*this); };
 		CCPtr<T> & operator = (CCPtr<T> const & rvalue) { Ptr = rvalue.Ptr; return(*this); };
-		long Raw(void) const { return((long)Ptr); };
-		void Set_Raw(long value) { Ptr = (T *)value; };
+		cnc_long Raw(void) const { return((cnc_long)Ptr); };
+		void Set_Raw(cnc_long value) { Ptr = (T *)value; };
 		T * Ptr;
 };
 
@@ -947,7 +952,7 @@ inline int __cdecl calcx(signed short param1, short distance)
 	dx = ((dx << 1) | cf) & 0xFFFFu;
 	ax = (((dx & 0xFFu) << 8) | ((ax >> 8) & 0xFFu)) & 0xFFFFu;
 	int result = (int)ax;
-	
+
 	return(result);
 }
 
@@ -2186,7 +2191,7 @@ class FuseClass {
 };
 
 /* Free-function recorders the unit calls. */
-void CC_Draw_Shape(ObjectClass const * object, void const * shapefile, int shapenum, int x, int y, WindowNumberType window, ShapeFlags_Type flags, void const * fadingdata = 0, void const * ghostdata = 0, DirType rotation = DIR_N, long virtualscale = 0x0100, int width = 0, int height = 0);
+void CC_Draw_Shape(ObjectClass const * object, void const * shapefile, int shapenum, int x, int y, WindowNumberType window, ShapeFlags_Type flags, void const * fadingdata = 0, void const * ghostdata = 0, DirType rotation = DIR_N, cnc_long virtualscale = 0x0100, int width = 0, int height = 0);
 void Explosion_Damage(COORDINATE coord, int strength, TechnoClass * source, WarheadType warhead);
 AnimType Combat_Anim(int damage, WarheadType warhead, LandType land);
 void GlyphX_Debug_Print(char const * message);
@@ -2235,7 +2240,7 @@ extern AnimPoolClass Anims;
 /* `FTIMER.H` FrameTimerClass narrowed: ticks at the Frame rate. */
 class FrameTimerClass {
 	public:
-		unsigned long operator()(void) const {return((unsigned long)Frame);};
+		cnc_ulong operator()(void) const {return((cnc_ulong)Frame);};
 };
 
 /* `FTIMER.H`'s CDTimerClass<FrameTimerClass>, narrowed to the shipped
@@ -2246,27 +2251,27 @@ class FrameTimerClass {
 template<class T>
 class CDTimerClass {
 	public:
-		CDTimerClass(unsigned long set=0) : TimerObj(), DelayTime(set), Started(TimerObj() - 0), WasStarted(false) {}
+		CDTimerClass(cnc_ulong set=0) : TimerObj(), DelayTime(set), Started(TimerObj() - 0), WasStarted(false) {}
 		CDTimerClass(NoInitClass const &) : TimerObj(), DelayTime(0), Started(0), WasStarted(false) {}
-		unsigned long Value(void) const {
-			unsigned long remain = DelayTime;
+		cnc_ulong Value(void) const {
+			cnc_ulong remain = DelayTime;
 			if (Started != 0xFFFFFFFFUL) {
-				unsigned long value = TimerObj() - Started;
+				cnc_ulong value = TimerObj() - Started;
 				if (value < remain) return(remain - value);
 				return(0);
 			}
 			return(remain);
 		};
-		operator unsigned long(void) const {return(Value());};
-		unsigned long operator()(void) const {return(Value());};
+		operator cnc_ulong(void) const {return(Value());};
+		cnc_ulong operator()(void) const {return(Value());};
 		void Stop(void) { if (Started != 0xFFFFFFFFUL) { DelayTime = Value(); Started = 0xFFFFFFFFUL; } };
 		void Start(void) { WasStarted = true; if (Started == 0xFFFFFFFFUL) Started = TimerObj(); };
 		bool Is_Active(void) const {return(Started != 0xFFFFFFFFUL);};
 		bool Was_Started(void) const {return(WasStarted);};
 	private:
 		T TimerObj;
-		unsigned long DelayTime;
-		unsigned long Started;
+		cnc_ulong DelayTime;
+		cnc_ulong Started;
 		bool WasStarted;
 };
 
@@ -2280,7 +2285,7 @@ class StageClass {
 		StageClass(void) : Stage(0), Timer(0), Rate(0) {};
 		StageClass(NoInitClass const & x) : Stage(0), Timer(x), Rate(0) {(void)x;};
 		int Fetch_Stage(void) const {return(Stage);};
-		unsigned long Fetch_Timer(void) const {return(Timer.Value());};
+		cnc_ulong Fetch_Timer(void) const {return(Timer.Value());};
 		int Fetch_Rate(void) const {return(Rate);};
 		void Set_Stage(int stage) {Stage = stage;};
 		void Set_Rate(int rate) {Timer = rate; Rate = rate;};
@@ -2330,8 +2335,8 @@ void Wide_Area_Damage(COORDINATE coord, int radius, int damage, TechnoClass * so
 int Get_Build_Frame_Count(void const * shape);
 int Get_Build_Frame_Height(void const * shape);
 struct FILETIME {
-	unsigned long dwLowDateTime;
-	unsigned long dwHighDateTime;
+	cnc_ulong dwLowDateTime;
+	cnc_ulong dwHighDateTime;
 };
 void GetSystemTimeAsFileTime(FILETIME * ft);
 /* `OPTIONS.H` OptionsClass narrowed to Normalize_Delay (shipped body). */

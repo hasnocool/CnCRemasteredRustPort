@@ -28,11 +28,13 @@ Idempotent: every rewrite is guarded and the *post* state is asserted.
 
 Usage: prepare_noseqcon.py [DIR]
 """
+import json
 import re
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from class_hierarchy import scan_hierarchy
 
 DEFAULT = Path(__file__).resolve().parent.parent / "cpp" / "extracted" / "noseqcon"
 
@@ -241,6 +243,23 @@ def assert_closure(root: Path) -> None:
             "prepare_noseqcon: the module header is not de-virtualised")
 
 
+HOIST_ONLY_PAIRS = [
+    ('NonSequencedConnClass', 'ConnectionClass'),
+]
+def write_hierarchy(root):
+    """Write hierarchy.json from the module headers for normalize."""
+    texts = {
+        "noseqcon.h": (root / "noseqcon.h").read_text(),
+        "noseqconstub.h": (root / "noseqconstub.h").read_text(),
+    }
+    manifest = scan_hierarchy(texts, hoist_only_pairs=HOIST_ONLY_PAIRS)
+    keep = set(HOIST_ONLY_PAIRS)
+    manifest["pairs"] = [
+        p for p in manifest["pairs"]
+        if (p["derived"], p["base"]) in keep]
+    (root / "hierarchy.json").write_text(
+        json.dumps(manifest, indent=2) + "\n")
+
 def main() -> int:
     root = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT
     if not (root / "noseqcon.cpp").is_file():
@@ -252,6 +271,7 @@ def main() -> int:
     probe_header(root)
     assert_closure(root)
 
+    write_hierarchy(root)
     print("prepare_noseqcon: umbrella routed at noseqconstub.h; 0 errors, "
           "2 TUs, 8 members and %d stub names verified; sizes 8/3%s"
           % (len(STUB_NAMES), " (rewritten)" if changed else " (already prepared)"))

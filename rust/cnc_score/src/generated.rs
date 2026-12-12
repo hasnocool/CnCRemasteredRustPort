@@ -1,4 +1,24 @@
 use std::ffi::{c_char, c_void};
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub unsafe fn max_1(mut a: i32, mut b: i32) -> i32 {
     return (if ((a) > (b)) { a } else { b });
 }
@@ -114,16 +134,16 @@ pub unsafe fn Fixed_To_Cardinal_12(mut base: u32, mut fixed: u32) -> u32 {
 #[repr(C)]
 #[derive(Copy, Clone)]
 pub struct TimerClass {
-    pub Accumulated: i64,
-    pub StartedTick: i64,
+    pub Accumulated: i32,
+    pub StartedTick: i32,
     pub StartedFlag: i32,
 }
 impl TimerClass {
-    pub unsafe fn Reset(this: *mut Self, mut start: i32) -> i64 {
-        return (unsafe { crate::timer_set(this, 0_i64, start) });
+    pub unsafe fn Reset(this: *mut Self, mut start: i32) -> i32 {
+        return (unsafe { crate::timer_set(this, 0, start) });
     }
-    pub unsafe fn to_u64(this: *mut Self) -> u64 {
-        return ((unsafe { TimerClass::Time(this) }) as u64);
+    pub unsafe fn to_u32(this: *mut Self) -> u32 {
+        return ((unsafe { TimerClass::Time(this) }) as u32);
     }
 }
 impl Default for TimerClass {
@@ -131,7 +151,7 @@ impl Default for TimerClass {
         unsafe {
             {
                 let mut __v: TimerClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -140,14 +160,14 @@ impl Default for TimerClass {
 #[repr(C)]
 #[derive(Copy, Clone)]
 pub struct CountDownTimerClass {
-    pub DelayTime: i64,
-    pub Accumulated: i64,
-    pub StartedTick: i64,
+    pub DelayTime: i32,
+    pub Accumulated: i32,
+    pub StartedTick: i32,
     pub StartedFlag: i32,
 }
 impl CountDownTimerClass {
-    pub unsafe fn Reset(this: *mut Self, mut start: i32) -> i64 {
-        return (unsafe { crate::cdt_set(this, 0_i64, start) });
+    pub unsafe fn Reset(this: *mut Self, mut start: i32) -> i32 {
+        return (unsafe { crate::cdt_set(this, 0, start) });
     }
 }
 impl Default for CountDownTimerClass {
@@ -155,7 +175,7 @@ impl Default for CountDownTimerClass {
         unsafe {
             {
                 let mut __v: CountDownTimerClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -170,35 +190,35 @@ pub struct NoInitClass {}
 #[repr(C)]
 #[derive(Copy, Clone)]
 pub struct CDTimerClass_SystemTimerClass_ {
-    pub DelayTime: i64,
-    pub Accumulated: i64,
-    pub StartedTick: i64,
+    pub DelayTime: i32,
+    pub Accumulated: i32,
+    pub StartedTick: i32,
     pub StartedFlag: i32,
 }
 impl CDTimerClass_SystemTimerClass_ {
-    pub unsafe fn Set(this: *mut Self, mut value: i64, mut start: i32) -> i64 {
+    pub unsafe fn Set(this: *mut Self, mut value: i32, mut start: i32) -> i32 {
         (*this).DelayTime = value;
-        (*this).Accumulated = 0_i64;
+        (*this).Accumulated = 0;
         (*this).StartedTick = (unsafe { CNC_Tick_Value_15() });
         (*this).StartedFlag = if (start != 0) { 1 } else { 0 };
         return (unsafe { CDTimerClass_SystemTimerClass_::Time((this).cast_const()) });
     }
-    pub unsafe fn Time(this: *const Self) -> i64 {
-        let mut e: i64 = (((*this).Accumulated)
+    pub unsafe fn Time(this: *const Self) -> i32 {
+        let mut e: i32 = (((*this).Accumulated)
             + (if ((*this).StartedFlag != 0) {
                 ((unsafe { CNC_Tick_Value_15() }) - ((*this).StartedTick))
             } else {
-                0_i64
+                0
             }));
-        let mut r: i64 = (((*this).DelayTime) - (e));
-        return (if ((r) > (0_i64)) { r } else { 0_i64 });
+        let mut r: i32 = (((*this).DelayTime) - (e));
+        return (if ((r) > (0)) { r } else { 0 });
     }
-    pub unsafe fn to_i64(this: *const Self) -> i64 {
+    pub unsafe fn to_i32(this: *const Self) -> i32 {
         return (unsafe { CDTimerClass_SystemTimerClass_::Time(this) });
     }
     pub unsafe fn operator_assign_8(
         this: *mut Self,
-        mut value: i64,
+        mut value: i32,
     ) -> *mut CDTimerClass_SystemTimerClass_ {
         (unsafe { CDTimerClass_SystemTimerClass_::Set(this, value, 1) });
         return &mut (*this);
@@ -210,7 +230,7 @@ impl Default for CDTimerClass_SystemTimerClass_ {
             {
                 let mut __v: CDTimerClass_SystemTimerClass_ =
                     std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -219,30 +239,30 @@ impl Default for CDTimerClass_SystemTimerClass_ {
 #[repr(C)]
 #[derive(Copy, Clone)]
 pub struct TTimerClass_SystemTimerClass_ {
-    pub DelayTime: i64,
-    pub Accumulated: i64,
-    pub StartedTick: i64,
+    pub DelayTime: i32,
+    pub Accumulated: i32,
+    pub StartedTick: i32,
     pub StartedFlag: i32,
 }
 impl TTimerClass_SystemTimerClass_ {
-    pub unsafe fn Set(this: *mut Self, mut value: i64, mut start: i32) -> i64 {
+    pub unsafe fn Set(this: *mut Self, mut value: i32, mut start: i32) -> i32 {
         (*this).DelayTime = value;
-        (*this).Accumulated = 0_i64;
+        (*this).Accumulated = 0;
         (*this).StartedTick = (unsafe { CNC_Tick_Value_15() });
         (*this).StartedFlag = if (start != 0) { 1 } else { 0 };
         return (unsafe { TTimerClass_SystemTimerClass_::Time((this).cast_const()) });
     }
-    pub unsafe fn Time(this: *const Self) -> i64 {
+    pub unsafe fn Time(this: *const Self) -> i32 {
         return (((*this).Accumulated)
             + (if ((*this).StartedFlag != 0) {
                 ((unsafe { CNC_Tick_Value_15() }) - ((*this).StartedTick))
             } else {
-                0_i64
+                0
             }));
     }
     pub unsafe fn operator_assign_8(
         this: *mut Self,
-        mut value: i64,
+        mut value: i32,
     ) -> *mut TTimerClass_SystemTimerClass_ {
         (unsafe { TTimerClass_SystemTimerClass_::Set(this, value, 1) });
         return &mut (*this);
@@ -254,7 +274,7 @@ impl Default for TTimerClass_SystemTimerClass_ {
             {
                 let mut __v: TTimerClass_SystemTimerClass_ =
                     std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -312,7 +332,7 @@ impl Default for ColorRemapClass {
         unsafe {
             {
                 let mut __v: ColorRemapClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -325,7 +345,7 @@ pub struct DisplayClass {}
 #[derive(Clone)]
 pub struct FileClass {
     pub CNC_OpenMode: i32,
-    pub CNC_Pos: i64,
+    pub CNC_Pos: i32,
     pub CNC_Name: [c_char; 64],
 }
 #[repr(C)]
@@ -347,8 +367,8 @@ pub struct HouseClass {
     pub UnitsLost: u32,
     pub BuildingsLost: u32,
     pub HarvestedCredits: u32,
-    pub InitialCredits: i64,
-    pub CNC_AvailableMoney: i64,
+    pub InitialCredits: i32,
+    pub CNC_AvailableMoney: i32,
 }
 #[repr(C)]
 #[derive(Copy, Clone, Default)]
@@ -429,7 +449,7 @@ impl Default for RGBClass {
         unsafe {
             {
                 let mut __v: RGBClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -451,7 +471,7 @@ impl Default for PaletteClass {
         unsafe {
             {
                 let mut __v: PaletteClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -486,7 +506,7 @@ pub struct ScoreClass {
     pub NHarvested: i32,
     pub GHarvested: i32,
     pub CHarvested: i32,
-    pub ElapsedTime: u64,
+    pub ElapsedTime: u32,
     pub RealTime: TTimerClass_SystemTimerClass_,
     ChangingGun: *mut u8,
 }
@@ -502,8 +522,8 @@ pub unsafe fn construct_1(this: *mut Self, _a0: *const NoInitClass) {
         (&raw mut (*this).NHarvested).write(0_i32);
         (&raw mut (*this).GHarvested).write(0_i32);
         (&raw mut (*this).CHarvested).write(0_i32);
-        (&raw mut (*this).ElapsedTime).write(0_u64);
-        
+        (&raw mut (*this).ElapsedTime).write(0_u32);
+
         (&raw mut (*this).ChangingGun).write(std::ptr::null_mut());
     }
 pub unsafe fn Presentation(this: *mut Self) {}
@@ -1088,7 +1108,7 @@ unsafe fn Do_Nod_Casualties_Graph(this: *mut Self) {
                         crate::noncritical_random(
                             &raw const (*crate::noncritical_random_number()),
                         )
-                    }) & (31_u64)) as c_char);
+                    }) & (31_u32)) as c_char);
                     (*InfantryMan_52_get_mut())
                         [((i) + (r)) as usize]
                         .delay
@@ -1317,16 +1337,16 @@ unsafe fn Show_Credits(this: *mut Self, mut house: i32, mut pal: *const c_char) 
                 __p
             })
         });
-        minval = (((unsafe {
+        minval = ((unsafe {
             crate::house_available_money(
                 &raw const (*(*crate::player_ptr())
                     .cast_const()),
             )
-        }) / (100_i64)) as i32);
+        }) / (100));
         i = -50_i32;
         let mut __do_while = true;
         'loop_: while __do_while
-            || ((i as i64)
+            || ((i)
                 < (unsafe {
                     crate::house_available_money(
                         &raw const (*(*crate::player_ptr())
@@ -1341,8 +1361,8 @@ unsafe fn Show_Credits(this: *mut Self, mut house: i32, mut pal: *const c_char) 
                     &raw const (*(*crate::player_ptr())
                         .cast_const()),
                 )
-            }) - (i as i64))
-                > (100_i64))
+            }) - (i))
+                > (100))
             {
                 add += 15;
             }
@@ -1351,8 +1371,8 @@ unsafe fn Show_Credits(this: *mut Self, mut house: i32, mut pal: *const c_char) 
                     &raw const (*(*crate::player_ptr())
                         .cast_const()),
                 )
-            }) - (i as i64))
-                > (500_i64))
+            }) - (i))
+                > (500))
             {
                 add += 30;
             }
@@ -1361,16 +1381,15 @@ unsafe fn Show_Credits(this: *mut Self, mut house: i32, mut pal: *const c_char) 
                     &raw const (*(*crate::player_ptr())
                         .cast_const()),
                 )
-            }) - (i as i64))
-                > (1000_i64))
+            }) - (i))
+                > (1000))
             {
-                add = ((add as i64)
-                    + ((unsafe {
-                        crate::house_available_money(
-                            &raw const (*(*crate::player_ptr())
-                            .cast_const()),
-                        )
-                    }) / (40_i64))) as i32;
+                add += ((unsafe {
+                    crate::house_available_money(
+                        &raw const (*(*crate::player_ptr())
+                        .cast_const()),
+                    )
+                }) / (40));
             }
             if ((add) < (minval)) {
                 add = minval;
@@ -1389,12 +1408,12 @@ unsafe fn Show_Credits(this: *mut Self, mut house: i32, mut pal: *const c_char) 
                     this,
                     (c"%d".as_ptr()).cast_mut(),
                     i,
-                    ((unsafe {
+                    (unsafe {
                         crate::house_available_money(
                             &raw const (*(*crate::player_ptr())
                             .cast_const()),
                         )
-                    }) as i32),
+                    }),
                     _xpos,
                     _ypos,
                 )
@@ -1405,7 +1424,7 @@ unsafe fn Show_Credits(this: *mut Self, mut house: i32, mut pal: *const c_char) 
             let mut __p =
                 (*ScoreObjs_47_get_mut())[(credobj) as usize];
             if !__p.is_null() {
-                
+
                 ::std::mem::drop(Box::from_raw(__p))
             }
         };
@@ -1685,10 +1704,8 @@ pub unsafe fn Init(this: *mut Self) {
         (*this).NHarvested = 0;
         (*this).GHarvested = 0;
         (*this).CHarvested = 0;
-        (*this).ElapsedTime = 0_u64;
-        (unsafe {
-            TTimerClass_SystemTimerClass_::operator_assign_8(&raw mut (*this).RealTime, 0_i64)
-        });
+        (*this).ElapsedTime = 0_u32;
+        (unsafe { TTimerClass_SystemTimerClass_::operator_assign_8(&raw mut (*this).RealTime, 0) });
         (*this).ChangingGun = std::ptr::null_mut();
     }
 }
@@ -1697,7 +1714,7 @@ impl Default for ScoreClass {
         unsafe {
             {
                 let mut __v: ScoreClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1721,14 +1738,12 @@ impl ScoreAnimClass {
     ) {
         (&raw mut (*this).XPos).write(0_i32);
         (&raw mut (*this).YPos).write(0_i32);
-        
+
         (&raw mut (*this).DataPtr).write(std::ptr::null());
         (&raw mut (*this).CNC_Kind).write(0_i32);
         (*this).XPos = ((x) * (1));
         (*this).YPos = ((y) * (1));
-        (unsafe {
-            CDTimerClass_SystemTimerClass_::operator_assign_8(&raw mut (*this).Timer, 0_i64)
-        });
+        (unsafe { CDTimerClass_SystemTimerClass_::operator_assign_8(&raw mut (*this).Timer, 0) });
         (*this).DataPtr = data;
     }
 }
@@ -1771,9 +1786,9 @@ pub unsafe fn construct(
     }
 unsafe fn Update(&mut self) {
         let mut oldpage: *mut GraphicBufferClass = std::ptr::null_mut();
-        if !((unsafe { CDTimerClass_SystemTimerClass_::to_i64(&raw const self.Timer) }) != 0) {
+        if !((unsafe { CDTimerClass_SystemTimerClass_::to_i32(&raw const self.Timer) }) != 0) {
             (unsafe {
-                let _value: i64 = (self.TimerReset as i64);
+                let _value: i32 = self.TimerReset;
                 CDTimerClass_SystemTimerClass_::operator_assign_8(&raw mut self.Timer, _value)
             });
             if (self.Stage.prefix_inc_deref() >= (self.MaxStage)) {
@@ -1850,9 +1865,9 @@ pub unsafe fn construct(
     }
 unsafe fn Update(&mut self) {
         let mut oldpage: *mut GraphicBufferClass = std::ptr::null_mut();
-        if !((unsafe { CDTimerClass_SystemTimerClass_::to_i64(&raw const self.Timer) }) != 0) {
+        if !((unsafe { CDTimerClass_SystemTimerClass_::to_i32(&raw const self.Timer) }) != 0) {
             (unsafe {
-                let _value: i64 = (self.TimerReset as i64);
+                let _value: i32 = self.TimerReset;
                 CDTimerClass_SystemTimerClass_::operator_assign_8(&raw mut self.Timer, _value)
             });
             if (self.Stage.prefix_inc_deref() >= (self.MaxStage)) {
@@ -1956,16 +1971,14 @@ unsafe fn Update(&mut self) {
             {
                 let mut __p = (self as *mut ScorePrintClass);
                 if !__p.is_null() {
-                    
+
                     ::std::mem::drop(Box::from_raw(__p))
                 }
             };
             return;
         }
-        if !((unsafe { CDTimerClass_SystemTimerClass_::to_i64(&raw const self.Timer) }) != 0) {
-            (unsafe {
-                CDTimerClass_SystemTimerClass_::operator_assign_8(&raw mut self.Timer, 1_i64)
-            });
+        if !((unsafe { CDTimerClass_SystemTimerClass_::to_i32(&raw const self.Timer) }) != 0) {
+            (unsafe { CDTimerClass_SystemTimerClass_::operator_assign_8(&raw mut self.Timer, 1) });
             let pos: i32 = ((self.XPos) + ((self.Stage) * ((6) * (1))));
             if (self.Stage != 0) {
                 (unsafe { crate::rec_set_font_palette(self.PrimaryPalette) });
@@ -2062,7 +2075,7 @@ unsafe impl<T> Sync for localstr_45_SyncCell<T> {}
 unsafe impl<T> Send for localstr_45_SyncCell<T> {}
 
 unsafe fn __static_init_localstr_45() -> localstr_45_SyncCell<[c_char; 2]> {
-    localstr_45_SyncCell(unsafe {  [(0 as c_char), (0 as c_char)] 
+    localstr_45_SyncCell(unsafe {  [(0 as c_char), (0 as c_char)]
     })
 }
 
@@ -2095,7 +2108,7 @@ unsafe impl<T> Sync for _whitepal_46_SyncCell<T> {}
 unsafe impl<T> Send for _whitepal_46_SyncCell<T> {}
 
 unsafe fn __static_init__whitepal_46() -> _whitepal_46_SyncCell<[c_char; 16]> {
-    _whitepal_46_SyncCell(unsafe { 
+    _whitepal_46_SyncCell(unsafe {
         [
             (15 as c_char),
             (15 as c_char),
@@ -2114,7 +2127,7 @@ unsafe fn __static_init__whitepal_46() -> _whitepal_46_SyncCell<[c_char; 16]> {
             (15 as c_char),
             (15 as c_char),
         ]
-    
+
     })
 }
 
@@ -2163,10 +2176,8 @@ pub unsafe fn construct(
         (*this).Stage = 5;
     }
 unsafe fn Update(&mut self) {
-        if !((unsafe { CDTimerClass_SystemTimerClass_::to_i64(&raw const self.Timer) }) != 0) {
-            (unsafe {
-                CDTimerClass_SystemTimerClass_::operator_assign_8(&raw mut self.Timer, 1_i64)
-            });
+        if !((unsafe { CDTimerClass_SystemTimerClass_::to_i32(&raw const self.Timer) }) != 0) {
+            (unsafe { CDTimerClass_SystemTimerClass_::operator_assign_8(&raw mut self.Timer, 1) });
             if ((self.Stage) != (5)) {
                 let destx: i32 = (((*_destx_49_get_mut())
                     [((self.Stage) + (1)) as usize])
@@ -2302,7 +2313,7 @@ unsafe fn Update(&mut self) {
                 {
                     let mut __p = (self as *mut ScoreScaleClass);
                     if !__p.is_null() {
-                        
+
                         ::std::mem::drop(Box::from_raw(__p))
                     }
                 };
@@ -2323,7 +2334,7 @@ unsafe impl<T> Sync for _destx_49_SyncCell<T> {}
 unsafe impl<T> Send for _destx_49_SyncCell<T> {}
 
 unsafe fn __static_init__destx_49() -> _destx_49_SyncCell<[i32; 6]> {
-    _destx_49_SyncCell(unsafe {  [0, 80, 107, 134, 180, 228] 
+    _destx_49_SyncCell(unsafe {  [0, 80, 107, 134, 180, 228]
     })
 }
 
@@ -2356,7 +2367,7 @@ unsafe impl<T> Sync for _destw_50_SyncCell<T> {}
 unsafe impl<T> Send for _destw_50_SyncCell<T> {}
 
 unsafe fn __static_init__destw_50() -> _destw_50_SyncCell<[i32; 6]> {
-    _destw_50_SyncCell(unsafe {  [6, 20, 30, 40, 60, 80] 
+    _destw_50_SyncCell(unsafe {  [6, 20, 30, 40, 60, 80]
     })
 }
 
@@ -2389,7 +2400,7 @@ unsafe impl<T> Sync for PseudoSeenBuff_51_SyncCell<T> {}
 unsafe impl<T> Send for PseudoSeenBuff_51_SyncCell<T> {}
 
 unsafe fn __static_init_PseudoSeenBuff_51() -> PseudoSeenBuff_51_SyncCell<*mut GraphicBufferClass> {
-    PseudoSeenBuff_51_SyncCell(unsafe {  std::ptr::null_mut() 
+    PseudoSeenBuff_51_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -2434,7 +2445,7 @@ unsafe impl<T> Sync for InfantryMan_52_SyncCell<T> {}
 unsafe impl<T> Send for InfantryMan_52_SyncCell<T> {}
 
 unsafe fn __static_init_InfantryMan_52() -> InfantryMan_52_SyncCell<[InfantryAnim; 10]> {
-    InfantryMan_52_SyncCell(unsafe {  [<InfantryAnim>::default(); 10] 
+    InfantryMan_52_SyncCell(unsafe {  [<InfantryAnim>::default(); 10]
     })
 }
 
@@ -2467,7 +2478,7 @@ unsafe impl<T> Sync for Beepy6_53_SyncCell<T> {}
 unsafe impl<T> Send for Beepy6_53_SyncCell<T> {}
 
 unsafe fn __static_init_Beepy6_53() -> Beepy6_53_SyncCell<*const c_void> {
-    Beepy6_53_SyncCell(unsafe {  std::ptr::null() 
+    Beepy6_53_SyncCell(unsafe {  std::ptr::null()
     })
 }
 
@@ -2500,7 +2511,7 @@ unsafe impl<T> Sync for ControlQ_54_SyncCell<T> {}
 unsafe impl<T> Send for ControlQ_54_SyncCell<T> {}
 
 unsafe fn __static_init_ControlQ_54() -> ControlQ_54_SyncCell<i32> {
-    ControlQ_54_SyncCell(unsafe {  0_i32 
+    ControlQ_54_SyncCell(unsafe {  0_i32
     })
 }
 
@@ -2533,7 +2544,7 @@ unsafe impl<T> Sync for StillUpdating_55_SyncCell<T> {}
 unsafe impl<T> Send for StillUpdating_55_SyncCell<T> {}
 
 unsafe fn __static_init_StillUpdating_55() -> StillUpdating_55_SyncCell<bool> {
-    StillUpdating_55_SyncCell(unsafe {  false 
+    StillUpdating_55_SyncCell(unsafe {  false
     })
 }
 
@@ -2566,12 +2577,12 @@ unsafe impl<T> Sync for ScreenNames_56_SyncCell<T> {}
 unsafe impl<T> Send for ScreenNames_56_SyncCell<T> {}
 
 unsafe fn __static_init_ScreenNames_56() -> ScreenNames_56_SyncCell<[*mut c_char; 2]> {
-    ScreenNames_56_SyncCell(unsafe { 
+    ScreenNames_56_SyncCell(unsafe {
         [
             (c"ALI-TRAN.WSA".as_ptr()).cast_mut(),
             (c"SOV-TRAN.WSA".as_ptr()).cast_mut(),
         ]
-    
+
     })
 }
 
@@ -2612,7 +2623,7 @@ unsafe impl<T> Sync for ScoreObjs_47_SyncCell<T> {}
 unsafe impl<T> Send for ScoreObjs_47_SyncCell<T> {}
 
 unsafe fn __static_init_ScoreObjs_47() -> ScoreObjs_47_SyncCell<[*mut ScoreAnimClass; 8]> {
-    ScoreObjs_47_SyncCell(unsafe {  [std::ptr::null_mut(); 8] 
+    ScoreObjs_47_SyncCell(unsafe {  [std::ptr::null_mut(); 8]
     })
 }
 
@@ -2666,7 +2677,7 @@ unsafe impl<T> Sync for _bluepal_58_SyncCell<T> {}
 unsafe impl<T> Send for _bluepal_58_SyncCell<T> {}
 
 unsafe fn __static_init__bluepal_58() -> _bluepal_58_SyncCell<[u8; 16]> {
-    _bluepal_58_SyncCell(unsafe { 
+    _bluepal_58_SyncCell(unsafe {
     [
         192_u8, 193_u8, 193_u8, 195_u8, 194_u8, 197_u8, 195_u8, 199_u8, 196_u8, 201_u8, 202_u8,
         203_u8, 204_u8, 205_u8, 192_u8, 207_u8,
@@ -2704,7 +2715,7 @@ unsafe impl<T> Sync for _greenpal_59_SyncCell<T> {}
 unsafe impl<T> Send for _greenpal_59_SyncCell<T> {}
 
 unsafe fn __static_init__greenpal_59() -> _greenpal_59_SyncCell<[u8; 16]> {
-    _greenpal_59_SyncCell(unsafe { 
+    _greenpal_59_SyncCell(unsafe {
     [
         112_u8, 113_u8, 124_u8, 115_u8, 125_u8, 117_u8, 126_u8, 119_u8, 127_u8, 121_u8, 122_u8,
         123_u8, 124_u8, 125_u8, 124_u8, 127_u8,
@@ -2742,7 +2753,7 @@ unsafe impl<T> Sync for _redpal_60_SyncCell<T> {}
 unsafe impl<T> Send for _redpal_60_SyncCell<T> {}
 
 unsafe fn __static_init__redpal_60() -> _redpal_60_SyncCell<[u8; 16]> {
-    _redpal_60_SyncCell(unsafe { 
+    _redpal_60_SyncCell(unsafe {
     [
         208_u8, 209_u8, 215_u8, 211_u8, 217_u8, 213_u8, 218_u8, 215_u8, 219_u8, 217_u8, 218_u8,
         219_u8, 220_u8, 221_u8, 214_u8, 223_u8,
@@ -2780,7 +2791,7 @@ unsafe impl<T> Sync for _yellowpal_61_SyncCell<T> {}
 unsafe impl<T> Send for _yellowpal_61_SyncCell<T> {}
 
 unsafe fn __static_init__yellowpal_61() -> _yellowpal_61_SyncCell<[u8; 16]> {
-    _yellowpal_61_SyncCell(unsafe { 
+    _yellowpal_61_SyncCell(unsafe {
     [
         0_u8, 0_u8, 236_u8, 0_u8, 235_u8, 0_u8, 234_u8, 0_u8, 233_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8,
         237_u8, 0_u8,
@@ -2810,8 +2821,8 @@ pub unsafe fn _yellowpal_61_get_mut() -> &'static mut [u8; 16] {
 pub unsafe fn Cycle_Wait_Click_62(mut cycle: bool) {
     let mut counter: i32 = 0;
     let mut minclicks: i32 = 20;
-    let mut timingtime: u64 = (unsafe {
-        TimerClass::to_u64(&raw mut (*crate::tick_count()))
+    let mut timingtime: u32 = (unsafe {
+        TimerClass::to_u32(&raw mut (*crate::tick_count()))
     });
     (unsafe {
         crate::kbd_clear(
@@ -2897,7 +2908,7 @@ unsafe impl<T> Sync for _credsx_69_SyncCell<T> {}
 unsafe impl<T> Send for _credsx_69_SyncCell<T> {}
 
 unsafe fn __static_init__credsx_69() -> _credsx_69_SyncCell<[i32; 2]> {
-    _credsx_69_SyncCell(unsafe {  [276, 276] 
+    _credsx_69_SyncCell(unsafe {  [276, 276]
     })
 }
 
@@ -2930,7 +2941,7 @@ unsafe impl<T> Sync for _credsy_70_SyncCell<T> {}
 unsafe impl<T> Send for _credsy_70_SyncCell<T> {}
 
 unsafe fn __static_init__credsy_70() -> _credsy_70_SyncCell<[i32; 2]> {
-    _credsy_70_SyncCell(unsafe {  [173, 58] 
+    _credsy_70_SyncCell(unsafe {  [173, 58]
     })
 }
 
@@ -2963,7 +2974,7 @@ unsafe impl<T> Sync for _credpx_71_SyncCell<T> {}
 unsafe impl<T> Send for _credpx_71_SyncCell<T> {}
 
 unsafe fn __static_init__credpx_71() -> _credpx_71_SyncCell<[i32; 2]> {
-    _credpx_71_SyncCell(unsafe {  [228, 236] 
+    _credpx_71_SyncCell(unsafe {  [228, 236]
     })
 }
 
@@ -2996,7 +3007,7 @@ unsafe impl<T> Sync for _credpy_72_SyncCell<T> {}
 unsafe impl<T> Send for _credpy_72_SyncCell<T> {}
 
 unsafe fn __static_init__credpy_72() -> _credpy_72_SyncCell<[i32; 2]> {
-    _credpy_72_SyncCell(unsafe {  [((189) - (12)), 74] 
+    _credpy_72_SyncCell(unsafe {  [((189) - (12)), 74]
     })
 }
 
@@ -3029,7 +3040,7 @@ unsafe impl<T> Sync for _credtx_73_SyncCell<T> {}
 unsafe impl<T> Send for _credtx_73_SyncCell<T> {}
 
 unsafe fn __static_init__credtx_73() -> _credtx_73_SyncCell<[i32; 2]> {
-    _credtx_73_SyncCell(unsafe {  [182, 182] 
+    _credtx_73_SyncCell(unsafe {  [182, 182]
     })
 }
 
@@ -3062,7 +3073,7 @@ unsafe impl<T> Sync for _credty_74_SyncCell<T> {}
 unsafe impl<T> Send for _credty_74_SyncCell<T> {}
 
 unsafe fn __static_init__credty_74() -> _credty_74_SyncCell<[i32; 2]> {
-    _credty_74_SyncCell(unsafe {  [((179) - (12)), 62] 
+    _credty_74_SyncCell(unsafe {  [((179) - (12)), 62]
     })
 }
 
@@ -3130,7 +3141,7 @@ pub unsafe fn Animate_Cursor_79(mut pos: i32, mut ypos: i32) {
         )
     });
     if !((unsafe {
-        CDTimerClass_SystemTimerClass_::to_i64(
+        CDTimerClass_SystemTimerClass_::to_i32(
             &raw const (*_timer_82_get_mut()),
         )
     }) != 0)
@@ -3139,7 +3150,7 @@ pub unsafe fn Animate_Cursor_79(mut pos: i32, mut ypos: i32) {
         (unsafe {
             CDTimerClass_SystemTimerClass_::operator_assign_8(
                 &raw mut (*_timer_82_get_mut()),
-                5_i64,
+                5,
             )
         });
     }
@@ -3156,7 +3167,7 @@ unsafe impl<T> Sync for _lastpos_80_SyncCell<T> {}
 unsafe impl<T> Send for _lastpos_80_SyncCell<T> {}
 
 unsafe fn __static_init__lastpos_80() -> _lastpos_80_SyncCell<i32> {
-    _lastpos_80_SyncCell(unsafe {  0 
+    _lastpos_80_SyncCell(unsafe {  0
     })
 }
 
@@ -3189,7 +3200,7 @@ unsafe impl<T> Sync for _state_81_SyncCell<T> {}
 unsafe impl<T> Send for _state_81_SyncCell<T> {}
 
 unsafe fn __static_init__state_81() -> _state_81_SyncCell<i32> {
-    _state_81_SyncCell(unsafe {  0_i32 
+    _state_81_SyncCell(unsafe {  0_i32
     })
 }
 
@@ -3222,14 +3233,14 @@ unsafe impl<T> Sync for _timer_82_SyncCell<T> {}
 unsafe impl<T> Send for _timer_82_SyncCell<T> {}
 
 unsafe fn __static_init__timer_82() -> _timer_82_SyncCell<CDTimerClass_SystemTimerClass_> {
-    _timer_82_SyncCell(unsafe { 
+    _timer_82_SyncCell(unsafe {
         {
             let mut __v: CDTimerClass_SystemTimerClass_ =
                 std::mem::zeroed();
-            
+
             __v
         }
-    
+
     })
 }
 
@@ -3355,7 +3366,7 @@ pub unsafe fn New_Infantry_Anim_84(mut index: i32, mut anim: i32) {
                 crate::noncritical_random(
                     &raw const (*crate::noncritical_random_number()),
                 )
-            }) & (15_u64)) as c_char);
+            }) & (15_u32)) as c_char);
     }
 }
 pub unsafe fn Draw_Bar_Graphs_68(mut i: i32, mut gkilled: i32, mut nkilled: i32) {
@@ -3402,12 +3413,12 @@ pub unsafe fn Draw_Bar_Graphs_68(mut i: i32, mut gkilled: i32, mut nkilled: i32)
                     (unsafe {
                         New_Infantry_Anim_84(
                             ((i) / (11)),
-                            (((DoType_DO_GUN_DEATH as u64).wrapping_add(
+                            (((DoType_DO_GUN_DEATH as u32).wrapping_add(
                                 ((unsafe {
                                     crate::noncritical_random(
                                         &raw const (*crate::noncritical_random_number()),
                                     )
-                                }) & (3_u64)),
+                                }) & (3_u32)),
                             )) as i32),
                         )
                     });
@@ -3460,12 +3471,12 @@ pub unsafe fn Draw_Bar_Graphs_68(mut i: i32, mut gkilled: i32, mut nkilled: i32)
                     (unsafe {
                         New_Infantry_Anim_84(
                             (((10) / (2)) + ((i) / (11))),
-                            (((DoType_DO_GUN_DEATH as u64).wrapping_add(
+                            (((DoType_DO_GUN_DEATH as u32).wrapping_add(
                                 ((unsafe {
                                     crate::noncritical_random(
                                         &raw const (*crate::noncritical_random_number()),
                                     )
-                                }) & (3_u64)),
+                                }) & (3_u32)),
                             )) as i32),
                         )
                     });
@@ -3535,7 +3546,7 @@ unsafe impl<T> Sync for str_86_SyncCell<T> {}
 unsafe impl<T> Send for str_86_SyncCell<T> {}
 
 unsafe fn __static_init_str_86() -> str_86_SyncCell<[c_char; 10]> {
-    str_86_SyncCell(unsafe {  [(0 as c_char); 10] 
+    str_86_SyncCell(unsafe {  [(0 as c_char); 10]
     })
 }
 
@@ -3574,7 +3585,7 @@ pub unsafe fn __cpp2rust_init_globals() {
 
 pub static mut ColorRemaps_16: std::cell::LazyCell<[ColorRemapClass; 11]> = std::cell::LazyCell::new(|| [ColorRemapClass::default(); 11]);
 pub static mut UnitShadow_17: std::cell::LazyCell<[u8; 256]> = std::cell::LazyCell::new(|| [0; 256]);
-pub unsafe fn CNC_Tick_Value_15() -> i64 { crate::tick_value() }
+pub unsafe fn CNC_Tick_Value_15() -> i32 { crate::tick_value() as i32 }
 impl TimerClass {
-    pub unsafe fn Time(this: *const Self) -> i64 { crate::timer_time(this as *mut TimerClass) }
+    pub unsafe fn Time(this: *const Self) -> i32 { crate::timer_time(this as *mut TimerClass) }
 }

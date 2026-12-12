@@ -89,7 +89,7 @@ def flatten_radar_display(text: str) -> str:
     # The one qualified base access in the unit (RTactical::Action).
     text = replace_once(
         text,
-        "(*Map_33_get_mut()).IsToRedraw =\n                                (true as u32);",
+        "(*Map_33_get_mut()).set_IsToRedraw(\n                                (true as u32));",
         "(*Map_33_get_mut()).DispIsToRedraw =\n                                (true as u32);",
         "the DisplayClass::IsToRedraw access")
     return text
@@ -105,6 +105,19 @@ def flatten_map(text: str) -> str:
     new_struct = ("pub struct MapClass {\n" + radar_body +
                   "\n    pub IsSidebarActive: bool,\n    pub Repair: GadgetClass,\n    pub Upgrade: GadgetClass,\n    pub Zoom: GadgetClass,\n}")
     text = pattern.sub(new_struct, text, count=1)
+    # The packed RadarClass flag word (copied into MapClass above via
+    # radar_body) needs the same accessors on MapClass: MapClass methods
+    # and Map_20_get_mut() receivers call get_/set_ on the flattened copy.
+    acc = re.search(r"impl RadarClass \{[\s\S]*?pub fn get_IsToRedraw[\s\S]*?\n\}", text)
+    if not acc:
+        raise SystemExit(
+            "patch_radar_td_output: the RadarClass bitfield accessors are missing")
+    map_acc = acc.group(0).replace("impl RadarClass {", "impl MapClass {", 1)
+    text = replace_once(
+        text,
+        "\n    pub Zoom: GadgetClass,\n}\n",
+        "\n    pub Zoom: GadgetClass,\n}\n" + map_acc + "\n",
+        "the MapClass bitfield accessors")
     # The flattened PixelStack array has no Default impl.
     text = replace_once(
         text,
@@ -375,15 +388,15 @@ pub unsafe fn cnc_radar_init_player() {
     *_Kbd_8_get_mut() = &raw mut (*CNC_KeyboardObject_77_get_mut());
     // The shipped constructor state (the crate reset re-establishes
     // it, mirroring the harness's placement-new of the C++ global).
-    (*Map_33_get_mut()).IsZoomed = 1;
-    (*Map_33_get_mut()).IsToRedraw = 0;
-    (*Map_33_get_mut()).RadarCursorRedraw = 0;
-    (*Map_33_get_mut()).DoesRadarExist = 0;
-    (*Map_33_get_mut()).IsRadarActive = 0;
-    (*Map_33_get_mut()).IsRadarActivating = 0;
-    (*Map_33_get_mut()).IsRadarDeactivating = 0;
-    (*Map_33_get_mut()).SpecialRadarFrame = 0;
-    (*Map_33_get_mut()).RadarAnimFrame = 0;
+    (*Map_33_get_mut()).set_IsZoomed(1);
+    (*Map_33_get_mut()).set_IsToRedraw(0);
+    (*Map_33_get_mut()).set_RadarCursorRedraw(0);
+    (*Map_33_get_mut()).set_DoesRadarExist(0);
+    (*Map_33_get_mut()).set_IsRadarActive(0);
+    (*Map_33_get_mut()).set_IsRadarActivating(0);
+    (*Map_33_get_mut()).set_IsRadarDeactivating(0);
+    (*Map_33_get_mut()).set_SpecialRadarFrame(0);
+    (*Map_33_get_mut()).set_RadarAnimFrame(0);
     (*Map_33_get_mut()).RadarX = 0;
     (*Map_33_get_mut()).RadarY = 0;
     (*Map_33_get_mut()).RadarCellWidth = 0;
@@ -393,7 +406,7 @@ pub unsafe fn cnc_radar_init_player() {
     (*Map_33_get_mut()).BaseY = 0;
     (*Map_33_get_mut()).RadarWidth = 0;
     (*Map_33_get_mut()).RadarHeight = 0;
-    (*Map_33_get_mut()).IsPlayerNames = 0;
+    (*Map_33_get_mut()).set_IsPlayerNames(0);
     (*Map_33_get_mut()).ZoomFactor = 0;
     (*Map_33_get_mut()).PixelPtr = 0;
     (*Map_33_get_mut()).Cells = std::ptr::null_mut();
@@ -458,7 +471,7 @@ pub unsafe fn cnc_radar_set_radar_view(
     (*map).BaseY = base_y;
     (*map).RadarWidth = width;
     (*map).RadarHeight = height;
-    (*map).IsZoomed = if zoomed { 1 } else { 0 };
+    (*map).set_IsZoomed(if zoomed { 1 } else { 0 });
 }
 
 pub unsafe fn cnc_radar_radar_x() -> u32 { (*Map_33_get_mut()).RadarX }
@@ -467,25 +480,25 @@ pub unsafe fn cnc_radar_radar_cell() -> u32 { (*Map_33_get_mut()).RadarCell }
 pub unsafe fn cnc_radar_base_x() -> u32 { (*Map_33_get_mut()).BaseX }
 pub unsafe fn cnc_radar_base_y() -> u32 { (*Map_33_get_mut()).BaseY }
 pub unsafe fn cnc_radar_zoom_factor() -> i32 { (*Map_33_get_mut()).ZoomFactor }
-pub unsafe fn cnc_radar_is_zoomed() -> i32 { (*Map_33_get_mut()).IsZoomed as i32 }
+pub unsafe fn cnc_radar_is_zoomed() -> i32 { (*Map_33_get_mut()).get_IsZoomed() as i32 }
 pub unsafe fn cnc_radar_is_player_names() -> i32 {
-    (*Map_33_get_mut()).IsPlayerNames as i32
+    (*Map_33_get_mut()).get_IsPlayerNames() as i32
 }
 pub unsafe fn cnc_radar_pixel_ptr() -> u32 { (*Map_33_get_mut()).PixelPtr }
 pub unsafe fn cnc_radar_special_frame() -> i32 {
-    (*Map_33_get_mut()).SpecialRadarFrame as i32
+    (*Map_33_get_mut()).get_SpecialRadarFrame() as i32
 }
 pub unsafe fn cnc_radar_anim_frame() -> i32 {
-    (*Map_33_get_mut()).RadarAnimFrame as i32
+    (*Map_33_get_mut()).get_RadarAnimFrame() as i32
 }
 pub unsafe fn cnc_radar_display_is_to_redraw() -> u32 {
     (*Map_33_get_mut()).DispIsToRedraw
 }
 pub unsafe fn cnc_radar_set_anim_frame(frame: i32) {
-    (*Map_33_get_mut()).RadarAnimFrame = frame as u32;
+    (*Map_33_get_mut()).set_RadarAnimFrame(frame as u32);
 }
 pub unsafe fn cnc_radar_set_special_frame(frame: i32) {
-    (*Map_33_get_mut()).SpecialRadarFrame = frame as u32;
+    (*Map_33_get_mut()).set_SpecialRadarFrame(frame as u32);
 }
 
 /// The tactical button the RTactical action runs on.
@@ -592,6 +605,37 @@ def main() -> int:
         text, "CNC_TileIcons_85", "[[u8; 147456]; 4]", "[0_u8; 147456]",
         "Boxed by patch_radar_td_output.py: the tile icons are 589824 bytes; returning them by value through OnceLock overflowed debug test-thread stacks, so zero-initialise in place on the heap.")
     text = text.rstrip("\n") + "\n" + APPENDIX
+
+    # --- packed RADAR.H bitfield word guards --------------------------------
+    # The normalize --bitfields pass (manifest from prepare_radar_td.py)
+    # lowered RADAR.H's two RadarClass flag runs into Bits_* words with
+    # get_/set_ accessors; flatten_map copies the words into MapClass and
+    # duplicates the accessors. Assert both structs carry the words and
+    # neither declares a flag unpacked (DispIsToRedraw is the separate
+    # DisplayClass slot, untouched).
+    for sname in ("RadarClass", "MapClass"):
+        body = struct_body(text, sname)
+        for word in ("Bits_IsToRedraw", "Bits_IsZoomed"):
+            if "%s: u32," % word not in body:
+                raise SystemExit(
+                    "patch_radar_td_output: %s does not carry %s" % (sname, word))
+        for flag in ("IsToRedraw", "RadarCursorRedraw", "DoesRadarExist",
+                     "IsRadarActive", "IsRadarActivating", "IsRadarDeactivating",
+                     "SpecialRadarFrame", "RadarAnimFrame",
+                     "IsZoomed", "IsPlayerNames"):
+            if re.search(r"\n\s*(?:pub\s+)?%s\s*:" % flag, body):
+                raise SystemExit(
+                    "patch_radar_td_output: %s still declares %s unpacked"
+                    % (sname, flag))
+    for acc in ("get_IsZoomed", "set_IsZoomed", "get_IsRadarActive",
+                "set_IsRadarActive", "get_RadarAnimFrame", "set_RadarAnimFrame"):
+        if text.count("pub fn %s(" % acc) < 2:
+            raise SystemExit(
+                "patch_radar_td_output: accessor %s missing on a packed struct" % acc)
+    if re.search(r"\(\*Map_33_get_mut\(\)\)\.(?:IsToRedraw|IsZoomed|IsRadarActive|SpecialRadarFrame|RadarAnimFrame|IsPlayerNames)\b(?!\s*\()", text):
+        raise SystemExit(
+            "patch_radar_td_output: an unpacked Map receiver access survived")
+
     out.write_text(text)
     print("patch_radar_td_output: assertions passed, wrote %s" % out)
     return 0

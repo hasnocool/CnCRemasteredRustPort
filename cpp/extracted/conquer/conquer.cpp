@@ -1,16 +1,21 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 /* $Header: /CounterStrike/CONQUER.CPP 6     3/13/97 2:05p Steve_tall $ */
@@ -639,7 +644,7 @@ void Keyboard_Process(KeyNumType & input)
 		}
 		if (obj != NULL) {
 			Unselect_All();
-		 	obj->Select();
+			obj->Select();
 			Map.Center_Map();
 			Map.Flag_To_Redraw(true);
 		}
@@ -653,7 +658,7 @@ void Keyboard_Process(KeyNumType & input)
 		}
 		if (obj != NULL) {
 			Unselect_All();
-		 	obj->Select();
+			obj->Select();
 			Map.Center_Map();
 			Map.Flag_To_Redraw(true);
 		}
@@ -958,8 +963,8 @@ void Toggle_Formation(void) {
 // MBL 03.23.2020: this has been copied to DLLExportClass::Team_Units_Formation_Toggle_On(), and modified as needed
 #if 0
 	int team = -1;
-	long minx = 0x7FFFFFFFL, miny = 0x7FFFFFFFL;
-	long maxx = 0, maxy = 0;
+	cnc_long minx = 0x7FFFFFFFL, miny = 0x7FFFFFFFL;
+	cnc_long maxx = 0, maxy = 0;
 	int index;
 	bool setform = 0;
 
@@ -1028,8 +1033,8 @@ void Toggle_Formation(void) {
 		if (obj && !obj->IsInLimbo && obj->House == PlayerPtr && obj->Group == team) {
 			obj->Mark(MARK_CHANGE);
 			if (setform) {
-				long xc = Cell_X(Coord_Cell(obj->Center_Coord()));
-				long yc = Cell_Y(Coord_Cell(obj->Center_Coord()));
+				cnc_long xc = Cell_X(Coord_Cell(obj->Center_Coord()));
+				cnc_long yc = Cell_Y(Coord_Cell(obj->Center_Coord()));
 				if (xc < minx) minx = xc;
 				if (xc > maxx) maxx = xc;
 				if (yc < miny) miny = yc;
@@ -1049,8 +1054,8 @@ void Toggle_Formation(void) {
 		if (obj && !obj->IsInLimbo && obj->House == PlayerPtr && obj->Group == team) {
 			obj->Mark(MARK_CHANGE);
 			if (setform) {
-				long xc = Cell_X(Coord_Cell(obj->Center_Coord()));
-				long yc = Cell_Y(Coord_Cell(obj->Center_Coord()));
+				cnc_long xc = Cell_X(Coord_Cell(obj->Center_Coord()));
+				cnc_long yc = Cell_Y(Coord_Cell(obj->Center_Coord()));
 				if (xc < minx) minx = xc;
 				if (xc > maxx) maxx = xc;
 				if (yc < miny) miny = yc;
@@ -1069,8 +1074,8 @@ void Toggle_Formation(void) {
 		if (obj && !obj->IsInLimbo && obj->House == PlayerPtr && obj->Group == team) {
 			obj->Mark(MARK_CHANGE);
 			if (setform) {
-				long xc = Cell_X(Coord_Cell(obj->Center_Coord()));
-				long yc = Cell_Y(Coord_Cell(obj->Center_Coord()));
+				cnc_long xc = Cell_X(Coord_Cell(obj->Center_Coord()));
+				cnc_long yc = Cell_Y(Coord_Cell(obj->Center_Coord()));
 				if (xc < minx) minx = xc;
 				if (xc > maxx) maxx = xc;
 				if (yc < miny) miny = yc;
@@ -1096,8 +1101,8 @@ void Toggle_Formation(void) {
 		for (index = 0; index < Units.Count(); index++) {
 			UnitClass * obj = Units.Ptr(index);
 			if (obj && !obj->IsInLimbo && obj->House == PlayerPtr && obj->Group == team) {
-				long xc = Cell_X(Coord_Cell(obj->Center_Coord()));
-				long yc = Cell_Y(Coord_Cell(obj->Center_Coord()));
+				cnc_long xc = Cell_X(Coord_Cell(obj->Center_Coord()));
+				cnc_long yc = Cell_Y(Coord_Cell(obj->Center_Coord()));
 
 				obj->XFormOffset = xc - centerx;
 				obj->YFormOffset = yc - centery;
@@ -1107,8 +1112,8 @@ void Toggle_Formation(void) {
 		for (index = 0; index < Infantry.Count(); index++) {
 			InfantryClass * obj = Infantry.Ptr(index);
 			if (obj && !obj->IsInLimbo && obj->House == PlayerPtr && obj->Group == team ) {
-				long xc = Cell_X(Coord_Cell(obj->Center_Coord()));
-				long yc = Cell_Y(Coord_Cell(obj->Center_Coord()));
+				cnc_long xc = Cell_X(Coord_Cell(obj->Center_Coord()));
+				cnc_long yc = Cell_Y(Coord_Cell(obj->Center_Coord()));
 
 				obj->XFormOffset = xc - centerx;
 				obj->YFormOffset = yc - centery;
@@ -1118,8 +1123,8 @@ void Toggle_Formation(void) {
 		for (index = 0; index < Vessels.Count(); index++) {
 			VesselClass * obj = Vessels.Ptr(index);
 			if (obj && !obj->IsInLimbo && obj->House == PlayerPtr && obj->Group == team ) {
-				long xc = Cell_X(Coord_Cell(obj->Center_Coord()));
-				long yc = Cell_Y(Coord_Cell(obj->Center_Coord()));
+				cnc_long xc = Cell_X(Coord_Cell(obj->Center_Coord()));
+				cnc_long yc = Cell_Y(Coord_Cell(obj->Center_Coord()));
 
 				obj->XFormOffset = xc - centerx;
 				obj->YFormOffset = yc - centery;
@@ -1165,8 +1170,8 @@ static void Message_Input(KeyNumType &input)
 	**	message must be MAX_MESSAGE_LENGTH plus the size of "From: xxx (house)".
 	*/
 #ifdef WOLAPI_INTEGRATION
-	if (Session.Type != GAME_NORMAL && Session.Type != GAME_SKIRMISH && 
-		( ( input >= KN_F1 && input < (KN_F1 + Session.MaxPlayers) ) || input == PAGE_RESPOND_KEY ) && 
+	if (Session.Type != GAME_NORMAL && Session.Type != GAME_SKIRMISH &&
+		( ( input >= KN_F1 && input < (KN_F1 + Session.MaxPlayers) ) || input == PAGE_RESPOND_KEY ) &&
 		!Session.Messages.Is_Edit()) {
 #else
 	if (Session.Type != GAME_NORMAL && Session.Type != GAME_SKIRMISH && input >= KN_F1 && input < (KN_F1 + Session.MaxPlayers) && !Session.Messages.Is_Edit()) {
@@ -2612,10 +2617,10 @@ void Go_Editor(bool flag)
  * HISTORY:                                                                                    *
  *   07/04/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
-long MixFileHandler(VQAHandle * vqa, long action, void * buffer, long nbytes)
+cnc_long MixFileHandler(VQAHandle * vqa, cnc_long action, void * buffer, cnc_long nbytes)
 {
 	CCFileClass * file;
-	long        error;
+	cnc_long        error;
 
 	file = (CCFileClass *)vqa->VQAio;
 
@@ -2668,7 +2673,7 @@ long MixFileHandler(VQAHandle * vqa, long action, void * buffer, long nbytes)
 				error = file->Open((char *)buffer, READ);
 
 				if (error != -1) {
-					vqa->VQAio = (unsigned long)file;
+					vqa->VQAio = (cnc_ulong)file;
 					error = 0;
 				} else {
 					delete file;
@@ -3046,7 +3051,7 @@ bool PlayMpegMovie(const char* name)
 
 	sprintf(path, "movies\\%.8s.%.3s", name, "mpg");
 	filename = file.Set_Name(path);
-	
+
 	if (!file.Is_Available())
 		{
 		#if(1)
@@ -3089,7 +3094,7 @@ bool PlayMpegMovie(const char* name)
 		IDirectDrawSurface* primary = NULL;
 		bool modeChange = false;
 		RECT rect;
-	
+
 		if (FAILED(DirectDrawObject->SetDisplayMode(ScreenWidth, ScreenHeight, 16)))
 			{
 			WWMessageBox().Process("Couldn't change display mode.\n");
@@ -3111,7 +3116,7 @@ bool PlayMpegMovie(const char* name)
 				rect.top = rect.left = 0;
 				rect.bottom = ScreenHeight;
 				rect.right = ScreenWidth;
-		
+
 				MpgSetCallback(MpegCallback, NULL);
 				MpgPlay(filename, DirectDrawObject, primary, &rect);
 
@@ -3159,7 +3164,7 @@ MPG_RESPONSE far __stdcall MpegCallback(MPG_CMD cmd, LPVOID data, LPVOID user)
 				_palette = NULL;
 				}
 		break;
-		
+
 		case MPGCMD_PALETTE:
 			if (FAILED(PaletteSurface->GetPalette(&_palette)))
 				{
@@ -3173,7 +3178,7 @@ MPG_RESPONSE far __stdcall MpegCallback(MPG_CMD cmd, LPVOID data, LPVOID user)
 					}
 				}
 		break;
-		
+
 		case MPGCMD_UPDATE:
 			if ((BreakoutAllowed || Debug_Flag) && Keyboard->Check())
 				{
@@ -3376,7 +3381,7 @@ void const * Get_Radar_Icon(void const * shapefile, int shapenum, int frames, in
 		if ((ptr = (void *)(Build_Frame(shapefile, shapenum + framelp, SysMemPage.Get_Buffer()))) != NULL) {
 			ptr = Get_Shape_Header_Data(ptr);
 #else	//WIN#@
-		if (Build_Frame(shapefile, shapenum + framelp, HidPage.Get_Buffer()) <= (unsigned long)HidPage.Get_Size() ) {
+		if (Build_Frame(shapefile, shapenum + framelp, HidPage.Get_Buffer()) <= (cnc_ulong)HidPage.Get_Size() ) {
 #endif	//WIN32
 
 			/*
@@ -3426,11 +3431,11 @@ void const * Get_Radar_Icon(void const * shapefile, int shapenum, int frames, in
 }
 
 
-extern void DLL_Draw_Intercept(int shape_number, int x, int y, int width, int height, int flags, const ObjectClass *object, DirType rotation, long scale, const char *shape_file_name, char override_owner);
+extern void DLL_Draw_Intercept(int shape_number, int x, int y, int width, int height, int flags, const ObjectClass *object, DirType rotation, cnc_long scale, const char *shape_file_name, char override_owner);
 extern void DLL_Draw_Pip_Intercept(const ObjectClass* object, int pip);
 void CC_Draw_Shape(void const * shapefile, int shapenum, int x, int y, WindowNumberType window, ShapeFlags_Type flags, void const * fadingdata, void const * ghostdata, DirType rotation);
 
-void CC_Draw_Shape(const ObjectClass *object, void const * shapefile, int shapenum, int x, int y, WindowNumberType window, ShapeFlags_Type flags, void const * fadingdata, void const * ghostdata, DirType rotation, long virtualscale, int width, int height)
+void CC_Draw_Shape(const ObjectClass *object, void const * shapefile, int shapenum, int x, int y, WindowNumberType window, ShapeFlags_Type flags, void const * fadingdata, void const * ghostdata, DirType rotation, cnc_long virtualscale, int width, int height)
 {
 	if (window == WINDOW_VIRTUAL) {
 		if (width == 0) width = Get_Build_Frame_Width(shapefile);
@@ -3442,7 +3447,7 @@ void CC_Draw_Shape(const ObjectClass *object, void const * shapefile, int shapen
 	CC_Draw_Shape(shapefile, shapenum, x, y, window, flags, fadingdata, ghostdata, rotation);
 }
 
-void CC_Draw_Shape(const ObjectClass *object, const char *shape_file_name, void const * shapefile, int shapenum, int x, int y, WindowNumberType window, ShapeFlags_Type flags, void const * fadingdata, void const * ghostdata, DirType rotation, long virtualscale, char override_owner)
+void CC_Draw_Shape(const ObjectClass *object, const char *shape_file_name, void const * shapefile, int shapenum, int x, int y, WindowNumberType window, ShapeFlags_Type flags, void const * fadingdata, void const * ghostdata, DirType rotation, cnc_long virtualscale, char override_owner)
 {
 	if (window == WINDOW_VIRTUAL) {
 		int width = Get_Build_Frame_Width(shapefile);
@@ -3506,7 +3511,7 @@ void CC_Draw_Shape(void const * shapefile, int shapenum, int x, int y, WindowNum
 {
 	int predoffset;
 #ifdef WIN32
-	unsigned	long	shape_pointer;
+	cnc_ulong	shape_pointer;
 #endif	//WIN32
 
 
@@ -3564,7 +3569,7 @@ void CC_Draw_Shape(void const * shapefile, int shapenum, int x, int y, WindowNum
 			unsigned char * buffer = (unsigned char *) shape_pointer;	//Get_Shape_Header_Data((void*)shape_pointer);
 
 #else	//WIN32
-		if ( Build_Frame(shapefile, shapenum, _ShapeBuffer ) <= (unsigned long)_ShapeBufferSize) {
+		if ( Build_Frame(shapefile, shapenum, _ShapeBuffer ) <= (cnc_ulong)_ShapeBufferSize) {
 			GraphicViewPortClass draw_window(LogicPage,
 														WindowList[window][WINDOWX],
 														WindowList[window][WINDOWY],
@@ -3833,7 +3838,7 @@ void Check_VQ_Palette_Set(void);
 
 extern GraphicBufferClass VQ640;
 extern bool IsVQ640;
-long VQ_Call_Back(unsigned char *, long )
+cnc_long VQ_Call_Back(unsigned char *, cnc_long )
 {
 	return 0;
 #if (0)//PG
@@ -3872,7 +3877,7 @@ long VQ_Call_Back(unsigned char *, long )
 
 #else	//WIN32
 
-long VQ_Call_Back(unsigned char *, long )
+cnc_long VQ_Call_Back(unsigned char *, cnc_long )
 {
 	Call_Back();
 	if ((BreakoutAllowed || Debug_Flag) && Keyboard->Check()) {
@@ -4038,19 +4043,19 @@ void Handle_Team(int team, int action)
 		**	Create the team.
 		*/
 		case 2: {
-			long minx = 0x7FFFFFFFL, miny = 0x7FFFFFFFL;
-			long maxx = 0, maxy = 0;
+			cnc_long minx = 0x7FFFFFFFL, miny = 0x7FFFFFFFL;
+			cnc_long maxx = 0, maxy = 0;
 			team_form_data.TeamSpeed[team] = SPEED_WHEEL;
 			team_form_data.TeamMaxSpeed[team] = MPH_LIGHT_SPEED;
 			for (index = 0; index < Units.Count(); index++) {
 				UnitClass * obj = Units.Ptr(index);
 				if (obj && !obj->IsInLimbo && obj->House->IsPlayerControl) {
-				 	if (obj->Group == team) obj->Group = 0xFF;
+					if (obj->Group == team) obj->Group = 0xFF;
 					if (obj->Is_Selected_By_Player()) {
 						obj->Group = team;
 						obj->Mark(MARK_CHANGE);
-						long xc = Cell_X(Coord_Cell(obj->Center_Coord()));
-						long yc = Cell_Y(Coord_Cell(obj->Center_Coord()));
+						cnc_long xc = Cell_X(Coord_Cell(obj->Center_Coord()));
+						cnc_long yc = Cell_Y(Coord_Cell(obj->Center_Coord()));
 						if (xc < minx) minx = xc;
 						if (xc > maxx) maxx = xc;
 						if (yc < miny) miny = yc;
@@ -4066,12 +4071,12 @@ void Handle_Team(int team, int action)
 			for (index = 0; index < Vessels.Count(); index++) {
 				VesselClass * obj = Vessels.Ptr(index);
 				if (obj && !obj->IsInLimbo && obj->House->IsPlayerControl) {
-				 	if (obj->Group == team) obj->Group = -1;
+					if (obj->Group == team) obj->Group = -1;
 					if (obj->Is_Selected_By_Player()) {
 						obj->Group = team;
 						obj->Mark(MARK_CHANGE);
-						long xc = Cell_X(Coord_Cell(obj->Center_Coord()));
-						long yc = Cell_Y(Coord_Cell(obj->Center_Coord()));
+						cnc_long xc = Cell_X(Coord_Cell(obj->Center_Coord()));
+						cnc_long yc = Cell_Y(Coord_Cell(obj->Center_Coord()));
 						if (xc < minx) minx = xc;
 						if (xc > maxx) maxx = xc;
 						if (yc < miny) miny = yc;
@@ -4087,12 +4092,12 @@ void Handle_Team(int team, int action)
 			for (index = 0; index < Infantry.Count(); index++) {
 				InfantryClass * obj = Infantry.Ptr(index);
 				if (obj && !obj->IsInLimbo && obj->House->IsPlayerControl) {
-				 	if (obj->Group == team) obj->Group = 0xFF;
+					if (obj->Group == team) obj->Group = 0xFF;
 					if (obj->Is_Selected_By_Player()) {
 						obj->Group = team;
 						obj->Mark(MARK_CHANGE);
-						long xc = Cell_X(Coord_Cell(obj->Center_Coord()));
-						long yc = Cell_Y(Coord_Cell(obj->Center_Coord()));
+						cnc_long xc = Cell_X(Coord_Cell(obj->Center_Coord()));
+						cnc_long yc = Cell_Y(Coord_Cell(obj->Center_Coord()));
 						if (xc < minx) minx = xc;
 						if (xc > maxx) maxx = xc;
 						if (yc < miny) miny = yc;
@@ -4106,7 +4111,7 @@ void Handle_Team(int team, int action)
 			for (index = 0; index < Aircraft.Count(); index++) {
 				AircraftClass * obj = Aircraft.Ptr(index);
 				if (obj && !obj->IsInLimbo && obj->House->IsPlayerControl) {
-				 	if (obj->Group == team) obj->Group = 0xFF;
+					if (obj->Group == team) obj->Group = 0xFF;
 					if (obj->Is_Selected_By_Player()) {
 						obj->Group = team;
 						obj->Mark(MARK_CHANGE);
@@ -4117,7 +4122,7 @@ void Handle_Team(int team, int action)
 			for (index = 0; index < Units.Count(); index++) {
 				UnitClass * obj = Units.Ptr(index);
 				if (obj && !obj->IsInLimbo && obj->House->IsPlayerControl &&
-				 	(obj->Group == team) && (obj->Is_Selected_By_Player()) ) {
+					(obj->Group == team) && (obj->Is_Selected_By_Player()) ) {
 
 					/*
 					** When a team is first created, they're created without a
@@ -4131,8 +4136,8 @@ void Handle_Team(int team, int action)
 #else
 #if(1)
 // Old always-north formation stuff
-						long xc = Cell_X(Coord_Cell(obj->Center_Coord()));
-						long yc = Cell_Y(Coord_Cell(obj->Center_Coord()));
+						cnc_long xc = Cell_X(Coord_Cell(obj->Center_Coord()));
+						cnc_long yc = Cell_Y(Coord_Cell(obj->Center_Coord()));
 
 						obj->XFormOffset = xc - centerx;
 						obj->YFormOffset = yc - centery;
@@ -4148,7 +4153,7 @@ void Handle_Team(int team, int action)
 			for (index = 0; index < Infantry.Count(); index++) {
 				InfantryClass * obj = Infantry.Ptr(index);
 				if (obj && !obj->IsInLimbo && obj->House->IsPlayerControl) {
-				 	if (obj->Group == team) obj->Group = 0xFF;
+					if (obj->Group == team) obj->Group = 0xFF;
 					if (obj->Is_Selected_By_Player()) obj->Group = team;
 					if (obj->Group == team  && obj->Is_Selected_By_Player()) {
 #if(1)
@@ -4156,8 +4161,8 @@ void Handle_Team(int team, int action)
 #else
 #if(1)
 // Old always-north formation stuff
-						long xc = Cell_X(Coord_Cell(obj->Center_Coord()));
-						long yc = Cell_Y(Coord_Cell(obj->Center_Coord()));
+						cnc_long xc = Cell_X(Coord_Cell(obj->Center_Coord()));
+						cnc_long yc = Cell_Y(Coord_Cell(obj->Center_Coord()));
 
 						obj->XFormOffset = xc - centerx;
 						obj->YFormOffset = yc - centery;
@@ -4279,9 +4284,9 @@ int Get_CD_Index (int cd_drive, int timeout)
 		sprintf(buffer, "%c:\\", 'A' + cd_drive);
 
 		if (GetVolumeInformation ((char const *)buffer, &volume_name[0] ,
-				(unsigned long)sizeof(volume_name), (unsigned long *)NULL ,
-				(unsigned long *)&filename_length, (unsigned long *)&misc_dword,
-				(char *)NULL, (unsigned long)0))
+				(cnc_ulong)sizeof(volume_name), (cnc_ulong *)NULL ,
+				(cnc_ulong *)&filename_length, (cnc_ulong *)&misc_dword,
+				(char *)NULL, (cnc_ulong)0))
 			{
 			/*
 			** Try opening 'movies.mix' to verify that the CD is really there and is what
@@ -4321,12 +4326,12 @@ int Get_CD_Index (int cd_drive, int timeout)
 			*/
 			if (!timer.Time())
 				return -1;
-				
+
 			int val = GetLastError();
-			
+
 			if (val != ROR_NOT_READY)
 				return -1;
-			}	
+			}
 		}
 	}
 #else
@@ -4540,7 +4545,7 @@ bool Force_CD_Available( int cd_desired )				//	ajw
 
 	/*
 	** Find out if the CD in the current drive is the one we are looking for
- 	*/
+	*/
 	current_drive = CCFileClass::Get_CD_Drive();
 	cd_current = Get_CD_Index(current_drive, 1*60);
 
@@ -4656,12 +4661,12 @@ bool Force_CD_Available( int cd_desired )				//	ajw
 						if( cd_current == CD_COUNTERSTRIKE || cd_current == CD_AFTERMATH )
 							cd_desired = cd_current;
 					}
-					
+
 					if( cd_desired == cd_current || cd_desired == CD_ANY )
 					{
 						/*
 						** Woohoo! The disk was in a different cd drive. Refresh the search path list
-				 		* and return.
+						* and return.
 						*/
 						new_cd_drive = cd_drive;
 						break;
@@ -4685,11 +4690,11 @@ bool Force_CD_Available( int cd_desired )				//	ajw
 			//V.Grippi
 			if( cd_desired == CD_CS_OR_AM )
 				cd_desired = CD_AFTERMATH;
-			
+
 			if( cd_desired == CD_DVD )
 			{
 				#ifdef FRENCH
-			   	sprintf(buffer, "Insärez le %s",  _cd_name[4]);
+				sprintf(buffer, "Insärez le %s",  _cd_name[4]);
 				#else
 				#ifdef GERMAN
 				sprintf(buffer, "Bitte %s",  _cd_name[4]);
@@ -4701,7 +4706,7 @@ bool Force_CD_Available( int cd_desired )				//	ajw
 			else if( cd_desired == CD_COUNTERSTRIKE || cd_desired == CD_AFTERMATH )
 			{
 				#ifdef FRENCH
-			   	sprintf(buffer, "Insärez le %s",  _cd_name[cd_desired]);
+				sprintf(buffer, "Insärez le %s",  _cd_name[cd_desired]);
 				#else
 				#ifdef GERMAN
 				sprintf(buffer, "Bitte %s",  _cd_name[cd_desired]);
@@ -4871,7 +4876,7 @@ bool Force_CD_Available(int cd)
 
 	/*
 	** Find out if the CD in the current drive is the one we are looking for
- 	*/
+	*/
 	current_drive = CCFileClass::Get_CD_Drive();
 	cd_index = Get_CD_Index(current_drive, 1*60);
 
@@ -4886,7 +4891,7 @@ bool Force_CD_Available(int cd)
 	if (cd_index == 0 || cd_index == 1)
 		cd_index = -1;
 	#endif
-	
+
 	if (cd_index >= 0 )
 		{
 		#ifdef FIXIT_CSII	//	checked - ajw 9/28/98
@@ -4913,7 +4918,7 @@ bool Force_CD_Available(int cd)
 				}
 			}
 		#endif
-		
+
 		// If the current CD is requested or any CD will work
 		if (cd == cd_index || cd == -1 )
 			{
@@ -4954,7 +4959,7 @@ bool Force_CD_Available(int cd)
 			if (cd_index == 0 || cd_index == 1)
 				cd_index = -1;
 			#endif
-			
+
 			if (cd_index >= 0 )
 				{
 				#ifdef FIXIT_CSII	//	checked - ajw 9/28/98
@@ -4973,7 +4978,7 @@ bool Force_CD_Available(int cd)
 				// If DVD is in drive
 				if (cd_index == 4)
 					{
-					// CD1, CD2 and DVD requests are all on the DVD 
+					// CD1, CD2 and DVD requests are all on the DVD
 					if ((cd == 0) || (cd == 1) || (cd == 5))
 						{
 						cd_index = cd;
@@ -5019,7 +5024,7 @@ bool Force_CD_Available(int cd)
 				if (cd_index == 0 || cd_index == 1)
 					cd_index = -1;
 				#endif
-				
+
 				if (cd_index >= 0)
 					{
 					/*
@@ -5046,12 +5051,12 @@ bool Force_CD_Available(int cd)
 							}
 						}
 					#endif
-					
+
 					if (cd == cd_index || cd == -1 || cd == -2 )
 						{
 						/*
 						** Woohoo! The disk was in a different cd drive. Refresh the search path list
-				 		* and return.
+						* and return.
 						*/
 						new_cd_drive = cd_drive;
 						break;
@@ -5075,17 +5080,17 @@ bool Force_CD_Available(int cd)
 			//V.Grippi
 			#ifdef FIXIT_CSII	//	checked - ajw 9/28/98
 			if(cd == 4) cd--;
-			
+
 			// CS or AM
 			if(cd == 2 || cd == 3)
 				{
 			#else
 			if(cd == 2)
-		   		{
+				{
 			#endif
 
 				#ifdef FRENCH
-			   	sprintf(buffer, "Insärez le %s",  _cd_name[cd]);
+				sprintf(buffer, "Insärez le %s",  _cd_name[cd]);
 				#else
 				#ifdef GERMAN
 				sprintf(buffer, "Bitte %s",  _cd_name[cd]);
@@ -5098,9 +5103,9 @@ bool Force_CD_Available(int cd)
 				{
 				#ifdef DVD
 				#ifdef FRENCH
-			   	sprintf(buffer, "Insärez le %s", _cd_name[4]);
+				sprintf(buffer, "Insärez le %s", _cd_name[4]);
 				#else
-				#ifdef GERMAN 
+				#ifdef GERMAN
 				sprintf(buffer, "Bitte %s", _cd_name[4]);
 				#else
 				sprintf(buffer, "Please insert the %s", _cd_name[4]);
@@ -5181,7 +5186,7 @@ bool Force_CD_Available(int cd)
 		if (MainMix) delete MainMix;
 
 		MainMix = new MFCD("MAIN.MIX", &FastKey);
-		
+
 		assert(MainMix != NULL);
 //		ConquerMix = new MFCD("CONQUER.MIX", &FastKey);
 
@@ -5222,7 +5227,7 @@ bool Force_CD_Available(int cd)
  * HISTORY:                                                                *
  *   08/11/1995 PWG : Created.                                             *
  *=========================================================================*/
-unsigned long Disk_Space_Available(void)
+cnc_ulong Disk_Space_Available(void)
 {
 	return 0x7fffffff;	//ST - 5/8/2019
 #if (0)
@@ -5259,9 +5264,9 @@ static void Do_Record_Playback(void)
 	int i;
 	COORDINATE coord;
 	ObjectClass * obj;
-	unsigned long sum;
-	unsigned long sum2;
-	unsigned long ltgt;
+	cnc_ulong sum;
+	cnc_ulong sum2;
+	cnc_ulong ltgt;
 
 	/*
 	**	Record a game
@@ -5285,7 +5290,7 @@ static void Do_Record_Playback(void)
 		*/
 		sum = 0;
 		for (i = 0; i < count; i++) {
-			ltgt = (unsigned long)(CurrentObject[i]->As_Target());
+			ltgt = (cnc_ulong)(CurrentObject[i]->As_Target());
 			sum += ltgt;
 		}
 		Session.RecordFile.Write (&sum, sizeof(sum));
@@ -5333,7 +5338,7 @@ static void Do_Record_Playback(void)
 			*/
 			sum = 0;
 			for (i = 0; i < CurrentObject.Count(); i++) {
-				ltgt = (unsigned long)(CurrentObject[i]->As_Target());
+				ltgt = (cnc_ulong)(CurrentObject[i]->As_Target());
 				sum += ltgt;
 			}
 
@@ -5678,7 +5683,7 @@ bool Is_Aftermath_Installed (void)
 {
 	return true;		// Remasters always have Aftermath. ST - 10/18/2019 11:06AM
 
-#if (0)	 
+#if (0)
 	//	ajw 9/29/98
 	static bool	bAlreadyChecked = false;
 	static bool bInstalled = false;

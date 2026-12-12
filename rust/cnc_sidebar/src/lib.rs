@@ -69,10 +69,10 @@ pub fn init_strip_shipped(strip: &mut SidebarClass_StripClass) {
     strip.X = 0;
     strip.Y = 0;
     strip.ID = 0;
-    strip.IsToRedraw = 1;
-    strip.IsBuilding = 0;
-    strip.IsScrollingDown = 0;
-    strip.IsScrolling = 0;
+    strip.set_IsToRedraw(1);
+    strip.set_IsBuilding(0);
+    strip.set_IsScrollingDown(0);
+    strip.set_IsScrolling(0);
     strip.Flasher = -1;
     strip.TopIndex = 0;
     strip.Scroller = 0;
@@ -92,11 +92,11 @@ pub fn init_strip_shipped(strip: &mut SidebarClass_StripClass) {
 /// window rect, strips placement-newed with InitClass, column origins.
 pub fn new_sidebar() -> Box<SidebarClass> {
     let mut sb = Box::new(SidebarClass::default());
-    sb.IsSidebarActive = 0;
-    sb.IsToRedraw = 1;
-    sb.IsRepairActive = 0;
-    sb.IsUpgradeActive = 0;
-    sb.IsDemolishActive = 0;
+    sb.set_IsSidebarActive(0);
+    sb.set_IsToRedraw(1);
+    sb.set_IsRepairActive(0);
+    sb.set_IsUpgradeActive(0);
+    sb.set_IsDemolishActive(0);
     unsafe {
         let wl = WindowList_11_get_mut();
         wl[WindowNumberType_WINDOW_SIDEBAR as usize][WindowIndexType_WINDOWX as usize] = 248;
@@ -118,10 +118,10 @@ fn strip_snapshot(col: &SidebarClass_StripClass, out: &mut Vec<i64>) {
     out.push(col.X as i64);
     out.push(col.Y as i64);
     out.push(col.ID as i64);
-    out.push(col.IsToRedraw as i64);
-    out.push(col.IsBuilding as i64);
-    out.push(col.IsScrollingDown as i64);
-    out.push(col.IsScrolling as i64);
+    out.push(col.get_IsToRedraw() as i64);
+    out.push(col.get_IsBuilding() as i64);
+    out.push(col.get_IsScrollingDown() as i64);
+    out.push(col.get_IsScrolling() as i64);
     out.push(col.Flasher as i64);
     out.push(col.TopIndex as i64);
     out.push(col.Scroller as i64);
@@ -139,11 +139,11 @@ fn strip_snapshot(col: &SidebarClass_StripClass, out: &mut Vec<i64>) {
 /// (indeterminate in the shipped constructor).
 pub fn snapshot(sb: &SidebarClass) -> Vec<i64> {
     let mut out = vec![
-        sb.IsSidebarActive as i64,
-        sb.IsToRedraw as i64,
-        sb.IsRepairActive as i64,
-        sb.IsUpgradeActive as i64,
-        sb.IsDemolishActive as i64,
+        sb.get_IsSidebarActive() as i64,
+        sb.get_IsToRedraw() as i64,
+        sb.get_IsRepairActive() as i64,
+        sb.get_IsUpgradeActive() as i64,
+        sb.get_IsDemolishActive() as i64,
         sb.IsRadarActive as i64,
         sb.IsRepairMode as i64,
         sb.IsSellMode as i64,
@@ -1231,11 +1231,11 @@ pub unsafe extern "C" fn cnc_sidebar_set_flags(
     sell_mode: i32,
 ) {
     let s = &mut *sb;
-    s.IsSidebarActive = active as u32;
-    s.IsToRedraw = redraw as u32;
-    s.IsRepairActive = repair as u32;
-    s.IsUpgradeActive = upgrade as u32;
-    s.IsDemolishActive = demolish as u32;
+    s.set_IsSidebarActive(active as u32);
+    s.set_IsToRedraw(redraw as u32);
+    s.set_IsRepairActive(repair as u32);
+    s.set_IsUpgradeActive(upgrade as u32);
+    s.set_IsDemolishActive(demolish as u32);
     s.IsRadarActive = radar != 0;
     s.IsRepairMode = repair_mode != 0;
     s.IsSellMode = sell_mode != 0;
@@ -1265,10 +1265,10 @@ pub unsafe extern "C" fn cnc_sidebar_strip_set(
     c.X = x;
     c.Y = y;
     c.ID = id;
-    c.IsToRedraw = is_to_redraw as u32;
-    c.IsBuilding = is_building as u32;
-    c.IsScrollingDown = is_scrolling_down as u32;
-    c.IsScrolling = is_scrolling as u32;
+    c.set_IsToRedraw(is_to_redraw as u32);
+    c.set_IsBuilding(is_building as u32);
+    c.set_IsScrollingDown(is_scrolling_down as u32);
+    c.set_IsScrolling(is_scrolling as u32);
     c.Flasher = flasher;
     c.TopIndex = top_index;
     c.Scroller = scroller;

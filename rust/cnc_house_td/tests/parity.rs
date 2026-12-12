@@ -224,7 +224,7 @@ fn quantities_and_tracking() {
     unsafe { HouseClass::Tracking_Add(&mut h.raw, bptr as *const TechnoClass) };
     assert_eq!(h.raw.CurBuildings, 1);
     assert_eq!(h.raw.BQuantity[StructType_STRUCT_REFINERY as usize], 5);
-    assert_ne!(h.raw.BScan & (1u64 << StructType_STRUCT_REFINERY as u32), 0);
+    assert_ne!(h.raw.BScan & (1u32 << StructType_STRUCT_REFINERY as u32), 0);
     unsafe { HouseClass::Tracking_Remove(&mut h.raw, bptr as *const TechnoClass) };
     assert_eq!(h.raw.CurBuildings, 0);
     assert_eq!(h.raw.BQuantity[StructType_STRUCT_REFINERY as usize], 4);

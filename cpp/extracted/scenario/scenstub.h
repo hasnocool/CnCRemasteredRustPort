@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 /* scenstub.h -- closure REDALERT/SCENARIO.CPP needs from object model.
 ** Measured 1713 own live lines (shipped defines). Foreign types are
 ** recorders; scenario's own logic is code under test. Enums verbatim
@@ -33,7 +36,7 @@
 #endif
 typedef signed short CELL;
 typedef unsigned short LEPTON;
-typedef unsigned long COORD;
+typedef cnc_ulong COORD;
 typedef enum GameType : char { GAME_NORMAL, GAME_LAN, GAME_INTERNET, GAME_MODEM, GAME_SKIRMISH, GAME_COUNT, GAME_FIRST=0 } GameType;
 typedef enum DirType : char { DIR_N, DIR_NE, DIR_E, DIR_SE, DIR_S, DIR_SW, DIR_W, DIR_NW, DIR_COUNT, DIR_FIRST=0 } DirType;
 inline int Cell_X(CELL c){ return (int)(((unsigned short)c) & 0x7F); }
@@ -327,7 +330,7 @@ typedef enum ScenarioPlayerEnum : char
 	SCEN_PLAYER_FIRST = 0
 } ScenarioPlayerType;
 
-typedef enum ScenarioDirEnum : char 
+typedef enum ScenarioDirEnum : char
 {
 	SCEN_DIR_NONE = -1,
 	SCEN_DIR_EAST,
@@ -336,7 +339,7 @@ typedef enum ScenarioDirEnum : char
 	SCEN_DIR_FIRST = 0
 } ScenarioDirType;
 
-typedef enum ScenarioVarEnum : char 
+typedef enum ScenarioVarEnum : char
 {
 	SCEN_VAR_NONE = -1,
 	SCEN_VAR_A,
@@ -373,7 +376,7 @@ typedef enum FacingType : char {
 	FACING_FIRST=0
 } FacingType;
 
-typedef enum WaypointEnum : unsigned char 
+typedef enum WaypointEnum : unsigned char
 {
 	WAYPT_HOME = 98,				// Home-cell for this scenario
 	WAYPT_REINF,					// cell where reinforcements arrive
@@ -535,7 +538,7 @@ inline int _stricmp(char const* a, char const* b){ return strcasecmp(a?a:"", b?b
 #define TBLACK 0
 #define TXT_MISSION 1008
 #define TXT_WOL_DRAW 1009
-struct ObjectClass { int CNC_UnlimboCalls; unsigned long CNC_LastUnlimboCoord; int What_Am_I(){ return 0; } bool Unlimbo(COORD c, DirType){ CNC_UnlimboCalls++; CNC_LastUnlimboCoord = c; return false; } static void Init(){} bool IsInLimbo; int Strength; ObjectClass():CNC_UnlimboCalls(0),CNC_LastUnlimboCoord(0),IsInLimbo(false),Strength(0){} };
+struct ObjectClass { int CNC_UnlimboCalls; cnc_ulong CNC_LastUnlimboCoord; int What_Am_I(){ return 0; } bool Unlimbo(COORD c, DirType){ CNC_UnlimboCalls++; CNC_LastUnlimboCoord = c; return false; } static void Init(){} bool IsInLimbo; int Strength; ObjectClass():CNC_UnlimboCalls(0),CNC_LastUnlimboCoord(0),IsInLimbo(false),Strength(0){} };
 struct TechnoClass : ObjectClass { void Set_Mission(MissionType){} void Set_Mission(){} };
 struct HouseTypeClassRef { HousesType House; };
 struct HouseClass {
@@ -674,7 +677,7 @@ template<class T> struct CDTimerClass {
   void Start(){ Value=Duration; }
   void Stop(){ Value=0; }
 };
-struct RandomClass { unsigned long Seed; RandomClass():Seed(0){} };
+struct RandomClass { cnc_ulong Seed; RandomClass():Seed(0){} };
 struct PaletteClass { void Set(){} void Set(int, void(*)()){} unsigned char * Get_Data(){return nullptr;} };
 struct RemapControlType { unsigned char R,G,B; };
 struct OptionsClass {

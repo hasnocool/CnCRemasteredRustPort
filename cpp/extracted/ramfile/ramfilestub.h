@@ -1,3 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // The `FileClass` ABC this attempt stands in for.
 //
 // `wwfile.h`'s `FileClass` is a pure abstract base with **no data members** --
@@ -30,13 +35,13 @@ class FileClass
 		virtual int Is_Open(void) const = 0;
 		virtual int Open(char const *filename, int rights=READ) = 0;
 		virtual int Open(int rights=READ) = 0;
-		virtual long Read(void *buffer, long size) = 0;
-		virtual long Seek(long pos, int dir=SEEK_CUR) = 0;
-		virtual long Size(void) = 0;
-		virtual long Write(void const *buffer, long size) = 0;
+		virtual cnc_long Read(void *buffer, cnc_long size) = 0;
+		virtual cnc_long Seek(cnc_long pos, int dir=SEEK_CUR) = 0;
+		virtual cnc_long Size(void) = 0;
+		virtual cnc_long Write(void const *buffer, cnc_long size) = 0;
 		virtual void Close(void) = 0;
-		virtual unsigned long Get_Date_Time(void) {return(0);}
-		virtual bool Set_Date_Time(unsigned long ) {return(false);}
+		virtual cnc_ulong Get_Date_Time(void) {return(0);}
+		virtual bool Set_Date_Time(cnc_ulong ) {return(false);}
 		virtual void Error(int error, int canretry = false, char const * filename=NULL) = 0;
 
 		operator char const * () {return File_Name();};

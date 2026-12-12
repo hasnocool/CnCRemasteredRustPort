@@ -94,7 +94,7 @@ int cnc_vessel_mission_unload(void *vessel);
 int cnc_vessel_get_status(const void *vessel);
 void cnc_vessel_set_status(void *vessel, int value);
 bool cnc_vessel_is_allowed_to_recloak(const void *vessel);
-void cnc_vessel_set_pulse_delay(void *vessel, uint64_t delay);
+void cnc_vessel_set_pulse_delay(void *vessel, uint32_t delay);
 void cnc_vessel_lst_open_door(void *vessel);
 void cnc_vessel_lst_close_door(void *vessel);
 int cnc_vessel_get_door_state(const void *vessel);

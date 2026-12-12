@@ -1,21 +1,21 @@
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 /* $Header:   F:\projects\c&c\vcs\code\mixfile.cpv   2.18   16 Oct 1995 16:48:46   JOE_BOSTIC  $ */
 /***********************************************************************************************
- ***             C O N F I D E N T I A L  ---  W E S T W O O D   S T U D I O S               *** 
+ ***             C O N F I D E N T I A L  ---  W E S T W O O D   S T U D I O S               ***
  ***********************************************************************************************
  *                                                                                             *
  *                 Project Name : Command & Conquer                                            *
@@ -40,7 +40,7 @@
  *   MixFileClass::Retrieve -- Retrieves a pointer to the specified data file.                 *
  *   MixFileClass::~MixFileClass -- Destructor for the mixfile object.                         *
  *   MixFileClass::Offset -- Determines the offset of the requested file from the mixfile system.*
- *   MixFileClass::Free -- Uncaches a cached mixfile.                                          * 
+ *   MixFileClass::Free -- Uncaches a cached mixfile.                                          *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
 
 
@@ -62,19 +62,19 @@ template<class T> int Compare(T const *obj1, T const *obj2) {
 MixFileClass * MixFileClass::First = 0;
 
 
-/*********************************************************************************************** 
- * MixFileClass::Free -- Uncaches a cached mixfile.                                            * 
- *                                                                                             * 
- *    Use this routine to uncache a mixfile that has been cached.                              * 
- *                                                                                             * 
- * INPUT:   filename -- Pointer to the filename of the mixfile that is to be uncached.         * 
- *                                                                                             * 
- * OUTPUT:  bool; Was the mixfile found and freed?                                             * 
- *                                                                                             * 
- * WARNINGS:   none                                                                            * 
- *                                                                                             * 
- * HISTORY:                                                                                    * 
- *   01/23/1995 JLB : Created.                                                                 * 
+/***********************************************************************************************
+ * MixFileClass::Free -- Uncaches a cached mixfile.                                            *
+ *                                                                                             *
+ *    Use this routine to uncache a mixfile that has been cached.                              *
+ *                                                                                             *
+ * INPUT:   filename -- Pointer to the filename of the mixfile that is to be uncached.         *
+ *                                                                                             *
+ * OUTPUT:  bool; Was the mixfile found and freed?                                             *
+ *                                                                                             *
+ * WARNINGS:   none                                                                            *
+ *                                                                                             *
+ * HISTORY:                                                                                    *
+ *   01/23/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
 bool MixFileClass::Free(char const *filename)
 {
@@ -113,7 +113,7 @@ void MixFileClass::Free_All(void)
  *                                                                                             *
  * HISTORY:                                                                                    *
  *   08/08/1994 JLB : Created.                                                                 *
- *   01/06/1995 JLB : Puts mixfile header table into EMS.                                      * 
+ *   01/06/1995 JLB : Puts mixfile header table into EMS.                                      *
  *=============================================================================================*/
 MixFileClass::~MixFileClass(void)
 {
@@ -139,7 +139,7 @@ MixFileClass::~MixFileClass(void)
 	} else {
 		Remove();
 	}
-	
+
 	// Can't do this here since the link class destructor hasn't been called yet, so clearing out the data will mess up the
 	// linked list. How did this work before? Did the watcom compiler call the destructors in a different order?
 	// ST - 1/3/2019 5:34PM
@@ -248,7 +248,7 @@ void const * MixFileClass::Retrieve(char const *filename) {
 //		errno = ENOENT;
 //		File_Fatal(filename);
 //	}
-	return(ptr); 
+	return(ptr);
 };
 
 
@@ -419,8 +419,8 @@ void MixFileClass::Free(void)
  *=============================================================================================*/
 //int _USERENTRY Compare(MixFileClass::SubBlock const *, MixFileClass::SubBlock const *);
 
-// int _USERENTRY compfunc(void const *ptr1, void const *ptr2) 
-int compfunc(void const *ptr1, void const *ptr2) 
+// int _USERENTRY compfunc(void const *ptr1, void const *ptr2)
+int compfunc(void const *ptr1, void const *ptr2)
 {
 //	cnc_long diff = *(cnc_long const *)ptr1 - *(cnc_long const *)ptr2;
 //	return FP_SEG(diff);

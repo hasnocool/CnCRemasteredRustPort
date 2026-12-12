@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // Closure TIBERIANDAWN/WIN32LIB/LOADPAL.CPP needs, narrowed to the reached
 // slice with shipped spellings (WIN32LIB/WWSTD.H IBM=TRUE, IFF.H Load_Data,
 // PALETTE.H Load_Palette). IBM is TRUE as shipped, so Load_Palette calls
@@ -17,11 +20,11 @@
 #endif
 
 void __cdecl Load_Palette(char *palette_file_name, void *palette_pointer);
-unsigned long __cdecl Load_Data(char const *name, void *ptr, unsigned long size);
+cnc_ulong __cdecl Load_Data(char const *name, void *ptr, cnc_ulong size);
 
 void CNC_LOADPAL_W32_TD_Reset(void);
 int CNC_LOADPAL_W32_TD_CallCount(void);
-unsigned long CNC_LOADPAL_W32_TD_LastSize(void);
+cnc_ulong CNC_LOADPAL_W32_TD_LastSize(void);
 void *CNC_LOADPAL_W32_TD_LastPtr(void);
 char const *CNC_LOADPAL_W32_TD_LastName(void);
 

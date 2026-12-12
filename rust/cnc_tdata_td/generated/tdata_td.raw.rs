@@ -6,6 +6,10 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub type ArmorType = u8;
 pub const ArmorType_ARMOR_NONE: ArmorType = 0;
 pub const ArmorType_ARMOR_WOOD: ArmorType = 1;
@@ -453,7 +457,7 @@ pub static mut Tree1Class_42: std::cell::LazyCell<TerrainTypeClass> =
                 TerrainType_TERRAIN_TREE1,
                 (((1) << (TheaterType_THEATER_WINTER as i32))
                     | ((1) << (TheaterType_THEATER_TEMPERATE as i32))),
-                ((((((11) * (256)) / (24)) + ((((41) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((11) * (256)) / (24)) + ((((41) * (256)) / (24)) << (16))) as u32),
                 false,
                 true,
                 false,
@@ -482,7 +486,7 @@ pub static mut Tree2Class_43: std::cell::LazyCell<TerrainTypeClass> =
                 TerrainType_TERRAIN_TREE2,
                 (((1) << (TheaterType_THEATER_WINTER as i32))
                     | ((1) << (TheaterType_THEATER_TEMPERATE as i32))),
-                ((((((11) * (256)) / (24)) + ((((44) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((11) * (256)) / (24)) + ((((44) * (256)) / (24)) << (16))) as u32),
                 false,
                 true,
                 false,
@@ -511,7 +515,7 @@ pub static mut Tree3Class_44: std::cell::LazyCell<TerrainTypeClass> =
                 TerrainType_TERRAIN_TREE3,
                 (((1) << (TheaterType_THEATER_WINTER as i32))
                     | ((1) << (TheaterType_THEATER_TEMPERATE as i32))),
-                ((((((12) * (256)) / (24)) + ((((45) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((12) * (256)) / (24)) + ((((45) * (256)) / (24)) << (16))) as u32),
                 false,
                 true,
                 false,
@@ -539,7 +543,7 @@ pub static mut Tree4Class_45: std::cell::LazyCell<TerrainTypeClass> =
                 &raw mut __v,
                 TerrainType_TERRAIN_TREE4,
                 ((1) << (TheaterType_THEATER_DESERT as i32)),
-                ((((((8) * (256)) / (24)) + ((((9) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((8) * (256)) / (24)) + ((((9) * (256)) / (24)) << (16))) as u32),
                 false,
                 true,
                 false,
@@ -568,7 +572,7 @@ pub static mut Tree5Class_46: std::cell::LazyCell<TerrainTypeClass> =
                 TerrainType_TERRAIN_TREE5,
                 (((1) << (TheaterType_THEATER_WINTER as i32))
                     | ((1) << (TheaterType_THEATER_TEMPERATE as i32))),
-                ((((((15) * (256)) / (24)) + ((((41) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((15) * (256)) / (24)) + ((((41) * (256)) / (24)) << (16))) as u32),
                 false,
                 true,
                 false,
@@ -597,7 +601,7 @@ pub static mut Tree6Class_47: std::cell::LazyCell<TerrainTypeClass> =
                 TerrainType_TERRAIN_TREE6,
                 (((1) << (TheaterType_THEATER_WINTER as i32))
                     | ((1) << (TheaterType_THEATER_TEMPERATE as i32))),
-                ((((((16) * (256)) / (24)) + ((((37) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((16) * (256)) / (24)) + ((((37) * (256)) / (24)) << (16))) as u32),
                 false,
                 true,
                 false,
@@ -626,7 +630,7 @@ pub static mut Tree7Class_48: std::cell::LazyCell<TerrainTypeClass> =
                 TerrainType_TERRAIN_TREE7,
                 (((1) << (TheaterType_THEATER_WINTER as i32))
                     | ((1) << (TheaterType_THEATER_TEMPERATE as i32))),
-                ((((((15) * (256)) / (24)) + ((((41) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((15) * (256)) / (24)) + ((((41) * (256)) / (24)) << (16))) as u32),
                 false,
                 true,
                 false,
@@ -656,7 +660,7 @@ pub static mut Tree8Class_49: std::cell::LazyCell<TerrainTypeClass> =
                 ((((1) << (TheaterType_THEATER_WINTER as i32))
                     | ((1) << (TheaterType_THEATER_TEMPERATE as i32)))
                     | ((1) << (TheaterType_THEATER_DESERT as i32))),
-                ((((((14) * (256)) / (24)) + ((((22) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((14) * (256)) / (24)) + ((((22) * (256)) / (24)) << (16))) as u32),
                 false,
                 true,
                 false,
@@ -684,7 +688,7 @@ pub static mut Tree9Class_50: std::cell::LazyCell<TerrainTypeClass> =
                 &raw mut __v,
                 TerrainType_TERRAIN_TREE9,
                 ((1) << (TheaterType_THEATER_DESERT as i32)),
-                ((((((11) * (256)) / (24)) + ((((22) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((11) * (256)) / (24)) + ((((22) * (256)) / (24)) << (16))) as u32),
                 false,
                 true,
                 false,
@@ -713,7 +717,7 @@ pub static mut Tree10Class_51: std::cell::LazyCell<TerrainTypeClass> =
                 TerrainType_TERRAIN_TREE10,
                 (((1) << (TheaterType_THEATER_WINTER as i32))
                     | ((1) << (TheaterType_THEATER_TEMPERATE as i32))),
-                ((((((25) * (256)) / (24)) + ((((43) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((25) * (256)) / (24)) + ((((43) * (256)) / (24)) << (16))) as u32),
                 false,
                 true,
                 false,
@@ -742,7 +746,7 @@ pub static mut Tree11Class_52: std::cell::LazyCell<TerrainTypeClass> =
                 TerrainType_TERRAIN_TREE11,
                 (((1) << (TheaterType_THEATER_WINTER as i32))
                     | ((1) << (TheaterType_THEATER_TEMPERATE as i32))),
-                ((((((23) * (256)) / (24)) + ((((44) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((23) * (256)) / (24)) + ((((44) * (256)) / (24)) << (16))) as u32),
                 false,
                 true,
                 false,
@@ -771,7 +775,7 @@ pub static mut Tree12Class_53: std::cell::LazyCell<TerrainTypeClass> =
                 TerrainType_TERRAIN_TREE12,
                 (((1) << (TheaterType_THEATER_WINTER as i32))
                     | ((1) << (TheaterType_THEATER_TEMPERATE as i32))),
-                ((((((14) * (256)) / (24)) + ((((36) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((14) * (256)) / (24)) + ((((36) * (256)) / (24)) << (16))) as u32),
                 false,
                 true,
                 false,
@@ -800,7 +804,7 @@ pub static mut Tree13Class_54: std::cell::LazyCell<TerrainTypeClass> =
                 TerrainType_TERRAIN_TREE13,
                 (((1) << (TheaterType_THEATER_WINTER as i32))
                     | ((1) << (TheaterType_THEATER_TEMPERATE as i32))),
-                ((((((19) * (256)) / (24)) + ((((40) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((19) * (256)) / (24)) + ((((40) * (256)) / (24)) << (16))) as u32),
                 false,
                 true,
                 false,
@@ -829,7 +833,7 @@ pub static mut Tree14Class_55: std::cell::LazyCell<TerrainTypeClass> =
                 TerrainType_TERRAIN_TREE14,
                 (((1) << (TheaterType_THEATER_WINTER as i32))
                     | ((1) << (TheaterType_THEATER_TEMPERATE as i32))),
-                ((((((19) * (256)) / (24)) + ((((40) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((19) * (256)) / (24)) + ((((40) * (256)) / (24)) << (16))) as u32),
                 false,
                 true,
                 false,
@@ -858,7 +862,7 @@ pub static mut Tree15Class_56: std::cell::LazyCell<TerrainTypeClass> =
                 TerrainType_TERRAIN_TREE15,
                 (((1) << (TheaterType_THEATER_WINTER as i32))
                     | ((1) << (TheaterType_THEATER_TEMPERATE as i32))),
-                ((((((19) * (256)) / (24)) + ((((40) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((19) * (256)) / (24)) + ((((40) * (256)) / (24)) << (16))) as u32),
                 false,
                 true,
                 false,
@@ -887,7 +891,7 @@ pub static mut Tree16Class_57: std::cell::LazyCell<TerrainTypeClass> =
                 TerrainType_TERRAIN_TREE16,
                 (((1) << (TheaterType_THEATER_WINTER as i32))
                     | ((1) << (TheaterType_THEATER_TEMPERATE as i32))),
-                ((((((13) * (256)) / (24)) + ((((36) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((13) * (256)) / (24)) + ((((36) * (256)) / (24)) << (16))) as u32),
                 false,
                 true,
                 false,
@@ -916,7 +920,7 @@ pub static mut Tree17Class_58: std::cell::LazyCell<TerrainTypeClass> =
                 TerrainType_TERRAIN_TREE17,
                 (((1) << (TheaterType_THEATER_WINTER as i32))
                     | ((1) << (TheaterType_THEATER_TEMPERATE as i32))),
-                ((((((18) * (256)) / (24)) + ((((44) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((18) * (256)) / (24)) + ((((44) * (256)) / (24)) << (16))) as u32),
                 false,
                 true,
                 false,
@@ -944,7 +948,7 @@ pub static mut Tree18Class_59: std::cell::LazyCell<TerrainTypeClass> =
                 &raw mut __v,
                 TerrainType_TERRAIN_TREE18,
                 ((1) << (TheaterType_THEATER_DESERT as i32)),
-                ((((((33) * (256)) / (24)) + ((((40) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((33) * (256)) / (24)) + ((((40) * (256)) / (24)) << (16))) as u32),
                 false,
                 true,
                 false,
@@ -973,7 +977,7 @@ pub static mut Split1Class_60: std::cell::LazyCell<TerrainTypeClass> =
                 TerrainType_TERRAIN_BLOSSOMTREE1,
                 (((1) << (TheaterType_THEATER_TEMPERATE as i32))
                     | ((1) << (TheaterType_THEATER_WINTER as i32))),
-                ((((((18) * (256)) / (24)) + ((((44) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((18) * (256)) / (24)) + ((((44) * (256)) / (24)) << (16))) as u32),
                 true,
                 false,
                 true,
@@ -1003,7 +1007,7 @@ pub static mut Split2Class_61: std::cell::LazyCell<TerrainTypeClass> =
                 ((((1) << (TheaterType_THEATER_TEMPERATE as i32))
                     | ((1) << (TheaterType_THEATER_WINTER as i32)))
                     | ((1) << (TheaterType_THEATER_DESERT as i32))),
-                ((((((18) * (256)) / (24)) + ((((44) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((18) * (256)) / (24)) + ((((44) * (256)) / (24)) << (16))) as u32),
                 true,
                 false,
                 true,
@@ -1032,7 +1036,7 @@ pub static mut Clump1Class_62: std::cell::LazyCell<TerrainTypeClass> =
                 TerrainType_TERRAIN_CLUMP1,
                 (((1) << (TheaterType_THEATER_WINTER as i32))
                     | ((1) << (TheaterType_THEATER_TEMPERATE as i32))),
-                ((((((28) * (256)) / (24)) + ((((41) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((28) * (256)) / (24)) + ((((41) * (256)) / (24)) << (16))) as u32),
                 false,
                 false,
                 false,
@@ -1061,7 +1065,7 @@ pub static mut Clump2Class_63: std::cell::LazyCell<TerrainTypeClass> =
                 TerrainType_TERRAIN_CLUMP2,
                 (((1) << (TheaterType_THEATER_WINTER as i32))
                     | ((1) << (TheaterType_THEATER_TEMPERATE as i32))),
-                ((((((38) * (256)) / (24)) + ((((41) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((38) * (256)) / (24)) + ((((41) * (256)) / (24)) << (16))) as u32),
                 false,
                 false,
                 false,
@@ -1090,7 +1094,7 @@ pub static mut Clump3Class_64: std::cell::LazyCell<TerrainTypeClass> =
                 TerrainType_TERRAIN_CLUMP3,
                 (((1) << (TheaterType_THEATER_WINTER as i32))
                     | ((1) << (TheaterType_THEATER_TEMPERATE as i32))),
-                ((((((33) * (256)) / (24)) + ((((35) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((33) * (256)) / (24)) + ((((35) * (256)) / (24)) << (16))) as u32),
                 false,
                 false,
                 false,
@@ -1119,7 +1123,7 @@ pub static mut Clump4Class_65: std::cell::LazyCell<TerrainTypeClass> =
                 TerrainType_TERRAIN_CLUMP4,
                 (((1) << (TheaterType_THEATER_WINTER as i32))
                     | ((1) << (TheaterType_THEATER_TEMPERATE as i32))),
-                ((((((44) * (256)) / (24)) + ((((49) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((44) * (256)) / (24)) + ((((49) * (256)) / (24)) << (16))) as u32),
                 false,
                 false,
                 false,
@@ -1148,7 +1152,7 @@ pub static mut Clump5Class_66: std::cell::LazyCell<TerrainTypeClass> =
                 TerrainType_TERRAIN_CLUMP5,
                 (((1) << (TheaterType_THEATER_WINTER as i32))
                     | ((1) << (TheaterType_THEATER_TEMPERATE as i32))),
-                ((((((49) * (256)) / (24)) + ((((58) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((49) * (256)) / (24)) + ((((58) * (256)) / (24)) << (16))) as u32),
                 false,
                 false,
                 false,
@@ -1176,7 +1180,7 @@ pub static mut Rock1Class_67: std::cell::LazyCell<TerrainTypeClass> =
                 &raw mut __v,
                 TerrainType_TERRAIN_ROCK1,
                 ((1) << (TheaterType_THEATER_DESERT as i32)),
-                ((((((33) * (256)) / (24)) + ((((41) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((33) * (256)) / (24)) + ((((41) * (256)) / (24)) << (16))) as u32),
                 false,
                 false,
                 false,
@@ -1204,7 +1208,7 @@ pub static mut Rock2Class_68: std::cell::LazyCell<TerrainTypeClass> =
                 &raw mut __v,
                 TerrainType_TERRAIN_ROCK2,
                 ((1) << (TheaterType_THEATER_DESERT as i32)),
-                ((((((24) * (256)) / (24)) + ((((23) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((24) * (256)) / (24)) + ((((23) * (256)) / (24)) << (16))) as u32),
                 false,
                 false,
                 false,
@@ -1232,7 +1236,7 @@ pub static mut Rock3Class_69: std::cell::LazyCell<TerrainTypeClass> =
                 &raw mut __v,
                 TerrainType_TERRAIN_ROCK3,
                 ((1) << (TheaterType_THEATER_DESERT as i32)),
-                ((((((20) * (256)) / (24)) + ((((39) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((20) * (256)) / (24)) + ((((39) * (256)) / (24)) << (16))) as u32),
                 false,
                 false,
                 false,
@@ -1260,7 +1264,7 @@ pub static mut Rock4Class_70: std::cell::LazyCell<TerrainTypeClass> =
                 &raw mut __v,
                 TerrainType_TERRAIN_ROCK4,
                 ((1) << (TheaterType_THEATER_DESERT as i32)),
-                ((((((12) * (256)) / (24)) + ((((20) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((12) * (256)) / (24)) + ((((20) * (256)) / (24)) << (16))) as u32),
                 false,
                 false,
                 false,
@@ -1288,7 +1292,7 @@ pub static mut Rock5Class_71: std::cell::LazyCell<TerrainTypeClass> =
                 &raw mut __v,
                 TerrainType_TERRAIN_ROCK5,
                 ((1) << (TheaterType_THEATER_DESERT as i32)),
-                ((((((17) * (256)) / (24)) + ((((19) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((17) * (256)) / (24)) + ((((19) * (256)) / (24)) << (16))) as u32),
                 false,
                 false,
                 false,
@@ -1316,7 +1320,7 @@ pub static mut Rock6Class_72: std::cell::LazyCell<TerrainTypeClass> =
                 &raw mut __v,
                 TerrainType_TERRAIN_ROCK6,
                 ((1) << (TheaterType_THEATER_DESERT as i32)),
-                ((((((28) * (256)) / (24)) + ((((40) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((28) * (256)) / (24)) + ((((40) * (256)) / (24)) << (16))) as u32),
                 false,
                 false,
                 false,
@@ -1344,7 +1348,7 @@ pub static mut Rock7Class_73: std::cell::LazyCell<TerrainTypeClass> =
                 &raw mut __v,
                 TerrainType_TERRAIN_ROCK7,
                 ((1) << (TheaterType_THEATER_DESERT as i32)),
-                ((((((57) * (256)) / (24)) + ((((22) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((57) * (256)) / (24)) + ((((22) * (256)) / (24)) << (16))) as u32),
                 false,
                 false,
                 false,
@@ -1580,6 +1584,10 @@ impl TerrainTypeClass {
 }
 static mut _simple_77: std::cell::LazyCell<[i16; 1]> =
     std::cell::LazyCell::new(|| unsafe { [32767_i16] });
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 impl TerrainClass {
     pub unsafe fn construct(this: *mut Self, mut type_: TerrainType, mut cell: i16) {
         (&raw mut (*this).Type).write(type_);

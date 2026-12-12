@@ -32,17 +32,6 @@ def main():
     text = Path(src).read_text()
     for n in ["pub struct ObjectClass", "Main_Game_145", "KN_To_Facing_183", "Session_75", "CurrentObject_67"]:
         if n not in text: fail(f"missing marker {n}")
-    obj_fields = [ln for _, ln in field_lines(struct_body(text, "ObjectClass"))]
-    for derived in ["TechnoClass", "FootClass", "BuildingClass", "UnitClass", "VesselClass", "InfantryClass", "AircraftClass"]:
-        marker = f"pub struct {derived} {{"
-        at = text.index(marker) + len(marker)
-        # skip if fields already present (empty structs have no newline body)
-        text = text[:at] + "\n    " + ",\n    ".join(obj_fields) + ",\n" + text[at:]
-    tech_fields = [ln for _, ln in field_lines(struct_body(text, "TechnoTypeClass"))]
-    for derived in ["UnitTypeClass", "VesselTypeClass", "BuildingTypeClass", "InfantryTypeClass", "AircraftTypeClass"]:
-        marker = f"pub struct {derived} {{"
-        at = text.index(marker) + len(marker)
-        text = text[:at] + "\n    " + ",\n    ".join(tech_fields) + ",\n" + text[at:]
     # derived -> ObjectClass casts cpp2rust dropped
     text, n1 = re.subn(r"(ObjectClass::\w+\()&raw mut \(\*(\w+)\)([,)])", r"\1&raw mut (*\2) as *mut ObjectClass\3", text)
     text, n2 = re.subn(r"(ObjectClass::\w+\()&raw const \(\*(\w+)\)([,)])", r"\1&raw const (*\2) as *const ObjectClass\3", text)
@@ -62,6 +51,17 @@ def main():
                        r"cnc_conquer_crt_str(((*std::cell::LazyCell::force_mut(&mut *&raw mut Theaters_136))[(theater) as usize].Root))", text)
     text, n7 = re.subn(r"\((unsafe \{\s*IPXManagerClass::Connection_Name\(.*?\)\s*\})\)\s*\.into\(\)",
                        r"cnc_conquer_crt_str(\1)", text, flags=re.S)
+    # Frame_123/TickCount_124 are u64 globals; Session TrapFrame/ProcessTimer/ProcessTicks are u32 (pinned long).
+    for old, new in [
+        (">= ((*std::cell::LazyCell::force_mut(&mut *&raw mut Session_75)).TrapFrame))",
+         ">= (((*std::cell::LazyCell::force_mut(&mut *&raw mut Session_75)).TrapFrame) as u64))"),
+        ("(*std::cell::LazyCell::force_mut(&mut *&raw mut TickCount_124));",
+         "((*std::cell::LazyCell::force_mut(&mut *&raw mut TickCount_124)) as u32);"),
+        ("((*std::cell::LazyCell::force_mut(&mut *&raw mut TickCount_124)).wrapping_sub(",
+         "(((*std::cell::LazyCell::force_mut(&mut *&raw mut TickCount_124)) as u32).wrapping_sub("),
+    ]:
+        if text.count(old) != 1: fail(f"conquer Frame/TickCount cast site count {text.count(old)} for {old[:50]}")
+        text = text.replace(old, new)
     text = text.rstrip() + APPEND
     if text.count("{") != text.count("}"): fail("braces unbalanced")
     Path(dst).write_text(text)
@@ -376,7 +376,7 @@ pub unsafe fn cnc_strcat(dst: *mut c_char, src: *const c_char) -> *mut c_char {
     dst
 }
 pub unsafe fn Get_Shape_Header_Data_214(ptr: *mut c_void) -> *mut c_void { ptr }
-pub unsafe fn As_Object_240(target: i64) -> *mut ObjectClass {
+pub unsafe fn As_Object_240(target: i32) -> *mut ObjectClass {
     let cur = std::cell::LazyCell::force_mut(&mut *&raw mut CurrentObject_67);
     for i in 0..(*cur).N {
         let o = (*cur).P[i as usize];
@@ -427,15 +427,15 @@ pub unsafe fn GlyphX_Debug_Print_203(_txt: *const c_char) { CNC_Rec_GlyphDebug_P
 pub unsafe fn Get_Build_Frame_Width_210(_shapefile: *const c_void) -> i32 { 0 }
 pub unsafe fn Get_Build_Frame_Height_211(_shapefile: *const c_void) -> i32 { 0 }
 pub unsafe fn Get_Build_Frame_Count_212(_shapefile: *const c_void) -> i32 { 0 }
-pub unsafe fn Build_Frame_213(_shapefile: *const c_void, _shapenum: i32, _buffer: *mut c_void) -> u64 { 0 }
-pub unsafe fn DLL_Draw_Intercept_216(_shape_number: i32, _x: i32, _y: i32, _width: i32, _height: i32, _flags: i32, _object: *const ObjectClass, _rotation: DirType, _scale: i64, _shape_file_name: *const c_char, _override_owner: c_char) { CNC_Rec_DLLDraw_Plain += 1; }
+pub unsafe fn Build_Frame_213(_shapefile: *const c_void, _shapenum: i32, _buffer: *mut c_void) -> u32 { 0 }
+pub unsafe fn DLL_Draw_Intercept_216(_shape_number: i32, _x: i32, _y: i32, _width: i32, _height: i32, _flags: i32, _object: *const ObjectClass, _rotation: DirType, _scale: i32, _shape_file_name: *const c_char, _override_owner: c_char) { CNC_Rec_DLLDraw_Plain += 1; }
 pub unsafe fn DLL_Draw_Pip_Intercept_220(_object: *const ObjectClass, _pip: i32) { CNC_Rec_DLLDraw_Plain += 1; }
 pub unsafe fn Buffer_Frame_To_Page_222(_x: i32, _y: i32, _width: i32, _height: i32, _buffer: *mut u8, _window: *mut GraphicViewPortClass, _flags: i32, _fadingdata: *const c_void, _ghostdata: *const c_void, _scale: i32, _predoffset: i32) {}
 pub unsafe fn Buffer_Frame_To_Page_223(_x: i32, _y: i32, _width: i32, _height: i32, _buffer: *mut u8, _window: *mut GraphicViewPortClass, _flags: i32, _fadingdata: *const c_void, _scale: i32, _predoffset: i32) {}
 pub unsafe fn Buffer_Frame_To_Page_224(_x: i32, _y: i32, _width: i32, _height: i32, _buffer: *mut u8, _window: *mut GraphicViewPortClass, _flags: i32, _predoffset: i32) {}
 pub unsafe fn Buffer_Frame_To_Page_225(_x: i32, _y: i32, _width: i32, _height: i32, _buffer: *mut u8, _window: *mut GraphicViewPortClass, _flags: i32, _ghostdata: *const c_void, _predoffset: i32) {}
-pub unsafe fn GetVolumeInformation_233(_root: *const c_char, _volume_name: *mut c_char, _size: u64, _serial: *mut u64, _max_len: *mut u64, _flags: *mut u64, _fs_name: *mut c_char, _fs_size: u64) -> i32 { 0 }
-pub unsafe fn CreateFile_234(_name: *const c_char, _access: u64, _share: u64, _sec: *mut c_void, _disp: u64, _attr: u64, _tmpl: *mut c_void) -> *mut c_void { (-1_isize) as *mut c_void }
+pub unsafe fn GetVolumeInformation_233(_root: *const c_char, _volume_name: *mut c_char, _size: u32, _serial: *mut u32, _max_len: *mut u32, _flags: *mut u32, _fs_name: *mut c_char, _fs_size: u32) -> i32 { 0 }
+pub unsafe fn CreateFile_234(_name: *const c_char, _access: u32, _share: u32, _sec: *mut c_void, _disp: u32, _attr: u32, _tmpl: *mut c_void) -> *mut c_void { (-1_isize) as *mut c_void }
 pub unsafe fn CloseHandle_235(_h: *mut c_void) -> i32 { 1 }
 pub unsafe fn GetLastError_236() -> u64 { 0 }
 '''

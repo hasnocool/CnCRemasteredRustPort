@@ -47,6 +47,7 @@ Usage: prepare_mixfile.py <extraction-dir>
 Idempotent: every pass below detects its own output, so running it twice over a
 prepared extraction is a no-op.
 """
+import json
 import re
 import subprocess
 import sys
@@ -111,6 +112,23 @@ def pin_file_header(htext: str) -> str:
     if pinned in htext or anchor + "\n#pragma pack(pop)" in htext:
         return htext
     return htext.replace(anchor, pinned, 1)
+
+
+HOIST_ONLY_PAIRS = [
+    ("MixFileClass", "GenericNode"),
+]
+
+def write_hierarchy(root: Path) -> None:
+    """Write hierarchy.json explicitly: scan_hierarchy cannot express this
+    pair. MixFileClass derives from Node<MixFileClass> (listnode.h), whose
+    generated struct Node_MixFileClass_ is empty; the fields to hoist are
+    GenericNode's NextNode/PrevNode, so the pair names GenericNode directly.
+    """
+    manifest = {"pairs": [
+        {"derived": d, "base": b, "kind": "hoist_only"}
+        for d, b in HOIST_ONLY_PAIRS]}
+    (root / "hierarchy.json").write_text(
+        json.dumps(manifest, indent=2) + "\n")
 
 
 def main() -> int:
@@ -455,6 +473,7 @@ def main() -> int:
         if marker not in text:
             raise SystemExit(f"prepare_mixfile: {name} is missing {marker!r}")
 
+    write_hierarchy(directory)
     print("prepare_mixfile: dropped function.h/DOS headers, supplied the stubs, "
           "masked the flags, pinned `long`, the digit, blowfish, SHA, CRC and "
           "random widths")

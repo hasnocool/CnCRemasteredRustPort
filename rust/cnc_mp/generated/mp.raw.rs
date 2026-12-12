@@ -6,6 +6,18 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 #[repr(C)]
 #[derive(FnPtrArg, ZeroInitializationUnsafe, MoveAssignableUnsafe)]
 pub struct Straw {
@@ -29,28 +41,28 @@ pub unsafe fn XMP_Digits_To_Bits_1(mut digits: i32) -> i32 {
 pub unsafe fn XMP_Bits_To_Digits_2(mut bits: i32) -> i32 {
     return (((bits) + ((32) - (1))) / (32));
 }
-pub unsafe fn XMP_Bits_To_Mask_3(mut bits: i32) -> u64 {
+pub unsafe fn XMP_Bits_To_Mask_3(mut bits: i32) -> u32 {
     if !(bits != 0) {
-        return ((0) as u64);
+        return ((0) as u32);
     }
-    return (((1) << (((bits) - (1)) % (32))) as u64);
+    return (((1) << (((bits) - (1)) % (32))) as u32);
 }
-pub unsafe fn XMP_Is_Negative_4(mut r: *const u64, mut precision: i32) -> bool {
-    return (((*(r.offset(((precision) - (1)) as isize))) as i64) < (0_i64));
+pub unsafe fn XMP_Is_Negative_4(mut r: *const u32, mut precision: i32) -> bool {
+    return (((*(r.offset(((precision) - (1)) as isize))) as i32) < (0));
 }
-pub unsafe fn XMP_Test_Eq_Int_5(mut r: *const u64, mut i: i32, mut p: i32) -> bool {
-    return (((*r) == (i as u64)) && ((unsafe { XMP_Significance_6(r, p) }) <= (1)));
+pub unsafe fn XMP_Test_Eq_Int_5(mut r: *const u32, mut i: i32, mut p: i32) -> bool {
+    return (((*r) == (i as u32)) && ((unsafe { XMP_Significance_6(r, p) }) <= (1)));
 }
-pub unsafe fn XMP_Set_Bit_7(mut r: *mut u64, mut bit: u32) {
-    (*r.offset(((bit) >> (5)) as isize)) |= ((1_u64) << ((bit) & (((32) - (1)) as u32)));
+pub unsafe fn XMP_Set_Bit_7(mut r: *mut u32, mut bit: u32) {
+    (*r.offset(((bit) >> (5)) as isize)) |= ((1_u32) << ((bit) & (((32) - (1)) as u32)));
 }
-pub unsafe fn XMP_Test_Bit_8(mut r: *const u64, mut bit: u32) -> bool {
-    return (((*r.offset(((bit) >> (5)) as isize)) & ((1_u64) << ((bit) & (((32) - (1)) as u32))))
+pub unsafe fn XMP_Test_Bit_8(mut r: *const u32, mut bit: u32) -> bool {
+    return (((*r.offset(((bit) >> (5)) as isize)) & ((1_u32) << ((bit) & (((32) - (1)) as u32))))
         != 0);
 }
-pub unsafe fn _Byte_Precision_9(mut value: u64) -> i32 {
+pub unsafe fn _Byte_Precision_9(mut value: u32) -> i32 {
     let mut byte_count: i32 = 0_i32;
-    byte_count = (::std::mem::size_of::<u64>() as i32);
+    byte_count = (::std::mem::size_of::<u32>() as i32);
     'loop_: while (byte_count != 0) {
         'for_body: {
             if (((value) >> (((byte_count) - (1)) * (8))) != 0) {
@@ -61,10 +73,10 @@ pub unsafe fn _Byte_Precision_9(mut value: u64) -> i32 {
     }
     return (byte_count);
 }
-pub unsafe fn XMP_DER_Length_Encode_10(mut length: u64, mut output: *mut u8) -> i32 {
+pub unsafe fn XMP_DER_Length_Encode_10(mut length: u32, mut output: *mut u8) -> i32 {
     assert!(!((output).is_null()));
     let mut header_length: i32 = 0;
-    if ((length) <= (127_u64)) {
+    if ((length) <= (127_u32)) {
         (*output.offset((header_length.postfix_inc()) as isize)) = (length as u8);
     } else {
         (*output.offset((header_length.postfix_inc()) as isize)) =
@@ -83,20 +95,20 @@ pub unsafe fn XMP_DER_Length_Encode_10(mut length: u64, mut output: *mut u8) -> 
     return (header_length);
 }
 pub unsafe fn XMP_DER_Encode_11(
-    mut from: *const u64,
+    mut from: *const u32,
     mut output: *mut u8,
     mut precision: i32,
 ) -> i32 {
     assert!(!((from).is_null()));
     assert!(!((output).is_null()));
     assert!(((precision) > (0)));
-    let mut buffer: [u8; 513] = [0_u8; 513];
+    let mut buffer: [u8; 257] = [0_u8; 257];
     let mut header_count: i32 = 0;
     let mut number_count: u32 = (unsafe { XMP_Encode_12(buffer.as_mut_ptr(), from, precision) });
     (*output.offset((header_count.postfix_inc()) as isize)) = 2_u8;
     header_count += (unsafe {
         XMP_DER_Length_Encode_10(
-            (number_count as u64),
+            number_count,
             (&mut (*output.offset((header_count) as isize)) as *mut u8),
         )
     });
@@ -113,7 +125,7 @@ pub unsafe fn XMP_DER_Encode_11(
     };
     return (((header_count as u32).wrapping_add(number_count)) as i32);
 }
-pub unsafe fn XMP_DER_Decode_13(mut result: *mut u64, mut input: *const u8, mut precision: i32) {
+pub unsafe fn XMP_DER_Decode_13(mut result: *mut u32, mut input: *const u8, mut precision: i32) {
     assert!(!((result).is_null()));
     assert!(!((input).is_null()));
     assert!(((precision) > (0)));
@@ -132,7 +144,7 @@ pub unsafe fn XMP_DER_Decode_13(mut result: *mut u64, mut input: *const u8, mut 
             }
         }
         if ((byte_count as usize)
-            <= ((precision as usize).wrapping_mul((::std::mem::size_of::<u64>() as usize))))
+            <= ((precision as usize).wrapping_mul((::std::mem::size_of::<u32>() as usize))))
         {
             (unsafe { XMP_Signed_Decode_14(result, input, (byte_count as i32), precision) });
         }
@@ -141,7 +153,7 @@ pub unsafe fn XMP_DER_Decode_13(mut result: *mut u64, mut input: *const u8, mut 
 pub unsafe fn XMP_Encode_15(
     mut to: *mut u8,
     mut tobytes: u32,
-    mut from: *const u64,
+    mut from: *const u32,
     mut precision: i32,
 ) -> u32 {
     assert!(!((to).is_null()));
@@ -149,7 +161,7 @@ pub unsafe fn XMP_Encode_15(
     assert!(((tobytes) > (0_u32)));
     assert!(((precision) > (0)));
     let mut frombytes: u32 =
-        (((precision as usize).wrapping_mul((::std::mem::size_of::<u64>() as usize))) as u32);
+        (((precision as usize).wrapping_mul((::std::mem::size_of::<u32>() as usize))) as u32);
     let mut filler: u8 = ((if (unsafe { XMP_Is_Negative_4(from, precision) }) {
         255
     } else {
@@ -185,7 +197,7 @@ pub unsafe fn XMP_Encode_15(
     }
     return (tobytes);
 }
-pub unsafe fn XMP_Encode_12(mut to: *mut u8, mut from: *const u64, mut precision: i32) -> u32 {
+pub unsafe fn XMP_Encode_12(mut to: *mut u8, mut from: *const u32, mut precision: i32) -> u32 {
     assert!(!((to).is_null()));
     assert!(!((from).is_null()));
     assert!(((precision) > (0)));
@@ -215,7 +227,7 @@ pub unsafe fn XMP_Encode_12(mut to: *mut u8, mut from: *const u64, mut precision
     return (index);
 }
 pub unsafe fn XMP_Signed_Decode_14(
-    mut result: *mut u64,
+    mut result: *mut u32,
     mut from: *const u8,
     mut frombytes: i32,
     mut precision: i32,
@@ -230,10 +242,10 @@ pub unsafe fn XMP_Signed_Decode_14(
         0
     }) as u8);
     let mut fillcount: i32 = ((((precision as usize)
-        .wrapping_mul((::std::mem::size_of::<u64>() as usize)))
+        .wrapping_mul((::std::mem::size_of::<u32>() as usize)))
     .wrapping_sub((frombytes as usize))) as i32);
     let mut dest: *mut u8 =
-        ((&mut (*result.offset((precision) as isize)) as *mut u64) as *mut u64 as *mut u8);
+        ((&mut (*result.offset((precision) as isize)) as *mut u32) as *mut u32 as *mut u8);
     let mut index: i32 = 0_i32;
     index = 0;
     'loop_: while ((index) < (fillcount)) {
@@ -251,7 +263,7 @@ pub unsafe fn XMP_Signed_Decode_14(
     }
 }
 pub unsafe fn XMP_Unsigned_Decode_16(
-    mut result: *mut u64,
+    mut result: *mut u32,
     mut from: *const u8,
     mut frombytes: i32,
     mut precision: i32,
@@ -261,10 +273,10 @@ pub unsafe fn XMP_Unsigned_Decode_16(
     assert!(((frombytes) > (0)));
     assert!(((precision) > (0)));
     let mut fillcount: i32 = ((((precision as usize)
-        .wrapping_mul((::std::mem::size_of::<u64>() as usize)))
+        .wrapping_mul((::std::mem::size_of::<u32>() as usize)))
     .wrapping_sub((frombytes as usize))) as i32);
     let mut dest: *mut u8 =
-        ((&mut (*result.offset((precision) as isize)) as *mut u64) as *mut u64 as *mut u8);
+        ((&mut (*result.offset((precision) as isize)) as *mut u32) as *mut u32 as *mut u8);
     let mut index: i32 = 0_i32;
     index = 0;
     'loop_: while ((index) < (fillcount)) {
@@ -281,7 +293,7 @@ pub unsafe fn XMP_Unsigned_Decode_16(
         index.postfix_inc();
     }
 }
-pub unsafe fn XMP_Significance_6(mut number: *const u64, mut precision: i32) -> i32 {
+pub unsafe fn XMP_Significance_6(mut number: *const u32, mut precision: i32) -> i32 {
     assert!(!((number).is_null()));
     assert!(((precision) > (0)));
     number = (number).wrapping_add(precision as usize);
@@ -294,46 +306,46 @@ pub unsafe fn XMP_Significance_6(mut number: *const u64, mut precision: i32) -> 
     }
     return (precision);
 }
-pub unsafe fn XMP_Inc_17(mut number: *mut u64, mut precision: i32) {
+pub unsafe fn XMP_Inc_17(mut number: *mut u32, mut precision: i32) {
     assert!(!((number).is_null()));
     assert!(((precision) > (0)));
     let mut __do_while = true;
     'loop_: while __do_while || ((*precision.prefix_dec()) != 0) {
         __do_while = false;
-        (*number) = (*number).wrapping_add(1_u64);
+        (*number) = (*number).wrapping_add(1_u32);
         if ((*number) != 0) {
             break;
         }
         number.postfix_inc();
     }
 }
-pub unsafe fn XMP_Dec_18(mut number: *mut u64, mut precision: i32) {
+pub unsafe fn XMP_Dec_18(mut number: *mut u32, mut precision: i32) {
     assert!(!((number).is_null()));
     assert!(((precision) > (0)));
     let mut __do_while = true;
     'loop_: while __do_while || ((*precision.prefix_dec()) != 0) {
         __do_while = false;
-        (*number) = (*number).wrapping_sub(1_u64);
-        if ((*number) != (!0_u64)) {
+        (*number) = (*number).wrapping_sub(1_u32);
+        if ((*number) != (!0_u32)) {
             break;
         }
         number.postfix_inc();
     }
 }
-pub unsafe fn XMP_Neg_19(mut number: *mut u64, mut precision: i32) {
+pub unsafe fn XMP_Neg_19(mut number: *mut u32, mut precision: i32) {
     assert!(!((number).is_null()));
     assert!(((precision) > (0)));
     (unsafe { XMP_Not_20(number, precision) });
     (unsafe { XMP_Inc_17(number, precision) });
 }
-pub unsafe fn XMP_Abs_21(mut number: *mut u64, mut precision: i32) {
+pub unsafe fn XMP_Abs_21(mut number: *mut u32, mut precision: i32) {
     assert!(!((number).is_null()));
     assert!(((precision) > (0)));
     if (unsafe { XMP_Is_Negative_4((number).cast_const(), precision) }) {
         (unsafe { XMP_Neg_19(number, precision) });
     }
 }
-pub unsafe fn XMP_Shift_Right_Bits_22(mut number: *mut u64, mut bits: i32, mut precision: i32) {
+pub unsafe fn XMP_Shift_Right_Bits_22(mut number: *mut u32, mut bits: i32, mut precision: i32) {
     assert!(!((number).is_null()));
     assert!(((bits) >= (0)));
     assert!(((precision) > (0)));
@@ -342,10 +354,10 @@ pub unsafe fn XMP_Shift_Right_Bits_22(mut number: *mut u64, mut bits: i32, mut p
     }
     if ((bits) == (32)) {
         number = (number).wrapping_add(precision as usize);
-        let mut carry: u64 = 0_u64;
+        let mut carry: u32 = 0_u32;
         'loop_: while (precision.postfix_dec() != 0) {
             number.postfix_dec();
-            let mut temp: u64 = (*number);
+            let mut temp: u32 = (*number);
             (*number) = carry;
             carry = temp;
         }
@@ -353,12 +365,12 @@ pub unsafe fn XMP_Shift_Right_Bits_22(mut number: *mut u64, mut bits: i32, mut p
     }
     if ((bits) < (32)) {
         number = (number).wrapping_add(precision as usize);
-        let mut carry: u64 = 0_u64;
-        let mut bitmask: u64 = ((((1_i64) << (bits)) - (1_i64)) as u64);
+        let mut carry: u32 = 0_u32;
+        let mut bitmask: u32 = ((((1_i64) << (bits)) - (1_i64)) as u32);
         let mut unbits: i32 = ((32) - (bits));
         'loop_: while (precision.postfix_dec() != 0) {
             number.postfix_dec();
-            let mut temp: u64 = ((*number) & (bitmask));
+            let mut temp: u32 = ((*number) & (bitmask));
             (*number) >>= bits;
             (*number) |= ((carry) << (unbits));
             carry = temp;
@@ -391,12 +403,12 @@ pub unsafe fn XMP_Shift_Right_Bits_22(mut number: *mut u64, mut bits: i32, mut p
         }))
     {
         'for_body: {
-            (*number.postfix_inc()) = 0_u64;
+            (*number.postfix_inc()) = 0_u32;
         }
         index.postfix_inc();
     }
 }
-pub unsafe fn XMP_Shift_Left_Bits_23(mut number: *mut u64, mut bits: i32, mut precision: i32) {
+pub unsafe fn XMP_Shift_Left_Bits_23(mut number: *mut u32, mut bits: i32, mut precision: i32) {
     assert!(!((number).is_null()));
     assert!(((bits) >= (0)));
     assert!(((precision) > (0)));
@@ -404,9 +416,9 @@ pub unsafe fn XMP_Shift_Left_Bits_23(mut number: *mut u64, mut bits: i32, mut pr
         return;
     }
     if ((bits) == (32)) {
-        let mut carry: u64 = 0_u64;
+        let mut carry: u32 = 0_u32;
         'loop_: while (precision.postfix_dec() != 0) {
-            let mut temp: u64 = (*number);
+            let mut temp: u32 = (*number);
             (*number) = carry;
             carry = temp;
             number.postfix_inc();
@@ -414,11 +426,11 @@ pub unsafe fn XMP_Shift_Left_Bits_23(mut number: *mut u64, mut bits: i32, mut pr
         return;
     }
     if ((bits) < (32)) {
-        let mut carry: u64 = 0_u64;
-        let mut bitmask: u64 = !((-1_i32 as u64) >> (bits));
+        let mut carry: u32 = 0_u32;
+        let mut bitmask: u32 = !((-1_i32 as u32) >> (bits));
         let mut unbits: i32 = ((32) - (bits));
         'loop_: while (precision.postfix_dec() != 0) {
-            let mut temp: u64 = ((*number) & (bitmask));
+            let mut temp: u32 = ((*number) & (bitmask));
             (*number) = (((*number) << (bits)) | ((carry) >> (unbits)));
             carry = temp;
             number.postfix_inc();
@@ -452,30 +464,30 @@ pub unsafe fn XMP_Shift_Left_Bits_23(mut number: *mut u64, mut bits: i32, mut pr
         }))
     {
         'for_body: {
-            (*number.postfix_dec()) = 0_u64;
+            (*number.postfix_dec()) = 0_u32;
         }
         index.postfix_inc();
     }
 }
 pub unsafe fn XMP_Rotate_Left_24(
-    mut number: *mut u64,
+    mut number: *mut u32,
     mut carry: bool,
     mut precision: i32,
 ) -> bool {
     assert!(!((number).is_null()));
     assert!(((precision) > (0)));
     'loop_: while (precision.postfix_dec() != 0) {
-        let mut temp: bool = (((*number) & (2147483648_u64)) != (0_u64));
+        let mut temp: bool = ((((*number) as i64) & (2147483648_i64)) != (0_i64));
         (*number) = ((*number) << (1));
         if carry {
-            (*number) = (*number).wrapping_add(1_u64);
+            (*number) = (*number).wrapping_add(1_u32);
         }
         carry = temp;
         number.postfix_inc();
     }
     return carry;
 }
-pub unsafe fn XMP_Not_20(mut number: *mut u64, mut precision: i32) {
+pub unsafe fn XMP_Not_20(mut number: *mut u32, mut precision: i32) {
     assert!(!((number).is_null()));
     assert!(((precision) > (0)));
     {
@@ -489,13 +501,13 @@ pub unsafe fn XMP_Not_20(mut number: *mut u64, mut precision: i32) {
         }
     }
 }
-pub unsafe fn XMP_Init_25(mut number: *mut u64, mut value: u64, mut precision: i32) {
+pub unsafe fn XMP_Init_25(mut number: *mut u32, mut value: u32, mut precision: i32) {
     assert!(!((number).is_null()));
     assert!(((precision) > (0)));
     {
         let mut __tmp_3 = { (number as *mut ::libc::c_void) };
         let byte_0 = __tmp_3 as *mut u8;
-        for offset in 0..(precision as usize).wrapping_mul((::std::mem::size_of::<u64>() as usize))
+        for offset in 0..(precision as usize).wrapping_mul((::std::mem::size_of::<u32>() as usize))
         {
             *byte_0.offset(offset as isize) = (('\0' as libc::c_char) as i32) as u8;
         }
@@ -503,7 +515,7 @@ pub unsafe fn XMP_Init_25(mut number: *mut u64, mut value: u64, mut precision: i
     };
     (*number) = value;
 }
-pub unsafe fn XMP_Count_Bits_26(mut number: *const u64, mut precision: i32) -> u32 {
+pub unsafe fn XMP_Count_Bits_26(mut number: *const u32, mut precision: i32) -> u32 {
     assert!(!((number).is_null()));
     assert!(((precision) > (0)));
     let mut sub_precision: i32 = (unsafe { XMP_Significance_6(number, precision) });
@@ -512,20 +524,20 @@ pub unsafe fn XMP_Count_Bits_26(mut number: *const u64, mut precision: i32) -> u
     }
     let mut total_bit_count: i32 = (unsafe { XMP_Digits_To_Bits_1(sub_precision) });
     number = (number).wrapping_add(((sub_precision) - (1)) as usize);
-    let mut high_bit_mask: u64 = 2147483648_u64;
+    let mut high_bit_mask: u32 = 2147483648_u32;
     'loop_: while !(((*number) & (high_bit_mask)) != 0) {
         high_bit_mask >>= 1;
         total_bit_count.postfix_dec();
     }
     return ((total_bit_count) as u32);
 }
-pub unsafe fn XMP_Count_Bytes_27(mut number: *const u64, mut precision: i32) -> i32 {
+pub unsafe fn XMP_Count_Bytes_27(mut number: *const u32, mut precision: i32) -> i32 {
     let mut ptr: *mut u8 = (number as *mut u8);
     let mut count: i32 = 0;
     {
         let mut index: u32 = 0_u32;
         'loop_: while ((index as usize)
-            < ((precision as usize).wrapping_mul((::std::mem::size_of::<u64>() as usize))))
+            < ((precision as usize).wrapping_mul((::std::mem::size_of::<u32>() as usize))))
         {
             'for_body: {
                 if !((*ptr) != 0) {
@@ -539,12 +551,12 @@ pub unsafe fn XMP_Count_Bytes_27(mut number: *const u64, mut precision: i32) -> 
     }
     return (count);
 }
-pub unsafe fn XMP_Move_28(mut dest: *mut u64, mut source: *const u64, mut precision: i32) {
+pub unsafe fn XMP_Move_28(mut dest: *mut u32, mut source: *const u32, mut precision: i32) {
     {
         let mut __tmp_4 = { (dest as *mut ::libc::c_void) };
         let mut __tmp_5 = { (source as *const ::libc::c_void) };
         let mut __tmp_6 =
-            { (precision as usize).wrapping_mul((::std::mem::size_of::<u64>() as usize)) };
+            { (precision as usize).wrapping_mul((::std::mem::size_of::<u32>() as usize)) };
         if __tmp_6 != 0 {
             ::std::ptr::copy_nonoverlapping(__tmp_5, __tmp_4, __tmp_6)
         }
@@ -552,8 +564,8 @@ pub unsafe fn XMP_Move_28(mut dest: *mut u64, mut source: *const u64, mut precis
     };
 }
 pub unsafe fn XMP_Compare_29(
-    mut left_number: *const u64,
-    mut right_number: *const u64,
+    mut left_number: *const u32,
+    mut right_number: *const u32,
     mut precision: i32,
 ) -> i32 {
     left_number = (left_number).wrapping_add(((precision) - (1)) as usize);
@@ -573,16 +585,16 @@ pub unsafe fn XMP_Compare_29(
     return 0;
 }
 pub unsafe fn XMP_Add_30(
-    mut result: *mut u64,
-    mut left_number: *const u64,
-    mut right_number: *const u64,
+    mut result: *mut u32,
+    mut left_number: *const u32,
+    mut right_number: *const u32,
     mut carry: bool,
     mut precision: i32,
 ) -> bool {
     'loop_: while (precision.postfix_dec() != 0) {
-        let mut term: u64 = (*left_number).wrapping_add((*right_number));
-        let mut final_: u64 = (term).wrapping_add((carry as u64));
-        carry = (((term) < (*left_number)) || ((carry) && ((final_) == (0_u64))));
+        let mut term: u32 = (*left_number).wrapping_add((*right_number));
+        let mut final_: u32 = (term).wrapping_add((carry as u32));
+        carry = (((term) < (*left_number)) || ((carry) && ((final_) == (0_u32))));
         right_number.postfix_inc();
         left_number.postfix_inc();
         (*result.postfix_inc()) = final_;
@@ -590,26 +602,26 @@ pub unsafe fn XMP_Add_30(
     return (carry);
 }
 pub unsafe fn XMP_Add_Int_31(
-    mut result: *mut u64,
-    mut left_number: *const u64,
-    mut right_number: u64,
+    mut result: *mut u32,
+    mut left_number: *const u32,
+    mut right_number: u32,
     mut carry: bool,
     mut precision: i32,
 ) -> bool {
     'loop_: while (precision.postfix_dec() != 0) {
-        let mut term: u64 = (*left_number).wrapping_add(right_number);
-        let mut final_: u64 = (term).wrapping_add((carry as u64));
-        carry = (((term) < (*left_number)) || ((carry) && ((final_) == (0_u64))));
-        right_number = 0_u64;
+        let mut term: u32 = (*left_number).wrapping_add(right_number);
+        let mut final_: u32 = (term).wrapping_add((carry as u32));
+        carry = (((term) < (*left_number)) || ((carry) && ((final_) == (0_u32))));
+        right_number = 0_u32;
         left_number.postfix_inc();
         (*result.postfix_inc()) = final_;
     }
     return (carry);
 }
 pub unsafe fn XMP_Sub_32(
-    mut result: *mut u64,
-    mut left_number: *const u64,
-    mut right_number: *const u64,
+    mut result: *mut u32,
+    mut left_number: *const u32,
+    mut right_number: *const u32,
     mut borrow: bool,
     mut precision: i32,
 ) -> bool {
@@ -618,18 +630,18 @@ pub unsafe fn XMP_Sub_32(
     let mut result_ptr: *mut u16 = (result as *mut u16);
     precision *= 2;
     'loop_: while (precision.postfix_dec() != 0) {
-        let mut x: u64 = (((*left_number_ptr) as u64).wrapping_sub(((*right_number_ptr) as u64)))
-            .wrapping_sub((borrow as u64));
+        let mut x: u32 = (((*left_number_ptr) as u32).wrapping_sub(((*right_number_ptr) as u32)))
+            .wrapping_sub((borrow as u32));
         right_number_ptr.postfix_inc();
         left_number_ptr.postfix_inc();
         (*result_ptr.postfix_inc()) = (x as u16);
-        borrow = (((((1_i64) << (16)) as u64) & (x)) != (0_u64));
+        borrow = ((((1_i64) << (16)) & (x as i64)) != (0_i64));
     }
     return (borrow);
 }
 pub unsafe fn XMP_Sub_Int_33(
-    mut result: *mut u64,
-    mut left_number: *const u64,
+    mut result: *mut u32,
+    mut left_number: *const u32,
     mut right_number: u16,
     mut borrow: bool,
     mut precision: i32,
@@ -638,29 +650,29 @@ pub unsafe fn XMP_Sub_Int_33(
     let mut result_ptr: *mut u16 = (result as *mut u16);
     precision *= 2;
     'loop_: while (precision.postfix_dec() != 0) {
-        let mut x: u64 = (((*left_number_ptr) as u64).wrapping_sub((right_number as u64)))
-            .wrapping_sub((borrow as u64));
+        let mut x: u32 = (((*left_number_ptr) as u32).wrapping_sub((right_number as u32)))
+            .wrapping_sub((borrow as u32));
         left_number_ptr.postfix_inc();
         (*result_ptr.postfix_inc()) = (x as u16);
-        borrow = (((((1_i64) << (16)) as u64) & (x)) != (0_u64));
+        borrow = ((((1_i64) << (16)) & (x as i64)) != (0_i64));
         right_number = 0_u16;
     }
     return (borrow);
 }
 pub unsafe fn XMP_Unsigned_Mult_34(
-    mut prod: *mut u64,
-    mut multiplicand: *const u64,
-    mut multiplier: *const u64,
+    mut prod: *mut u32,
+    mut multiplicand: *const u32,
+    mut multiplier: *const u32,
     mut precision: i32,
 ) -> i32 {
-    (unsafe { XMP_Init_25(prod, 0_u64, precision) });
+    (unsafe { XMP_Init_25(prod, 0_u32, precision) });
     if (unsafe { XMP_Test_Eq_Int_5(multiplicand, 0, precision) })
         || (unsafe { XMP_Test_Eq_Int_5(multiplier, 0, precision) })
     {
         return 0;
     }
     let mut total_bit_count: i32 = ((unsafe { XMP_Count_Bits_26(multiplier, precision) }) as i32);
-    let mut high_bit_mask: u64 = (unsafe { XMP_Bits_To_Mask_3(total_bit_count) });
+    let mut high_bit_mask: u32 = (unsafe { XMP_Bits_To_Mask_3(total_bit_count) });
     let mut sub_precision: i32 = (unsafe { XMP_Bits_To_Digits_2(total_bit_count) });
     if !(sub_precision != 0) {
         return (0);
@@ -670,34 +682,34 @@ pub unsafe fn XMP_Unsigned_Mult_34(
         (unsafe { XMP_Shift_Left_Bits_23(prod, 1, precision) });
         if (((*(multiplier.offset(-((1) as isize)))) & (high_bit_mask)) != 0) {
             (unsafe {
-                let _result: *mut u64 = prod;
-                let _left_number: *const u64 = (prod).cast_const();
+                let _result: *mut u32 = prod;
+                let _left_number: *const u32 = (prod).cast_const();
                 XMP_Add_30(_result, _left_number, multiplicand, false, precision)
             });
         }
         high_bit_mask >>= 1;
         if !(high_bit_mask != 0) {
-            high_bit_mask = 2147483648_u64;
+            high_bit_mask = 2147483648_u32;
             multiplier.postfix_dec();
         }
     }
     return 0;
 }
 pub unsafe fn XMP_Unsigned_Mult_Int_35(
-    mut prod: *mut u64,
-    mut multiplicand: *const u64,
+    mut prod: *mut u32,
+    mut multiplicand: *const u32,
     mut multiplier: i16,
     mut precision: i32,
 ) -> i32 {
     let mut m2: *const u16 = (multiplicand as *const u16);
     let mut pr: *mut u16 = (prod as *mut u16);
-    let mut carry: u64 = 0_u64;
+    let mut carry: u32 = 0_u32;
     {
         let mut i: i32 = 0;
         'loop_: while ((i) < ((precision) * (2))) {
             'for_body: {
-                let mut p: u64 =
-                    ((multiplier as u64).wrapping_mul(((*m2) as u64))).wrapping_add(carry);
+                let mut p: u32 =
+                    ((multiplier as u32).wrapping_mul(((*m2) as u32))).wrapping_add(carry);
                 (*pr) = (p as u16);
                 carry = ((p) >> (16));
                 m2.postfix_inc();
@@ -709,13 +721,13 @@ pub unsafe fn XMP_Unsigned_Mult_Int_35(
     return (0);
 }
 pub unsafe fn XMP_Signed_Mult_Int_36(
-    mut prod: *mut u64,
-    mut multiplicand: *const u64,
+    mut prod: *mut u32,
+    mut multiplicand: *const u32,
     mut multiplier: i16,
     mut precision: i32,
 ) -> i32 {
     if (unsafe { XMP_Is_Negative_4(multiplicand, precision) }) {
-        let mut abs_multiplicand: [u64; 64] = [0_u64; 64];
+        let mut abs_multiplicand: [u32; 64] = [0_u32; 64];
         (unsafe { XMP_Move_28(abs_multiplicand.as_mut_ptr(), multiplicand, precision) });
         (unsafe { XMP_Neg_19(abs_multiplicand.as_mut_ptr(), precision) });
         if ((multiplier as i32) < (0)) {
@@ -751,17 +763,17 @@ pub unsafe fn XMP_Signed_Mult_Int_36(
     return (0);
 }
 pub unsafe fn XMP_Signed_Mult_37(
-    mut prod: *mut u64,
-    mut multiplicand: *const u64,
-    mut multiplier: *const u64,
+    mut prod: *mut u32,
+    mut multiplicand: *const u32,
+    mut multiplier: *const u32,
     mut precision: i32,
 ) -> i32 {
     if (unsafe { XMP_Is_Negative_4(multiplicand, precision) }) {
-        let mut abs_multiplicand: [u64; 64] = [0_u64; 64];
+        let mut abs_multiplicand: [u32; 64] = [0_u32; 64];
         (unsafe { XMP_Move_28(abs_multiplicand.as_mut_ptr(), multiplicand, precision) });
         (unsafe { XMP_Neg_19(abs_multiplicand.as_mut_ptr(), precision) });
         if (unsafe { XMP_Is_Negative_4(multiplier, precision) }) {
-            let mut abs_multiplier: [u64; 64] = [0_u64; 64];
+            let mut abs_multiplier: [u32; 64] = [0_u32; 64];
             (unsafe { XMP_Move_28(abs_multiplier.as_mut_ptr(), multiplier, precision) });
             (unsafe { XMP_Neg_19(abs_multiplier.as_mut_ptr(), precision) });
             (unsafe {
@@ -785,7 +797,7 @@ pub unsafe fn XMP_Signed_Mult_37(
         }
     } else {
         if (unsafe { XMP_Is_Negative_4(multiplier, precision) }) {
-            let mut abs_multiplier: [u64; 64] = [0_u64; 64];
+            let mut abs_multiplier: [u32; 64] = [0_u32; 64];
             (unsafe { XMP_Move_28(abs_multiplier.as_mut_ptr(), multiplier, precision) });
             (unsafe { XMP_Neg_19(abs_multiplier.as_mut_ptr(), precision) });
             (unsafe {
@@ -804,8 +816,8 @@ pub unsafe fn XMP_Signed_Mult_37(
     return (0);
 }
 pub unsafe fn XMP_Unsigned_Div_Int_38(
-    mut quotient: *mut u64,
-    mut dividend: *const u64,
+    mut quotient: *mut u32,
+    mut dividend: *const u32,
     mut divisor: u16,
     mut precision: i32,
 ) -> u16 {
@@ -813,15 +825,15 @@ pub unsafe fn XMP_Unsigned_Div_Int_38(
         return 0_u16;
     }
     let mut remainder: u16 = 0_u16;
-    (unsafe { XMP_Init_25(quotient, 0_u64, precision) });
+    (unsafe { XMP_Init_25(quotient, 0_u32, precision) });
     let mut total_bit_count: i32 = ((unsafe { XMP_Count_Bits_26(dividend, precision) }) as i32);
     let mut digit_precision: i32 = (unsafe { XMP_Bits_To_Digits_2(total_bit_count) });
-    let mut dividend_ptr: *const u64 = dividend.offset(((digit_precision) - (1)) as isize);
+    let mut dividend_ptr: *const u32 = dividend.offset(((digit_precision) - (1)) as isize);
     if !(digit_precision != 0) {
         return ((0) as u16);
     }
-    let mut high_bit_mask: u64 = (unsafe { XMP_Bits_To_Mask_3(total_bit_count) });
-    let mut quotient_ptr: *mut u64 = quotient.offset(((digit_precision) - (1)) as isize);
+    let mut high_bit_mask: u32 = (unsafe { XMP_Bits_To_Mask_3(total_bit_count) });
+    let mut quotient_ptr: *mut u32 = quotient.offset(((digit_precision) - (1)) as isize);
     'loop_: while (total_bit_count.postfix_dec() != 0) {
         remainder = ((remainder as i32) << 1) as u16;
         if (((*dividend_ptr) & (high_bit_mask)) != 0) {
@@ -833,7 +845,7 @@ pub unsafe fn XMP_Unsigned_Div_Int_38(
         }
         high_bit_mask >>= 1;
         if !(high_bit_mask != 0) {
-            high_bit_mask = 2147483648_u64;
+            high_bit_mask = 2147483648_u32;
             dividend_ptr.prefix_dec();
             quotient_ptr.prefix_dec();
         }
@@ -841,41 +853,41 @@ pub unsafe fn XMP_Unsigned_Div_Int_38(
     return (remainder);
 }
 pub unsafe fn XMP_Unsigned_Div_39(
-    mut remainder: *mut u64,
-    mut quotient: *mut u64,
-    mut dividend: *const u64,
-    mut divisor: *const u64,
+    mut remainder: *mut u32,
+    mut quotient: *mut u32,
+    mut dividend: *const u32,
+    mut divisor: *const u32,
     mut precision: i32,
 ) -> i32 {
     if (unsafe { XMP_Test_Eq_Int_5(divisor, 0, precision) }) {
         return (-1_i32);
     }
-    (unsafe { XMP_Init_25(remainder, 0_u64, precision) });
-    (unsafe { XMP_Init_25(quotient, 0_u64, precision) });
+    (unsafe { XMP_Init_25(remainder, 0_u32, precision) });
+    (unsafe { XMP_Init_25(quotient, 0_u32, precision) });
     let mut total_bit_count: i32 = ((unsafe { XMP_Count_Bits_26(dividend, precision) }) as i32);
     let mut digit_precision: i32 = (unsafe { XMP_Bits_To_Digits_2(total_bit_count) });
     if !(digit_precision != 0) {
         return (0);
     }
-    let mut dividend_ptr: *const u64 = dividend.offset(((digit_precision) - (1)) as isize);
-    let mut quotient_ptr: *mut u64 = quotient.offset(((digit_precision) - (1)) as isize);
-    let mut high_bit_mask: u64 = (unsafe { XMP_Bits_To_Mask_3(total_bit_count) });
+    let mut dividend_ptr: *const u32 = dividend.offset(((digit_precision) - (1)) as isize);
+    let mut quotient_ptr: *mut u32 = quotient.offset(((digit_precision) - (1)) as isize);
+    let mut high_bit_mask: u32 = (unsafe { XMP_Bits_To_Mask_3(total_bit_count) });
     'loop_: while (total_bit_count.postfix_dec() != 0) {
         (unsafe { XMP_Shift_Left_Bits_23(remainder, 1, precision) });
-        if (((*dividend_ptr) & (high_bit_mask)) != (0_u64)) {
+        if (((*dividend_ptr) & (high_bit_mask)) != (0_u32)) {
             (unsafe { XMP_Inc_17(remainder, precision) });
         }
         if ((unsafe { XMP_Compare_29((remainder).cast_const(), divisor, precision) }) >= (0)) {
             (unsafe {
-                let _result: *mut u64 = remainder;
-                let _left_number: *const u64 = (remainder).cast_const();
+                let _result: *mut u32 = remainder;
+                let _left_number: *const u32 = (remainder).cast_const();
                 XMP_Sub_32(_result, _left_number, divisor, false, precision)
             });
             (*quotient_ptr) |= high_bit_mask;
         }
         high_bit_mask >>= 1;
         if !(high_bit_mask != 0) {
-            high_bit_mask = 2147483648_u64;
+            high_bit_mask = 2147483648_u32;
             dividend_ptr.postfix_dec();
             quotient_ptr.postfix_dec();
         }
@@ -883,16 +895,16 @@ pub unsafe fn XMP_Unsigned_Div_39(
     return 0;
 }
 pub unsafe fn XMP_Signed_Div_40(
-    mut remainder: *mut u64,
-    mut quotient: *mut u64,
-    mut dividend: *const u64,
-    mut divisor: *const u64,
+    mut remainder: *mut u32,
+    mut quotient: *mut u32,
+    mut dividend: *const u32,
+    mut divisor: *const u32,
     mut precision: i32,
 ) {
     let mut negative: bool = false;
-    let mut scratch_dividend: [u64; 64] = [0_u64; 64];
+    let mut scratch_dividend: [u32; 64] = [0_u32; 64];
     (unsafe { XMP_Move_28(scratch_dividend.as_mut_ptr(), dividend, precision) });
-    let mut scratch_divisor: [u64; 64] = [0_u64; 64];
+    let mut scratch_divisor: [u32; 64] = [0_u32; 64];
     (unsafe { XMP_Move_28(scratch_divisor.as_mut_ptr(), divisor, precision) });
     if (unsafe { XMP_Is_Negative_4((scratch_dividend.as_mut_ptr()).cast_const(), precision) }) {
         (unsafe { XMP_Neg_19(scratch_dividend.as_mut_ptr(), precision) });
@@ -917,8 +929,8 @@ pub unsafe fn XMP_Signed_Div_40(
             (unsafe { XMP_Dec_18(quotient, precision) });
             (unsafe { XMP_Neg_19(remainder, precision) });
             (unsafe {
-                let _result: *mut u64 = remainder;
-                let _left_number: *const u64 = (remainder).cast_const();
+                let _result: *mut u32 = remainder;
+                let _left_number: *const u32 = (remainder).cast_const();
                 XMP_Add_30(
                     _result,
                     _left_number,
@@ -931,18 +943,18 @@ pub unsafe fn XMP_Signed_Div_40(
     }
 }
 pub unsafe fn XMP_Inverse_A_Mod_B_41(
-    mut result: *mut u64,
-    mut number: *const u64,
-    mut modulus: *const u64,
+    mut result: *mut u32,
+    mut number: *const u32,
+    mut modulus: *const u32,
     mut precision: i32,
 ) {
-    let mut g: [[u64; 64]; 3] = [[0_u64; 64]; 3];
+    let mut g: [[u32; 64]; 3] = [[0_u32; 64]; 3];
     (unsafe { XMP_Move_28(g[(0) as usize].as_mut_ptr(), modulus, precision) });
     (unsafe { XMP_Move_28(g[(1) as usize].as_mut_ptr(), number, precision) });
-    let mut v: [[u64; 64]; 3] = [[0_u64; 64]; 3];
-    (unsafe { XMP_Init_25(v[(0) as usize].as_mut_ptr(), 0_u64, precision) });
-    (unsafe { XMP_Init_25(v[(1) as usize].as_mut_ptr(), 1_u64, precision) });
-    let mut y: [u64; 64] = [0_u64; 64];
+    let mut v: [[u32; 64]; 3] = [[0_u32; 64]; 3];
+    (unsafe { XMP_Init_25(v[(0) as usize].as_mut_ptr(), 0_u32, precision) });
+    (unsafe { XMP_Init_25(v[(1) as usize].as_mut_ptr(), 1_u32, precision) });
+    let mut y: [u32; 64] = [0_u32; 64];
     let mut i: i32 = 0_i32;
     i = 1;
     'loop_: while !(unsafe {
@@ -954,10 +966,10 @@ pub unsafe fn XMP_Inverse_A_Mod_B_41(
     }) {
         'for_body: {
             (unsafe {
-                let _remainder: *mut u64 = g[(((i) + (1)) % (3)) as usize].as_mut_ptr();
-                let _dividend: *const u64 =
+                let _remainder: *mut u32 = g[(((i) + (1)) % (3)) as usize].as_mut_ptr();
+                let _dividend: *const u32 =
                     (g[(((i) - (1)) % (3)) as usize].as_mut_ptr()).cast_const();
-                let _divisor: *const u64 = (g[((i) % (3)) as usize].as_mut_ptr()).cast_const();
+                let _divisor: *const u32 = (g[((i) % (3)) as usize].as_mut_ptr()).cast_const();
                 XMP_Unsigned_Div_39(_remainder, y.as_mut_ptr(), _dividend, _divisor, precision)
             });
             (unsafe {
@@ -969,8 +981,8 @@ pub unsafe fn XMP_Inverse_A_Mod_B_41(
                 )
             });
             (unsafe {
-                let _result: *mut u64 = v[(((i) + (1)) % (3)) as usize].as_mut_ptr();
-                let _left_number: *const u64 =
+                let _result: *mut u32 = v[(((i) + (1)) % (3)) as usize].as_mut_ptr();
+                let _left_number: *const u32 =
                     (v[(((i) - (1)) % (3)) as usize].as_mut_ptr()).cast_const();
                 XMP_Sub_32(
                     _result,
@@ -990,8 +1002,8 @@ pub unsafe fn XMP_Inverse_A_Mod_B_41(
         )
     }) {
         (unsafe {
-            let _result: *mut u64 = v[(((i) - (1)) % (3)) as usize].as_mut_ptr();
-            let _left_number: *const u64 =
+            let _result: *mut u32 = v[(((i) - (1)) % (3)) as usize].as_mut_ptr();
+            let _left_number: *const u32 =
                 (v[(((i) - (1)) % (3)) as usize].as_mut_ptr()).cast_const();
             XMP_Add_30(_result, _left_number, modulus, false, precision)
         });
@@ -1005,18 +1017,18 @@ pub unsafe fn XMP_Inverse_A_Mod_B_41(
     });
 }
 pub unsafe fn XMP_Reciprocal_42(
-    mut quotient: *mut u64,
-    mut divisor: *const u64,
+    mut quotient: *mut u32,
+    mut divisor: *const u32,
     mut precision: i32,
 ) -> i32 {
-    let mut remainder: [u64; 64] = [0_u64; 64];
+    let mut remainder: [u32; 64] = [0_u32; 64];
     if (unsafe { XMP_Test_Eq_Int_5(divisor, 0, precision) }) {
         return -1_i32;
     }
-    (unsafe { XMP_Init_25(remainder.as_mut_ptr(), 0_u64, precision) });
-    (unsafe { XMP_Init_25(quotient, 0_u64, precision) });
+    (unsafe { XMP_Init_25(remainder.as_mut_ptr(), 0_u32, precision) });
+    (unsafe { XMP_Init_25(quotient, 0_u32, precision) });
     let mut total_bit_count: u32 = (unsafe { XMP_Count_Bits_26(divisor, precision) });
-    let mut high_bit_mask: u64 =
+    let mut high_bit_mask: u32 =
         (unsafe { XMP_Bits_To_Mask_3((((total_bit_count).wrapping_add(1_u32)) as i32)) });
     let mut sub_precision: i32 =
         (unsafe { XMP_Bits_To_Digits_2((((total_bit_count).wrapping_add(1_u32)) as i32)) });
@@ -1033,27 +1045,27 @@ pub unsafe fn XMP_Reciprocal_42(
             >= (0))
         {
             (unsafe {
-                let _result: *mut u64 = remainder.as_mut_ptr();
-                let _left_number: *const u64 = (remainder.as_mut_ptr()).cast_const();
+                let _result: *mut u32 = remainder.as_mut_ptr();
+                let _left_number: *const u32 = (remainder.as_mut_ptr()).cast_const();
                 XMP_Sub_32(_result, _left_number, divisor, false, precision)
             });
             (*quotient) |= high_bit_mask;
         }
         high_bit_mask >>= 1;
         if !(high_bit_mask != 0) {
-            high_bit_mask = 2147483648_u64;
+            high_bit_mask = 2147483648_u32;
             quotient.postfix_dec();
         }
     }
-    (unsafe { XMP_Init_25(remainder.as_mut_ptr(), 0_u64, precision) });
+    (unsafe { XMP_Init_25(remainder.as_mut_ptr(), 0_u32, precision) });
     return 0;
 }
 pub unsafe fn XMP_Decode_ASCII_43(
     mut str: *const libc::c_char,
-    mut mpn: *mut u64,
+    mut mpn: *mut u32,
     mut precision: i32,
 ) {
-    (unsafe { XMP_Init_25(mpn, 0_u64, precision) });
+    (unsafe { XMP_Init_25(mpn, 0_u32, precision) });
     if !(!(str).is_null()) {
         return;
     }
@@ -1099,20 +1111,20 @@ pub unsafe fn XMP_Decode_ASCII_43(
     if minus {
         str.postfix_inc();
     }
-    let mut c: u64 = 0_u64;
+    let mut c: u32 = 0_u32;
     'loop_: while (({
-        c = (((*str.postfix_inc()) as u8) as u64);
+        c = (((*str.postfix_inc()) as u8) as u32);
         c
-    }) != (0_u64))
+    }) != (0_u32))
     {
-        if ((c) == ((',' as libc::c_char) as u64)) {
+        if ((c) == ((',' as libc::c_char) as u32)) {
             continue 'loop_;
         }
         if !((unsafe { isxdigit_44(((c as libc::c_char) as i32)) }) != 0) {
             break;
         }
         if ((unsafe { isdigit_45(((c as libc::c_char) as i32)) }) != 0) {
-            c = (c).wrapping_sub((('0' as libc::c_char) as u64));
+            c = (c).wrapping_sub((('0' as libc::c_char) as u32));
         } else {
             c = (((((({
                 let mut __tmp_8 = { ((c as libc::c_char) as i32) };
@@ -1122,19 +1134,19 @@ pub unsafe fn XMP_Decode_ASCII_43(
                     __tmp_8
                 }
             }) - (('A' as libc::c_char) as i32)) as u8) as i32)
-                + (10)) as u64);
+                + (10)) as u32);
         }
-        if ((c) >= (radix as u64)) {
+        if ((c) >= (radix as u32)) {
             break;
         }
         (unsafe {
-            let _prod: *mut u64 = mpn;
-            let _multiplicand: *const u64 = (mpn).cast_const();
+            let _prod: *mut u32 = mpn;
+            let _multiplicand: *const u32 = (mpn).cast_const();
             XMP_Unsigned_Mult_Int_35(_prod, _multiplicand, (radix as i16), precision)
         });
         (unsafe {
-            let _result: *mut u64 = mpn;
-            let _left_number: *const u64 = (mpn).cast_const();
+            let _result: *mut u32 = mpn;
+            let _left_number: *const u32 = (mpn).cast_const();
             XMP_Add_Int_31(_result, _left_number, c, false, precision)
         });
     }
@@ -1148,14 +1160,14 @@ pub unsafe fn XMP_Hybrid_Mul_46(
     mut multiplier: u16,
     mut precision: i32,
 ) {
-    let mut carry: u64 = 0_u64;
+    let mut carry: u32 = 0_u32;
     {
         let mut i: i32 = 0;
         'loop_: while ((i) < (precision)) {
             'for_body: {
-                let mut p: u64 =
-                    (multiplier as u64).wrapping_mul(((*multiplicand.postfix_inc()) as u64));
-                p = (p).wrapping_add(((*prod) as u64).wrapping_add(carry));
+                let mut p: u32 =
+                    (multiplier as u32).wrapping_mul(((*multiplicand.postfix_inc()) as u32));
+                p = (p).wrapping_add(((*prod) as u32).wrapping_add(carry));
                 (*prod.postfix_inc()) = (p as u16);
                 carry = ((p) >> (16));
             }
@@ -1165,12 +1177,12 @@ pub unsafe fn XMP_Hybrid_Mul_46(
     (*prod) = (((*prod) as i32) + ((carry as u16) as i32)) as u16;
 }
 pub unsafe fn XMP_Double_Mul_47(
-    mut prod: *mut u64,
-    mut multiplicand: *const u64,
-    mut multiplier: *const u64,
+    mut prod: *mut u32,
+    mut multiplicand: *const u32,
+    mut multiplier: *const u32,
     mut precision: i32,
 ) {
-    (unsafe { XMP_Init_25(prod, 0_u64, ((precision) * (2))) });
+    (unsafe { XMP_Init_25(prod, 0_u32, ((precision) * (2))) });
     let mut multiplier_ptr: *const u16 = (multiplier as *const u16);
     let mut product_ptr: *mut u16 = (prod as *mut u16);
     {
@@ -1200,15 +1212,15 @@ pub static mut _modulus_sub_precision_51: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0_i32 });
 pub static mut _modulus_bit_count_52: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0_i32 });
-pub static mut _scratch_modulus_53: std::cell::LazyCell<[u64; 64]> =
-    std::cell::LazyCell::new(|| unsafe { [0_u64; 64] });
-pub static mut _double_staging_number_54: std::cell::LazyCell<[u64; 130]> =
-    std::cell::LazyCell::new(|| unsafe { [0_u64; 130] });
-pub static mut _mod_quotient_55: std::cell::LazyCell<[u64; 4]> =
-    std::cell::LazyCell::new(|| unsafe { [0_u64; 4] });
-pub static mut _mod_divisor_56: std::cell::LazyCell<[u64; 4]> =
-    std::cell::LazyCell::new(|| unsafe { [0_u64; 4] });
-pub unsafe fn XMP_Prepare_Modulus_57(mut n_modulus: *const u64, mut precision: i32) -> i32 {
+pub static mut _scratch_modulus_53: std::cell::LazyCell<[u32; 64]> =
+    std::cell::LazyCell::new(|| unsafe { [0_u32; 64] });
+pub static mut _double_staging_number_54: std::cell::LazyCell<[u32; 130]> =
+    std::cell::LazyCell::new(|| unsafe { [0_u32; 130] });
+pub static mut _mod_quotient_55: std::cell::LazyCell<[u32; 4]> =
+    std::cell::LazyCell::new(|| unsafe { [0_u32; 4] });
+pub static mut _mod_divisor_56: std::cell::LazyCell<[u32; 4]> =
+    std::cell::LazyCell::new(|| unsafe { [0_u32; 4] });
+pub unsafe fn XMP_Prepare_Modulus_57(mut n_modulus: *const u32, mut precision: i32) -> i32 {
     (unsafe {
         XMP_Move_28(
             (*std::cell::LazyCell::force_mut(&mut *&raw mut _scratch_modulus_53)).as_mut_ptr(),
@@ -1237,7 +1249,7 @@ pub unsafe fn XMP_Prepare_Modulus_57(mut n_modulus: *const u64, mut precision: i
         XMP_Move_28(
             (*std::cell::LazyCell::force_mut(&mut *&raw mut _mod_divisor_56)).as_mut_ptr(),
             (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut _scratch_modulus_53))
-                [((sub_precision) - (2)) as usize] as *mut u64)
+                [((sub_precision) - (2)) as usize] as *mut u32)
                 .cast_const(),
             2,
         )
@@ -1308,9 +1320,9 @@ pub unsafe fn XMP_Prepare_Modulus_57(mut n_modulus: *const u64, mut precision: i
     return 0;
 }
 pub unsafe fn XMP_Mod_Mult_58(
-    mut prod: *mut u64,
-    mut multiplicand: *const u64,
-    mut multiplier: *const u64,
+    mut prod: *mut u32,
+    mut multiplicand: *const u32,
+    mut multiplier: *const u32,
     mut precision: i32,
 ) -> i32 {
     (unsafe {
@@ -1324,7 +1336,7 @@ pub unsafe fn XMP_Mod_Mult_58(
     });
     let mut double_precision: i32 = (((precision) * (2)) + (1));
     (*std::cell::LazyCell::force_mut(&mut *&raw mut _double_staging_number_54))
-        [((double_precision) - (1)) as usize] = 0_u64;
+        [((double_precision) - (1)) as usize] = 0_u32;
     let mut dmi: i32 = ((unsafe {
         XMP_Significance_6(
             ((*std::cell::LazyCell::force_mut(&mut *&raw mut _double_staging_number_54))
@@ -1376,8 +1388,8 @@ pub unsafe fn XMP_Mod_Mult_58(
                     if !((((*dmph) as i32) & (32768)) != 0) {
                         let mut dmp: *mut u16 = dmpl;
                         if (unsafe {
-                            let _result: *mut u64 = (dmp as *mut u64);
-                            let _left_number: *const u64 = (dmp as *mut u64).cast_const();
+                            let _result: *mut u32 = (dmp as *mut u32);
+                            let _left_number: *const u32 = (dmp as *mut u32).cast_const();
                             XMP_Sub_32(
                                 _result,
                                 _left_number,
@@ -1427,7 +1439,7 @@ pub unsafe fn XMP_Mod_Mult_Clear_60(mut precision: i32) {
     (unsafe {
         XMP_Init_25(
             (*std::cell::LazyCell::force_mut(&mut *&raw mut _scratch_modulus_53)).as_mut_ptr(),
-            0_u64,
+            0_u32,
             precision,
         )
     });
@@ -1435,25 +1447,25 @@ pub unsafe fn XMP_Mod_Mult_Clear_60(mut precision: i32) {
         XMP_Init_25(
             (*std::cell::LazyCell::force_mut(&mut *&raw mut _double_staging_number_54))
                 .as_mut_ptr(),
-            0_u64,
+            0_u32,
             precision,
         )
     });
     (unsafe {
-        let _number: *mut u64 =
+        let _number: *mut u32 =
             (*std::cell::LazyCell::force_mut(&mut *&raw mut _mod_quotient_55)).as_mut_ptr();
-        let _precision: i32 = (((::std::mem::size_of::<[u64; 4]>() as usize)
-            .wrapping_div((::std::mem::size_of::<u64>() as usize)))
+        let _precision: i32 = (((::std::mem::size_of::<[u32; 4]>() as usize)
+            .wrapping_div((::std::mem::size_of::<u32>() as usize)))
             as i32);
-        XMP_Init_25(_number, 0_u64, _precision)
+        XMP_Init_25(_number, 0_u32, _precision)
     });
     (unsafe {
-        let _number: *mut u64 =
+        let _number: *mut u32 =
             (*std::cell::LazyCell::force_mut(&mut *&raw mut _mod_divisor_56)).as_mut_ptr();
-        let _precision: i32 = (((::std::mem::size_of::<[u64; 4]>() as usize)
-            .wrapping_div((::std::mem::size_of::<u64>() as usize)))
+        let _precision: i32 = (((::std::mem::size_of::<[u32; 4]>() as usize)
+            .wrapping_div((::std::mem::size_of::<u32>() as usize)))
             as i32);
-        XMP_Init_25(_number, 0_u64, _precision)
+        XMP_Init_25(_number, 0_u32, _precision)
     });
     (*std::cell::LazyCell::force_mut(&mut *&raw mut _modulus_shift_48)) = {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut _modulus_bit_count_52)) = 0;
@@ -1466,56 +1478,56 @@ pub unsafe fn XMP_Mod_Mult_Clear_60(mut precision: i32) {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut _modulus_sub_precision_51)) = 0;
 }
 pub unsafe fn mp_quo_digit_59(mut dividend: *mut u16) -> u16 {
-    let mut q: u64 = 0_u64;
-    let mut q0: u64 = 0_u64;
-    let mut q1: u64 = 0_u64;
-    let mut q2: u64 = 0_u64;
-    q1 = (((((*dividend.offset((-2_i32) as isize)) as i32) ^ ((!0 as u16) as i32)) as u64)
+    let mut q: u32 = 0_u32;
+    let mut q0: u32 = 0_u32;
+    let mut q1: u32 = 0_u32;
+    let mut q2: u32 = 0_u32;
+    q1 = (((((*dividend.offset((-2_i32) as isize)) as i32) ^ ((!0 as u16) as i32)) as u32)
         .wrapping_mul(
-            ((*std::cell::LazyCell::force_mut(&mut *&raw mut _reciprical_high_digit_49)) as u64),
+            ((*std::cell::LazyCell::force_mut(&mut *&raw mut _reciprical_high_digit_49)) as u32),
         ))
     .wrapping_add(
-        ((*std::cell::LazyCell::force_mut(&mut *&raw mut _reciprical_high_digit_49)) as u64),
+        ((*std::cell::LazyCell::force_mut(&mut *&raw mut _reciprical_high_digit_49)) as u32),
     );
-    q2 = (((((*dividend.offset((-1_i32) as isize)) as i32) ^ ((!0 as u16) as i32)) as u64)
+    q2 = ((((((((*dividend.offset((-1_i32) as isize)) as i32) ^ ((!0 as u16) as i32)) as u32)
         .wrapping_mul(
-            ((*std::cell::LazyCell::force_mut(&mut *&raw mut _reciprical_low_digit_50)) as u64),
-        ))
-    .wrapping_add((((1_i64) << (16)) as u64));
-    q0 = (((q1) >> (1)).wrapping_add(((q2) >> (1)))).wrapping_add(1_u64);
-    q1 = ((((*dividend.offset((-1_i32) as isize)) as i32) ^ ((!0 as u16) as i32)) as u64)
+            ((*std::cell::LazyCell::force_mut(&mut *&raw mut _reciprical_low_digit_50)) as u32),
+        )) as i64)
+        + ((1_i64) << (16))) as u32);
+    q0 = (((q1) >> (1)).wrapping_add(((q2) >> (1)))).wrapping_add(1_u32);
+    q1 = ((((*dividend.offset((-1_i32) as isize)) as i32) ^ ((!0 as u16) as i32)) as u32)
         .wrapping_mul(
-            ((*std::cell::LazyCell::force_mut(&mut *&raw mut _reciprical_high_digit_49)) as u64),
+            ((*std::cell::LazyCell::force_mut(&mut *&raw mut _reciprical_high_digit_49)) as u32),
         );
-    q2 = ((((*dividend.offset((0) as isize)) as i32) ^ ((!0 as u16) as i32)) as u64).wrapping_mul(
-        ((*std::cell::LazyCell::force_mut(&mut *&raw mut _reciprical_low_digit_50)) as u64),
+    q2 = ((((*dividend.offset((0) as isize)) as i32) ^ ((!0 as u16) as i32)) as u32).wrapping_mul(
+        ((*std::cell::LazyCell::force_mut(&mut *&raw mut _reciprical_low_digit_50)) as u32),
     );
     q = ((((q0) >> (16)).wrapping_add(((q1) >> (1)))).wrapping_add(((q2) >> (1))))
-        .wrapping_add(1_u64);
+        .wrapping_add(1_u32);
     q = ((q) >> ((16) - (2))).wrapping_add(
-        ((((((*dividend.offset((0) as isize)) as i32) ^ ((!0 as u16) as i32)) as u64)
+        ((((((*dividend.offset((0) as isize)) as i32) ^ ((!0 as u16) as i32)) as u32)
             .wrapping_mul(
                 ((*std::cell::LazyCell::force_mut(&mut *&raw mut _reciprical_high_digit_49))
-                    as u64),
+                    as u32),
             ))
             << (1)),
     );
     q >>= (*std::cell::LazyCell::force_mut(&mut *&raw mut _modulus_shift_48));
-    return ((if ((q) < (((((1_i64) << (16)) as u64) as u64).wrapping_sub(1_u64))) {
+    return ((if ((q) < (((((1_i64) << (16)) as u32) as u32).wrapping_sub(1_u32))) {
         (q)
     } else {
-        (((((1_i64) << (16)) as u64) as u64).wrapping_sub(1_u64))
+        (((((1_i64) << (16)) as u32) as u32).wrapping_sub(1_u32))
     }) as u16);
 }
 pub unsafe fn xmp_exponent_mod_61(
-    mut expout: *mut u64,
-    mut expin: *const u64,
-    mut exponent_ptr: *const u64,
-    mut modulus: *const u64,
+    mut expout: *mut u32,
+    mut expin: *const u32,
+    mut exponent_ptr: *const u32,
+    mut modulus: *const u32,
     mut precision: i32,
 ) -> i32 {
-    let mut product: [u64; 64] = [0_u64; 64];
-    (unsafe { XMP_Init_25(expout, 1_u64, precision) });
+    let mut product: [u32; 64] = [0_u32; 64];
+    (unsafe { XMP_Init_25(expout, 1_u32, precision) });
     if (unsafe { XMP_Test_Eq_Int_5(exponent_ptr, 0, precision) }) {
         if (unsafe { XMP_Test_Eq_Int_5(expin, 0, precision) }) {
             return -1_i32;
@@ -1541,19 +1553,19 @@ pub unsafe fn xmp_exponent_mod_61(
     if !(sub_precision != 0) {
         return (0);
     }
-    let mut high_bit_mask: u64 = (unsafe { XMP_Bits_To_Mask_3(total_bit_count) });
+    let mut high_bit_mask: u32 = (unsafe { XMP_Bits_To_Mask_3(total_bit_count) });
     exponent_ptr = (exponent_ptr).wrapping_add(((sub_precision) - (1)) as usize);
     total_bit_count.postfix_dec();
     (unsafe { XMP_Move_28(expout, expin, limited_precision) });
     high_bit_mask >>= 1;
     if !(high_bit_mask != 0) {
-        high_bit_mask = 2147483648_u64;
+        high_bit_mask = 2147483648_u32;
         exponent_ptr.postfix_dec();
     }
     'loop_: while (total_bit_count.postfix_dec() != 0) {
         (unsafe {
-            let _multiplicand: *const u64 = (expout).cast_const();
-            let _multiplier: *const u64 = (expout).cast_const();
+            let _multiplicand: *const u32 = (expout).cast_const();
+            let _multiplier: *const u32 = (expout).cast_const();
             XMP_Mod_Mult_58(
                 product.as_mut_ptr(),
                 _multiplicand,
@@ -1581,11 +1593,11 @@ pub unsafe fn xmp_exponent_mod_61(
         }
         high_bit_mask >>= 1;
         if !(high_bit_mask != 0) {
-            high_bit_mask = 2147483648_u64;
+            high_bit_mask = 2147483648_u32;
             exponent_ptr.postfix_dec();
         }
     }
-    (unsafe { XMP_Init_25(product.as_mut_ptr(), 0_u64, limited_precision) });
+    (unsafe { XMP_Init_25(product.as_mut_ptr(), 0_u32, limited_precision) });
     (unsafe { XMP_Mod_Mult_Clear_60(limited_precision) });
     return 0;
 }
@@ -1607,7 +1619,7 @@ pub unsafe fn pfunc_63(mut pkey: *const ::libc::c_void, mut base: *const ::libc:
     }
     return (0);
 }
-pub unsafe fn XMP_Is_Small_Prime_64(mut candidate: *const u64, mut precision: i32) -> bool {
+pub unsafe fn XMP_Is_Small_Prime_64(mut candidate: *const u32, mut precision: i32) -> bool {
     if ((unsafe { XMP_Significance_6(candidate, precision) }) > (1)) {
         return (false);
     }
@@ -1615,12 +1627,12 @@ pub unsafe fn XMP_Is_Small_Prime_64(mut candidate: *const u64, mut precision: i3
         > ((*std::cell::LazyCell::force_mut(&mut *&raw mut primeTable_0))
             [((((::std::mem::size_of::<[u16; 3511]>() as usize)
                 .wrapping_div((::std::mem::size_of::<u16>() as usize))) as usize)
-                .wrapping_sub(1_usize))] as u64))
+                .wrapping_sub(1_usize))] as u32))
     {
         return false;
     }
-    let mut ptr: *mut u64 = ((libc::bsearch(
-        ((&mut candidate as *mut *const u64) as *const ::libc::c_void),
+    let mut ptr: *mut u32 = ((libc::bsearch(
+        ((&mut candidate as *mut *const u32) as *const ::libc::c_void),
         ((&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut primeTable_0))[(0) as usize]
             as *mut u16) as *const ::libc::c_void),
         ((::std::mem::size_of::<[u16; 3511]>() as usize)
@@ -1633,11 +1645,11 @@ pub unsafe fn XMP_Is_Small_Prime_64(mut candidate: *const u64, mut precision: i3
             (pfunc_63 as unsafe fn(*const ::libc::c_void, *const ::libc::c_void) -> i32)
                 as *const (),
         )),
-    )) as *mut u64);
+    )) as *mut u32);
     return (!((ptr).is_null()));
 }
-pub unsafe fn XMP_Small_Divisors_Test_65(mut candidate: *const u64, mut precision: i32) -> bool {
-    let mut quotient: [u64; 64] = [0_u64; 64];
+pub unsafe fn XMP_Small_Divisors_Test_65(mut candidate: *const u32, mut precision: i32) -> bool {
+    let mut quotient: [u32; 64] = [0_u32; 64];
     {
         let mut i: u32 = 0_u32;
         'loop_: while ((i as usize)
@@ -1665,7 +1677,7 @@ pub unsafe fn XMP_Small_Divisors_Test_65(mut candidate: *const u64, mut precisio
     return (true);
 }
 pub unsafe fn XMP_Fermat_Test_66(
-    mut candidate_prime: *const u64,
+    mut candidate_prime: *const u32,
     mut rounds: u32,
     mut precision: i32,
 ) -> bool {
@@ -1674,20 +1686,20 @@ pub unsafe fn XMP_Fermat_Test_66(
             < ((::std::mem::size_of::<[u16; 3511]>() as usize)
                 .wrapping_div((::std::mem::size_of::<u16>() as usize))))
     );
-    let mut term: [u64; 64] = [0_u64; 64];
+    let mut term: [u32; 64] = [0_u32; 64];
     (unsafe { XMP_Move_28(term.as_mut_ptr(), candidate_prime, precision) });
     (unsafe { XMP_Dec_18(term.as_mut_ptr(), precision) });
     {
         let mut i: u32 = 0_u32;
         'loop_: while ((i) < (rounds)) {
             'for_body: {
-                let mut result: [u64; 64] = [0_u64; 64];
-                let mut small_prime: [u64; 64] = [0_u64; 64];
+                let mut result: [u32; 64] = [0_u32; 64];
+                let mut small_prime: [u32; 64] = [0_u32; 64];
                 (unsafe {
                     XMP_Init_25(
                         small_prime.as_mut_ptr(),
                         ((*std::cell::LazyCell::force_mut(&mut *&raw mut primeTable_0))
-                            [(i) as usize] as u64),
+                            [(i) as usize] as u32),
                         precision,
                     )
                 });
@@ -1712,14 +1724,14 @@ pub unsafe fn XMP_Fermat_Test_66(
 }
 pub unsafe fn XMP_Rabin_Miller_Test_67(
     rng: *mut Straw,
-    mut w: *const u64,
+    mut w: *const u32,
     mut rounds: i32,
     mut precision: i32,
 ) -> bool {
-    let mut wminus1: [u64; 64] = [0_u64; 64];
+    let mut wminus1: [u32; 64] = [0_u32; 64];
     (unsafe { XMP_Sub_Int_33(wminus1.as_mut_ptr(), w, 1_u16, false, precision) });
     let mut maxbitprecision: u32 = ((((precision as usize)
-        .wrapping_mul((::std::mem::size_of::<u64>() as usize)))
+        .wrapping_mul((::std::mem::size_of::<u32>() as usize)))
     .wrapping_mul(8_usize)) as u32);
     let mut a: u32 = 0_u32;
     a = 0_u32;
@@ -1731,7 +1743,7 @@ pub unsafe fn XMP_Rabin_Miller_Test_67(
         }
         a.postfix_inc();
     }
-    let mut m: [u64; 64] = [0_u64; 64];
+    let mut m: [u32; 64] = [0_u32; 64];
     (unsafe {
         XMP_Move_28(
             m.as_mut_ptr(),
@@ -1744,9 +1756,9 @@ pub unsafe fn XMP_Rabin_Miller_Test_67(
         let mut i: i32 = 0;
         'loop_: while ((i) < (rounds)) {
             'for_body: {
-                let mut b: [u64; 64] = [0_u64; 64];
-                let mut temp: [u64; 64] = [0_u64; 64];
-                (unsafe { XMP_Init_25(temp.as_mut_ptr(), 2_u64, precision) });
+                let mut b: [u32; 64] = [0_u32; 64];
+                let mut temp: [u32; 64] = [0_u32; 64];
+                (unsafe { XMP_Init_25(temp.as_mut_ptr(), 2_u32, precision) });
                 (unsafe {
                     XMP_Randomize_68(
                         b.as_mut_ptr(),
@@ -1756,7 +1768,7 @@ pub unsafe fn XMP_Rabin_Miller_Test_67(
                         precision,
                     )
                 });
-                let mut z: [u64; 64] = [0_u64; 64];
+                let mut z: [u32; 64] = [0_u32; 64];
                 (unsafe {
                     xmp_exponent_mod_61(
                         z.as_mut_ptr(),
@@ -1781,7 +1793,7 @@ pub unsafe fn XMP_Rabin_Miller_Test_67(
                 j = 1;
                 'loop_: while ((j) < (a as i32)) {
                     'for_body: {
-                        let mut t2: [u64; 64] = [0_u64; 64];
+                        let mut t2: [u32; 64] = [0_u32; 64];
                         (unsafe {
                             xmp_exponent_mod_61(
                                 t2.as_mut_ptr(),
@@ -1819,7 +1831,7 @@ pub unsafe fn XMP_Rabin_Miller_Test_67(
     return true;
 }
 pub unsafe fn XMP_Randomize_69(
-    mut result: *mut u64,
+    mut result: *mut u32,
     rng: *mut Straw,
     mut total_bits: i32,
     mut precision: i32,
@@ -1831,20 +1843,20 @@ pub unsafe fn XMP_Randomize_69(
         ((precision) * (32))
     });
     let mut nbytes: u32 = ((((total_bits) / (8)) + (1)) as u32);
-    (unsafe { XMP_Init_25(result, 0_u64, precision) });
+    (unsafe { XMP_Init_25(result, 0_u32, precision) });
     (unsafe { (*rng).Get((result as *mut ::libc::c_void), (nbytes as i32)) });
     (*(result as *mut u8).offset(((nbytes).wrapping_sub(1_u32)) as isize)) =
         (((*(result as *mut u8).offset(((nbytes).wrapping_sub(1_u32)) as isize)) as i32)
             & (((!((!0) << ((total_bits) % (8)))) as u8) as i32)) as u8;
 }
 pub unsafe fn XMP_Randomize_68(
-    mut result: *mut u64,
+    mut result: *mut u32,
     rng: *mut Straw,
-    mut minval: *const u64,
-    mut maxval: *const u64,
+    mut minval: *const u32,
+    mut maxval: *const u32,
     mut precision: i32,
 ) {
-    let mut range: [u64; 64] = [0_u64; 64];
+    let mut range: [u32; 64] = [0_u32; 64];
     (unsafe { XMP_Sub_32(range.as_mut_ptr(), maxval, minval, false, precision) });
     let mut bit_count: u32 =
         (unsafe { XMP_Count_Bits_26((range.as_mut_ptr()).cast_const(), precision) });
@@ -1862,13 +1874,13 @@ pub unsafe fn XMP_Randomize_68(
         (unsafe { XMP_Randomize_69(result, rng, (bit_count as i32), precision) });
     }
     (unsafe {
-        let _result: *mut u64 = result;
-        let _left_number: *const u64 = (result).cast_const();
+        let _result: *mut u32 = result;
+        let _left_number: *const u32 = (result).cast_const();
         XMP_Add_30(_result, _left_number, minval, false, precision)
     });
 }
-pub unsafe fn XMP_Is_Prime_70(mut prime: *const u64, mut precision: i32) -> bool {
-    if !(((*prime) & (1_u64)) != 0) {
+pub unsafe fn XMP_Is_Prime_70(mut prime: *const u32, mut precision: i32) -> bool {
+    if !(((*prime) & (1_u32)) != 0) {
         return (false);
     }
     if (unsafe { XMP_Is_Small_Prime_64(prime, precision) }) {

@@ -74,7 +74,7 @@ fn fresh_ctor_state() {
         assert_eq!(col.X, *x);
         assert_eq!(col.Y, *y);
         assert_eq!(col.Flasher, -1);
-        assert_eq!(col.IsToRedraw, 1);
+        assert_eq!(col.get_IsToRedraw(), 1);
         assert_eq!(col.BuildableCount, 0);
         assert_eq!(col.Buildables[0].Factory, -1);
         assert_eq!(col.Buildables[74].BuildableType, RTTIType_RTTI_NONE);
@@ -211,7 +211,7 @@ fn add_routing_speech_and_gates() {
     let stub = stub_snapshot();
     assert_eq!(stub[0], 2, "two non-special adds spoke");
     assert_eq!(stub[1], 5, "VOX_NEW_CONSTRUCT");
-    assert_eq!(sb.IsSidebarActive, 0, "Activate(1) is a <100 no-op");
+    assert_eq!(sb.get_IsSidebarActive(), 0, "Activate(1) is a <100 no-op");
     // ScenarioInit suppresses speech; Debug_Map rejects.
     set_scenario_init(true);
     unsafe {
@@ -236,16 +236,16 @@ fn activate_quirk_and_deactivate_side_effects() {
         assert!(!SidebarClass::Activate(&mut *sb, 1));
         assert!(!SidebarClass::Activate(&mut *sb, -1));
         assert!(!SidebarClass::Activate(&mut *sb, 0));
-        sb.IsSidebarActive = 1;
+        sb.set_IsSidebarActive(1);
         assert!(SidebarClass::Activate(&mut *sb, -1), "toggle unreachable");
-        assert_eq!(sb.IsSidebarActive, 1);
+        assert_eq!(sb.get_IsSidebarActive(), 1);
         // >= 100 reaches the switch: default -> off. Session.Play blocks.
         *Session_17_get_mut() = SessionStub { Type: 0, Play: 1 };
         assert!(SidebarClass::Activate(&mut *sb, 100));
-        assert_eq!(sb.IsSidebarActive, 1, "Play blocks the change");
+        assert_eq!(sb.get_IsSidebarActive(), 1, "Play blocks the change");
         *Session_17_get_mut() = SessionStub { Type: 0, Play: 0 };
         assert!(SidebarClass::Activate(&mut *sb, 100));
-        assert_eq!(sb.IsSidebarActive, 0);
+        assert_eq!(sb.get_IsSidebarActive(), 0);
     }
     let stub = stub_snapshot();
     // Deactivate branch: 4 sidebar buttons + 2 strips*(up+down+4 select)
@@ -273,9 +273,9 @@ fn refresh_cells_flags_sidebar() {
     unsafe {
         SidebarClass::Refresh_Cells(&mut sb, 7, list.as_ptr());
     }
-    assert_eq!(sb.IsToRedraw, 1);
-    assert_eq!(sb.Column[0].IsToRedraw, 1);
-    assert_eq!(sb.Column[1].IsToRedraw, 1);
+    assert_eq!(sb.get_IsToRedraw(), 1);
+    assert_eq!(sb.Column[0].get_IsToRedraw(), 1);
+    assert_eq!(sb.Column[1].get_IsToRedraw(), 1);
     let stub = stub_snapshot();
     assert_eq!(stub[17], 1, "PowerClass::Refresh_Cells");
     assert_eq!(stub[18], 1, "Flag_To_Redraw(false)");
@@ -283,10 +283,10 @@ fn refresh_cells_flags_sidebar() {
     // Non-sidebar code: only the power refresh runs.
     let list2 = [5i16];
     unsafe {
-        sb.IsToRedraw = 0;
+        sb.set_IsToRedraw(0);
         SidebarClass::Refresh_Cells(&mut sb, 7, list2.as_ptr());
     }
-    assert_eq!(sb.IsToRedraw, 0);
+    assert_eq!(sb.get_IsToRedraw(), 0);
     assert_eq!(stub_snapshot()[17], 2);
 }
 
@@ -297,11 +297,11 @@ fn activate_repair_upgrade_demolish() {
     unsafe {
         // Repair off->on: redraw flagged, no mouse/help side effects.
         assert!(!SidebarClass::Activate_Repair(&mut *sb, 1));
-        assert_eq!(sb.IsRepairActive, 1);
-        assert_eq!(sb.IsToRedraw, 1);
+        assert_eq!(sb.get_IsRepairActive(), 1);
+        assert_eq!(sb.get_IsToRedraw(), 1);
         // Toggle off: Help_Text(TXT_NONE) + Set_Default_Mouse(NORMAL,false).
         assert!(SidebarClass::Activate_Repair(&mut *sb, -1));
-        assert_eq!(sb.IsRepairActive, 0);
+        assert_eq!(sb.get_IsRepairActive(), 0);
         // No-change call: no redraw side effects.
         let before = stub_snapshot();
         assert!(!SidebarClass::Activate_Repair(&mut *sb, 0));
@@ -387,13 +387,13 @@ fn strip_ai_scroll_animation_and_flash() {
         let mut input: KeyNumType = 0;
         // AI consumes Scroller: starts down-scroll (Slid=24, scrolling).
         assert!(SidebarClass_StripClass::AI(col, &mut input, 0, 0));
-        assert_eq!(col.IsScrolling, 1);
-        assert_eq!(col.IsScrollingDown, 1);
+        assert_eq!(col.get_IsScrolling(), 1);
+        assert_eq!(col.get_IsScrollingDown(), 1);
         // The same call starts the scroll (Slid=24) and ticks it (-12).
         assert_eq!(col.Slid, 12);
         // Next AI: 12-12=0 -> stop, TopIndex++.
         assert!(SidebarClass_StripClass::AI(col, &mut input, 0, 0));
-        assert_eq!(col.IsScrolling, 0);
+        assert_eq!(col.get_IsScrolling(), 0);
         assert_eq!(col.TopIndex, 1);
         assert_eq!(col.Slid, 0);
         // Flash: Stage=6 Rate=1 Timer=0 -> Graphic_Logic advances to 7,
@@ -457,9 +457,9 @@ fn factory_link_abandon_both_levels() {
             5
         ));
         assert_eq!(sb.Column[1].Buildables[0].Factory, 3);
-        assert_eq!(sb.Column[1].IsBuilding, 1);
+        assert_eq!(sb.Column[1].get_IsBuilding(), 1);
         assert_eq!(
-            sb.Column[1].IsToRedraw, 1,
+            sb.Column[1].get_IsToRedraw(), 1,
             "strip Factory_Link flags redraw"
         );
         assert!(SidebarClass::Abandon_Production(
@@ -474,7 +474,7 @@ fn factory_link_abandon_both_levels() {
         ));
     }
     assert_eq!(sb.Column[1].Buildables[0].Factory, -1);
-    assert_eq!(sb.Column[1].IsBuilding, 0);
+    assert_eq!(sb.Column[1].get_IsBuilding(), 0);
     assert_eq!(stub_snapshot()[87 + 3], 1, "pool factory 3 Abandon()");
 }
 
@@ -519,15 +519,15 @@ fn strip_recalc_phases() {
             Type: GameType_GAME_GLYPHX_MULTIPLAYER as i32,
             Play: 0,
         };
-        sb.IsToRedraw = 0;
+        sb.set_IsToRedraw(0);
         SidebarClass::Recalc(&mut *sb);
-        assert_eq!(sb.IsToRedraw, 0);
+        assert_eq!(sb.get_IsToRedraw(), 0);
         *Session_17_get_mut() = SessionStub { Type: 0, Play: 0 };
         SidebarClass::Recalc(&mut *sb);
-        assert_eq!(sb.IsToRedraw, 0, "no column changed, no redraw");
+        assert_eq!(sb.get_IsToRedraw(), 0, "no column changed, no redraw");
         h.SuperWeapon[2].Present = false;
         SidebarClass::Recalc(&mut *sb);
-        assert_eq!(sb.IsToRedraw, 1, "removal propagates redraw");
+        assert_eq!(sb.get_IsToRedraw(), 1, "removal propagates redraw");
         assert_eq!(sb.Column[1].BuildableCount, 0);
     }
     // Debug_Map: strip Recalc no-op.
@@ -575,7 +575,7 @@ fn strip_draw_cameo_and_production() {
             RTTIType_RTTI_UNIT,
             5
         ));
-        col.IsToRedraw = 1;
+        col.set_IsToRedraw(1);
         SidebarClass_StripClass::Draw_It(col, false);
     }
     let stub = stub_snapshot();
@@ -586,7 +586,7 @@ fn strip_draw_cameo_and_production() {
     set_running_as_dll(true);
     let before = stub_snapshot()[54];
     unsafe {
-        sb.Column[1].IsToRedraw = 1;
+        sb.Column[1].set_IsToRedraw(1);
         SidebarClass_StripClass::Draw_It(&mut sb.Column[1], false);
     }
     assert_eq!(stub_snapshot()[54], before);
@@ -630,7 +630,7 @@ fn strip_draw_darken_and_clock() {
             RTTIType_RTTI_UNIT,
             5
         ));
-        col.IsToRedraw = 1;
+        col.set_IsToRedraw(1);
         SidebarClass_StripClass::Draw_It(col, false);
     }
     let stub = stub_snapshot();
@@ -649,8 +649,8 @@ fn sidebar_draw_and_ai_paths() {
         *SidebarShape_30_get_mut() = 0x1111usize as *mut std::ffi::c_void;
         *SidebarMiddleShape_31_get_mut() = 0x2222usize as *mut std::ffi::c_void;
         *SidebarBottomShape_32_get_mut() = 0x3333usize as *mut std::ffi::c_void;
-        sb.IsSidebarActive = 1;
-        sb.IsToRedraw = 1;
+        sb.set_IsSidebarActive(1);
+        sb.set_IsToRedraw(1);
         SidebarClass::Draw_It(&mut sb, false);
     }
     let stub = stub_snapshot();
@@ -660,7 +660,7 @@ fn sidebar_draw_and_ai_paths() {
     assert_eq!(stub[53], 1);
     assert_eq!(stub[73], 1, "LogicPage Lock");
     assert_eq!(stub[74], 1, "Unlock");
-    assert_eq!(sb.IsToRedraw, 0);
+    assert_eq!(sb.get_IsToRedraw(), 0);
     // AI: active sidebar, BScan -> repair on; repair button input ->
     // Repair_Mode_Control(-1); stale IsOn toggles off at the end.
     unsafe {
@@ -669,7 +669,7 @@ fn sidebar_draw_and_ai_paths() {
         SidebarClass::AI(&mut sb, &mut input, 0, 0);
     }
     let stub = stub_snapshot();
-    assert_eq!(sb.IsRepairActive, 1);
+    assert_eq!(sb.get_IsRepairActive(), 1);
     assert_eq!(stub[37], 1, "Repair_Mode_Control");
     assert_eq!(stub[38], -1);
     assert_eq!(stub[83], 1, "Gadget Flag_To_Redraw from Turn_Off");

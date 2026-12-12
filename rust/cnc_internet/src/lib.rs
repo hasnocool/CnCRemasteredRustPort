@@ -343,13 +343,13 @@ pub fn planet_ip_set(value: *const c_char) {
 /// `PlanetWestwoodPortNumber` (`INTERNET.CPP:75`).
 pub fn planet_port_get() -> i64 {
     init();
-    unsafe { *generated::PlanetWestwoodPortNumber_12_get() }
+    unsafe { *generated::PlanetWestwoodPortNumber_12_get() as i64 }
 }
 
 /// Set `PlanetWestwoodPortNumber`.
 pub fn planet_port_set(value: i64) {
     init();
-    unsafe { *generated::PlanetWestwoodPortNumber_12_get_mut() = value };
+    unsafe { *generated::PlanetWestwoodPortNumber_12_get_mut() = value as i32 };
 }
 
 /// `PlanetWestwoodIsHost` (`INTERNET.CPP:76`).
@@ -368,24 +368,24 @@ pub fn planet_is_host_set(value: bool) {
 /// Set `PlanetWestwoodGameID`.
 pub fn planet_game_id_set(value: u64) {
     init();
-    unsafe { *generated::PlanetWestwoodGameID_40_get_mut() = value };
+    unsafe { *generated::PlanetWestwoodGameID_40_get_mut() = value as u32 };
 }
 
 pub fn planet_game_id_get() -> u64 {
     init();
-    unsafe { *generated::PlanetWestwoodGameID_40_get() }
+    unsafe { *generated::PlanetWestwoodGameID_40_get() as u64 }
 }
 
 /// `PlanetWestwoodStartTime` (`INTERNET.CPP:78`).
 /// Set `PlanetWestwoodStartTime`.
 pub fn planet_start_time_set(value: u64) {
     init();
-    unsafe { *generated::PlanetWestwoodStartTime_41_get_mut() = value };
+    unsafe { *generated::PlanetWestwoodStartTime_41_get_mut() = value as u32 };
 }
 
 pub fn planet_start_time_get() -> u64 {
     init();
-    unsafe { *generated::PlanetWestwoodStartTime_41_get() }
+    unsafe { *generated::PlanetWestwoodStartTime_41_get() as u64 }
 }
 
 /// `WChatHWND` (`INTERNET.CPP:79`).
@@ -565,7 +565,7 @@ pub fn snapshot_values() -> [i64; SNAPSHOT_LEN] {
         out[29] = sp.IsMCVDeploy as i64;
         out[30] = sp.IsEarlyWin as i64;
         out[31] = sp.ModernBalance as i64;
-        out[32] = *generated::PlanetWestwoodPortNumber_12_get();
+        out[32] = *generated::PlanetWestwoodPortNumber_12_get() as i64;
         out[33] = *generated::PlanetWestwoodGameID_40_get() as i64;
         out[34] = *generated::PlanetWestwoodStartTime_41_get() as i64;
         out[35] = *generated::WChatHWND_42_get() as i64;

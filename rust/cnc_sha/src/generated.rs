@@ -394,7 +394,7 @@ impl Default for SHAEngine {
         unsafe {
             {
                 let mut __v: SHAEngine = std::mem::zeroed();
-                
+
                 __v
             }
         }

@@ -17,10 +17,11 @@ root="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$root"
 export PATH="$HOME/.cargo/bin:$PATH"
 
-cpp2rust="${CPP2RUST:-/tmp/opencode/cpp2rust/build/cpp2rust/cpp2rust}"
+cpp2rust="${CPP2RUST:-$root/tools/run_cpp2rust.sh}"
 [[ -x "$cpp2rust" ]] || { echo "cpp2rust not found (set CPP2RUST=...)" >&2; exit 1; }
 
 python3 "$root/tools/prepare_sidebar.py" cpp/extracted/sidebar
+find "$root/cpp/extracted/sidebar" \( -name '*.cpp' -o -name '*.h' -o -name '*.hpp' \) -print0 | xargs -0 -r python3 "$root/tools/cnc_long.py"
 
 cd cpp/extracted/sidebar
 python3 - <<'PY'
@@ -43,7 +44,7 @@ PY
 rm -f sidebar.raw.rs
 "$cpp2rust" --model=unsafe --dir=. -o sidebar.raw.rs
 cd "$root"
-python3 tools/normalize_cpp2rust.py cpp/extracted/sidebar/sidebar.raw.rs /tmp/cnc_sidebar.1.rs
+python3 tools/normalize_cpp2rust.py cpp/extracted/sidebar/sidebar.raw.rs /tmp/cnc_sidebar.1.rs --bitfields cpp/extracted/sidebar/bitfields.json
 python3 tools/patch_sidebar.py /tmp/cnc_sidebar.1.rs /tmp/cnc_sidebar.2.rs
 mkdir -p rust/cnc_sidebar/generated
 cp /tmp/cnc_sidebar.2.rs rust/cnc_sidebar/src/generated.rs

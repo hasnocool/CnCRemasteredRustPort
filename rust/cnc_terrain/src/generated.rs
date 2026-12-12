@@ -1,4 +1,8 @@
 use std::ffi::{c_char, c_void};
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub type RTTIType = u8;
 pub const RTTIType_RTTI_NONE: RTTIType = 0;
 pub const RTTIType_RTTI_INFANTRY: RTTIType = 1;
@@ -276,8 +280,8 @@ pub struct TerrainTypeTable {}
 pub struct StageClass {
     pub Stage: u32,
     pub Rate: i32,
-    pub TimerStarted: i64,
-    pub TimerDelay: i64,
+    pub TimerStarted: i32,
+    pub TimerDelay: i32,
 }
 impl StageClass {
     pub unsafe fn Fetch_Stage(this: *const Self) -> i32 {
@@ -291,24 +295,24 @@ impl StageClass {
     }
     pub unsafe fn Set_Rate(this: *mut Self, mut rate: i32) {
         (*this).TimerStarted = (crate::rec_frame());
-        (*this).TimerDelay = (rate as i64);
+        (*this).TimerDelay = rate;
         (*this).Rate = rate;
     }
-    pub unsafe fn Timer_Time(this: *const Self) -> i64 {
-        let mut remain: i64 = (((*this).TimerDelay)
+    pub unsafe fn Timer_Time(this: *const Self) -> i32 {
+        let mut remain: i32 = (((*this).TimerDelay)
             - ((crate::rec_frame()) - ((*this).TimerStarted)));
-        if ((remain) < (0_i64)) {
-            remain = 0_i64;
+        if ((remain) < (0)) {
+            remain = 0;
         }
         return remain;
     }
     pub unsafe fn Graphic_Logic(this: *mut Self) -> bool {
-        if ((unsafe { StageClass::Timer_Time((this).cast_const()) }) == (0_i64))
+        if ((unsafe { StageClass::Timer_Time((this).cast_const()) }) == (0))
             && (((*this).Rate) != (0))
         {
             (*this).Stage.postfix_inc();
             (*this).TimerStarted = (crate::rec_frame());
-            (*this).TimerDelay = ((*this).Rate as i64);
+            (*this).TimerDelay = (*this).Rate;
             return true;
         }
         return false;
@@ -319,7 +323,7 @@ impl Default for StageClass {
         unsafe {
             {
                 let mut __v: StageClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -330,8 +334,8 @@ impl Default for StageClass {
 pub struct ObjectClass {
     pub Stage: u32,
     pub Rate: i32,
-    pub TimerStarted: i64,
-    pub TimerDelay: i64,
+    pub TimerStarted: i32,
+    pub TimerDelay: i32,
 
     pub ID: i32,
     pub RTTI: RTTIType,
@@ -375,7 +379,7 @@ pub unsafe fn construct_1(this: *mut Self, x: *const NoInitClass) {
         (*this).Stage = 0_u32;
         (*this).Rate = 0;
         (*this).TimerStarted = (crate::rec_frame());
-        (*this).TimerDelay = 0_i64;
+        (*this).TimerDelay = 0;
     }
 pub unsafe fn Set_Active(this: *mut Self) {
         (*this).IsActive = 1_u32;
@@ -436,7 +440,7 @@ impl Default for MapClass {
 #[repr(C)]
 #[derive(Copy, Clone, Default)]
 pub struct RuleStub {
-    pub GrowthRate: i64,
+    pub GrowthRate: i32,
 }
 #[repr(C)]
 #[derive(Copy, Clone, Default)]
@@ -461,8 +465,9 @@ pub struct CCINIClass {}
 pub struct TerrainClass {
     pub Stage: u32,
     pub Rate: i32,
-    pub TimerStarted: i64,
-    pub TimerDelay: i64,
+    pub TimerStarted: i32,
+    pub TimerDelay: i32,
+
     pub ID: i32,
     pub RTTI: RTTIType,
     pub IsActive: u32,
@@ -491,7 +496,7 @@ pub unsafe fn construct(this: *mut Self, mut type_: TerrainType, mut cell: i16) 
         (&raw mut (*this).Stage).write(0_u32);
         (&raw mut (*this).Rate).write(0_i32);
         (&raw mut (*this).TimerStarted).write(crate::rec_frame());
-        (&raw mut (*this).TimerDelay).write(0_i64);
+        (&raw mut (*this).TimerDelay).write(0_i32);  // cnc_long pin: long -> i32
         (&raw mut (*this).ID).write(crate::rec_pool_id(this.cast_const()));
         (&raw mut (*this).RTTI).write(RTTIType_RTTI_TERRAIN);
         (&raw mut (*this).IsInLimbo).write(1_u32);
@@ -863,8 +868,8 @@ pub unsafe fn AI(&mut self) {
             == (TerrainType_TERRAIN_MINE as i32))
             && (((crate::rec_frame())
                 % (((*crate::rule_ptr()).GrowthRate)
-                    * (((15) * (60)) as i64)))
-                == (0_i64))
+                    * ((15) * (60))))
+                == (0))
         {
             (unsafe {
                 CellClass::Spread_Tiberium(

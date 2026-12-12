@@ -226,12 +226,12 @@ def main():
     # counter increment) with the runtime trait; restore it in Default.
     text = replace_once(
         text,
-        "impl Default for KeyboardClass {\n    fn default() -> Self {\n        unsafe {\n            {\n                let mut __v: KeyboardClass = std::mem::zeroed();\n                \n                __v\n            }\n        }\n    }\n}\n",
+        "impl Default for KeyboardClass {\n    fn default() -> Self {\n        unsafe {\n            {\n                let mut __v: KeyboardClass = std::mem::zeroed();\n\n                __v\n            }\n        }\n    }\n}\n",
         "impl Default for KeyboardClass {\n    fn default() -> Self {\n        unsafe {\n            {\n                let mut __v: KeyboardClass = std::mem::zeroed();\n                (*StubRecord_2_get_mut()).KeyboardNews.postfix_inc();\n                __v\n            }\n        }\n    }\n}\n",
         "the KeyboardClass default constructor")
     text = replace_once(
         text,
-        "(*Keyboard_9_get_mut()) = {\n            let mut __p: *mut KeyboardClass = Box::leak(Box::new(std::mem::zeroed()));\n            \n            __p\n        };",
+        "(*Keyboard_9_get_mut()) = {\n            let mut __p: *mut KeyboardClass = Box::leak(Box::new(std::mem::zeroed()));\n\n            __p\n        };",
         "(*Keyboard_9_get_mut()) = {\n            let mut __p: *mut KeyboardClass = Box::leak(Box::new(KeyboardClass::default()));\n            __p\n        };",
         "the new KeyboardClass site")
     text = replace_once(

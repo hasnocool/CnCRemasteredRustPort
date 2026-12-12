@@ -6,6 +6,14 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub unsafe fn XY_Cell_0(mut x: i32, mut y: i32) -> i32 {
     return ((((x) & (255)) | (((y) & (255)) << (8))) as i32);
 }
@@ -15,29 +23,29 @@ pub unsafe fn Cell_X_1(mut cell: i32) -> i32 {
 pub unsafe fn Cell_Y_2(mut cell: i32) -> i32 {
     return (((cell) >> (8)) & (255));
 }
-pub unsafe fn Coord_X_3(mut coord: i64) -> i16 {
-    return ((((coord) & (65535_i64)) as i16) as i16);
+pub unsafe fn Coord_X_3(mut coord: i32) -> i16 {
+    return ((((coord) & (65535)) as i16) as i16);
 }
-pub unsafe fn Coord_Y_4(mut coord: i64) -> i16 {
-    return (((((coord) >> (16)) & (65535_i64)) as i16) as i16);
+pub unsafe fn Coord_Y_4(mut coord: i32) -> i16 {
+    return (((((coord) >> (16)) & (65535)) as i16) as i16);
 }
-pub unsafe fn Coord_XCell_5(mut coord: i64) -> i32 {
+pub unsafe fn Coord_XCell_5(mut coord: i32) -> i32 {
     return (((((unsafe { Coord_X_3(coord) }) as i32) >> (8)) as u8) as i32);
 }
-pub unsafe fn Coord_YCell_6(mut coord: i64) -> i32 {
+pub unsafe fn Coord_YCell_6(mut coord: i32) -> i32 {
     return (((((unsafe { Coord_Y_4(coord) }) as i32) >> (8)) as u8) as i32);
 }
-pub unsafe fn Coord_Cell_7(mut coord: i64) -> i32 {
+pub unsafe fn Coord_Cell_7(mut coord: i32) -> i32 {
     return (unsafe {
         let _x: i32 = (unsafe { Coord_XCell_5(coord) });
         let _y: i32 = (unsafe { Coord_YCell_6(coord) });
         XY_Cell_0(_x, _y)
     });
 }
-pub unsafe fn XY_Coord_8(mut x: i16, mut y: i16) -> i64 {
-    return (((((y as u16) as i64) << (16)) | ((x as u16) as i64)) as i64);
+pub unsafe fn XY_Coord_8(mut x: i16, mut y: i16) -> i32 {
+    return (((((y as u16) as i32) << (16)) | ((x as u16) as i32)) as i32);
 }
-pub unsafe fn Cell_Coord_9(mut cell: i32) -> i64 {
+pub unsafe fn Cell_Coord_9(mut cell: i32) -> i32 {
     return (unsafe {
         let _x: i16 = ((((unsafe { Cell_X_1(cell) }) << (8)) + (128)) as i16);
         let _y: i16 = ((((unsafe { Cell_Y_2(cell) }) << (8)) + (128)) as i16);
@@ -175,7 +183,7 @@ pub struct HouseClass {
     pub Idx: i32,
     pub Class: *const HouseTypeClass,
     pub IsHuman: bool,
-    pub Credits: i64,
+    pub Credits: i32,
     pub Edge: i32,
 }
 impl HouseClass {
@@ -187,7 +195,7 @@ impl HouseClass {
                 .cast_const(),
         );
         (&raw mut (*this).IsHuman).write(false);
-        (&raw mut (*this).Credits).write(0_i64);
+        (&raw mut (*this).Credits).write(0);
         (&raw mut (*this).Edge).write((anon_13_SOURCE_NONE as i32));
         (*std::cell::LazyCell::force_mut(&mut *&raw mut record_20))
             .HouseCtorCalls
@@ -203,7 +211,7 @@ impl DefaultConstructibleUnsafe for HouseClass {
         (&raw mut (*this).Idx).write(0);
         (&raw mut (*this).Class).write(std::ptr::null());
         (&raw mut (*this).IsHuman).write(false);
-        (&raw mut (*this).Credits).write(0_i64);
+        (&raw mut (*this).Credits).write(0);
         (&raw mut (*this).Edge).write((anon_13_SOURCE_NONE as i32));
     }
 }
@@ -266,7 +274,7 @@ pub struct TriggerClass {
     pub IniName: [libc::c_char; 32],
     pub Event: i32,
     pub Action: TriggerClass_ActionType,
-    pub Data: i64,
+    pub Data: i32,
     pub House: i32,
     pub Team: *mut TeamTypeClass,
     pub IsPersistant: TriggerClass_PersistantType,
@@ -285,7 +293,7 @@ impl DefaultConstructibleUnsafe for TriggerClass {
         (&raw mut (*this).IniName).write([(0 as libc::c_char); 32]);
         (&raw mut (*this).Event).write((anon_14_EVENT_NONE as i32));
         (&raw mut (*this).Action).write(TriggerClass_ActionType_ACTION_NONE);
-        (&raw mut (*this).Data).write(0_i64);
+        (&raw mut (*this).Data).write(0);
         (&raw mut (*this).House).write((anon_10_HOUSE_NONE as i32));
         (&raw mut (*this).Team).write(std::ptr::null_mut());
         (&raw mut (*this).IsPersistant).write(TriggerClass_PersistantType_VOLATILE);
@@ -1061,7 +1069,7 @@ pub struct MapClass {}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
 pub struct MouseClass {
-    pub TacticalCoord: i64,
+    pub TacticalCoord: i32,
     pub Scenario: i32,
     pub ScenPlayer: ScenarioPlayerType,
     pub ScenDir: ScenarioDirType,
@@ -1071,7 +1079,7 @@ pub struct MouseClass {
 }
 impl DefaultConstructibleUnsafe for MouseClass {
     unsafe fn default_constructor(this: *mut Self) {
-        (&raw mut (*this).TacticalCoord).write(0_i64);
+        (&raw mut (*this).TacticalCoord).write(0);
         (&raw mut (*this).Scenario).write(0);
         (&raw mut (*this).ScenPlayer).write(ScenarioPlayerType_SCEN_PLAYER_GDI);
         (&raw mut (*this).ScenDir).write(ScenarioDirType_SCEN_DIR_WEST);
@@ -2429,11 +2437,12 @@ impl MouseClass {
     }
 }
 impl MouseClass {
-    pub unsafe fn Set_Tactical_Position(this: *mut Self, mut coord: i64) {
+    pub unsafe fn Set_Tactical_Position(this: *mut Self, mut coord: i32) {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut record_20))
             .SetTacticalCalls
             .postfix_inc();
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut record_20)).LastTacticalCoord = coord;
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut record_20)).LastTacticalCoord =
+            (coord as i64);
         (*this).TacticalCoord = coord;
     }
 }
@@ -3378,7 +3387,7 @@ pub unsafe fn CNC_MAPEDDLG_TD_House_Set_95(mut idx: i32, mut field: i32, mut val
                 break 'switch;
             }
             __v if __v == 2 => {
-                (*h).Credits = value;
+                (*h).Credits = (value as i32);
                 break 'switch;
             }
             __v if __v == 3 => {
@@ -3421,7 +3430,7 @@ pub unsafe fn CNC_MAPEDDLG_TD_Trigger_Set_97(mut idx: i32, mut field: i32, mut v
                 break 'switch;
             }
             __v if __v == 2 => {
-                (*t).Data = value;
+                (*t).Data = (value as i32);
                 break 'switch;
             }
             __v if __v == 3 => {
@@ -3599,6 +3608,14 @@ pub unsafe fn CNC_MAPEDDLG_TD_House_Ptr_114(mut idx: i32) -> *mut HouseClass {
     return (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut HouseTable_39))[(idx) as usize]
         as *mut HouseClass);
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 impl MapEditClass {
     pub unsafe fn New_Scenario(this: *mut Self) -> i32 {
         let mut scen_num: i32 = (*this).Scenario;
@@ -3704,7 +3721,7 @@ impl MapEditClass {
         (unsafe { Flag_Cell_67((unsafe { Coord_Cell_7((*this).TacticalCoord) })) });
         (*std::cell::LazyCell::force_mut(&mut *&raw mut ScenarioInit_32)).postfix_inc();
         (unsafe {
-            let _coord: i64 = (unsafe { Cell_Coord_9((*this).Waypoint[(26) as usize]) });
+            let _coord: i32 = (unsafe { Cell_Coord_9((*this).Waypoint[(26) as usize]) });
             MouseClass::Set_Tactical_Position(this, _coord)
         });
         (*std::cell::LazyCell::force_mut(&mut *&raw mut ScenarioInit_32)).postfix_dec();
@@ -5433,9 +5450,9 @@ impl MapEditClass {
         let mut cancel: bool = false;
         let mut theater: i32 = 0_i32;
         let mut orig_theater: i32 = 0_i32;
-        let mut gdi_credits: i64 = 0_i64;
-        let mut nod_credits: i64 = 0_i64;
-        let mut neut_credits: i64 = 0_i64;
+        let mut gdi_credits: i32 = 0_i32;
+        let mut nod_credits: i32 = 0_i32;
+        let mut neut_credits: i32 = 0_i32;
         let mut gdi_edge: i32 = 0_i32;
         let mut nod_edge: i32 = 0_i32;
         let mut level_buf: [libc::c_char; 10] = [(0 as libc::c_char); 10];
@@ -5647,21 +5664,21 @@ impl MapEditClass {
             theater
         };
         if (((*this).ScenPlayer as i32) != (ScenarioPlayerType_SCEN_PLAYER_MPLAYER as i32)) {
-            gdi_credits = (((*(unsafe { HouseClass::As_Pointer((anon_10_HOUSE_GOOD as i32)) }))
-                .Credits)
-                / (1000_i64));
-            nod_credits = (((*(unsafe { HouseClass::As_Pointer((anon_10_HOUSE_BAD as i32)) }))
-                .Credits)
-                / (1000_i64));
-            neut_credits =
-                (((*(unsafe { HouseClass::As_Pointer((anon_10_HOUSE_NEUTRAL as i32)) })).Credits)
-                    / (1000_i64));
+            gdi_credits = ((((*(unsafe { HouseClass::As_Pointer((anon_10_HOUSE_GOOD as i32)) }))
+                .Credits as i64)
+                / (1000_i64)) as i32);
+            nod_credits = ((((*(unsafe { HouseClass::As_Pointer((anon_10_HOUSE_BAD as i32)) }))
+                .Credits as i64)
+                / (1000_i64)) as i32);
+            neut_credits = ((((*(unsafe { HouseClass::As_Pointer((anon_10_HOUSE_NEUTRAL as i32)) }))
+                .Credits as i64)
+                / (1000_i64)) as i32);
             gdi_edge = (*(unsafe { HouseClass::As_Pointer((anon_10_HOUSE_GOOD as i32)) })).Edge;
             nod_edge = (*(unsafe { HouseClass::As_Pointer((anon_10_HOUSE_BAD as i32)) })).Edge;
         } else {
-            gdi_credits = 0_i64;
-            nod_credits = 0_i64;
-            neut_credits = 0_i64;
+            gdi_credits = 0;
+            nod_credits = 0;
+            neut_credits = 0;
             gdi_edge = (anon_13_SOURCE_NONE as i32);
             nod_edge = (anon_13_SOURCE_NONE as i32);
         }
@@ -5980,15 +5997,15 @@ impl MapEditClass {
             return (-1_i32);
         }
         if (((*this).ScenPlayer as i32) != (ScenarioPlayerType_SCEN_PLAYER_MPLAYER as i32)) {
-            gdi_credits = (unsafe { atol_123((gdicred_buf.as_mut_ptr()).cast_const()) });
-            nod_credits = (unsafe { atol_123((nodcred_buf.as_mut_ptr()).cast_const()) });
-            neut_credits = (unsafe { atol_123((neutcred_buf.as_mut_ptr()).cast_const()) });
+            gdi_credits = ((unsafe { atol_123((gdicred_buf.as_mut_ptr()).cast_const()) }) as i32);
+            nod_credits = ((unsafe { atol_123((nodcred_buf.as_mut_ptr()).cast_const()) }) as i32);
+            neut_credits = ((unsafe { atol_123((neutcred_buf.as_mut_ptr()).cast_const()) }) as i32);
             (*(unsafe { HouseClass::As_Pointer((anon_10_HOUSE_GOOD as i32)) })).Credits =
-                ((gdi_credits) * (1000_i64));
+                (((gdi_credits as i64) * (1000_i64)) as i32);
             (*(unsafe { HouseClass::As_Pointer((anon_10_HOUSE_BAD as i32)) })).Credits =
-                ((nod_credits) * (1000_i64));
+                (((nod_credits as i64) * (1000_i64)) as i32);
             (*(unsafe { HouseClass::As_Pointer((anon_10_HOUSE_NEUTRAL as i32)) })).Credits =
-                ((neut_credits) * (1000_i64));
+                (((neut_credits as i64) * (1000_i64)) as i32);
             (*(unsafe { HouseClass::As_Pointer((anon_10_HOUSE_GOOD as i32)) })).Edge = gdi_edge;
             (*(unsafe { HouseClass::As_Pointer((anon_10_HOUSE_BAD as i32)) })).Edge = nod_edge;
         }
@@ -7157,7 +7174,7 @@ impl MapEditClass {
                         {
                             event_idx = (unsafe { ListClass::Current_Index(&raw mut eventlist) });
                             databuf[(0) as usize] = (0 as libc::c_char);
-                            (*(*this).CurTrigger).Data = 0_i64;
+                            (*(*this).CurTrigger).Data = 0;
                             if !(unsafe { TriggerClass::Event_Need_House(event_idx) }) {
                                 (*(*this).CurTrigger).House = (anon_10_HOUSE_NONE as i32);
                             }
@@ -7275,7 +7292,7 @@ impl MapEditClass {
             }
             if (unsafe { TriggerClass::Event_Need_Data(event_idx) }) {
                 (*(*this).CurTrigger).Data =
-                    (unsafe { atol_123((databuf.as_mut_ptr()).cast_const()) });
+                    ((unsafe { atol_123((databuf.as_mut_ptr()).cast_const()) }) as i32);
             }
             if (unsafe { TriggerClass::Event_Need_House(event_idx) }) {
                 (*(*this).CurTrigger).House = house;

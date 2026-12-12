@@ -1,4 +1,8 @@
 use std::ffi::{c_char};
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub type RTTIType = u8;
 pub const RTTIType_RTTI_NONE: RTTIType = 0;
 pub const RTTIType_RTTI_AIRCRAFT: RTTIType = 1;
@@ -132,7 +136,7 @@ unsafe impl<T> Sync for PRECISION_0_SyncCell<T> {}
 unsafe impl<T> Send for PRECISION_0_SyncCell<T> {}
 
 unsafe fn __static_init_PRECISION_0() -> PRECISION_0_SyncCell<u32> {
-    PRECISION_0_SyncCell(unsafe {  (((1) << (16)) as u32) 
+    PRECISION_0_SyncCell(unsafe {  (((1) << (16)) as u32)
     })
 }
 
@@ -187,7 +191,7 @@ impl Default for fixed {
         unsafe {
             {
                 let mut __v: fixed = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -289,7 +293,7 @@ impl Default for DynamicVectorClass_NodeNameType_ptr_ {
             {
                 let mut __v: DynamicVectorClass_NodeNameType_ptr_ =
                     std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -496,7 +500,7 @@ unsafe impl<T> Sync for FramesPerSecond_18_SyncCell<T> {}
 unsafe impl<T> Send for FramesPerSecond_18_SyncCell<T> {}
 
 unsafe fn __static_init_FramesPerSecond_18() -> FramesPerSecond_18_SyncCell<u32> {
-    FramesPerSecond_18_SyncCell(unsafe {  0_u32 
+    FramesPerSecond_18_SyncCell(unsafe {  0_u32
     })
 }
 
@@ -595,17 +599,17 @@ pub unsafe fn AI(this: *mut Self) {
                 &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut Scen_7)).MissionTimer,
             )
         }) {
-            let mut secs: i64 = (((unsafe {
+            let mut secs: i32 = (((unsafe {
                 CDTimerClass_FrameTimerClass_::to_u32(
                     &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut Scen_7))
                         .MissionTimer,
                 )
             })
-            .wrapping_div(15_u32)) as i64);
-            let mut mins: i64 = ((secs) / (60_i64));
-            let mut hours: i64 = ((mins) / (60_i64));
-            secs %= 60_i64;
-            mins %= 60_i64;
+            .wrapping_div(15_u32)) as i32);
+            let mut mins: i32 = ((secs) / (60));
+            let mut hours: i32 = ((mins) / (60));
+            secs %= 60;
+            mins %= 60;
             let mut vox: VoxType = VoxType_VOX_NONE;
             if ((unsafe {
                 CDTimerClass_FrameTimerClass_::to_u32(
@@ -742,9 +746,9 @@ pub unsafe fn AI(this: *mut Self) {
                         )
                     }) as u32),
                 );
-                
+
                     (*std::cell::LazyCell::force_mut(&mut *&raw mut Scen_7)).ShroudTimer = _arg0
-                
+
             });
             if (((*std::cell::LazyCell::force_mut(&mut *&raw mut Session_14)).Type as i32)
                 != (GameEnum_GAME_GLYPHX_MULTIPLAYER as i32))

@@ -6,6 +6,14 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 #[repr(C)]
 #[derive(FnPtrArg, ZeroInitializationUnsafe, MoveAssignableUnsafe)]
 pub struct Straw {
@@ -23,6 +31,10 @@ impl DefaultConstructibleUnsafe for Straw {
         (&raw mut (*this).ChainFrom).write(std::ptr::null_mut());
     }
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub type anon_0 = u32;
 pub const anon_0_SIGNIFICANT_BITS: anon_0 = 15;
 pub type anon_1 = u32;
@@ -43,7 +55,7 @@ pub const anon_1_THROW_AWAY_BITS: anon_1 = 10;
 )]
 #[cpp_into(i32, to_i32, mut_ptr)]
 pub struct RandomClass {
-    pub Seed: u64,
+    pub Seed: u32,
 }
 impl RandomClass {
     pub unsafe fn to_i32(this: *mut Self) -> i32 {
@@ -272,14 +284,14 @@ impl RandomStraw {
     }
 }
 impl RandomStraw {
-    pub unsafe fn Seed_Long(this: *mut Self, mut seed: i64) {
+    pub unsafe fn Seed_Long(this: *mut Self, mut seed: i32) {
         {
             let mut index: i32 = 0;
             'loop_: while ((index as usize)
-                < ((::std::mem::size_of::<i64>() as usize).wrapping_mul(8_usize)))
+                < ((::std::mem::size_of::<i32>() as usize).wrapping_mul(8_usize)))
             {
                 'for_body: {
-                    (unsafe { RandomStraw::Seed_Bit(this, (seed as i32)) });
+                    (unsafe { RandomStraw::Seed_Bit(this, seed) });
                     seed >>= 1;
                 }
                 index.postfix_inc();
@@ -338,18 +350,26 @@ impl RandomStraw {
         }
     }
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 impl RandomClass {
     pub unsafe fn construct(this: *mut Self, mut seed: u32) {
-        (&raw mut (*this).Seed).write((seed as u64));
+        (&raw mut (*this).Seed).write(seed);
     }
 }
 impl RandomClass {}
 impl RandomClass {
     pub unsafe fn operator_call_3(this: *mut Self) -> i32 {
-        (*this).Seed = (((*this).Seed).wrapping_mul((anon_1_MULT_CONSTANT as u64)))
-            .wrapping_add((anon_1_ADD_CONSTANT as u64));
+        (*this).Seed = (((*this).Seed).wrapping_mul((anon_1_MULT_CONSTANT as u32)))
+            .wrapping_add((anon_1_ADD_CONSTANT as u32));
         return (((((*this).Seed) >> (anon_1_THROW_AWAY_BITS as i32))
-            & ((!((!0) << (anon_0_SIGNIFICANT_BITS as i32))) as u64)) as i32);
+            & ((!((!0) << (anon_0_SIGNIFICANT_BITS as i32))) as u32)) as i32);
     }
 }
 impl RandomClass {

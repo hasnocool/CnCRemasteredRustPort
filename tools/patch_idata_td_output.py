@@ -63,7 +63,8 @@ TECHNO_FIELDS = (
     ("Cost", "i32"),
     ("Scenario", "u8"),
     ("Level", "u8"),
-    ("Pre", "i64"),
+    # Pinned: `Pre` is cnc_long (i32); pre-pin LP64 `long` gave i64.
+    ("Pre", "i32"),
     ("Risk", "i32"),
     ("Reward", "i32"),
     ("MaxSpeed", "MPHType"),

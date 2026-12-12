@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // The closure `REDALERT/BDATA.CPP` needs from the object model.
 //
 // BDATA.CPP includes `function.h`, the umbrella that pulls in the whole object
@@ -700,11 +703,11 @@ class CCINIClass
 			(void)section; (void)entry;
 			return defvalue;
 		}
-		long Get_Buildings(char const * section, char const * entry, long) const {
-			return (long)(CNC_Hash(section, entry) & 0xFFFFU);
+		cnc_long Get_Buildings(char const * section, char const * entry, cnc_long) const {
+			return (cnc_long)(CNC_Hash(section, entry) & 0xFFFFU);
 		}
-		long Get_Owners(char const * section, char const * entry, long) const {
-			return (long)(CNC_Hash(section, entry) & 0xFFFFU);
+		cnc_long Get_Owners(char const * section, char const * entry, cnc_long) const {
+			return (cnc_long)(CNC_Hash(section, entry) & 0xFFFFU);
 		}
 		char const * Get_String(char const * section, char const * entry,
 				char const *, char * buffer, int size) const {

@@ -1,4 +1,8 @@
 use std::ffi::{c_char, c_void};
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub unsafe fn Cardinal_To_Fixed_0(mut base: u32, mut cardinal: u32) -> u32 {
     if ((base) == (0_u32)) {
         return ((65535) as u32);
@@ -29,7 +33,7 @@ impl Default for CCFileClass {
         unsafe {
             {
                 let mut __v: CCFileClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -66,18 +70,68 @@ pub struct OptionsClass {
     pub Contrast: u8,
     pub Color: u8,
     pub Tint: u8,
-    pub AutoScroll: u32,
-    pub IsScoreRepeat: u32,
-    pub IsScoreShuffle: u32,
-    pub IsDeathAnnounce: u32,
-    pub IsFreeScroll: u32,
+    /// Packed bitfields: AutoScroll bits 0..1, IsScoreRepeat bits 1..2, IsScoreShuffle bits 2..3, IsDeathAnnounce bits 3..4, IsFreeScroll bits 4..5.
+    pub Bits: u32,
 }
+impl OptionsClass {
+    #[inline]
+    pub fn get_AutoScroll(&self) -> u32 {
+        (((self.Bits >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_AutoScroll(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsScoreRepeat(&self) -> u32 {
+        (((self.Bits >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsScoreRepeat(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsScoreShuffle(&self) -> u32 {
+        (((self.Bits >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsScoreShuffle(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsDeathAnnounce(&self) -> u32 {
+        (((self.Bits >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsDeathAnnounce(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+    #[inline]
+    pub fn get_IsFreeScroll(&self) -> u32 {
+        (((self.Bits >> 4) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsFreeScroll(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 4)) | ((((value & 0x1u32) as u32)) << 4);
+    }
+
+}
+
 impl Default for OptionsClass {
     fn default() -> Self {
         unsafe {
             {
                 let mut __v: OptionsClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -89,10 +143,10 @@ pub unsafe fn One_Time(this: *mut Self) {
     }
 pub unsafe fn Process(this: *mut Self) {}
 pub unsafe fn Set_Shuffle(this: *mut Self, mut on: i32) {
-        (*this).IsScoreShuffle = (on as u32);
+        (*this).set_IsScoreShuffle( (on as u32));
     }
 pub unsafe fn Set_Repeat(this: *mut Self, mut on: i32) {
-        (*this).IsScoreRepeat = (on as u32);
+        (*this).set_IsScoreRepeat( (on as u32));
     }
 pub unsafe fn Set_Score_Volume(this: *mut Self, mut volume: i32) {
         volume = (if ((volume) < (0)) {
@@ -366,14 +420,14 @@ pub unsafe fn Load_Settings(this: *mut Self) {
                 }),
             )
         });
-        (*this).AutoScroll = ((unsafe {
+        (*this).set_AutoScroll( ((unsafe {
             crate::ini_get_int(
                 c"Options".as_ptr(),
                 c"AutoScroll".as_ptr(),
                 1,
                 (buffer).cast_const(),
             )
-        }) as u32);
+        }) as u32));
         (unsafe {
             OptionsClass::Set_Repeat(
                 this,
@@ -400,22 +454,22 @@ pub unsafe fn Load_Settings(this: *mut Self) {
                 }),
             )
         });
-        (*this).IsDeathAnnounce = ((unsafe {
+        (*this).set_IsDeathAnnounce( ((unsafe {
             crate::ini_get_int(
                 c"Options".as_ptr(),
                 c"DeathAnnounce".as_ptr(),
                 0,
                 (buffer).cast_const(),
             )
-        }) as u32);
-        (*this).IsFreeScroll = ((unsafe {
+        }) as u32));
+        (*this).set_IsFreeScroll( ((unsafe {
             crate::ini_get_int(
                 c"Options".as_ptr(),
                 c"FreeScrolling".as_ptr(),
                 0,
                 (buffer).cast_const(),
             )
-        }) as u32);
+        }) as u32));
         (*crate::slow_palette_mut()) = (unsafe {
             crate::ini_get_int(
                 c"Options".as_ptr(),
@@ -437,7 +491,9 @@ pub unsafe fn Load_Settings(this: *mut Self) {
                 (buffer).cast_const(),
             )
         });
-        if ((unsafe { crate::obfuscate((workbuf.as_mut_ptr()).cast_const()) }) == (2980267061_i64)) {
+        if (((unsafe { crate::obfuscate((workbuf.as_mut_ptr()).cast_const()) }) as u32)
+            == (2980267061_u32))
+        {
             (*crate::special_mut()).IsNamed = (true as u8);
         }
         (unsafe {
@@ -452,7 +508,9 @@ pub unsafe fn Load_Settings(this: *mut Self) {
                 (buffer).cast_const(),
             )
         });
-        if ((unsafe { crate::obfuscate((workbuf.as_mut_ptr()).cast_const()) }) == (2628766011_i64)) {
+        if (((unsafe { crate::obfuscate((workbuf.as_mut_ptr()).cast_const()) }) as u32)
+            == (2628766011_u32))
+        {
             (*crate::mplayer_max_mut()) = 6;
         }
         (unsafe {
@@ -467,7 +525,7 @@ pub unsafe fn Load_Settings(this: *mut Self) {
                 (buffer).cast_const(),
             )
         });
-        if ((unsafe { crate::obfuscate((workbuf.as_mut_ptr()).cast_const()) }) == (55912596_i64)) {
+        if ((unsafe { crate::obfuscate((workbuf.as_mut_ptr()).cast_const()) }) == (55912596)) {
             (*crate::special_mut()).IsThreePoint = (true as u8);
         }
         (unsafe {
@@ -482,7 +540,7 @@ pub unsafe fn Load_Settings(this: *mut Self) {
                 (buffer).cast_const(),
             )
         });
-        if ((unsafe { crate::obfuscate((workbuf.as_mut_ptr()).cast_const()) }) == (1407970492_i64)) {
+        if ((unsafe { crate::obfuscate((workbuf.as_mut_ptr()).cast_const()) }) == (1407970492)) {
             (*crate::special_mut()).IsSeparate = (true as u8);
         }
         (unsafe {
@@ -497,7 +555,7 @@ pub unsafe fn Load_Settings(this: *mut Self) {
                 (buffer).cast_const(),
             )
         });
-        if ((unsafe { crate::obfuscate((workbuf.as_mut_ptr()).cast_const()) }) == (273543439_i64)) {
+        if ((unsafe { crate::obfuscate((workbuf.as_mut_ptr()).cast_const()) }) == (273543439)) {
             (*crate::special_mut()).IsMCVDeploy = (true as u8);
         }
         (unsafe {
@@ -512,7 +570,9 @@ pub unsafe fn Load_Settings(this: *mut Self) {
                 (buffer).cast_const(),
             )
         });
-        if ((unsafe { crate::obfuscate((workbuf.as_mut_ptr()).cast_const()) }) == (4152785904_i64)) {
+        if (((unsafe { crate::obfuscate((workbuf.as_mut_ptr()).cast_const()) }) as u32)
+            == (4152785904_u32))
+        {
             (*crate::special_mut()).IsRoad = (true as u8);
         }
         (unsafe {
@@ -527,7 +587,7 @@ pub unsafe fn Load_Settings(this: *mut Self) {
                 (buffer).cast_const(),
             )
         });
-        if ((unsafe { crate::obfuscate((workbuf.as_mut_ptr()).cast_const()) }) == (11234287_i64)) {
+        if ((unsafe { crate::obfuscate((workbuf.as_mut_ptr()).cast_const()) }) == (11234287)) {
             (*crate::special_mut()).IsTreeTarget = (true as u8);
         }
         (unsafe {
@@ -542,7 +602,9 @@ pub unsafe fn Load_Settings(this: *mut Self) {
                 (buffer).cast_const(),
             )
         });
-        if ((unsafe { crate::obfuscate((workbuf.as_mut_ptr()).cast_const()) }) == (3696739506_i64)) {
+        if (((unsafe { crate::obfuscate((workbuf.as_mut_ptr()).cast_const()) }) as u32)
+            == (3696739506_u32))
+        {
             (*crate::special_mut()).IsDefenderAdvantage =
                 (false as u8);
         }
@@ -558,7 +620,7 @@ pub unsafe fn Load_Settings(this: *mut Self) {
                 (buffer).cast_const(),
             )
         });
-        if ((unsafe { crate::obfuscate((workbuf.as_mut_ptr()).cast_const()) }) == (2145266739_i64)) {
+        if ((unsafe { crate::obfuscate((workbuf.as_mut_ptr()).cast_const()) }) == (2145266739)) {
             (*crate::special_mut()).IsVariation = (true as u8);
         }
         (unsafe {
@@ -573,7 +635,9 @@ pub unsafe fn Load_Settings(this: *mut Self) {
                 (buffer).cast_const(),
             )
         });
-        if ((unsafe { crate::obfuscate((workbuf.as_mut_ptr()).cast_const()) }) == (2654503352_i64)) {
+        if (((unsafe { crate::obfuscate((workbuf.as_mut_ptr()).cast_const()) }) as u32)
+            == (2654503352_u32))
+        {
             (*crate::special_mut()).IsSmartDefense =
                 (true as u8);
             (*crate::special_mut()).IsScatter = (true as u8);
@@ -590,7 +654,7 @@ pub unsafe fn Load_Settings(this: *mut Self) {
                 (buffer).cast_const(),
             )
         });
-        if ((unsafe { crate::obfuscate((workbuf.as_mut_ptr()).cast_const()) }) == (1319304159_i64)) {
+        if ((unsafe { crate::obfuscate((workbuf.as_mut_ptr()).cast_const()) }) == (1319304159)) {
             (*crate::special_mut()).IsGross = (true as u8);
         }
         (unsafe {
@@ -605,7 +669,9 @@ pub unsafe fn Load_Settings(this: *mut Self) {
                 (buffer).cast_const(),
             )
         });
-        if ((unsafe { crate::obfuscate((workbuf.as_mut_ptr()).cast_const()) }) == (2897579873_i64)) {
+        if (((unsafe { crate::obfuscate((workbuf.as_mut_ptr()).cast_const()) }) as u32)
+            == (2897579873_u32))
+        {
             (*crate::special_mut()).IsJuvenile = (true as u8);
         }
         (unsafe {
@@ -620,7 +686,9 @@ pub unsafe fn Load_Settings(this: *mut Self) {
                 (buffer).cast_const(),
             )
         });
-        if ((unsafe { crate::obfuscate((workbuf.as_mut_ptr()).cast_const()) }) == (3229920898_i64)) {
+        if (((unsafe { crate::obfuscate((workbuf.as_mut_ptr()).cast_const()) }) as u32)
+            == (3229920898_u32))
+        {
             (*crate::special_mut()).IsScrollMod = (true as u8);
         }
     }
@@ -716,7 +784,7 @@ pub unsafe fn Save_Settings(this: *mut Self) {
             crate::ini_write_int(
                 c"Options".as_ptr(),
                 c"AutoScroll".as_ptr(),
-                ((*this).AutoScroll as i32),
+                ((*this).get_AutoScroll() as i32),
                 buffer,
             )
         });
@@ -724,7 +792,7 @@ pub unsafe fn Save_Settings(this: *mut Self) {
             crate::ini_write_int(
                 c"Options".as_ptr(),
                 c"IsScoreRepeat".as_ptr(),
-                ((*this).IsScoreRepeat as i32),
+                ((*this).get_IsScoreRepeat() as i32),
                 buffer,
             )
         });
@@ -732,7 +800,7 @@ pub unsafe fn Save_Settings(this: *mut Self) {
             crate::ini_write_int(
                 c"Options".as_ptr(),
                 c"IsScoreShuffle".as_ptr(),
-                ((*this).IsScoreShuffle as i32),
+                ((*this).get_IsScoreShuffle() as i32),
                 buffer,
             )
         });
@@ -740,7 +808,7 @@ pub unsafe fn Save_Settings(this: *mut Self) {
             crate::ini_write_int(
                 c"Options".as_ptr(),
                 c"DeathAnnounce".as_ptr(),
-                ((*this).IsDeathAnnounce as i32),
+                ((*this).get_IsDeathAnnounce() as i32),
                 buffer,
             )
         });
@@ -748,7 +816,7 @@ pub unsafe fn Save_Settings(this: *mut Self) {
             crate::ini_write_int(
                 c"Options".as_ptr(),
                 c"FreeScrolling".as_ptr(),
-                ((*this).IsFreeScroll as i32),
+                ((*this).get_IsFreeScroll() as i32),
                 buffer,
             )
         });
@@ -784,11 +852,11 @@ pub unsafe fn Set(this: *mut Self) {
             OptionsClass::Set_Score_Volume(this, _volume)
         });
         (unsafe {
-            let _on: i32 = ((*this).IsScoreRepeat as i32);
+            let _on: i32 = ((*this).get_IsScoreRepeat() as i32);
             OptionsClass::Set_Repeat(this, _on)
         });
         (unsafe {
-            let _on: i32 = ((*this).IsScoreShuffle as i32);
+            let _on: i32 = ((*this).get_IsScoreShuffle() as i32);
             OptionsClass::Set_Shuffle(this, _on)
         });
     }
@@ -839,7 +907,7 @@ unsafe impl<T> Sync for _adjust_18_SyncCell<T> {}
 unsafe impl<T> Send for _adjust_18_SyncCell<T> {}
 
 pub unsafe fn __static_init__adjust_18() -> _adjust_18_SyncCell<[[i32; 8]; 4]> {
-    _adjust_18_SyncCell(unsafe { 
+    _adjust_18_SyncCell(unsafe {
     [
         [2, 2, 1, 1, 1, 1, 1, 1],
         [3, 3, 3, 2, 2, 2, 1, 1],
@@ -882,11 +950,17 @@ impl OptionsClass {
         (*this).Contrast = 128_u8;
         (*this).Tint = 128_u8;
         (*this).Brightness = 128_u8;
-        (*this).AutoScroll = (true as u32);
-        (*this).IsDeathAnnounce = (false as u32);
-        (*this).IsScoreRepeat = (false as u32);
-        (*this).IsScoreShuffle = (false as u32);
-        (*this).IsFreeScroll = (false as u32);
+        // `OPTIONS.H:88-92`'s five flags live in one packed `Bits` word
+        // (see the --bitfields manifest in prepare_options_td.py), so the
+        // constructor writes them through the generated setters. The
+        // struct is zeroed before this runs and the constructor sets all
+        // five flags, so the packed word ends up with exactly the same
+        // bits the original five separate `unsigned` members carried.
+        (*this).set_AutoScroll(true as u32);
+        (*this).set_IsDeathAnnounce(false as u32);
+        (*this).set_IsScoreRepeat(false as u32);
+        (*this).set_IsScoreShuffle(false as u32);
+        (*this).set_IsFreeScroll(false as u32);
     }
 }
 

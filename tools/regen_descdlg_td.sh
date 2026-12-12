@@ -16,8 +16,9 @@
 #      present, the stub carrying exactly the closure, 0 compile errors.
 #   3. `tools/patch_descdlg_td_output.py` is the post-step. It asserts the
 #      shipped values and call sites, then:
-#        * flattens the four gadget base prefixes into their derived structs
-#          (cpp2rust emits no base markers for this non-virtual shape),
+#        * the normaliser flattens the four gadget base prefixes into their
+#          derived structs via hierarchy.json (hoist_only; cpp2rust emits no
+#          base markers for this non-virtual shape),
 #        * restores the base initialisers (`GadgetClass`, `ControlClass`,
 #          `ToggleClass`),
 #        * casts every flattened base call (`Flag_To_Redraw`, `Add_Tail`,
@@ -29,7 +30,7 @@ root="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$root"
 export PATH="$HOME/.cargo/bin:$PATH"
 
-cpp2rust="${CPP2RUST:-/tmp/opencode/cpp2rust/build/cpp2rust/cpp2rust}"
+cpp2rust="${CPP2RUST:-$root/tools/run_cpp2rust.sh}"
 [[ -x "$cpp2rust" ]] || { echo "cpp2rust not found (set CPP2RUST=...)" >&2; exit 1; }
 
 python3 "$root/tools/prepare_descdlg_td.py" cpp/extracted/descdlg_td
@@ -41,7 +42,7 @@ JSON2
 rm -f descdlg.raw.rs
 "$cpp2rust" --model=unsafe --dir=. -o descdlg.raw.rs
 cd "$root"
-python3 tools/normalize_cpp2rust.py cpp/extracted/descdlg_td/descdlg.raw.rs /tmp/cnc_descdlg_td.1.rs
+python3 tools/normalize_cpp2rust.py cpp/extracted/descdlg_td/descdlg.raw.rs /tmp/cnc_descdlg_td.1.rs --hierarchy cpp/extracted/descdlg_td/hierarchy.json
 python3 tools/patch_descdlg_td_output.py /tmp/cnc_descdlg_td.1.rs /tmp/cnc_descdlg_td.2.rs
 cp /tmp/cnc_descdlg_td.2.rs rust/cnc_descdlg_td/src/generated.rs
 mkdir -p rust/cnc_descdlg_td/generated

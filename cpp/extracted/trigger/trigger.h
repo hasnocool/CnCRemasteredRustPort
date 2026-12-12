@@ -56,6 +56,12 @@
 #include	"triggerstub.h"
 
 
+#include	"triggerstub.h"
+
+
+#include	"triggerstub.h"
+
+
 class TriggerClass {
 	public:
 		RTTIType RTTI;

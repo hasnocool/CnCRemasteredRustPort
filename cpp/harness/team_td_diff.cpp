@@ -4,12 +4,32 @@
 //   cpp/harness/team_td_diff.cpp cpp/extracted/team_td/team_td.cpp \
 //   cpp/extracted/team_td/teamstub.cpp \
 //   rust/target/release/libcnc_team_td.a -lpthread -ldl -lm -o /tmp/cnc_team_td_diff
+#include <cstddef>
 #include <cstdio>
 #include <cstring>
 #include <cstdint>
 #define private public
 #include "team_td.h"
 #undef private
+
+// The shipped MSVC layout of `TeamClass`. `TEAM.H:68-137` puts ten
+// `unsigned ...:1` flags after the `Class`/`House` pointers. MSVC
+// allocates that run in a 4-byte `unsigned` unit on the next 4-byte
+// boundary, so the flag word follows `House` directly and `Center` lands
+// 4 bytes later. clang's default (non-MSVC) bitfield layout packs the
+// run into the following bytes instead (`Center` at vptr+34), which is
+// not the shipped layout, so the harness is compiled with
+// `-mms-bitfields` and these assertions pin the MSVC shape. The Rust
+// struct is flattened without the vptr, so every Rust offset is the C++
+// offset minus `sizeof(void *)`.
+static_assert(offsetof(TeamClass, Class) == sizeof(void *) + 16,
+	"Class is not the shipped member after AbstractClass");
+static_assert(offsetof(TeamClass, House) == sizeof(void *) + 24,
+	"House is not the shipped second member");
+static_assert(offsetof(TeamClass, Center) == sizeof(void *) + 36,
+	"the flag word does not occupy one unsigned after House");
+static_assert(offsetof(TeamClass, Total) == sizeof(void *) + 44,
+	"Total is not the shipped member after Center");
 extern "C" {
 void CNC_Team_TargetRegClear(void);
 void cnc_team_td_target_reg_clear(void);
@@ -52,17 +72,17 @@ void *cnc_team_td_house_as_pointer(int);
 void *cnc_team_td_house_pool(int);
 void cnc_team_td_register_target(void *);
 unsigned int cnc_team_td_as_target_cell(int);
-unsigned int cnc_team_td_as_target_coord(unsigned long);
+unsigned int cnc_team_td_as_target_coord(unsigned int);
 int cnc_team_td_as_cell(unsigned int);
-unsigned long cnc_team_td_as_coord(unsigned int);
+unsigned int cnc_team_td_as_coord(unsigned int);
 int cnc_team_td_target_legal(unsigned int);
 void *cnc_team_td_as_techno(unsigned int);
-unsigned long cnc_team_td_xy_coord(int, int);
+unsigned int cnc_team_td_xy_coord(int, int);
 int cnc_team_td_xy_cell(int, int);
-unsigned long cnc_team_td_cell_coord(int);
-int cnc_team_td_coord_cell(unsigned long);
-void cnc_team_td_frame_set(int64_t);
-int64_t cnc_team_td_frame_get(void);
+unsigned int cnc_team_td_cell_coord(int);
+int cnc_team_td_coord_cell(unsigned int);
+void cnc_team_td_frame_set(int32_t);
+int32_t cnc_team_td_frame_get(void);
 void cnc_team_td_game_active_set(int);
 void cnc_team_td_scenario_init_set(int);
 void cnc_team_td_waypoint_set(int, int);
@@ -70,8 +90,8 @@ void cnc_team_td_rec_reset(void);
 int cnc_team_td_rec_count(void);
 int cnc_team_td_rec_kind(int);
 void *cnc_team_td_rec_obj(int);
-int64_t cnc_team_td_rec_a(int);
-int64_t cnc_team_td_rec_b(int);
+int32_t cnc_team_td_rec_a(int);
+int32_t cnc_team_td_rec_b(int);
 void *cnc_team_td_map_cell(int);
 void cnc_team_td_buildings_register(void *);
 void cnc_team_td_buildings_clear(void);
@@ -88,12 +108,12 @@ void *cnc_team_td_units_ptr(int);
 void *cnc_team_td_foot_member(void *);
 int cnc_team_td_foot_id(const void *);
 int cnc_team_td_foot_rtti(const void *);
-unsigned long cnc_team_td_foot_coord(const void *);
+uint32_t cnc_team_td_foot_coord(const void *);
 int cnc_team_td_foot_mission(const void *);
 int cnc_team_td_foot_tarcom(const void *);
 int cnc_team_td_foot_navcom(const void *);
 int cnc_team_td_foot_is_initiated(const void *);
-void cnc_team_td_foot_set_coord(void *, unsigned long);
+void cnc_team_td_foot_set_coord(void *, uint32_t);
 void cnc_team_td_foot_set_strength(void *, int);
 void cnc_team_td_foot_set_active(void *, int);
 void cnc_team_td_foot_set_limbo(void *, int);
@@ -139,13 +159,15 @@ void cnc_team_td_house_set_human(void *, int);
 void cnc_team_td_house_set_player(void *, int);
 void cnc_team_td_house_set_ally(void *, int);
 void cnc_team_td_team_set_flags(void *, int64_t);
+size_t cnc_team_td_struct_size(void);
+size_t cnc_team_td_field_offset(int field);
 void cnc_team_td_team_set_center(void *, int);
 void cnc_team_td_team_set_objective_center(void *, int);
 void cnc_team_td_team_set_target(void *, unsigned int);
 void cnc_team_td_team_set_mission_target(void *, unsigned int);
 void cnc_team_td_team_set_current_mission(void *, int);
-void cnc_team_td_team_set_suspend_timer(void *, int64_t);
-void cnc_team_td_team_set_timeout(void *, int64_t);
+void cnc_team_td_team_set_suspend_timer(void *, int32_t);
+void cnc_team_td_team_set_timeout(void *, int32_t);
 void cnc_team_td_cell_set_threat(int, int);
 void cnc_team_td_map_clear(void);
 void cnc_team_td_teamtypes_clear(void);
@@ -268,6 +290,30 @@ static void tt_setup(bool rs, int tt, int house, int desired, int tti) {
 	if (rs) { cnc_team_td_teamtype_set_house(obj(true, tt), house); cnc_team_td_teamtype_set_classcount(obj(true, tt), 1); cnc_team_td_teamtype_set_member(obj(true, tt), 0, desired, obj(true, tti)); }
 	else { TeamTypeClass *q = (TeamTypeClass *)obj(false, tt); q->House = (HousesType)house; q->ClassCount = 1; q->DesiredNum[0] = (unsigned char)desired; q->Class[0] = (TechnoTypeClass const *)obj(false, tti); }
 }
+static void scenario_layout(void) {
+	// `TEAM.H`'s ten flags share one packed word on the Rust side. The
+	// translator would otherwise give each flag its own `u32`, inflating
+	// TeamClass by 36 bytes and shifting every following field, which
+	// the snapshot comparisons cannot see. The Rust struct omits the
+	// vptr, so each C++ offset must exceed the Rust offset by exactly
+	// `sizeof(void *)`.
+	CHECK(sizeof(TeamClass) - cnc_team_td_struct_size() == sizeof(void *),
+		"sizeof TeamClass (minus vptr)");
+	static char const *const names[] = { "Class", "House", "Bits", "Center", "Total" };
+	size_t const cpp_offsets[] = {
+		offsetof(TeamClass, Class),
+		offsetof(TeamClass, House),
+		offsetof(TeamClass, Center) - 4,
+		offsetof(TeamClass, Center),
+		offsetof(TeamClass, Total),
+	};
+	for (int i = 0; i < (int)(sizeof names / sizeof names[0]); ++i) {
+		char msg[64];
+		std::snprintf(msg, sizeof msg, "offsetof TeamClass.%s (minus vptr)", names[i]);
+		CHECK(cpp_offsets[i] - cnc_team_td_field_offset(i) == sizeof(void *), msg);
+	}
+}
+
 static void scenario_ctor(void) {
 	reset_all();
 	int ctm1 = -1, ctm2 = -1, rtm1 = -1, rtm2 = -1, ctt1 = -1, rtt1 = -1;
@@ -494,6 +540,7 @@ static void scenario_suspend(void) {
 	compare_rec("suspend rec");
 }
 int main(void) {
+	scenario_layout();
 	scenario_ctor();
 	scenario_add_remove();
 	scenario_assign_target();

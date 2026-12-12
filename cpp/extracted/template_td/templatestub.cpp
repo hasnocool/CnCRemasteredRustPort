@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // The out-of-unit state the template closure carries, plus the shipped INI
 // scanner and the concrete pool storage.
 #include "template.h"
@@ -254,7 +257,7 @@ TemplateTypeClass const & TemplateTypeClass::As_Reference(TemplateType type)
 
 bool GameActive = false;
 int ScenarioInit = 0;
-long ShapeBufferSize = 65536;
+cnc_long ShapeBufferSize = 65536;
 TemplateHeapClass Templates;
 MapClass Map;
 

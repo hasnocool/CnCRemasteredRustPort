@@ -1,3 +1,7 @@
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub type anon_0 = u32;
 pub const anon_0_SIGNIFICANT_BITS: anon_0 = 15;
 pub type anon_1 = u32;

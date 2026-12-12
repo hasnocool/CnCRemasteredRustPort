@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // mapeddlgtdstub.cpp -- recorder definitions for TIBERIANDAWN/MAPEDDLG.CPP
 // closure. Translated with the unit; lib.rs mirrors the record
 // accessors.
@@ -805,7 +808,7 @@ void CNC_MAPEDDLG_TD_House_Set(int idx, int field, long long value)
 	switch (field) {
 	case 0: h->Class = &HouseTypeTable[value + 1]; break;
 	case 1: h->IsHuman = value != 0; break;
-	case 2: h->Credits = (long)value; break;
+	case 2: h->Credits = (cnc_long)value; break;
 	case 3: h->Edge = (SourceType)value; break;
 	default: break;
 	}
@@ -821,7 +824,7 @@ void CNC_MAPEDDLG_TD_Trigger_Set(int idx, int field, long long value)
 	switch (field) {
 	case 0: t->Event = (EventType)value; break;
 	case 1: t->Action = (TriggerClass::ActionType)value; break;
-	case 2: t->Data = (long)value; break;
+	case 2: t->Data = (cnc_long)value; break;
 	case 3: t->House = (HousesType)value; break;
 	case 4: t->Team = value < 0 ? 0 : &TeamTable[value]; break;
 	case 5: t->IsPersistant = (TriggerClass::PersistantType)value; break;

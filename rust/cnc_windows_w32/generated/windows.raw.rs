@@ -6,6 +6,22 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub unsafe fn MAX_0(mut a: u16, mut b: u16) -> u16 {
     return if ((b as i32) > (a as i32)) { b } else { a };
 }
@@ -261,7 +277,7 @@ impl GraphicViewPortClass {
         mut y_pixel: i32,
         mut fcolor: i32,
         mut bcolor: i32,
-    ) -> u64 {
+    ) -> u32 {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut PrintCalls_26)).postfix_inc();
         (unsafe {
             let ___dest: *mut libc::c_char =
@@ -277,7 +293,7 @@ impl GraphicViewPortClass {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut PrintY_29)) = y_pixel;
         (*std::cell::LazyCell::force_mut(&mut *&raw mut PrintF_30)) = fcolor;
         (*std::cell::LazyCell::force_mut(&mut *&raw mut PrintB_31)) = bcolor;
-        return ((0) as u64);
+        return ((0) as u32);
     }
 }
 impl GraphicViewPortClass {
@@ -307,9 +323,9 @@ impl GraphicViewPortClass {
         mut dy_pixel: i32,
         mut pixel_width: i32,
         mut pixel_height: i32,
-    ) -> i64 {
+    ) -> i32 {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut BlitCalls_38)).postfix_inc();
-        return ((0) as i64);
+        return (0);
     }
 }
 pub unsafe fn Char_Pixel_Width_40(mut chr: libc::c_char) -> i32 {
@@ -445,35 +461,76 @@ pub unsafe fn CNC_WINDOWS_W32_FillLastColor_58() -> i32 {
 pub unsafe fn CNC_WINDOWS_W32_BlitCalls_59() -> i32 {
     return (*std::cell::LazyCell::force_mut(&mut *&raw mut BlitCalls_38));
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub unsafe fn MAX_60(mut a: i32, mut b: i32) -> i32 {
     return if ((b) > (a)) { b } else { a };
 }
 pub unsafe fn MIN_61(mut a: i32, mut b: i32) -> i32 {
     return if ((b) < (a)) { b } else { a };
 }
-pub unsafe fn MIN_62(mut a: i64, mut b: i64) -> i64 {
-    return if ((b) < (a)) { b } else { a };
-}
-pub static mut ScrollCounter_63: std::cell::LazyCell<i32> =
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+pub static mut ScrollCounter_62: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0 });
-pub static mut Line_64: std::cell::LazyCell<[libc::c_char; 84]> =
+pub static mut Line_63: std::cell::LazyCell<[libc::c_char; 84]> =
     std::cell::LazyCell::new(|| unsafe { [(0 as libc::c_char); 84] });
-pub static mut Pos_65: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0_i32 });
-pub static mut PPos_66: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0_i32 });
-pub static mut WPos_67: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0_i32 });
-pub static mut MainSource_68: std::cell::LazyCell<*mut libc::c_char> =
+pub static mut Pos_64: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0_i32 });
+pub static mut PPos_65: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0_i32 });
+pub static mut WPos_66: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0_i32 });
+pub static mut MainSource_67: std::cell::LazyCell<*mut libc::c_char> =
     std::cell::LazyCell::new(|| unsafe { std::ptr::null_mut() });
-pub static mut AltSource_69: std::cell::LazyCell<*mut libc::c_char> =
+pub static mut AltSource_68: std::cell::LazyCell<*mut libc::c_char> =
     std::cell::LazyCell::new(|| unsafe { std::ptr::null_mut() });
-pub static mut Char_70: std::cell::LazyCell<[libc::c_char; 2]> =
+pub static mut Char_69: std::cell::LazyCell<[libc::c_char; 2]> =
     std::cell::LazyCell::new(|| unsafe { [(0 as libc::c_char); 2] });
-pub static mut Stack_71: std::cell::LazyCell<libc::c_char> =
+pub static mut Stack_70: std::cell::LazyCell<libc::c_char> =
     std::cell::LazyCell::new(|| unsafe { (0 as libc::c_char) });
-pub static mut WordWrapFlag_72: std::cell::LazyCell<libc::c_char> =
+pub static mut WordWrapFlag_71: std::cell::LazyCell<libc::c_char> =
     std::cell::LazyCell::new(|| unsafe { (0 as libc::c_char) });
-pub static mut MoreSpace_73: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 7 });
-pub static mut MoreFColor_74: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
-pub static mut MoreBColor_75: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut MoreSpace_72: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 7 });
+pub static mut MoreFColor_73: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut MoreBColor_74: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut WindowColumns_11: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 40 });
 pub static mut WindowLines_12: std::cell::LazyCell<i32> =
@@ -494,8 +551,8 @@ pub static mut TXT_MoreText_24: std::cell::LazyCell<*mut libc::c_char> =
     std::cell::LazyCell::new(|| unsafe { (c"--More--".as_ptr()).cast_mut() });
 pub static mut Window_More_Ptr_25: std::cell::LazyCell<
     Option<unsafe fn(*const libc::c_char, i32, i32, i32)>,
-> = std::cell::LazyCell::new(|| unsafe { Some(Standard_More_Prompt_76) });
-pub unsafe fn Standard_More_Prompt_76(
+> = std::cell::LazyCell::new(|| unsafe { Some(Standard_More_Prompt_75) });
+pub unsafe fn Standard_More_Prompt_75(
     mut prompt: *const libc::c_char,
     mut space: i32,
     mut fcolor: i32,
@@ -561,7 +618,7 @@ pub unsafe fn Standard_More_Prompt_76(
         )
     });
 }
-pub unsafe fn Set_More_Prompt_77(
+pub unsafe fn Set_More_Prompt_76(
     mut prompt: *const libc::c_char,
     mut space: i32,
     mut fcolor: i32,
@@ -570,27 +627,27 @@ pub unsafe fn Set_More_Prompt_77(
     if !(prompt).is_null() {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut TXT_MoreText_24)) =
             (prompt as *mut libc::c_char);
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut MoreSpace_73)) = space;
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut MoreFColor_74)) = fcolor;
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut MoreBColor_75)) = bcolor;
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut MoreSpace_72)) = space;
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut MoreFColor_73)) = fcolor;
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut MoreBColor_74)) = bcolor;
     } else {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut TXT_MoreText_24)) =
             (c"<MORE>".as_ptr()).cast_mut();
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut MoreSpace_73)) = 7;
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut MoreFColor_74)) = {
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut MoreBColor_75)) = 0;
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut MoreBColor_75))
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut MoreSpace_72)) = 7;
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut MoreFColor_73)) = {
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut MoreBColor_74)) = 0;
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut MoreBColor_74))
         };
     }
 }
-pub unsafe fn Set_More_On_78() {
+pub unsafe fn Set_More_On_77() {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut MoreOn_23)) = 1;
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut ScrollCounter_63)) = 0;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut ScrollCounter_62)) = 0;
 }
-pub unsafe fn Set_More_Off_79() {
+pub unsafe fn Set_More_Off_78() {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut MoreOn_23)) = 0;
 }
-pub unsafe fn Change_Window_80(mut windnum: i32) -> i32 {
+pub unsafe fn Change_Window_79(mut windnum: i32) -> i32 {
     let mut oldwindow: i32 = 0_i32;
     let mut data: *mut i32 = std::ptr::null_mut();
     oldwindow = ((*std::cell::LazyCell::force_mut(&mut *&raw mut Window_22)) as i32);
@@ -605,8 +662,8 @@ pub unsafe fn Change_Window_80(mut windnum: i32) -> i32 {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut WinB_14)) = ((*data.postfix_inc()) as u32);
     (*std::cell::LazyCell::force_mut(&mut *&raw mut WinCx_18)) = ((*data.postfix_inc()) as u32);
     (*std::cell::LazyCell::force_mut(&mut *&raw mut WinCy_19)) = ((*data.postfix_inc()) as u32);
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut ScrollCounter_63)) = 0;
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut WPos_67)) =
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut ScrollCounter_62)) = 0;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut WPos_66)) =
         (((*std::cell::LazyCell::force_mut(&mut *&raw mut WinCx_18)).wrapping_div(
             ((((*std::cell::LazyCell::force_mut(&mut *&raw mut FontWidth_3)) as i32)
                 + (*std::cell::LazyCell::force_mut(&mut *&raw mut FontXSpacing_5)))
@@ -629,13 +686,13 @@ pub unsafe fn Change_Window_80(mut windnum: i32) -> i32 {
                 + (*std::cell::LazyCell::force_mut(&mut *&raw mut FontXSpacing_5))));
     return (oldwindow);
 }
-pub unsafe fn Change_New_Window_81(mut windnum: i32) -> i32 {
+pub unsafe fn Change_New_Window_80(mut windnum: i32) -> i32 {
     let mut oldwindow: i32 = 0_i32;
-    oldwindow = (unsafe { Change_Window_80(windnum) });
-    (unsafe { New_Window_82() });
+    oldwindow = (unsafe { Change_Window_79(windnum) });
+    (unsafe { New_Window_81() });
     return (oldwindow);
 }
-pub unsafe fn New_Window_82() {
+pub unsafe fn New_Window_81() {
     let mut x: i32 = 0_i32;
     let mut y: i32 = 0_i32;
     let mut w: i32 = 0_i32;
@@ -658,16 +715,16 @@ pub unsafe fn New_Window_82() {
         )
     });
     (*std::cell::LazyCell::force_mut(&mut *&raw mut WinCx_18)) = ({
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut WPos_67)) = 0;
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut WPos_67))
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut WPos_66)) = 0;
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut WPos_66))
     } as u32);
     (*std::cell::LazyCell::force_mut(&mut *&raw mut WinCy_19)) = 0_u32;
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut ScrollCounter_63)) = 0;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut ScrollCounter_62)) = 0;
 }
-pub unsafe fn Window_Int_Print_83(mut num: i32) {
-    (unsafe { Window_Print_84(c"%d".as_ptr(), Box::new([(num).into()])) });
+pub unsafe fn Window_Int_Print_82(mut num: i32) {
+    (unsafe { Window_Print_83(c"%d".as_ptr(), Box::new([(num).into()])) });
 }
-pub unsafe fn Window_Print_84(mut string: *const libc::c_char, __args: Box<[VaArg]>) {
+pub unsafe fn Window_Print_83(mut string: *const libc::c_char, __args: Box<[VaArg]>) {
     let mut oldcx: i32 = 0_i32;
     let mut x: i32 = 0_i32;
     let mut y: i32 = 0_i32;
@@ -677,81 +734,81 @@ pub unsafe fn Window_Print_84(mut string: *const libc::c_char, __args: Box<[VaAr
     let mut old_b: i32 = 0_i32;
     let mut arg: *const VaArg = ::std::ptr::null();
     arg = __args.as_ptr();
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut WordWrapFlag_72)) = (0 as libc::c_char);
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut Pos_65)) = {
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut PPos_66)) = 0;
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut PPos_66))
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut WordWrapFlag_71)) = (0 as libc::c_char);
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut Pos_64)) = {
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut PPos_65)) = 0;
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut PPos_65))
     };
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut Line_64))[(0) as usize] =
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut Line_63))[(0) as usize] =
         ('\0' as libc::c_char);
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut Char_70))[(0) as usize] = {
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut Char_70))[(1) as usize] =
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut Char_69))[(0) as usize] = {
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut Char_69))[(1) as usize] =
             (0 as libc::c_char);
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut Char_70))[(1) as usize]
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut Char_69))[(1) as usize]
     };
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut MainSource_68)) =
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut MainSource_67)) =
         ((&(*string.offset((0) as isize)) as *const libc::c_char) as *const libc::c_char
             as *mut libc::c_char);
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut AltSource_69)) = std::ptr::null_mut();
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut AltSource_68)) = std::ptr::null_mut();
     old_c = ((*std::cell::LazyCell::force_mut(&mut *&raw mut WinC_15)) as i32);
     old_b = ((*std::cell::LazyCell::force_mut(&mut *&raw mut WinB_14)) as i32);
     'loop_: while true {
-        c = (unsafe { Fetch_Char_85() });
+        c = (unsafe { Fetch_Char_84() });
         if !(c != 0) {
             break;
         }
-        if !(!(*std::cell::LazyCell::force_mut(&mut *&raw mut AltSource_69)).is_null()) {
+        if !(!(*std::cell::LazyCell::force_mut(&mut *&raw mut AltSource_68)).is_null()) {
             if ((c as i32) == (('%' as libc::c_char) as i32)) {
                 'switch: {
                     match {
                         (unsafe {
-                            tolower_86(
-                                ((*std::cell::LazyCell::force_mut(&mut *&raw mut Char_70))
+                            tolower_85(
+                                ((*std::cell::LazyCell::force_mut(&mut *&raw mut Char_69))
                                     [(0) as usize] as i32),
                             )
                         })
                     } {
                         __v if __v == (('s' as libc::c_char) as i32) => {
-                            (*std::cell::LazyCell::force_mut(&mut *&raw mut AltSource_69)) =
+                            (*std::cell::LazyCell::force_mut(&mut *&raw mut AltSource_68)) =
                                 arg.arg::<*mut libc::c_char>();
-                            if !(*std::cell::LazyCell::force_mut(&mut *&raw mut AltSource_69))
+                            if !(*std::cell::LazyCell::force_mut(&mut *&raw mut AltSource_68))
                                 .is_null()
                             {
-                                (*std::cell::LazyCell::force_mut(&mut *&raw mut Stack_71)) =
-                                    (*std::cell::LazyCell::force_mut(&mut *&raw mut Char_70))
+                                (*std::cell::LazyCell::force_mut(&mut *&raw mut Stack_70)) =
+                                    (*std::cell::LazyCell::force_mut(&mut *&raw mut Char_69))
                                         [(1) as usize];
-                                (*std::cell::LazyCell::force_mut(&mut *&raw mut Char_70))
+                                (*std::cell::LazyCell::force_mut(&mut *&raw mut Char_69))
                                     [(0) as usize] = {
-                                    (*std::cell::LazyCell::force_mut(&mut *&raw mut Char_70))
+                                    (*std::cell::LazyCell::force_mut(&mut *&raw mut Char_69))
                                         [(1) as usize] = ('\0' as libc::c_char);
-                                    (*std::cell::LazyCell::force_mut(&mut *&raw mut Char_70))
+                                    (*std::cell::LazyCell::force_mut(&mut *&raw mut Char_69))
                                         [(1) as usize]
                                 };
-                                c = (unsafe { Fetch_Char_85() });
+                                c = (unsafe { Fetch_Char_84() });
                             }
                             break 'switch;
                         }
                         __v if __v == (('d' as libc::c_char) as i32) => {
-                            (*std::cell::LazyCell::force_mut(&mut *&raw mut AltSource_69)) =
+                            (*std::cell::LazyCell::force_mut(&mut *&raw mut AltSource_68)) =
                                 buffer.as_mut_ptr();
                             (unsafe {
-                                sprintf_87(
+                                sprintf_86(
                                     buffer.as_mut_ptr(),
                                     c"%d".as_ptr(),
                                     Box::new([(arg.arg::<i32>()).into()]),
                                 )
                             });
-                            (*std::cell::LazyCell::force_mut(&mut *&raw mut Stack_71)) =
-                                (*std::cell::LazyCell::force_mut(&mut *&raw mut Char_70))
+                            (*std::cell::LazyCell::force_mut(&mut *&raw mut Stack_70)) =
+                                (*std::cell::LazyCell::force_mut(&mut *&raw mut Char_69))
                                     [(1) as usize];
-                            (*std::cell::LazyCell::force_mut(&mut *&raw mut Char_70))
+                            (*std::cell::LazyCell::force_mut(&mut *&raw mut Char_69))
                                 [(0) as usize] = {
-                                (*std::cell::LazyCell::force_mut(&mut *&raw mut Char_70))
+                                (*std::cell::LazyCell::force_mut(&mut *&raw mut Char_69))
                                     [(1) as usize] = ('\0' as libc::c_char);
-                                (*std::cell::LazyCell::force_mut(&mut *&raw mut Char_70))
+                                (*std::cell::LazyCell::force_mut(&mut *&raw mut Char_69))
                                     [(1) as usize]
                             };
-                            c = (unsafe { Fetch_Char_85() });
+                            c = (unsafe { Fetch_Char_84() });
                             break 'switch;
                         }
                         _ => {
@@ -763,97 +820,97 @@ pub unsafe fn Window_Print_84(mut string: *const libc::c_char, __args: Box<[VaAr
         }
         switch!(match (c as i32) {
             __v if __v == 25 => {
-                (unsafe { Flush_Line_88() });
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut WPos_67)) =
-                    ((unsafe { Fetch_Char_85() }) as i32);
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut WPos_67)) = (unsafe {
-                    MAX_60(0, (*std::cell::LazyCell::force_mut(&mut *&raw mut WPos_67)))
+                (unsafe { Flush_Line_87() });
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut WPos_66)) =
+                    ((unsafe { Fetch_Char_84() }) as i32);
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut WPos_66)) = (unsafe {
+                    MAX_60(0, (*std::cell::LazyCell::force_mut(&mut *&raw mut WPos_66)))
                 });
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut WPos_67)) = (unsafe {
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut WPos_66)) = (unsafe {
                     MIN_61(
                         ((*std::cell::LazyCell::force_mut(&mut *&raw mut WindowColumns_11)) - (1)),
-                        (*std::cell::LazyCell::force_mut(&mut *&raw mut WPos_67)),
+                        (*std::cell::LazyCell::force_mut(&mut *&raw mut WPos_66)),
                     )
                 });
                 (*std::cell::LazyCell::force_mut(&mut *&raw mut WinCx_18)) =
-                    (((*std::cell::LazyCell::force_mut(&mut *&raw mut WPos_67))
+                    (((*std::cell::LazyCell::force_mut(&mut *&raw mut WPos_66))
                         * (((*std::cell::LazyCell::force_mut(&mut *&raw mut FontWidth_3)) as i32)
                             + (*std::cell::LazyCell::force_mut(&mut *&raw mut FontXSpacing_5))))
                         as u32);
                 break;
             }
             __v if __v == 26 => {
-                (unsafe { Flush_Line_88() });
+                (unsafe { Flush_Line_87() });
                 (*std::cell::LazyCell::force_mut(&mut *&raw mut WinCy_19)) =
-                    ((unsafe { Fetch_Char_85() }) as u32);
+                    ((unsafe { Fetch_Char_84() }) as u32);
                 (*std::cell::LazyCell::force_mut(&mut *&raw mut WinCy_19)) = ((unsafe {
-                    MIN_62(
-                        (((*std::cell::LazyCell::force_mut(&mut *&raw mut WindowLines_12)) as i64)
-                            - (1_i64)),
-                        ((*std::cell::LazyCell::force_mut(&mut *&raw mut WinCy_19)) as i64),
+                    MIN_61(
+                        (((*std::cell::LazyCell::force_mut(&mut *&raw mut WindowLines_12)) as i32)
+                            - (1)),
+                        ((*std::cell::LazyCell::force_mut(&mut *&raw mut WinCy_19)) as i32),
                     )
                 })
                     as u32);
                 break;
             }
             __v if __v == 1 => {
-                (unsafe { Flush_Line_88() });
+                (unsafe { Flush_Line_87() });
                 if !(*std::cell::LazyCell::force_mut(&mut *&raw mut Window_More_Ptr_25)).is_none() {
                     (unsafe {
                         (*std::cell::LazyCell::force_mut(&mut *&raw mut Window_More_Ptr_25))
                             .unwrap()(
                             (*std::cell::LazyCell::force_mut(&mut *&raw mut TXT_MoreText_24))
                                 .cast_const(),
-                            (*std::cell::LazyCell::force_mut(&mut *&raw mut MoreSpace_73)),
-                            (*std::cell::LazyCell::force_mut(&mut *&raw mut MoreFColor_74)),
-                            (*std::cell::LazyCell::force_mut(&mut *&raw mut MoreBColor_75)),
+                            (*std::cell::LazyCell::force_mut(&mut *&raw mut MoreSpace_72)),
+                            (*std::cell::LazyCell::force_mut(&mut *&raw mut MoreFColor_73)),
+                            (*std::cell::LazyCell::force_mut(&mut *&raw mut MoreBColor_74)),
                         )
                     });
                 }
                 break;
             }
             __v if __v == 12 => {
-                (unsafe { New_Window_82() });
+                (unsafe { New_Window_81() });
                 break;
             }
             __v if __v == ((13) | (4096)) => {
-                (unsafe { Flush_Line_88() });
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut ScrollCounter_63)).postfix_inc();
+                (unsafe { Flush_Line_87() });
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut ScrollCounter_62)).postfix_inc();
                 (*std::cell::LazyCell::force_mut(&mut *&raw mut WinCx_18)) = 0_u32;
                 (*std::cell::LazyCell::force_mut(&mut *&raw mut WinCy_19)).postfix_inc();
                 break;
             }
             __v if __v == 2 => {
-                (unsafe { Flush_Line_88() });
+                (unsafe { Flush_Line_87() });
                 (*std::cell::LazyCell::force_mut(&mut *&raw mut WinB_14)) =
-                    ((unsafe { Fetch_Char_85() }) as u32);
+                    ((unsafe { Fetch_Char_84() }) as u32);
                 break;
             }
             __v if __v == 6 => {
-                (unsafe { Flush_Line_88() });
+                (unsafe { Flush_Line_87() });
                 (*std::cell::LazyCell::force_mut(&mut *&raw mut WinC_15)) =
-                    ((unsafe { Fetch_Char_85() }) as u32);
+                    ((unsafe { Fetch_Char_84() }) as u32);
                 break;
             }
             __v if __v == ((9) | (4096)) => {
-                (unsafe { Flush_Line_88() });
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut WPos_67)) =
-                    ((((*std::cell::LazyCell::force_mut(&mut *&raw mut WPos_67)) + (8)) & (65528))
+                (unsafe { Flush_Line_87() });
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut WPos_66)) =
+                    ((((*std::cell::LazyCell::force_mut(&mut *&raw mut WPos_66)) + (8)) & (65528))
                         - (1));
-                if ((*std::cell::LazyCell::force_mut(&mut *&raw mut WPos_67))
+                if ((*std::cell::LazyCell::force_mut(&mut *&raw mut WPos_66))
                     >= (*std::cell::LazyCell::force_mut(&mut *&raw mut WindowColumns_11)))
                 {
-                    (*std::cell::LazyCell::force_mut(&mut *&raw mut WPos_67)) = 0;
+                    (*std::cell::LazyCell::force_mut(&mut *&raw mut WPos_66)) = 0;
                 }
                 (*std::cell::LazyCell::force_mut(&mut *&raw mut WinCx_18)) =
-                    (((*std::cell::LazyCell::force_mut(&mut *&raw mut WPos_67))
+                    (((*std::cell::LazyCell::force_mut(&mut *&raw mut WPos_66))
                         * (((*std::cell::LazyCell::force_mut(&mut *&raw mut FontWidth_3)) as i32)
                             + (*std::cell::LazyCell::force_mut(&mut *&raw mut FontXSpacing_5))))
                         as u32);
                 break;
             }
             __v if __v == 20 => {
-                (unsafe { Flush_Line_88() });
+                (unsafe { Flush_Line_87() });
                 oldcx = ((*std::cell::LazyCell::force_mut(&mut *&raw mut WinCx_18)) as i32);
                 x = (((*std::cell::LazyCell::force_mut(&mut *&raw mut WinX_16)) << (3)) as i32);
                 y = (((*std::cell::LazyCell::force_mut(&mut *&raw mut WinY_17)).wrapping_add(
@@ -863,15 +920,15 @@ pub unsafe fn Window_Print_84(mut string: *const libc::c_char, __args: Box<[VaAr
                             as u32),
                     )),
                 )) as i32);
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut WPos_67)) =
-                    ((((*std::cell::LazyCell::force_mut(&mut *&raw mut WPos_67)) + (8)) & (65528))
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut WPos_66)) =
+                    ((((*std::cell::LazyCell::force_mut(&mut *&raw mut WPos_66)) + (8)) & (65528))
                         - (1));
-                if ((*std::cell::LazyCell::force_mut(&mut *&raw mut WPos_67))
+                if ((*std::cell::LazyCell::force_mut(&mut *&raw mut WPos_66))
                     >= (*std::cell::LazyCell::force_mut(&mut *&raw mut WindowColumns_11)))
                 {
                     (*std::cell::LazyCell::force_mut(&mut *&raw mut WinCx_18)) = ({
-                        (*std::cell::LazyCell::force_mut(&mut *&raw mut WPos_67)) = 0;
-                        (*std::cell::LazyCell::force_mut(&mut *&raw mut WPos_67))
+                        (*std::cell::LazyCell::force_mut(&mut *&raw mut WPos_66)) = 0;
+                        (*std::cell::LazyCell::force_mut(&mut *&raw mut WPos_66))
                     }
                         as u32);
                     (unsafe {
@@ -898,12 +955,12 @@ pub unsafe fn Window_Print_84(mut string: *const libc::c_char, __args: Box<[VaAr
                             ((*std::cell::LazyCell::force_mut(&mut *&raw mut WinB_14)) as u8),
                         )
                     });
-                    (*std::cell::LazyCell::force_mut(&mut *&raw mut ScrollCounter_63))
+                    (*std::cell::LazyCell::force_mut(&mut *&raw mut ScrollCounter_62))
                         .postfix_inc();
                     (*std::cell::LazyCell::force_mut(&mut *&raw mut WinCy_19)).postfix_inc();
                 } else {
                     (*std::cell::LazyCell::force_mut(&mut *&raw mut WinCx_18)) =
-                        (((*std::cell::LazyCell::force_mut(&mut *&raw mut WPos_67))
+                        (((*std::cell::LazyCell::force_mut(&mut *&raw mut WPos_66))
                             * (((*std::cell::LazyCell::force_mut(&mut *&raw mut FontWidth_3))
                                 as i32)
                                 + (*std::cell::LazyCell::force_mut(&mut *&raw mut FontXSpacing_5))))
@@ -940,26 +997,26 @@ pub unsafe fn Window_Print_84(mut string: *const libc::c_char, __args: Box<[VaAr
                 c = (127 as libc::c_char);
             }
             _ => {
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut PPos_66)) +=
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut PPos_65)) +=
                     (unsafe { Char_Pixel_Width_40(c) });
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut Line_64))
-                    [((*std::cell::LazyCell::force_mut(&mut *&raw mut Pos_65)).postfix_inc())
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut Line_63))
+                    [((*std::cell::LazyCell::force_mut(&mut *&raw mut Pos_64)).postfix_inc())
                         as usize] = c;
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut Line_64))
-                    [(*std::cell::LazyCell::force_mut(&mut *&raw mut Pos_65)) as usize] =
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut Line_63))
+                    [(*std::cell::LazyCell::force_mut(&mut *&raw mut Pos_64)) as usize] =
                     ('\0' as libc::c_char);
                 if (((*std::cell::LazyCell::force_mut(&mut *&raw mut WinCx_18)).wrapping_add(
-                    ((*std::cell::LazyCell::force_mut(&mut *&raw mut PPos_66)) as u32),
+                    ((*std::cell::LazyCell::force_mut(&mut *&raw mut PPos_65)) as u32),
                 )) > ((*std::cell::LazyCell::force_mut(&mut *&raw mut WindowWidth_13)) as u32))
                 {
-                    (unsafe { Flush_Line_88() });
+                    (unsafe { Flush_Line_87() });
                 }
                 break;
             }
         });
     }
-    if ((*std::cell::LazyCell::force_mut(&mut *&raw mut Pos_65)) != 0) {
-        (unsafe { Flush_Line_88() });
+    if ((*std::cell::LazyCell::force_mut(&mut *&raw mut Pos_64)) != 0) {
+        (unsafe { Flush_Line_87() });
     }
     (*std::cell::LazyCell::force_mut(&mut *&raw mut WindowList_2))
         [(*std::cell::LazyCell::force_mut(&mut *&raw mut Window_22)) as usize]
@@ -982,20 +1039,20 @@ pub unsafe fn Window_Print_84(mut string: *const libc::c_char, __args: Box<[VaAr
         (*std::cell::LazyCell::force_mut(&mut *&raw mut WinB_14))
     } as i32);
 }
-pub unsafe fn Scroll_Window_89() {
+pub unsafe fn Scroll_Window_88() {
     let mut y: i32 = 0_i32;
-    if ((*std::cell::LazyCell::force_mut(&mut *&raw mut ScrollCounter_63))
+    if ((*std::cell::LazyCell::force_mut(&mut *&raw mut ScrollCounter_62))
         >= ((*std::cell::LazyCell::force_mut(&mut *&raw mut WindowLines_12)) - (1)))
         && ((*std::cell::LazyCell::force_mut(&mut *&raw mut MoreOn_23)) != 0)
     {
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut ScrollCounter_63)) = 0;
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut ScrollCounter_62)) = 0;
         if !(*std::cell::LazyCell::force_mut(&mut *&raw mut Window_More_Ptr_25)).is_none() {
             (unsafe {
                 (*std::cell::LazyCell::force_mut(&mut *&raw mut Window_More_Ptr_25)).unwrap()(
                     (*std::cell::LazyCell::force_mut(&mut *&raw mut TXT_MoreText_24)).cast_const(),
-                    (*std::cell::LazyCell::force_mut(&mut *&raw mut MoreSpace_73)),
-                    (*std::cell::LazyCell::force_mut(&mut *&raw mut MoreFColor_74)),
-                    (*std::cell::LazyCell::force_mut(&mut *&raw mut MoreBColor_75)),
+                    (*std::cell::LazyCell::force_mut(&mut *&raw mut MoreSpace_72)),
+                    (*std::cell::LazyCell::force_mut(&mut *&raw mut MoreFColor_73)),
+                    (*std::cell::LazyCell::force_mut(&mut *&raw mut MoreBColor_74)),
                 )
             });
         }
@@ -1061,7 +1118,7 @@ pub unsafe fn Scroll_Window_89() {
         )
     });
 }
-pub unsafe fn Flush_Line_88() {
+pub unsafe fn Flush_Line_87() {
     let mut breakit: i32 = 0_i32;
     let mut breaksize: i32 = 0_i32;
     let mut breakwidth: i32 = 0_i32;
@@ -1073,7 +1130,7 @@ pub unsafe fn Flush_Line_88() {
     'loop_: while ((*std::cell::LazyCell::force_mut(&mut *&raw mut WinCy_19))
         >= ((*std::cell::LazyCell::force_mut(&mut *&raw mut WindowLines_12)) as u32))
     {
-        (unsafe { Scroll_Window_89() });
+        (unsafe { Scroll_Window_88() });
         if ((*std::cell::LazyCell::force_mut(&mut *&raw mut WinCy_19))
             >= ((*std::cell::LazyCell::force_mut(&mut *&raw mut WindowLines_12)) as u32))
         {
@@ -1090,17 +1147,17 @@ pub unsafe fn Flush_Line_88() {
         )),
     )) as i32);
     breakwidth = (*std::cell::LazyCell::force_mut(&mut *&raw mut WindowWidth_13));
-    breakpoint = (*std::cell::LazyCell::force_mut(&mut *&raw mut Pos_65));
-    breaksize = (*std::cell::LazyCell::force_mut(&mut *&raw mut PPos_66));
+    breakpoint = (*std::cell::LazyCell::force_mut(&mut *&raw mut Pos_64));
+    breaksize = (*std::cell::LazyCell::force_mut(&mut *&raw mut PPos_65));
     if (((*std::cell::LazyCell::force_mut(&mut *&raw mut WinCx_18))
         .wrapping_add((breaksize as u32)))
         > (breakwidth as u32))
     {
-        if ((*std::cell::LazyCell::force_mut(&mut *&raw mut ScrollCounter_63))
+        if ((*std::cell::LazyCell::force_mut(&mut *&raw mut ScrollCounter_62))
             >= ((*std::cell::LazyCell::force_mut(&mut *&raw mut WindowLines_12)) - (1)))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut MoreOn_23)) != 0)
         {
-            breakwidth -= ((*std::cell::LazyCell::force_mut(&mut *&raw mut MoreSpace_73))
+            breakwidth -= ((*std::cell::LazyCell::force_mut(&mut *&raw mut MoreSpace_72))
                 * (((*std::cell::LazyCell::force_mut(&mut *&raw mut FontWidth_3)) as i32)
                     + (*std::cell::LazyCell::force_mut(&mut *&raw mut FontXSpacing_5))));
         }
@@ -1112,7 +1169,7 @@ pub unsafe fn Flush_Line_88() {
         'loop_: while ((index) > (0)) {
             'for_body: {
                 breakchar =
-                    (*std::cell::LazyCell::force_mut(&mut *&raw mut Line_64))[(index) as usize];
+                    (*std::cell::LazyCell::force_mut(&mut *&raw mut Line_63))[(index) as usize];
                 breaksize -= (unsafe { Char_Pixel_Width_40(breakchar) });
                 if !(breakit != 0) {
                     if ((breaksize) <= (breakwidth)) {
@@ -1121,7 +1178,7 @@ pub unsafe fn Flush_Line_88() {
                 }
                 if (breakit != 0) && ((breakchar as i32) == (32)) {
                     breakpoint = index;
-                    (*std::cell::LazyCell::force_mut(&mut *&raw mut WordWrapFlag_72)) =
+                    (*std::cell::LazyCell::force_mut(&mut *&raw mut WordWrapFlag_71)) =
                         (0 as libc::c_char);
                     break 'loop_;
                 }
@@ -1130,26 +1187,26 @@ pub unsafe fn Flush_Line_88() {
         }
         if !(index != 0) {
             if ((*std::cell::LazyCell::force_mut(&mut *&raw mut WinCx_18)) != 0)
-                && (!((*std::cell::LazyCell::force_mut(&mut *&raw mut WordWrapFlag_72)) != 0))
+                && (!((*std::cell::LazyCell::force_mut(&mut *&raw mut WordWrapFlag_71)) != 0))
             {
                 breakpoint = {
                     breaksize = 0;
                     breaksize
                 };
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut WordWrapFlag_72)) =
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut WordWrapFlag_71)) =
                     (1 as libc::c_char);
             } else {
                 breakpoint = breakit;
             }
         }
     }
-    breakchar = (*std::cell::LazyCell::force_mut(&mut *&raw mut Line_64))[(breakpoint) as usize];
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut Line_64))[(breakpoint) as usize] =
+    breakchar = (*std::cell::LazyCell::force_mut(&mut *&raw mut Line_63))[(breakpoint) as usize];
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut Line_63))[(breakpoint) as usize] =
         ('\0' as libc::c_char);
     (unsafe {
         GraphicViewPortClass::Print(
             &raw mut (*(*std::cell::LazyCell::force_mut(&mut *&raw mut LogicPage_10))),
-            ((*std::cell::LazyCell::force_mut(&mut *&raw mut Line_64)).as_mut_ptr()).cast_const(),
+            ((*std::cell::LazyCell::force_mut(&mut *&raw mut Line_63)).as_mut_ptr()).cast_const(),
             x,
             y,
             ((*std::cell::LazyCell::force_mut(&mut *&raw mut WinC_15)) as i32),
@@ -1158,69 +1215,69 @@ pub unsafe fn Flush_Line_88() {
     });
     (*std::cell::LazyCell::force_mut(&mut *&raw mut WinCx_18)) =
         (*std::cell::LazyCell::force_mut(&mut *&raw mut WinCx_18)).wrapping_add((breaksize as u32));
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut Line_64))[(breakpoint) as usize] = breakchar;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut Line_63))[(breakpoint) as usize] = breakchar;
     if ((breakchar as i32) == (32)) {
         breakpoint.postfix_inc();
     }
-    if (((*std::cell::LazyCell::force_mut(&mut *&raw mut Line_64))[(breakpoint) as usize] as i32)
+    if (((*std::cell::LazyCell::force_mut(&mut *&raw mut Line_63))[(breakpoint) as usize] as i32)
         == (32))
     {
         breakpoint.postfix_inc();
     }
     (unsafe {
         let ___dest: *mut libc::c_char =
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut Line_64)).as_mut_ptr();
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut Line_63)).as_mut_ptr();
         let ___src: *const libc::c_char =
-            (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Line_64))[(breakpoint) as usize]
+            (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Line_63))[(breakpoint) as usize]
                 as *mut libc::c_char)
                 .cast_const();
-        strcpy_90(___dest, ___src)
+        strcpy_89(___dest, ___src)
     });
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut Pos_65)) = ((libc::strlen(
-        ((*std::cell::LazyCell::force_mut(&mut *&raw mut Line_64)).as_mut_ptr()).cast_const(),
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut Pos_64)) = ((libc::strlen(
+        ((*std::cell::LazyCell::force_mut(&mut *&raw mut Line_63)).as_mut_ptr()).cast_const(),
     )) as i32);
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut PPos_66)) = ((unsafe {
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut PPos_65)) = ((unsafe {
         String_Pixel_Width_41(
-            ((*std::cell::LazyCell::force_mut(&mut *&raw mut Line_64)).as_mut_ptr()).cast_const(),
+            ((*std::cell::LazyCell::force_mut(&mut *&raw mut Line_63)).as_mut_ptr()).cast_const(),
         )
     }) as i32);
-    if ((*std::cell::LazyCell::force_mut(&mut *&raw mut Pos_65)) != 0)
+    if ((*std::cell::LazyCell::force_mut(&mut *&raw mut Pos_64)) != 0)
         || ((*std::cell::LazyCell::force_mut(&mut *&raw mut WinCx_18))
             >= ((*std::cell::LazyCell::force_mut(&mut *&raw mut WindowWidth_13)) as u32))
     {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut WinCx_18)) = ({
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut WPos_67)) = 0;
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut WPos_67))
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut WPos_66)) = 0;
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut WPos_66))
         } as u32);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut WinCy_19)).postfix_inc();
-        (unsafe { Flush_Line_88() });
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut ScrollCounter_63)).postfix_inc();
+        (unsafe { Flush_Line_87() });
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut ScrollCounter_62)).postfix_inc();
     }
 }
-pub unsafe fn In_Char_91(mut str: *mut libc::c_char) {
+pub unsafe fn In_Char_90(mut str: *mut libc::c_char) {
     let mut c: libc::c_char = (0 as libc::c_char);
     let mut next: libc::c_char = (0 as libc::c_char);
     c = {
         next = ('\0' as libc::c_char);
         next
     };
-    if !(*std::cell::LazyCell::force_mut(&mut *&raw mut AltSource_69)).is_null() {
-        if (((*(*std::cell::LazyCell::force_mut(&mut *&raw mut AltSource_69))) as i32)
+    if !(*std::cell::LazyCell::force_mut(&mut *&raw mut AltSource_68)).is_null() {
+        if (((*(*std::cell::LazyCell::force_mut(&mut *&raw mut AltSource_68))) as i32)
             == (('\0' as libc::c_char) as i32))
         {
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut AltSource_69)) = std::ptr::null_mut();
-            c = (*std::cell::LazyCell::force_mut(&mut *&raw mut Stack_71));
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut AltSource_68)) = std::ptr::null_mut();
+            c = (*std::cell::LazyCell::force_mut(&mut *&raw mut Stack_70));
         } else {
-            c = (*(*std::cell::LazyCell::force_mut(&mut *&raw mut AltSource_69)).postfix_inc());
+            c = (*(*std::cell::LazyCell::force_mut(&mut *&raw mut AltSource_68)).postfix_inc());
         }
     }
-    if (!(c != 0)) && (!(*std::cell::LazyCell::force_mut(&mut *&raw mut MainSource_68)).is_null()) {
-        if (((*(*std::cell::LazyCell::force_mut(&mut *&raw mut MainSource_68))) as i32)
+    if (!(c != 0)) && (!(*std::cell::LazyCell::force_mut(&mut *&raw mut MainSource_67)).is_null()) {
+        if (((*(*std::cell::LazyCell::force_mut(&mut *&raw mut MainSource_67))) as i32)
             == (('\0' as libc::c_char) as i32))
         {
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut MainSource_68)) = std::ptr::null_mut();
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut MainSource_67)) = std::ptr::null_mut();
         } else {
-            c = (*(*std::cell::LazyCell::force_mut(&mut *&raw mut MainSource_68)).postfix_inc());
+            c = (*(*std::cell::LazyCell::force_mut(&mut *&raw mut MainSource_67)).postfix_inc());
         }
     }
     if (((c as i32) & (128)) != 0) {
@@ -1234,25 +1291,25 @@ pub unsafe fn In_Char_91(mut str: *mut libc::c_char) {
     (*str.postfix_inc()) = c;
     (*str) = next;
 }
-pub unsafe fn Fetch_Char_85() -> libc::c_char {
+pub unsafe fn Fetch_Char_84() -> libc::c_char {
     let mut c: libc::c_char = (0 as libc::c_char);
-    if !((*std::cell::LazyCell::force_mut(&mut *&raw mut Char_70))[(0) as usize] != 0) {
+    if !((*std::cell::LazyCell::force_mut(&mut *&raw mut Char_69))[(0) as usize] != 0) {
         (unsafe {
-            In_Char_91(
-                (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Char_70))[(0) as usize]
+            In_Char_90(
+                (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Char_69))[(0) as usize]
                     as *mut libc::c_char),
             )
         });
     }
-    c = (*std::cell::LazyCell::force_mut(&mut *&raw mut Char_70))[(0) as usize];
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut Char_70))[(0) as usize] =
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut Char_70))[(1) as usize];
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut Char_70))[(1) as usize] =
+    c = (*std::cell::LazyCell::force_mut(&mut *&raw mut Char_69))[(0) as usize];
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut Char_69))[(0) as usize] =
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut Char_69))[(1) as usize];
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut Char_69))[(1) as usize] =
         ('\0' as libc::c_char);
-    if !((*std::cell::LazyCell::force_mut(&mut *&raw mut Char_70))[(0) as usize] != 0) {
+    if !((*std::cell::LazyCell::force_mut(&mut *&raw mut Char_69))[(0) as usize] != 0) {
         (unsafe {
-            In_Char_91(
-                (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Char_70))[(0) as usize]
+            In_Char_90(
+                (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Char_69))[(0) as usize]
                     as *mut libc::c_char),
             )
         });
@@ -1282,19 +1339,19 @@ pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const FillY2_36);
     std::cell::LazyCell::force(&*&raw const FillColor_37);
     std::cell::LazyCell::force(&*&raw const BlitCalls_38);
-    std::cell::LazyCell::force(&*&raw const ScrollCounter_63);
-    std::cell::LazyCell::force(&*&raw const Line_64);
-    std::cell::LazyCell::force(&*&raw const Pos_65);
-    std::cell::LazyCell::force(&*&raw const PPos_66);
-    std::cell::LazyCell::force(&*&raw const WPos_67);
-    std::cell::LazyCell::force(&*&raw const MainSource_68);
-    std::cell::LazyCell::force(&*&raw const AltSource_69);
-    std::cell::LazyCell::force(&*&raw const Char_70);
-    std::cell::LazyCell::force(&*&raw const Stack_71);
-    std::cell::LazyCell::force(&*&raw const WordWrapFlag_72);
-    std::cell::LazyCell::force(&*&raw const MoreSpace_73);
-    std::cell::LazyCell::force(&*&raw const MoreFColor_74);
-    std::cell::LazyCell::force(&*&raw const MoreBColor_75);
+    std::cell::LazyCell::force(&*&raw const ScrollCounter_62);
+    std::cell::LazyCell::force(&*&raw const Line_63);
+    std::cell::LazyCell::force(&*&raw const Pos_64);
+    std::cell::LazyCell::force(&*&raw const PPos_65);
+    std::cell::LazyCell::force(&*&raw const WPos_66);
+    std::cell::LazyCell::force(&*&raw const MainSource_67);
+    std::cell::LazyCell::force(&*&raw const AltSource_68);
+    std::cell::LazyCell::force(&*&raw const Char_69);
+    std::cell::LazyCell::force(&*&raw const Stack_70);
+    std::cell::LazyCell::force(&*&raw const WordWrapFlag_71);
+    std::cell::LazyCell::force(&*&raw const MoreSpace_72);
+    std::cell::LazyCell::force(&*&raw const MoreFColor_73);
+    std::cell::LazyCell::force(&*&raw const MoreBColor_74);
     std::cell::LazyCell::force(&*&raw const WindowColumns_11);
     std::cell::LazyCell::force(&*&raw const WindowLines_12);
     std::cell::LazyCell::force(&*&raw const WindowWidth_13);

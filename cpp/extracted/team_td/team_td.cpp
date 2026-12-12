@@ -1,53 +1,56 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 /* $Header:   F:\projects\c&c\vcs\code\team.cpv   2.18   16 Oct 1995 16:48:34   JOE_BOSTIC  $ */
-/*********************************************************************************************** 
- ***             C O N F I D E N T I A L  ---  W E S T W O O D   S T U D I O S               *** 
- *********************************************************************************************** 
- *                                                                                             * 
- *                 Project Name : Command & Conquer                                            * 
- *                                                                                             * 
- *                    File Name : TEAM.CPP                                                     * 
- *                                                                                             * 
- *                   Programmer : Joe L. Bostic                                                * 
- *                                                                                             * 
- *                   Start Date : 12/11/94                                                     * 
- *                                                                                             * 
+/***********************************************************************************************
+ ***             C O N F I D E N T I A L  ---  W E S T W O O D   S T U D I O S               ***
+ ***********************************************************************************************
+ *                                                                                             *
+ *                 Project Name : Command & Conquer                                            *
+ *                                                                                             *
+ *                    File Name : TEAM.CPP                                                     *
+ *                                                                                             *
+ *                   Programmer : Joe L. Bostic                                                *
+ *                                                                                             *
+ *                   Start Date : 12/11/94                                                     *
+ *                                                                                             *
  *                  Last Update : August 6, 1995 [JLB]                                         *
- *                                                                                             * 
- *---------------------------------------------------------------------------------------------* 
- * Functions:                                                                                  * 
+ *                                                                                             *
+ *---------------------------------------------------------------------------------------------*
+ * Functions:                                                                                  *
  *   Assign_Mission_Target -- Sets teams mission target and clears old target                  *
- *   TeamClass::Add -- Adds specified object to team.                                          * 
- *   TeamClass::AI -- Process team logic.                                                      * 
- *   TeamClass::As_Target -- Converts this team object into a target number.                   * 
- *   TeamClass::Calc_Center -- Determines average location of team members.                    * 
- *   TeamClass::Control -- Updates control on a member unit.                                   * 
- *   TeamClass::Coordinate_Attack -- Handles coordinating a team attack.                       * 
- *   TeamClass::Coordinate_Conscript -- Gives orders to new recruit.                           * 
- *   TeamClass::Coordinate_Move -- Handles team movement coordination.                         * 
- *   TeamClass::Coordinate_Regroup -- Handles team idling (regrouping).                        * 
- *   TeamClass::Coordinate_Unload -- Tells the team to unload passengers now.                  * 
- *   TeamClass::Detach -- Removes specified target from team tracking.                         * 
- *   TeamClass::Init -- Initializes the team objects for scenario preparation.                 * 
+ *   TeamClass::Add -- Adds specified object to team.                                          *
+ *   TeamClass::AI -- Process team logic.                                                      *
+ *   TeamClass::As_Target -- Converts this team object into a target number.                   *
+ *   TeamClass::Calc_Center -- Determines average location of team members.                    *
+ *   TeamClass::Control -- Updates control on a member unit.                                   *
+ *   TeamClass::Coordinate_Attack -- Handles coordinating a team attack.                       *
+ *   TeamClass::Coordinate_Conscript -- Gives orders to new recruit.                           *
+ *   TeamClass::Coordinate_Move -- Handles team movement coordination.                         *
+ *   TeamClass::Coordinate_Regroup -- Handles team idling (regrouping).                        *
+ *   TeamClass::Coordinate_Unload -- Tells the team to unload passengers now.                  *
+ *   TeamClass::Detach -- Removes specified target from team tracking.                         *
+ *   TeamClass::Init -- Initializes the team objects for scenario preparation.                 *
  *   TeamClass::Is_A_Member -- Tests if a unit is a member of a team                           *
- *   TeamClass::Recruit -- Attempts to recruit members to the team for the given index ID.     * 
- *   TeamClass::Remove -- Removes the specified object from the team.                          * 
+ *   TeamClass::Recruit -- Attempts to recruit members to the team for the given index ID.     *
+ *   TeamClass::Remove -- Removes the specified object from the team.                          *
  *   TeamClass::Suspend_Teams -- Suspends activity for low priority teams                      *
- *   TeamClass::Took_Damage -- Informs the team when the team member takes damage.             * 
+ *   TeamClass::Took_Damage -- Informs the team when the team member takes damage.             *
  *   TeamClass::Validate -- validates team pointer															  *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
 
@@ -70,20 +73,20 @@ unsigned char TeamClass::Success[TEAMTYPE_MAX];
 void * TeamClass::VTable;
 
 
-/*********************************************************************************************** 
+/***********************************************************************************************
  * TeamClass::Validate -- validates team pointer															  *
- *                                                                                             * 
- * INPUT:                                                                                      * 
+ *                                                                                             *
+ * INPUT:                                                                                      *
  *		none.																												  *
- *                                                                                             * 
- * OUTPUT:                                                                                     * 
+ *                                                                                             *
+ * OUTPUT:                                                                                     *
  *		1 = ok, 0 = error																								  *
- *                                                                                             * 
- * WARNINGS:                                                                                   * 
+ *                                                                                             *
+ * WARNINGS:                                                                                   *
  *		none.																												  *
- *                                                                                             * 
- * HISTORY:                                                                                    * 
- *   08/09/1995 BRR : Created.                                                                 * 
+ *                                                                                             *
+ * HISTORY:                                                                                    *
+ *   08/09/1995 BRR : Created.                                                                 *
  *=============================================================================================*/
 #ifdef CHEAT_KEYS
 int TeamClass::Validate(void) const
@@ -103,20 +106,20 @@ int TeamClass::Validate(void) const
 #endif
 
 
-/*********************************************************************************************** 
- * TeamClass::Init -- Initializes the team objects for scenario preparation.                   * 
- *                                                                                             * 
- *    This routine clears out the team object array in preparation for starting a new          * 
- *    scenario.                                                                                * 
- *                                                                                             * 
- * INPUT:   none                                                                               * 
- *                                                                                             * 
- * OUTPUT:  none                                                                               * 
- *                                                                                             * 
- * WARNINGS:   none                                                                            * 
- *                                                                                             * 
- * HISTORY:                                                                                    * 
- *   12/29/1994 JLB : Created.                                                                 * 
+/***********************************************************************************************
+ * TeamClass::Init -- Initializes the team objects for scenario preparation.                   *
+ *                                                                                             *
+ *    This routine clears out the team object array in preparation for starting a new          *
+ *    scenario.                                                                                *
+ *                                                                                             *
+ * INPUT:   none                                                                               *
+ *                                                                                             *
+ * OUTPUT:  none                                                                               *
+ *                                                                                             *
+ * WARNINGS:   none                                                                            *
+ *                                                                                             *
+ * HISTORY:                                                                                    *
+ *   12/29/1994 JLB : Created.                                                                 *
  *=============================================================================================*/
 void TeamClass::Init(void)
 {
@@ -129,7 +132,7 @@ void TeamClass::Init(void)
 	ptr = new TeamClass();
 	VTable = ((void **)(((char *)ptr) + sizeof(AbstractClass) - 4))[0];
 	delete ptr;
-}	
+}
 
 
 void * TeamClass::operator new (size_t)
@@ -139,7 +142,7 @@ void * TeamClass::operator new (size_t)
 		((TeamClass *)ptr)->Set_Active();
 	}
 	return(ptr);
-}	
+}
 
 
 void TeamClass::operator delete(void * ptr)
@@ -148,7 +151,7 @@ void TeamClass::operator delete(void * ptr)
 		((TeamClass *)ptr)->IsActive = false;
 	}
 	Teams.Free((TeamClass *)ptr);
-}	
+}
 
 
 TeamClass::~TeamClass(void)
@@ -163,7 +166,7 @@ TeamClass::~TeamClass(void)
 			delete (TeamTypeClass *)Class;
 		}
 	}
-}	
+}
 
 
 TeamClass::TeamClass(TeamTypeClass const * type, HouseClass * owner) :
@@ -183,7 +186,7 @@ TeamClass::TeamClass(TeamTypeClass const * type, HouseClass * owner) :
 	Target = TARGET_NONE;
 	ObjectiveCenter = 0;
 	MissionTarget = TARGET_NONE;
-	Member = 0;	
+	Member = 0;
 	Total = 0;
 	Risk = 0;
 	CurrentMission = -1;
@@ -192,7 +195,7 @@ TeamClass::TeamClass(TeamTypeClass const * type, HouseClass * owner) :
 	SuspendTimer.Clear();
 	Suspended = false;
 	Number[TeamTypes.ID(Class)]++;
-}	
+}
 
 
 /***************************************************************************
@@ -220,7 +223,7 @@ void TeamClass::Assign_Mission_Target(TARGET new_target)
 		bool nav = (unit->NavCom == MissionTarget);
 		if (tar || nav) {
 
-			/* 
+			/*
 			** If the unit was doing something related to the team mission
 			** then we kick him into guard mode so that he is easy to change
 			** missions for.
@@ -251,7 +254,7 @@ void TeamClass::Assign_Mission_Target(TARGET new_target)
 	** then assign both MissionTarget and Target to the new target.  If
 	** there is an overide, allow the team to keep fighting the overide but
 	** make sure they pick up on the new mission when they are ready.
-	*/ 
+	*/
 	if (Target == MissionTarget || !Target_Legal(Target)) {
 		MissionTarget = Target = new_target;
 	} else {
@@ -260,22 +263,22 @@ void TeamClass::Assign_Mission_Target(TARGET new_target)
 }
 
 
-/*********************************************************************************************** 
- * TeamClass::AI -- Process team logic.                                                        * 
- *                                                                                             * 
- *    General purpose team logic is handled by this routine. It should be called once per      * 
- *    active team per game tick. This routine handles recruitment and assigning orders to      * 
- *    member units.                                                                            * 
- *                                                                                             * 
- * INPUT:   none                                                                               * 
- *                                                                                             * 
- * OUTPUT:  none                                                                               * 
- *                                                                                             * 
- * WARNINGS:   none                                                                            * 
- *                                                                                             * 
- * HISTORY:                                                                                    * 
- *   12/29/1994 JLB : Created.                                                                 * 
- *   01/06/1995 JLB : Choreographed gesture.                                                   * 
+/***********************************************************************************************
+ * TeamClass::AI -- Process team logic.                                                        *
+ *                                                                                             *
+ *    General purpose team logic is handled by this routine. It should be called once per      *
+ *    active team per game tick. This routine handles recruitment and assigning orders to      *
+ *    member units.                                                                            *
+ *                                                                                             *
+ * INPUT:   none                                                                               *
+ *                                                                                             *
+ * OUTPUT:  none                                                                               *
+ *                                                                                             *
+ * WARNINGS:   none                                                                            *
+ *                                                                                             *
+ * HISTORY:                                                                                    *
+ *   12/29/1994 JLB : Created.                                                                 *
+ *   01/06/1995 JLB : Choreographed gesture.                                                   *
  *=============================================================================================*/
 void TeamClass::AI(void)
 {
@@ -305,7 +308,7 @@ void TeamClass::AI(void)
 		for (int index = 0; index < Class->ClassCount; index++) {
 			desired += Class->DesiredNum[index];
 		}
-		
+
 		if (Total) {
 			IsFullStrength = (Total == desired);
 
@@ -328,7 +331,7 @@ void TeamClass::AI(void)
 
 					/*
 					**	Teams that are not flagged as reinforcable are never considered under
-					**	strength if the team has already started its main mission. This 
+					**	strength if the team has already started its main mission. This
 					**	ensures that once the team has started, it won't dally to pick up
 					**	new members.
 					*/
@@ -343,7 +346,7 @@ void TeamClass::AI(void)
 
 			/*
 			**	A team that exists on the player's side is automatically destroyed
-			**	when there are no team members left. This team was created as a 
+			**	when there are no team members left. This team was created as a
 			**	result of reinforcement logic and no longer needs to exist when there
 			**	are no more team members.
 			*/
@@ -375,7 +378,7 @@ void TeamClass::AI(void)
 			** When a team is badly damaged and needs to regroup it should
 			** pick a friendly building to go and regroup at.  Its first preference
 			** should be somewhere near repair factory.  If it cannot find a repair
-			** factory then it should pick another structure that is friendly to 
+			** factory then it should pick another structure that is friendly to
 			** its side.
 			*/
 			CELL 	dest	= Center;
@@ -383,7 +386,7 @@ void TeamClass::AI(void)
 
 			for (int index = 0; index < Buildings.Count(); index++) {
 				BuildingClass * b = Buildings.Ptr(index);
-		
+
 				if (b && !b->IsInLimbo && b->House == House && b->Class->Primary == WEAPON_NONE) {
 					CELL cell = Coord_Cell(b->Center_Coord());
 					int dist = Map.Cell_Distance(cell, Center) * (Map.Cell_Threat(cell, House->Class->House) + 1);
@@ -435,7 +438,7 @@ void TeamClass::AI(void)
 			}
 
 			techno = techno->Member;
-		}	
+		}
 		CurrentMission	= -1;
 		IsNextMission	= true;
 		IsForcedActive = false;
@@ -626,26 +629,26 @@ void TeamClass::AI(void)
 }
 
 
-/*********************************************************************************************** 
- * TeamClass::Add -- Adds specified object to team.                                            * 
- *                                                                                             * 
- *    Use this routine to add the specified object to the team. The object is checked to make  * 
- *    sure that it can be assigned to the team. If it can't, then the object will be left      * 
- *    alone and false will be returned.                                                        * 
- *                                                                                             * 
- * INPUT:   obj      -- Pointer to the object that is to be assigned to this team.             * 
- *                                                                                             * 
- *          typeindex-- Optional value that specifies the index in the team type class array   * 
- *                      that this object belongs.                                              * 
- *                                                                                             * 
- * OUTPUT:  bool; Was the unit added to the team?                                              * 
- *                                                                                             * 
- * WARNINGS:   none                                                                            * 
- *                                                                                             * 
- * HISTORY:                                                                                    * 
- *   12/29/1994 JLB : Created.                                                                 * 
- *   01/02/1995 JLB : Initiation flag setup.                                                   * 
- *   08/06/1995 JLB : Allows member stealing from lesser priority teams.                       * 
+/***********************************************************************************************
+ * TeamClass::Add -- Adds specified object to team.                                            *
+ *                                                                                             *
+ *    Use this routine to add the specified object to the team. The object is checked to make  *
+ *    sure that it can be assigned to the team. If it can't, then the object will be left      *
+ *    alone and false will be returned.                                                        *
+ *                                                                                             *
+ * INPUT:   obj      -- Pointer to the object that is to be assigned to this team.             *
+ *                                                                                             *
+ *          typeindex-- Optional value that specifies the index in the team type class array   *
+ *                      that this object belongs.                                              *
+ *                                                                                             *
+ * OUTPUT:  bool; Was the unit added to the team?                                              *
+ *                                                                                             *
+ * WARNINGS:   none                                                                            *
+ *                                                                                             *
+ * HISTORY:                                                                                    *
+ *   12/29/1994 JLB : Created.                                                                 *
+ *   01/02/1995 JLB : Initiation flag setup.                                                   *
+ *   08/06/1995 JLB : Allows member stealing from lesser priority teams.                       *
  *=============================================================================================*/
 bool TeamClass::Add(FootClass * obj, int typeindex)
 {
@@ -684,7 +687,7 @@ bool TeamClass::Add(FootClass * obj, int typeindex)
 	**	is permitted to leave the other team in order to join this one. If not,
 	**	then no further processing is allowed -- bail.
 	*/
-	if (team && 
+	if (team &&
 			(/*team->Total >= Total || team->IsMoving ||*/
 			team->Class->RecruitPriority >= Class->RecruitPriority)) {
 		return(false);
@@ -738,28 +741,28 @@ bool TeamClass::Add(FootClass * obj, int typeindex)
 	*/
 	IsAltered = true;
 	return(true);
-}	
+}
 
 
-/*********************************************************************************************** 
- * TeamClass::Remove -- Removes the specified object from the team.                            * 
- *                                                                                             * 
- *    Use this routine to remove an object from a team. Objects removed from the team are      * 
- *    then available to be recruited by other teams, or even by the same team at a later time. * 
- *                                                                                             * 
- * INPUT:   obj      -- Pointer to the object that is to be removed from this team.            * 
- *                                                                                             * 
- *          typeindex-- Optional index of where this object type is specified in the type      * 
- *                      type class. This parameter can be omitted. It only serves to make      * 
- *                      the removal process faster.                                            * 
- *                                                                                             * 
- * OUTPUT:  bool; Was the object removed from this team?                                       * 
- *                                                                                             * 
- * WARNINGS:   none                                                                            * 
- *                                                                                             * 
- * HISTORY:                                                                                    * 
- *   12/29/1994 JLB : Created.                                                                 * 
- *   01/02/1995 JLB : Initiation tracking and team captain selection.                          * 
+/***********************************************************************************************
+ * TeamClass::Remove -- Removes the specified object from the team.                            *
+ *                                                                                             *
+ *    Use this routine to remove an object from a team. Objects removed from the team are      *
+ *    then available to be recruited by other teams, or even by the same team at a later time. *
+ *                                                                                             *
+ * INPUT:   obj      -- Pointer to the object that is to be removed from this team.            *
+ *                                                                                             *
+ *          typeindex-- Optional index of where this object type is specified in the type      *
+ *                      type class. This parameter can be omitted. It only serves to make      *
+ *                      the removal process faster.                                            *
+ *                                                                                             *
+ * OUTPUT:  bool; Was the object removed from this team?                                       *
+ *                                                                                             *
+ * WARNINGS:   none                                                                            *
+ *                                                                                             *
+ * HISTORY:                                                                                    *
+ *   12/29/1994 JLB : Created.                                                                 *
+ *   01/02/1995 JLB : Initiation tracking and team captain selection.                          *
  *=============================================================================================*/
 bool TeamClass::Remove(FootClass * obj, int typeindex)
 {
@@ -796,7 +799,7 @@ bool TeamClass::Remove(FootClass * obj, int typeindex)
 	/*
 	**	Actually remove the object from the team. Scan through the team members
 	**	looking for the one that matches the one specified. If it is found, it
-	**	is unlinked from the member chain. During this scan, a check is made to 
+	**	is unlinked from the member chain. During this scan, a check is made to
 	**	ensure that at least one remaining member is still initiated. If not, then
 	**	a new team captain must be chosen.
 	*/
@@ -847,27 +850,27 @@ bool TeamClass::Remove(FootClass * obj, int typeindex)
 	*/
 	IsAltered = true;
 	return(true);
-}	
+}
 
 
-/*********************************************************************************************** 
- * TeamClass::Recruit -- Attempts to recruit members to the team for the given index ID.       * 
- *                                                                                             * 
- *    This routine will take the given index ID and scan for available objects of that type    * 
- *    to recruit to the team. Recruiting will continue until that object type has either       * 
- *    been exhausted or if the team's requirment for that type has been filled.                * 
- *                                                                                             * 
- * INPUT:   typeindex   -- The index for the object type to recruit. The index is used to      * 
- *                         look into the type type's array of object types that make up this   * 
- *                         team.                                                               * 
- *                                                                                             * 
- * OUTPUT:  Returns with the number of objects added to this team.                             * 
- *                                                                                             * 
- * WARNINGS:   none                                                                            * 
- *                                                                                             * 
- * HISTORY:                                                                                    * 
- *   12/29/1994 JLB : Created.                                                                 * 
- *   04/10/1995 JLB : Scans for units too.                                                     * 
+/***********************************************************************************************
+ * TeamClass::Recruit -- Attempts to recruit members to the team for the given index ID.       *
+ *                                                                                             *
+ *    This routine will take the given index ID and scan for available objects of that type    *
+ *    to recruit to the team. Recruiting will continue until that object type has either       *
+ *    been exhausted or if the team's requirment for that type has been filled.                *
+ *                                                                                             *
+ * INPUT:   typeindex   -- The index for the object type to recruit. The index is used to      *
+ *                         look into the type type's array of object types that make up this   *
+ *                         team.                                                               *
+ *                                                                                             *
+ * OUTPUT:  Returns with the number of objects added to this team.                             *
+ *                                                                                             *
+ * WARNINGS:   none                                                                            *
+ *                                                                                             *
+ * HISTORY:                                                                                    *
+ *   12/29/1994 JLB : Created.                                                                 *
+ *   04/10/1995 JLB : Scans for units too.                                                     *
  *=============================================================================================*/
 int TeamClass::Recruit(int typeindex)
 {
@@ -937,25 +940,25 @@ int TeamClass::Recruit(int typeindex)
 	}
 
 	return(added);
-}	
+}
 
 
-/*********************************************************************************************** 
- * TeamClass::Detach -- Removes specified target from team tracking.                           * 
- *                                                                                             * 
- *    When a target object is about to be removed from the game (e.g., it was killed), then    * 
- *    any team that is looking at that target must abort from that target.                     * 
- *                                                                                             * 
- * INPUT:   target   -- The target object that is going to be removed from the game.           * 
- *                                                                                             * 
+/***********************************************************************************************
+ * TeamClass::Detach -- Removes specified target from team tracking.                           *
+ *                                                                                             *
+ *    When a target object is about to be removed from the game (e.g., it was killed), then    *
+ *    any team that is looking at that target must abort from that target.                     *
+ *                                                                                             *
+ * INPUT:   target   -- The target object that is going to be removed from the game.           *
+ *                                                                                             *
  *          all      -- Is the target going away for good as opposed to just cloaking/hiding?  *
  *                                                                                             *
- * OUTPUT:  none                                                                               * 
- *                                                                                             * 
- * WARNINGS:   none                                                                            * 
- *                                                                                             * 
- * HISTORY:                                                                                    * 
- *   12/29/1994 JLB : Created.                                                                 * 
+ * OUTPUT:  none                                                                               *
+ *                                                                                             *
+ * WARNINGS:   none                                                                            *
+ *                                                                                             *
+ * HISTORY:                                                                                    *
+ *   12/29/1994 JLB : Created.                                                                 *
  *=============================================================================================*/
 void TeamClass::Detach(TARGET target, bool )
 {
@@ -973,23 +976,23 @@ void TeamClass::Detach(TARGET target, bool )
 		MissionTarget = TARGET_NONE;
 	}
 
-}	
+}
 
 
-/*********************************************************************************************** 
- * TeamClass::As_Target -- Converts this team object into a target number.                     * 
- *                                                                                             * 
- *    This routine is used by the save/load code to produce a persistant identifier for this   * 
- *    team object.                                                                             * 
- *                                                                                             * 
- * INPUT:   none                                                                               * 
- *                                                                                             * 
- * OUTPUT:  Returns the team represented as a target number.                                   * 
- *                                                                                             * 
- * WARNINGS:   none                                                                            * 
- *                                                                                             * 
- * HISTORY:                                                                                    * 
- *   06/14/1995 JLB : Created.                                                                 * 
+/***********************************************************************************************
+ * TeamClass::As_Target -- Converts this team object into a target number.                     *
+ *                                                                                             *
+ *    This routine is used by the save/load code to produce a persistant identifier for this   *
+ *    team object.                                                                             *
+ *                                                                                             *
+ * INPUT:   none                                                                               *
+ *                                                                                             *
+ * OUTPUT:  Returns the team represented as a target number.                                   *
+ *                                                                                             *
+ * WARNINGS:   none                                                                            *
+ *                                                                                             *
+ * HISTORY:                                                                                    *
+ *   06/14/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
 TARGET TeamClass::As_Target(void) const
 {
@@ -998,28 +1001,28 @@ TARGET TeamClass::As_Target(void) const
 }
 
 
-/*********************************************************************************************** 
- * TeamClass::Calc_Center -- Determines average location of team members.                      * 
- *                                                                                             * 
- *    Use this routine to calculate the "center" location of the team. This is the average     * 
- *    position of all members of the team. Using this center value it is possible to tell      * 
- *    if a team member is too far away and where to head to in order to group up.              * 
- *                                                                                             * 
- * INPUT:   none                                                                               * 
- *                                                                                             * 
- * OUTPUT:  Returns with the cell number of the team's center point. If the team contains      * 
- *          no members, then the return value will be zero.                                    * 
- *                                                                                             * 
- * WARNINGS:   none                                                                            * 
- *                                                                                             * 
- * HISTORY:                                                                                    * 
- *   12/29/1994 JLB : Created.                                                                 * 
+/***********************************************************************************************
+ * TeamClass::Calc_Center -- Determines average location of team members.                      *
+ *                                                                                             *
+ *    Use this routine to calculate the "center" location of the team. This is the average     *
+ *    position of all members of the team. Using this center value it is possible to tell      *
+ *    if a team member is too far away and where to head to in order to group up.              *
+ *                                                                                             *
+ * INPUT:   none                                                                               *
+ *                                                                                             *
+ * OUTPUT:  Returns with the cell number of the team's center point. If the team contains      *
+ *          no members, then the return value will be zero.                                    *
+ *                                                                                             *
+ * WARNINGS:   none                                                                            *
+ *                                                                                             *
+ * HISTORY:                                                                                    *
+ *   12/29/1994 JLB : Created.                                                                 *
  *=============================================================================================*/
 void TeamClass::Calc_Center(CELL &center, CELL &obj_center) const
 {
 	Validate();
-	long	x = 0;
-	long	y = 0;
+	cnc_long	x = 0;
+	cnc_long	y = 0;
 	int   dist = 0x7FFFFFFF;
 	int	quantity = 0;
 	FootClass * unit;
@@ -1047,28 +1050,28 @@ void TeamClass::Calc_Center(CELL &center, CELL &obj_center) const
 		CELL cell = XY_Cell((int)x, (int)y);
 		center = cell;
 	}
-}	
+}
 
 
-/*********************************************************************************************** 
- * TeamClass::Took_Damage -- Informs the team when the team member takes damage.               * 
- *                                                                                             * 
- *    This routine is used when a team member takes damage. Usually the team will react in     * 
- *    some fashion to the attack. This reaction can range from running away to assigning this  * 
- *    new target as the team's target.                                                         * 
- *                                                                                             * 
- * INPUT:   obj      -- The team member that was damaged.                                      * 
- *                                                                                             * 
- *          result   -- The severity of the damage taken.                                      * 
- *                                                                                             * 
- *          source   -- The purpetrator of the damage.                                         * 
- *                                                                                             * 
- * OUTPUT:  none                                                                               * 
- *                                                                                             * 
- * WARNINGS:   none                                                                            * 
- *                                                                                             * 
- * HISTORY:                                                                                    * 
- *   12/29/1994 JLB : Created.                                                                 * 
+/***********************************************************************************************
+ * TeamClass::Took_Damage -- Informs the team when the team member takes damage.               *
+ *                                                                                             *
+ *    This routine is used when a team member takes damage. Usually the team will react in     *
+ *    some fashion to the attack. This reaction can range from running away to assigning this  *
+ *    new target as the team's target.                                                         *
+ *                                                                                             *
+ * INPUT:   obj      -- The team member that was damaged.                                      *
+ *                                                                                             *
+ *          result   -- The severity of the damage taken.                                      *
+ *                                                                                             *
+ *          source   -- The purpetrator of the damage.                                         *
+ *                                                                                             *
+ * OUTPUT:  none                                                                               *
+ *                                                                                             *
+ * WARNINGS:   none                                                                            *
+ *                                                                                             *
+ * HISTORY:                                                                                    *
+ *   12/29/1994 JLB : Created.                                                                 *
  *=============================================================================================*/
 void TeamClass::Took_Damage(FootClass * , ResultType result, TechnoClass * source)
 {
@@ -1099,23 +1102,23 @@ void TeamClass::Took_Damage(FootClass * , ResultType result, TechnoClass * sourc
 			}
 		}
 	}
-}	
+}
 
 
-/*********************************************************************************************** 
- * TeamClass::Coordinate_Attack -- Handles coordinating a team attack.                         * 
- *                                                                                             * 
- *    This function is called when the team knows what it should attack. This routine will     * 
- *    give the necessary orders to the members of the team.                                    * 
- *                                                                                             * 
- * INPUT:   none                                                                               * 
- *                                                                                             * 
- * OUTPUT:  none                                                                               * 
- *                                                                                             * 
- * WARNINGS:   none                                                                            * 
- *                                                                                             * 
- * HISTORY:                                                                                    * 
- *   04/06/1995 JLB : Created.                                                                 * 
+/***********************************************************************************************
+ * TeamClass::Coordinate_Attack -- Handles coordinating a team attack.                         *
+ *                                                                                             *
+ *    This function is called when the team knows what it should attack. This routine will     *
+ *    give the necessary orders to the members of the team.                                    *
+ *                                                                                             *
+ * INPUT:   none                                                                               *
+ *                                                                                             *
+ * OUTPUT:  none                                                                               *
+ *                                                                                             *
+ * WARNINGS:   none                                                                            *
+ *                                                                                             *
+ * HISTORY:                                                                                    *
+ *   04/06/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
 void TeamClass::Coordinate_Attack(void)
 {
@@ -1148,26 +1151,26 @@ void TeamClass::Coordinate_Attack(void)
 			}
 
 			unit = unit->Member;
-		}	
+		}
 	}
-}	
+}
 
 
-/*********************************************************************************************** 
- * TeamClass::Coordinate_Regroup -- Handles team idling (regrouping).                          * 
- *                                                                                             * 
- *    This routine is called when the team must delay at its current location. Team members    * 
- *    are grouped together by this function. It is called when the team needs to sit and       * 
- *    wait.                                                                                    * 
- *                                                                                             * 
- * INPUT:   none                                                                               * 
- *                                                                                             * 
- * OUTPUT:  none                                                                               * 
- *                                                                                             * 
- * WARNINGS:   none                                                                            * 
- *                                                                                             * 
- * HISTORY:                                                                                    * 
- *   04/06/1995 JLB : Created.                                                                 * 
+/***********************************************************************************************
+ * TeamClass::Coordinate_Regroup -- Handles team idling (regrouping).                          *
+ *                                                                                             *
+ *    This routine is called when the team must delay at its current location. Team members    *
+ *    are grouped together by this function. It is called when the team needs to sit and       *
+ *    wait.                                                                                    *
+ *                                                                                             *
+ * INPUT:   none                                                                               *
+ *                                                                                             *
+ * OUTPUT:  none                                                                               *
+ *                                                                                             *
+ * WARNINGS:   none                                                                            *
+ *                                                                                             *
+ * HISTORY:                                                                                    *
+ *   04/06/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
 bool TeamClass::Coordinate_Regroup(void)
 {
@@ -1213,23 +1216,23 @@ bool TeamClass::Coordinate_Regroup(void)
 		unit = unit->Member;
 	}
 	return(retval);
-}	
+}
 
 
-/*********************************************************************************************** 
- * TeamClass::Coordinate_Move -- Handles team movement coordination.                           * 
- *                                                                                             * 
- *    This routine is called when the team must move to a new location. Movement and grouping  * 
- *    commands associated with this task are initiated here.                                   * 
- *                                                                                             * 
- * INPUT:   none                                                                               * 
- *                                                                                             * 
- * OUTPUT:  none                                                                               * 
- *                                                                                             * 
- * WARNINGS:   none                                                                            * 
- *                                                                                             * 
- * HISTORY:                                                                                    * 
- *   04/06/1995 JLB : Created.                                                                 * 
+/***********************************************************************************************
+ * TeamClass::Coordinate_Move -- Handles team movement coordination.                           *
+ *                                                                                             *
+ *    This routine is called when the team must move to a new location. Movement and grouping  *
+ *    commands associated with this task are initiated here.                                   *
+ *                                                                                             *
+ * INPUT:   none                                                                               *
+ *                                                                                             *
+ * OUTPUT:  none                                                                               *
+ *                                                                                             *
+ * WARNINGS:   none                                                                            *
+ *                                                                                             *
+ * HISTORY:                                                                                    *
+ *   04/06/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
 void TeamClass::Coordinate_Move(void)
 {
@@ -1257,9 +1260,9 @@ void TeamClass::Coordinate_Move(void)
 						finished = false;
 					} else {
 
-						if ((unit->Distance(Target)/ICON_LEPTON_W) > STRAY_DISTANCE || 
-							(unit->What_Am_I() == RTTI_AIRCRAFT && 
-							((AircraftClass *)unit)->Altitude > 0 && 
+						if ((unit->Distance(Target)/ICON_LEPTON_W) > STRAY_DISTANCE ||
+							(unit->What_Am_I() == RTTI_AIRCRAFT &&
+							((AircraftClass *)unit)->Altitude > 0 &&
 							Class->MissionList[CurrentMission+1].Mission != TMISSION_MOVE)) {
 
 							if (unit->Mission != MISSION_MOVE) {
@@ -1298,7 +1301,7 @@ void TeamClass::Coordinate_Move(void)
 	if (finished && IsMoving) {
 		IsNextMission = true;
 	}
-}	
+}
 
 
 /***************************************************************************
@@ -1324,9 +1327,9 @@ bool TeamClass::Lagging_Units(void)
 	if (!IsLagging) return(false);
 
 	/*
-	**	Scan through all of the units, searching for units who are having 
+	**	Scan through all of the units, searching for units who are having
 	** trouble keeping up with the pack.
-	*/ 
+	*/
 	while (unit) {
 
 		if (!unit->IsInLimbo) {
@@ -1354,7 +1357,7 @@ bool TeamClass::Lagging_Units(void)
 	}
 
 	/*
-	** Once we have handled the loop we know whether there are any lagging 
+	** Once we have handled the loop we know whether there are any lagging
 	** units or not.
 	*/
 	IsLagging = lag;
@@ -1362,19 +1365,19 @@ bool TeamClass::Lagging_Units(void)
 }
 
 
-/*********************************************************************************************** 
- * TeamClass::Coordinate_Unload -- Tells the team to unload passengers now.                    * 
- *                                                                                             * 
- *    This routine tells all transport vehicles to unload passengers now.                      * 
- *                                                                                             * 
- * INPUT:   none                                                                               * 
- *                                                                                             * 
- * OUTPUT:  none                                                                               * 
- *                                                                                             * 
- * WARNINGS:   none                                                                            * 
- *                                                                                             * 
- * HISTORY:                                                                                    * 
- *   06/14/1995 JLB : Created.                                                                 * 
+/***********************************************************************************************
+ * TeamClass::Coordinate_Unload -- Tells the team to unload passengers now.                    *
+ *                                                                                             *
+ *    This routine tells all transport vehicles to unload passengers now.                      *
+ *                                                                                             *
+ * INPUT:   none                                                                               *
+ *                                                                                             *
+ * OUTPUT:  none                                                                               *
+ *                                                                                             *
+ * WARNINGS:   none                                                                            *
+ *                                                                                             *
+ * HISTORY:                                                                                    *
+ *   06/14/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
 void TeamClass::Coordinate_Unload(void)
 {
@@ -1415,23 +1418,23 @@ void TeamClass::Coordinate_Unload(void)
 	if (finished) {
 		IsNextMission = true;
 	}
-}	
+}
 
 
-/*********************************************************************************************** 
- * TeamClass::Coordinate_Conscript -- Gives orders to new recruit.                             * 
- *                                                                                             * 
- *    This routine will give the movement orders to the conscript so that it will group        * 
- *    with the other members of the team.                                                      * 
- *                                                                                             * 
- * INPUT:   unit  -- Pointer to the conscript unit.                                            * 
- *                                                                                             * 
- * OUTPUT:  none                                                                               * 
- *                                                                                             * 
- * WARNINGS:   none                                                                            * 
- *                                                                                             * 
- * HISTORY:                                                                                    * 
- *   04/06/1995 JLB : Created.                                                                 * 
+/***********************************************************************************************
+ * TeamClass::Coordinate_Conscript -- Gives orders to new recruit.                             *
+ *                                                                                             *
+ *    This routine will give the movement orders to the conscript so that it will group        *
+ *    with the other members of the team.                                                      *
+ *                                                                                             *
+ * INPUT:   unit  -- Pointer to the conscript unit.                                            *
+ *                                                                                             *
+ * OUTPUT:  none                                                                               *
+ *                                                                                             *
+ * WARNINGS:   none                                                                            *
+ *                                                                                             *
+ * HISTORY:                                                                                    *
+ *   04/06/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
 void TeamClass::Coordinate_Conscript(FootClass * unit)
 {
@@ -1453,7 +1456,7 @@ void TeamClass::Coordinate_Conscript(FootClass * unit)
 			unit->IsInitiated = true;
 		}
 	}
-}	
+}
 
 
 /***************************************************************************

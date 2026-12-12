@@ -1,16 +1,16 @@
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 /* $Header:   F:\projects\c&c\vcs\code\sidebar.cpv   2.13   02 Aug 1995 17:03:22   JOE_BOSTIC  $ */
@@ -36,16 +36,16 @@
 
 /*
 **  ST - 3/14/2019 10:49AM
-** 
-**  We are going to need one sidebar per player for multiplayer with GlyphX. We can't have different maps / cell arrays per 
+**
+**  We are going to need one sidebar per player for multiplayer with GlyphX. We can't have different maps / cell arrays per
 **  player though, so SidebarClass being in the middle of the map/display class hierarchy is a problem.
-** 
+**
 **  All the class static data will have to be made non-static so we can have multiple instances.
-** 
+**
 **  So, this is a stub sidebar class with the functionality we need just to support the exporting of production data to the
 **  GlyphX client.
-** 
-** 
+**
+**
 */
 
 
@@ -90,7 +90,7 @@ SidebarGlyphxClass::SidebarGlyphxClass(void)
 void SidebarGlyphxClass::Init_Clear(HouseClass *player_ptr)
 {
 	SidebarPlayerPtr = player_ptr;
-	
+
 	//IsRepairActive = false;
 	//IsUpgradeActive = false;
 	//IsDemolishActive = false;
@@ -404,8 +404,8 @@ bool SidebarGlyphxClass::StripClass::AI(KeyNumType & input, int , int )
 	/*
 	** This is needed as it's where units get queued for structure exit. ST -3/14/2019 12:03PM
 	*/
-	
-	
+
+
 	if (IsBuilding) {
 		for (int index = 0; index < BuildableCount; index++) {
 			int factoryid = Buildables[index].Factory;
@@ -414,7 +414,7 @@ bool SidebarGlyphxClass::StripClass::AI(KeyNumType & input, int , int )
 				FactoryClass * factory = Factories.Raw_Ptr(factoryid);
 
 				if (factory && (factory->Has_Changed() || factory->Is_Blocked())) {
-					
+
 					if (factory->Has_Completed()) {
 
 						/*
@@ -498,7 +498,7 @@ bool SidebarGlyphxClass::StripClass::Recalc(void)
 		if (tech) {
 			ok = tech->Who_Can_Build_Me(true, false, ParentSidebar->SidebarPlayerPtr->Class->House) != NULL;
 		} else {
-			
+
 			if ((unsigned)Buildables[index].BuildableID < SPC_COUNT) {
 				ok = ParentSidebar->SidebarPlayerPtr->SuperWeapon[Buildables[index].BuildableID].Is_Present();
 			} else {
@@ -649,7 +649,7 @@ void SidebarGlyphxClass::Code_Pointers(void)
 		((HouseClass *&)SidebarPlayerPtr) = (HouseClass *)SidebarPlayerPtr->Class->House;
 	} else {
 		((HouseClass *&)SidebarPlayerPtr) = (HouseClass *)HOUSE_NONE;
-	}	
+	}
 }
 
 
@@ -718,9 +718,9 @@ bool SidebarGlyphxClass::Load(Straw &file)
 bool SidebarGlyphxClass::Save(Pipe &file)
 {
 	//return(Write_Object(this, sizeof(*this), file));
-	
+
 	file.Put(this, sizeof(*this));
-	
+
 	return true;
 }
 
@@ -795,7 +795,7 @@ bool Sidebar_Glyphx_Save(Pipe &file, SidebarGlyphxClass *sidebar)
 		return sidebar->Save(file);
 	}
 	return false;
-}			  
+}
 
 bool Sidebar_Glyphx_Load(Straw &file, SidebarGlyphxClass *sidebar)
 {
@@ -803,14 +803,14 @@ bool Sidebar_Glyphx_Load(Straw &file, SidebarGlyphxClass *sidebar)
 		return sidebar->Load(file);
 	}
 	return false;
-}			  
+}
 
 void Sidebar_Glyphx_Code_Pointers(SidebarGlyphxClass *sidebar)
 {
 	if (sidebar) {
 		sidebar->Code_Pointers();
 	}
-}			  
+}
 
 void Sidebar_Glyphx_Decode_Pointers(SidebarGlyphxClass *sidebar)
 {

@@ -58,7 +58,7 @@ pub fn get_next_text_print_xy(
     y: *mut i32,
 ) {
     unsafe {
-        generated::Get_Next_Text_Print_XY(gp, offset, x, y);
+        generated::Get_Next_Text_Print_XY(gp, offset as u32, x, y);
     }
 }
 pub fn new_viewport() -> *mut GraphicViewPortClass {
@@ -79,7 +79,7 @@ pub fn viewport_set_xadd(vp: *mut GraphicViewPortClass, v: i32) {
 }
 pub fn viewport_set_offset(vp: *mut GraphicViewPortClass, v: i64) {
     unsafe {
-        (*vp).Offset = v;
+        (*vp).Offset = v as i32;
     }
 }
 pub fn recorder_reset() {

@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // The closure `REDALERT/GLOBALS.CPP` needs from the object model.
 //
 // `GLOBALS.CPP` includes `function.h`, the umbrella that pulls in the whole
@@ -224,7 +227,7 @@ typedef enum : unsigned char {
 #define PCOLOR_COUNT 11
 
 /* `DEFINES.H:587`. */
-typedef long TARGET;
+typedef cnc_long TARGET;
 
 /* `cpp/win32shim/windows.h:25`'s spelling, narrowed to this unit. */
 typedef void *HANDLE;

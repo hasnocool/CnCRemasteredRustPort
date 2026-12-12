@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // TIBERIANDAWN/AADATA.CPP declarations: TYPE.H AbstractTypeClass (:232),
 // ObjectTypeClass (:272), TechnoTypeClass (:395), AircraftTypeClass (:1724),
 // de-virtualised, with shipped constructor bodies.
@@ -67,7 +70,7 @@ class TechnoTypeClass : public ObjectTypeClass {
 		int Cost;
 		unsigned char Scenario;
 		unsigned char Level;
-		long Pre;
+		cnc_long Pre;
 		int Risk,Reward;
 		MPHType MaxSpeed;
 		int MaxAmmo;
@@ -76,7 +79,7 @@ class TechnoTypeClass : public ObjectTypeClass {
 		WeaponType Primary;
 		WeaponType Secondary;
 		TechnoTypeClass(NoInitClass const & x) : ObjectTypeClass(x) {}
-		TechnoTypeClass(int name, char const *ininame, unsigned char level, long pre,
+		TechnoTypeClass(int name, char const *ininame, unsigned char level, cnc_long pre,
 			bool is_leader, bool is_scanner, bool is_nominal, bool is_transporter,
 			bool is_flammable, bool is_crushable, bool is_stealthy, bool is_selectable,
 			bool is_legal_target, bool is_insignificant, bool is_immune, bool is_theater,
@@ -129,7 +132,7 @@ class AircraftTypeClass : public TechnoTypeClass {
 		MissionType Mission;
 		AircraftTypeClass(NoInitClass const & x) : TechnoTypeClass(x) {}
 		AircraftTypeClass(AircraftType airtype, int name, char const *ininame,
-			unsigned char level, long pre, bool is_leader, bool is_twoshooter,
+			unsigned char level, cnc_long pre, bool is_leader, bool is_twoshooter,
 			bool is_transporter, bool is_fixedwing, bool is_rotorequipped,
 			bool is_rotorcustom, bool is_landable, bool is_crushable,
 			bool is_stealthy, bool is_selectable, bool is_legal_target,

@@ -188,7 +188,7 @@ def main():
     text = text.replace("#[derive(Clone)]\npub struct CDTimerClass_FrameTimerClass_", "#[derive(Copy, Clone, Default)]\npub struct CDTimerClass_FrameTimerClass_")
     text = text.rstrip() + '''
 // ---- globals, heaps, target registry, stub out-of-line methods (patch-restored) ----
-pub static mut Frame_16: std::cell::LazyCell<i64> = std::cell::LazyCell::new(|| 0);
+pub static mut Frame_16: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| 0);
 pub static mut ScenarioInit_18: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| 0);
 pub static mut CNC_Rec_19: std::cell::LazyCell<[CNCRec; 512]> = std::cell::LazyCell::new(|| unsafe { std::mem::zeroed() });
 pub static mut CNC_RecN_20: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| 0);
@@ -241,38 +241,38 @@ pub unsafe fn CNC_Register_41(mut obj: *mut ObjectClass) {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut CNC_TargetReg_40))[kind * 1024 + id as usize] = obj;
     }
 }
-pub unsafe fn CNC_FindTarget_42(mut target: i64) -> *mut ObjectClass {
+pub unsafe fn CNC_FindTarget_42(mut target: i32) -> *mut ObjectClass {
     let kind = Target_Kind_3(target) as usize;
     let id = Target_Value_2(target);
     if kind >= 32 || id < 0 || id >= 1024 { return std::ptr::null_mut(); }
     (*std::cell::LazyCell::force_mut(&mut *&raw mut CNC_TargetReg_40))[kind * 1024 + id as usize]
 }
-pub unsafe fn As_Techno_46(mut target: i64, mut check_active: bool) -> *mut TechnoClass {
+pub unsafe fn As_Techno_46(mut target: i32, mut check_active: bool) -> *mut TechnoClass {
     let obj = CNC_FindTarget_42(target);
     if obj.is_null() { return std::ptr::null_mut(); }
     if check_active && (*obj).IsActive == 0 { return std::ptr::null_mut(); }
     obj as *mut TechnoClass
 }
-pub unsafe fn Target_Legal_41(mut target: i64) -> bool {
+pub unsafe fn Target_Legal_41(mut target: i32) -> bool {
     if target == 0 { return false; }
     if Is_Target_Cell_4(target) { return true; }
     let obj = CNC_FindTarget_42(target);
     if !obj.is_null() { return (*obj).IsActive != 0; }
     true
 }
-pub unsafe fn As_Coord_43(mut target: i64) -> u64 {
+pub unsafe fn As_Coord_43(mut target: i32) -> u32 {
     if !Target_Legal_41(target) { return 0; }
     if Is_Target_Cell_4(target) { return Cell_Coord_12(Target_Value_2(target) as i16); }
     let obj = CNC_FindTarget_42(target);
     if !obj.is_null() { return ObjectClass::Target_Coord(&raw const (*(obj as *const ObjectClass))); }
     0
 }
-pub unsafe fn As_Cell_42(mut target: i64) -> i16 { Coord_Cell_13(As_Coord_43(target)) }
-pub unsafe fn As_Target_38(mut cell: i16) -> i64 { Build_Target_1(RTTIType_RTTI_CELL, cell as i32) }
-pub unsafe fn As_Target_45(mut coord: u64) -> i64 { Build_Target_1(RTTIType_RTTI_CELL, Coord_Cell_13(coord) as i32) }
+pub unsafe fn As_Cell_42(mut target: i32) -> i16 { Coord_Cell_13(As_Coord_43(target)) }
+pub unsafe fn As_Target_38(mut cell: i16) -> i32 { Build_Target_1(RTTIType_RTTI_CELL, cell as i32) }
+pub unsafe fn As_Target_45(mut coord: u32) -> i32 { Build_Target_1(RTTIType_RTTI_CELL, Coord_Cell_13(coord) as i32) }
 pub unsafe fn Percent_Chance_44(mut _percent: i32) -> bool { false }
 pub unsafe fn sqrt_15(mut x: f64) -> f64 { x.sqrt() }
-pub unsafe fn Sound_Effect_47(mut _sound: i32, mut _coord: u64) {}
+pub unsafe fn Sound_Effect_47(mut _sound: i32, mut _coord: u32) {}
 impl HouseClass {
     pub unsafe fn As_Pointer(mut h: HousesType) -> *mut HouseClass {
         if (h as i32) < 0 || (h as i32) >= 20 { return std::ptr::null_mut(); }
@@ -280,15 +280,15 @@ impl HouseClass {
     }
 }
 impl AbstractClass {
-    pub unsafe fn Distance(this: *const Self, mut target: i64) -> i32 {
+    pub unsafe fn Distance(this: *const Self, mut target: i32) -> i32 {
         Distance_14(0, As_Coord_43(target))
     }
 }
 impl ObjectClass {
-    pub unsafe fn Distance_5(this: *const Self, mut target: i64) -> i32 {
+    pub unsafe fn Distance_5(this: *const Self, mut target: i32) -> i32 {
         Distance_14((*this).Coord, As_Coord_43(target))
     }
-    pub unsafe fn Distance_6(this: *const Self, mut coord: u64) -> i32 {
+    pub unsafe fn Distance_6(this: *const Self, mut coord: u32) -> i32 {
         Distance_14((*this).Coord, coord)
     }
     pub unsafe fn Distance_7(this: *const Self, obj: *const AbstractClass) -> i32 {
@@ -331,6 +331,44 @@ impl HouseTypeClass {
 }
 pub static mut CNC_GameActive_48: std::cell::LazyCell<bool> = std::cell::LazyCell::new(|| true);
 '''
+    # --- packed TEAM.H bitfield word guards --------------------------------
+    # The normalize --bitfields pass (manifest from prepare_team.py)
+    # lowered TEAM.H's twelve `unsigned Is...:1` TeamClass flags
+    # (IsForcedActive..Suspended, including JustAltered and IsLeaveMap)
+    # into one `pub Bits: u32` word with get_/set_ accessors. The
+    # translator would otherwise give each flag its own u32, inflating
+    # TeamClass by 44 bytes and shifting every following field off its
+    # shipped offset. Assert the packed shape so a manifest or pass
+    # regression fails here rather than as a mis-sized team record.
+    team_fields = struct_fields(text, "TeamClass")
+    if "pub Bits: u32," not in team_fields:
+        fail("TeamClass does not carry the packed Bits word")
+    for decl in team_fields:
+        for flag in ("IsForcedActive", "IsHasBeen", "IsFullStrength",
+                     "IsUnderStrength", "IsReforming", "IsLagging",
+                     "IsAltered", "JustAltered", "IsMoving",
+                     "IsNextMission", "IsLeaveMap", "Suspended"):
+            if re.match(r"(?:pub )?" + flag + r"\s*:", decl):
+                fail("TeamClass still declares %s unpacked" % flag)
+    for acc in ("get_IsForcedActive", "set_IsForcedActive",
+                "get_IsHasBeen", "set_IsHasBeen",
+                "get_IsFullStrength", "set_IsFullStrength",
+                "get_IsUnderStrength", "set_IsUnderStrength",
+                "get_IsReforming", "set_IsReforming",
+                "get_IsLagging", "set_IsLagging",
+                "get_IsAltered", "set_IsAltered",
+                "get_JustAltered", "set_JustAltered",
+                "get_IsMoving", "set_IsMoving",
+                "get_IsNextMission", "set_IsNextMission",
+                "get_IsLeaveMap", "set_IsLeaveMap",
+                "get_Suspended", "set_Suspended"):
+        if not re.search(r"pub fn %s\(&(?:mut )?self[,)]" % acc, text):
+            fail("the bitfield accessor %s is missing" % acc)
+    if re.search(r"\.(?:IsForcedActive|IsHasBeen|IsFullStrength|"
+                 r"IsUnderStrength|IsReforming|IsLagging|IsAltered|"
+                 r"JustAltered|IsMoving|IsNextMission|IsLeaveMap|"
+                 r"Suspended)\b", text):
+        fail("an unpacked TEAM.H bitfield access survived")
     Path(dst).write_text(text)
 if __name__ == "__main__":
     main()

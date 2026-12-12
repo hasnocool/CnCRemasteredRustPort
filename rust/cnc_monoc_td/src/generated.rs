@@ -1,4 +1,12 @@
 use std::ffi::{c_char, c_void};
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub type MonoClass_MonoClassPortEnums = u32;
 pub const MonoClass_MonoClassPortEnums_CONTROL_PORT: MonoClass_MonoClassPortEnums = 948;
 pub const MonoClass_MonoClassPortEnums_DATA_PORT: MonoClass_MonoClassPortEnums = 949;
@@ -95,13 +103,13 @@ impl MonoClass {
     pub unsafe fn copy_assign(this: *mut Self, src: *const MonoClass) -> *mut MonoClass {
         {
             let mut __tmp_3 = {
-                ((((*MonoSegment_0_get_mut()) as i64)
-                    + ((unsafe { MonoClass::Offset(&raw const (*src), 0, 0) }) as i64))
+                ((((*MonoSegment_0_get_mut()) as usize)
+                    + ((unsafe { MonoClass::Offset(&raw const (*src), 0, 0) }) as usize))
                     as *mut c_void)
             };
             let mut __tmp_4 = {
-                ((((*MonoSegment_0_get_mut()) as i64)
-                    + ((unsafe { MonoClass::Offset((this).cast_const(), 0, 0) }) as i64))
+                ((((*MonoSegment_0_get_mut()) as usize)
+                    + ((unsafe { MonoClass::Offset((this).cast_const(), 0, 0) }) as usize))
                     as *mut c_void)
                     .cast_const()
             };
@@ -154,8 +162,8 @@ unsafe fn Offset(this: *const Self, mut x: i32, mut y: i32) -> i32 {
             )) as i32);
     }
 unsafe fn Store_Cell(this: *mut Self, cell: *mut MonoClass_CellType, mut x: i32, mut y: i32) {
-        (*((((*MonoSegment_0_get_mut()) as i64)
-            + ((unsafe { MonoClass::Offset((this).cast_const(), x, y) }) as i64))
+        (*((((*MonoSegment_0_get_mut()) as usize)
+            + ((unsafe { MonoClass::Offset((this).cast_const(), x, y) }) as usize))
             as *mut MonoClass_CellType)) = (*cell);
     }
 pub unsafe fn Draw_Box(
@@ -281,13 +289,13 @@ pub unsafe fn Scroll(this: *mut Self, mut lines: i32) {
         }
         {
             let mut __tmp_0 = {
-                ((((*MonoSegment_0_get_mut()) as i64)
-                    + ((unsafe { MonoClass::Offset((this).cast_const(), 0, 0) }) as i64))
+                ((((*MonoSegment_0_get_mut()) as usize)
+                    + ((unsafe { MonoClass::Offset((this).cast_const(), 0, 0) }) as usize))
                     as *mut c_void)
             };
             let mut __tmp_1 = {
-                ((((*MonoSegment_0_get_mut()) as i64)
-                    + ((unsafe { MonoClass::Offset((this).cast_const(), 0, lines) }) as i64))
+                ((((*MonoSegment_0_get_mut()) as usize)
+                    + ((unsafe { MonoClass::Offset((this).cast_const(), 0, lines) }) as usize))
                     as *mut c_void)
                     .cast_const()
             };
@@ -443,8 +451,8 @@ pub unsafe fn View(this: *mut Self) {
             };
             {
                 let mut __tmp_7 = {
-                    ((((*MonoSegment_0_get_mut()) as i64)
-                        + ((unsafe { MonoClass::Offset((this).cast_const(), 0, 0) }) as i64))
+                    ((((*MonoSegment_0_get_mut()) as usize)
+                        + ((unsafe { MonoClass::Offset((this).cast_const(), 0, 0) }) as usize))
                         as *mut c_void)
                         .cast_const()
                 };
@@ -459,8 +467,8 @@ pub unsafe fn View(this: *mut Self) {
             };
             {
                 let mut __tmp_8 = {
-                    ((((*MonoSegment_0_get_mut()) as i64)
-                        + ((unsafe { MonoClass::Offset((this).cast_const(), 0, 0) }) as i64))
+                    ((((*MonoSegment_0_get_mut()) as usize)
+                        + ((unsafe { MonoClass::Offset((this).cast_const(), 0, 0) }) as usize))
                         as *mut c_void)
                 };
                 let mut __tmp_9 =
@@ -478,8 +486,8 @@ pub unsafe fn View(this: *mut Self) {
         } else {
             {
                 let mut __tmp_10 = {
-                    ((((*MonoSegment_0_get_mut()) as i64)
-                        + ((unsafe { MonoClass::Offset((this).cast_const(), 0, 0) }) as i64))
+                    ((((*MonoSegment_0_get_mut()) as usize)
+                        + ((unsafe { MonoClass::Offset((this).cast_const(), 0, 0) }) as usize))
                         as *mut c_void)
                         .cast_const()
                 };
@@ -516,7 +524,7 @@ unsafe impl<T> Sync for Enabled_3_SyncCell<T> {}
 unsafe impl<T> Send for Enabled_3_SyncCell<T> {}
 
 unsafe fn __static_init_Enabled_3() -> Enabled_3_SyncCell<i32> {
-    Enabled_3_SyncCell(unsafe {  0 
+    Enabled_3_SyncCell(unsafe {  0
     })
 }
 
@@ -549,7 +557,7 @@ unsafe impl<T> Sync for PageUsage_2_SyncCell<T> {}
 unsafe impl<T> Send for PageUsage_2_SyncCell<T> {}
 
 unsafe fn __static_init_PageUsage_2() -> PageUsage_2_SyncCell<[*mut MonoClass; 16]> {
-    PageUsage_2_SyncCell(unsafe { 
+    PageUsage_2_SyncCell(unsafe {
         [
             std::ptr::null_mut(),
             std::ptr::null_mut(),
@@ -568,7 +576,7 @@ unsafe fn __static_init_PageUsage_2() -> PageUsage_2_SyncCell<[*mut MonoClass; 1
             std::ptr::null_mut(),
             std::ptr::null_mut(),
         ]
-    
+
     })
 }
 
@@ -601,7 +609,7 @@ unsafe impl<T> Sync for MonoSegment_0_SyncCell<T> {}
 unsafe impl<T> Send for MonoSegment_0_SyncCell<T> {}
 
 unsafe fn __static_init_MonoSegment_0() -> MonoSegment_0_SyncCell<*mut c_void> {
-    MonoSegment_0_SyncCell(unsafe {  (unsafe { crate::monoc_segment() }) 
+    MonoSegment_0_SyncCell(unsafe {  (unsafe { crate::monoc_segment() })
     })
 }
 
@@ -634,7 +642,7 @@ unsafe impl<T> Sync for CharData_1_SyncCell<T> {}
 unsafe impl<T> Send for CharData_1_SyncCell<T> {}
 
 unsafe fn __static_init_CharData_1() -> CharData_1_SyncCell<[MonoClass_BoxDataType; 4]> {
-    CharData_1_SyncCell(unsafe { 
+    CharData_1_SyncCell(unsafe {
         [
             MonoClass_BoxDataType {
                 UpperLeft: 218_u8,
@@ -677,7 +685,7 @@ unsafe fn __static_init_CharData_1() -> CharData_1_SyncCell<[MonoClass_BoxDataTy
                 LeftEdge: 186_u8,
             },
         ]
-    
+
     })
 }
 
@@ -706,7 +714,7 @@ pub unsafe fn Mono_Set_Cursor_6(mut x: i32, mut y: i32) {
             mono = {
                 let __p: *mut MonoClass = Box::leak(Box::new(std::mem::zeroed()));
                 MonoClass::construct(__p);
-                
+
                 __p
             };
             (unsafe { MonoClass::View(&raw mut (*mono)) });
@@ -724,7 +732,7 @@ pub unsafe fn Mono_Printf_7(mut string: *const c_char, __args: Box<[VaArg]>) -> 
             mono = {
                 let __p: *mut MonoClass = Box::leak(Box::new(std::mem::zeroed()));
                 MonoClass::construct(__p);
-                
+
                 __p
             };
             (unsafe { MonoClass::View(&raw mut (*mono)) });
@@ -742,7 +750,7 @@ pub unsafe fn Mono_Clear_Screen_8() {
             mono = {
                 let __p: *mut MonoClass = Box::leak(Box::new(std::mem::zeroed()));
                 MonoClass::construct(__p);
-                
+
                 __p
             };
             (unsafe { MonoClass::View(&raw mut (*mono)) });
@@ -762,7 +770,7 @@ pub unsafe fn Mono_Text_Print_9(
             mono = {
                 let __p: *mut MonoClass = Box::leak(Box::new(std::mem::zeroed()));
                 MonoClass::construct(__p);
-                
+
                 __p
             };
             (unsafe { MonoClass::View(&raw mut (*mono)) });
@@ -792,7 +800,7 @@ pub unsafe fn Mono_Draw_Rect_10(
             mono = {
                 let __p: *mut MonoClass = Box::leak(Box::new(std::mem::zeroed()));
                 MonoClass::construct(__p);
-                
+
                 __p
             };
             (unsafe { MonoClass::View(&raw mut (*mono)) });
@@ -817,7 +825,7 @@ pub unsafe fn Mono_Print_11(mut text: *const c_void) {
             mono = {
                 let __p: *mut MonoClass = Box::leak(Box::new(std::mem::zeroed()));
                 MonoClass::construct(__p);
-                
+
                 __p
             };
             (unsafe { MonoClass::View(&raw mut (*mono)) });
@@ -832,7 +840,7 @@ pub unsafe fn Mono_X_12() -> i32 {
             mono = {
                 let __p: *mut MonoClass = Box::leak(Box::new(std::mem::zeroed()));
                 MonoClass::construct(__p);
-                
+
                 __p
             };
             (unsafe { MonoClass::View(&raw mut (*mono)) });
@@ -848,7 +856,7 @@ pub unsafe fn Mono_Y_13() -> i32 {
             mono = {
                 let __p: *mut MonoClass = Box::leak(Box::new(std::mem::zeroed()));
                 MonoClass::construct(__p);
-                
+
                 __p
             };
             (unsafe { MonoClass::View(&raw mut (*mono)) });

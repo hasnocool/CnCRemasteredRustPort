@@ -75,13 +75,13 @@ def publish_state(text: str) -> None:
 
 
 HELPERS = '''
-// cpp2rust flattens `COORDINATE` to `u64` and `CELL` to `i16`, but the shipped
+// cpp2rust flattens `COORDINATE` to `u32` and `CELL` to `i16`, but the shipped
 // code spells both as *unions* -- `COORD_COMPOSITE` and `CELL_COMPOSITE` -- and
 // reads their `Sub` fields directly. These two are the interpretive step the
 // flattening dropped: they rebuild the union the shipped parameter already was,
 // so every read below is the shipped read.
 #[inline]
-unsafe fn coord_bits(coord: u64) -> COORD_COMPOSITE {
+unsafe fn coord_bits(coord: u32) -> COORD_COMPOSITE {
     let mut u: COORD_COMPOSITE = <COORD_COMPOSITE>::default();
     u.Coord = coord;
     u
@@ -101,7 +101,7 @@ def flatten_composites(text: str) -> None:
 
     The shipped `COORDINATE` and `CELL` are `typedef`s of unions, and the module
     reads their `Sub` fields through them. cpp2rust spells the typedefs as plain
-    integers, which leaves every such read reading a field of a `u64` or an
+    integers, which leaves every such read reading a field of a `u32` or an
     `i16`. The sites are few -- eight coordinate reads and four cell reads -- so
     they are rewritten through the two helpers above, and the helper is the only
     thing the translation loses.
@@ -131,112 +131,48 @@ def flatten_composites(text: str) -> None:
     return text
 
 
-# The shipped cell's two 7-bit bitfields, spelled over the same two bytes. A
-# Rust struct cannot declare a bitfield, so the pair is packed by hand: `X` in
-# bits 0..6 and `Y` in bits 7..13, which is where the shipped `unsigned X:7;
-# unsigned Y:7;` puts them. Measured: `XY_Cell(0, 1)` answers 128, not 256.
-BITFIELD_HELPERS = '''
-/// The shipped `CELL_COMPOSITE::Sub`: two 7-bit bitfields over one `u16`.
-///
-/// The shipped header spells them `unsigned X : 7; unsigned Y : 7;`, which packs
-/// X into bits 0..6 and Y into bits 7..13. A Rust struct cannot declare a
-/// bitfield, so the pair is packed by hand -- and the harness measures the
-/// consequence of getting it wrong: `XY_Cell(0, 1)` answers 128, not 256.
-#[repr(C)]
-#[derive(Copy, Clone, Default)]
-pub struct anon_2 {
-    /// X in bits 0..6, Y in bits 7..13, and two bits unused.
-    pub Bits: u16,
-}
 
-impl anon_2 {
-    /// The X offset, in 0..127.
-    #[inline]
-    pub fn x(&self) -> u32 {
-        ((self.Bits) & (0x7fu16)) as u32
-    }
 
-    /// The Y offset, in 0..127.
-    #[inline]
-    pub fn y(&self) -> u32 {
-        (((self.Bits) >> (7)) & (0x7fu16)) as u32
-    }
 
-    /// Set the X offset, which is a 7-bit field.
-    #[inline]
-    pub fn set_x(&mut self, value: u32) {
-        self.Bits = (((self.Bits) & (0xff80u16)) | ((value & 0x7fu32) as u16));
-    }
-
-    /// Set the Y offset, which is a 7-bit field.
-    #[inline]
-    pub fn set_y(&mut self, value: u32) {
-        self.Bits = (((self.Bits) & (0x007fu16))
-                     | (((value & 0x7fu32) as u16) << 7));
-    }
-}
-'''
-
-LAYOUT_FIXES = (
-    # The shipped `COORDINATE` is `unsigned long`, which on the game's DOS and
-    # Windows targets is **four** bytes: a 32-bit packed pair of 16-bit leptons.
-    # cpp2rust spells it `u64`, which makes the union 8 bytes and shifts every
-    # read. The coordinate type becomes 4 bytes wide, matching the shipped build.
-    ("pub Coord: u64,", "pub Coord: u32,"),
-    # And `CELL` is a `signed short` carrying two 7-bit bitfields, so both the
-    # cell and the struct over it are two bytes. cpp2rust spells the fields
-    # `u32`, which makes the struct 8 and the union 8.
-    # The struct's derive line goes with it: the replacement carries its own.
-    ("#[repr(C)]\n#[derive(Copy, Clone, Default)]\n"
-     "pub struct anon_2 {\n    pub X: u32,\n    pub Y: u32,\n}",
-     BITFIELD_HELPERS),
-)
-
-BITFIELD_FIXES = (
-    ("c.Sub.X = (x as u32);", "c.Sub.set_x(x as u32);"),
-    ("c.Sub.Y = (y as u32);", "c.Sub.set_y(y as u32);"),
-    ("cell.Sub.X = (coord_bits(coord).Sub.X.Sub.Cell as u32);",
-     "cell.Sub.set_x(coord_bits(coord).Sub.X.Sub.Cell as u32);"),
-    ("cell.Sub.Y = (coord_bits(coord).Sub.Y.Sub.Cell as u32);",
-     "cell.Sub.set_y(coord_bits(coord).Sub.Y.Sub.Cell as u32);"),
-
-    ("cell_bits(cell2).Sub.X as i32", "cell_bits(cell2).Sub.x() as i32"),
-    ("cell_bits(cell2).Sub.Y as i32", "cell_bits(cell2).Sub.y() as i32"),
-    ("cell_bits(cell1).Sub.X as i32", "cell_bits(cell1).Sub.x() as i32"),
-    ("cell_bits(cell1).Sub.Y as i32", "cell_bits(cell1).Sub.y() as i32"),
-)
 
 
 def fix_layout(text: str) -> None:
-    """Make the packed coordinate and cell the shipped widths.
+    """Assert the packed coordinate and cell are the shipped widths.
 
     The shipped `COORDINATE` is an `unsigned long` -- four bytes on the game's
     DOS and Windows targets -- holding two 16-bit leptons, and `CELL` is a
-    `signed short` holding two 7-bit bitfield offsets. cpp2rust spells both
-    wider, which makes the unions 8 bytes and every field read land in the wrong
-    place. The harness's coordinate grid caught it: `XY_Coord` answered 0 where
-    the shipped one answered the packed value.
+    `signed short` holding two 7-bit bitfield offsets. The `cnc_long.py` pin
+    step in `regen_coord.sh` now spells `unsigned long` as `u32` before
+    cpp2rust runs, so the raw translation already carries the shipped width;
+    this pass asserts that shape so a pin regression fails here rather than
+    as a wrong coordinate in the game.
+
+    The cell bitfields themselves are no longer packed here: they are lowered
+    by `normalize_cpp2rust.py --bitfields` from the manifest
+    `prepare_coord.py` scans out of the stub headers (`CELL_COMPOSITE::Sub`
+    -> one `u16` word, X in bits 0..6, Y in bits 7..13, with
+    `get_X`/`set_X`/`get_Y`/`set_Y` accessors). This pass asserts that shape
+    so a manifest or pass regression fails here rather than as a wrong
+    coordinate in the game.
     """
-    for old, new in LAYOUT_FIXES:
-        if old not in text:
-            raise SystemExit("patch_coord_output: %r is missing" % old[:40])
-        text = text.replace(old, new)
-    for old, new in BITFIELD_FIXES:
-        if old not in text:
-            raise SystemExit("patch_coord_output: %r is missing" % old[:40])
-        text = text.replace(old, new)
+    if "pub Coord: u32," not in text:
+        raise SystemExit("patch_coord_output: 'pub Coord: u32,' is missing")
+    if "pub Bits: u16," not in text:
+        raise SystemExit(
+            "patch_coord_output: anon_2 packed Bits: u16 word is missing "
+            "(normalize --bitfields did not run?)")
+    for acc in ("get_X", "set_X", "get_Y", "set_Y"):
+        if "fn %s(" % acc not in text:
+            raise SystemExit(
+                "patch_coord_output: bitfield accessor %s is missing" % acc)
     # `c.Sub.X.Raw` and `c.Sub.Y.Raw` are the lepton composite's own fields and
     # are not bitfields, so the check is for the *cell* bitfield writes and reads
     # only.
     if re.search(r"\.Sub\.(?:X|Y)\b(?!\.)", text):
         raise SystemExit(
             "patch_coord_output: a byte-view bitfield read survived")
-    # Every remaining `u64` in the translation is a coordinate or a target --
-    # measured, there is no other use -- so they all narrow to the shipped width.
-    before = text
-    text = text.replace("u64", "u32")
-    if text == before:
-        raise SystemExit("patch_coord_output: no `u64` narrowed to `u32`")
+    if re.search(r"\bu64\b", text):
+        raise SystemExit("patch_coord_output: a `u64` survived the pin step")
     for name, want in (("COORD_COMPOSITE", 4), ("CELL_COMPOSITE", 2),
                        ("LEPTON_COMPOSITE", 2), ("anon_1", 4), ("anon_2", 2)):
         if not re.search(r"pub (?:struct|union) %s \{" % name, text):

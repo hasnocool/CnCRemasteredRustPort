@@ -65,6 +65,30 @@ pub struct CheckListClass {
 
     IsReadOnly: bool,
 }"""
+STRUCT_RAW_FLAT = """#[repr(C)]
+#[derive(Clone)]
+pub struct CheckListClass {
+    pub X: i32,
+    pub Y: i32,
+    pub Width: i32,
+    pub Height: i32,
+    pub Flags: u32,
+    pub IsToRepaint: u32,
+    pub IsSticky: u32,
+    pub IsDisabled: u32,
+    pub ID: u32,
+
+    pub TextFlags: u16,
+    pub Tabs: *const i32,
+    pub List: DynamicVectorClass,
+    pub LineHeight: i32,
+    pub LineCount: i32,
+    pub IsScrollActive: u32,
+    pub SelectedIndex: i32,
+    pub CurrentTopIndex: i32,
+
+    IsReadOnly: bool,
+}"""
 
 STRUCT_NEW = """#[repr(C)]
 #[derive(Copy, Clone, Default)]
@@ -200,7 +224,11 @@ def assert_shape(text: str) -> None:
     if text.count("pub struct CheckListClass {") != 1:
         raise SystemExit("patch_cheklist_td_output: the CheckListClass struct is missing or duplicated")
 
-    if text.count(STRUCT_OLD) != 1:
+    # cpp2rust's physical layout varies run to run: older builds emitted the
+    # derived-only struct (STRUCT_OLD); current builds already emit the flat
+    # struct with derived fields inlined (STRUCT_RAW_FLAT). Both are the same
+    # flattening; only reject a raw that matches neither.
+    if text.count(STRUCT_OLD) + text.count(STRUCT_RAW_FLAT) != 1:
         raise SystemExit(
             "patch_cheklist_td_output: the flattened CheckListClass shape changed")
     if text.count(LIST_CONSTRUCT_OLD) != 1:
@@ -247,7 +275,10 @@ def main() -> int:
 
     assert_shape(text)
 
-    text = text.replace(STRUCT_OLD, STRUCT_NEW)
+    if text.count(STRUCT_OLD) == 1:
+        text = text.replace(STRUCT_OLD, STRUCT_NEW)
+    else:
+        text = text.replace(STRUCT_RAW_FLAT, STRUCT_NEW)
     text = text.replace(LIST_CONSTRUCT_OLD, LIST_CONSTRUCT_NEW)
     text = text.replace(DERIVED_CONSTRUCT_OLD, DERIVED_CONSTRUCT_NEW)
     text = text.replace(LIST_BASE_LEFTRELEASE_OLD, LIST_BASE_LEFTRELEASE_NEW)

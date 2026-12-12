@@ -1,4 +1,16 @@
 use std::ffi::{c_char};
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub type RadioMessageType = u8;
 pub const RadioMessageType_RADIO_STATIC: RadioMessageType = 0;
 pub const RadioMessageType_RADIO_ROGER: RadioMessageType = 1;
@@ -54,7 +66,7 @@ impl Default for MissionClass {
         unsafe {
             {
                 let mut __v: MissionClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -65,7 +77,7 @@ pub unsafe fn Receive_Message(
         this: *mut Self,
         mut _a0: *mut RadioClass,
         mut message: RadioMessageType,
-        _a2: *mut i64,
+        _a2: *mut i32,
     ) -> RadioMessageType {
         'switch: {
             match { (message as i32) } {
@@ -122,7 +134,7 @@ pub unsafe fn Receive_Message(
         &mut self,
         from: *mut RadioClass,
         message: RadioMessageType,
-        param: *mut i64,
+        param: *mut i32,
     ) -> RadioMessageType {
         ();
         if ((message as i32) != (self.Old[(0) as usize] as i32)) {
@@ -153,7 +165,7 @@ pub unsafe fn Receive_Message(
 pub unsafe fn Transmit_Message_7(
         &mut self,
         message: RadioMessageType,
-        param: *mut i64,
+        param: *mut i32,
         mut to: *mut RadioClass,
     ) -> RadioMessageType {
         ();
@@ -171,7 +183,7 @@ pub unsafe fn Transmit_Message_7(
             (unsafe {
                 self.Transmit_Message_7(
                     RadioMessageType_RADIO_OVER_OUT,
-                    &mut (*(&mut *&raw mut LParam_1)),
+                    &mut (*&raw mut LParam_1),
                     std::ptr::null_mut(),
                 )
             });
@@ -192,7 +204,7 @@ pub unsafe fn Limbo(&mut self) -> bool {
             (unsafe {
                 self.Transmit_Message_7(
                     RadioMessageType_RADIO_OVER_OUT,
-                    &mut (*(&mut *&raw mut LParam_1)),
+                    &mut (*&raw mut LParam_1),
                     std::ptr::null_mut(),
                 )
             });
@@ -208,7 +220,7 @@ pub unsafe fn Transmit_Message_8(
         return (unsafe {
             self.Transmit_Message_7(
                 message,
-                &mut (*(&mut *&raw mut LParam_1)),
+                &mut (*&raw mut LParam_1),
                 to,
             )
         });
@@ -229,7 +241,7 @@ unsafe impl<T> Sync for Messages_2_SyncCell<T> {}
 unsafe impl<T> Send for Messages_2_SyncCell<T> {}
 
 unsafe fn __static_init_Messages_2() -> Messages_2_SyncCell<[*const c_char; 34]> {
-    Messages_2_SyncCell(unsafe { 
+    Messages_2_SyncCell(unsafe {
         [
             c"static (no message)".as_ptr(),
             c"Roger.".as_ptr(),
@@ -266,7 +278,7 @@ unsafe fn __static_init_Messages_2() -> Messages_2_SyncCell<[*const c_char; 34]>
             c"Do you need service depot work?".as_ptr(),
             c"Are you sitting on service depot?".as_ptr(),
         ]
-    
+
     })
 }
 
@@ -314,4 +326,4 @@ pub static mut GameActive_0: bool = false;
 /// `Transmit_Message` overload. The shipped Win32 `long` is four bytes and the
 /// host's is eight; nothing in the reached bodies writes it -- it is forwarded
 /// by reference and the receiver ignores it -- so the width is not observable.
-pub static mut LParam_1: i64 = 0;
+pub static mut LParam_1: i32 = 0;

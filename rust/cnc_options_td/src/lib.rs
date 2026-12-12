@@ -553,23 +553,23 @@ impl Options {
     }
 
     pub fn auto_scroll(&self) -> bool {
-        self.raw.AutoScroll != 0
+        self.raw.get_AutoScroll() != 0
     }
 
     pub fn is_score_repeat(&self) -> bool {
-        self.raw.IsScoreRepeat != 0
+        self.raw.get_IsScoreRepeat() != 0
     }
 
     pub fn is_score_shuffle(&self) -> bool {
-        self.raw.IsScoreShuffle != 0
+        self.raw.get_IsScoreShuffle() != 0
     }
 
     pub fn is_death_announce(&self) -> bool {
-        self.raw.IsDeathAnnounce != 0
+        self.raw.get_IsDeathAnnounce() != 0
     }
 
     pub fn is_free_scroll(&self) -> bool {
-        self.raw.IsFreeScroll != 0
+        self.raw.get_IsFreeScroll() != 0
     }
 }
 
@@ -636,6 +636,44 @@ pub fn file_name() -> String {
 // ---------------------------------------------------------------------------
 // C ABI for the differential harness.
 // ---------------------------------------------------------------------------
+
+/// `sizeof(OptionsClass)` on the Rust side.
+///
+/// `OPTIONS.H:88-92`'s five flags share one packed `Bits: u32` word, so the
+/// Rust struct must match the shipped MSVC `sizeof(OptionsClass)` exactly.
+/// The harness pins the shipped size; a translator regression that gave each
+/// flag its own `u32` would inflate the struct by 16 bytes and shift every
+/// field after the flags off its shipped offset.
+#[no_mangle]
+pub extern "C" fn cnc_options_td_struct_size() -> usize {
+    std::mem::size_of::<generated::OptionsClass>()
+}
+
+/// Byte offset of a named `OptionsClass` field on the Rust side.
+///
+/// `Bits` is the packed word that holds the five flags. MSVC places that
+/// word at offset 16 -- the first 4-byte boundary after the six `unsigned
+/// char` settings that end at offset 13 -- so `Bits` is the last member
+/// and `sizeof(OptionsClass)` is 20. clang's default (non-MSVC) bitfield
+/// layout would pack the word at offset 14 and give 16; that is not the
+/// shipped layout, and the harness compiles its C++ reference with
+/// `-mms-bitfields` so both sides use the MSVC rule.
+#[no_mangle]
+pub extern "C" fn cnc_options_td_field_offset(field: i32) -> usize {
+    use generated::OptionsClass;
+    match field {
+        0 => std::mem::offset_of!(OptionsClass, GameSpeed),
+        1 => std::mem::offset_of!(OptionsClass, ScrollRate),
+        2 => std::mem::offset_of!(OptionsClass, Brightness),
+        3 => std::mem::offset_of!(OptionsClass, Volume),
+        4 => std::mem::offset_of!(OptionsClass, ScoreVolume),
+        5 => std::mem::offset_of!(OptionsClass, Contrast),
+        6 => std::mem::offset_of!(OptionsClass, Color),
+        7 => std::mem::offset_of!(OptionsClass, Tint),
+        8 => std::mem::offset_of!(OptionsClass, Bits),
+        _ => usize::MAX,
+    }
+}
 
 #[no_mangle]
 pub extern "C" fn cnc_options_td_create() -> *mut Options {

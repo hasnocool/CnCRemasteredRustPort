@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // Storage and recorders for the closure `TIBERIANDAWN/DLLInterfaceEditor.cpp`
 // reaches. See dllinterfaceeditorstub_td.h for the shape and the shipped
 // values behind it. Every recorder here is translated with the unit, so
@@ -15,7 +18,7 @@ GameType GameToPlay = GAME_NORMAL;
 unsigned int Scenario = 0;
 ScenarioDirType ScenDir = SCEN_DIR_NONE;
 char ScenarioName[_MAX_FNAME + _MAX_EXT];
-unsigned long ScenarioCRC = 0;
+cnc_ulong ScenarioCRC = 0;
 int BuildLevel = 0;
 char IntroMovie[_MAX_FNAME + _MAX_EXT];
 char ActionMovie[_MAX_FNAME + _MAX_EXT];
@@ -84,7 +87,7 @@ void *operator new[](std::size_t size, int flags)
 /* --- COM SAFEARRAY recorders. --- */
 int Stub_SafeArrayCreateCount = 0;
 int Stub_SafeArrayLastVT = 0;
-unsigned long Stub_SafeArrayLastElements = 0;
+cnc_ulong Stub_SafeArrayLastElements = 0;
 int Stub_SafeArrayAccessCount = 0;
 int Stub_SafeArrayUnaccessCount = 0;
 int Stub_SafeArrayFailAccess = 0;
@@ -92,8 +95,8 @@ int Stub_SafeArrayFailAccess = 0;
 SAFEARRAY *SafeArrayCreate(unsigned short vt, unsigned int dims, SAFEARRAYBOUND *bounds)
 {
 	SAFEARRAY *arr = (SAFEARRAY *)malloc(sizeof(SAFEARRAY));
-	unsigned long elems = (dims > 0 && bounds) ? bounds[0].cElements : 0;
-	unsigned long elemsize = (vt == VT_I4) ? sizeof(int) : 1;
+	cnc_ulong elems = (dims > 0 && bounds) ? bounds[0].cElements : 0;
+	cnc_ulong elemsize = (vt == VT_I4) ? sizeof(int) : 1;
 	arr->vt = vt;
 	arr->dims = dims;
 	arr->cElements = elems;
@@ -282,10 +285,10 @@ MapClass Map;
 int Stub_MapOneTimeEditorCount = 0;
 int Stub_MapInitClearCount = 0;
 int Stub_MapReadINICount = 0;
-unsigned long Stub_MapReadINIChecksum = 0;
+cnc_ulong Stub_MapReadINIChecksum = 0;
 int Stub_MapReadBinaryCount = 0;
 int Stub_MapReadBinaryOK = 0;
-unsigned long Stub_MapReadBinaryCRC = 0;
+cnc_ulong Stub_MapReadBinaryCRC = 0;
 char Stub_MapReadBinaryLastRoot[512];
 
 MapClass::MapClass(void)
@@ -311,7 +314,7 @@ void MapClass::Init_Clear(void)
 void MapClass::Read_INI(char *ini)
 {
 	Stub_MapReadINICount++;
-	unsigned long sum = 0;
+	cnc_ulong sum = 0;
 	if (ini) {
 		for (int i = 0; i < SHAPE_BUFFER_SIZE && ini[i] != 0; i++) {
 			sum += (unsigned char)ini[i];
@@ -320,7 +323,7 @@ void MapClass::Read_INI(char *ini)
 	Stub_MapReadINIChecksum = sum;
 }
 
-bool MapClass::Read_Binary(char const *root, unsigned long *crc)
+bool MapClass::Read_Binary(char const *root, cnc_ulong *crc)
 {
 	Stub_MapReadBinaryCount++;
 	Stub_MapReadBinaryLastRoot[0] = 0;

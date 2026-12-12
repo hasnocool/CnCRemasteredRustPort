@@ -1,16 +1,19 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 /* $Header:   F:\projects\c&c\vcs\code\idata.cpv   2.12   02 Aug 1995 17:00:30   JOE_BOSTIC  $ */
@@ -122,16 +125,16 @@ static InfantryTypeClass const E1(
 	100,							// Cost of infantry (in credits).
 	1,								// Scenario when they first appear.
 	80,10,						// Risk/Reward of this infantry unit.
- 	HOUSEF_MULTI1|
- 	HOUSEF_MULTI2|
- 	HOUSEF_MULTI3|
- 	HOUSEF_MULTI4|
- 	HOUSEF_MULTI5|
- 	HOUSEF_MULTI6|
- 	HOUSEF_JP|
- 	HOUSEF_GOOD|
- 	HOUSEF_BAD,					// Who can own this infantry unit.
- 	WEAPON_M16,WEAPON_NONE,
+	HOUSEF_MULTI1|
+	HOUSEF_MULTI2|
+	HOUSEF_MULTI3|
+	HOUSEF_MULTI4|
+	HOUSEF_MULTI5|
+	HOUSEF_MULTI6|
+	HOUSEF_JP|
+	HOUSEF_GOOD|
+	HOUSEF_BAD,					// Who can own this infantry unit.
+	WEAPON_M16,WEAPON_NONE,
 	MPH_SLOW						// Maximum speed of infantry.
 );
 
@@ -1618,7 +1621,7 @@ InfantryTypeClass const * const InfantryTypeClass::Pointers[INFANTRY_COUNT] = {
  *=============================================================================================*/
 InfantryTypeClass::InfantryTypeClass	(
 						InfantryType type, int name, char const *ininame,
-						unsigned char level, long pre,
+						unsigned char level, cnc_long pre,
 						bool is_female,
 						bool is_leader,
 						bool is_crawling,

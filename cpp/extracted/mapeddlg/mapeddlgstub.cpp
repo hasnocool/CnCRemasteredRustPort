@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // mapeddlgstub.cpp -- recorder definitions for REDALERT/MAPEDDLG.CPP
 // closure. Translated with the unit; lib.rs mirrors the record
 // accessors.
@@ -108,7 +111,7 @@ bool TriggerTypeClass::Edit(void)
 	return record.EditTriggerResult != 0;
 }
 
-long TriggerTypeClass::As_Target(void) { return 2000 + Idx; }
+cnc_long TriggerTypeClass::As_Target(void) { return 2000 + Idx; }
 int TriggerTypeClass::Attaches_To(void) { return record.AttachesResult; }
 
 void TerrainClass::operator delete(void *ptr)
@@ -597,7 +600,7 @@ void Call_Back(void) { record.CallBackCalls++; }
 void Flag_To_Redraw(bool redraw) { (void)redraw; record.FlagRedrawCalls++; }
 void Flag_Cell(CELL cell) { record.FlagCellCalls++; record.LastFlagCell = cell; }
 
-void Detach_This_From_All(long target, bool all)
+void Detach_This_From_All(cnc_long target, bool all)
 {
 	(void)all;
 	record.DetachAllCalls++;
@@ -717,7 +720,7 @@ void CNC_MAPEDDLG_House_Set(int idx, int field, long long value)
 	case 0: h->Class = &HouseTypeTable[value + 1]; break;
 	case 1: h->IsHuman = value != 0; break;
 	case 2: h->IsPlayerControl = value != 0; break;
-	case 3: h->Allies = (long)value; break;
+	case 3: h->Allies = (cnc_long)value; break;
 	case 4: h->RemapColor = (int)value; break;
 	default: break;
 	}
@@ -733,7 +736,7 @@ void CNC_MAPEDDLG_HouseControl_Set(int idx, int field, long long value)
 	case 3: c->MaxUnit = (int)value; break;
 	case 4: c->MaxInfantry = (int)value; break;
 	case 5: c->IQ = (int)value; break;
-	case 6: c->Allies = (long)value; break;
+	case 6: c->Allies = (cnc_long)value; break;
 	default: break;
 	}
 }

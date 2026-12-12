@@ -139,8 +139,16 @@ def main():
         1, "Unlimbo upcast")
 
     # COORDINATE (i64) null comparison in Place_Object infantry path.
-    text = replace_n(text, "if (obj_coord).is_null() {",
-                     "if ((obj_coord) == 0) {", 1, "obj_coord null check")
+    # cnc_long pin: COORDINATE now i32, normalize spells `(obj_coord as i64)`; accept either spelling.
+    if text.count("if (obj_coord).is_null() {") == 1:
+        text = replace_n(text, "if (obj_coord).is_null() {",
+                         "if ((obj_coord) == 0) {", 1, "obj_coord null check")
+    else:
+        text = replace_n(text, "if (obj_coord as i64).is_null() {",
+                         "if ((obj_coord) == 0) {", 1, "obj_coord null check")
+    # cnc_long pin: `(Default::default() as i32)` cannot infer; shipped spelling infers from target.
+    text = replace_n(text, "obj_coord = (Default::default() as i32);",
+                     "obj_coord = Default::default();", 1, "obj_coord Default fallback")
     # Non-Copy array touch in init-globals.
     text = replace_n(text, "    *PooledObjects_36_get();\n",
                      "    PooledObjects_36_get();\n", 1, "PooledObjects init touch")

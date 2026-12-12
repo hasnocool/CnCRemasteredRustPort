@@ -53,6 +53,30 @@ mod generated {
     include!("generated.rs");
 }
 
+// The de-virtualised layout is deliberate: see docs/testing/TEST_WAIVERS.md.
+// The shipped classes are polymorphic (the vptr implied by the virtual
+// destructor at `ABSTRACT.H:91`, the `IsActive`/`IsRecentlyCreated` `:1`
+// bitfields at `ABSTRACT.H:77,84`), but nothing in this closure dispatches
+// through the vtable and no consumer overlays C++ memory onto the Rust side --
+// the differential harness reads every answer through `extern "C"` accessors
+// on opaque pointers. These asserts pin the repr(C) offsets the translation
+// keeps; the compiled C++ offsets are pinned by static_asserts in
+// `cpp/harness/abstract_diff.cpp`.
+const _: () = {
+    assert!(std::mem::size_of::<generated::AbstractClass>() == 24);
+    assert!(std::mem::offset_of!(generated::AbstractClass, RTTI) == 0);
+    assert!(std::mem::offset_of!(generated::AbstractClass, ID) == 4);
+    assert!(std::mem::offset_of!(generated::AbstractClass, Coord) == 8);
+    assert!(std::mem::offset_of!(generated::AbstractClass, Height) == 12);
+    assert!(std::mem::offset_of!(generated::AbstractClass, IsActive) == 16);
+    assert!(std::mem::offset_of!(generated::AbstractClass, IsRecentlyCreated) == 20);
+    assert!(std::mem::size_of::<generated::AbstractTypeClass>() == 36);
+    assert!(std::mem::offset_of!(generated::AbstractTypeClass, RTTI) == 0);
+    assert!(std::mem::offset_of!(generated::AbstractTypeClass, ID) == 4);
+    assert!(std::mem::offset_of!(generated::AbstractTypeClass, IniName) == 8);
+    assert!(std::mem::offset_of!(generated::AbstractTypeClass, FullName) == 32);
+};
+
 /// `RTTI_UNITTYPE`, the thirtieth `RTTIType` enumerator (`DEFINES.H:421-455`).
 pub const RTTI_UNITTYPE: u8 = 29;
 

@@ -46,14 +46,14 @@ use std::ffi::c_void;
 fn alloc() -> *mut BufferClass {
     Box::leak(Box::new(unsafe { std::mem::zeroed::<BufferClass>() }))
 }
-pub fn new_buffer_user(ptr: *mut c_void, size: i64) -> *mut BufferClass {
+pub fn new_buffer_user(ptr: *mut c_void, size: i32) -> *mut BufferClass {
     let p = alloc();
     unsafe {
         BufferClass::construct_2(p, ptr, size);
     }
     p
 }
-pub fn new_buffer_size(size: i64) -> *mut BufferClass {
+pub fn new_buffer_size(size: i32) -> *mut BufferClass {
     let p = alloc();
     unsafe {
         BufferClass::construct_1(p, size);
@@ -75,7 +75,7 @@ pub fn buffer_destroy(this: *mut BufferClass) {
 pub fn buffer_ptr(this: *mut BufferClass) -> *mut c_void {
     unsafe { BufferClass::Get_Buffer(this) }
 }
-pub fn buffer_size(this: *mut BufferClass) -> i64 {
+pub fn buffer_size(this: *mut BufferClass) -> i32 {
     unsafe { BufferClass::Get_Size(this) }
 }
 pub fn buffer_allocated(this: *mut BufferClass) -> i32 {
@@ -83,11 +83,11 @@ pub fn buffer_allocated(this: *mut BufferClass) -> i32 {
 }
 
 #[no_mangle]
-pub extern "C" fn cnc_buffer_w32_new_user(ptr: *mut c_void, size: i64) -> *mut BufferClass {
+pub extern "C" fn cnc_buffer_w32_new_user(ptr: *mut c_void, size: i32) -> *mut BufferClass {
     new_buffer_user(ptr, size)
 }
 #[no_mangle]
-pub extern "C" fn cnc_buffer_w32_new_size(size: i64) -> *mut BufferClass {
+pub extern "C" fn cnc_buffer_w32_new_size(size: i32) -> *mut BufferClass {
     new_buffer_size(size)
 }
 #[no_mangle]
@@ -109,7 +109,7 @@ pub extern "C" fn cnc_buffer_w32_ptr(this: *mut BufferClass) -> *mut c_void {
     buffer_ptr(this)
 }
 #[no_mangle]
-pub extern "C" fn cnc_buffer_w32_size(this: *mut BufferClass) -> i64 {
+pub extern "C" fn cnc_buffer_w32_size(this: *mut BufferClass) -> i32 {
     if this.is_null() {
         return 0;
     }

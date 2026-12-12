@@ -216,9 +216,13 @@ pub struct ListClass {
 pub struct ListClass {
 """ + GADGET_PREFIX_LIST + LIST_FIELDS + """}""", "the ListClass layout")
 
+    # Pinned: EListClass now carries the ListClass `ID` field (pre-pin
+    # cpp2rust dropped it), so its layout matches ListClass verbatim.
     text = replace_once(text, """#[repr(C)]
 #[derive(Copy, Clone, Default)]
 pub struct EListClass {
+    pub ID: u32,
+
     pub TextFlags: u16,
     pub Tabs: *const i32,
     pub List: DynamicVectorClass_const_char_ptr_,

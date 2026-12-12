@@ -85,7 +85,7 @@ pub unsafe fn construct(
     }
 unsafe fn Get(&mut self, mut destbuf: *mut c_void, mut slen: i32) -> i32 {
         let chain: *mut Straw = unsafe { std::ptr::from_mut(self).cast::<Straw>() };
-        
+
         assert!(!((self.Buffer).is_null()));
         let mut total: i32 = 0;
         if ((destbuf).is_null()) || ((slen) < (1)) {
@@ -243,6 +243,34 @@ unsafe fn Get(&mut self, mut destbuf: *mut c_void, mut slen: i32) -> i32 {
         return (total);
     }
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub unsafe fn do_compress_3(
     mut in_: *const u8,
     mut in_len: u32,
@@ -573,6 +601,14 @@ pub unsafe fn lzo1x_1_compress_2(
     }
     return r;
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub unsafe fn lzo1x_decompress_1(
     mut in_: *const u8,
     mut in_len: u32,

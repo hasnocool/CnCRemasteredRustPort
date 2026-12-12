@@ -1,3 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // The closure `TIBERIANDAWN/NETDLG.CPP` needs from the object model.
 //
 // `NETDLG.CPP` (5433 lines) includes `function.h`, `tcpip.h` and
@@ -339,14 +344,14 @@ typedef struct GlobalPacketType {
 	union {
 	struct {
 		unsigned int IsOpen;
-		unsigned long Version;
+		cnc_ulong Version;
 	} GameInfo;
 	struct {
 		HousesType House;
 		unsigned int Color;
 		uint32_t NameCRC;
-		unsigned long MinVersion;
-		unsigned long MaxVersion;
+		cnc_ulong MinVersion;
+		cnc_ulong MaxVersion;
 	} PlayerInfo;
 	struct {
 		unsigned char Scenario;
@@ -360,13 +365,13 @@ typedef struct GlobalPacketType {
 		int Seed;
 		SpecialClass Special;
 		unsigned int GameSpeed;
-		unsigned long Version;
+		cnc_ulong Version;
 	} ScenarioInfo;
 	struct {
 		char Buf[COMPAT_MESSAGE_LENGTH];
 		unsigned char Color;
 		uint32_t NameCRC;
-		unsigned long ID;
+		cnc_ulong ID;
 	} Message;
 	struct {
 		int OneWay;
@@ -375,7 +380,7 @@ typedef struct GlobalPacketType {
 		int Why;
 	} Reject;
 	struct {
-		unsigned long ID;
+		cnc_ulong ID;
 		unsigned char Color;
 	} Chat;
 	};
@@ -397,8 +402,8 @@ typedef struct NodeNameType {
 	union {
 	struct {
 		unsigned char IsOpen;
-		unsigned long LastTime;
-		unsigned long Version;
+		cnc_ulong LastTime;
+		cnc_ulong Version;
 	} Game;
 	struct {
 		HousesType House;
@@ -406,7 +411,7 @@ typedef struct NodeNameType {
 		HousesType ID;
 	} Player;
 	struct {
-		unsigned long LastTime;
+		cnc_ulong LastTime;
 		unsigned char LastChance;
 		unsigned char Color;
 	} Chat;
@@ -622,19 +627,19 @@ class GaugeClass : public ControlClass {
 class TimerClass {
 	public:
 		TimerClass(void);
-		long Time(void);
-		long Set(long value, int start = true);
-		long Now;
+		cnc_long Time(void);
+		cnc_long Set(cnc_long value, int start = true);
+		cnc_long Now;
 };
 
 class CountDownTimerClass {
 	public:
 		CountDownTimerClass(void);
-		CountDownTimerClass(int timer, long set, int on = false);
-		long Set(long set, int start = true);
-		long Time(void);
-		long DelayTime;
-		long Started;
+		CountDownTimerClass(int timer, cnc_long set, int on = false);
+		cnc_long Set(cnc_long set, int start = true);
+		cnc_long Time(void);
+		cnc_long DelayTime;
+		cnc_long Started;
 		int ActiveFlag;
 };
 
@@ -689,8 +694,8 @@ int Get_Mouse_State(void);
 int Bound(int original, int min, int max);
 char * strupr(char * str);
 int stricmp(char const * first, char const * second);
-long Calculate_CRC(void * buffer, long length);
-void Add_CRC(unsigned long * crc, unsigned long val);
+cnc_long Calculate_CRC(void * buffer, cnc_long length);
+void Add_CRC(cnc_ulong * crc, cnc_ulong val);
 unsigned Cardinal_To_Fixed(unsigned base, unsigned cardinal);
 unsigned Fixed_To_Cardinal(unsigned base, unsigned fixed);
 int Version_Number(void);
@@ -748,7 +753,7 @@ class IPXManagerClass {
 		IPXManagerClass(void);
 		int Init(void);
 		int Is_IPX(void);
-		void Set_Timing(unsigned long retrydelta, unsigned long maxretries, unsigned long timeout);
+		void Set_Timing(cnc_ulong retrydelta, cnc_ulong maxretries, cnc_ulong timeout);
 		void Set_Bridge(NetNumType bridge);
 		bool Create_Connection(int id, char * name, IPXAddressClass * address);
 		bool Delete_Connection(int id);
@@ -762,7 +767,7 @@ class IPXManagerClass {
 		int Service(void);
 		int Global_Num_Send(void);
 		int Global_Num_Receive(void);
-		unsigned long Global_Response_Time(void);
+		cnc_ulong Global_Response_Time(void);
 		void Configure_Debug(int index, int offset, int size, char ** names, int maxnames);
 		void Mono_Debug_Print(int index, int refresh = 0);
 		/* scripted/recorder state, harness-visible */
@@ -777,7 +782,7 @@ class IPXManagerClass {
 		int TimingTimeout;
 		unsigned char BridgeNetNum[4];
 		int NumSendScript;
-		unsigned long ResponseTimeScript;
+		cnc_ulong ResponseTimeScript;
 		bool CreateResult;
 		int CreateCalls;
 		int LastCreateID;
@@ -940,7 +945,7 @@ extern int MPlayerGoodies;
 extern int MPlayerGhosts;
 extern int MPlayerSolo;
 extern int MPlayerUnitCount;
-extern unsigned long MPlayerMaxAhead;
+extern cnc_ulong MPlayerMaxAhead;
 extern int MPlayerCountMin[2];
 extern int MPlayerCountMax[2];
 extern int MPlayerTColors[MAX_MPLAYER_COLORS];
@@ -972,8 +977,8 @@ bool Client_Remote_Connect(void);
 bool Server_Remote_Connect(void);
 void Destroy_Connection(int id, int error);
 bool Process_Global_Packet(GlobalPacketType * packet, IPXAddressClass * address);
-unsigned long Compute_Name_CRC(char * name);
-void Net_Reconnect_Dialog(int reconn, int fresh, int oldest_index, unsigned long timeval);
+cnc_ulong Compute_Name_CRC(char * name);
+void Net_Reconnect_Dialog(int reconn, int fresh, int oldest_index, cnc_ulong timeval);
 void Wait_For_Focus(void);
 void Call_Back(void);
 extern int Stub_CallBackCalls;
@@ -992,7 +997,7 @@ void Stub_PushGlobalPacket(GlobalPacketType const & packet, IPXAddressClass cons
 void Stub_ClearGlobalPackets(void);
 int Stub_PendingGlobalPackets(void);
 void Stub_ResetAll(void);
-void Stub_SetTick(long now);
+void Stub_SetTick(cnc_long now);
 void Stub_SetMouseState(int count);
 void Stub_SetFocusAfterChecks(int count);
 extern int Stub_VersionValue;

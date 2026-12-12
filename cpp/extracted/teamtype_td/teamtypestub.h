@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // Closure TIBERIANDAWN/TEAMTYPE.CPP needs. Measured (shipped): 364 own live
 // lines; classes AbstractTypeClass, AircraftTypeClass, HouseClass,
 // HouseTypeClass, InfantryTypeClass, TeamClass, TeamTypeClass, TechnoTypeClass,
@@ -123,7 +126,7 @@ class TriggerClass {
 /* INI profile store (FUNCTION.H:607-608 signatures). */
 bool WWWritePrivateProfileString(char const *section, char const *entry, char const *string, char *profile);
 char * WWGetPrivateProfileString(char const *section, char const *entry, char const *def, char *retbuffer, int retlen, char *profile);
-extern long ShapeBufferSize;
+extern cnc_long ShapeBufferSize;
 extern int ScenarioInit;
 void CNC_INI_Set(const char *section, const char *entry, const char *value);
 void CNC_INI_ClearAll(void);

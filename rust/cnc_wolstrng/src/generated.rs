@@ -11,7 +11,7 @@ unsafe impl<T> Sync for TXT_WOL_INTERNETBUTTON_0_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_INTERNETBUTTON_0_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_INTERNETBUTTON_0() -> TXT_WOL_INTERNETBUTTON_0_SyncCell<[c_char; 9]> {
-    TXT_WOL_INTERNETBUTTON_0_SyncCell(unsafe {  std::mem::transmute(*b"Internet\0") 
+    TXT_WOL_INTERNETBUTTON_0_SyncCell(unsafe {  std::mem::transmute(*b"Internet\0")
     })
 }
 
@@ -36,9 +36,9 @@ unsafe impl<T> Sync for TXT_WOL_ERRORMESSAGE_1_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_ERRORMESSAGE_1_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_ERRORMESSAGE_1() -> TXT_WOL_ERRORMESSAGE_1_SyncCell<[c_char; 62]> {
-    TXT_WOL_ERRORMESSAGE_1_SyncCell(unsafe { 
+    TXT_WOL_ERRORMESSAGE_1_SyncCell(unsafe {
         std::mem::transmute(*b"Unexpected error occurred communicating with Westwood Online.\0")
-    
+
     })
 }
 
@@ -63,7 +63,7 @@ unsafe impl<T> Sync for TXT_WOL_CONNECT_2_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_CONNECT_2_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_CONNECT_2() -> TXT_WOL_CONNECT_2_SyncCell<[c_char; 8]> {
-    TXT_WOL_CONNECT_2_SyncCell(unsafe {  std::mem::transmute(*b"Connect\0") 
+    TXT_WOL_CONNECT_2_SyncCell(unsafe {  std::mem::transmute(*b"Connect\0")
     })
 }
 
@@ -88,7 +88,7 @@ unsafe impl<T> Sync for TXT_WOL_LOGINDIALOG_3_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_LOGINDIALOG_3_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_LOGINDIALOG_3() -> TXT_WOL_LOGINDIALOG_3_SyncCell<[c_char; 22]> {
-    TXT_WOL_LOGINDIALOG_3_SyncCell(unsafe {  std::mem::transmute(*b"Westwood Online Login\0") 
+    TXT_WOL_LOGINDIALOG_3_SyncCell(unsafe {  std::mem::transmute(*b"Westwood Online Login\0")
     })
 }
 
@@ -113,7 +113,7 @@ unsafe impl<T> Sync for TXT_WOL_NAME_4_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_NAME_4_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_NAME_4() -> TXT_WOL_NAME_4_SyncCell<[c_char; 9]> {
-    TXT_WOL_NAME_4_SyncCell(unsafe {  std::mem::transmute(*b"Nickname\0") 
+    TXT_WOL_NAME_4_SyncCell(unsafe {  std::mem::transmute(*b"Nickname\0")
     })
 }
 
@@ -138,7 +138,7 @@ unsafe impl<T> Sync for TXT_WOL_PASSWORD_5_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_PASSWORD_5_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_PASSWORD_5() -> TXT_WOL_PASSWORD_5_SyncCell<[c_char; 9]> {
-    TXT_WOL_PASSWORD_5_SyncCell(unsafe {  std::mem::transmute(*b"Password\0") 
+    TXT_WOL_PASSWORD_5_SyncCell(unsafe {  std::mem::transmute(*b"Password\0")
     })
 }
 
@@ -163,7 +163,7 @@ unsafe impl<T> Sync for TXT_WOL_SAVELOGIN_6_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_SAVELOGIN_6_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_SAVELOGIN_6() -> TXT_WOL_SAVELOGIN_6_SyncCell<[c_char; 5]> {
-    TXT_WOL_SAVELOGIN_6_SyncCell(unsafe {  std::mem::transmute(*b"Save\0") 
+    TXT_WOL_SAVELOGIN_6_SyncCell(unsafe {  std::mem::transmute(*b"Save\0")
     })
 }
 
@@ -188,7 +188,7 @@ unsafe impl<T> Sync for TXT_WOL_LOGINCANCEL_7_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_LOGINCANCEL_7_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_LOGINCANCEL_7() -> TXT_WOL_LOGINCANCEL_7_SyncCell<[c_char; 17]> {
-    TXT_WOL_LOGINCANCEL_7_SyncCell(unsafe {  std::mem::transmute(*b"Login cancelled.\0") 
+    TXT_WOL_LOGINCANCEL_7_SyncCell(unsafe {  std::mem::transmute(*b"Login cancelled.\0")
     })
 }
 
@@ -213,9 +213,9 @@ unsafe impl<T> Sync for TXT_WOL_MISSINGNAME_8_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_MISSINGNAME_8_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_MISSINGNAME_8() -> TXT_WOL_MISSINGNAME_8_SyncCell<[c_char; 34]> {
-    TXT_WOL_MISSINGNAME_8_SyncCell(unsafe { 
+    TXT_WOL_MISSINGNAME_8_SyncCell(unsafe {
         std::mem::transmute(*b"Please enter your login nickname.\0")
-    
+
     })
 }
 
@@ -240,9 +240,9 @@ unsafe impl<T> Sync for TXT_WOL_MISSINGPASSWORD_9_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_MISSINGPASSWORD_9_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_MISSINGPASSWORD_9() -> TXT_WOL_MISSINGPASSWORD_9_SyncCell<[c_char; 34]> {
-    TXT_WOL_MISSINGPASSWORD_9_SyncCell(unsafe { 
+    TXT_WOL_MISSINGPASSWORD_9_SyncCell(unsafe {
         std::mem::transmute(*b"Please enter your login password.\0")
-    
+
     })
 }
 
@@ -267,9 +267,9 @@ unsafe impl<T> Sync for TXT_WOL_CANTSAVENICK_10_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_CANTSAVENICK_10_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_CANTSAVENICK_10() -> TXT_WOL_CANTSAVENICK_10_SyncCell<[c_char; 32]> {
-    TXT_WOL_CANTSAVENICK_10_SyncCell(unsafe { 
+    TXT_WOL_CANTSAVENICK_10_SyncCell(unsafe {
         std::mem::transmute(*b"Error saving nickname/password.\0")
-    
+
     })
 }
 
@@ -294,9 +294,9 @@ unsafe impl<T> Sync for TXT_WOL_NICKINUSE_11_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_NICKINUSE_11_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_NICKINUSE_11() -> TXT_WOL_NICKINUSE_11_SyncCell<[c_char; 48]> {
-    TXT_WOL_NICKINUSE_11_SyncCell(unsafe { 
+    TXT_WOL_NICKINUSE_11_SyncCell(unsafe {
         std::mem::transmute(*b"That nickname is in use. Please select another.\0")
-    
+
     })
 }
 
@@ -321,9 +321,9 @@ unsafe impl<T> Sync for TXT_WOL_BADPASS_12_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_BADPASS_12_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_BADPASS_12() -> TXT_WOL_BADPASS_12_SyncCell<[c_char; 36]> {
-    TXT_WOL_BADPASS_12_SyncCell(unsafe { 
+    TXT_WOL_BADPASS_12_SyncCell(unsafe {
         std::mem::transmute(*b"Invalid password for this nickname.\0")
-    
+
     })
 }
 
@@ -348,9 +348,9 @@ unsafe impl<T> Sync for TXT_WOL_TIMEOUT_13_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_TIMEOUT_13_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_TIMEOUT_13() -> TXT_WOL_TIMEOUT_13_SyncCell<[c_char; 41]> {
-    TXT_WOL_TIMEOUT_13_SyncCell(unsafe { 
+    TXT_WOL_TIMEOUT_13_SyncCell(unsafe {
         std::mem::transmute(*b"Connection to Westwood Online timed out.\0")
-    
+
     })
 }
 
@@ -375,9 +375,9 @@ unsafe impl<T> Sync for TXT_WOL_CONNECTING_14_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_CONNECTING_14_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_CONNECTING_14() -> TXT_WOL_CONNECTING_14_SyncCell<[c_char; 33]> {
-    TXT_WOL_CONNECTING_14_SyncCell(unsafe { 
+    TXT_WOL_CONNECTING_14_SyncCell(unsafe {
         std::mem::transmute(*b"Connecting to Westwood Online...\0")
-    
+
     })
 }
 
@@ -402,9 +402,9 @@ unsafe impl<T> Sync for TXT_WOL_CANTCONNECT_15_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_CANTCONNECT_15_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_CANTCONNECT_15() -> TXT_WOL_CANTCONNECT_15_SyncCell<[c_char; 51]> {
-    TXT_WOL_CANTCONNECT_15_SyncCell(unsafe { 
+    TXT_WOL_CANTCONNECT_15_SyncCell(unsafe {
         std::mem::transmute(*b"Could not establish connection to Westwood Online.\0")
-    
+
     })
 }
 
@@ -429,7 +429,7 @@ unsafe impl<T> Sync for TXT_WOL_ATTEMPTLOGIN_16_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_ATTEMPTLOGIN_16_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_ATTEMPTLOGIN_16() -> TXT_WOL_ATTEMPTLOGIN_16_SyncCell<[c_char; 14]> {
-    TXT_WOL_ATTEMPTLOGIN_16_SyncCell(unsafe {  std::mem::transmute(*b"Logging in...\0") 
+    TXT_WOL_ATTEMPTLOGIN_16_SyncCell(unsafe {  std::mem::transmute(*b"Logging in...\0")
     })
 }
 
@@ -454,7 +454,7 @@ unsafe impl<T> Sync for TXT_WOL_ATTEMPTLOGOUT_17_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_ATTEMPTLOGOUT_17_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_ATTEMPTLOGOUT_17() -> TXT_WOL_ATTEMPTLOGOUT_17_SyncCell<[c_char; 15]> {
-    TXT_WOL_ATTEMPTLOGOUT_17_SyncCell(unsafe {  std::mem::transmute(*b"Logging out...\0") 
+    TXT_WOL_ATTEMPTLOGOUT_17_SyncCell(unsafe {  std::mem::transmute(*b"Logging out...\0")
     })
 }
 
@@ -479,9 +479,9 @@ unsafe impl<T> Sync for TXT_WOL_ERRORLOGOUT_18_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_ERRORLOGOUT_18_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_ERRORLOGOUT_18() -> TXT_WOL_ERRORLOGOUT_18_SyncCell<[c_char; 47]> {
-    TXT_WOL_ERRORLOGOUT_18_SyncCell(unsafe { 
+    TXT_WOL_ERRORLOGOUT_18_SyncCell(unsafe {
         std::mem::transmute(*b"Terminating connection with Westwood Online...\0")
-    
+
     })
 }
 
@@ -506,9 +506,9 @@ unsafe impl<T> Sync for TXT_WOL_WAIT_19_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_WAIT_19_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_WAIT_19() -> TXT_WOL_WAIT_19_SyncCell<[c_char; 53]> {
-    TXT_WOL_WAIT_19_SyncCell(unsafe { 
+    TXT_WOL_WAIT_19_SyncCell(unsafe {
         std::mem::transmute(*b"Please wait... communicating with Westwood Online...\0")
-    
+
     })
 }
 
@@ -533,7 +533,7 @@ unsafe impl<T> Sync for TXT_WOL_TOPLEVELTITLE_103_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_TOPLEVELTITLE_103_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_TOPLEVELTITLE_103() -> TXT_WOL_TOPLEVELTITLE_103_SyncCell<[c_char; 16]> {
-    TXT_WOL_TOPLEVELTITLE_103_SyncCell(unsafe {  std::mem::transmute(*b"Westwood Online\0") 
+    TXT_WOL_TOPLEVELTITLE_103_SyncCell(unsafe {  std::mem::transmute(*b"Westwood Online\0")
     })
 }
 
@@ -558,7 +558,7 @@ unsafe impl<T> Sync for TXT_WOL_OFFICIALCHAT_20_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_OFFICIALCHAT_20_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_OFFICIALCHAT_20() -> TXT_WOL_OFFICIALCHAT_20_SyncCell<[c_char; 14]> {
-    TXT_WOL_OFFICIALCHAT_20_SyncCell(unsafe {  std::mem::transmute(*b"Official Chat\0") 
+    TXT_WOL_OFFICIALCHAT_20_SyncCell(unsafe {  std::mem::transmute(*b"Official Chat\0")
     })
 }
 
@@ -583,7 +583,7 @@ unsafe impl<T> Sync for TXT_WOL_USERCHAT_21_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_USERCHAT_21_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_USERCHAT_21() -> TXT_WOL_USERCHAT_21_SyncCell<[c_char; 10]> {
-    TXT_WOL_USERCHAT_21_SyncCell(unsafe {  std::mem::transmute(*b"User Chat\0") 
+    TXT_WOL_USERCHAT_21_SyncCell(unsafe {  std::mem::transmute(*b"User Chat\0")
     })
 }
 
@@ -608,7 +608,7 @@ unsafe impl<T> Sync for TXT_WOL_GAMECHANNELS_63_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_GAMECHANNELS_63_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_GAMECHANNELS_63() -> TXT_WOL_GAMECHANNELS_63_SyncCell<[c_char; 14]> {
-    TXT_WOL_GAMECHANNELS_63_SyncCell(unsafe {  std::mem::transmute(*b"Game Channels\0") 
+    TXT_WOL_GAMECHANNELS_63_SyncCell(unsafe {  std::mem::transmute(*b"Game Channels\0")
     })
 }
 
@@ -633,7 +633,7 @@ unsafe impl<T> Sync for TXT_WOL_REDALERTLOBBIES_102_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_REDALERTLOBBIES_102_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_REDALERTLOBBIES_102() -> TXT_WOL_REDALERTLOBBIES_102_SyncCell<[c_char; 18]> {
-    TXT_WOL_REDALERTLOBBIES_102_SyncCell(unsafe {  std::mem::transmute(*b"Red Alert Lobbies\0") 
+    TXT_WOL_REDALERTLOBBIES_102_SyncCell(unsafe {  std::mem::transmute(*b"Red Alert Lobbies\0")
     })
 }
 
@@ -658,7 +658,7 @@ unsafe impl<T> Sync for TXT_WOL_CHANNELLISTLOADING_64_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_CHANNELLISTLOADING_64_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_CHANNELLISTLOADING_64() -> TXT_WOL_CHANNELLISTLOADING_64_SyncCell<[c_char; 18]> {
-    TXT_WOL_CHANNELLISTLOADING_64_SyncCell(unsafe {  std::mem::transmute(*b"...downloading...\0") 
+    TXT_WOL_CHANNELLISTLOADING_64_SyncCell(unsafe {  std::mem::transmute(*b"...downloading...\0")
     })
 }
 
@@ -683,9 +683,9 @@ unsafe impl<T> Sync for TXT_WOL_YOURENOTINCHANNEL_22_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_YOURENOTINCHANNEL_22_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_YOURENOTINCHANNEL_22() -> TXT_WOL_YOURENOTINCHANNEL_22_SyncCell<[c_char; 41]> {
-    TXT_WOL_YOURENOTINCHANNEL_22_SyncCell(unsafe { 
+    TXT_WOL_YOURENOTINCHANNEL_22_SyncCell(unsafe {
         std::mem::transmute(*b"You are not currently in a chat channel.\0")
-    
+
     })
 }
 
@@ -710,7 +710,7 @@ unsafe impl<T> Sync for TXT_WOL_ACTION_23_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_ACTION_23_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_ACTION_23() -> TXT_WOL_ACTION_23_SyncCell<[c_char; 7]> {
-    TXT_WOL_ACTION_23_SyncCell(unsafe {  std::mem::transmute(*b"Action\0") 
+    TXT_WOL_ACTION_23_SyncCell(unsafe {  std::mem::transmute(*b"Action\0")
     })
 }
 
@@ -735,7 +735,7 @@ unsafe impl<T> Sync for TXT_WOL_JOIN_24_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_JOIN_24_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_JOIN_24() -> TXT_WOL_JOIN_24_SyncCell<[c_char; 5]> {
-    TXT_WOL_JOIN_24_SyncCell(unsafe {  std::mem::transmute(*b"Join\0") 
+    TXT_WOL_JOIN_24_SyncCell(unsafe {  std::mem::transmute(*b"Join\0")
     })
 }
 
@@ -760,9 +760,9 @@ unsafe impl<T> Sync for TXT_WOL_CANTCREATEINCHANNEL_25_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_CANTCREATEINCHANNEL_25_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_CANTCREATEINCHANNEL_25() -> TXT_WOL_CANTCREATEINCHANNEL_25_SyncCell<[c_char; 60]> {
-    TXT_WOL_CANTCREATEINCHANNEL_25_SyncCell(unsafe { 
+    TXT_WOL_CANTCREATEINCHANNEL_25_SyncCell(unsafe {
         std::mem::transmute(*b"You can\'t create a new channel until you exit this channel.\0")
-    
+
     })
 }
 
@@ -787,7 +787,7 @@ unsafe impl<T> Sync for TXT_WOL_NEWSOMETHING_26_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_NEWSOMETHING_26_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_NEWSOMETHING_26() -> TXT_WOL_NEWSOMETHING_26_SyncCell<[c_char; 4]> {
-    TXT_WOL_NEWSOMETHING_26_SyncCell(unsafe {  std::mem::transmute(*b"New\0") 
+    TXT_WOL_NEWSOMETHING_26_SyncCell(unsafe {  std::mem::transmute(*b"New\0")
     })
 }
 
@@ -812,7 +812,7 @@ unsafe impl<T> Sync for TXT_WOL_CREATECHANNELTITLE_27_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_CREATECHANNELTITLE_27_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_CREATECHANNELTITLE_27() -> TXT_WOL_CREATECHANNELTITLE_27_SyncCell<[c_char; 15]> {
-    TXT_WOL_CREATECHANNELTITLE_27_SyncCell(unsafe {  std::mem::transmute(*b"Create Channel\0") 
+    TXT_WOL_CREATECHANNELTITLE_27_SyncCell(unsafe {  std::mem::transmute(*b"Create Channel\0")
     })
 }
 
@@ -837,7 +837,7 @@ unsafe impl<T> Sync for TXT_WOL_CREATECHANNELPROMPT_28_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_CREATECHANNELPROMPT_28_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_CREATECHANNELPROMPT_28() -> TXT_WOL_CREATECHANNELPROMPT_28_SyncCell<[c_char; 15]> {
-    TXT_WOL_CREATECHANNELPROMPT_28_SyncCell(unsafe {  std::mem::transmute(*b"Channel Name: \0") 
+    TXT_WOL_CREATECHANNELPROMPT_28_SyncCell(unsafe {  std::mem::transmute(*b"Channel Name: \0")
     })
 }
 
@@ -862,7 +862,7 @@ unsafe impl<T> Sync for TXT_WOL_PASSPROMPT_29_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_PASSPROMPT_29_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_PASSPROMPT_29() -> TXT_WOL_PASSPROMPT_29_SyncCell<[c_char; 11]> {
-    TXT_WOL_PASSPROMPT_29_SyncCell(unsafe {  std::mem::transmute(*b"Password: \0") 
+    TXT_WOL_PASSPROMPT_29_SyncCell(unsafe {  std::mem::transmute(*b"Password: \0")
     })
 }
 
@@ -887,7 +887,7 @@ unsafe impl<T> Sync for TXT_WOL_OPTIONALPASSPROMPT_30_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_OPTIONALPASSPROMPT_30_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_OPTIONALPASSPROMPT_30() -> TXT_WOL_OPTIONALPASSPROMPT_30_SyncCell<[c_char; 22]> {
-    TXT_WOL_OPTIONALPASSPROMPT_30_SyncCell(unsafe {  std::mem::transmute(*b"Password (optional): \0") 
+    TXT_WOL_OPTIONALPASSPROMPT_30_SyncCell(unsafe {  std::mem::transmute(*b"Password (optional): \0")
     })
 }
 
@@ -912,7 +912,7 @@ unsafe impl<T> Sync for TXT_WOL_CHANNEL_TOP_31_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_CHANNEL_TOP_31_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_CHANNEL_TOP_31() -> TXT_WOL_CHANNEL_TOP_31_SyncCell<[c_char; 17]> {
-    TXT_WOL_CHANNEL_TOP_31_SyncCell(unsafe {  std::mem::transmute(*b".. <back to top>\0") 
+    TXT_WOL_CHANNEL_TOP_31_SyncCell(unsafe {  std::mem::transmute(*b".. <back to top>\0")
     })
 }
 
@@ -937,7 +937,7 @@ unsafe impl<T> Sync for TXT_WOL_CHANNEL_BACK_32_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_CHANNEL_BACK_32_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_CHANNEL_BACK_32() -> TXT_WOL_CHANNEL_BACK_32_SyncCell<[c_char; 10]> {
-    TXT_WOL_CHANNEL_BACK_32_SyncCell(unsafe {  std::mem::transmute(*b".. <back>\0") 
+    TXT_WOL_CHANNEL_BACK_32_SyncCell(unsafe {  std::mem::transmute(*b".. <back>\0")
     })
 }
 
@@ -962,9 +962,9 @@ unsafe impl<T> Sync for TXT_WOL_YOUJOINED_33_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_YOUJOINED_33_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_YOUJOINED_33() -> TXT_WOL_YOUJOINED_33_SyncCell<[c_char; 32]> {
-    TXT_WOL_YOUJOINED_33_SyncCell(unsafe { 
+    TXT_WOL_YOUJOINED_33_SyncCell(unsafe {
         std::mem::transmute(*b"You have joined the %s channel.\0")
-    
+
     })
 }
 
@@ -989,7 +989,7 @@ unsafe impl<T> Sync for TXT_WOL_YOUJOINEDGAME_34_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_YOUJOINEDGAME_34_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_YOUJOINEDGAME_34() -> TXT_WOL_YOUJOINEDGAME_34_SyncCell<[c_char; 27]> {
-    TXT_WOL_YOUJOINEDGAME_34_SyncCell(unsafe {  std::mem::transmute(*b"You have joined %s\'s game.\0") 
+    TXT_WOL_YOUJOINEDGAME_34_SyncCell(unsafe {  std::mem::transmute(*b"You have joined %s\'s game.\0")
     })
 }
 
@@ -1014,7 +1014,7 @@ unsafe impl<T> Sync for TXT_WOL_YOUCREATEDGAME_35_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_YOUCREATEDGAME_35_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_YOUCREATEDGAME_35() -> TXT_WOL_YOUCREATEDGAME_35_SyncCell<[c_char; 18]> {
-    TXT_WOL_YOUCREATEDGAME_35_SyncCell(unsafe {  std::mem::transmute(*b"New game created.\0") 
+    TXT_WOL_YOUCREATEDGAME_35_SyncCell(unsafe {  std::mem::transmute(*b"New game created.\0")
     })
 }
 
@@ -1039,9 +1039,9 @@ unsafe impl<T> Sync for TXT_WOL_YOUJOINEDLOBBY_36_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_YOUJOINEDLOBBY_36_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_YOUJOINEDLOBBY_36() -> TXT_WOL_YOUJOINEDLOBBY_36_SyncCell<[c_char; 31]> {
-    TXT_WOL_YOUJOINEDLOBBY_36_SyncCell(unsafe { 
+    TXT_WOL_YOUJOINEDLOBBY_36_SyncCell(unsafe {
         std::mem::transmute(*b"You have entered the %s lobby.\0")
-    
+
     })
 }
 
@@ -1066,9 +1066,9 @@ unsafe impl<T> Sync for TXT_WOL_YOULEFT_37_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_YOULEFT_37_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_YOULEFT_37() -> TXT_WOL_YOULEFT_37_SyncCell<[c_char; 30]> {
-    TXT_WOL_YOULEFT_37_SyncCell(unsafe { 
+    TXT_WOL_YOULEFT_37_SyncCell(unsafe {
         std::mem::transmute(*b"You have left the %s channel.\0")
-    
+
     })
 }
 
@@ -1093,7 +1093,7 @@ unsafe impl<T> Sync for TXT_WOL_YOULEFTLOBBY_38_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_YOULEFTLOBBY_38_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_YOULEFTLOBBY_38() -> TXT_WOL_YOULEFTLOBBY_38_SyncCell<[c_char; 28]> {
-    TXT_WOL_YOULEFTLOBBY_38_SyncCell(unsafe {  std::mem::transmute(*b"You have left the %s lobby.\0") 
+    TXT_WOL_YOULEFTLOBBY_38_SyncCell(unsafe {  std::mem::transmute(*b"You have left the %s lobby.\0")
     })
 }
 
@@ -1118,7 +1118,7 @@ unsafe impl<T> Sync for TXT_WOL_JOINPRIVATETITLE_39_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_JOINPRIVATETITLE_39_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_JOINPRIVATETITLE_39() -> TXT_WOL_JOINPRIVATETITLE_39_SyncCell<[c_char; 21]> {
-    TXT_WOL_JOINPRIVATETITLE_39_SyncCell(unsafe {  std::mem::transmute(*b"Join Private Channel\0") 
+    TXT_WOL_JOINPRIVATETITLE_39_SyncCell(unsafe {  std::mem::transmute(*b"Join Private Channel\0")
     })
 }
 
@@ -1143,7 +1143,7 @@ unsafe impl<T> Sync for TXT_WOL_JOINPRIVATEPROMPT_40_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_JOINPRIVATEPROMPT_40_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_JOINPRIVATEPROMPT_40() -> TXT_WOL_JOINPRIVATEPROMPT_40_SyncCell<[c_char; 25]> {
-    TXT_WOL_JOINPRIVATEPROMPT_40_SyncCell(unsafe {  std::mem::transmute(*b"Enter Channel Password: \0") 
+    TXT_WOL_JOINPRIVATEPROMPT_40_SyncCell(unsafe {  std::mem::transmute(*b"Enter Channel Password: \0")
     })
 }
 
@@ -1168,7 +1168,7 @@ unsafe impl<T> Sync for TXT_WOL_BADCHANKEY_41_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_BADCHANKEY_41_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_BADCHANKEY_41() -> TXT_WOL_BADCHANKEY_41_SyncCell<[c_char; 28]> {
-    TXT_WOL_BADCHANKEY_41_SyncCell(unsafe {  std::mem::transmute(*b"Incorrect channel password.\0") 
+    TXT_WOL_BADCHANKEY_41_SyncCell(unsafe {  std::mem::transmute(*b"Incorrect channel password.\0")
     })
 }
 
@@ -1193,7 +1193,7 @@ unsafe impl<T> Sync for TXT_WOL_PAGELOCATE_42_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_PAGELOCATE_42_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_PAGELOCATE_42() -> TXT_WOL_PAGELOCATE_42_SyncCell<[c_char; 12]> {
-    TXT_WOL_PAGELOCATE_42_SyncCell(unsafe {  std::mem::transmute(*b"Page/Locate\0") 
+    TXT_WOL_PAGELOCATE_42_SyncCell(unsafe {  std::mem::transmute(*b"Page/Locate\0")
     })
 }
 
@@ -1218,7 +1218,7 @@ unsafe impl<T> Sync for TXT_WOL_USERNAMEPROMPT_43_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_USERNAMEPROMPT_43_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_USERNAMEPROMPT_43() -> TXT_WOL_USERNAMEPROMPT_43_SyncCell<[c_char; 12]> {
-    TXT_WOL_USERNAMEPROMPT_43_SyncCell(unsafe {  std::mem::transmute(*b"User Name: \0") 
+    TXT_WOL_USERNAMEPROMPT_43_SyncCell(unsafe {  std::mem::transmute(*b"User Name: \0")
     })
 }
 
@@ -1243,7 +1243,7 @@ unsafe impl<T> Sync for TXT_WOL_PAGE_44_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_PAGE_44_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_PAGE_44() -> TXT_WOL_PAGE_44_SyncCell<[c_char; 5]> {
-    TXT_WOL_PAGE_44_SyncCell(unsafe {  std::mem::transmute(*b"Page\0") 
+    TXT_WOL_PAGE_44_SyncCell(unsafe {  std::mem::transmute(*b"Page\0")
     })
 }
 
@@ -1268,7 +1268,7 @@ unsafe impl<T> Sync for TXT_WOL_LOCATE_45_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_LOCATE_45_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_LOCATE_45() -> TXT_WOL_LOCATE_45_SyncCell<[c_char; 7]> {
-    TXT_WOL_LOCATE_45_SyncCell(unsafe {  std::mem::transmute(*b"Locate\0") 
+    TXT_WOL_LOCATE_45_SyncCell(unsafe {  std::mem::transmute(*b"Locate\0")
     })
 }
 
@@ -1293,7 +1293,7 @@ unsafe impl<T> Sync for TXT_WOL_LOCATING_46_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_LOCATING_46_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_LOCATING_46() -> TXT_WOL_LOCATING_46_SyncCell<[c_char; 15]> {
-    TXT_WOL_LOCATING_46_SyncCell(unsafe {  std::mem::transmute(*b"Locating %s...\0") 
+    TXT_WOL_LOCATING_46_SyncCell(unsafe {  std::mem::transmute(*b"Locating %s...\0")
     })
 }
 
@@ -1318,9 +1318,9 @@ unsafe impl<T> Sync for TXT_WOL_FIND_NOTHERE_47_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_FIND_NOTHERE_47_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_FIND_NOTHERE_47() -> TXT_WOL_FIND_NOTHERE_47_SyncCell<[c_char; 40]> {
-    TXT_WOL_FIND_NOTHERE_47_SyncCell(unsafe { 
+    TXT_WOL_FIND_NOTHERE_47_SyncCell(unsafe {
         std::mem::transmute(*b"The specified user name does not exist.\0")
-    
+
     })
 }
 
@@ -1345,9 +1345,9 @@ unsafe impl<T> Sync for TXT_WOL_FIND_NOCHAN_48_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_FIND_NOCHAN_48_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_FIND_NOCHAN_48() -> TXT_WOL_FIND_NOCHAN_48_SyncCell<[c_char; 50]> {
-    TXT_WOL_FIND_NOCHAN_48_SyncCell(unsafe { 
+    TXT_WOL_FIND_NOCHAN_48_SyncCell(unsafe {
         std::mem::transmute(*b"The specified user is currently not in a channel.\0")
-    
+
     })
 }
 
@@ -1372,9 +1372,9 @@ unsafe impl<T> Sync for TXT_WOL_FIND_OFF_49_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_FIND_OFF_49_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_FIND_OFF_49() -> TXT_WOL_FIND_OFF_49_SyncCell<[c_char; 49]> {
-    TXT_WOL_FIND_OFF_49_SyncCell(unsafe { 
+    TXT_WOL_FIND_OFF_49_SyncCell(unsafe {
         std::mem::transmute(*b"The specified user has disabled find capability.\0")
-    
+
     })
 }
 
@@ -1399,9 +1399,9 @@ unsafe impl<T> Sync for TXT_WOL_FOUNDIN_50_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_FOUNDIN_50_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_FOUNDIN_50() -> TXT_WOL_FOUNDIN_50_SyncCell<[c_char; 30]> {
-    TXT_WOL_FOUNDIN_50_SyncCell(unsafe { 
+    TXT_WOL_FOUNDIN_50_SyncCell(unsafe {
         std::mem::transmute(*b"User found in the %s channel.\0")
-    
+
     })
 }
 
@@ -1426,7 +1426,7 @@ unsafe impl<T> Sync for TXT_WOL_PAGEMESSAGETITLE_51_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_PAGEMESSAGETITLE_51_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_PAGEMESSAGETITLE_51() -> TXT_WOL_PAGEMESSAGETITLE_51_SyncCell<[c_char; 10]> {
-    TXT_WOL_PAGEMESSAGETITLE_51_SyncCell(unsafe {  std::mem::transmute(*b"Page User\0") 
+    TXT_WOL_PAGEMESSAGETITLE_51_SyncCell(unsafe {  std::mem::transmute(*b"Page User\0")
     })
 }
 
@@ -1451,7 +1451,7 @@ unsafe impl<T> Sync for TXT_WOL_PAGEMESSAGEPROMPT_52_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_PAGEMESSAGEPROMPT_52_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_PAGEMESSAGEPROMPT_52() -> TXT_WOL_PAGEMESSAGEPROMPT_52_SyncCell<[c_char; 18]> {
-    TXT_WOL_PAGEMESSAGEPROMPT_52_SyncCell(unsafe {  std::mem::transmute(*b"Message to Send: \0") 
+    TXT_WOL_PAGEMESSAGEPROMPT_52_SyncCell(unsafe {  std::mem::transmute(*b"Message to Send: \0")
     })
 }
 
@@ -1476,7 +1476,7 @@ unsafe impl<T> Sync for TXT_WOL_PAGING_53_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_PAGING_53_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_PAGING_53() -> TXT_WOL_PAGING_53_SyncCell<[c_char; 13]> {
-    TXT_WOL_PAGING_53_SyncCell(unsafe {  std::mem::transmute(*b"Paging %s...\0") 
+    TXT_WOL_PAGING_53_SyncCell(unsafe {  std::mem::transmute(*b"Paging %s...\0")
     })
 }
 
@@ -1501,9 +1501,9 @@ unsafe impl<T> Sync for TXT_WOL_PAGE_NOTHERE_54_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_PAGE_NOTHERE_54_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_PAGE_NOTHERE_54() -> TXT_WOL_PAGE_NOTHERE_54_SyncCell<[c_char; 37]> {
-    TXT_WOL_PAGE_NOTHERE_54_SyncCell(unsafe { 
+    TXT_WOL_PAGE_NOTHERE_54_SyncCell(unsafe {
         std::mem::transmute(*b"The specified user is not logged in.\0")
-    
+
     })
 }
 
@@ -1528,9 +1528,9 @@ unsafe impl<T> Sync for TXT_WOL_PAGE_OFF_55_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_PAGE_OFF_55_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_PAGE_OFF_55() -> TXT_WOL_PAGE_OFF_55_SyncCell<[c_char; 49]> {
-    TXT_WOL_PAGE_OFF_55_SyncCell(unsafe { 
+    TXT_WOL_PAGE_OFF_55_SyncCell(unsafe {
         std::mem::transmute(*b"The specified user has disabled page capability.\0")
-    
+
     })
 }
 
@@ -1555,7 +1555,7 @@ unsafe impl<T> Sync for TXT_WOL_ONPAGE_56_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_ONPAGE_56_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_ONPAGE_56() -> TXT_WOL_ONPAGE_56_SyncCell<[c_char; 17]> {
-    TXT_WOL_ONPAGE_56_SyncCell(unsafe {  std::mem::transmute(*b"Page from %s: %s\0") 
+    TXT_WOL_ONPAGE_56_SyncCell(unsafe {  std::mem::transmute(*b"Page from %s: %s\0")
     })
 }
 
@@ -1580,7 +1580,7 @@ unsafe impl<T> Sync for TXT_WOL_WASPAGED_57_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_WASPAGED_57_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_WASPAGED_57() -> TXT_WOL_WASPAGED_57_SyncCell<[c_char; 27]> {
-    TXT_WOL_WASPAGED_57_SyncCell(unsafe {  std::mem::transmute(*b"%s was successfully paged.\0") 
+    TXT_WOL_WASPAGED_57_SyncCell(unsafe {  std::mem::transmute(*b"%s was successfully paged.\0")
     })
 }
 
@@ -1605,9 +1605,9 @@ unsafe impl<T> Sync for TXT_WOL_ONLYOWNERCANKICK_58_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_ONLYOWNERCANKICK_58_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_ONLYOWNERCANKICK_58() -> TXT_WOL_ONLYOWNERCANKICK_58_SyncCell<[c_char; 43]> {
-    TXT_WOL_ONLYOWNERCANKICK_58_SyncCell(unsafe { 
+    TXT_WOL_ONLYOWNERCANKICK_58_SyncCell(unsafe {
         std::mem::transmute(*b"Only the channel owner can kick users out.\0")
-    
+
     })
 }
 
@@ -1632,9 +1632,9 @@ unsafe impl<T> Sync for TXT_WOL_USERKICKEDUSER_59_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_USERKICKEDUSER_59_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_USERKICKEDUSER_59() -> TXT_WOL_USERKICKEDUSER_59_SyncCell<[c_char; 33]> {
-    TXT_WOL_USERKICKEDUSER_59_SyncCell(unsafe { 
+    TXT_WOL_USERKICKEDUSER_59_SyncCell(unsafe {
         std::mem::transmute(*b"%s kicked %s out of the channel.\0")
-    
+
     })
 }
 
@@ -1659,9 +1659,9 @@ unsafe impl<T> Sync for TXT_WOL_USERKICKEDYOU_60_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_USERKICKEDYOU_60_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_USERKICKEDYOU_60() -> TXT_WOL_USERKICKEDYOU_60_SyncCell<[c_char; 42]> {
-    TXT_WOL_USERKICKEDYOU_60_SyncCell(unsafe { 
+    TXT_WOL_USERKICKEDYOU_60_SyncCell(unsafe {
         std::mem::transmute(*b"You were kicked out of the channel by %s.\0")
-    
+
     })
 }
 
@@ -1686,9 +1686,9 @@ unsafe impl<T> Sync for TXT_WOL_NOONETOKICK_61_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_NOONETOKICK_61_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_NOONETOKICK_61() -> TXT_WOL_NOONETOKICK_61_SyncCell<[c_char; 41]> {
-    TXT_WOL_NOONETOKICK_61_SyncCell(unsafe { 
+    TXT_WOL_NOONETOKICK_61_SyncCell(unsafe {
         std::mem::transmute(*b"Select the user(s) you wish to kick out.\0")
-    
+
     })
 }
 
@@ -1713,9 +1713,9 @@ unsafe impl<T> Sync for TXT_WOL_USERWASBANNED_62_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_USERWASBANNED_62_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_USERWASBANNED_62() -> TXT_WOL_USERWASBANNED_62_SyncCell<[c_char; 37]> {
-    TXT_WOL_USERWASBANNED_62_SyncCell(unsafe { 
+    TXT_WOL_USERWASBANNED_62_SyncCell(unsafe {
         std::mem::transmute(*b"%s has been banned from the channel.\0")
-    
+
     })
 }
 
@@ -1740,7 +1740,7 @@ unsafe impl<T> Sync for TXT_WOL_CREATEPRIVGAMETITLE_65_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_CREATEPRIVGAMETITLE_65_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_CREATEPRIVGAMETITLE_65() -> TXT_WOL_CREATEPRIVGAMETITLE_65_SyncCell<[c_char; 20]> {
-    TXT_WOL_CREATEPRIVGAMETITLE_65_SyncCell(unsafe {  std::mem::transmute(*b"Create Private Game\0") 
+    TXT_WOL_CREATEPRIVGAMETITLE_65_SyncCell(unsafe {  std::mem::transmute(*b"Create Private Game\0")
     })
 }
 
@@ -1765,9 +1765,9 @@ unsafe impl<T> Sync for TXT_WOL_YOUREBANNED_66_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_YOUREBANNED_66_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_YOUREBANNED_66() -> TXT_WOL_YOUREBANNED_66_SyncCell<[c_char; 47]> {
-    TXT_WOL_YOUREBANNED_66_SyncCell(unsafe { 
+    TXT_WOL_YOUREBANNED_66_SyncCell(unsafe {
         std::mem::transmute(*b"You\'ve been banned from entering this channel.\0")
-    
+
     })
 }
 
@@ -1792,7 +1792,7 @@ unsafe impl<T> Sync for TXT_WOL_PLAYERLEFTGAME_67_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_PLAYERLEFTGAME_67_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_PLAYERLEFTGAME_67() -> TXT_WOL_PLAYERLEFTGAME_67_SyncCell<[c_char; 22]> {
-    TXT_WOL_PLAYERLEFTGAME_67_SyncCell(unsafe {  std::mem::transmute(*b"%s has left the game.\0") 
+    TXT_WOL_PLAYERLEFTGAME_67_SyncCell(unsafe {  std::mem::transmute(*b"%s has left the game.\0")
     })
 }
 
@@ -1817,7 +1817,7 @@ unsafe impl<T> Sync for TXT_WOL_PLAYERJOINEDGAME_68_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_PLAYERJOINEDGAME_68_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_PLAYERJOINEDGAME_68() -> TXT_WOL_PLAYERJOINEDGAME_68_SyncCell<[c_char; 24]> {
-    TXT_WOL_PLAYERJOINEDGAME_68_SyncCell(unsafe {  std::mem::transmute(*b"%s has joined the game.\0") 
+    TXT_WOL_PLAYERJOINEDGAME_68_SyncCell(unsafe {  std::mem::transmute(*b"%s has joined the game.\0")
     })
 }
 
@@ -1842,9 +1842,9 @@ unsafe impl<T> Sync for TXT_WOL_YOUWEREKICKEDFROMGAME_69_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_YOUWEREKICKEDFROMGAME_69_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_YOUWEREKICKEDFROMGAME_69() -> TXT_WOL_YOUWEREKICKEDFROMGAME_69_SyncCell<[c_char; 36]> {
-    TXT_WOL_YOUWEREKICKEDFROMGAME_69_SyncCell(unsafe { 
+    TXT_WOL_YOUWEREKICKEDFROMGAME_69_SyncCell(unsafe {
         std::mem::transmute(*b"You\'ve been kicked out of the game.\0")
-    
+
     })
 }
 
@@ -1869,9 +1869,9 @@ unsafe impl<T> Sync for TXT_WOL_PERSONALWINLOSSRECORD_70_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_PERSONALWINLOSSRECORD_70_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_PERSONALWINLOSSRECORD_70() -> TXT_WOL_PERSONALWINLOSSRECORD_70_SyncCell<[c_char; 54]> {
-    TXT_WOL_PERSONALWINLOSSRECORD_70_SyncCell(unsafe { 
+    TXT_WOL_PERSONALWINLOSSRECORD_70_SyncCell(unsafe {
         std::mem::transmute(*b"%s. Red Alert: Ranked %u. Won %u. Lost %u. Points %u.\0")
-    
+
     })
 }
 
@@ -1896,9 +1896,9 @@ unsafe impl<T> Sync for TXT_WOL_PERSONALWINLOSSRECORDAM_71_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_PERSONALWINLOSSRECORDAM_71_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_PERSONALWINLOSSRECORDAM_71() -> TXT_WOL_PERSONALWINLOSSRECORDAM_71_SyncCell<[c_char; 54]> {
-    TXT_WOL_PERSONALWINLOSSRECORDAM_71_SyncCell(unsafe { 
+    TXT_WOL_PERSONALWINLOSSRECORDAM_71_SyncCell(unsafe {
         std::mem::transmute(*b"%s. Aftermath: Ranked %u. Won %u. Lost %u. Points %u.\0")
-    
+
     })
 }
 
@@ -1923,7 +1923,7 @@ unsafe impl<T> Sync for TXT_WOL_USERRANK_72_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_USERRANK_72_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_USERRANK_72() -> TXT_WOL_USERRANK_72_SyncCell<[c_char; 13]> {
-    TXT_WOL_USERRANK_72_SyncCell(unsafe {  std::mem::transmute(*b"%s (Rank %u)\0") 
+    TXT_WOL_USERRANK_72_SyncCell(unsafe {  std::mem::transmute(*b"%s (Rank %u)\0")
     })
 }
 
@@ -1948,7 +1948,7 @@ unsafe impl<T> Sync for TXT_WOL_USERHOUSE_73_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_USERHOUSE_73_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_USERHOUSE_73() -> TXT_WOL_USERHOUSE_73_SyncCell<[c_char; 8]> {
-    TXT_WOL_USERHOUSE_73_SyncCell(unsafe {  std::mem::transmute(*b"%s <%s>\0") 
+    TXT_WOL_USERHOUSE_73_SyncCell(unsafe {  std::mem::transmute(*b"%s <%s>\0")
     })
 }
 
@@ -1973,7 +1973,7 @@ unsafe impl<T> Sync for TXT_WOL_USERRANKHOUSE_74_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_USERRANKHOUSE_74_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_USERRANKHOUSE_74() -> TXT_WOL_USERRANKHOUSE_74_SyncCell<[c_char; 18]> {
-    TXT_WOL_USERRANKHOUSE_74_SyncCell(unsafe {  std::mem::transmute(*b"%s (Rank %u) <%s>\0") 
+    TXT_WOL_USERRANKHOUSE_74_SyncCell(unsafe {  std::mem::transmute(*b"%s (Rank %u) <%s>\0")
     })
 }
 
@@ -1998,7 +1998,7 @@ unsafe impl<T> Sync for TXT_WOL_STARTBUTTON_75_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_STARTBUTTON_75_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_STARTBUTTON_75() -> TXT_WOL_STARTBUTTON_75_SyncCell<[c_char; 6]> {
-    TXT_WOL_STARTBUTTON_75_SyncCell(unsafe {  std::mem::transmute(*b"Start\0") 
+    TXT_WOL_STARTBUTTON_75_SyncCell(unsafe {  std::mem::transmute(*b"Start\0")
     })
 }
 
@@ -2023,7 +2023,7 @@ unsafe impl<T> Sync for TXT_WOL_ACCEPTBUTTON_76_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_ACCEPTBUTTON_76_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_ACCEPTBUTTON_76() -> TXT_WOL_ACCEPTBUTTON_76_SyncCell<[c_char; 7]> {
-    TXT_WOL_ACCEPTBUTTON_76_SyncCell(unsafe {  std::mem::transmute(*b"Accept\0") 
+    TXT_WOL_ACCEPTBUTTON_76_SyncCell(unsafe {  std::mem::transmute(*b"Accept\0")
     })
 }
 
@@ -2048,7 +2048,7 @@ unsafe impl<T> Sync for TXT_WOL_HOSTLEFTGAME_77_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_HOSTLEFTGAME_77_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_HOSTLEFTGAME_77() -> TXT_WOL_HOSTLEFTGAME_77_SyncCell<[c_char; 27]> {
-    TXT_WOL_HOSTLEFTGAME_77_SyncCell(unsafe {  std::mem::transmute(*b"%s has cancelled the game.\0") 
+    TXT_WOL_HOSTLEFTGAME_77_SyncCell(unsafe {  std::mem::transmute(*b"%s has cancelled the game.\0")
     })
 }
 
@@ -2073,7 +2073,7 @@ unsafe impl<T> Sync for TXT_WOL_WAITINGTOSTART_78_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_WAITINGTOSTART_78_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_WAITINGTOSTART_78() -> TXT_WOL_WAITINGTOSTART_78_SyncCell<[c_char; 18]> {
-    TXT_WOL_WAITINGTOSTART_78_SyncCell(unsafe {  std::mem::transmute(*b"Launching game...\0") 
+    TXT_WOL_WAITINGTOSTART_78_SyncCell(unsafe {  std::mem::transmute(*b"Launching game...\0")
     })
 }
 
@@ -2098,7 +2098,7 @@ unsafe impl<T> Sync for TXT_WOL_TTIP_DISCON_79_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_TTIP_DISCON_79_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_TTIP_DISCON_79() -> TXT_WOL_TTIP_DISCON_79_SyncCell<[c_char; 24]> {
-    TXT_WOL_TTIP_DISCON_79_SyncCell(unsafe {  std::mem::transmute(*b" Leave Westwood Online \0") 
+    TXT_WOL_TTIP_DISCON_79_SyncCell(unsafe {  std::mem::transmute(*b" Leave Westwood Online \0")
     })
 }
 
@@ -2123,9 +2123,9 @@ unsafe impl<T> Sync for TXT_WOL_TTIP_LEAVE_80_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_TTIP_LEAVE_80_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_TTIP_LEAVE_80() -> TXT_WOL_TTIP_LEAVE_80_SyncCell<[c_char; 31]> {
-    TXT_WOL_TTIP_LEAVE_80_SyncCell(unsafe { 
+    TXT_WOL_TTIP_LEAVE_80_SyncCell(unsafe {
         std::mem::transmute(*b" Leave the channel you are in \0")
-    
+
     })
 }
 
@@ -2150,9 +2150,9 @@ unsafe impl<T> Sync for TXT_WOL_TTIP_REFRESH_81_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_TTIP_REFRESH_81_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_TTIP_REFRESH_81() -> TXT_WOL_TTIP_REFRESH_81_SyncCell<[c_char; 31]> {
-    TXT_WOL_TTIP_REFRESH_81_SyncCell(unsafe { 
+    TXT_WOL_TTIP_REFRESH_81_SyncCell(unsafe {
         std::mem::transmute(*b" Refresh current channel list \0")
-    
+
     })
 }
 
@@ -2177,9 +2177,9 @@ unsafe impl<T> Sync for TXT_WOL_TTIP_SQUELCH_82_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_TTIP_SQUELCH_82_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_TTIP_SQUELCH_82() -> TXT_WOL_TTIP_SQUELCH_82_SyncCell<[c_char; 47]> {
-    TXT_WOL_TTIP_SQUELCH_82_SyncCell(unsafe { 
+    TXT_WOL_TTIP_SQUELCH_82_SyncCell(unsafe {
         std::mem::transmute(*b" Enable/disable incoming message from user(s) \0")
-    
+
     })
 }
 
@@ -2204,7 +2204,7 @@ unsafe impl<T> Sync for TXT_WOL_TTIP_BAN_83_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_TTIP_BAN_83_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_TTIP_BAN_83() -> TXT_WOL_TTIP_BAN_83_SyncCell<[c_char; 27]> {
-    TXT_WOL_TTIP_BAN_83_SyncCell(unsafe {  std::mem::transmute(*b" Ban user(s) from channel \0") 
+    TXT_WOL_TTIP_BAN_83_SyncCell(unsafe {  std::mem::transmute(*b" Ban user(s) from channel \0")
     })
 }
 
@@ -2229,9 +2229,9 @@ unsafe impl<T> Sync for TXT_WOL_TTIP_KICK_84_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_TTIP_KICK_84_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_TTIP_KICK_84() -> TXT_WOL_TTIP_KICK_84_SyncCell<[c_char; 30]> {
-    TXT_WOL_TTIP_KICK_84_SyncCell(unsafe { 
+    TXT_WOL_TTIP_KICK_84_SyncCell(unsafe {
         std::mem::transmute(*b" Kick user(s) out of channel \0")
-    
+
     })
 }
 
@@ -2256,7 +2256,7 @@ unsafe impl<T> Sync for TXT_WOL_TTIP_FINDPAGE_85_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_TTIP_FINDPAGE_85_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_TTIP_FINDPAGE_85() -> TXT_WOL_TTIP_FINDPAGE_85_SyncCell<[c_char; 22]> {
-    TXT_WOL_TTIP_FINDPAGE_85_SyncCell(unsafe {  std::mem::transmute(*b" Find or page a user \0") 
+    TXT_WOL_TTIP_FINDPAGE_85_SyncCell(unsafe {  std::mem::transmute(*b" Find or page a user \0")
     })
 }
 
@@ -2281,9 +2281,9 @@ unsafe impl<T> Sync for TXT_WOL_TTIP_OPTIONS_86_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_TTIP_OPTIONS_86_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_TTIP_OPTIONS_86() -> TXT_WOL_TTIP_OPTIONS_86_SyncCell<[c_char; 30]> {
-    TXT_WOL_TTIP_OPTIONS_86_SyncCell(unsafe { 
+    TXT_WOL_TTIP_OPTIONS_86_SyncCell(unsafe {
         std::mem::transmute(*b" Set Westwood Online options \0")
-    
+
     })
 }
 
@@ -2308,7 +2308,7 @@ unsafe impl<T> Sync for TXT_WOL_TTIP_LADDER_87_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_TTIP_LADDER_87_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_TTIP_LADDER_87() -> TXT_WOL_TTIP_LADDER_87_SyncCell<[c_char; 27]> {
-    TXT_WOL_TTIP_LADDER_87_SyncCell(unsafe {  std::mem::transmute(*b" Browse Red Alert ladders \0") 
+    TXT_WOL_TTIP_LADDER_87_SyncCell(unsafe {  std::mem::transmute(*b" Browse Red Alert ladders \0")
     })
 }
 
@@ -2333,7 +2333,7 @@ unsafe impl<T> Sync for TXT_WOL_TTIP_HELP_88_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_TTIP_HELP_88_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_TTIP_HELP_88() -> TXT_WOL_TTIP_HELP_88_SyncCell<[c_char; 28]> {
-    TXT_WOL_TTIP_HELP_88_SyncCell(unsafe {  std::mem::transmute(*b" Show Westwood Online help \0") 
+    TXT_WOL_TTIP_HELP_88_SyncCell(unsafe {  std::mem::transmute(*b" Show Westwood Online help \0")
     })
 }
 
@@ -2358,7 +2358,7 @@ unsafe impl<T> Sync for TXT_WOL_TTIP_START_89_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_TTIP_START_89_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_TTIP_START_89() -> TXT_WOL_TTIP_START_89_SyncCell<[c_char; 17]> {
-    TXT_WOL_TTIP_START_89_SyncCell(unsafe {  std::mem::transmute(*b" Start the game \0") 
+    TXT_WOL_TTIP_START_89_SyncCell(unsafe {  std::mem::transmute(*b" Start the game \0")
     })
 }
 
@@ -2383,9 +2383,9 @@ unsafe impl<T> Sync for TXT_WOL_TTIP_ACCEPT_90_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_TTIP_ACCEPT_90_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_TTIP_ACCEPT_90() -> TXT_WOL_TTIP_ACCEPT_90_SyncCell<[c_char; 35]> {
-    TXT_WOL_TTIP_ACCEPT_90_SyncCell(unsafe { 
+    TXT_WOL_TTIP_ACCEPT_90_SyncCell(unsafe {
         std::mem::transmute(*b" Accept the current game settings \0")
-    
+
     })
 }
 
@@ -2410,7 +2410,7 @@ unsafe impl<T> Sync for TXT_WOL_TTIP_EXPANDLIST_91_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_TTIP_EXPANDLIST_91_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_TTIP_EXPANDLIST_91() -> TXT_WOL_TTIP_EXPANDLIST_91_SyncCell<[c_char; 23]> {
-    TXT_WOL_TTIP_EXPANDLIST_91_SyncCell(unsafe {  std::mem::transmute(*b" Expand/contract list \0") 
+    TXT_WOL_TTIP_EXPANDLIST_91_SyncCell(unsafe {  std::mem::transmute(*b" Expand/contract list \0")
     })
 }
 
@@ -2435,7 +2435,7 @@ unsafe impl<T> Sync for TXT_WOL_TTIP_CANCELGAME_92_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_TTIP_CANCELGAME_92_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_TTIP_CANCELGAME_92() -> TXT_WOL_TTIP_CANCELGAME_92_SyncCell<[c_char; 18]> {
-    TXT_WOL_TTIP_CANCELGAME_92_SyncCell(unsafe {  std::mem::transmute(*b" Go back a level \0") 
+    TXT_WOL_TTIP_CANCELGAME_92_SyncCell(unsafe {  std::mem::transmute(*b" Go back a level \0")
     })
 }
 
@@ -2460,9 +2460,9 @@ unsafe impl<T> Sync for TXT_WOL_TTIP_JOIN_93_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_TTIP_JOIN_93_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_TTIP_JOIN_93() -> TXT_WOL_TTIP_JOIN_93_SyncCell<[c_char; 30]> {
-    TXT_WOL_TTIP_JOIN_93_SyncCell(unsafe { 
+    TXT_WOL_TTIP_JOIN_93_SyncCell(unsafe {
         std::mem::transmute(*b" Join a chat or game channel \0")
-    
+
     })
 }
 
@@ -2487,7 +2487,7 @@ unsafe impl<T> Sync for TXT_WOL_TTIP_BACK_94_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_TTIP_BACK_94_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_TTIP_BACK_94() -> TXT_WOL_TTIP_BACK_94_SyncCell<[c_char; 18]> {
-    TXT_WOL_TTIP_BACK_94_SyncCell(unsafe {  std::mem::transmute(*b" Go back a level \0") 
+    TXT_WOL_TTIP_BACK_94_SyncCell(unsafe {  std::mem::transmute(*b" Go back a level \0")
     })
 }
 
@@ -2512,9 +2512,9 @@ unsafe impl<T> Sync for TXT_WOL_TTIP_CREATE_95_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_TTIP_CREATE_95_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_TTIP_CREATE_95() -> TXT_WOL_TTIP_CREATE_95_SyncCell<[c_char; 33]> {
-    TXT_WOL_TTIP_CREATE_95_SyncCell(unsafe { 
+    TXT_WOL_TTIP_CREATE_95_SyncCell(unsafe {
         std::mem::transmute(*b" Create a new chat/game channel \0")
-    
+
     })
 }
 
@@ -2539,7 +2539,7 @@ unsafe impl<T> Sync for TXT_WOL_TTIP_ACTION_96_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_TTIP_ACTION_96_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_TTIP_ACTION_96() -> TXT_WOL_TTIP_ACTION_96_SyncCell<[c_char; 17]> {
-    TXT_WOL_TTIP_ACTION_96_SyncCell(unsafe {  std::mem::transmute(*b" Action message \0") 
+    TXT_WOL_TTIP_ACTION_96_SyncCell(unsafe {  std::mem::transmute(*b" Action message \0")
     })
 }
 
@@ -2564,7 +2564,7 @@ unsafe impl<T> Sync for TXT_WOL_OPTFIND_97_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_OPTFIND_97_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_OPTFIND_97() -> TXT_WOL_OPTFIND_97_SyncCell<[c_char; 21]> {
-    TXT_WOL_OPTFIND_97_SyncCell(unsafe {  std::mem::transmute(*b"Let others FIND you.\0") 
+    TXT_WOL_OPTFIND_97_SyncCell(unsafe {  std::mem::transmute(*b"Let others FIND you.\0")
     })
 }
 
@@ -2589,7 +2589,7 @@ unsafe impl<T> Sync for TXT_WOL_OPTPAGE_98_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_OPTPAGE_98_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_OPTPAGE_98() -> TXT_WOL_OPTPAGE_98_SyncCell<[c_char; 21]> {
-    TXT_WOL_OPTPAGE_98_SyncCell(unsafe {  std::mem::transmute(*b"Let others PAGE you.\0") 
+    TXT_WOL_OPTPAGE_98_SyncCell(unsafe {  std::mem::transmute(*b"Let others PAGE you.\0")
     })
 }
 
@@ -2614,7 +2614,7 @@ unsafe impl<T> Sync for TXT_WOL_OPTLANGUAGE_99_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_OPTLANGUAGE_99_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_OPTLANGUAGE_99() -> TXT_WOL_OPTLANGUAGE_99_SyncCell<[c_char; 25]> {
-    TXT_WOL_OPTLANGUAGE_99_SyncCell(unsafe {  std::mem::transmute(*b"Filter out bad language.\0") 
+    TXT_WOL_OPTLANGUAGE_99_SyncCell(unsafe {  std::mem::transmute(*b"Filter out bad language.\0")
     })
 }
 
@@ -2639,7 +2639,7 @@ unsafe impl<T> Sync for TXT_WOL_OPTGAMESCOPE_100_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_OPTGAMESCOPE_100_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_OPTGAMESCOPE_100() -> TXT_WOL_OPTGAMESCOPE_100_SyncCell<[c_char; 29]> {
-    TXT_WOL_OPTGAMESCOPE_100_SyncCell(unsafe {  std::mem::transmute(*b"Show local lobby games only.\0") 
+    TXT_WOL_OPTGAMESCOPE_100_SyncCell(unsafe {  std::mem::transmute(*b"Show local lobby games only.\0")
     })
 }
 
@@ -2664,7 +2664,7 @@ unsafe impl<T> Sync for TXT_WOL_CHANNELGONE_104_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_CHANNELGONE_104_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_CHANNELGONE_104() -> TXT_WOL_CHANNELGONE_104_SyncCell<[c_char; 26]> {
-    TXT_WOL_CHANNELGONE_104_SyncCell(unsafe {  std::mem::transmute(*b"Channel no longer exists.\0") 
+    TXT_WOL_CHANNELGONE_104_SyncCell(unsafe {  std::mem::transmute(*b"Channel no longer exists.\0")
     })
 }
 
@@ -2689,7 +2689,7 @@ unsafe impl<T> Sync for TXT_WOL_CG_TITLE_105_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_CG_TITLE_105_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_CG_TITLE_105() -> TXT_WOL_CG_TITLE_105_SyncCell<[c_char; 12]> {
-    TXT_WOL_CG_TITLE_105_SyncCell(unsafe {  std::mem::transmute(*b"Create Game\0") 
+    TXT_WOL_CG_TITLE_105_SyncCell(unsafe {  std::mem::transmute(*b"Create Game\0")
     })
 }
 
@@ -2714,7 +2714,7 @@ unsafe impl<T> Sync for TXT_WOL_CG_PLAYERS_106_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_CG_PLAYERS_106_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_CG_PLAYERS_106() -> TXT_WOL_CG_PLAYERS_106_SyncCell<[c_char; 13]> {
-    TXT_WOL_CG_PLAYERS_106_SyncCell(unsafe {  std::mem::transmute(*b"Players:  %i\0") 
+    TXT_WOL_CG_PLAYERS_106_SyncCell(unsafe {  std::mem::transmute(*b"Players:  %i\0")
     })
 }
 
@@ -2739,7 +2739,7 @@ unsafe impl<T> Sync for TXT_WOL_CG_TOURNAMENT_107_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_CG_TOURNAMENT_107_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_CG_TOURNAMENT_107() -> TXT_WOL_CG_TOURNAMENT_107_SyncCell<[c_char; 11]> {
-    TXT_WOL_CG_TOURNAMENT_107_SyncCell(unsafe {  std::mem::transmute(*b"Tournament\0") 
+    TXT_WOL_CG_TOURNAMENT_107_SyncCell(unsafe {  std::mem::transmute(*b"Tournament\0")
     })
 }
 
@@ -2764,7 +2764,7 @@ unsafe impl<T> Sync for TXT_WOL_CG_PRIVACY_108_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_CG_PRIVACY_108_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_CG_PRIVACY_108() -> TXT_WOL_CG_PRIVACY_108_SyncCell<[c_char; 8]> {
-    TXT_WOL_CG_PRIVACY_108_SyncCell(unsafe {  std::mem::transmute(*b"Private\0") 
+    TXT_WOL_CG_PRIVACY_108_SyncCell(unsafe {  std::mem::transmute(*b"Private\0")
     })
 }
 
@@ -2789,7 +2789,7 @@ unsafe impl<T> Sync for TXT_WOL_CG_RAGAME_109_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_CG_RAGAME_109_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_CG_RAGAME_109() -> TXT_WOL_CG_RAGAME_109_SyncCell<[c_char; 15]> {
-    TXT_WOL_CG_RAGAME_109_SyncCell(unsafe {  std::mem::transmute(*b"Red Alert game\0") 
+    TXT_WOL_CG_RAGAME_109_SyncCell(unsafe {  std::mem::transmute(*b"Red Alert game\0")
     })
 }
 
@@ -2814,7 +2814,7 @@ unsafe impl<T> Sync for TXT_WOL_CG_CSGAME_110_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_CG_CSGAME_110_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_CG_CSGAME_110() -> TXT_WOL_CG_CSGAME_110_SyncCell<[c_char; 19]> {
-    TXT_WOL_CG_CSGAME_110_SyncCell(unsafe {  std::mem::transmute(*b"Counterstrike game\0") 
+    TXT_WOL_CG_CSGAME_110_SyncCell(unsafe {  std::mem::transmute(*b"Counterstrike game\0")
     })
 }
 
@@ -2839,7 +2839,7 @@ unsafe impl<T> Sync for TXT_WOL_CG_AMGAME_111_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_CG_AMGAME_111_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_CG_AMGAME_111() -> TXT_WOL_CG_AMGAME_111_SyncCell<[c_char; 15]> {
-    TXT_WOL_CG_AMGAME_111_SyncCell(unsafe {  std::mem::transmute(*b"Aftermath game\0") 
+    TXT_WOL_CG_AMGAME_111_SyncCell(unsafe {  std::mem::transmute(*b"Aftermath game\0")
     })
 }
 
@@ -2864,9 +2864,9 @@ unsafe impl<T> Sync for TXT_WOL_NEEDCOUNTERSTRIKE_112_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_NEEDCOUNTERSTRIKE_112_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_NEEDCOUNTERSTRIKE_112() -> TXT_WOL_NEEDCOUNTERSTRIKE_112_SyncCell<[c_char; 64]> {
-    TXT_WOL_NEEDCOUNTERSTRIKE_112_SyncCell(unsafe { 
+    TXT_WOL_NEEDCOUNTERSTRIKE_112_SyncCell(unsafe {
         std::mem::transmute(*b"Sorry, you must have Counterstrike installed to play this game.\0")
-    
+
     })
 }
 
@@ -2891,9 +2891,9 @@ unsafe impl<T> Sync for TXT_WOL_NEEDAFTERMATH_113_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_NEEDAFTERMATH_113_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_NEEDAFTERMATH_113() -> TXT_WOL_NEEDAFTERMATH_113_SyncCell<[c_char; 60]> {
-    TXT_WOL_NEEDAFTERMATH_113_SyncCell(unsafe { 
+    TXT_WOL_NEEDAFTERMATH_113_SyncCell(unsafe {
         std::mem::transmute(*b"Sorry, you must have Aftermath installed to play this game.\0")
-    
+
     })
 }
 
@@ -2918,9 +2918,9 @@ unsafe impl<T> Sync for TXT_WOL_TTIP_CHANLIST_CHAT_114_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_TTIP_CHANLIST_CHAT_114_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_TTIP_CHANLIST_CHAT_114() -> TXT_WOL_TTIP_CHANLIST_CHAT_114_SyncCell<[c_char; 59]> {
-    TXT_WOL_TTIP_CHANLIST_CHAT_114_SyncCell(unsafe { 
+    TXT_WOL_TTIP_CHANLIST_CHAT_114_SyncCell(unsafe {
         std::mem::transmute(*b" Doubleclick to join the \'%s\' channel (%i current users). \0")
-    
+
     })
 }
 
@@ -2945,9 +2945,9 @@ unsafe impl<T> Sync for TXT_WOL_TTIP_CHANLIST_LOBBY_115_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_TTIP_CHANLIST_LOBBY_115_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_TTIP_CHANLIST_LOBBY_115() -> TXT_WOL_TTIP_CHANLIST_LOBBY_115_SyncCell<[c_char; 57]> {
-    TXT_WOL_TTIP_CHANLIST_LOBBY_115_SyncCell(unsafe { 
+    TXT_WOL_TTIP_CHANLIST_LOBBY_115_SyncCell(unsafe {
         std::mem::transmute(*b" Doubleclick to join the \'%s\' lobby (%i current users). \0")
-    
+
     })
 }
 
@@ -2972,7 +2972,7 @@ unsafe impl<T> Sync for TXT_WOL_TTIP_REDALERT_116_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_TTIP_REDALERT_116_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_TTIP_REDALERT_116() -> TXT_WOL_TTIP_REDALERT_116_SyncCell<[c_char; 10]> {
-    TXT_WOL_TTIP_REDALERT_116_SyncCell(unsafe {  std::mem::transmute(*b"Red Alert\0") 
+    TXT_WOL_TTIP_REDALERT_116_SyncCell(unsafe {  std::mem::transmute(*b"Red Alert\0")
     })
 }
 
@@ -2997,7 +2997,7 @@ unsafe impl<T> Sync for TXT_WOL_TTIP_COUNTERSTRIKE_117_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_TTIP_COUNTERSTRIKE_117_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_TTIP_COUNTERSTRIKE_117() -> TXT_WOL_TTIP_COUNTERSTRIKE_117_SyncCell<[c_char; 14]> {
-    TXT_WOL_TTIP_COUNTERSTRIKE_117_SyncCell(unsafe {  std::mem::transmute(*b"Counterstrike\0") 
+    TXT_WOL_TTIP_COUNTERSTRIKE_117_SyncCell(unsafe {  std::mem::transmute(*b"Counterstrike\0")
     })
 }
 
@@ -3022,7 +3022,7 @@ unsafe impl<T> Sync for TXT_WOL_TTIP_AFTERMATH_118_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_TTIP_AFTERMATH_118_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_TTIP_AFTERMATH_118() -> TXT_WOL_TTIP_AFTERMATH_118_SyncCell<[c_char; 10]> {
-    TXT_WOL_TTIP_AFTERMATH_118_SyncCell(unsafe {  std::mem::transmute(*b"Aftermath\0") 
+    TXT_WOL_TTIP_AFTERMATH_118_SyncCell(unsafe {  std::mem::transmute(*b"Aftermath\0")
     })
 }
 
@@ -3047,9 +3047,9 @@ unsafe impl<T> Sync for TXT_WOL_TTIP_CHANLIST_RAGAME_119_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_TTIP_CHANLIST_RAGAME_119_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_TTIP_CHANLIST_RAGAME_119() -> TXT_WOL_TTIP_CHANLIST_RAGAME_119_SyncCell<[c_char; 40]> {
-    TXT_WOL_TTIP_CHANLIST_RAGAME_119_SyncCell(unsafe { 
+    TXT_WOL_TTIP_CHANLIST_RAGAME_119_SyncCell(unsafe {
         std::mem::transmute(*b" %s game (%i players of a maximum %i). \0")
-    
+
     })
 }
 
@@ -3074,7 +3074,7 @@ unsafe impl<T> Sync for TXT_WOL_TTIP_CHANLIST_GAME_120_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_TTIP_CHANLIST_GAME_120_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_TTIP_CHANLIST_GAME_120() -> TXT_WOL_TTIP_CHANLIST_GAME_120_SyncCell<[c_char; 24]> {
-    TXT_WOL_TTIP_CHANLIST_GAME_120_SyncCell(unsafe {  std::mem::transmute(*b" %s game (%i players). \0") 
+    TXT_WOL_TTIP_CHANLIST_GAME_120_SyncCell(unsafe {  std::mem::transmute(*b" %s game (%i players). \0")
     })
 }
 
@@ -3099,7 +3099,7 @@ unsafe impl<T> Sync for TXT_WOL_TTIP_PRIVATEGAME_121_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_TTIP_PRIVATEGAME_121_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_TTIP_PRIVATEGAME_121() -> TXT_WOL_TTIP_PRIVATEGAME_121_SyncCell<[c_char; 11]> {
-    TXT_WOL_TTIP_PRIVATEGAME_121_SyncCell(unsafe {  std::mem::transmute(*b"(Private) \0") 
+    TXT_WOL_TTIP_PRIVATEGAME_121_SyncCell(unsafe {  std::mem::transmute(*b"(Private) \0")
     })
 }
 
@@ -3124,7 +3124,7 @@ unsafe impl<T> Sync for TXT_WOL_TTIP_TOURNAMENTGAME_122_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_TTIP_TOURNAMENTGAME_122_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_TTIP_TOURNAMENTGAME_122() -> TXT_WOL_TTIP_TOURNAMENTGAME_122_SyncCell<[c_char; 14]> {
-    TXT_WOL_TTIP_TOURNAMENTGAME_122_SyncCell(unsafe {  std::mem::transmute(*b"(Tournament) \0") 
+    TXT_WOL_TTIP_TOURNAMENTGAME_122_SyncCell(unsafe {  std::mem::transmute(*b"(Tournament) \0")
     })
 }
 
@@ -3149,9 +3149,9 @@ unsafe impl<T> Sync for TXT_WOL_TTIP_CHANNELTYPE_GAMESOFTYPE_123_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_TTIP_CHANNELTYPE_GAMESOFTYPE_123_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_TTIP_CHANNELTYPE_GAMESOFTYPE_123() -> TXT_WOL_TTIP_CHANNELTYPE_GAMESOFTYPE_123_SyncCell<[c_char; 32]> {
-    TXT_WOL_TTIP_CHANNELTYPE_GAMESOFTYPE_123_SyncCell(unsafe { 
+    TXT_WOL_TTIP_CHANNELTYPE_GAMESOFTYPE_123_SyncCell(unsafe {
         std::mem::transmute(*b" Doubleclick to view %s games. \0")
-    
+
     })
 }
 
@@ -3176,9 +3176,9 @@ unsafe impl<T> Sync for TXT_WOL_TOURNAMENTPLAYERLIMIT_124_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_TOURNAMENTPLAYERLIMIT_124_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_TOURNAMENTPLAYERLIMIT_124() -> TXT_WOL_TOURNAMENTPLAYERLIMIT_124_SyncCell<[c_char; 43]> {
-    TXT_WOL_TOURNAMENTPLAYERLIMIT_124_SyncCell(unsafe { 
+    TXT_WOL_TOURNAMENTPLAYERLIMIT_124_SyncCell(unsafe {
         std::mem::transmute(*b"Tournament games must be two player games.\0")
-    
+
     })
 }
 
@@ -3203,7 +3203,7 @@ unsafe impl<T> Sync for TXT_WOL_PRIVATEPASSWORD_125_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_PRIVATEPASSWORD_125_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_PRIVATEPASSWORD_125() -> TXT_WOL_PRIVATEPASSWORD_125_SyncCell<[c_char; 13]> {
-    TXT_WOL_PRIVATEPASSWORD_125_SyncCell(unsafe {  std::mem::transmute(*b"Password: %s\0") 
+    TXT_WOL_PRIVATEPASSWORD_125_SyncCell(unsafe {  std::mem::transmute(*b"Password: %s\0")
     })
 }
 
@@ -3228,9 +3228,9 @@ unsafe impl<T> Sync for TXT_WOL_RULESMISMATCH_126_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_RULESMISMATCH_126_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_RULESMISMATCH_126() -> TXT_WOL_RULESMISMATCH_126_SyncCell<[c_char; 43]> {
-    TXT_WOL_RULESMISMATCH_126_SyncCell(unsafe { 
+    TXT_WOL_RULESMISMATCH_126_SyncCell(unsafe {
         std::mem::transmute(*b"Your game is incompatible with the host\'s!\0")
-    
+
     })
 }
 
@@ -3255,9 +3255,9 @@ unsafe impl<T> Sync for TXT_WOL_STARTTIMEOUT_127_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_STARTTIMEOUT_127_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_STARTTIMEOUT_127() -> TXT_WOL_STARTTIMEOUT_127_SyncCell<[c_char; 61]> {
-    TXT_WOL_STARTTIMEOUT_127_SyncCell(unsafe { 
+    TXT_WOL_STARTTIMEOUT_127_SyncCell(unsafe {
         std::mem::transmute(*b"Timed out waiting for guest responses! Game start cancelled.\0")
-    
+
     })
 }
 
@@ -3282,7 +3282,7 @@ unsafe impl<T> Sync for TXT_WOL_STARTCANCELLED_145_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_STARTCANCELLED_145_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_STARTCANCELLED_145() -> TXT_WOL_STARTCANCELLED_145_SyncCell<[c_char; 22]> {
-    TXT_WOL_STARTCANCELLED_145_SyncCell(unsafe {  std::mem::transmute(*b"Game start cancelled.\0") 
+    TXT_WOL_STARTCANCELLED_145_SyncCell(unsafe {  std::mem::transmute(*b"Game start cancelled.\0")
     })
 }
 
@@ -3307,7 +3307,7 @@ unsafe impl<T> Sync for TXT_WOL_CANCELGAME_128_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_CANCELGAME_128_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_CANCELGAME_128() -> TXT_WOL_CANCELGAME_128_SyncCell<[c_char; 5]> {
-    TXT_WOL_CANCELGAME_128_SyncCell(unsafe {  std::mem::transmute(*b"Back\0") 
+    TXT_WOL_CANCELGAME_128_SyncCell(unsafe {  std::mem::transmute(*b"Back\0")
     })
 }
 
@@ -3332,11 +3332,11 @@ unsafe impl<T> Sync for TXT_WOL_PATCHQUESTION_129_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_PATCHQUESTION_129_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_PATCHQUESTION_129() -> TXT_WOL_PATCHQUESTION_129_SyncCell<[c_char; 79]> {
-    TXT_WOL_PATCHQUESTION_129_SyncCell(unsafe { 
+    TXT_WOL_PATCHQUESTION_129_SyncCell(unsafe {
         std::mem::transmute(
             *b"An update patch is required for Internet play. Do you want to download it now?\0",
         )
-    
+
     })
 }
 
@@ -3361,7 +3361,7 @@ unsafe impl<T> Sync for TXT_WOL_DOWNLOADING_130_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_DOWNLOADING_130_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_DOWNLOADING_130() -> TXT_WOL_DOWNLOADING_130_SyncCell<[c_char; 23]> {
-    TXT_WOL_DOWNLOADING_130_SyncCell(unsafe {  std::mem::transmute(*b"Download file %i of %i\0") 
+    TXT_WOL_DOWNLOADING_130_SyncCell(unsafe {  std::mem::transmute(*b"Download file %i of %i\0")
     })
 }
 
@@ -3386,9 +3386,9 @@ unsafe impl<T> Sync for TXT_WOL_DOWNLOADERROR_131_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_DOWNLOADERROR_131_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_DOWNLOADERROR_131() -> TXT_WOL_DOWNLOADERROR_131_SyncCell<[c_char; 40]> {
-    TXT_WOL_DOWNLOADERROR_131_SyncCell(unsafe { 
+    TXT_WOL_DOWNLOADERROR_131_SyncCell(unsafe {
         std::mem::transmute(*b"An error occurred during file download.\0")
-    
+
     })
 }
 
@@ -3413,9 +3413,9 @@ unsafe impl<T> Sync for TXT_WOL_DOWNLOADBYTES_132_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_DOWNLOADBYTES_132_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_DOWNLOADBYTES_132() -> TXT_WOL_DOWNLOADBYTES_132_SyncCell<[c_char; 38]> {
-    TXT_WOL_DOWNLOADBYTES_132_SyncCell(unsafe { 
+    TXT_WOL_DOWNLOADBYTES_132_SyncCell(unsafe {
         std::mem::transmute(*b"Received %i bytes out of %i. (%i%%%%)\0")
-    
+
     })
 }
 
@@ -3440,9 +3440,9 @@ unsafe impl<T> Sync for TXT_WOL_DOWNLOADTIME_133_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_DOWNLOADTIME_133_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_DOWNLOADTIME_133() -> TXT_WOL_DOWNLOADTIME_133_SyncCell<[c_char; 33]> {
-    TXT_WOL_DOWNLOADTIME_133_SyncCell(unsafe { 
+    TXT_WOL_DOWNLOADTIME_133_SyncCell(unsafe {
         std::mem::transmute(*b"Time Remaining: %i min. %i secs.\0")
-    
+
     })
 }
 
@@ -3467,9 +3467,9 @@ unsafe impl<T> Sync for TXT_WOL_DOWNLOADRESUMED_134_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_DOWNLOADRESUMED_134_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_DOWNLOADRESUMED_134() -> TXT_WOL_DOWNLOADRESUMED_134_SyncCell<[c_char; 33]> {
-    TXT_WOL_DOWNLOADRESUMED_134_SyncCell(unsafe { 
+    TXT_WOL_DOWNLOADRESUMED_134_SyncCell(unsafe {
         std::mem::transmute(*b"%s (Resumed after interruption.)\0")
-    
+
     })
 }
 
@@ -3494,7 +3494,7 @@ unsafe impl<T> Sync for TXT_WOL_DOWNLOADCONNECTING_135_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_DOWNLOADCONNECTING_135_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_DOWNLOADCONNECTING_135() -> TXT_WOL_DOWNLOADCONNECTING_135_SyncCell<[c_char; 22]> {
-    TXT_WOL_DOWNLOADCONNECTING_135_SyncCell(unsafe {  std::mem::transmute(*b"Status: Connecting...\0") 
+    TXT_WOL_DOWNLOADCONNECTING_135_SyncCell(unsafe {  std::mem::transmute(*b"Status: Connecting...\0")
     })
 }
 
@@ -3519,7 +3519,7 @@ unsafe impl<T> Sync for TXT_WOL_DOWNLOADLOCATING_136_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_DOWNLOADLOCATING_136_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_DOWNLOADLOCATING_136() -> TXT_WOL_DOWNLOADLOCATING_136_SyncCell<[c_char; 25]> {
-    TXT_WOL_DOWNLOADLOCATING_136_SyncCell(unsafe {  std::mem::transmute(*b"Status: Locating file...\0") 
+    TXT_WOL_DOWNLOADLOCATING_136_SyncCell(unsafe {  std::mem::transmute(*b"Status: Locating file...\0")
     })
 }
 
@@ -3544,7 +3544,7 @@ unsafe impl<T> Sync for TXT_WOL_DOWNLOADDOWNLOADING_137_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_DOWNLOADDOWNLOADING_137_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_DOWNLOADDOWNLOADING_137() -> TXT_WOL_DOWNLOADDOWNLOADING_137_SyncCell<[c_char; 23]> {
-    TXT_WOL_DOWNLOADDOWNLOADING_137_SyncCell(unsafe {  std::mem::transmute(*b"Status: Downloading...\0") 
+    TXT_WOL_DOWNLOADDOWNLOADING_137_SyncCell(unsafe {  std::mem::transmute(*b"Status: Downloading...\0")
     })
 }
 
@@ -3569,11 +3569,11 @@ unsafe impl<T> Sync for TXT_WOL_DOWNLOADEXITWARNING_138_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_DOWNLOADEXITWARNING_138_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_DOWNLOADEXITWARNING_138() -> TXT_WOL_DOWNLOADEXITWARNING_138_SyncCell<[c_char; 82]> {
-    TXT_WOL_DOWNLOADEXITWARNING_138_SyncCell(unsafe { 
+    TXT_WOL_DOWNLOADEXITWARNING_138_SyncCell(unsafe {
         std::mem::transmute(
             *b"Download complete! Red Alert will now restart in order to apply the update patch.\0",
         )
-    
+
     })
 }
 
@@ -3598,11 +3598,11 @@ unsafe impl<T> Sync for TXT_WOL_HELPSHELL_139_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_HELPSHELL_139_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_HELPSHELL_139() -> TXT_WOL_HELPSHELL_139_SyncCell<[c_char; 79]> {
-    TXT_WOL_HELPSHELL_139_SyncCell(unsafe { 
+    TXT_WOL_HELPSHELL_139_SyncCell(unsafe {
         std::mem::transmute(
             *b"Are you sure you want to launch the Internet browser for Westwood Online help?\0",
         )
-    
+
     })
 }
 
@@ -3627,11 +3627,11 @@ unsafe impl<T> Sync for TXT_WOL_LADDERSHELL_140_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_LADDERSHELL_140_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_LADDERSHELL_140() -> TXT_WOL_LADDERSHELL_140_SyncCell<[c_char; 80]> {
-    TXT_WOL_LADDERSHELL_140_SyncCell(unsafe { 
+    TXT_WOL_LADDERSHELL_140_SyncCell(unsafe {
         std::mem::transmute(
             *b"Are you sure you want to launch the Internet browser for the Red Alert ladders?\0",
         )
-    
+
     })
 }
 
@@ -3656,9 +3656,9 @@ unsafe impl<T> Sync for TXT_WOL_WEBREGISTRATIONSHELL_141_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_WEBREGISTRATIONSHELL_141_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_WEBREGISTRATIONSHELL_141() -> TXT_WOL_WEBREGISTRATIONSHELL_141_SyncCell<[c_char; 89]> {
-    TXT_WOL_WEBREGISTRATIONSHELL_141_SyncCell(unsafe { 
+    TXT_WOL_WEBREGISTRATIONSHELL_141_SyncCell(unsafe {
         std::mem::transmute(*b"No saved usernames found. Would you like to register a new username for Westwood Online?\0")
-    
+
     })
 }
 
@@ -3683,11 +3683,11 @@ unsafe impl<T> Sync for TXT_WOL_GAMEADVERTSHELL_142_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_GAMEADVERTSHELL_142_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_GAMEADVERTSHELL_142() -> TXT_WOL_GAMEADVERTSHELL_142_SyncCell<[c_char; 79]> {
-    TXT_WOL_GAMEADVERTSHELL_142_SyncCell(unsafe { 
+    TXT_WOL_GAMEADVERTSHELL_142_SyncCell(unsafe {
         std::mem::transmute(
             *b"Are you sure you want to launch the Internet browser for information about %s?\0",
         )
-    
+
     })
 }
 
@@ -3712,7 +3712,7 @@ unsafe impl<T> Sync for TXT_WOL_USERLIST_143_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_USERLIST_143_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_USERLIST_143() -> TXT_WOL_USERLIST_143_SyncCell<[c_char; 11]> {
-    TXT_WOL_USERLIST_143_SyncCell(unsafe {  std::mem::transmute(*b"Users   %i\0") 
+    TXT_WOL_USERLIST_143_SyncCell(unsafe {  std::mem::transmute(*b"Users   %i\0")
     })
 }
 
@@ -3737,7 +3737,7 @@ unsafe impl<T> Sync for TXT_WOL_NOUSERLIST_144_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_NOUSERLIST_144_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_NOUSERLIST_144() -> TXT_WOL_NOUSERLIST_144_SyncCell<[c_char; 19]> {
-    TXT_WOL_NOUSERLIST_144_SyncCell(unsafe {  std::mem::transmute(*b"(not in a channel)\0") 
+    TXT_WOL_NOUSERLIST_144_SyncCell(unsafe {  std::mem::transmute(*b"(not in a channel)\0")
     })
 }
 
@@ -3762,9 +3762,9 @@ unsafe impl<T> Sync for TXT_WOL_CANTCREATEHERE_146_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_CANTCREATEHERE_146_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_CANTCREATEHERE_146() -> TXT_WOL_CANTCREATEHERE_146_SyncCell<[c_char; 54]> {
-    TXT_WOL_CANTCREATEHERE_146_SyncCell(unsafe { 
+    TXT_WOL_CANTCREATEHERE_146_SyncCell(unsafe {
         std::mem::transmute(*b"To start a game, you have to be in a Red Alert lobby.\0")
-    
+
     })
 }
 
@@ -3789,9 +3789,9 @@ unsafe impl<T> Sync for TXT_WOL_WOLAPIGONE_147_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_WOLAPIGONE_147_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_WOLAPIGONE_147() -> TXT_WOL_WOLAPIGONE_147_SyncCell<[c_char; 45]> {
-    TXT_WOL_WOLAPIGONE_147_SyncCell(unsafe { 
+    TXT_WOL_WOLAPIGONE_147_SyncCell(unsafe {
         std::mem::transmute(*b"Connection to Westwood Online has been lost!\0")
-    
+
     })
 }
 
@@ -3816,9 +3816,9 @@ unsafe impl<T> Sync for TXT_WOL_WOLAPIREINIT_148_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_WOLAPIREINIT_148_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_WOLAPIREINIT_148() -> TXT_WOL_WOLAPIREINIT_148_SyncCell<[c_char; 58]> {
-    TXT_WOL_WOLAPIREINIT_148_SyncCell(unsafe { 
+    TXT_WOL_WOLAPIREINIT_148_SyncCell(unsafe {
         std::mem::transmute(*b"Connection to Westwood Online was lost. Reinitializing...\0")
-    
+
     })
 }
 
@@ -3843,9 +3843,9 @@ unsafe impl<T> Sync for TXT_WOL_NOTPAGED_149_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_NOTPAGED_149_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_NOTPAGED_149() -> TXT_WOL_NOTPAGED_149_SyncCell<[c_char; 45]> {
-    TXT_WOL_NOTPAGED_149_SyncCell(unsafe { 
+    TXT_WOL_NOTPAGED_149_SyncCell(unsafe {
         std::mem::transmute(*b"Can\'t respond to page; no one has paged you.\0")
-    
+
     })
 }
 
@@ -3870,7 +3870,7 @@ unsafe impl<T> Sync for TXT_WOL_SCENARIONAMEWAIT_150_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_SCENARIONAMEWAIT_150_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_SCENARIONAMEWAIT_150() -> TXT_WOL_SCENARIONAMEWAIT_150_SyncCell<[c_char; 24]> {
-    TXT_WOL_SCENARIONAMEWAIT_150_SyncCell(unsafe {  std::mem::transmute(*b"waiting for scenario...\0") 
+    TXT_WOL_SCENARIONAMEWAIT_150_SyncCell(unsafe {  std::mem::transmute(*b"waiting for scenario...\0")
     })
 }
 
@@ -3895,7 +3895,7 @@ unsafe impl<T> Sync for TXT_WOL_BACK_151_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_BACK_151_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_BACK_151() -> TXT_WOL_BACK_151_SyncCell<[c_char; 5]> {
-    TXT_WOL_BACK_151_SyncCell(unsafe {  std::mem::transmute(*b"Back\0") 
+    TXT_WOL_BACK_151_SyncCell(unsafe {  std::mem::transmute(*b"Back\0")
     })
 }
 
@@ -3920,11 +3920,11 @@ unsafe impl<T> Sync for TXT_WOL_AMDISCNEEDED_152_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_AMDISCNEEDED_152_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_AMDISCNEEDED_152() -> TXT_WOL_AMDISCNEEDED_152_SyncCell<[c_char; 73]> {
-    TXT_WOL_AMDISCNEEDED_152_SyncCell(unsafe { 
+    TXT_WOL_AMDISCNEEDED_152_SyncCell(unsafe {
         std::mem::transmute(
             *b"The Aftermath disk will be required for this game; please insert it now.\0",
         )
-    
+
     })
 }
 
@@ -3949,9 +3949,9 @@ unsafe impl<T> Sync for TXT_WOL_CONFIRMLOGOUT_153_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_CONFIRMLOGOUT_153_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_CONFIRMLOGOUT_153() -> TXT_WOL_CONFIRMLOGOUT_153_SyncCell<[c_char; 48]> {
-    TXT_WOL_CONFIRMLOGOUT_153_SyncCell(unsafe { 
+    TXT_WOL_CONFIRMLOGOUT_153_SyncCell(unsafe {
         std::mem::transmute(*b"Are you sure you want to leave Westwood Online?\0")
-    
+
     })
 }
 
@@ -3976,7 +3976,7 @@ unsafe impl<T> Sync for TXT_WOL_PROPOSE_DRAW_154_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_PROPOSE_DRAW_154_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_PROPOSE_DRAW_154() -> TXT_WOL_PROPOSE_DRAW_154_SyncCell<[c_char; 15]> {
-    TXT_WOL_PROPOSE_DRAW_154_SyncCell(unsafe {  std::mem::transmute(*b"Propose a Draw\0") 
+    TXT_WOL_PROPOSE_DRAW_154_SyncCell(unsafe {  std::mem::transmute(*b"Propose a Draw\0")
     })
 }
 
@@ -4001,7 +4001,7 @@ unsafe impl<T> Sync for TXT_WOL_RETRACT_DRAW_155_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_RETRACT_DRAW_155_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_RETRACT_DRAW_155() -> TXT_WOL_RETRACT_DRAW_155_SyncCell<[c_char; 22]> {
-    TXT_WOL_RETRACT_DRAW_155_SyncCell(unsafe {  std::mem::transmute(*b"Retract Draw Proposal\0") 
+    TXT_WOL_RETRACT_DRAW_155_SyncCell(unsafe {  std::mem::transmute(*b"Retract Draw Proposal\0")
     })
 }
 
@@ -4026,7 +4026,7 @@ unsafe impl<T> Sync for TXT_WOL_ACCEPT_DRAW_156_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_ACCEPT_DRAW_156_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_ACCEPT_DRAW_156() -> TXT_WOL_ACCEPT_DRAW_156_SyncCell<[c_char; 21]> {
-    TXT_WOL_ACCEPT_DRAW_156_SyncCell(unsafe {  std::mem::transmute(*b"Accept Proposed Draw\0") 
+    TXT_WOL_ACCEPT_DRAW_156_SyncCell(unsafe {  std::mem::transmute(*b"Accept Proposed Draw\0")
     })
 }
 
@@ -4051,9 +4051,9 @@ unsafe impl<T> Sync for TXT_WOL_PROPOSE_DRAW_CONFIRM_157_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_PROPOSE_DRAW_CONFIRM_157_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_PROPOSE_DRAW_CONFIRM_157() -> TXT_WOL_PROPOSE_DRAW_CONFIRM_157_SyncCell<[c_char; 41]> {
-    TXT_WOL_PROPOSE_DRAW_CONFIRM_157_SyncCell(unsafe { 
+    TXT_WOL_PROPOSE_DRAW_CONFIRM_157_SyncCell(unsafe {
         std::mem::transmute(*b"Are you sure you want to propose a draw?\0")
-    
+
     })
 }
 
@@ -4078,9 +4078,9 @@ unsafe impl<T> Sync for TXT_WOL_ACCEPT_DRAW_CONFIRM_158_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_ACCEPT_DRAW_CONFIRM_158_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_ACCEPT_DRAW_CONFIRM_158() -> TXT_WOL_ACCEPT_DRAW_CONFIRM_158_SyncCell<[c_char; 40]> {
-    TXT_WOL_ACCEPT_DRAW_CONFIRM_158_SyncCell(unsafe { 
+    TXT_WOL_ACCEPT_DRAW_CONFIRM_158_SyncCell(unsafe {
         std::mem::transmute(*b"Are you sure you want to accept a draw?\0")
-    
+
     })
 }
 
@@ -4105,9 +4105,9 @@ unsafe impl<T> Sync for TXT_WOL_DRAW_PROPOSED_LOCAL_159_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_DRAW_PROPOSED_LOCAL_159_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_DRAW_PROPOSED_LOCAL_159() -> TXT_WOL_DRAW_PROPOSED_LOCAL_159_SyncCell<[c_char; 52]> {
-    TXT_WOL_DRAW_PROPOSED_LOCAL_159_SyncCell(unsafe { 
+    TXT_WOL_DRAW_PROPOSED_LOCAL_159_SyncCell(unsafe {
         std::mem::transmute(*b"You have proposed that the game be declared a draw.\0")
-    
+
     })
 }
 
@@ -4132,9 +4132,9 @@ unsafe impl<T> Sync for TXT_WOL_DRAW_PROPOSED_OTHER_160_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_DRAW_PROPOSED_OTHER_160_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_DRAW_PROPOSED_OTHER_160() -> TXT_WOL_DRAW_PROPOSED_OTHER_160_SyncCell<[c_char; 50]> {
-    TXT_WOL_DRAW_PROPOSED_OTHER_160_SyncCell(unsafe { 
+    TXT_WOL_DRAW_PROPOSED_OTHER_160_SyncCell(unsafe {
         std::mem::transmute(*b"%s has proposed that the game be declared a draw.\0")
-    
+
     })
 }
 
@@ -4159,9 +4159,9 @@ unsafe impl<T> Sync for TXT_WOL_DRAW_RETRACTED_LOCAL_161_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_DRAW_RETRACTED_LOCAL_161_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_DRAW_RETRACTED_LOCAL_161() -> TXT_WOL_DRAW_RETRACTED_LOCAL_161_SyncCell<[c_char; 41]> {
-    TXT_WOL_DRAW_RETRACTED_LOCAL_161_SyncCell(unsafe { 
+    TXT_WOL_DRAW_RETRACTED_LOCAL_161_SyncCell(unsafe {
         std::mem::transmute(*b"You have retracted your offer of a draw.\0")
-    
+
     })
 }
 
@@ -4186,9 +4186,9 @@ unsafe impl<T> Sync for TXT_WOL_DRAW_RETRACTED_OTHER_162_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_DRAW_RETRACTED_OTHER_162_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_DRAW_RETRACTED_OTHER_162() -> TXT_WOL_DRAW_RETRACTED_OTHER_162_SyncCell<[c_char; 38]> {
-    TXT_WOL_DRAW_RETRACTED_OTHER_162_SyncCell(unsafe { 
+    TXT_WOL_DRAW_RETRACTED_OTHER_162_SyncCell(unsafe {
         std::mem::transmute(*b"%s has retracted the offer of a draw.\0")
-    
+
     })
 }
 
@@ -4213,7 +4213,7 @@ unsafe impl<T> Sync for TXT_WOL_DRAW_163_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_DRAW_163_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_DRAW_163() -> TXT_WOL_DRAW_163_SyncCell<[c_char; 19]> {
-    TXT_WOL_DRAW_163_SyncCell(unsafe {  std::mem::transmute(*b"The Game is a Draw\0") 
+    TXT_WOL_DRAW_163_SyncCell(unsafe {  std::mem::transmute(*b"The Game is a Draw\0")
     })
 }
 
@@ -4238,9 +4238,9 @@ unsafe impl<T> Sync for TXT_WOL_CANTLAUNCHBROWSER_164_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_CANTLAUNCHBROWSER_164_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_CANTLAUNCHBROWSER_164() -> TXT_WOL_CANTLAUNCHBROWSER_164_SyncCell<[c_char; 37]> {
-    TXT_WOL_CANTLAUNCHBROWSER_164_SyncCell(unsafe { 
+    TXT_WOL_CANTLAUNCHBROWSER_164_SyncCell(unsafe {
         std::mem::transmute(*b"Can\'t launch web browser to open %s!\0")
-    
+
     })
 }
 
@@ -4265,9 +4265,9 @@ unsafe impl<T> Sync for TXT_WOL_CHANNELFULL_165_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_CHANNELFULL_165_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_CHANNELFULL_165() -> TXT_WOL_CHANNELFULL_165_SyncCell<[c_char; 32]> {
-    TXT_WOL_CHANNELFULL_165_SyncCell(unsafe { 
+    TXT_WOL_CHANNELFULL_165_SyncCell(unsafe {
         std::mem::transmute(*b"That chat/game channel is full.\0")
-    
+
     })
 }
 
@@ -4292,9 +4292,9 @@ unsafe impl<T> Sync for TXT_WOL_CHANNELTYPE_TOP_166_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_CHANNELTYPE_TOP_166_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_CHANNELTYPE_TOP_166() -> TXT_WOL_CHANNELTYPE_TOP_166_SyncCell<[c_char; 38]> {
-    TXT_WOL_CHANNELTYPE_TOP_166_SyncCell(unsafe { 
+    TXT_WOL_CHANNELTYPE_TOP_166_SyncCell(unsafe {
         std::mem::transmute(*b" Doubleclick to go to the top level. \0")
-    
+
     })
 }
 
@@ -4319,9 +4319,9 @@ unsafe impl<T> Sync for TXT_WOL_CHANNELTYPE_OFFICIALCHAT_167_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_CHANNELTYPE_OFFICIALCHAT_167_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_CHANNELTYPE_OFFICIALCHAT_167() -> TXT_WOL_CHANNELTYPE_OFFICIALCHAT_167_SyncCell<[c_char; 57]> {
-    TXT_WOL_CHANNELTYPE_OFFICIALCHAT_167_SyncCell(unsafe { 
+    TXT_WOL_CHANNELTYPE_OFFICIALCHAT_167_SyncCell(unsafe {
         std::mem::transmute(*b" Doubleclick to go to the official chat channels level. \0")
-    
+
     })
 }
 
@@ -4346,9 +4346,9 @@ unsafe impl<T> Sync for TXT_WOL_CHANNELTYPE_USERCHAT_168_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_CHANNELTYPE_USERCHAT_168_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_CHANNELTYPE_USERCHAT_168() -> TXT_WOL_CHANNELTYPE_USERCHAT_168_SyncCell<[c_char; 53]> {
-    TXT_WOL_CHANNELTYPE_USERCHAT_168_SyncCell(unsafe { 
+    TXT_WOL_CHANNELTYPE_USERCHAT_168_SyncCell(unsafe {
         std::mem::transmute(*b" Doubleclick to go to the user chat channels level. \0")
-    
+
     })
 }
 
@@ -4373,9 +4373,9 @@ unsafe impl<T> Sync for TXT_WOL_CHANNELTYPE_GAMES_169_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_CHANNELTYPE_GAMES_169_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_CHANNELTYPE_GAMES_169() -> TXT_WOL_CHANNELTYPE_GAMES_169_SyncCell<[c_char; 48]> {
-    TXT_WOL_CHANNELTYPE_GAMES_169_SyncCell(unsafe { 
+    TXT_WOL_CHANNELTYPE_GAMES_169_SyncCell(unsafe {
         std::mem::transmute(*b" Doubleclick to go to the game channels level. \0")
-    
+
     })
 }
 
@@ -4400,9 +4400,9 @@ unsafe impl<T> Sync for TXT_WOL_CHANNELTYPE_LOADING_170_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_CHANNELTYPE_LOADING_170_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_CHANNELTYPE_LOADING_170() -> TXT_WOL_CHANNELTYPE_LOADING_170_SyncCell<[c_char; 52]> {
-    TXT_WOL_CHANNELTYPE_LOADING_170_SyncCell(unsafe { 
+    TXT_WOL_CHANNELTYPE_LOADING_170_SyncCell(unsafe {
         std::mem::transmute(*b" Loading list from Westwood Online, please wait... \0")
-    
+
     })
 }
 
@@ -4427,9 +4427,9 @@ unsafe impl<T> Sync for TXT_WOL_CHANNELTYPE_LOBBIES_171_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_CHANNELTYPE_LOBBIES_171_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_CHANNELTYPE_LOBBIES_171() -> TXT_WOL_CHANNELTYPE_LOBBIES_171_SyncCell<[c_char; 42]> {
-    TXT_WOL_CHANNELTYPE_LOBBIES_171_SyncCell(unsafe { 
+    TXT_WOL_CHANNELTYPE_LOBBIES_171_SyncCell(unsafe {
         std::mem::transmute(*b" Doubleclick to go to the lobbies level. \0")
-    
+
     })
 }
 
@@ -4454,9 +4454,9 @@ unsafe impl<T> Sync for TXT_WOL_FINDINGLOBBY_172_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_FINDINGLOBBY_172_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_FINDINGLOBBY_172() -> TXT_WOL_FINDINGLOBBY_172_SyncCell<[c_char; 48]> {
-    TXT_WOL_FINDINGLOBBY_172_SyncCell(unsafe { 
+    TXT_WOL_FINDINGLOBBY_172_SyncCell(unsafe {
         std::mem::transmute(*b"Connected - finding available lobby to enter...\0")
-    
+
     })
 }
 
@@ -4481,7 +4481,7 @@ unsafe impl<T> Sync for TXT_WOL_PRIVATETOMULTIPLE_173_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_PRIVATETOMULTIPLE_173_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_PRIVATETOMULTIPLE_173() -> TXT_WOL_PRIVATETOMULTIPLE_173_SyncCell<[c_char; 29]> {
-    TXT_WOL_PRIVATETOMULTIPLE_173_SyncCell(unsafe {  std::mem::transmute(*b"<Private to multiple users>:\0") 
+    TXT_WOL_PRIVATETOMULTIPLE_173_SyncCell(unsafe {  std::mem::transmute(*b"<Private to multiple users>:\0")
     })
 }
 
@@ -4506,7 +4506,7 @@ unsafe impl<T> Sync for TXT_WOL_PRIVATETO_174_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_PRIVATETO_174_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_PRIVATETO_174() -> TXT_WOL_PRIVATETO_174_SyncCell<[c_char; 11]> {
-    TXT_WOL_PRIVATETO_174_SyncCell(unsafe {  std::mem::transmute(*b"Private to\0") 
+    TXT_WOL_PRIVATETO_174_SyncCell(unsafe {  std::mem::transmute(*b"Private to\0")
     })
 }
 
@@ -4531,7 +4531,7 @@ unsafe impl<T> Sync for TXT_WOL_CS_MISSIONS_175_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_CS_MISSIONS_175_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_CS_MISSIONS_175() -> TXT_WOL_CS_MISSIONS_175_SyncCell<[c_char; 23]> {
-    TXT_WOL_CS_MISSIONS_175_SyncCell(unsafe {  std::mem::transmute(*b"Counterstrike Missions\0") 
+    TXT_WOL_CS_MISSIONS_175_SyncCell(unsafe {  std::mem::transmute(*b"Counterstrike Missions\0")
     })
 }
 
@@ -4556,7 +4556,7 @@ unsafe impl<T> Sync for TXT_WOL_AM_MISSIONS_176_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_AM_MISSIONS_176_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_AM_MISSIONS_176() -> TXT_WOL_AM_MISSIONS_176_SyncCell<[c_char; 19]> {
-    TXT_WOL_AM_MISSIONS_176_SyncCell(unsafe {  std::mem::transmute(*b"Aftermath Missions\0") 
+    TXT_WOL_AM_MISSIONS_176_SyncCell(unsafe {  std::mem::transmute(*b"Aftermath Missions\0")
     })
 }
 
@@ -4581,9 +4581,9 @@ unsafe impl<T> Sync for TXT_WOL_CANTSQUELCHSELF_177_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_CANTSQUELCHSELF_177_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_CANTSQUELCHSELF_177() -> TXT_WOL_CANTSQUELCHSELF_177_SyncCell<[c_char; 49]> {
-    TXT_WOL_CANTSQUELCHSELF_177_SyncCell(unsafe { 
+    TXT_WOL_CANTSQUELCHSELF_177_SyncCell(unsafe {
         std::mem::transmute(*b"You cannot disable viewing of your own messages!\0")
-    
+
     })
 }
 
@@ -4608,7 +4608,7 @@ unsafe impl<T> Sync for TXT_WOL_OPTTITLE_101_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_OPTTITLE_101_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_OPTTITLE_101() -> TXT_WOL_OPTTITLE_101_SyncCell<[c_char; 24]> {
-    TXT_WOL_OPTTITLE_101_SyncCell(unsafe {  std::mem::transmute(*b"Westwood Online Options\0") 
+    TXT_WOL_OPTTITLE_101_SyncCell(unsafe {  std::mem::transmute(*b"Westwood Online Options\0")
     })
 }
 
@@ -4633,7 +4633,7 @@ unsafe impl<T> Sync for TXT_WOL_SLOWUNITBUILD_178_SyncCell<T> {}
 unsafe impl<T> Send for TXT_WOL_SLOWUNITBUILD_178_SyncCell<T> {}
 
 unsafe fn __static_init_TXT_WOL_SLOWUNITBUILD_178() -> TXT_WOL_SLOWUNITBUILD_178_SyncCell<[c_char; 16]> {
-    TXT_WOL_SLOWUNITBUILD_178_SyncCell(unsafe {  std::mem::transmute(*b"Slow Unit Build\0") 
+    TXT_WOL_SLOWUNITBUILD_178_SyncCell(unsafe {  std::mem::transmute(*b"Slow Unit Build\0")
     })
 }
 
@@ -4650,211 +4650,4 @@ pub unsafe fn TXT_WOL_SLOWUNITBUILD_178_get() -> &'static [c_char; 16] {
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
 struct TXT_WOL_THEGAMEHOST_179_SyncCell<T>(T);
-impl<T> std::ops::Deref for TXT_WOL_THEGAMEHOST_179_SyncCell<T> {
-    type Target = T;
-    fn deref(&self) -> &T { &self.0 }
-}
-unsafe impl<T> Sync for TXT_WOL_THEGAMEHOST_179_SyncCell<T> {}
-unsafe impl<T> Send for TXT_WOL_THEGAMEHOST_179_SyncCell<T> {}
-
-unsafe fn __static_init_TXT_WOL_THEGAMEHOST_179() -> TXT_WOL_THEGAMEHOST_179_SyncCell<[c_char; 14]> {
-    TXT_WOL_THEGAMEHOST_179_SyncCell(unsafe {  std::mem::transmute(*b"The game host\0") 
-    })
-}
-
-/// The static, initialised exactly once.
-pub static TXT_WOL_THEGAMEHOST_179: std::sync::OnceLock<TXT_WOL_THEGAMEHOST_179_SyncCell<[c_char; 14]>> = std::sync::OnceLock::new();
-
-/// Accessor: hands out `&T` so every read site keeps its shape.
-#[allow(non_snake_case)]
-pub unsafe fn TXT_WOL_THEGAMEHOST_179_get() -> &'static [c_char; 14] {
-    &TXT_WOL_THEGAMEHOST_179.get_or_init(|| unsafe { __static_init_TXT_WOL_THEGAMEHOST_179() }).0
-}
-
-/// `Send + Sync` wrapper for a lowered C++ static's value. See
-/// `fix_static_lazy_cells`.
-#[allow(non_camel_case_types)]
-struct TXT_WOL_TTIP_RANKRA_180_SyncCell<T>(T);
-impl<T> std::ops::Deref for TXT_WOL_TTIP_RANKRA_180_SyncCell<T> {
-    type Target = T;
-    fn deref(&self) -> &T { &self.0 }
-}
-unsafe impl<T> Sync for TXT_WOL_TTIP_RANKRA_180_SyncCell<T> {}
-unsafe impl<T> Send for TXT_WOL_TTIP_RANKRA_180_SyncCell<T> {}
-
-unsafe fn __static_init_TXT_WOL_TTIP_RANKRA_180() -> TXT_WOL_TTIP_RANKRA_180_SyncCell<[c_char; 33]> {
-    TXT_WOL_TTIP_RANKRA_180_SyncCell(unsafe { 
-        std::mem::transmute(*b" Show Red Alert ladder rankings \0")
-    
-    })
-}
-
-/// The static, initialised exactly once.
-pub static TXT_WOL_TTIP_RANKRA_180: std::sync::OnceLock<TXT_WOL_TTIP_RANKRA_180_SyncCell<[c_char; 33]>> = std::sync::OnceLock::new();
-
-/// Accessor: hands out `&T` so every read site keeps its shape.
-#[allow(non_snake_case)]
-pub unsafe fn TXT_WOL_TTIP_RANKRA_180_get() -> &'static [c_char; 33] {
-    &TXT_WOL_TTIP_RANKRA_180.get_or_init(|| unsafe { __static_init_TXT_WOL_TTIP_RANKRA_180() }).0
-}
-
-/// `Send + Sync` wrapper for a lowered C++ static's value. See
-/// `fix_static_lazy_cells`.
-#[allow(non_camel_case_types)]
-struct TXT_WOL_TTIP_RANKAM_181_SyncCell<T>(T);
-impl<T> std::ops::Deref for TXT_WOL_TTIP_RANKAM_181_SyncCell<T> {
-    type Target = T;
-    fn deref(&self) -> &T { &self.0 }
-}
-unsafe impl<T> Sync for TXT_WOL_TTIP_RANKAM_181_SyncCell<T> {}
-unsafe impl<T> Send for TXT_WOL_TTIP_RANKAM_181_SyncCell<T> {}
-
-unsafe fn __static_init_TXT_WOL_TTIP_RANKAM_181() -> TXT_WOL_TTIP_RANKAM_181_SyncCell<[c_char; 33]> {
-    TXT_WOL_TTIP_RANKAM_181_SyncCell(unsafe { 
-        std::mem::transmute(*b" Show Aftermath ladder rankings \0")
-    
-    })
-}
-
-/// The static, initialised exactly once.
-pub static TXT_WOL_TTIP_RANKAM_181: std::sync::OnceLock<TXT_WOL_TTIP_RANKAM_181_SyncCell<[c_char; 33]>> = std::sync::OnceLock::new();
-
-/// Accessor: hands out `&T` so every read site keeps its shape.
-#[allow(non_snake_case)]
-pub unsafe fn TXT_WOL_TTIP_RANKAM_181_get() -> &'static [c_char; 33] {
-    &TXT_WOL_TTIP_RANKAM_181.get_or_init(|| unsafe { __static_init_TXT_WOL_TTIP_RANKAM_181() }).0
-}
-
-/// `Send + Sync` wrapper for a lowered C++ static's value. See
-/// `fix_static_lazy_cells`.
-#[allow(non_camel_case_types)]
-struct TXT_WOL_OPTRANKAM_182_SyncCell<T>(T);
-impl<T> std::ops::Deref for TXT_WOL_OPTRANKAM_182_SyncCell<T> {
-    type Target = T;
-    fn deref(&self) -> &T { &self.0 }
-}
-unsafe impl<T> Sync for TXT_WOL_OPTRANKAM_182_SyncCell<T> {}
-unsafe impl<T> Send for TXT_WOL_OPTRANKAM_182_SyncCell<T> {}
-
-unsafe fn __static_init_TXT_WOL_OPTRANKAM_182() -> TXT_WOL_OPTRANKAM_182_SyncCell<[c_char; 47]> {
-    TXT_WOL_OPTRANKAM_182_SyncCell(unsafe { 
-        std::mem::transmute(*b"Show Aftermath rankings (instead of Red Alert)\0")
-    
-    })
-}
-
-/// The static, initialised exactly once.
-pub static TXT_WOL_OPTRANKAM_182: std::sync::OnceLock<TXT_WOL_OPTRANKAM_182_SyncCell<[c_char; 47]>> = std::sync::OnceLock::new();
-
-/// Accessor: hands out `&T` so every read site keeps its shape.
-#[allow(non_snake_case)]
-pub unsafe fn TXT_WOL_OPTRANKAM_182_get() -> &'static [c_char; 47] {
-    &TXT_WOL_OPTRANKAM_182.get_or_init(|| unsafe { __static_init_TXT_WOL_OPTRANKAM_182() }).0
-}
-
-/// `Send + Sync` wrapper for a lowered C++ static's value. See
-/// `fix_static_lazy_cells`.
-#[allow(non_camel_case_types)]
-struct TXT_WOL_CANCELMEANSFORFEIT_183_SyncCell<T>(T);
-impl<T> std::ops::Deref for TXT_WOL_CANCELMEANSFORFEIT_183_SyncCell<T> {
-    type Target = T;
-    fn deref(&self) -> &T { &self.0 }
-}
-unsafe impl<T> Sync for TXT_WOL_CANCELMEANSFORFEIT_183_SyncCell<T> {}
-unsafe impl<T> Send for TXT_WOL_CANCELMEANSFORFEIT_183_SyncCell<T> {}
-
-unsafe fn __static_init_TXT_WOL_CANCELMEANSFORFEIT_183() -> TXT_WOL_CANCELMEANSFORFEIT_183_SyncCell<[c_char; 24]> {
-    TXT_WOL_CANCELMEANSFORFEIT_183_SyncCell(unsafe {  std::mem::transmute(*b" (AND FORFEIT THE GAME)\0") 
-    })
-}
-
-/// The static, initialised exactly once.
-pub static TXT_WOL_CANCELMEANSFORFEIT_183: std::sync::OnceLock<TXT_WOL_CANCELMEANSFORFEIT_183_SyncCell<[c_char; 24]>> = std::sync::OnceLock::new();
-
-/// Accessor: hands out `&T` so every read site keeps its shape.
-#[allow(non_snake_case)]
-pub unsafe fn TXT_WOL_CANCELMEANSFORFEIT_183_get() -> &'static [c_char; 24] {
-    &TXT_WOL_CANCELMEANSFORFEIT_183.get_or_init(|| unsafe { __static_init_TXT_WOL_CANCELMEANSFORFEIT_183() }).0
-}
-
-/// `Send + Sync` wrapper for a lowered C++ static's value. See
-/// `fix_static_lazy_cells`.
-#[allow(non_camel_case_types)]
-struct TXT_WOL_DLLERROR_GETIE3_184_SyncCell<T>(T);
-impl<T> std::ops::Deref for TXT_WOL_DLLERROR_GETIE3_184_SyncCell<T> {
-    type Target = T;
-    fn deref(&self) -> &T { &self.0 }
-}
-unsafe impl<T> Sync for TXT_WOL_DLLERROR_GETIE3_184_SyncCell<T> {}
-unsafe impl<T> Send for TXT_WOL_DLLERROR_GETIE3_184_SyncCell<T> {}
-
-unsafe fn __static_init_TXT_WOL_DLLERROR_GETIE3_184() -> TXT_WOL_DLLERROR_GETIE3_184_SyncCell<[c_char; 115]> {
-    TXT_WOL_DLLERROR_GETIE3_184_SyncCell(unsafe { 
-        std::mem::transmute(*b"Your version of Windows is out of date. Please upgrade to Windows SP1, or install Internet Explorer 3.0 or higher.\0")
-    
-    })
-}
-
-/// The static, initialised exactly once.
-pub static TXT_WOL_DLLERROR_GETIE3_184: std::sync::OnceLock<TXT_WOL_DLLERROR_GETIE3_184_SyncCell<[c_char; 115]>> = std::sync::OnceLock::new();
-
-/// Accessor: hands out `&T` so every read site keeps its shape.
-#[allow(non_snake_case)]
-pub unsafe fn TXT_WOL_DLLERROR_GETIE3_184_get() -> &'static [c_char; 115] {
-    &TXT_WOL_DLLERROR_GETIE3_184.get_or_init(|| unsafe { __static_init_TXT_WOL_DLLERROR_GETIE3_184() }).0
-}
-
-/// `Send + Sync` wrapper for a lowered C++ static's value. See
-/// `fix_static_lazy_cells`.
-#[allow(non_camel_case_types)]
-struct TXT_WOL_DLLERROR_CALLUS_185_SyncCell<T>(T);
-impl<T> std::ops::Deref for TXT_WOL_DLLERROR_CALLUS_185_SyncCell<T> {
-    type Target = T;
-    fn deref(&self) -> &T { &self.0 }
-}
-unsafe impl<T> Sync for TXT_WOL_DLLERROR_CALLUS_185_SyncCell<T> {}
-unsafe impl<T> Send for TXT_WOL_DLLERROR_CALLUS_185_SyncCell<T> {}
-
-unsafe fn __static_init_TXT_WOL_DLLERROR_CALLUS_185() -> TXT_WOL_DLLERROR_CALLUS_185_SyncCell<[c_char; 77]> {
-    TXT_WOL_DLLERROR_CALLUS_185_SyncCell(unsafe { 
-        std::mem::transmute(
-            *b"An unexpected error has occurred. Please contact Westwood technical support.\0",
-        )
-    
-    })
-}
-
-/// The static, initialised exactly once.
-pub static TXT_WOL_DLLERROR_CALLUS_185: std::sync::OnceLock<TXT_WOL_DLLERROR_CALLUS_185_SyncCell<[c_char; 77]>> = std::sync::OnceLock::new();
-
-/// Accessor: hands out `&T` so every read site keeps its shape.
-#[allow(non_snake_case)]
-pub unsafe fn TXT_WOL_DLLERROR_CALLUS_185_get() -> &'static [c_char; 77] {
-    &TXT_WOL_DLLERROR_CALLUS_185.get_or_init(|| unsafe { __static_init_TXT_WOL_DLLERROR_CALLUS_185() }).0
-}
-
-/// `Send + Sync` wrapper for a lowered C++ static's value. See
-/// `fix_static_lazy_cells`.
-#[allow(non_camel_case_types)]
-struct TXT_WOL_PRIVATE_186_SyncCell<T>(T);
-impl<T> std::ops::Deref for TXT_WOL_PRIVATE_186_SyncCell<T> {
-    type Target = T;
-    fn deref(&self) -> &T { &self.0 }
-}
-unsafe impl<T> Sync for TXT_WOL_PRIVATE_186_SyncCell<T> {}
-unsafe impl<T> Send for TXT_WOL_PRIVATE_186_SyncCell<T> {}
-
-unsafe fn __static_init_TXT_WOL_PRIVATE_186() -> TXT_WOL_PRIVATE_186_SyncCell<[c_char; 10]> {
-    TXT_WOL_PRIVATE_186_SyncCell(unsafe {  std::mem::transmute(*b"<private>\0") 
-    })
-}
-
-/// The static, initialised exactly once.
-pub static TXT_WOL_PRIVATE_186: std::sync::OnceLock<TXT_WOL_PRIVATE_186_SyncCell<[c_char; 10]>> = std::sync::OnceLock::new();
-
-/// Accessor: hands out `&T` so every read site keeps its shape.
-#[allow(non_snake_case)]
-pub unsafe fn TXT_WOL_PRIVATE_186_get() -> &'static [c_char; 10] {
-    &TXT_WOL_PRIVATE_186.get_or_init(|| unsafe { __static_init_TXT_WOL_PRIVATE_186() }).0
-}
-
+impl

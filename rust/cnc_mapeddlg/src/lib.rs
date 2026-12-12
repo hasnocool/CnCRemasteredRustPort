@@ -424,7 +424,7 @@ pub fn snapshot_values(m: *const MapEditClass) -> [i64; SNAPSHOT_LEN] {
             out[1] = this.CurTrigger.is_null() as i64;
             out[2] = trigger_table_index(this.CurTrigger);
             out[3] = this.LastHouse as i64;
-            out[4] = this.TacticalCoord;
+            out[4] = this.TacticalCoord as i64;
         }
         {
             let scen = generated::Scen_29_get();

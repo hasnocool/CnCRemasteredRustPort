@@ -1,3 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 #include "windows_w32.h"
 
 int WindowList[16][9];
@@ -40,7 +45,7 @@ static int BlitCalls = 0;
 
 GraphicViewPortClass::GraphicViewPortClass(void) { StubId = 3; }
 
-unsigned long GraphicViewPortClass::Print(char const *string, int x_pixel, int y_pixel, int fcolor, int bcolor)
+cnc_ulong GraphicViewPortClass::Print(char const *string, int x_pixel, int y_pixel, int fcolor, int bcolor)
 {
 	PrintCalls++;
 	strncpy(PrintText, string, sizeof(PrintText) - 1);
@@ -62,7 +67,7 @@ void GraphicViewPortClass::Fill_Rect(int sx, int sy, int dx, int dy, unsigned ch
 	FillColor = color;
 }
 
-long GraphicViewPortClass::Blit(GraphicViewPortClass &dest, int x_pixel, int y_pixel, int dx_pixel, int dy_pixel, int pixel_width, int pixel_height)
+cnc_long GraphicViewPortClass::Blit(GraphicViewPortClass &dest, int x_pixel, int y_pixel, int dx_pixel, int dy_pixel, int pixel_width, int pixel_height)
 {
 	(void)dest;
 	(void)x_pixel;

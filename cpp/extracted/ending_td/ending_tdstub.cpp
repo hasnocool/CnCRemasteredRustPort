@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // The behaviour the ending screens' closure carries -- recorders, not paint.
 //
 // `ENDING.CPP:38-256` plays the GDI or Nod ending movie, presents the score,
@@ -163,16 +166,16 @@ CountDownTimerClass::~CountDownTimerClass(void)
 {
 }
 
-long CountDownTimerClass::Set(long set, int start)
+cnc_long CountDownTimerClass::Set(cnc_long set, int start)
 {
 	Add(7, NULL, set, start);
 	DelayTime = ClockTicks;
 	return set;
 }
 
-long CountDownTimerClass::Time(void)
+cnc_long CountDownTimerClass::Time(void)
 {
-	long value = DelayTime;
+	cnc_long value = DelayTime;
 	Add(8, NULL, value);
 	if (DelayTime > 0) {
 		DelayTime--;
@@ -376,14 +379,14 @@ void Clear_KeyBuffer(void)
 	Add(6, NULL);
 }
 
-long Load_Uncompress(CCFileClass const &file, GraphicBufferClass &uncomp_buff,
+cnc_long Load_Uncompress(CCFileClass const &file, GraphicBufferClass &uncomp_buff,
 	GraphicBufferClass &dest_buff)
 {
 	Add(4, file.Name, 3, Object_Id(&uncomp_buff), Object_Id(&dest_buff));
 	return 0;
 }
 
-long Load_Uncompress(CCFileClass const &file, GraphicBufferClass &uncomp_buff,
+cnc_long Load_Uncompress(CCFileClass const &file, GraphicBufferClass &uncomp_buff,
 	GraphicBufferClass &dest_buff, void *reserved_data)
 {
 	long long reserved = (reserved_data == Palette) ? 1 : 0;

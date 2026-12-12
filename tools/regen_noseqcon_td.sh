@@ -8,7 +8,7 @@ root="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$root"
 export PATH="$HOME/.cargo/bin:$PATH"
 
-cpp2rust="${CPP2RUST:-/tmp/opencode/cpp2rust/build/cpp2rust/cpp2rust}"
+cpp2rust="${CPP2RUST:-$root/tools/run_cpp2rust.sh}"
 [[ -x "$cpp2rust" ]] || { echo "cpp2rust not found (set CPP2RUST=...)" >&2; exit 1; }
 
 python3 "$root/tools/prepare_noseqcon_td.py" cpp/extracted/noseqcon_td
@@ -20,7 +20,7 @@ JSON
 rm -f noseqcon.raw.rs
 "$cpp2rust" --model=unsafe --dir=. -o noseqcon.raw.rs
 cd "$root"
-python3 tools/normalize_cpp2rust.py cpp/extracted/noseqcon_td/noseqcon.raw.rs /tmp/cnc_noseqcon_td.1.rs
+python3 tools/normalize_cpp2rust.py cpp/extracted/noseqcon_td/noseqcon.raw.rs /tmp/cnc_noseqcon_td.1.rs --hierarchy cpp/extracted/noseqcon_td/hierarchy.json
 python3 tools/patch_noseqcon_td_output.py /tmp/cnc_noseqcon_td.1.rs /tmp/cnc_noseqcon_td.2.rs
 cp /tmp/cnc_noseqcon_td.2.rs rust/cnc_noseqcon_td/src/generated.rs
 cp cpp/extracted/noseqcon_td/noseqcon.raw.rs rust/cnc_noseqcon_td/generated/noseqcon.raw.rs

@@ -13,7 +13,7 @@ set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$root"
 export PATH="$HOME/.cargo/bin:$PATH"
-cpp2rust="${CPP2RUST:-/tmp/opencode/cpp2rust/build/cpp2rust/cpp2rust}"
+cpp2rust="${CPP2RUST:-$root/tools/run_cpp2rust.sh}"
 [[ -x "$cpp2rust" ]] || { echo "cpp2rust not found (set CPP2RUST=...)" >&2; exit 1; }
 
 cd cpp/extracted/shastraw
@@ -32,6 +32,7 @@ json.dump(
     open("compile_commands.json", "w"), indent=1,
 )
 PY
+find "$root/cpp/extracted/shastraw" \( -name '*.cpp' -o -name '*.h' -o -name '*.hpp' \) -print0 | xargs -0 -r python3 "$root/tools/cnc_long.py"
 rm -f shastraw.raw.rs
 "$cpp2rust" --model=unsafe --dir=. -o shastraw.raw.rs
 cd "$root"

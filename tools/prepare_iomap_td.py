@@ -71,10 +71,14 @@ def main():
     if not root.is_dir():
         print("prepare_iomap_td: %s is not a directory" % root, file=sys.stderr)
         return 1
+    from cnc_long import pin_long, pin_long_file
+    for f in sorted(root.rglob("*")):
+        if f.suffix in (".cpp", ".h", ".hpp") and f.is_file():
+            pin_long_file(f)
 
     vendor_cpp = (VENDOR / "IOMAP.CPP").read_bytes()
     extracted_cpp = (root / "iomap.cpp").read_bytes()
-    if transform_cpp(vendor_cpp.decode()).encode() != extracted_cpp:
+    if pin_long(transform_cpp(vendor_cpp.decode("utf-8", "surrogateescape"))).encode("utf-8", "surrogateescape") != extracted_cpp:
         raise SystemExit("prepare_iomap_td: iomap.cpp differs from vendor IOMAP.CPP "
                          "beyond the function.h routing")
     print("prepare_iomap_td: vendor bytes IOMAP.CPP=%d; extracted iomap.cpp=%d"

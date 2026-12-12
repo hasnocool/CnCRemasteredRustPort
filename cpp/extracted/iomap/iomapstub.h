@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 /* iomapstub.h -- closure for REDALERT/IOMAP.CPP (cnc_iomap).
 **
 ** `function.h` pulls in the whole object model; this stub carries the
@@ -31,7 +34,7 @@
 #define MAP_CELL_TOTAL (MAP_CELL_W * MAP_CELL_H)
 #define REFRESH_EOL 32767
 
-typedef long TARGET;
+typedef cnc_long TARGET;
 
 typedef enum TheaterType : char {
 	THEATER_NONE = -1, THEATER_TEMPERATE = 0, THEATER_SNOW, THEATER_INTERIOR,
@@ -127,7 +130,7 @@ class MapClass : public GScreenClass {
 		int MapCellY;
 		int MapCellWidth;
 		int MapCellHeight;
-		long TotalValue;
+		cnc_long TotalValue;
 		VectorClass<CellClass> Array;
 		int XSize;
 		int YSize;

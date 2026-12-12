@@ -66,7 +66,7 @@ impl Default for FileClass {
         unsafe {
             {
                 let mut __v: FileClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -80,7 +80,7 @@ impl Default for StageClass {
         unsafe {
             {
                 let mut __v: StageClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -94,7 +94,7 @@ impl Default for FlasherClass {
         unsafe {
             {
                 let mut __v: FlasherClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -108,7 +108,7 @@ impl Default for DoorClass {
         unsafe {
             {
                 let mut __v: DoorClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -122,7 +122,7 @@ impl Default for FlyClass {
         unsafe {
             {
                 let mut __v: FlyClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -136,7 +136,7 @@ impl Default for FuseClass {
         unsafe {
             {
                 let mut __v: FuseClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -154,7 +154,7 @@ impl Default for ObjectClass {
         unsafe {
             {
                 let mut __v: ObjectClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -172,7 +172,7 @@ impl Default for MissionClass {
         unsafe {
             {
                 let mut __v: MissionClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -191,7 +191,7 @@ impl Default for RadioClass {
         unsafe {
             {
                 let mut __v: RadioClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -207,7 +207,7 @@ impl Default for CargoClass {
         unsafe {
             {
                 let mut __v: CargoClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -223,7 +223,7 @@ impl Default for HouseTypeClass {
         unsafe {
             {
                 let mut __v: HouseTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -243,7 +243,7 @@ impl Default for HouseClass {
         unsafe {
             {
                 let mut __v: HouseClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -264,7 +264,7 @@ impl Default for TechnoClass {
         unsafe {
             {
                 let mut __v: TechnoClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -288,7 +288,7 @@ impl Default for FootClass {
         unsafe {
             {
                 let mut __v: FootClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -313,7 +313,7 @@ impl Default for DriveClass {
         unsafe {
             {
                 let mut __v: DriveClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -338,7 +338,7 @@ impl Default for TurretClass {
         unsafe {
             {
                 let mut __v: TurretClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -363,7 +363,7 @@ impl Default for TarComClass {
         unsafe {
             {
                 let mut __v: TarComClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -389,7 +389,7 @@ impl Default for UnitClass {
         unsafe {
             {
                 let mut __v: UnitClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -414,7 +414,7 @@ impl Default for InfantryClass {
         unsafe {
             {
                 let mut __v: InfantryClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -439,7 +439,7 @@ impl Default for AircraftClass {
         unsafe {
             {
                 let mut __v: AircraftClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -462,7 +462,7 @@ impl Default for BuildingClass {
         unsafe {
             {
                 let mut __v: BuildingClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -482,7 +482,7 @@ impl Default for BulletClass {
         unsafe {
             {
                 let mut __v: BulletClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -503,7 +503,7 @@ impl Default for AnimClass {
         unsafe {
             {
                 let mut __v: AnimClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -522,7 +522,7 @@ impl Default for OverlayClass {
         unsafe {
             {
                 let mut __v: OverlayClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -541,7 +541,7 @@ impl Default for SmudgeClass {
         unsafe {
             {
                 let mut __v: SmudgeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -560,7 +560,7 @@ impl Default for TemplateClass {
         unsafe {
             {
                 let mut __v: TemplateClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -579,7 +579,7 @@ impl Default for TerrainClass {
         unsafe {
             {
                 let mut __v: TerrainClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -596,7 +596,7 @@ impl Default for FactoryClass {
         unsafe {
             {
                 let mut __v: FactoryClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -612,7 +612,7 @@ impl Default for FactoryListClass {
         unsafe {
             {
                 let mut __v: FactoryListClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -631,7 +631,7 @@ impl Default for TeamClass {
         unsafe {
             {
                 let mut __v: TeamClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -648,7 +648,7 @@ impl Default for TechnoTypeClass {
         unsafe {
             {
                 let mut __v: TechnoTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -666,7 +666,7 @@ impl Default for TeamTypeClass {
         unsafe {
             {
                 let mut __v: TeamTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -684,7 +684,7 @@ impl Default for TriggerClass {
         unsafe {
             {
                 let mut __v: TriggerClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -701,7 +701,7 @@ impl Default for TriggerListStub {
         unsafe {
             {
                 let mut __v: TriggerListStub = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -718,7 +718,7 @@ impl Default for AircraftTypeClass {
         unsafe {
             {
                 let mut __v: AircraftTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -735,7 +735,7 @@ impl Default for AnimTypeClass {
         unsafe {
             {
                 let mut __v: AnimTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -752,7 +752,7 @@ impl Default for BuildingTypeClass {
         unsafe {
             {
                 let mut __v: BuildingTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -769,7 +769,7 @@ impl Default for BulletTypeClass {
         unsafe {
             {
                 let mut __v: BulletTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -786,7 +786,7 @@ impl Default for InfantryTypeClass {
         unsafe {
             {
                 let mut __v: InfantryTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -803,7 +803,7 @@ impl Default for OverlayTypeClass {
         unsafe {
             {
                 let mut __v: OverlayTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -820,7 +820,7 @@ impl Default for SmudgeTypeClass {
         unsafe {
             {
                 let mut __v: SmudgeTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -837,7 +837,7 @@ impl Default for TemplateTypeClass {
         unsafe {
             {
                 let mut __v: TemplateTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -854,7 +854,7 @@ impl Default for TerrainTypeClass {
         unsafe {
             {
                 let mut __v: TerrainTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -871,7 +871,7 @@ impl Default for UnitTypeClass {
         unsafe {
             {
                 let mut __v: UnitTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -888,7 +888,7 @@ impl Default for TimerStub {
         unsafe {
             {
                 let mut __v: TimerStub = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -904,7 +904,7 @@ impl Default for ScoreClass {
         unsafe {
             {
                 let mut __v: ScoreClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -921,7 +921,7 @@ impl Default for LayerClass {
         unsafe {
             {
                 let mut __v: LayerClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -939,7 +939,7 @@ unsafe impl<T> Sync for RegObjects_2_SyncCell<T> {}
 unsafe impl<T> Send for RegObjects_2_SyncCell<T> {}
 
 unsafe fn __static_init_RegObjects_2() -> RegObjects_2_SyncCell<[*mut ObjectClass; 128]> {
-    RegObjects_2_SyncCell(unsafe {  [std::ptr::null_mut(); 128] 
+    RegObjects_2_SyncCell(unsafe {  [std::ptr::null_mut(); 128]
     })
 }
 
@@ -972,7 +972,7 @@ unsafe impl<T> Sync for RegTechnos_3_SyncCell<T> {}
 unsafe impl<T> Send for RegTechnos_3_SyncCell<T> {}
 
 unsafe fn __static_init_RegTechnos_3() -> RegTechnos_3_SyncCell<[*mut TechnoClass; 128]> {
-    RegTechnos_3_SyncCell(unsafe {  [std::ptr::null_mut(); 128] 
+    RegTechnos_3_SyncCell(unsafe {  [std::ptr::null_mut(); 128]
     })
 }
 
@@ -1005,7 +1005,7 @@ unsafe impl<T> Sync for RegInfantry_4_SyncCell<T> {}
 unsafe impl<T> Send for RegInfantry_4_SyncCell<T> {}
 
 unsafe fn __static_init_RegInfantry_4() -> RegInfantry_4_SyncCell<[*mut FootClass; 128]> {
-    RegInfantry_4_SyncCell(unsafe {  [std::ptr::null_mut(); 128] 
+    RegInfantry_4_SyncCell(unsafe {  [std::ptr::null_mut(); 128]
     })
 }
 
@@ -1038,7 +1038,7 @@ unsafe impl<T> Sync for RegUnits_5_SyncCell<T> {}
 unsafe impl<T> Send for RegUnits_5_SyncCell<T> {}
 
 unsafe fn __static_init_RegUnits_5() -> RegUnits_5_SyncCell<[*mut FootClass; 128]> {
-    RegUnits_5_SyncCell(unsafe {  [std::ptr::null_mut(); 128] 
+    RegUnits_5_SyncCell(unsafe {  [std::ptr::null_mut(); 128]
     })
 }
 
@@ -1071,7 +1071,7 @@ unsafe impl<T> Sync for RegAircraft_6_SyncCell<T> {}
 unsafe impl<T> Send for RegAircraft_6_SyncCell<T> {}
 
 unsafe fn __static_init_RegAircraft_6() -> RegAircraft_6_SyncCell<[*mut FootClass; 128]> {
-    RegAircraft_6_SyncCell(unsafe {  [std::ptr::null_mut(); 128] 
+    RegAircraft_6_SyncCell(unsafe {  [std::ptr::null_mut(); 128]
     })
 }
 
@@ -1104,7 +1104,7 @@ unsafe impl<T> Sync for RegBuildings_7_SyncCell<T> {}
 unsafe impl<T> Send for RegBuildings_7_SyncCell<T> {}
 
 unsafe fn __static_init_RegBuildings_7() -> RegBuildings_7_SyncCell<[*mut BuildingClass; 128]> {
-    RegBuildings_7_SyncCell(unsafe {  [std::ptr::null_mut(); 128] 
+    RegBuildings_7_SyncCell(unsafe {  [std::ptr::null_mut(); 128]
     })
 }
 
@@ -1137,7 +1137,7 @@ unsafe impl<T> Sync for RegAnims_8_SyncCell<T> {}
 unsafe impl<T> Send for RegAnims_8_SyncCell<T> {}
 
 unsafe fn __static_init_RegAnims_8() -> RegAnims_8_SyncCell<[*mut AnimClass; 128]> {
-    RegAnims_8_SyncCell(unsafe {  [std::ptr::null_mut(); 128] 
+    RegAnims_8_SyncCell(unsafe {  [std::ptr::null_mut(); 128]
     })
 }
 
@@ -1170,7 +1170,7 @@ unsafe impl<T> Sync for RegTeams_9_SyncCell<T> {}
 unsafe impl<T> Send for RegTeams_9_SyncCell<T> {}
 
 unsafe fn __static_init_RegTeams_9() -> RegTeams_9_SyncCell<[*mut TeamClass; 128]> {
-    RegTeams_9_SyncCell(unsafe {  [std::ptr::null_mut(); 128] 
+    RegTeams_9_SyncCell(unsafe {  [std::ptr::null_mut(); 128]
     })
 }
 
@@ -1203,7 +1203,7 @@ unsafe impl<T> Sync for RegTeamTypes_10_SyncCell<T> {}
 unsafe impl<T> Send for RegTeamTypes_10_SyncCell<T> {}
 
 unsafe fn __static_init_RegTeamTypes_10() -> RegTeamTypes_10_SyncCell<[*mut TeamTypeClass; 128]> {
-    RegTeamTypes_10_SyncCell(unsafe {  [std::ptr::null_mut(); 128] 
+    RegTeamTypes_10_SyncCell(unsafe {  [std::ptr::null_mut(); 128]
     })
 }
 
@@ -1236,7 +1236,7 @@ unsafe impl<T> Sync for RegTriggers_11_SyncCell<T> {}
 unsafe impl<T> Send for RegTriggers_11_SyncCell<T> {}
 
 unsafe fn __static_init_RegTriggers_11() -> RegTriggers_11_SyncCell<[*mut TriggerClass; 128]> {
-    RegTriggers_11_SyncCell(unsafe {  [std::ptr::null_mut(); 128] 
+    RegTriggers_11_SyncCell(unsafe {  [std::ptr::null_mut(); 128]
     })
 }
 
@@ -1269,7 +1269,7 @@ unsafe impl<T> Sync for RegTypes_12_SyncCell<T> {}
 unsafe impl<T> Send for RegTypes_12_SyncCell<T> {}
 
 unsafe fn __static_init_RegTypes_12() -> RegTypes_12_SyncCell<[*mut TechnoTypeClass; 128]> {
-    RegTypes_12_SyncCell(unsafe {  [std::ptr::null_mut(); 128] 
+    RegTypes_12_SyncCell(unsafe {  [std::ptr::null_mut(); 128]
     })
 }
 
@@ -1302,7 +1302,7 @@ unsafe impl<T> Sync for RegHouses_13_SyncCell<T> {}
 unsafe impl<T> Send for RegHouses_13_SyncCell<T> {}
 
 unsafe fn __static_init_RegHouses_13() -> RegHouses_13_SyncCell<[*mut HouseClass; 16]> {
-    RegHouses_13_SyncCell(unsafe {  [std::ptr::null_mut(); 16] 
+    RegHouses_13_SyncCell(unsafe {  [std::ptr::null_mut(); 16]
     })
 }
 
@@ -1335,7 +1335,7 @@ unsafe impl<T> Sync for RegKinds_14_SyncCell<T> {}
 unsafe impl<T> Send for RegKinds_14_SyncCell<T> {}
 
 unsafe fn __static_init_RegKinds_14() -> RegKinds_14_SyncCell<[i32; 128]> {
-    RegKinds_14_SyncCell(unsafe {  [0_i32; 128] 
+    RegKinds_14_SyncCell(unsafe {  [0_i32; 128]
     })
 }
 
@@ -1368,7 +1368,7 @@ unsafe impl<T> Sync for CheckPtrCalls_15_SyncCell<T> {}
 unsafe impl<T> Send for CheckPtrCalls_15_SyncCell<T> {}
 
 unsafe fn __static_init_CheckPtrCalls_15() -> CheckPtrCalls_15_SyncCell<i32> {
-    CheckPtrCalls_15_SyncCell(unsafe {  0 
+    CheckPtrCalls_15_SyncCell(unsafe {  0
     })
 }
 
@@ -1401,13 +1401,13 @@ unsafe impl<T> Sync for Factories_0_SyncCell<T> {}
 unsafe impl<T> Send for Factories_0_SyncCell<T> {}
 
 unsafe fn __static_init_Factories_0() -> Factories_0_SyncCell<FactoryListClass> {
-    Factories_0_SyncCell(unsafe { 
+    Factories_0_SyncCell(unsafe {
         {
             let mut __v: FactoryListClass = std::mem::zeroed();
-            
+
             __v
         }
-    
+
     })
 }
 
@@ -1440,13 +1440,13 @@ unsafe impl<T> Sync for HouseTriggers_1_SyncCell<T> {}
 unsafe impl<T> Send for HouseTriggers_1_SyncCell<T> {}
 
 unsafe fn __static_init_HouseTriggers_1() -> HouseTriggers_1_SyncCell<[TriggerListStub; 16]> {
-    HouseTriggers_1_SyncCell(unsafe { 
+    HouseTriggers_1_SyncCell(unsafe {
         std::array::from_fn::<_, 16, _>(|_| {
             let mut __v: TriggerListStub = std::mem::zeroed();
-            
+
             __v
         })
-    
+
     })
 }
 
@@ -1549,7 +1549,7 @@ pub unsafe fn As_Pointer(mut house: i32) -> *mut HouseClass {
 pub unsafe fn Load(this: *mut Self, file: *mut FileClass) -> bool {
         {
             let __p: *mut HouseClass = Box::leak(Box::new(std::mem::zeroed()));
-            
+
             __p
         };
         return (unsafe {
@@ -1597,13 +1597,13 @@ unsafe impl<T> Sync for HouseTypePool_20_SyncCell<T> {}
 unsafe impl<T> Send for HouseTypePool_20_SyncCell<T> {}
 
 unsafe fn __static_init_HouseTypePool_20() -> HouseTypePool_20_SyncCell<[HouseTypeClass; 16]> {
-    HouseTypePool_20_SyncCell(unsafe { 
+    HouseTypePool_20_SyncCell(unsafe {
         std::array::from_fn::<_, 16, _>(|_| {
             let mut __v: HouseTypeClass = std::mem::zeroed();
-            
+
             __v
         })
-    
+
     })
 }
 
@@ -1663,7 +1663,7 @@ pub unsafe fn As_Target(this: *const Self) -> i32 {
 pub unsafe fn Load(this: *mut Self, file: *mut FileClass) -> bool {
         {
             let __p: *mut TeamClass = Box::leak(Box::new(std::mem::zeroed()));
-            
+
             __p
         };
         return (unsafe {
@@ -1754,7 +1754,7 @@ pub unsafe fn As_Target(this: *const Self) -> i32 {
 pub unsafe fn Load(this: *mut Self, file: *mut FileClass) -> bool {
         {
             let __p: *mut TeamTypeClass = Box::leak(Box::new(std::mem::zeroed()));
-            
+
             __p
         };
         return (unsafe {
@@ -1810,7 +1810,7 @@ pub unsafe fn As_Target(this: *const Self) -> i32 {
 pub unsafe fn Load(this: *mut Self, file: *mut FileClass) -> bool {
         {
             let __p: *mut TriggerClass = Box::leak(Box::new(std::mem::zeroed()));
-            
+
             __p
         };
         let mut rc: i32 = ((unsafe {
@@ -1878,13 +1878,13 @@ unsafe impl<T> Sync for AircraftTypeClassPool_21_SyncCell<T> {}
 unsafe impl<T> Send for AircraftTypeClassPool_21_SyncCell<T> {}
 
 unsafe fn __static_init_AircraftTypeClassPool_21() -> AircraftTypeClassPool_21_SyncCell<[AircraftTypeClass; 128]> {
-    AircraftTypeClassPool_21_SyncCell(unsafe { 
+    AircraftTypeClassPool_21_SyncCell(unsafe {
         std::array::from_fn::<_, 128, _>(|_| {
             let mut __v: AircraftTypeClass = std::mem::zeroed();
-            
+
             __v
         })
-    
+
     })
 }
 
@@ -1930,13 +1930,13 @@ unsafe impl<T> Sync for AnimTypeClassPool_22_SyncCell<T> {}
 unsafe impl<T> Send for AnimTypeClassPool_22_SyncCell<T> {}
 
 unsafe fn __static_init_AnimTypeClassPool_22() -> AnimTypeClassPool_22_SyncCell<[AnimTypeClass; 128]> {
-    AnimTypeClassPool_22_SyncCell(unsafe { 
+    AnimTypeClassPool_22_SyncCell(unsafe {
         std::array::from_fn::<_, 128, _>(|_| {
             let mut __v: AnimTypeClass = std::mem::zeroed();
-            
+
             __v
         })
-    
+
     })
 }
 
@@ -1980,13 +1980,13 @@ unsafe impl<T> Sync for BuildingTypeClassPool_23_SyncCell<T> {}
 unsafe impl<T> Send for BuildingTypeClassPool_23_SyncCell<T> {}
 
 unsafe fn __static_init_BuildingTypeClassPool_23() -> BuildingTypeClassPool_23_SyncCell<[BuildingTypeClass; 128]> {
-    BuildingTypeClassPool_23_SyncCell(unsafe { 
+    BuildingTypeClassPool_23_SyncCell(unsafe {
         std::array::from_fn::<_, 128, _>(|_| {
             let mut __v: BuildingTypeClass = std::mem::zeroed();
-            
+
             __v
         })
-    
+
     })
 }
 
@@ -2032,13 +2032,13 @@ unsafe impl<T> Sync for BulletTypeClassPool_24_SyncCell<T> {}
 unsafe impl<T> Send for BulletTypeClassPool_24_SyncCell<T> {}
 
 unsafe fn __static_init_BulletTypeClassPool_24() -> BulletTypeClassPool_24_SyncCell<[BulletTypeClass; 128]> {
-    BulletTypeClassPool_24_SyncCell(unsafe { 
+    BulletTypeClassPool_24_SyncCell(unsafe {
         std::array::from_fn::<_, 128, _>(|_| {
             let mut __v: BulletTypeClass = std::mem::zeroed();
-            
+
             __v
         })
-    
+
     })
 }
 
@@ -2082,13 +2082,13 @@ unsafe impl<T> Sync for InfantryTypeClassPool_25_SyncCell<T> {}
 unsafe impl<T> Send for InfantryTypeClassPool_25_SyncCell<T> {}
 
 unsafe fn __static_init_InfantryTypeClassPool_25() -> InfantryTypeClassPool_25_SyncCell<[InfantryTypeClass; 128]> {
-    InfantryTypeClassPool_25_SyncCell(unsafe { 
+    InfantryTypeClassPool_25_SyncCell(unsafe {
         std::array::from_fn::<_, 128, _>(|_| {
             let mut __v: InfantryTypeClass = std::mem::zeroed();
-            
+
             __v
         })
-    
+
     })
 }
 
@@ -2134,13 +2134,13 @@ unsafe impl<T> Sync for OverlayTypeClassPool_26_SyncCell<T> {}
 unsafe impl<T> Send for OverlayTypeClassPool_26_SyncCell<T> {}
 
 unsafe fn __static_init_OverlayTypeClassPool_26() -> OverlayTypeClassPool_26_SyncCell<[OverlayTypeClass; 128]> {
-    OverlayTypeClassPool_26_SyncCell(unsafe { 
+    OverlayTypeClassPool_26_SyncCell(unsafe {
         std::array::from_fn::<_, 128, _>(|_| {
             let mut __v: OverlayTypeClass = std::mem::zeroed();
-            
+
             __v
         })
-    
+
     })
 }
 
@@ -2184,13 +2184,13 @@ unsafe impl<T> Sync for SmudgeTypeClassPool_27_SyncCell<T> {}
 unsafe impl<T> Send for SmudgeTypeClassPool_27_SyncCell<T> {}
 
 unsafe fn __static_init_SmudgeTypeClassPool_27() -> SmudgeTypeClassPool_27_SyncCell<[SmudgeTypeClass; 128]> {
-    SmudgeTypeClassPool_27_SyncCell(unsafe { 
+    SmudgeTypeClassPool_27_SyncCell(unsafe {
         std::array::from_fn::<_, 128, _>(|_| {
             let mut __v: SmudgeTypeClass = std::mem::zeroed();
-            
+
             __v
         })
-    
+
     })
 }
 
@@ -2234,13 +2234,13 @@ unsafe impl<T> Sync for TemplateTypeClassPool_28_SyncCell<T> {}
 unsafe impl<T> Send for TemplateTypeClassPool_28_SyncCell<T> {}
 
 unsafe fn __static_init_TemplateTypeClassPool_28() -> TemplateTypeClassPool_28_SyncCell<[TemplateTypeClass; 128]> {
-    TemplateTypeClassPool_28_SyncCell(unsafe { 
+    TemplateTypeClassPool_28_SyncCell(unsafe {
         std::array::from_fn::<_, 128, _>(|_| {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
-            
+
             __v
         })
-    
+
     })
 }
 
@@ -2286,13 +2286,13 @@ unsafe impl<T> Sync for TerrainTypeClassPool_29_SyncCell<T> {}
 unsafe impl<T> Send for TerrainTypeClassPool_29_SyncCell<T> {}
 
 unsafe fn __static_init_TerrainTypeClassPool_29() -> TerrainTypeClassPool_29_SyncCell<[TerrainTypeClass; 128]> {
-    TerrainTypeClassPool_29_SyncCell(unsafe { 
+    TerrainTypeClassPool_29_SyncCell(unsafe {
         std::array::from_fn::<_, 128, _>(|_| {
             let mut __v: TerrainTypeClass = std::mem::zeroed();
-            
+
             __v
         })
-    
+
     })
 }
 
@@ -2336,13 +2336,13 @@ unsafe impl<T> Sync for UnitTypeClassPool_30_SyncCell<T> {}
 unsafe impl<T> Send for UnitTypeClassPool_30_SyncCell<T> {}
 
 unsafe fn __static_init_UnitTypeClassPool_30() -> UnitTypeClassPool_30_SyncCell<[UnitTypeClass; 128]> {
-    UnitTypeClassPool_30_SyncCell(unsafe { 
+    UnitTypeClassPool_30_SyncCell(unsafe {
         std::array::from_fn::<_, 128, _>(|_| {
             let mut __v: UnitTypeClass = std::mem::zeroed();
-            
+
             __v
         })
-    
+
     })
 }
 
@@ -2780,7 +2780,7 @@ impl AircraftClass {
 pub unsafe fn Load(this: *mut Self, file: *mut FileClass) -> bool {
         {
             let __p: *mut AircraftClass = Box::leak(Box::new(std::mem::zeroed()));
-            
+
             __p
         };
         return (unsafe {
@@ -2824,7 +2824,7 @@ impl AnimClass {
 pub unsafe fn Load(this: *mut Self, file: *mut FileClass) -> bool {
         {
             let __p: *mut AnimClass = Box::leak(Box::new(std::mem::zeroed()));
-            
+
             __p
         };
         return (unsafe {
@@ -2898,7 +2898,7 @@ impl BuildingClass {
 pub unsafe fn Load(this: *mut Self, file: *mut FileClass) -> bool {
         {
             let __p: *mut BuildingClass = Box::leak(Box::new(std::mem::zeroed()));
-            
+
             __p
         };
         return (unsafe {
@@ -2963,7 +2963,7 @@ impl BulletClass {
 pub unsafe fn Load(this: *mut Self, file: *mut FileClass) -> bool {
         {
             let __p: *mut BulletClass = Box::leak(Box::new(std::mem::zeroed()));
-            
+
             __p
         };
         return (unsafe {
@@ -3023,7 +3023,7 @@ impl InfantryClass {
 pub unsafe fn Load(this: *mut Self, file: *mut FileClass) -> bool {
         {
             let __p: *mut InfantryClass = Box::leak(Box::new(std::mem::zeroed()));
-            
+
             __p
         };
         return (unsafe {
@@ -3065,7 +3065,7 @@ impl OverlayClass {
 pub unsafe fn Load(this: *mut Self, file: *mut FileClass) -> bool {
         {
             let __p: *mut OverlayClass = Box::leak(Box::new(std::mem::zeroed()));
-            
+
             __p
         };
         return (unsafe {
@@ -3107,7 +3107,7 @@ impl SmudgeClass {
 pub unsafe fn Load(this: *mut Self, file: *mut FileClass) -> bool {
         {
             let __p: *mut SmudgeClass = Box::leak(Box::new(std::mem::zeroed()));
-            
+
             __p
         };
         return (unsafe {
@@ -3149,7 +3149,7 @@ impl TemplateClass {
 pub unsafe fn Load(this: *mut Self, file: *mut FileClass) -> bool {
         {
             let __p: *mut TemplateClass = Box::leak(Box::new(std::mem::zeroed()));
-            
+
             __p
         };
         return (unsafe {
@@ -3191,7 +3191,7 @@ impl TerrainClass {
 pub unsafe fn Load(this: *mut Self, file: *mut FileClass) -> bool {
         {
             let __p: *mut TerrainClass = Box::leak(Box::new(std::mem::zeroed()));
-            
+
             __p
         };
         return (unsafe {
@@ -3235,7 +3235,7 @@ impl UnitClass {
 pub unsafe fn Load(this: *mut Self, file: *mut FileClass) -> bool {
         {
             let __p: *mut UnitClass = Box::leak(Box::new(std::mem::zeroed()));
-            
+
             __p
         };
         return (unsafe {
@@ -3279,7 +3279,7 @@ impl FactoryClass {
 pub unsafe fn Load(this: *mut Self, file: *mut FileClass) -> bool {
         {
             let __p: *mut FactoryClass = Box::leak(Box::new(std::mem::zeroed()));
-            
+
             __p
         };
         return (unsafe {
@@ -3332,7 +3332,7 @@ impl ScoreClass {
 pub unsafe fn Load(this: *mut Self, file: *mut FileClass) -> bool {
         {
             let __p: *mut ScoreClass = Box::leak(Box::new(std::mem::zeroed()));
-            
+
             __p
         };
         return (unsafe {

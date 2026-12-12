@@ -1,4 +1,8 @@
 use std::ffi::{c_char, c_void};
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 #[repr(C)]
 #[derive(Copy, Clone, Default)]
 pub struct NoInitClass {}
@@ -408,7 +412,7 @@ impl Default for TFixedIHeapClass {
         unsafe {
             {
                 let mut __v: TFixedIHeapClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -551,6 +555,7 @@ pub struct TechnoTypeClass {
     pub ID: i32,
     pub IniName: [c_char; 24],
     pub FullName: i32,
+
     pub GraphicName: [c_char; 256],
     pub IsCrushable: u32,
     pub IsStealthy: u32,
@@ -586,13 +591,13 @@ pub struct TechnoTypeClass {
     pub SightRange: i32,
     pub Cost: i32,
     pub Level: u32,
-    pub Prerequisite: i64,
+    pub Prerequisite: i32,
     pub Risk: i32,
     pub Reward: i32,
     pub MaxSpeed: MPHType,
     pub Speed: SpeedType,
     pub MaxAmmo: i32,
-    pub Ownable: i64,
+    pub Ownable: i32,
     pub CameoData: usize,
     pub Rotation: i32,
     pub ROT: i32,
@@ -628,13 +633,13 @@ impl TechnoTypeClass {
         (&raw mut (*this).SightRange).write(0_i32);
         (&raw mut (*this).Cost).write(0_i32);
         (&raw mut (*this).Level).write(0_u32);
-        (&raw mut (*this).Prerequisite).write(0_i64);
+        (&raw mut (*this).Prerequisite).write(0_i32);
         (&raw mut (*this).Risk).write(0_i32);
         (&raw mut (*this).Reward).write(0_i32);
         (&raw mut (*this).MaxSpeed).write(0_u8);
         (&raw mut (*this).Speed).write((0 as c_char));
         (&raw mut (*this).MaxAmmo).write(0_i32);
-        (&raw mut (*this).Ownable).write(0_i64);
+        (&raw mut (*this).Ownable).write(0_i32);
         (&raw mut (*this).CameoData).write(0_usize);
         (&raw mut (*this).Rotation).write(0_i32);
         (&raw mut (*this).ROT).write(0_i32);
@@ -715,13 +720,13 @@ impl TechnoTypeClass {
         (&raw mut (*this).SightRange).write(0);
         (&raw mut (*this).Cost).write(0);
         (&raw mut (*this).Level).write((-1_i32 as u32));
-        (&raw mut (*this).Prerequisite).write(0_i64);
+        (&raw mut (*this).Prerequisite).write(0_i32);
         (&raw mut (*this).Risk).write(0);
         (&raw mut (*this).Reward).write(0);
         (&raw mut (*this).MaxSpeed).write(MPHType_MPH_IMMOBILE);
         (&raw mut (*this).Speed).write(speed);
         (&raw mut (*this).MaxAmmo).write(-1_i32);
-        (&raw mut (*this).Ownable).write(0_i64);
+        (&raw mut (*this).Ownable).write(0);
         (&raw mut (*this).CameoData).write(0_usize);
         (&raw mut (*this).Rotation).write(rotation);
         (&raw mut (*this).ROT).write(0);
@@ -746,6 +751,7 @@ pub struct AircraftTypeClass {
     pub ID: i32,
     pub IniName: [c_char; 24],
     pub FullName: i32,
+
     pub GraphicName: [c_char; 256],
     pub IsCrushable: u32,
     pub IsStealthy: u32,
@@ -760,6 +766,7 @@ pub struct AircraftTypeClass {
     pub ImageData: usize,
     pub DimensionData: usize,
     pub RadarIcon: usize,
+
     pub Remap: RemapType,
     pub IsDoubleOwned: u32,
     pub IsInvisible: u32,
@@ -780,13 +787,13 @@ pub struct AircraftTypeClass {
     pub SightRange: i32,
     pub Cost: i32,
     pub Level: u32,
-    pub Prerequisite: i64,
+    pub Prerequisite: i32,
     pub Risk: i32,
     pub Reward: i32,
     pub MaxSpeed: MPHType,
     pub Speed: SpeedType,
     pub MaxAmmo: i32,
-    pub Ownable: i64,
+    pub Ownable: i32,
     pub CameoData: usize,
     pub Rotation: i32,
     pub ROT: i32,
@@ -1073,7 +1080,7 @@ unsafe impl<T> Sync for LRotorData_8_SyncCell<T> {}
 unsafe impl<T> Send for LRotorData_8_SyncCell<T> {}
 
 unsafe fn __static_init_LRotorData_8() -> LRotorData_8_SyncCell<*const c_void> {
-    LRotorData_8_SyncCell(unsafe {  std::ptr::null() 
+    LRotorData_8_SyncCell(unsafe {  std::ptr::null()
     })
 }
 
@@ -1106,7 +1113,7 @@ unsafe impl<T> Sync for RRotorData_9_SyncCell<T> {}
 unsafe impl<T> Send for RRotorData_9_SyncCell<T> {}
 
 unsafe fn __static_init_RRotorData_9() -> RRotorData_9_SyncCell<*const c_void> {
-    RRotorData_9_SyncCell(unsafe {  std::ptr::null() 
+    RRotorData_9_SyncCell(unsafe {  std::ptr::null()
     })
 }
 
@@ -1139,7 +1146,7 @@ unsafe impl<T> Sync for BadgerPlane_10_SyncCell<T> {}
 unsafe impl<T> Send for BadgerPlane_10_SyncCell<T> {}
 
 unsafe fn __static_init_BadgerPlane_10() -> BadgerPlane_10_SyncCell<AircraftTypeClass> {
-    BadgerPlane_10_SyncCell(unsafe { 
+    BadgerPlane_10_SyncCell(unsafe {
         {
             let mut __v: AircraftTypeClass = std::mem::zeroed();
             AircraftTypeClass::construct_2(
@@ -1166,7 +1173,7 @@ unsafe fn __static_init_BadgerPlane_10() -> BadgerPlane_10_SyncCell<AircraftType
             );
             __v
         }
-    
+
     })
 }
 
@@ -1199,7 +1206,7 @@ unsafe impl<T> Sync for U2Plane_11_SyncCell<T> {}
 unsafe impl<T> Send for U2Plane_11_SyncCell<T> {}
 
 unsafe fn __static_init_U2Plane_11() -> U2Plane_11_SyncCell<AircraftTypeClass> {
-    U2Plane_11_SyncCell(unsafe { 
+    U2Plane_11_SyncCell(unsafe {
         {
             let mut __v: AircraftTypeClass = std::mem::zeroed();
             AircraftTypeClass::construct_2(
@@ -1226,7 +1233,7 @@ unsafe fn __static_init_U2Plane_11() -> U2Plane_11_SyncCell<AircraftTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -1259,7 +1266,7 @@ unsafe impl<T> Sync for MigPlane_12_SyncCell<T> {}
 unsafe impl<T> Send for MigPlane_12_SyncCell<T> {}
 
 unsafe fn __static_init_MigPlane_12() -> MigPlane_12_SyncCell<AircraftTypeClass> {
-    MigPlane_12_SyncCell(unsafe { 
+    MigPlane_12_SyncCell(unsafe {
         {
             let mut __v: AircraftTypeClass = std::mem::zeroed();
             AircraftTypeClass::construct_2(
@@ -1286,7 +1293,7 @@ unsafe fn __static_init_MigPlane_12() -> MigPlane_12_SyncCell<AircraftTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -1319,7 +1326,7 @@ unsafe impl<T> Sync for YakPlane_13_SyncCell<T> {}
 unsafe impl<T> Send for YakPlane_13_SyncCell<T> {}
 
 unsafe fn __static_init_YakPlane_13() -> YakPlane_13_SyncCell<AircraftTypeClass> {
-    YakPlane_13_SyncCell(unsafe { 
+    YakPlane_13_SyncCell(unsafe {
         {
             let mut __v: AircraftTypeClass = std::mem::zeroed();
             AircraftTypeClass::construct_2(
@@ -1346,7 +1353,7 @@ unsafe fn __static_init_YakPlane_13() -> YakPlane_13_SyncCell<AircraftTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -1379,7 +1386,7 @@ unsafe impl<T> Sync for TransportHeli_14_SyncCell<T> {}
 unsafe impl<T> Send for TransportHeli_14_SyncCell<T> {}
 
 unsafe fn __static_init_TransportHeli_14() -> TransportHeli_14_SyncCell<AircraftTypeClass> {
-    TransportHeli_14_SyncCell(unsafe { 
+    TransportHeli_14_SyncCell(unsafe {
         {
             let mut __v: AircraftTypeClass = std::mem::zeroed();
             AircraftTypeClass::construct_2(
@@ -1406,7 +1413,7 @@ unsafe fn __static_init_TransportHeli_14() -> TransportHeli_14_SyncCell<Aircraft
             );
             __v
         }
-    
+
     })
 }
 
@@ -1439,7 +1446,7 @@ unsafe impl<T> Sync for AttackHeli_15_SyncCell<T> {}
 unsafe impl<T> Send for AttackHeli_15_SyncCell<T> {}
 
 unsafe fn __static_init_AttackHeli_15() -> AttackHeli_15_SyncCell<AircraftTypeClass> {
-    AttackHeli_15_SyncCell(unsafe { 
+    AttackHeli_15_SyncCell(unsafe {
         {
             let mut __v: AircraftTypeClass = std::mem::zeroed();
             AircraftTypeClass::construct_2(
@@ -1466,7 +1473,7 @@ unsafe fn __static_init_AttackHeli_15() -> AttackHeli_15_SyncCell<AircraftTypeCl
             );
             __v
         }
-    
+
     })
 }
 
@@ -1499,7 +1506,7 @@ unsafe impl<T> Sync for OrcaHeli_16_SyncCell<T> {}
 unsafe impl<T> Send for OrcaHeli_16_SyncCell<T> {}
 
 unsafe fn __static_init_OrcaHeli_16() -> OrcaHeli_16_SyncCell<AircraftTypeClass> {
-    OrcaHeli_16_SyncCell(unsafe { 
+    OrcaHeli_16_SyncCell(unsafe {
         {
             let mut __v: AircraftTypeClass = std::mem::zeroed();
             AircraftTypeClass::construct_2(
@@ -1526,7 +1533,7 @@ unsafe fn __static_init_OrcaHeli_16() -> OrcaHeli_16_SyncCell<AircraftTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -1560,7 +1567,7 @@ unsafe impl<T> Sync for _list_18_SyncCell<T> {}
 unsafe impl<T> Send for _list_18_SyncCell<T> {}
 
 unsafe fn __static_init__list_18() -> _list_18_SyncCell<[i16; 2]> {
-    _list_18_SyncCell(unsafe {  [0_i16, 32767_i16] 
+    _list_18_SyncCell(unsafe {  [0_i16, 32767_i16]
     })
 }
 
@@ -1594,7 +1601,7 @@ unsafe impl<T> Sync for _list_19_SyncCell<T> {}
 unsafe impl<T> Send for _list_19_SyncCell<T> {}
 
 unsafe fn __static_init__list_19() -> _list_19_SyncCell<[i16; 9]> {
-    _list_19_SyncCell(unsafe { 
+    _list_19_SyncCell(unsafe {
     [
         (-((128) - (1)) as i16),
         (-128_i32 as i16),
@@ -1628,6 +1635,10 @@ pub unsafe fn _list_19_get_mut() -> &'static mut [i16; 9] {
     &mut (*(cell as *const _list_19_SyncCell<[i16; 9]> as *mut _list_19_SyncCell<[i16; 9]>)).0
 }
 
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
@@ -1640,13 +1651,13 @@ unsafe impl<T> Sync for AircraftTypes_7_SyncCell<T> {}
 unsafe impl<T> Send for AircraftTypes_7_SyncCell<T> {}
 
 unsafe fn __static_init_AircraftTypes_7() -> AircraftTypes_7_SyncCell<TFixedIHeapClass> {
-    AircraftTypes_7_SyncCell(unsafe { 
+    AircraftTypes_7_SyncCell(unsafe {
         {
             let mut __v: TFixedIHeapClass = std::mem::zeroed();
-            
+
             __v
         }
-    
+
     })
 }
 
@@ -1679,7 +1690,7 @@ unsafe impl<T> Sync for CNC_Aircraft_Type_20_SyncCell<T> {}
 unsafe impl<T> Send for CNC_Aircraft_Type_20_SyncCell<T> {}
 
 unsafe fn __static_init_CNC_Aircraft_Type_20() -> CNC_Aircraft_Type_20_SyncCell<i32> {
-    CNC_Aircraft_Type_20_SyncCell(unsafe {  0_i32 
+    CNC_Aircraft_Type_20_SyncCell(unsafe {  0_i32
     })
 }
 
@@ -1712,7 +1723,7 @@ unsafe impl<T> Sync for CNC_Aircraft_House_21_SyncCell<T> {}
 unsafe impl<T> Send for CNC_Aircraft_House_21_SyncCell<T> {}
 
 unsafe fn __static_init_CNC_Aircraft_House_21() -> CNC_Aircraft_House_21_SyncCell<i32> {
-    CNC_Aircraft_House_21_SyncCell(unsafe {  0_i32 
+    CNC_Aircraft_House_21_SyncCell(unsafe {  0_i32
     })
 }
 

@@ -62,14 +62,14 @@ pub fn close_iff_file(fh: i32) {
     }
 }
 pub fn get_iff_chunk_size(fh: i32, id: i64) -> u64 {
-    unsafe { generated::Get_Iff_Chunk_Size(fh, id) }
+    unsafe { generated::Get_Iff_Chunk_Size(fh, id as i32) as u64 }
 }
 pub fn read_iff_chunk(fh: i32, id: i64, buffer: *mut c_void, maxsize: u64) -> u64 {
-    unsafe { generated::Read_Iff_Chunk(fh, id, buffer, maxsize) }
+    unsafe { generated::Read_Iff_Chunk(fh, id as i32, buffer, maxsize as u32) as u64 }
 }
 pub fn write_iff_chunk(file: i32, id: i64, buffer: *mut c_void, length: i64) {
     unsafe {
-        generated::Write_Iff_Chunk(file, id, buffer, length);
+        generated::Write_Iff_Chunk(file, id as i32, buffer, length as i32);
     }
 }
 pub fn open_file(name: *const c_char, mode: i32) -> i32 {
@@ -81,7 +81,7 @@ pub fn close_file(handle: i32) {
     }
 }
 pub fn seek_file(handle: i32, offset: i64, starting: i32) -> u64 {
-    unsafe { generated::Seek_File(handle, offset, starting) }
+    unsafe { generated::Seek_File(handle, offset as i32, starting) as u64 }
 }
 pub fn recorder_reset() {
     unsafe {

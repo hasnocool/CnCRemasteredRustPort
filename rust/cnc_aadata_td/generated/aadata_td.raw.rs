@@ -6,6 +6,14 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 #[repr(C)]
 #[derive(
     Copy,
@@ -631,7 +639,7 @@ pub struct TechnoTypeClass {
     pub Cost: i32,
     pub Scenario: u8,
     pub Level: u8,
-    pub Pre: i64,
+    pub Pre: i32,
     pub Risk: i32,
     pub Reward: i32,
     pub MaxSpeed: MPHType,
@@ -657,7 +665,7 @@ impl TechnoTypeClass {
         (&raw mut (*this).Cost).write(0_i32);
         (&raw mut (*this).Scenario).write(0_u8);
         (&raw mut (*this).Level).write(0_u8);
-        (&raw mut (*this).Pre).write(0_i64);
+        (&raw mut (*this).Pre).write(0_i32);
         (&raw mut (*this).Risk).write(0_i32);
         (&raw mut (*this).Reward).write(0_i32);
         (&raw mut (*this).MaxSpeed).write(0_u8);
@@ -672,7 +680,7 @@ impl TechnoTypeClass {
         mut name: i32,
         mut ininame: *const libc::c_char,
         mut level: u8,
-        mut pre: i64,
+        mut pre: i32,
         mut is_leader: bool,
         mut is_scanner: bool,
         mut is_nominal: bool,
@@ -717,7 +725,7 @@ impl TechnoTypeClass {
         (&raw mut (*this).Cost).write(0_i32);
         (&raw mut (*this).Scenario).write(0_u8);
         (&raw mut (*this).Level).write(0_u8);
-        (&raw mut (*this).Pre).write(0_i64);
+        (&raw mut (*this).Pre).write(0_i32);
         (&raw mut (*this).Risk).write(0_i32);
         (&raw mut (*this).Reward).write(0_i32);
         (&raw mut (*this).MaxSpeed).write(0_u8);
@@ -816,7 +824,7 @@ impl AircraftTypeClass {
         mut name: i32,
         mut ininame: *const libc::c_char,
         mut level: u8,
-        mut pre: i64,
+        mut pre: i32,
         mut is_leader: bool,
         mut is_twoshooter: bool,
         mut is_transporter: bool,
@@ -882,7 +890,7 @@ pub static mut AttackPlane_17: std::cell::LazyCell<AircraftTypeClass> =
                 96,
                 c"A10".as_ptr(),
                 99_u8,
-                0_i64,
+                0_i32,
                 false,
                 false,
                 false,
@@ -936,7 +944,7 @@ pub static mut TransportHeli_18: std::cell::LazyCell<AircraftTypeClass> =
                 95,
                 c"TRAN".as_ptr(),
                 6_u8,
-                ((1_i64) << (StructType_STRUCT_HELIPAD as i32)),
+                (((1_i64) << (StructType_STRUCT_HELIPAD as i32)) as i32),
                 false,
                 false,
                 true,
@@ -990,7 +998,7 @@ pub static mut AttackHeli_19: std::cell::LazyCell<AircraftTypeClass> =
                 108,
                 c"HELI".as_ptr(),
                 6_u8,
-                ((1_i64) << (StructType_STRUCT_HELIPAD as i32)),
+                (((1_i64) << (StructType_STRUCT_HELIPAD as i32)) as i32),
                 true,
                 true,
                 false,
@@ -1043,7 +1051,7 @@ pub static mut OrcaHeli_20: std::cell::LazyCell<AircraftTypeClass> =
                 109,
                 c"ORCA".as_ptr(),
                 6_u8,
-                ((1_i64) << (StructType_STRUCT_HELIPAD as i32)),
+                (((1_i64) << (StructType_STRUCT_HELIPAD as i32)) as i32),
                 true,
                 true,
                 false,
@@ -1096,7 +1104,7 @@ pub static mut CargoPlane_21: std::cell::LazyCell<AircraftTypeClass> =
                 97,
                 c"C17".as_ptr(),
                 99_u8,
-                0_i64,
+                0_i32,
                 false,
                 false,
                 true,

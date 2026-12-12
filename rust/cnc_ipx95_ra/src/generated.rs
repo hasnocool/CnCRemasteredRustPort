@@ -1,3 +1,7 @@
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub unsafe fn IPX_Initialise_1() -> i32 {
     return 0;
 }
@@ -47,7 +51,7 @@ unsafe impl<T> Sync for WindowsNT_0_SyncCell<T> {}
 unsafe impl<T> Send for WindowsNT_0_SyncCell<T> {}
 
 unsafe fn __static_init_WindowsNT_0() -> WindowsNT_0_SyncCell<bool> {
-    WindowsNT_0_SyncCell(unsafe {  false 
+    WindowsNT_0_SyncCell(unsafe {  false
     })
 }
 

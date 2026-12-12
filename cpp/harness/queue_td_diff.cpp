@@ -219,16 +219,16 @@ static void cmp_files(const char *tag, const char *path) {
 int main(void) {
     // --- Add_CRC pure math ---
     {
-        unsigned long a = 0x80000000UL, b = 0x80000000UL;
+        cnc_ulong a = 0x80000000UL; unsigned long b = 0x80000000UL; // C++ side pinned u32; Rust ABI stays unsigned long
         const unsigned long vals[] = {0UL, 5UL, 0xFFFFFFFFUL, 12345UL, 0x7FFFFFFFUL};
         for (int i = 0; i < 5; i++) {
             Add_CRC(&a, vals[i]);
             cnc_queue_td_add_crc(&b, vals[i]);
             CHECK(a == b, "add_crc sequence");
         }
-        unsigned long c = 0x80000000UL;
+        cnc_ulong c = 0x80000000UL;
         Add_CRC(&c, 0UL);
-        CHECK(c == 0x100000001UL, "add_crc hibit");
+        CHECK(c == 1UL, "add_crc hibit"); // pinned u32: (0x80000000<<1) wraps to 0, plus hibit 1
     }
     // --- EventLength table (skip SPECIAL=19: SpecialClass layout differs) ---
     for (int i = 0; i < EventClass::LAST_EVENT; i++) {

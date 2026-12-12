@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // The closure `scroll.cpp` needs from the object model.
 //
 // `REDALERT/SCROLL.CPP` includes `function.h`, the umbrella that pulls in the
@@ -57,19 +60,19 @@ class SystemTimerClass {
 ** countdown is outside this unit. */
 template<class T> class CDTimerClass {
 	public:
-		CDTimerClass(unsigned long set=0) : DelayTime(set) {};
+		CDTimerClass(cnc_ulong set=0) : DelayTime(set) {};
 		CDTimerClass(NoInitClass const &) : DelayTime(0) {};
 
-		CDTimerClass & operator = (unsigned long set)
+		CDTimerClass & operator = (cnc_ulong set)
 		{
 			DelayTime = set;
 			return(*this);
 		}
 
-		operator unsigned long(void) const {return(DelayTime);};
-		unsigned long Value(void) const {return(DelayTime);};
+		operator cnc_ulong(void) const {return(DelayTime);};
+		cnc_ulong Value(void) const {return(DelayTime);};
 
-		unsigned long DelayTime;
+		cnc_ulong DelayTime;
 };
 
 /* `HELP.H:42-56`'s base, flattened to the two reached members and the

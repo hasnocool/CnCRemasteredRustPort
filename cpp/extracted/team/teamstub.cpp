@@ -1,5 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 #include "team.h"
-long Frame = 0;
+cnc_long Frame = 0;
 bool GameActive = true;
 int ScenarioInit = 0;
 CNCRec CNC_Rec[512];
@@ -75,9 +78,9 @@ extern "C" void CNC_Team_RecReset(void) { CNC_RecN = 0; }
 extern "C" int CNC_Team_RecCount(void) { return CNC_RecN; }
 extern "C" int CNC_Team_RecKind(int i) { return CNC_Rec[i].Kind; }
 extern "C" void *CNC_Team_RecObj(int i) { return CNC_Rec[i].Obj; }
-extern "C" long CNC_Team_RecA(int i) { return CNC_Rec[i].A; }
-extern "C" long CNC_Team_RecB(int i) { return CNC_Rec[i].B; }
-extern "C" void CNC_Team_FrameSet(long v) { Frame = v; }
+extern "C" cnc_long CNC_Team_RecA(int i) { return CNC_Rec[i].A; }
+extern "C" cnc_long CNC_Team_RecB(int i) { return CNC_Rec[i].B; }
+extern "C" void CNC_Team_FrameSet(cnc_long v) { Frame = v; }
 extern "C" void CNC_Team_GameActiveSet(int v) { GameActive = v != 0; }
 extern "C" void CNC_Team_ScenarioInitSet(int v) { ScenarioInit = v; }
 extern "C" void CNC_Team_SessionTypeSet(int v) { Session.Type = (GameType)v; }

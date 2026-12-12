@@ -172,6 +172,10 @@ impl Default for PKey {
         }
     }
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub type anon_18 = u32;
 pub const anon_18_SIGNIFICANT_BITS: anon_18 = 15;
 pub type anon_19 = u32;
@@ -192,7 +196,7 @@ pub const anon_19_THROW_AWAY_BITS: anon_19 = 10;
 )]
 #[cpp_into(i32, to_i32, mut_ptr)]
 pub struct RandomClass {
-    pub Seed: u64,
+    pub Seed: u32,
 }
 impl RandomClass {
     pub unsafe fn to_i32(this: *mut Self) -> i32 {

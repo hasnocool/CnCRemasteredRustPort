@@ -1,3 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // TIBERIANDAWN/BDATA.CPP's declarations: `TYPE.H:232-270`'s
 // `AbstractTypeClass`, `TYPE.H:272-365`'s `ObjectTypeClass`,
 // `TYPE.H:395-620`'s `TechnoTypeClass` and `TYPE.H:587-856`'s
@@ -93,7 +98,7 @@ class TechnoTypeClass : public ObjectTypeClass
 		int Cost;
 		unsigned char Scenario;
 		unsigned char Level;
-		long Pre;
+		cnc_long Pre;
 		int Risk, Reward;
 		MPHType MaxSpeed;
 		int MaxAmmo;
@@ -106,7 +111,7 @@ class TechnoTypeClass : public ObjectTypeClass
 				int name,
 				char const *ininame,
 				unsigned char level,
-				long pre,
+				cnc_long pre,
 				bool is_leader,
 				bool is_scanner,
 				bool is_nominal,
@@ -149,7 +154,7 @@ inline TechnoTypeClass::TechnoTypeClass(
 		int name,
 		char const *ininame,
 		unsigned char level,
-		long pre,
+		cnc_long pre,
 		bool is_leader,
 		bool is_scanner,
 		bool is_nominal,
@@ -240,7 +245,7 @@ class BuildingTypeClass : public TechnoTypeClass {
 		COORDINATE ExitPoint;
 		short const *ExitList;
 		StructType Type;
-		unsigned long CanEnter;
+		cnc_ulong CanEnter;
 		DirType StartFace;
 		unsigned Capacity;
 		int Power;
@@ -260,7 +265,7 @@ class BuildingTypeClass : public TechnoTypeClass {
 						char const *ininame,
 						COORDINATE exitpoint,
 						unsigned char level,
-						long pre,
+						cnc_long pre,
 						bool is_scanner,
 						bool is_regulated,
 						bool is_bibbed,
@@ -294,7 +299,7 @@ class BuildingTypeClass : public TechnoTypeClass {
 						WeaponType primary,
 						WeaponType secondary,
 						ArmorType armor,
-						unsigned long canenter,
+						cnc_ulong canenter,
 						unsigned capacity,
 						int power,
 						int drain,

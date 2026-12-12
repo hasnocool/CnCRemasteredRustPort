@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 /* iomapstub.cpp -- recorder definitions for REDALERT/IOMAP.CPP closure.
 ** Not translated; rust/cnc_iomap/src/lib.rs mirrors every recorder. */
 #include "iomap.h"
@@ -15,7 +18,7 @@ static int InitTheaterCount = 0;
 static int InitTheaterLast = 0;
 static int ResetShapesCount = 0;
 static int AsObjectCount = 0;
-static long AsObjectChecksum = 0;
+static cnc_long AsObjectChecksum = 0;
 static int TypeInitCounts[11];
 static int TypeInitLasts[11];
 
@@ -24,8 +27,8 @@ ObjectClass * As_Object(TARGET target, bool check_active)
 {
 	(void)check_active;
 	AsObjectCount++;
-	AsObjectChecksum = AsObjectChecksum * 31 + (long)target;
-	long idx = (long)target % 64;
+	AsObjectChecksum = AsObjectChecksum * 31 + (cnc_long)target;
+	cnc_long idx = (cnc_long)target % 64;
 	if (idx < 0) idx += 64;
 	return &ObjectTable[idx];
 }
@@ -108,7 +111,7 @@ void stub_iomap_reset(void)
 }
 ObjectClass * stub_iomap_object(int index)
 {
-	long idx = ((long)index) % 64;
+	cnc_long idx = ((cnc_long)index) % 64;
 	if (idx < 0) idx += 64;
 	return &ObjectTable[idx];
 }

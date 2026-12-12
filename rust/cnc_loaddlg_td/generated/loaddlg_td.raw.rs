@@ -6,6 +6,14 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 #[repr(C)]
 #[derive(
     Copy,
@@ -867,7 +875,7 @@ pub struct FileEntryClass {
     pub Scenario: u32,
     pub House: i32,
     pub Num: i32,
-    pub DateTime: u64,
+    pub DateTime: u32,
     pub Valid: bool,
 }
 impl Default for FileEntryClass {
@@ -878,7 +886,7 @@ impl Default for FileEntryClass {
                 Scenario: 0_u32,
                 House: 0_i32,
                 Num: 0_i32,
-                DateTime: 0_u64,
+                DateTime: 0_u32,
                 Valid: false,
             }
         }
@@ -1513,6 +1521,10 @@ impl LoadOptionsClass {
         return (0);
     }
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 impl DefaultConstructibleUnsafe for GraphicBufferClass {
     unsafe fn default_constructor(this: *mut Self) {
         (*this).Width = 0;

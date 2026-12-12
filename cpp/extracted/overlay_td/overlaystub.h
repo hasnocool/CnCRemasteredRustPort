@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // The closure `overlay.cpp` needs from the object model.
 //
 // `TIBERIANDAWN/OVERLAY.CPP` is 152 own live lines: `Read_INI`, `Write_INI`,
@@ -278,7 +281,7 @@ class SpecialClass {
 /* `GLOBALS.CPP`'s reached globals. */
 extern bool GameActive;
 extern int ScenarioInit;
-extern long ShapeBufferSize;
+extern cnc_long ShapeBufferSize;
 extern GameType GameToPlay;
 extern int CrateCount;
 extern SpecialClass Special;
@@ -437,7 +440,7 @@ class CellClass {
 
 		void Redraw_Objects(bool forced=false);
 		void Wall_Update(void);
-		long Tiberium_Adjust(bool pregame=false);
+		cnc_long Tiberium_Adjust(bool pregame=false);
 		void Concrete_Calc(void);
 		void Recalc_Attributes(void);
 
@@ -668,7 +671,7 @@ inline void CellClass::Wall_Update(void)
 }
 
 /* `CELL.CPP:1885-...`'s reached effect: the tiberium overlay-data step. */
-inline long CellClass::Tiberium_Adjust(bool pregame)
+inline cnc_long CellClass::Tiberium_Adjust(bool pregame)
 {
 	(void)pregame;
 	TiberiumAdjustCount++;
@@ -684,7 +687,7 @@ inline long CellClass::Tiberium_Adjust(bool pregame)
 				}
 			}
 			OverlayData = (unsigned char)_adj[count];
-			return ((long)((OverlayData + 1) * 25));
+			return ((cnc_long)((OverlayData + 1) * 25));
 		}
 	}
 	return (0);

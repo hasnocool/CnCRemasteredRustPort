@@ -47,7 +47,7 @@ pub fn load_icon_set(
     iconsetptr: *mut c_void,
     buffsize: i64,
 ) -> *mut c_void {
-    unsafe { generated::Load_Icon_Set(filename, iconsetptr, buffsize) }
+    unsafe { generated::Load_Icon_Set(filename, iconsetptr, buffsize as i32) }
 }
 pub fn free_icon_set(iconset: *const c_void) {
     unsafe {
@@ -55,7 +55,7 @@ pub fn free_icon_set(iconset: *const c_void) {
     }
 }
 pub fn icon_set_size(iconset: *const c_void) -> i64 {
-    unsafe { generated::Get_Icon_Set_Size(iconset) }
+    unsafe { generated::Get_Icon_Set_Size(iconset) as i64 }
 }
 pub fn icon_set_width(iconset: *const c_void) -> i32 {
     unsafe { generated::Get_Icon_Set_Width(iconset) }

@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // Recorder definitions for the `sidebar` closure -- see sidebarstub.h.
 //
 // Translated with the unit (rules pattern): the Rust half runs this same
@@ -61,9 +64,9 @@ static int PowerRefreshCount = 0;
 static int FlagRedrawCount = 0;
 static int FlagRedrawLast = 0;
 static int AddButtonCount = 0;
-static unsigned long AddButtonLast = 0;
+static cnc_ulong AddButtonLast = 0;
 static int RemoveButtonCount = 0;
-static unsigned long RemoveButtonLast = 0;
+static cnc_ulong RemoveButtonLast = 0;
 static int ViewDimsCount = 0;
 static int ViewDimsLastX = 0;
 static int ViewDimsLastY = 0;
@@ -86,7 +89,7 @@ int Stub_Gadget_Zap_Count = 0;
 int Stub_Gadget_Flag_Redraw_Count = 0;
 int Stub_Control_Action_Count = 0;
 int Stub_Shape_Draw_Count = 0;
-unsigned long Stub_Shape_Last_Data = 0;
+cnc_ulong Stub_Shape_Last_Data = 0;
 
 static int OverrideMouseCount = 0;
 static int OverrideMouseLast = -1;
@@ -97,7 +100,7 @@ static int SetCursorCount = 0;
 static int SetCursorLast = 0;
 
 static int DrawCount = 0;
-static unsigned long DrawLastShape = 0;
+static cnc_ulong DrawLastShape = 0;
 static int DrawLastNum = 0;
 static int DrawLastX = 0;
 static int DrawLastY = 0;
@@ -134,7 +137,7 @@ static int StubBuilderPresent = 0;
 static FactoryClass FactoryPool[64];
 static RemapControlType StubScheme = { 7 };
 
-void const * ObjectTypeClass::PipShapes = (void const *)(unsigned long)0x9110000;
+void const * ObjectTypeClass::PipShapes = (void const *)(cnc_ulong)0x9110000;
 
 FactoryListClass Factories;
 EventListClass OutList;
@@ -322,7 +325,7 @@ HouseClass * HouseClass::As_Pointer(HousesType house)
 void * HouseClass::Remap_Table(bool a, int remap)
 {
 	(void)a;
-	return((void *)(unsigned long)(0x10000 + remap));
+	return((void *)(cnc_ulong)(0x10000 + remap));
 }
 
 FactoryClass * HouseClass::Fetch_Factory(RTTIType type)
@@ -401,7 +404,7 @@ void const * MFCD::Retrieve(char const * name)
 	MFCDCount++;
 	for (int i = 0; i < MFCDSlotCount; i++) {
 		if (strcmp(MFCDNames[i], name ? name : "") == 0) {
-			return((void const *)(unsigned long)(0x20000 + i * 16));
+			return((void const *)(cnc_ulong)(0x20000 + i * 16));
 		}
 	}
 	int slot = MFCDSlotCount;
@@ -410,13 +413,13 @@ void const * MFCD::Retrieve(char const * name)
 		MFCDNames[slot][31] = '\0';
 		MFCDSlotCount++;
 	}
-	return((void const *)(unsigned long)(0x20000 + slot * 16));
+	return((void const *)(cnc_ulong)(0x20000 + slot * 16));
 }
 
 static void Record_Draw(void const * shapefile, int shapenum, int x, int y,
 	WindowNumberType window, ShapeFlags_Type flags, void const * remapper, void const * translucent)
 {
-	DrawLastShape = (unsigned long)shapefile;
+	DrawLastShape = (cnc_ulong)shapefile;
 	DrawLastNum = shapenum;
 	DrawLastX = x;
 	DrawLastY = y;
@@ -482,13 +485,13 @@ void PowerClass::Flag_To_Redraw(bool complete)
 
 void PowerClass::Add_A_Button(GadgetClass & gadget)
 {
-	AddButtonLast = (unsigned long)&gadget;
+	AddButtonLast = (cnc_ulong)&gadget;
 	AddButtonCount++;
 }
 
 void PowerClass::Remove_A_Button(GadgetClass & gadget)
 {
-	RemoveButtonLast = (unsigned long)&gadget;
+	RemoveButtonLast = (cnc_ulong)&gadget;
 	RemoveButtonCount++;
 }
 
@@ -660,9 +663,9 @@ int Stub_Power_Refresh_Count(void) { return(PowerRefreshCount); }
 int Stub_Flag_Redraw_Count(void) { return(FlagRedrawCount); }
 int Stub_Flag_Redraw_Last(void) { return(FlagRedrawLast); }
 int Stub_Add_Button_Count(void) { return(AddButtonCount); }
-unsigned long Stub_Add_Button_Last(void) { return(AddButtonLast); }
+cnc_ulong Stub_Add_Button_Last(void) { return(AddButtonLast); }
 int Stub_Remove_Button_Count(void) { return(RemoveButtonCount); }
-unsigned long Stub_Remove_Button_Last(void) { return(RemoveButtonLast); }
+cnc_ulong Stub_Remove_Button_Last(void) { return(RemoveButtonLast); }
 int Stub_View_Dims_Count(void) { return(ViewDimsCount); }
 int Stub_View_Dims_Last_X(void) { return(ViewDimsLastX); }
 int Stub_View_Dims_Last_Y(void) { return(ViewDimsLastY); }
@@ -694,7 +697,7 @@ int Stub_BStart_Count(void) { return(BStartCount); }
 int Stub_BEnd_Count(void) { return(BEndCount); }
 int Stub_Bench_Last(void) { return(BenchLast); }
 int Stub_Draw_Count(void) { return(DrawCount); }
-unsigned long Stub_Draw_Last_Shape(void) { return(DrawLastShape); }
+cnc_ulong Stub_Draw_Last_Shape(void) { return(DrawLastShape); }
 int Stub_Draw_Last_Num(void) { return(DrawLastNum); }
 int Stub_Draw_Last_X(void) { return(DrawLastX); }
 int Stub_Draw_Last_Y(void) { return(DrawLastY); }

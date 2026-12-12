@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // The closure `turret.cpp` (Tiberian Dawn) needs from the object model.
 //
 // `TIBERIANDAWN/TURRET.CPP` includes `function.h` (the umbrella) and
@@ -233,7 +236,7 @@ typedef struct {
 } FireDataType;
 
 /* The stub game clock (`FTIMER.H` reads the global `Frame`). */
-extern long Frame;
+extern cnc_long Frame;
 
 inline COORDINATE XY_Coord(int x, int y)
 {
@@ -410,16 +413,16 @@ inline COORDINATE Coord_Move(COORDINATE start, DirType dir, unsigned short dista
 /* `FTIMER.H:43-83`, verbatim fields and bodies. */
 class TCountDownTimerClass {
 	public:
-		TCountDownTimerClass(long set=0) {
+		TCountDownTimerClass(cnc_long set=0) {
 			Set(set);
 		};
 		~TCountDownTimerClass(void) {}
-		TCountDownTimerClass & operator=(long set) {
+		TCountDownTimerClass & operator=(cnc_long set) {
 			Set(set);
 			return (*this);
 		};
-		operator long(void) const {return Time();};
-		void Set(long set) {
+		operator cnc_long(void) const {return Time();};
+		void Set(cnc_long set) {
 			Started = Frame;
 			DelayTime = set;
 		};
@@ -427,23 +430,23 @@ class TCountDownTimerClass {
 			Started   = -1;
 			DelayTime = 0;
 		};
-		long Get_Start(void) const {
+		cnc_long Get_Start(void) const {
 			return(Started);
 		};
-		long Get_Delay(void) const {
+		cnc_long Get_Delay(void) const {
 			return(DelayTime);
 		};
 		bool Active(void) const {
 			return(Started != -1);
 		};
 		int Expired(void) const {return (Time() == 0);};
-		long Time(void) const {
-			long remain = DelayTime - (Frame-Started);
+		cnc_long Time(void) const {
+			cnc_long remain = DelayTime - (Frame-Started);
 			if (remain < 0) remain = 0;
 			return(remain);
 		};
-		long Started;
-		long DelayTime;
+		cnc_long Started;
+		cnc_long DelayTime;
 };
 
 /* `FACING.H:44-73` + `FACING.CPP` bodies. Fields are public here so the

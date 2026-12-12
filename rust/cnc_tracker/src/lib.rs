@@ -187,7 +187,7 @@ unsafe fn reset_record() {
     (&raw mut RECORD).write(generated::TrackerRecord::default());
 }
 
-unsafe fn record_call(kind: i32, index: i32, target: i64, all: i32) {
+unsafe fn record_call(kind: i32, index: i32, target: i32, all: i32) {
     let record = &raw mut RECORD;
     if (*record).Calls < RECORD_CALLS as i32 {
         let slot = (*record).Calls as usize;
@@ -232,22 +232,22 @@ unsafe fn triggers_free(pointer: *mut generated::TriggerClass) {
     }
 }
 
-fn target_kind(target: i64) -> i32 {
-    (((target as u64) >> TARGET_MANTISSA) & 0xFF) as i32
+fn target_kind(target: i32) -> i32 {
+    (((target as u32) >> TARGET_MANTISSA) & 0xFF) as i32
 }
 
-fn target_value(target: i64) -> i32 {
-    ((target as u64) & ((1u64 << TARGET_MANTISSA) - 1)) as i32
+fn target_value(target: i32) -> i32 {
+    ((target as u32) & ((1u32 << TARGET_MANTISSA) - 1)) as i32
 }
 
 /// `Target_Legal` (`TARGET.CPP:469-480`): `TARGET_NONE` is illegal; the model
 /// has no dead objects, so every other target is legal.
-pub(crate) fn target_legal(target: i64) -> bool {
+pub(crate) fn target_legal(target: i32) -> bool {
     target != 0
 }
 
 /// The `RTTI` test in `TargetClass::As_TriggerType` (`TARGET.H:123`).
-pub(crate) unsafe fn as_trigger_type(target: i64) -> *mut generated::TriggerTypeClass {
+pub(crate) unsafe fn as_trigger_type(target: i32) -> *mut generated::TriggerTypeClass {
     if target_kind(target) != RTTI_TRIGGERTYPE {
         return core::ptr::null_mut();
     }
@@ -281,21 +281,21 @@ impl generated::TrackerCollection {
 
 impl generated::TrackerObject {
     #[allow(non_snake_case)]
-    pub unsafe fn Detach(this: *mut Self, target: i64, all: bool) {
+    pub unsafe fn Detach(this: *mut Self, target: i32, all: bool) {
         record_call((*this).Kind, (*this).Index, target, all as i32);
     }
 }
 
 impl generated::TrackerMapClass {
     #[allow(non_snake_case)]
-    pub unsafe fn Detach(this: *mut Self, target: i64, all: bool) {
+    pub unsafe fn Detach(this: *mut Self, target: i32, all: bool) {
         record_call((*this).Kind, -1, target, all as i32);
     }
 }
 
 impl generated::TrackerVortexClass {
     #[allow(non_snake_case)]
-    pub unsafe fn Detach(this: *mut Self, target: i64) {
+    pub unsafe fn Detach(this: *mut Self, target: i32) {
         // The shipped one-argument call; `-1` in `All` keeps its arity visible
         // in the record, exactly as the C++ recorder spells it.
         record_call((*this).Kind, -1, target, -1);
@@ -334,31 +334,31 @@ impl generated::TriggerTypeCollection {
 
 impl generated::TriggerClass {
     #[allow(non_snake_case)]
-    pub unsafe fn As_Target(this: *const Self) -> i64 {
+    pub unsafe fn As_Target(this: *const Self) -> i32 {
         generated::Build_Target_0(RTTI_TRIGGER, (*this).ID)
     }
 
     #[allow(non_snake_case)]
-    pub unsafe fn Detach(this: *mut Self, target: i64, all: bool) {
+    pub unsafe fn Detach(this: *mut Self, target: i32, all: bool) {
         record_call(KIND_TRIGGERS, (*this).ID, target, all as i32);
     }
 }
 
 impl generated::TriggerTypeClass {
     #[allow(non_snake_case)]
-    pub unsafe fn As_Target(this: *const Self) -> i64 {
+    pub unsafe fn As_Target(this: *const Self) -> i32 {
         generated::Build_Target_0(RTTI_TRIGGERTYPE, (*this).ID)
     }
 
     #[allow(non_snake_case)]
-    pub unsafe fn Detach(this: *mut Self, target: i64, all: bool) {
+    pub unsafe fn Detach(this: *mut Self, target: i32, all: bool) {
         record_call(KIND_TRIGGERTYPES, (*this).ID, target, all as i32);
     }
 }
 
 /// `Build_Target` (`DEFINES.H:605-613`) as the translation spells it, for the
 /// tests and the harness's scenario construction.
-pub fn build_target(kind: i32, value: i32) -> i64 {
+pub fn build_target(kind: i32, value: i32) -> i32 {
     unsafe { generated::Build_Target_0(kind, value) }
 }
 
@@ -421,7 +421,7 @@ unsafe fn ensure_world() {
 /// The unit's one entry point.
 /// # Safety
 /// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
-pub unsafe fn detach_this_from_all(target: i64, all: bool) {
+pub unsafe fn detach_this_from_all(target: i32, all: bool) {
     ensure_world();
     generated::Detach_This_From_All_16(target, all);
 }
@@ -467,7 +467,7 @@ pub extern "C" fn cnc_tracker_setup(scenario: i32) {
 /// # Safety
 /// `target` is the shipped `TARGET` value; `all` is 0/1 for the boolean.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_tracker_detach(target: i64, all: i32) {
+pub unsafe extern "C" fn cnc_tracker_detach(target: i32, all: i32) {
     detach_this_from_all(target, all != 0)
 }
 

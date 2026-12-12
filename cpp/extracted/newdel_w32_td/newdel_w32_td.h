@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // Closure TIBERIANDAWN/WIN32LIB/NEWDEL.CPP needs, narrowed to the reached
 // slice with shipped spellings (WWMEM.H Alloc/Free/MemoryFlagType). Alloc/Free
 // are recorders in newdelstub.cpp (malloc/free based, so the C++ side global
@@ -23,13 +26,13 @@ typedef enum {
 	MEM_LOCK = 0x0010
 } MemoryFlagType;
 
-void *Alloc(unsigned long bytes_to_alloc, MemoryFlagType flags);
+void *Alloc(cnc_ulong bytes_to_alloc, MemoryFlagType flags);
 void Free(void const *pointer);
 
 void CNC_NEWDEL_W32_TD_Reset(void);
 int CNC_NEWDEL_W32_TD_AllocCount(void);
 int CNC_NEWDEL_W32_TD_FreeCount(void);
-unsigned long CNC_NEWDEL_W32_TD_LastAllocSize(void);
+cnc_ulong CNC_NEWDEL_W32_TD_LastAllocSize(void);
 int CNC_NEWDEL_W32_TD_LastAllocFlags(void);
 void *CNC_NEWDEL_W32_TD_LastAllocPtr(void);
 void *CNC_NEWDEL_W32_TD_LastFreePtr(void);

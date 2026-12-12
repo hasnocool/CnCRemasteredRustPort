@@ -13,7 +13,8 @@ post-pass asserts:
 * ``TheaterShapeBufferLength`` = ``1000*1024`` (= 1024000), not Red Alert's
   ``4000000``;
 * ``TheaterSlotsUsed`` starts at ``1000`` and ``KeyFrameSlots`` is 1500 wide;
-* ``SUBFRAMEOFFS`` is 7, so ``Build_Frame``'s offset array is ``[u64; 7]``;
+* ``SUBFRAMEOFFS`` is 7, so ``Build_Frame``'s offset array is ``[u32; 7]``
+  (pinned ``cnc_ulong``; pre-pin LP64 ``unsigned long`` gave ``[u64; 7]``);
 * ``UNCOMPRESS_MAGIC_NUMBER`` is ``56789``;
 * the ``KeyFrameType`` flag bits;
 * ``Check_Use_Compressed_Shapes`` still asks ``GlobalMemoryStatus`` (the Red
@@ -100,13 +101,14 @@ pub unsafe extern "C" fn Alloc_30(_size: u32, _flags: i32) -> *mut c_void {
 #[no_mangle]
 pub unsafe extern "C" fn CCDebugString_33(_string: *mut c_char) {}
 
+// Pinned: size/length args are cnc_ulong (u32); pre-pin LP64 gave u64.
 #[no_mangle]
 pub unsafe extern "C" fn Mem_Copy_34(_source: *const c_void, _dest: *mut c_void,
-                                     _bytes: u64) {}
+                                     _bytes: u32) {}
 
 #[no_mangle]
 pub unsafe extern "C" fn LCW_Uncompress_35(_source: *mut c_void, _dest: *mut c_void,
-                                           _length: u64) -> u64 { 0 }
+                                           _length: u32) -> u32 { 0 }
 
 #[no_mangle]
 pub unsafe extern "C" fn Apply_XOR_Delta_36(_source: *mut c_char,
@@ -154,8 +156,10 @@ def main() -> int:
             "THEATER_SLOT_START=1000")
 
     # SUBFRAMEOFFS = 7, the offset array in Build_Frame.
-    require(text, "let mut offset: [u64; 7] = [0_u64; 7];",
-            "Build_Frame's offset array is not [u64; 7] (SUBFRAMEOFFS=7)")
+    # Pinned: `unsigned long offset[7]` -> cnc_ulong, so `[u32; 7]`
+    # (pre-pin LP64: `[u64; 7]`).
+    require(text, "let mut offset: [u32; 7] = [0_u32; 7];",
+            "Build_Frame's offset array is not [u32; 7] (SUBFRAMEOFFS=7)")
 
     # UNCOMPRESS_MAGIC_NUMBER = 56789, and the write-back is the same value.
     require(text, "!= (56789)",

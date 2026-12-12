@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // The scripted environment for `mapsel_td.cpp`: real pixel buffers, a
 // recorder event log, and the scripted keyboard/mouse/timer/RNG devices
 // both sides share. See `mapsel_tdstub.h` for the closure rationale.
@@ -556,7 +559,7 @@ static int CNC_AnimFramesFor(char const * name)
 	return 40;
 }
 
-void * Open_Animation(char const * name, char * buffer, long size, WSAOpenType flags, unsigned char * pal)
+void * Open_Animation(char const * name, char * buffer, cnc_long size, WSAOpenType flags, unsigned char * pal)
 {
 	int index;
 	(void)buffer;

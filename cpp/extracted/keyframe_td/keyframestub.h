@@ -1,3 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 #ifndef KEYFRAMESTUB_H
 #define KEYFRAMESTUB_H
 
@@ -22,11 +27,11 @@ typedef unsigned short USHORT;
 typedef short SHORT;
 typedef char CHAR;
 typedef unsigned char UCHAR;
-typedef long LONG;
-typedef unsigned long ULONG;
+typedef cnc_long LONG;
+typedef cnc_ulong ULONG;
 typedef void *LPVOID;
 typedef const void *LPCVOID;
-typedef unsigned long DWORD;
+typedef cnc_ulong DWORD;
 typedef size_t SIZE_T;
 
 #define TRUE 1
@@ -46,14 +51,14 @@ typedef enum {
 } KeyFrameType;
 
 /* `MEMFLAG.H`'s inline, verbatim. */
-inline void *Add_Long_To_Pointer(void const *ptr, long size)
+inline void *Add_Long_To_Pointer(void const *ptr, cnc_long size)
 {
     return ((void *) ( (char const *) ptr + size));
 }
 
 /* `MEMFLAG.H`'s `Mem_Copy` prototype and `IFF.H`'s `LCW_Uncompress`. */
-void Mem_Copy(void const *source, void *dest, unsigned long bytes_to_copy);
-extern unsigned long LCW_Uncompress(void *source, void *dest, unsigned long length);
+void Mem_Copy(void const *source, void *dest, cnc_ulong bytes_to_copy);
+extern cnc_ulong LCW_Uncompress(void *source, void *dest, cnc_ulong length);
 
 /* `WSA.H`'s delta applier, reached through `Apply_Delta`. */
 unsigned int Apply_XOR_Delta(char *source_ptr, char *delta_ptr);
@@ -83,6 +88,6 @@ void Memory_Error_Handler(void);
 
 /* `EXTERNS.H`'s debug sink and the global frame counter. */
 void CCDebugString(char *string);
-extern long Frame;
+extern cnc_long Frame;
 
 #endif

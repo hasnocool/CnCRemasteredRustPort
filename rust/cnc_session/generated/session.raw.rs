@@ -6,6 +6,18 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub type GameEnum = u32;
 pub const GameEnum_GAME_NORMAL: GameEnum = 0;
 pub const GameEnum_GAME_MODEM: GameEnum = 1;
@@ -116,8 +128,8 @@ pub unsafe fn _strlwr_2(mut s: *mut libc::c_char) -> *mut libc::c_char {
     TriviallyCopyableUnsafe,
 )]
 pub struct WIN32_FIND_DATA {
-    pub dwFileAttributes: u64,
-    pub dwReserved: u64,
+    pub dwFileAttributes: u32,
+    pub dwReserved: u32,
     pub cFileName: [libc::c_char; 260],
     pub cAlternateFileName: [libc::c_char; 260],
 }
@@ -125,8 +137,8 @@ impl Default for WIN32_FIND_DATA {
     fn default() -> Self {
         unsafe {
             WIN32_FIND_DATA {
-                dwFileAttributes: 0_u64,
-                dwReserved: 0_u64,
+                dwFileAttributes: 0_u32,
+                dwReserved: 0_u32,
                 cFileName: [(0 as libc::c_char); 260],
                 cAlternateFileName: [(0 as libc::c_char); 260],
             }
@@ -319,7 +331,7 @@ pub struct NodeNameType {
     pub Color: i32,
     pub ID: i32,
     pub ProcessTime: i32,
-    pub LastTime: u64,
+    pub LastTime: u32,
     pub IsOpen: u8,
 }
 #[repr(C)]
@@ -435,18 +447,18 @@ impl Default for CellClass {
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
 pub struct AircraftClass {
-    pub Coord: i64,
-    pub TargetVal: i64,
+    pub Coord: i32,
+    pub TargetVal: i32,
 }
 impl AircraftClass {
-    pub unsafe fn As_Target(this: *const Self) -> i64 {
-        return ((*this).TargetVal as i64);
+    pub unsafe fn As_Target(this: *const Self) -> i32 {
+        return ((*this).TargetVal as i32);
     }
 }
 impl DefaultConstructibleUnsafe for AircraftClass {
     unsafe fn default_constructor(this: *mut Self) {
-        (&raw mut (*this).Coord).write(0_i64);
-        (&raw mut (*this).TargetVal).write(0_i64);
+        (&raw mut (*this).Coord).write(0);
+        (&raw mut (*this).TargetVal).write(0);
     }
 }
 impl Default for AircraftClass {
@@ -463,18 +475,18 @@ impl Default for AircraftClass {
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
 pub struct AnimClass {
-    pub Coord: i64,
-    pub TargetVal: i64,
+    pub Coord: i32,
+    pub TargetVal: i32,
 }
 impl AnimClass {
-    pub unsafe fn As_Target(this: *const Self) -> i64 {
-        return ((*this).TargetVal as i64);
+    pub unsafe fn As_Target(this: *const Self) -> i32 {
+        return ((*this).TargetVal as i32);
     }
 }
 impl DefaultConstructibleUnsafe for AnimClass {
     unsafe fn default_constructor(this: *mut Self) {
-        (&raw mut (*this).Coord).write(0_i64);
-        (&raw mut (*this).TargetVal).write(0_i64);
+        (&raw mut (*this).Coord).write(0);
+        (&raw mut (*this).TargetVal).write(0);
     }
 }
 impl Default for AnimClass {
@@ -491,18 +503,18 @@ impl Default for AnimClass {
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
 pub struct BuildingClass {
-    pub Coord: i64,
-    pub TargetVal: i64,
+    pub Coord: i32,
+    pub TargetVal: i32,
 }
 impl BuildingClass {
-    pub unsafe fn As_Target(this: *const Self) -> i64 {
-        return ((*this).TargetVal as i64);
+    pub unsafe fn As_Target(this: *const Self) -> i32 {
+        return ((*this).TargetVal as i32);
     }
 }
 impl DefaultConstructibleUnsafe for BuildingClass {
     unsafe fn default_constructor(this: *mut Self) {
-        (&raw mut (*this).Coord).write(0_i64);
-        (&raw mut (*this).TargetVal).write(0_i64);
+        (&raw mut (*this).Coord).write(0);
+        (&raw mut (*this).TargetVal).write(0);
     }
 }
 impl Default for BuildingClass {
@@ -519,18 +531,18 @@ impl Default for BuildingClass {
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
 pub struct BulletClass {
-    pub Coord: i64,
-    pub TargetVal: i64,
+    pub Coord: i32,
+    pub TargetVal: i32,
 }
 impl BulletClass {
-    pub unsafe fn As_Target(this: *const Self) -> i64 {
-        return ((*this).TargetVal as i64);
+    pub unsafe fn As_Target(this: *const Self) -> i32 {
+        return ((*this).TargetVal as i32);
     }
 }
 impl DefaultConstructibleUnsafe for BulletClass {
     unsafe fn default_constructor(this: *mut Self) {
-        (&raw mut (*this).Coord).write(0_i64);
-        (&raw mut (*this).TargetVal).write(0_i64);
+        (&raw mut (*this).Coord).write(0);
+        (&raw mut (*this).TargetVal).write(0);
     }
 }
 impl Default for BulletClass {
@@ -547,18 +559,18 @@ impl Default for BulletClass {
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
 pub struct InfantryClass {
-    pub Coord: i64,
-    pub TargetVal: i64,
+    pub Coord: i32,
+    pub TargetVal: i32,
 }
 impl InfantryClass {
-    pub unsafe fn As_Target(this: *const Self) -> i64 {
-        return ((*this).TargetVal as i64);
+    pub unsafe fn As_Target(this: *const Self) -> i32 {
+        return ((*this).TargetVal as i32);
     }
 }
 impl DefaultConstructibleUnsafe for InfantryClass {
     unsafe fn default_constructor(this: *mut Self) {
-        (&raw mut (*this).Coord).write(0_i64);
-        (&raw mut (*this).TargetVal).write(0_i64);
+        (&raw mut (*this).Coord).write(0);
+        (&raw mut (*this).TargetVal).write(0);
     }
 }
 impl Default for InfantryClass {
@@ -575,18 +587,18 @@ impl Default for InfantryClass {
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
 pub struct UnitClass {
-    pub Coord: i64,
-    pub TargetVal: i64,
+    pub Coord: i32,
+    pub TargetVal: i32,
 }
 impl UnitClass {
-    pub unsafe fn As_Target(this: *const Self) -> i64 {
-        return ((*this).TargetVal as i64);
+    pub unsafe fn As_Target(this: *const Self) -> i32 {
+        return ((*this).TargetVal as i32);
     }
 }
 impl DefaultConstructibleUnsafe for UnitClass {
     unsafe fn default_constructor(this: *mut Self) {
-        (&raw mut (*this).Coord).write(0_i64);
-        (&raw mut (*this).TargetVal).write(0_i64);
+        (&raw mut (*this).Coord).write(0);
+        (&raw mut (*this).TargetVal).write(0);
     }
 }
 impl Default for UnitClass {
@@ -987,7 +999,7 @@ pub struct SessionClass {
     pub Type: GameEnum,
     pub CommProtocol: CommProtocolEnum,
     pub Options: GameOptionsType,
-    pub UniqueID: u64,
+    pub UniqueID: u32,
     pub Handle: [libc::c_char; 12],
     pub PrefColor: PlayerColorType,
     pub ColorIdx: PlayerColorType,
@@ -996,8 +1008,8 @@ pub struct SessionClass {
     pub Solo: i32,
     pub MaxPlayers: i32,
     pub NumPlayers: i32,
-    pub MaxAhead: u64,
-    pub FrameSendRate: u64,
+    pub MaxAhead: u32,
+    pub FrameSendRate: u32,
     pub DesiredFrameRate: i32,
     pub ProcessTimer: i32,
     pub ProcessTicks: i32,
@@ -1046,14 +1058,14 @@ pub struct SessionClass {
     pub ModemType: ModemGameType,
     pub PhoneBook: DynamicVectorClass_PhoneEntryClass_ptr_,
     pub InitStrings: DynamicVectorClass_char_ptr_,
-    pub TrapFrame: i64,
+    pub TrapFrame: i32,
     pub TrapObjType: i32,
     pub TrapObject: TrapObjectType,
-    pub TrapCoord: i64,
-    pub TrapTarget: i64,
+    pub TrapCoord: i32,
+    pub TrapTarget: i32,
     pub TrapCell: *mut CellClass,
     pub TrapCheckHeap: i32,
-    pub TrapPrintCRC: i64,
+    pub TrapPrintCRC: i32,
 }
 #[repr(C)]
 #[derive(
@@ -1910,7 +1922,7 @@ pub unsafe fn fill_find_block_46(mut block: *mut WIN32_FIND_DATA, mut e: *const 
         }
         __tmp_11
     };
-    (*block).dwFileAttributes = 0_u64;
+    (*block).dwFileAttributes = 0_u32;
     (unsafe {
         let _dst: *mut libc::c_char = (*block).cFileName.as_mut_ptr();
         let _size: i32 = (::std::mem::size_of::<[libc::c_char; 260]>() as i32);
@@ -1964,13 +1976,13 @@ pub unsafe fn FindFirstFile_47(
                                 .cast_const(),
                         )
                     });
-                    return (1_i64 as *mut ::libc::c_void);
+                    return ((1 as i32) as *mut ::libc::c_void);
                 }
             }
             i.postfix_inc();
         }
     }
-    return ((-1_i32 as i64) as *mut ::libc::c_void);
+    return ((-1_i32 as i32) as *mut ::libc::c_void);
 }
 pub unsafe fn FindNextFile_48(
     mut handle: *mut ::libc::c_void,
@@ -2395,49 +2407,49 @@ pub unsafe fn CNC_SESSION_TrapObject_Set_61(
             __v if __v == 0 => {
                 (*std::cell::LazyCell::force_mut(&mut *&raw mut AircraftTable_24))
                     [(idx) as usize]
-                    .Coord = coord;
+                    .Coord = (coord as i32);
                 (*std::cell::LazyCell::force_mut(&mut *&raw mut AircraftTable_24))
                     [(idx) as usize]
-                    .TargetVal = target;
+                    .TargetVal = (target as i32);
                 break 'switch;
             }
             __v if __v == 1 => {
                 (*std::cell::LazyCell::force_mut(&mut *&raw mut AnimTable_25))[(idx) as usize]
-                    .Coord = coord;
+                    .Coord = (coord as i32);
                 (*std::cell::LazyCell::force_mut(&mut *&raw mut AnimTable_25))[(idx) as usize]
-                    .TargetVal = target;
+                    .TargetVal = (target as i32);
                 break 'switch;
             }
             __v if __v == 2 => {
                 (*std::cell::LazyCell::force_mut(&mut *&raw mut BuildingTable_26))
                     [(idx) as usize]
-                    .Coord = coord;
+                    .Coord = (coord as i32);
                 (*std::cell::LazyCell::force_mut(&mut *&raw mut BuildingTable_26))
                     [(idx) as usize]
-                    .TargetVal = target;
+                    .TargetVal = (target as i32);
                 break 'switch;
             }
             __v if __v == 3 => {
                 (*std::cell::LazyCell::force_mut(&mut *&raw mut BulletTable_27))[(idx) as usize]
-                    .Coord = coord;
+                    .Coord = (coord as i32);
                 (*std::cell::LazyCell::force_mut(&mut *&raw mut BulletTable_27))[(idx) as usize]
-                    .TargetVal = target;
+                    .TargetVal = (target as i32);
                 break 'switch;
             }
             __v if __v == 4 => {
                 (*std::cell::LazyCell::force_mut(&mut *&raw mut InfantryTable_28))
                     [(idx) as usize]
-                    .Coord = coord;
+                    .Coord = (coord as i32);
                 (*std::cell::LazyCell::force_mut(&mut *&raw mut InfantryTable_28))
                     [(idx) as usize]
-                    .TargetVal = target;
+                    .TargetVal = (target as i32);
                 break 'switch;
             }
             __v if __v == 5 => {
                 (*std::cell::LazyCell::force_mut(&mut *&raw mut UnitTable_29))[(idx) as usize]
-                    .Coord = coord;
+                    .Coord = (coord as i32);
                 (*std::cell::LazyCell::force_mut(&mut *&raw mut UnitTable_29))[(idx) as usize]
-                    .TargetVal = target;
+                    .TargetVal = (target as i32);
                 break 'switch;
             }
             _ => {
@@ -2479,6 +2491,18 @@ pub unsafe fn CNC_SESSION_TrapCount_Set_62(mut tracker: i32, mut count: i32) {
         }
     };
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 impl DynamicVectorClass_MultiMission_ptr_ {
     pub unsafe fn Add(this: *mut Self, object: *const *mut MultiMission) -> i32 {
         if (((*this).ActiveCount) >= (64)) {
@@ -2639,7 +2663,7 @@ impl DefaultConstructibleUnsafe for SessionClass {
         (&raw mut (*this).Type).write(0_u32);
         (&raw mut (*this).CommProtocol).write(0_u32);
         (&raw mut (*this).Options).write(<GameOptionsType>::default());
-        (&raw mut (*this).UniqueID).write(0_u64);
+        (&raw mut (*this).UniqueID).write(0_u32);
         (&raw mut (*this).Handle).write([(0 as libc::c_char); 12]);
         (&raw mut (*this).PrefColor).write((0 as libc::c_char));
         (&raw mut (*this).ColorIdx).write((0 as libc::c_char));
@@ -2648,8 +2672,8 @@ impl DefaultConstructibleUnsafe for SessionClass {
         (&raw mut (*this).Solo).write(0_i32);
         (&raw mut (*this).MaxPlayers).write(0_i32);
         (&raw mut (*this).NumPlayers).write(0_i32);
-        (&raw mut (*this).MaxAhead).write(0_u64);
-        (&raw mut (*this).FrameSendRate).write(0_u64);
+        (&raw mut (*this).MaxAhead).write(0_u32);
+        (&raw mut (*this).FrameSendRate).write(0_u32);
         (&raw mut (*this).DesiredFrameRate).write(0_i32);
         (&raw mut (*this).ProcessTimer).write(0_i32);
         (&raw mut (*this).ProcessTicks).write(0_i32);
@@ -2698,14 +2722,14 @@ impl DefaultConstructibleUnsafe for SessionClass {
         (&raw mut (*this).ModemType).write(0_u32);
         DefaultConstructibleUnsafe::default_constructor(&raw mut (*this).PhoneBook);
         DefaultConstructibleUnsafe::default_constructor(&raw mut (*this).InitStrings);
-        (&raw mut (*this).TrapFrame).write(0_i64);
+        (&raw mut (*this).TrapFrame).write(0_i32);
         (&raw mut (*this).TrapObjType).write(0_i32);
         (&raw mut (*this).TrapObject).write(<TrapObjectType>::default());
-        (&raw mut (*this).TrapCoord).write(0_i64);
-        (&raw mut (*this).TrapTarget).write(0_i64);
+        (&raw mut (*this).TrapCoord).write(0_i32);
+        (&raw mut (*this).TrapTarget).write(0_i32);
         (&raw mut (*this).TrapCell).write(std::ptr::null_mut());
         (&raw mut (*this).TrapCheckHeap).write(0_i32);
-        (&raw mut (*this).TrapPrintCRC).write(0_i64);
+        (&raw mut (*this).TrapPrintCRC).write(0_i32);
         (*this).Type = GameEnum_GAME_NORMAL;
         (*this).CommProtocol = CommProtocolEnum_DEFAULT_COMM_PROTOCOL;
         (*this).Options.ScenarioIndex = 0;
@@ -2715,7 +2739,7 @@ impl DefaultConstructibleUnsafe for SessionClass {
         (*this).Options.Goodies = 0;
         (*this).Options.Ghosts = 0;
         (*this).Options.UnitCount = 0;
-        (*this).UniqueID = 0_u64;
+        (*this).UniqueID = 0_u32;
         (*this).Handle[(0) as usize] = (0 as libc::c_char);
         (*this).PrefColor = PlayerColorType_PCOLOR_FIRST;
         (*this).ColorIdx = PlayerColorType_PCOLOR_FIRST;
@@ -2724,8 +2748,8 @@ impl DefaultConstructibleUnsafe for SessionClass {
         (*this).Solo = 0;
         (*this).MaxPlayers = 8;
         (*this).NumPlayers = 0;
-        (*this).MaxAhead = 5_u64;
-        (*this).FrameSendRate = 3_u64;
+        (*this).MaxAhead = 5_u32;
+        (*this).FrameSendRate = 3_u32;
         (*this).LoadGame = 0;
         (*this).EmergencySave = 0;
         (*this).LastMessage[(0) as usize] = (0 as libc::c_char);
@@ -2756,14 +2780,14 @@ impl DefaultConstructibleUnsafe for SessionClass {
             )
         });
         (*this).ModemType = ModemGameType_MODEM_NULL_HOST;
-        (*this).TrapFrame = 2147483647_i64;
+        (*this).TrapFrame = 2147483647;
         (*this).TrapObjType = (anon_0_RTTI_NONE_STUB as i32);
         (*this).TrapObject.Ptr.All = std::ptr::null_mut();
-        (*this).TrapCoord = 0_i64;
-        (*this).TrapTarget = 0_i64;
+        (*this).TrapCoord = 0;
+        (*this).TrapTarget = 0;
         (*this).TrapCell = std::ptr::null_mut();
         (*this).TrapCheckHeap = 0;
-        (*this).TrapPrintCRC = 0_i64;
+        (*this).TrapPrintCRC = 0;
     }
 }
 pub static mut CountMin_15: std::cell::LazyCell<[i32; 2]> =
@@ -2870,14 +2894,14 @@ impl SessionClass {
         });
         (unsafe {
             let _data: *const ::libc::c_void =
-                ((&(*this).MaxAhead as *const u64) as *const ::libc::c_void);
-            let _size: i32 = (::std::mem::size_of::<u64>() as i32);
+                ((&(*this).MaxAhead as *const u32) as *const ::libc::c_void);
+            let _size: i32 = (::std::mem::size_of::<u32>() as i32);
             Pipe::Put(&raw mut (*file), _data, _size)
         });
         (unsafe {
             let _data: *const ::libc::c_void =
-                ((&(*this).FrameSendRate as *const u64) as *const ::libc::c_void);
-            let _size: i32 = (::std::mem::size_of::<u64>() as i32);
+                ((&(*this).FrameSendRate as *const u32) as *const ::libc::c_void);
+            let _size: i32 = (::std::mem::size_of::<u32>() as i32);
             Pipe::Put(&raw mut (*file), _data, _size)
         });
         (unsafe {
@@ -2977,14 +3001,14 @@ impl SessionClass {
         });
         (unsafe {
             let _data: *mut ::libc::c_void =
-                ((&mut (*this).MaxAhead as *mut u64) as *mut ::libc::c_void);
-            let _size: i32 = (::std::mem::size_of::<u64>() as i32);
+                ((&mut (*this).MaxAhead as *mut u32) as *mut ::libc::c_void);
+            let _size: i32 = (::std::mem::size_of::<u32>() as i32);
             Straw::Get(&raw mut (*file), _data, _size)
         });
         (unsafe {
             let _data: *mut ::libc::c_void =
-                ((&mut (*this).FrameSendRate as *mut u64) as *mut ::libc::c_void);
-            let _size: i32 = (::std::mem::size_of::<u64>() as i32);
+                ((&mut (*this).FrameSendRate as *mut u32) as *mut ::libc::c_void);
+            let _size: i32 = (::std::mem::size_of::<u32>() as i32);
             Straw::Get(&raw mut (*file), _data, _size)
         });
         (unsafe {
@@ -3091,8 +3115,8 @@ impl SessionClass {
         });
         (unsafe {
             let _data: *const ::libc::c_void =
-                ((&mut (*this).FrameSendRate as *mut u64) as *const ::libc::c_void);
-            let _size: i32 = (::std::mem::size_of::<u64>() as i32);
+                ((&mut (*this).FrameSendRate as *mut u32) as *const ::libc::c_void);
+            let _size: i32 = (::std::mem::size_of::<u32>() as i32);
             CCFileClass::Write(&raw mut (*file), _data, _size)
         });
         (unsafe {
@@ -3221,8 +3245,8 @@ impl SessionClass {
         });
         (unsafe {
             let _data: *mut ::libc::c_void =
-                ((&mut (*this).FrameSendRate as *mut u64) as *mut ::libc::c_void);
-            let _size: i32 = (::std::mem::size_of::<u64>() as i32);
+                ((&mut (*this).FrameSendRate as *mut u32) as *mut ::libc::c_void);
+            let _size: i32 = (::std::mem::size_of::<u32>() as i32);
             CCFileClass::Read(&raw mut (*file), _data, _size)
         });
         (unsafe {
@@ -3448,8 +3472,8 @@ impl SessionClass {
         let mut block: WIN32_FIND_DATA = <WIN32_FIND_DATA>::default();
         let mut handle: *mut ::libc::c_void =
             (unsafe { FindFirstFile_47(c"*.PKT".as_ptr(), (&mut block as *mut WIN32_FIND_DATA)) });
-        'loop_: while ((handle) != ((-1_i32 as i64) as *mut ::libc::c_void)) {
-            if (((block.dwFileAttributes) & (((((16) | (2)) | (4)) | (256)) as u64)) == (0_u64)) {
+        'loop_: while ((handle) != ((-1_i32 as i32) as *mut ::libc::c_void)) {
+            if (((block.dwFileAttributes) & (((((16) | (2)) | (4)) | (256)) as u32)) == (0_u32)) {
                 let mut name: *const libc::c_char =
                     (&mut block.cAlternateFileName[(0) as usize] as *mut libc::c_char).cast_const();
                 if (((*name) as i32) == (('\0' as libc::c_char) as i32)) {
@@ -3632,8 +3656,8 @@ impl SessionClass {
         let mut digest_buffer: [libc::c_char; 32] = [(0 as libc::c_char); 32];
         handle =
             (unsafe { FindFirstFile_47(c"*.MPR".as_ptr(), (&mut block as *mut WIN32_FIND_DATA)) });
-        'loop_: while ((handle) != ((-1_i32 as i64) as *mut ::libc::c_void)) {
-            if (((block.dwFileAttributes) & (((((16) | (2)) | (4)) | (256)) as u64)) == (0_u64)) {
+        'loop_: while ((handle) != ((-1_i32 as i32) as *mut ::libc::c_void)) {
+            if (((block.dwFileAttributes) & (((((16) | (2)) | (4)) | (256)) as u32)) == (0_u32)) {
                 file_name =
                     (&mut block.cAlternateFileName[(0) as usize] as *mut libc::c_char).cast_const();
                 if (((*file_name) as i32) == (('\0' as libc::c_char) as i32)) {
@@ -4335,8 +4359,8 @@ impl SessionClass {
     }
 }
 impl SessionClass {
-    pub unsafe fn Compute_Unique_ID(this: *mut Self) -> u64 {
-        return 1_u64;
+    pub unsafe fn Compute_Unique_ID(this: *mut Self) -> u32 {
+        return 1_u32;
     }
 }
 impl MultiMission {}

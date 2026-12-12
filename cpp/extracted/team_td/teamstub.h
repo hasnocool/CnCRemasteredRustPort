@@ -1,3 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // Closure TIBERIANDAWN/TEAM.CPP needs (TeamClass, the 1995 TD team AI).
 // Foreign collaborators are de-virtualised to the surface TEAM.CPP reaches,
 // with shipped semantics where the TU's logic depends on them:
@@ -42,7 +47,7 @@ typedef enum KindType : unsigned char {
 	KIND_TERRAIN, KIND_AIRCRAFT, KIND_TEMPLATE, KIND_BULLET, KIND_ANIMATION,
 	KIND_TRIGGER, KIND_TEAM, KIND_TEAMTYPE
 } KindType;
-typedef unsigned long COORDINATE;
+typedef cnc_ulong COORDINATE;
 typedef signed short CELL;
 typedef enum RTTIType : unsigned char {
 	RTTI_NONE=0, RTTI_INFANTRY, RTTI_INFANTRYTYPE, RTTI_UNIT, RTTI_UNITTYPE,
@@ -132,7 +137,7 @@ inline bool Is_Target_Cell(TARGET t) { return Target_Kind(t) == KIND_CELL; }
 inline bool Is_Target_Object(TARGET t) { return t != TARGET_NONE && Target_Kind(t) != KIND_CELL; }
 inline int Coord_X(COORDINATE c) { return (int)(c & 0xFFFF); }
 inline int Coord_Y(COORDINATE c) { return (int)((c >> 16) & 0xFFFF); }
-inline COORDINATE XY_Coord(int x, int y) { return (COORDINATE)(((unsigned long)(x & 0xFFFF)) | (((unsigned long)(y & 0xFFFF)) << 16)); }
+inline COORDINATE XY_Coord(int x, int y) { return (COORDINATE)(((cnc_ulong)(x & 0xFFFF)) | (((cnc_ulong)(y & 0xFFFF)) << 16)); }
 inline int Cell_X(CELL cell) { return ((int)cell & 0x7F); }
 inline int Cell_Y(CELL cell) { return (((int)cell >> 7) & 0x7F); }
 inline CELL XY_Cell(int x, int y) { return (CELL)((x & 0x7F) | ((y & 0x7F) << 7)); }
@@ -140,31 +145,31 @@ inline COORDINATE Cell_Coord(CELL cell) { return XY_Coord(Cell_X(cell) * CELL_LE
 inline CELL Coord_Cell(COORDINATE coord) { return XY_Cell((Coord_X(coord) >> 8) & 0xFF, (Coord_Y(coord) >> 8) & 0xFF); }
 inline int Distance(COORDINATE a, COORDINATE b) { int dx = Coord_X(a) - Coord_X(b); int dy = Coord_Y(a) - Coord_Y(b); return (int)(sqrt((double)(dx * dx + dy * dy)) / 256.0); }
 inline int Distance(CELL a, CELL b) { return Distance(Cell_Coord(a), Cell_Coord(b)); }
-extern long Frame;
+extern cnc_long Frame;
 extern bool GameActive;
 extern int ScenarioInit;
 extern CELL Waypoint[WAYPT_COUNT];
 struct NoInitClass { public: void operator()(void) const {} };
-struct CNCRec { int Kind; void *Obj; long A; long B; };
+struct CNCRec { int Kind; void *Obj; cnc_long A; cnc_long B; };
 extern CNCRec CNC_Rec[512];
 extern int CNC_RecN;
-inline void CNC_Record(int kind, void *obj, long a, long b) { if (CNC_RecN < 512) { CNC_Rec[CNC_RecN].Kind = kind; CNC_Rec[CNC_RecN].Obj = obj; CNC_Rec[CNC_RecN].A = a; CNC_Rec[CNC_RecN].B = b; CNC_RecN++; } }
+inline void CNC_Record(int kind, void *obj, cnc_long a, cnc_long b) { if (CNC_RecN < 512) { CNC_Rec[CNC_RecN].Kind = kind; CNC_Rec[CNC_RecN].Obj = obj; CNC_Rec[CNC_RecN].A = a; CNC_Rec[CNC_RecN].B = b; CNC_RecN++; } }
 class FileClass;
 class TCountDownTimerClass {
 	public:
-		TCountDownTimerClass(long set = 0) { Set(set); }
+		TCountDownTimerClass(cnc_long set = 0) { Set(set); }
 		TCountDownTimerClass(NoInitClass const &) : Started(0), DelayTime(0) {}
-		operator long(void) const { return Time(); }
-		void Set(long set) { Started = Frame; DelayTime = set; }
+		operator cnc_long(void) const { return Time(); }
+		void Set(cnc_long set) { Started = Frame; DelayTime = set; }
 		void Clear(void) { Started = -1; DelayTime = 0; }
-		long Get_Start(void) const { return Started; }
-		long Get_Delay(void) const { return DelayTime; }
+		cnc_long Get_Start(void) const { return Started; }
+		cnc_long Get_Delay(void) const { return DelayTime; }
 		bool Active(void) const { return Started != -1; }
 		int Expired(void) const { return Time() == 0; }
-		long Time(void) const { long remain = DelayTime - (Frame - Started); if (remain < 0) remain = 0; return remain; }
-		TCountDownTimerClass & operator=(long set) { Set(set); return (*this); }
-		long Started;
-		long DelayTime;
+		cnc_long Time(void) const { cnc_long remain = DelayTime - (Frame - Started); if (remain < 0) remain = 0; return remain; }
+		TCountDownTimerClass & operator=(cnc_long set) { Set(set); return (*this); }
+		cnc_long Started;
+		cnc_long DelayTime;
 };
 class TechnoTypeClass {
 	public:
@@ -273,7 +278,7 @@ class MissionClass : public ObjectClass {
 		int Status;
 		MissionClass(RTTIType rtti, int id) : ObjectClass(rtti, id), Mission(MISSION_NONE), SuspendedMission(MISSION_NONE), MissionQueue(MISSION_NONE), Status(0) {}
 		MissionClass(NoInitClass const & x) : ObjectClass(x), Mission(MISSION_NONE), SuspendedMission(MISSION_NONE), MissionQueue(MISSION_NONE), Status(0) {}
-		void Assign_Mission(MissionType m) { Mission = m; CNC_Record(1, this, (long)m, 0); }
+		void Assign_Mission(MissionType m) { Mission = m; CNC_Record(1, this, (cnc_long)m, 0); }
 		void Commence(void) { CNC_Record(6, this, 0, 0); }
 };
 class TechnoClass : public MissionClass {
@@ -287,7 +292,7 @@ class TechnoClass : public MissionClass {
 		TechnoClass(NoInitClass const & x) : MissionClass(x), House(0), TarCom(TARGET_NONE), SuspendedTarCom(TARGET_NONE), Ammo(0), TypePtr(0) {}
 		TechnoTypeClass const & Class_Of(void) const { return (*TypePtr); }
 		TechnoTypeClass const * Techno_Type_Class(void) const { return TypePtr; }
-		void Assign_Target(TARGET t) { TarCom = t; CNC_Record(2, this, (long)t, 0); }
+		void Assign_Target(TARGET t) { TarCom = t; CNC_Record(2, this, (cnc_long)t, 0); }
 		bool In_Range(COORDINATE coord, int which) const { (void)coord; (void)which; return false; }
 		bool In_Radio_Contact(void) const { return false; }
 		int Risk(void) const { return 0; }
@@ -309,7 +314,7 @@ class FootClass : public TechnoClass {
 		FootClass * Attached;
 		FootClass(RTTIType rtti, int id) : TechnoClass(rtti, id), NavCom(TARGET_NONE), SuspendedNavCom(TARGET_NONE), ArchiveTarget(TARGET_NONE), Team(0), Member(0), IsInitiated(0), IsALoaner(0), FootPad(0), RiskVal(0), InRadio(false), GreatestThreatVal(TARGET_NONE), SafetyCell(-1), Attached(0) {}
 		FootClass(NoInitClass const & x) : TechnoClass(x), NavCom(TARGET_NONE), SuspendedNavCom(TARGET_NONE), ArchiveTarget(TARGET_NONE), Team(0), Member(0), IsInitiated(0), IsALoaner(0), FootPad(0), RiskVal(0), InRadio(false), GreatestThreatVal(TARGET_NONE), SafetyCell(-1), Attached(0) {}
-		void Assign_Destination(TARGET t) { NavCom = t; CNC_Record(3, this, (long)t, 0); }
+		void Assign_Destination(TARGET t) { NavCom = t; CNC_Record(3, this, (cnc_long)t, 0); }
 		void Enter_Idle_Mode(void) { Mission = MISSION_GUARD; CNC_Record(4, this, 0, 0); }
 		bool Is_Something_Attached(void) const { return Attached != 0; }
 		FootClass * Attached_Object(void) const { return Attached; }
@@ -325,7 +330,7 @@ class InfantryClass : public FootClass {
 		InfantryClass(int id) : FootClass(RTTI_INFANTRY, id), Type(INFANTRY_NONE), Class(0) {}
 		bool operator == (InfantryType t) const { return Type == t; }
 		bool operator != (InfantryType t) const { return Type != t; }
-		void Do_Action(DoType action) { CNC_Record(7, this, (long)action, 0); }
+		void Do_Action(DoType action) { CNC_Record(7, this, (cnc_long)action, 0); }
 };
 class UnitClass : public FootClass {
 	public:

@@ -256,7 +256,7 @@ pub unsafe fn get_cell_data_by_index(
         CNC_Editor_Get_Cell_Data_By_Index_84(
             cell_index,
             cell_name,
-            cell_name_size,
+            cell_name_size as u32,
             template_type,
             template_icon_index,
         )
@@ -276,7 +276,7 @@ pub unsafe fn get_cell_data(
             x,
             y,
             cell_name,
-            cell_name_size,
+            cell_name_size as u32,
             template_type,
             template_icon_index,
         )
@@ -569,7 +569,7 @@ counter_getter!(
 );
 
 pub fn stub_get_safe_array_last_elements() -> u64 {
-    unsafe { *Stub_SafeArrayLastElements_8_get() }
+    unsafe { (*Stub_SafeArrayLastElements_8_get()).into() }
 }
 
 /// # Safety: `dst` valid for `cap` bytes.
@@ -614,7 +614,7 @@ pub unsafe fn safearray_elements(arr: *const tagSAFEARRAY) -> u64 {
         if arr.is_null() {
             0
         } else {
-            (*arr).cElements
+            (*arr).cElements.into()
         }
     }
 }

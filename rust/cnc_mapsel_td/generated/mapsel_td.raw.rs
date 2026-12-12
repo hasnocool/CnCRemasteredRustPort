@@ -6,6 +6,10 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub type ColorType = u32;
 pub const ColorType_TBLACK: ColorType = 0;
 pub const ColorType_PURPLE: ColorType = 1;
@@ -171,7 +175,7 @@ pub struct CNC_MapselTD_Record {
     pub MouseStateCalls: i32,
     pub Overflow: i32,
     pub DelayCalls: i32,
-    pub DelayTotal: i64,
+    pub DelayTotal: i32,
     pub CallbackCalls: i32,
     pub KeyboardClears: i32,
     pub KeyboardChecks: i32,
@@ -186,7 +190,7 @@ impl Default for CNC_MapselTD_Record {
                 MouseStateCalls: 0_i32,
                 Overflow: 0_i32,
                 DelayCalls: 0_i32,
-                DelayTotal: 0_i64,
+                DelayTotal: 0_i32,
                 CallbackCalls: 0_i32,
                 KeyboardClears: 0_i32,
                 KeyboardChecks: 0_i32,
@@ -1857,7 +1861,7 @@ pub unsafe fn Map_Selection_27() {
         Open_Animation_36(
             c"GREYERTH.WSA".as_ptr(),
             std::ptr::null_mut(),
-            0_i64,
+            0,
             (((WSAOpenType_WSA_OPEN_FROM_MEM as i32) | (WSAOpenType_WSA_OPEN_TO_PAGE as i32))
                 as WSAOpenType),
             localpalette.as_mut_ptr(),
@@ -1867,7 +1871,7 @@ pub unsafe fn Map_Selection_27() {
         Open_Animation_36(
             c"E-BWTOCL.WSA".as_ptr(),
             std::ptr::null_mut(),
-            0_i64,
+            0,
             (((WSAOpenType_WSA_OPEN_FROM_MEM as i32) | (WSAOpenType_WSA_OPEN_TO_PAGE as i32))
                 as WSAOpenType),
             grey2palette,
@@ -1878,7 +1882,7 @@ pub unsafe fn Map_Selection_27() {
             Open_Animation_36(
                 c"HEARTH_E.WSA".as_ptr(),
                 std::ptr::null_mut(),
-                0_i64,
+                0,
                 (((WSAOpenType_WSA_OPEN_FROM_MEM as i32) | (WSAOpenType_WSA_OPEN_TO_PAGE as i32))
                     as WSAOpenType),
                 (*std::cell::LazyCell::force_mut(&mut *&raw mut Palette_14)),
@@ -1892,7 +1896,7 @@ pub unsafe fn Map_Selection_27() {
                     c"EUROPE.WSA".as_ptr()
                 },
                 std::ptr::null_mut(),
-                0_i64,
+                0,
                 (((WSAOpenType_WSA_OPEN_FROM_MEM as i32) | (WSAOpenType_WSA_OPEN_TO_PAGE as i32))
                     as WSAOpenType),
                 progresspalette,
@@ -1903,7 +1907,7 @@ pub unsafe fn Map_Selection_27() {
             Open_Animation_36(
                 c"HEARTH_A.WSA".as_ptr(),
                 std::ptr::null_mut(),
-                0_i64,
+                0,
                 (((WSAOpenType_WSA_OPEN_FROM_MEM as i32) | (WSAOpenType_WSA_OPEN_TO_PAGE as i32))
                     as WSAOpenType),
                 (*std::cell::LazyCell::force_mut(&mut *&raw mut Palette_14)),
@@ -1917,7 +1921,7 @@ pub unsafe fn Map_Selection_27() {
                     c"AFRICA.WSA".as_ptr()
                 },
                 std::ptr::null_mut(),
-                0_i64,
+                0,
                 (((WSAOpenType_WSA_OPEN_FROM_MEM as i32) | (WSAOpenType_WSA_OPEN_TO_PAGE as i32))
                     as WSAOpenType),
                 progresspalette,
@@ -4683,6 +4687,14 @@ pub unsafe fn Bit_It_In_80(
 ) {
     (unsafe { Bit_It_In_Scale_40(x, y, w, h, src, dest, std::ptr::null_mut(), delay, dagger) });
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 impl GraphicViewPortClass {
     pub unsafe fn construct_1(this: *mut Self, mut w: i32, mut h: i32) {
         (&raw mut (*this).Width).write(w);
@@ -5728,7 +5740,7 @@ pub unsafe fn Call_Back_Delay_46(mut time: i32) {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut CNC_Record_85))
         .DelayCalls
         .postfix_inc();
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut CNC_Record_85)).DelayTotal += (time as i64);
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut CNC_Record_85)).DelayTotal += time;
     slot = 0;
     'loop_: while ((slot) < (8)) {
         'for_body: {
@@ -5869,7 +5881,7 @@ pub unsafe fn CNC_AnimFramesFor_111(mut name: *const libc::c_char) -> i32 {
 pub unsafe fn Open_Animation_36(
     mut name: *const libc::c_char,
     mut buffer: *mut libc::c_char,
-    mut size: i64,
+    mut size: i32,
     mut flags: WSAOpenType,
     mut pal: *mut u8,
 ) -> *mut ::libc::c_void {

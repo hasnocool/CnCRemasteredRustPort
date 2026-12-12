@@ -1,3 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // Stub closure for REDALERT/MAPEDIT.CPP (cnc_mapedit): the
 // reached slice of the map-editor placement model -- the
 // MapEditClass placement state (Objects/ObjCount/NumType/
@@ -30,7 +35,7 @@
 #define FALSE 0
 #endif
 
-typedef long COORDINATE;
+typedef cnc_long COORDINATE;
 typedef signed short LEPTON;
 typedef int CELL;
 typedef int KeyNumType;
@@ -165,7 +170,7 @@ inline int Lepton_To_Pixel(LEPTON lepton) { return ((int)lepton >> 8); }
 
 inline COORDINATE XY_Coord(LEPTON x, LEPTON y)
 {
-	return (COORDINATE)(((long)(unsigned short)y << 16) | (unsigned short)x);
+	return (COORDINATE)(((cnc_long)(unsigned short)y << 16) | (unsigned short)x);
 }
 inline LEPTON Coord_X(COORDINATE coord) { return (LEPTON)(short)(coord & 0xFFFF); }
 inline LEPTON Coord_Y(COORDINATE coord) { return (LEPTON)(short)((coord >> 16) & 0xFFFF); }
@@ -375,7 +380,7 @@ class ObjectClass {
 		int Strength;
 		int Mission;
 		int HealthRatio;
-		long TargetVal;
+		cnc_long TargetVal;
 		char FullNameBuf[32];
 		ObjectClass(void)
 			: Idx(0), TemplateIdx(0), IsTechnoFlag(false), IsInfantryFlag(false), Coord(0),
@@ -624,7 +629,7 @@ void Fancy_Text_Print(char const *text, int x, int y, RemapControlType *scheme,
 	int color, TextPrintType flags);
 void Flag_To_Redraw(bool redraw);
 void Fancy_Text_Print(char const *text, int x, int y, RemapControlType *scheme,
-	int color, TextPrintType flags, long value);
+	int color, TextPrintType flags, cnc_long value);
 CELL Click_Cell_Calc(int x, int y);
 ObjectClass *Cell_Object(CELL cell, int x, int y);
 COORDINATE Pixel_To_Coord(int x, int y);
@@ -670,8 +675,8 @@ extern bool Debug_Passable;
 extern bool Debug_Flag;
 class TickCountClass {
 	public:
-		unsigned long operator()(void) const;
-		operator unsigned long(void) const;
+		cnc_ulong operator()(void) const;
+		operator cnc_ulong(void) const;
 };
 extern TickCountClass TickCount;
 DirType KN_To_Facing(KeyNumType input);
@@ -752,7 +757,7 @@ class MouseClass {
 		ObjectClass *PendingObjectPtr;
 		ObjectTypeClass const *PendingObject;
 		HousesType PendingHouse;
-		long TotalValue;
+		cnc_long TotalValue;
 		MouseClass(void)
 			: TacticalCoord(0), ZoneCell(0), ZoneOffset(0), TacPixelX(0),
 			  TacPixelY(0), TacLeptonWidth(0), TacLeptonHeight(0),
@@ -763,7 +768,7 @@ class MouseClass {
 		void Set_Cursor_Pos(void);
 		void Set_Cursor_Pos(CELL cell);
 		void Set_Cursor_Shape(short const *shape);
-		long Overpass(void);
+		cnc_long Overpass(void);
 		static GadgetClass *Buttons;
 		CELL CurrentCell;
 		virtual void One_Time(void);
@@ -802,7 +807,7 @@ class MapEditClass : public MouseClass {
 		MapEditClass(void);
 		ObjectClass *GrabbedObject;
 		CELL GrabOffset;
-		unsigned long LastClickTime;
+		cnc_ulong LastClickTime;
 		unsigned int Changed;
 		unsigned int LMouseDown;
 		TeamTypeClass *CurTeam;
@@ -1054,7 +1059,7 @@ struct MapeditStubRecord {
 	int LastGaugeValue;
 	int MissionNameCalls;
 	int DoMenuUnknownKey;
-	unsigned long TickCountValue;
+	cnc_ulong TickCountValue;
 	int DownResult;
 	int UnselectCalls;
 	int ClearOccupyCalls;

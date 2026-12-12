@@ -104,7 +104,7 @@ pub fn alloc_calls() -> i32 {
     unsafe { generated::CNC_LOADFONT_W32_AllocCalls() }
 }
 pub fn last_alloc_size() -> u64 {
-    unsafe { generated::CNC_LOADFONT_W32_LastAllocSize() }
+    unsafe { generated::CNC_LOADFONT_W32_LastAllocSize() as u64 }
 }
 
 #[no_mangle]

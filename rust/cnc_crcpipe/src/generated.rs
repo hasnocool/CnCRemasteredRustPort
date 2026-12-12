@@ -1,4 +1,12 @@
 use std::ffi::{c_char, c_void};
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 #[repr(C)]
 
 pub struct Pipe {
@@ -148,7 +156,7 @@ impl Default for CRCPipe {
         unsafe {
             {
                 let mut __v: CRCPipe = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -166,12 +174,12 @@ impl CRCPipe {    pub unsafe fn put_from_shim(this: *mut Self, next: *mut Self) 
     pub unsafe fn put_shim(this: &mut Self, source: *const c_void, slen: i32) -> i32 {
         Self::Put(this, source, slen)
     }
-    pub unsafe fn result_shim(this: &Self) -> i64 {
+    pub unsafe fn result_shim(this: &Self) -> i32 {
         Self::Result(this as *const Self as *mut Self)
     }
 
-pub unsafe fn Result(this: *const Self) -> i64 {
-        return ((unsafe { CRCEngine::operator_call_2(&raw const (*this).CRC) }) as i64);
+pub unsafe fn Result(this: *const Self) -> i32 {
+        return (unsafe { CRCEngine::operator_call_2(&raw const (*this).CRC) });
     }
 unsafe fn Put(&mut self, source: *const c_void, slen: i32) -> i32 {
         (unsafe { CRCEngine::operator_call_4(&raw mut self.CRC, source, slen) });

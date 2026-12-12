@@ -120,10 +120,42 @@ pub struct ToggleClass {
     pub ID: u32,
     pub Peer: *mut ControlClass,
 
-    pub IsPressed: u32,
-    pub IsOn: u32,
-    pub IsToggleType: u32,
+    /// Packed bitfields: IsPressed bits 0..1, IsOn bits 1..2, IsToggleType bits 2..3.
+    pub Bits: u32,
 }
+impl ToggleClass {
+    #[inline]
+    pub fn get_IsPressed(&self) -> u32 {
+        (((self.Bits >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsPressed(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsOn(&self) -> u32 {
+        (((self.Bits >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsOn(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsToggleType(&self) -> u32 {
+        (((self.Bits >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsToggleType(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+}
+
 impl ToggleClass {
 pub unsafe fn construct(
         this: *mut Self,
@@ -143,16 +175,16 @@ pub unsafe fn construct(
             ((anon_0_LEFTPRESS as u32) | (anon_0_LEFTRELEASE as u32)),
             (true) as i32,
         );
-        (&raw mut (*this).IsPressed).write((false as u32));
-        (&raw mut (*this).IsOn).write((false as u32));
-        (&raw mut (*this).IsToggleType).write((false as u32));
+        (*this).set_IsPressed((false as u32));
+        (*this).set_IsOn((false as u32));
+        (*this).set_IsToggleType((false as u32));
     }
 pub unsafe fn Turn_On(this: *mut Self) {
-        (*this).IsOn = (true as u32);
+        (*this).set_IsOn( (true as u32));
         (unsafe { ControlClass::Flag_To_Redraw(this as *mut ControlClass) });
     }
 pub unsafe fn Turn_Off(this: *mut Self) {
-        (*this).IsOn = (false as u32);
+        (*this).set_IsOn( (false as u32));
         (unsafe { ControlClass::Flag_To_Redraw(this as *mut ControlClass) });
     }
 pub unsafe fn Action(&mut self, mut flags: u32, key: *mut KeyNumType) -> i32 {
@@ -160,20 +192,20 @@ pub unsafe fn Action(&mut self, mut flags: u32, key: *mut KeyNumType) -> i32 {
             && (((unsafe { crate::get_mouse_y() }) - (self.Y)) < (self.Height)));
         if !(flags != 0) {
             if overbutton {
-                if !(self.IsPressed != 0) {
-                    self.IsPressed = (true as u32);
+                if !(self.get_IsPressed() != 0) {
+                    self.set_IsPressed( (true as u32));
                     (unsafe { ControlClass::Flag_To_Redraw((self as *mut ToggleClass as *mut ControlClass)) });
                 }
             } else {
-                if (self.IsPressed != 0) {
-                    self.IsPressed = (false as u32);
+                if (self.get_IsPressed() != 0) {
+                    self.set_IsPressed( (false as u32));
                     (unsafe { ControlClass::Flag_To_Redraw((self as *mut ToggleClass as *mut ControlClass)) });
                 }
             }
         }
         (unsafe { ControlClass::Sticky_Process((self as *mut ToggleClass as *mut ControlClass), flags) });
         if (((flags) & (anon_0_LEFTPRESS as u32)) != 0) {
-            self.IsPressed = (true as u32);
+            self.set_IsPressed( (true as u32));
             (unsafe { ControlClass::Flag_To_Redraw((self as *mut ToggleClass as *mut ControlClass)) });
             flags &= (!(anon_0_LEFTPRESS as i32) as u32);
             (unsafe { ControlClass::Action((self as *mut ToggleClass as *mut ControlClass), flags, key) });
@@ -181,11 +213,11 @@ pub unsafe fn Action(&mut self, mut flags: u32, key: *mut KeyNumType) -> i32 {
             return ((true) as i32);
         }
         if (((flags) & (anon_0_LEFTRELEASE as u32)) != 0) {
-            if (self.IsPressed != 0) {
-                if (self.IsToggleType != 0) && (overbutton) {
-                    self.IsOn = (((self.IsOn as i32) == (false as i32)) as u32);
+            if (self.get_IsPressed() != 0) {
+                if (self.get_IsToggleType() != 0) && (overbutton) {
+                    self.set_IsOn( (((self.get_IsOn() as i32) == (false as i32)) as u32));
                 }
-                self.IsPressed = (false as u32);
+                self.set_IsPressed( (false as u32));
                 (unsafe { ControlClass::Flag_To_Redraw((self as *mut ToggleClass as *mut ControlClass)) });
             } else {
                 flags &= (!(anon_0_LEFTRELEASE as i32) as u32);

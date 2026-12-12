@@ -6,6 +6,14 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub type HousesType = libc::c_char;
 pub const HousesType_HOUSE_NONE: HousesType = -1;
 pub const HousesType_HOUSE_SPAIN: HousesType = 0;
@@ -930,17 +938,17 @@ pub struct GraphicBufferClass {}
 )]
 pub struct AnimClass {
     pub Type: i32,
-    pub Coord: i64,
+    pub Coord: i32,
 }
 impl AnimClass {
-    pub unsafe fn construct(this: *mut Self, mut type_: i32, mut coord: i64) {
+    pub unsafe fn construct(this: *mut Self, mut type_: i32, mut coord: i32) {
         (&raw mut (*this).Type).write(type_);
         (&raw mut (*this).Coord).write(coord);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut record_15))
             .AnimCalls
             .postfix_inc();
         (*std::cell::LazyCell::force_mut(&mut *&raw mut record_15)).LastAnimType = type_;
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut record_15)).LastAnimCoord = (coord as i64);
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut record_15)).LastAnimCoord = (coord as i32);
     }
 }
 #[repr(C)]
@@ -1065,7 +1073,7 @@ pub struct TactionStubRecord {
     pub AssignMissionCalls: i32,
     pub AnimCalls: i32,
     pub LastAnimType: i32,
-    pub LastAnimCoord: i64,
+    pub LastAnimCoord: i32,
     pub SpringCalls: i32,
     pub DetachAllCalls: i32,
     pub DoReinforcementsCalls: i32,
@@ -1127,7 +1135,7 @@ impl Default for TactionStubRecord {
                 AssignMissionCalls: 0_i32,
                 AnimCalls: 0_i32,
                 LastAnimType: 0_i32,
-                LastAnimCoord: 0_i64,
+                LastAnimCoord: 0_i32,
                 SpringCalls: 0_i32,
                 DetachAllCalls: 0_i32,
                 DoReinforcementsCalls: 0_i32,
@@ -1393,8 +1401,8 @@ impl SuperWeaponClass {
     }
 }
 impl TriggerClass {
-    pub unsafe fn As_Target(this: *const Self) -> i64 {
-        return ((this as usize) as i64);
+    pub unsafe fn As_Target(this: *const Self) -> i32 {
+        return ((this as usize) as i32);
     }
 }
 impl TriggerClass {
@@ -1423,7 +1431,7 @@ pub unsafe fn Find_Or_Make_26(mut ttype: *mut TriggerTypeClass) -> *mut TriggerC
     return (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut TriggerTable_24))
         [((id) & (63)) as usize] as *mut TriggerClass);
 }
-pub unsafe fn Detach_This_From_All_27(mut target: i64) {
+pub unsafe fn Detach_This_From_All_27(mut target: i32) {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut record_15))
         .DetachAllCalls
         .postfix_inc();
@@ -1598,8 +1606,8 @@ impl GraphicBufferPage {
     }
 }
 impl AnimClass {}
-pub unsafe fn Cell_Coord_28(mut cell: i16) -> i64 {
-    return ((cell as i64) * (256_i64));
+pub unsafe fn Cell_Coord_28(mut cell: i16) -> i32 {
+    return ((cell as i32) * (256));
 }
 pub unsafe fn Do_Reinforcements_29(mut team: *mut TeamTypeClass) -> bool {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut record_15))
@@ -1608,14 +1616,14 @@ pub unsafe fn Do_Reinforcements_29(mut team: *mut TeamTypeClass) -> bool {
     return (((*std::cell::LazyCell::force_mut(&mut *&raw mut record_15)).DoReinforcementsResult)
         != (0));
 }
-pub unsafe fn Is_Target_TeamType_30(mut target: i64) -> bool {
+pub unsafe fn Is_Target_TeamType_30(mut target: i32) -> bool {
     return (((*std::cell::LazyCell::force_mut(&mut *&raw mut record_15)).IsTargetTeamResult)
         != (0));
 }
-pub unsafe fn As_TeamType_31(mut target: i64) -> *mut TeamTypeClass {
-    let mut idx: i64 = (((target as usize) as i64) % (64_i64));
-    if ((idx) < (0_i64)) {
-        idx += 64_i64;
+pub unsafe fn As_TeamType_31(mut target: i32) -> *mut TeamTypeClass {
+    let mut idx: i32 = (((target as usize) as i32) % (64));
+    if ((idx) < (0)) {
+        idx += 64;
     }
     return (unsafe {
         TeamTypeListClass::Raw_Ptr(
@@ -1624,14 +1632,14 @@ pub unsafe fn As_TeamType_31(mut target: i64) -> *mut TeamTypeClass {
         )
     });
 }
-pub unsafe fn Is_Target_TriggerType_32(mut target: i64) -> bool {
+pub unsafe fn Is_Target_TriggerType_32(mut target: i32) -> bool {
     return (((*std::cell::LazyCell::force_mut(&mut *&raw mut record_15)).IsTargetTriggerResult)
         != (0));
 }
-pub unsafe fn As_TriggerType_33(mut target: i64) -> *mut TriggerTypeClass {
-    let mut idx: i64 = (((target as usize) as i64) % (64_i64));
-    if ((idx) < (0_i64)) {
-        idx += 64_i64;
+pub unsafe fn As_TriggerType_33(mut target: i32) -> *mut TriggerTypeClass {
+    let mut idx: i32 = (((target as usize) as i32) % (64));
+    if ((idx) < (0)) {
+        idx += 64;
     }
     return (unsafe {
         TriggerTypeListClass::Raw_Ptr(
@@ -1911,6 +1919,14 @@ pub unsafe fn CNC_TACTION_IsTarget_Set_46(mut team_result: i32, mut trigger_resu
     (*std::cell::LazyCell::force_mut(&mut *&raw mut record_15)).IsTargetTriggerResult =
         trigger_result;
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 impl CDTimerClass_FrameTimerClass_ {
     pub unsafe fn operator_assign_4(
         this: *mut Self,
@@ -2528,7 +2544,7 @@ impl ActionChoiceClass {
 static mut _tabs_53: std::cell::LazyCell<[i32; 2]> =
     std::cell::LazyCell::new(|| unsafe { [13, 40] });
 impl TActionClass {
-    pub unsafe fn Detach(this: *mut Self, mut target: i64) {
+    pub unsafe fn Detach(this: *mut Self, mut target: i32) {
         if (unsafe { Is_Target_TeamType_30(target) })
             && (unsafe {
                 CCPtr_TeamTypeClass_::operator_eq_12(
@@ -2621,10 +2637,10 @@ impl TActionClass {
                     (unsafe {
                         CCPtr_TriggerTypeClass_::Set_Raw(
                             &raw mut (*this).Trigger,
-                            (((libcc2rs::strdup_unsafe(
+                            ((libcc2rs::strdup_unsafe(
                                 (unsafe { strtok_56(std::ptr::null_mut(), c",".as_ptr()) })
                                     .cast_const(),
-                            )) as i64) as i32),
+                            )) as i32),
                         )
                     });
                     (*this).Data.Value = (unsafe {

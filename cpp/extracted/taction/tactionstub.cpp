@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // tactionstub.cpp -- recorder definitions for REDALERT/TACTION.CPP closure.
 // Translated with the unit; lib.rs mirrors the record accessors.
 #include "tactionstub.h"
@@ -160,7 +163,7 @@ AnimClass::AnimClass(int type, COORDINATE coord) : Type(type), Coord(coord)
 {
 	record.AnimCalls++;
 	record.LastAnimType = type;
-	record.LastAnimCoord = (long)coord;
+	record.LastAnimCoord = (cnc_long)coord;
 }
 
 COORDINATE Cell_Coord(CELL cell) { return (COORDINATE)cell * 256; }
@@ -173,14 +176,14 @@ bool Do_Reinforcements(TeamTypeClass * team)
 bool Is_Target_TeamType(TARGET target) { (void)target; return record.IsTargetTeamResult != 0; }
 TeamTypeClass * As_TeamType(TARGET target)
 {
-	long idx = (long)(uintptr_t)target % 64;
+	cnc_long idx = (cnc_long)(uintptr_t)target % 64;
 	if (idx < 0) idx += 64;
 	return TeamTypes.Raw_Ptr((int)idx);
 }
 bool Is_Target_TriggerType(TARGET target) { (void)target; return record.IsTargetTriggerResult != 0; }
 TriggerTypeClass * As_TriggerType(TARGET target)
 {
-	long idx = (long)(uintptr_t)target % 64;
+	cnc_long idx = (cnc_long)(uintptr_t)target % 64;
 	if (idx < 0) idx += 64;
 	return TriggerTypes.Raw_Ptr((int)idx);
 }

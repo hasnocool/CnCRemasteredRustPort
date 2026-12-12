@@ -6,6 +6,10 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub type RTTIType = u8;
 pub const RTTIType_RTTI_NONE: RTTIType = 0;
 pub const RTTIType_RTTI_INFANTRY: RTTIType = 1;
@@ -359,8 +363,8 @@ pub struct TerrainTypeTable {}
 pub struct StageClass {
     pub Stage: u32,
     pub Rate: i32,
-    pub TimerStarted: i64,
-    pub TimerDelay: i64,
+    pub TimerStarted: i32,
+    pub TimerDelay: i32,
 }
 impl StageClass {
     pub unsafe fn Fetch_Stage(this: *const Self) -> i32 {
@@ -374,24 +378,24 @@ impl StageClass {
     }
     pub unsafe fn Set_Rate(this: *mut Self, mut rate: i32) {
         (*this).TimerStarted = (*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_4));
-        (*this).TimerDelay = (rate as i64);
+        (*this).TimerDelay = rate;
         (*this).Rate = rate;
     }
-    pub unsafe fn Timer_Time(this: *const Self) -> i64 {
-        let mut remain: i64 = (((*this).TimerDelay)
+    pub unsafe fn Timer_Time(this: *const Self) -> i32 {
+        let mut remain: i32 = (((*this).TimerDelay)
             - ((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_4)) - ((*this).TimerStarted)));
-        if ((remain) < (0_i64)) {
-            remain = 0_i64;
+        if ((remain) < (0)) {
+            remain = 0;
         }
         return remain;
     }
     pub unsafe fn Graphic_Logic(this: *mut Self) -> bool {
-        if ((unsafe { StageClass::Timer_Time((this).cast_const()) }) == (0_i64))
+        if ((unsafe { StageClass::Timer_Time((this).cast_const()) }) == (0))
             && (((*this).Rate) != (0))
         {
             (*this).Stage.postfix_inc();
             (*this).TimerStarted = (*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_4));
-            (*this).TimerDelay = ((*this).Rate as i64);
+            (*this).TimerDelay = (*this).Rate;
             return true;
         }
         return false;
@@ -403,7 +407,7 @@ impl DefaultConstructibleUnsafe for StageClass {
         (&raw mut (*this).Rate).write(0);
         (&raw mut (*this).TimerStarted)
             .write((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_4)));
-        (&raw mut (*this).TimerDelay).write(0_i64);
+        (&raw mut (*this).TimerDelay).write(0);
     }
 }
 impl Default for StageClass {
@@ -481,7 +485,7 @@ impl ObjectClass {
         (*this).Stage = 0_u32;
         (*this).Rate = 0;
         (*this).TimerStarted = (*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_4));
-        (*this).TimerDelay = 0_i64;
+        (*this).TimerDelay = 0;
     }
     pub unsafe fn Set_Active(this: *mut Self) {
         (*this).IsActive = 1_u32;
@@ -517,7 +521,7 @@ impl DefaultConstructibleUnsafe for ObjectClass {
         (*this).Stage = 0_u32;
         (*this).Rate = 0;
         (*this).TimerStarted = (*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_4));
-        (*this).TimerDelay = 0_i64;
+        (*this).TimerDelay = 0;
     }
 }
 impl DestructibleUnsafe for ObjectClass {
@@ -610,7 +614,7 @@ impl Default for MapClass {
     Default,
 )]
 pub struct RuleStub {
-    pub GrowthRate: i64,
+    pub GrowthRate: i32,
 }
 #[repr(C)]
 #[derive(
@@ -1216,8 +1220,7 @@ impl TerrainClass {
                 std::ptr::null(),
                 std::ptr::null(),
                 tbuffer,
-                (((*std::cell::LazyCell::force_mut(&mut *&raw mut ShapeBufferSize_24))
-                    - (len as i64)) as i32),
+                ((*std::cell::LazyCell::force_mut(&mut *&raw mut ShapeBufferSize_24)) - (len)),
                 buffer,
             )
         });

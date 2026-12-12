@@ -1,3 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // The behaviour `logic.cpp`'s closure carries -- fixture recorders, not the
 // game.
 //
@@ -50,7 +55,7 @@ static void RecordEvent(int kind, int id)
 GameType GameToPlay = GAME_NORMAL;
 bool CrateMaker = false;
 MapClass Map;
-long Frame = 0;
+cnc_long Frame = 0;
 TCountDownTimerClass CrateTimer;
 TFixedIHeapClass<UnitClass> Units;
 TFixedIHeapClass<InfantryClass> Infantry;
@@ -255,7 +260,7 @@ extern "C" void CNC_LogicCpp_Set_House(int house, int present, int active, int h
 	HouseStore[house].IsHuman = human != 0;
 }
 
-extern "C" unsigned long CNC_LogicCpp_House_Scan(int house, int which)
+extern "C" cnc_ulong CNC_LogicCpp_House_Scan(int house, int which)
 {
 	if (house < 0 || house >= HOUSE_COUNT) {
 		return(0);
@@ -273,7 +278,7 @@ extern "C" unsigned long CNC_LogicCpp_House_Scan(int house, int which)
 	}
 }
 
-extern "C" long CNC_LogicCpp_Timer_Value(void)
+extern "C" cnc_long CNC_LogicCpp_Timer_Value(void)
 {
 	return(CrateTimer.Time());
 }

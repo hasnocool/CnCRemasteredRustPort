@@ -48,6 +48,9 @@ import re
 import subprocess
 import sys
 from pathlib import Path
+import json
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from class_hierarchy import scan_hierarchy
 
 DEFAULT = Path(__file__).resolve().parent.parent / "cpp" / "extracted" / "mixfile_td"
 ROOT = Path(__file__).resolve().parent.parent
@@ -111,6 +114,25 @@ def compile_ok(path: Path) -> tuple[bool, str]:
     return out.returncode == 0, out.stdout + out.stderr
 
 
+HOIST_ONLY_PAIRS = [
+    ("MixFileClass", "LinkClass"),
+]
+
+def write_hierarchy(root: Path) -> None:
+    """Write hierarchy.json from the module headers for normalize."""
+    texts = {
+        h.name: h.read_text(errors="replace")
+        for h in sorted(root.glob("*.h"))
+    }
+    manifest = scan_hierarchy(texts, hoist_only_pairs=HOIST_ONLY_PAIRS)
+    keep = set(HOIST_ONLY_PAIRS)
+    manifest["pairs"] = [
+        p for p in manifest["pairs"]
+        if (p["derived"], p["base"]) in keep]
+    (root / "hierarchy.json").write_text(
+        json.dumps(manifest, indent=2) + "\n")
+
+
 def main() -> int:
     directory = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT
     if not directory.is_dir():
@@ -168,15 +190,25 @@ def main() -> int:
             "supplied.\n" + STUB_INCLUDE + "\n", 1)
     htext = re.sub(r"\blong\b", "cnc_long", htext)
 
-    # Pack the 6-byte on-disk header. Idempotent: the pinned form is detected.
+    # Pack the 6-byte on-disk header. Idempotent: skip if the exact pinned
+    # pair is already present; collapse any duplicated pairs left by earlier
+    # runs (the anchor is a substring of the pinned form, so a naive
+    # replace re-wraps it every run).
     pinned = "#pragma pack(push, 1)\n" + FILE_HEADER_ANCHOR + "\n#pragma pack(pop)"
-    if FILE_HEADER_ANCHOR not in htext:
-        if pinned not in htext:
-            raise SystemExit(
-                "prepare_mixfile_td: the FileHeader typedef (short count; cnc_long size;) "
-                "was not found")
-    else:
+    if pinned in htext:
+        collapsed = re.sub(
+            r"(?:#pragma pack\(push, 1\)\n)+(?=" + re.escape(FILE_HEADER_ANCHOR) + r")",
+            "#pragma pack(push, 1)\n", htext)
+        collapsed = re.sub(
+            r"(?<=" + re.escape(FILE_HEADER_ANCHOR) + r")(?:\n#pragma pack\(pop\))+",
+            "\n#pragma pack(pop)", collapsed)
+        htext = collapsed
+    elif FILE_HEADER_ANCHOR in htext:
         htext = htext.replace(FILE_HEADER_ANCHOR, pinned, 1)
+    else:
+        raise SystemExit(
+            "prepare_mixfile_td: the FileHeader typedef (short count; cnc_long size;) "
+            "was not found")
     header.write_text(htext)
 
     # --- the list closure -------------------------------------------------
@@ -237,6 +269,7 @@ def main() -> int:
                 "prepare_mixfile_td: %s does not compile under the regen flags:\n%s"
                 % (name, output))
 
+    write_hierarchy(directory)
     print("prepare_mixfile_td: function.h/DOS headers routed at the closure stub; "
           "CCFileClass supplied over POSIX; long pinned to int32; 6-byte "
           "FileHeader packed; the list closure (link.cpp) included")

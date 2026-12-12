@@ -1,16 +1,19 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 /* $Header: /CounterStrike/FOOT.CPP 2     3/06/97 1:46p Joe_bostic $ */
@@ -184,7 +187,7 @@ void FootClass::Debug_Dump(MonoClass * mono) const
 		mono->Printf("%s", _p2c[((ABS((int)Path[index]+1)) % ARRAY_SIZE(_p2c))]);
 	}
 	mono->Set_Cursor(54, 5);mono->Printf("%2d", PathThreshhold);
-	mono->Set_Cursor(72, 3);mono->Printf("%4d", (long)PathDelay);
+	mono->Set_Cursor(72, 3);mono->Printf("%4d", (cnc_long)PathDelay);
 	mono->Set_Cursor(67, 3);mono->Printf("%3d", TryTryAgain);
 	if (HeadToCoord) {
 		mono->Set_Cursor(60, 5);mono->Printf("%08X", HeadToCoord);
@@ -1383,7 +1386,7 @@ void FootClass::Active_Click_With(ActionType action, CELL cell)
 				Player_Assign_Mission(MISSION_GUARD_AREA, ::As_Target(cell));
 			}
 			break;
-		// END MBL 05.15.2020 
+		// END MBL 05.15.2020
 	}
 }
 
@@ -1563,7 +1566,7 @@ void FootClass::Override_Mission(MissionType mission, TARGET tarcom, TARGET navc
 {
 	assert(IsActive);
 
- 	SuspendedNavCom = NavCom;
+	SuspendedNavCom = NavCom;
 	TechnoClass::Override_Mission(mission, tarcom, navcom);
 
 	Assign_Destination(navcom);
@@ -1614,7 +1617,7 @@ bool FootClass::Restore_Mission(void)
  * HISTORY:                                                                                    *
  *   05/14/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
-RadioMessageType FootClass::Receive_Message(RadioClass * from, RadioMessageType message, long & param)
+RadioMessageType FootClass::Receive_Message(RadioClass * from, RadioMessageType message, cnc_long & param)
 {
 	assert(IsActive);
 
@@ -1667,7 +1670,7 @@ RadioMessageType FootClass::Receive_Message(RadioClass * from, RadioMessageType 
 		**	then it doesn't need further movement instructions.
 		*/
 		case RADIO_NEED_TO_MOVE:
-			param = (long)NavCom;
+			param = (cnc_long)NavCom;
 			if (!Target_Legal(NavCom)) {
 				return(RADIO_ROGER);
 			}

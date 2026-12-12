@@ -48,11 +48,17 @@ impl OptionsClass {
         (*this).Contrast = 128_u8;
         (*this).Tint = 128_u8;
         (*this).Brightness = 128_u8;
-        (*this).AutoScroll = (true as u32);
-        (*this).IsDeathAnnounce = (false as u32);
-        (*this).IsScoreRepeat = (false as u32);
-        (*this).IsScoreShuffle = (false as u32);
-        (*this).IsFreeScroll = (false as u32);
+        // `OPTIONS.H:88-92`'s five flags live in one packed `Bits` word
+        // (see the --bitfields manifest in prepare_options_td.py), so the
+        // constructor writes them through the generated setters. The
+        // struct is zeroed before this runs and the constructor sets all
+        // five flags, so the packed word ends up with exactly the same
+        // bits the original five separate `unsigned` members carried.
+        (*this).set_AutoScroll(true as u32);
+        (*this).set_IsDeathAnnounce(false as u32);
+        (*this).set_IsScoreRepeat(false as u32);
+        (*this).set_IsScoreShuffle(false as u32);
+        (*this).set_IsFreeScroll(false as u32);
     }
 }
 
@@ -134,11 +140,13 @@ def main() -> int:
     for value, what in (
         ("160,", "the Volume load default 0xA0"),
         ("255,", "the ScoreVolume load default 0xFF"),
-        ("2980267061_i64", "PARM_TRUENAME 0xB1A34435"),
-        ("2628766011_i64", "PARM_6PLAYER 0x9CAFC93B"),
-        ("55912596_i64", "PARM_3POINT 0x03552894"),
-        ("1407970492_i64", "PARM_HELIPAD 0x53EBECBC"),
-        ("273543439_i64", "PARM_MCV 0x104DF10F"),
+        # Pinned forms: Obfuscate now returns cnc_long (i32), so cpp2rust
+        # spells the >i32::MAX constants as u32 casts and the rest plain.
+        ("2980267061_u32", "PARM_TRUENAME 0xB1A34435"),
+        ("2628766011_u32", "PARM_6PLAYER 0x9CAFC93B"),
+        ("55912596)", "PARM_3POINT 0x03552894"),
+        ("1407970492)", "PARM_HELIPAD 0x53EBECBC"),
+        ("273543439)", "PARM_MCV 0x104DF10F"),
     ):
         require(text, value, what)
     require(text, "c\"CONQUER.INI\"", "the INI file name")
@@ -147,6 +155,39 @@ def main() -> int:
     require(text, "c\"Brightness\"", "the Brightness key")
     require(text, "c\"DeathAnnounce\"", "the DeathAnnounce key")
     require(text, "c\"FreeScrolling\"", "the FreeScrolling key")
+
+    # --- packed OPTIONS.H bitfield word guards -----------------------------
+    # The normalize --bitfields pass (manifest from prepare_options_td.py)
+    # lowered OPTIONS.H:88-92's five `unsigned Is...:1` members
+    # (AutoScroll, IsScoreRepeat, IsScoreShuffle, IsDeathAnnounce,
+    # IsFreeScroll) into one `pub Bits: u32` word with get_/set_ accessors
+    # on OptionsClass. The translator would otherwise give each flag its own
+    # u32, inflating the struct by 16 bytes and shifting every field after
+    # the flags off its shipped offset. Assert the packed shape so a
+    # manifest or pass regression fails here rather than as a mis-sized
+    # options block.
+    require(text, "pub Bits: u32,", "the packed OptionsClass bitfield word")
+    for acc in ("get_AutoScroll", "set_AutoScroll",
+                "get_IsScoreRepeat", "set_IsScoreRepeat",
+                "get_IsScoreShuffle", "set_IsScoreShuffle",
+                "get_IsDeathAnnounce", "set_IsDeathAnnounce",
+                "get_IsFreeScroll", "set_IsFreeScroll"):
+        if not re.search(r"pub fn %s\(&(?:mut )?self[,)]" % acc, text):
+            raise SystemExit(
+                "patch_options_td: the bitfield accessor %s is missing" % acc)
+    if re.search(r"\.(?:AutoScroll|IsScoreRepeat|IsScoreShuffle|"
+                 r"IsDeathAnnounce|IsFreeScroll)\b", text):
+        raise SystemExit(
+            "patch_options_td: an unpacked OPTIONS.H bitfield access survived")
+    # The constructor below is injected by this script, i.e. after the
+    # normaliser ran, so the normaliser cannot lower its own writes.
+    # Assert they went through the packed accessors.
+    for setter in ("set_AutoScroll", "set_IsScoreRepeat",
+                   "set_IsScoreShuffle", "set_IsDeathAnnounce",
+                   "set_IsFreeScroll"):
+        if "(*this).%s(" % setter not in text:
+            raise SystemExit(
+                "patch_options_td: the constructor does not use %s" % setter)
 
     # --- restore the constructor the normaliser dropped ---------------------
     if "fn default_constructor(" in text:

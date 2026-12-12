@@ -1,50 +1,74 @@
 use std::ffi::{c_char, c_void};
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub type BaseTimerEnum = u32;
 pub const BaseTimerEnum_BT_SYSTEM: BaseTimerEnum = 0;
 pub const BaseTimerEnum_BT_USER: BaseTimerEnum = 1;
 #[repr(C)]
 #[derive(Clone)]
 pub struct TimerClass {
-    pub Started: i64,
-    pub Accumulated: i64,
+    pub Started: i32,
+    pub Accumulated: i32,
     pub TickType: BaseTimerEnum,
 }
 impl TimerClass {
 pub unsafe fn construct(this: *mut Self, mut timer: BaseTimerEnum, mut on: i32) {
-        (&raw mut (*this).Started).write(0_i64);
-        (&raw mut (*this).Accumulated).write(0_i64);
+        (&raw mut (*this).Started).write(0_i32);
+        (&raw mut (*this).Accumulated).write(0_i32);
         (&raw mut (*this).TickType).write(0_u32);
-        (*this).Accumulated = 0_i64;
-        (*this).Started = 0_i64;
+        (*this).Accumulated = 0;
+        (*this).Started = 0;
         (*this).TickType = timer;
         if (on != 0) && ((*TimerSystemOn_0_get_mut()) != 0) {
             (unsafe { TimerClass::Start(this) });
         }
     }
-unsafe fn Get_Ticks(this: *mut Self) -> i64 {
+unsafe fn Get_Ticks(this: *mut Self) -> i32 {
         return (*Record_8_get_mut()).TimerTicks;
     }
-pub unsafe fn Time(this: *mut Self) -> i64 {
+pub unsafe fn Time(this: *mut Self) -> i32 {
         if ((*this).Started != 0) {
-            let mut ticks: i64 = (unsafe { TimerClass::Get_Ticks(this) });
-            (*this).Accumulated += ((ticks) - (((*this).Started) - (1_i64)));
-            (*this).Started = ((ticks) + (1_i64));
+            let mut ticks: i32 = (unsafe { TimerClass::Get_Ticks(this) });
+            (*this).Accumulated += ((ticks) - (((*this).Started) - (1)));
+            (*this).Started = ((ticks) + (1));
         }
         return (*this).Accumulated;
     }
-pub unsafe fn Stop(this: *mut Self) -> i64 {
-        let mut time: i64 = (unsafe { TimerClass::Time(this) });
-        (*this).Started = 0_i64;
+pub unsafe fn Stop(this: *mut Self) -> i32 {
+        let mut time: i32 = (unsafe { TimerClass::Time(this) });
+        (*this).Started = 0;
         return time;
     }
-pub unsafe fn Start(this: *mut Self) -> i64 {
+pub unsafe fn Start(this: *mut Self) -> i32 {
         if !((*this).Started != 0) {
-            (*this).Started = ((unsafe { TimerClass::Get_Ticks(this) }) + (1_i64));
+            (*this).Started = ((unsafe { TimerClass::Get_Ticks(this) }) + (1));
         }
         return (unsafe { TimerClass::Time(this) });
     }
-pub unsafe fn Set(this: *mut Self, mut value: i64, mut start: i32) -> i64 {
-        (*this).Started = 0_i64;
+pub unsafe fn Set(this: *mut Self, mut value: i32, mut start: i32) -> i32 {
+        (*this).Started = 0;
         (*this).Accumulated = value;
         if (start != 0) {
             return (unsafe { TimerClass::Start(this) });
@@ -58,10 +82,10 @@ pub struct CNC_CCDDE_Record {
     pub DebugCalls: i32,
     pub DebugMsgs: [[c_char; 128]; 8],
     pub UninitCalls: i32,
-    pub UninitId: u64,
+    pub UninitId: u32,
     pub UninitResult: i32,
     pub ConnectCalls: i32,
-    pub ConnectId: u64,
+    pub ConnectId: u32,
     pub ConnectName: *mut c_void,
     pub ConnectTopic: *mut c_void,
     pub ConnectContext: *mut c_void,
@@ -70,12 +94,12 @@ pub struct CNC_CCDDE_Record {
     pub DisconnectHandle: *mut c_void,
     pub DisconnectResult: i32,
     pub TransactCalls: i32,
-    pub TransactLen: u64,
+    pub TransactLen: u32,
     pub TransactConv: *mut c_void,
     pub TransactTopic: *mut c_void,
     pub TransactFormat: u32,
     pub TransactType: u32,
-    pub TransactTimeout: u64,
+    pub TransactTimeout: u32,
     pub TransactResult: *mut c_void,
     pub TransactData: [u8; 64],
     pub TransactDataLen: i32,
@@ -84,7 +108,7 @@ pub struct CNC_CCDDE_Record {
     pub InstCtorName2: [c_char; 32],
     pub EnableCbCalls: i32,
     pub EnableCbLast: i32,
-    pub TimerTicks: i64,
+    pub TimerTicks: i32,
 }
 impl Default for CNC_CCDDE_Record {
     fn default() -> Self {
@@ -93,10 +117,10 @@ impl Default for CNC_CCDDE_Record {
                 DebugCalls: 0_i32,
                 DebugMsgs: [[(0 as c_char); 128]; 8],
                 UninitCalls: 0_i32,
-                UninitId: 0_u64,
+                UninitId: 0_u32,
                 UninitResult: 0_i32,
                 ConnectCalls: 0_i32,
-                ConnectId: 0_u64,
+                ConnectId: 0_u32,
                 ConnectName: std::ptr::null_mut(),
                 ConnectTopic: std::ptr::null_mut(),
                 ConnectContext: std::ptr::null_mut(),
@@ -105,12 +129,12 @@ impl Default for CNC_CCDDE_Record {
                 DisconnectHandle: std::ptr::null_mut(),
                 DisconnectResult: 0_i32,
                 TransactCalls: 0_i32,
-                TransactLen: 0_u64,
+                TransactLen: 0_u32,
                 TransactConv: std::ptr::null_mut(),
                 TransactTopic: std::ptr::null_mut(),
                 TransactFormat: 0_u32,
                 TransactType: 0_u32,
-                TransactTimeout: 0_u64,
+                TransactTimeout: 0_u32,
                 TransactResult: std::ptr::null_mut(),
                 TransactData: [0_u8; 64],
                 TransactDataLen: 0_i32,
@@ -119,7 +143,7 @@ impl Default for CNC_CCDDE_Record {
                 InstCtorName2: [(0 as c_char); 32],
                 EnableCbCalls: 0_i32,
                 EnableCbLast: 0_i32,
-                TimerTicks: 0_i64,
+                TimerTicks: 0_i32,
             }
         }
     }
@@ -156,7 +180,7 @@ pub unsafe fn construct(
             .InstCtorCalls
             .postfix_inc();
         if !(name1).is_null() {
-            let mut i: u64 = 0_u64;
+            let mut i: u32 = 0_u32;
             'loop_: while ((*name1.offset((i) as isize)) != 0)
                 && ((i as usize)
                     < ((::std::mem::size_of::<[c_char; 32]>() as usize)
@@ -170,7 +194,7 @@ pub unsafe fn construct(
                 [(i) as usize] = (0 as c_char);
         }
         if !(name2).is_null() {
-            let mut i: u64 = 0_u64;
+            let mut i: u32 = 0_u32;
             'loop_: while ((*name2.offset((i) as isize)) != 0)
                 && ((i as usize)
                     < ((::std::mem::size_of::<[c_char; 32]>() as usize)
@@ -351,11 +375,11 @@ pub unsafe fn Disable(this: *mut Self) {
             (*this).IsEnabled = 0;
         }
     }
-pub unsafe fn Callback(this: *mut Self, mut data: *mut u8, mut length: i64) -> i32 {
-        if ((length) < (0_i64)) {
+pub unsafe fn Callback(this: *mut Self, mut data: *mut u8, mut length: i32) -> i32 {
+        if ((length) < (0)) {
             'switch: {
                 match { length } {
-                    __v if __v == (-1_i32 as i64) => {
+                    __v if __v == -1_i32 => {
                         (unsafe {
                             WWDebugString_19(
                                 (c"RA95 - DDE advisory: client connect detected.".as_ptr())
@@ -364,7 +388,7 @@ pub unsafe fn Callback(this: *mut Self, mut data: *mut u8, mut length: i64) -> i
                         });
                         return 1;
                     }
-                    __v if __v == (-2_i32 as i64) => {
+                    __v if __v == -2_i32 => {
                         (unsafe {
                             WWDebugString_19(
                                 (c"RA95 - DDE advisory: client disconnect detected.".as_ptr())
@@ -403,7 +427,7 @@ pub unsafe fn Callback(this: *mut Self, mut data: *mut u8, mut length: i64) -> i
             );
             length = ((length as usize).wrapping_sub(
                 ((2_usize).wrapping_mul((::std::mem::size_of::<i32>() as usize)) as usize),
-            )) as i64;
+            )) as i32;
             actual_length = ((actual_length as usize).wrapping_sub(
                 ((2_usize).wrapping_mul((::std::mem::size_of::<i32>() as usize)) as usize),
             )) as i32;
@@ -447,11 +471,11 @@ pub unsafe fn Callback(this: *mut Self, mut data: *mut u8, mut length: i64) -> i
                             )
                         });
                         if (*GameTimerInUse_3_get_mut()) {
-                            (*this).LastHeartbeat = ((unsafe {
+                            (*this).LastHeartbeat = (unsafe {
                                 TimerClass::Time(
                                     &raw mut (*GameTimer_2_get_mut()),
                                 )
-                            }) as i32);
+                            });
                         } else {
                             (*this).LastHeartbeat = 0;
                         }
@@ -489,9 +513,9 @@ pub unsafe fn Delete_MPlayer_Game_Info(this: *mut Self) {
         }
     }
 pub unsafe fn Time_Since_Heartbeat(this: *mut Self) -> i32 {
-        return (((unsafe {
+        return ((unsafe {
             TimerClass::Time(&raw mut (*GameTimer_2_get_mut()))
-        }) - ((*this).LastHeartbeat as i64)) as i32);
+        }) - ((*this).LastHeartbeat));
     }
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
@@ -506,7 +530,7 @@ unsafe impl<T> Sync for Record_8_SyncCell<T> {}
 unsafe impl<T> Send for Record_8_SyncCell<T> {}
 
 unsafe fn __static_init_Record_8() -> Record_8_SyncCell<CNC_CCDDE_Record> {
-    Record_8_SyncCell(unsafe {  <CNC_CCDDE_Record>::default() 
+    Record_8_SyncCell(unsafe {  <CNC_CCDDE_Record>::default()
     })
 }
 
@@ -539,7 +563,7 @@ unsafe impl<T> Sync for MainWindow_1_SyncCell<T> {}
 unsafe impl<T> Send for MainWindow_1_SyncCell<T> {}
 
 unsafe fn __static_init_MainWindow_1() -> MainWindow_1_SyncCell<*mut c_void> {
-    MainWindow_1_SyncCell(unsafe {  std::ptr::null_mut() 
+    MainWindow_1_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -572,7 +596,7 @@ unsafe impl<T> Sync for GameTimer_2_SyncCell<T> {}
 unsafe impl<T> Send for GameTimer_2_SyncCell<T> {}
 
 unsafe fn __static_init_GameTimer_2() -> GameTimer_2_SyncCell<TimerClass> {
-    GameTimer_2_SyncCell(unsafe { 
+    GameTimer_2_SyncCell(unsafe {
     {
         let mut __static = {
             let mut __v: TimerClass = std::mem::zeroed();
@@ -614,7 +638,7 @@ unsafe impl<T> Sync for GameTimerInUse_3_SyncCell<T> {}
 unsafe impl<T> Send for GameTimerInUse_3_SyncCell<T> {}
 
 unsafe fn __static_init_GameTimerInUse_3() -> GameTimerInUse_3_SyncCell<bool> {
-    GameTimerInUse_3_SyncCell(unsafe {  false 
+    GameTimerInUse_3_SyncCell(unsafe {  false
     })
 }
 
@@ -647,7 +671,7 @@ unsafe impl<T> Sync for TimerSystemOn_0_SyncCell<T> {}
 unsafe impl<T> Send for TimerSystemOn_0_SyncCell<T> {}
 
 unsafe fn __static_init_TimerSystemOn_0() -> TimerSystemOn_0_SyncCell<i32> {
-    TimerSystemOn_0_SyncCell(unsafe {  0 
+    TimerSystemOn_0_SyncCell(unsafe {  0
     })
 }
 
@@ -695,7 +719,7 @@ pub unsafe fn CNC_CCDDE_Disconnect_Result_Set_15(mut result: i32) {
 pub unsafe fn CNC_CCDDE_Uninit_Result_Set_16(mut result: i32) {
     (*Record_8_get_mut()).UninitResult = result;
 }
-pub unsafe fn CNC_CCDDE_Timer_Ticks_Set_17(mut ticks: i64) {
+pub unsafe fn CNC_CCDDE_Timer_Ticks_Set_17(mut ticks: i32) {
     (*Record_8_get_mut()).TimerTicks = ticks;
 }
 pub unsafe fn CNC_CCDDE_GameTimerInUse_Set_18(mut in_use: i32) {
@@ -707,7 +731,7 @@ pub unsafe fn WWDebugString_19(mut string: *mut c_char) {
         .DebugCalls
         .postfix_inc();
     if ((slot) < (8)) && (!(string).is_null()) {
-        let mut i: u64 = 0_u64;
+        let mut i: u32 = 0_u32;
         'loop_: while ((*string.offset((i) as isize)) != 0)
             && ((i as usize)
                 < ((::std::mem::size_of::<[c_char; 128]>() as usize).wrapping_sub(1_usize)))
@@ -730,7 +754,7 @@ pub unsafe fn DdeUninitialize_23(mut idInst: u64) -> i32 {
     (*Record_8_get_mut())
         .UninitCalls
         .postfix_inc();
-    (*Record_8_get_mut()).UninitId = idInst;
+    (*Record_8_get_mut()).UninitId = (idInst as u32);
     return (*Record_8_get_mut()).UninitResult;
 }
 pub unsafe fn DdeConnect_24(
@@ -742,7 +766,7 @@ pub unsafe fn DdeConnect_24(
     (*Record_8_get_mut())
         .ConnectCalls
         .postfix_inc();
-    (*Record_8_get_mut()).ConnectId = idInst;
+    (*Record_8_get_mut()).ConnectId = (idInst as u32);
     (*Record_8_get_mut()).ConnectName = hszService;
     (*Record_8_get_mut()).ConnectTopic = hszTopic;
     (*Record_8_get_mut()).ConnectContext = pcc;
@@ -765,16 +789,16 @@ pub unsafe fn DdeClientTransaction_26(
     mut dwTimeout: u64,
     mut pdwResult: *mut u64,
 ) -> *mut c_void {
-    let mut n: u64 = cbDataSize;
+    let mut n: u32 = (cbDataSize as u32);
     (*Record_8_get_mut())
         .TransactCalls
         .postfix_inc();
-    (*Record_8_get_mut()).TransactLen = cbDataSize;
+    (*Record_8_get_mut()).TransactLen = (cbDataSize as u32);
     (*Record_8_get_mut()).TransactConv = hConv;
     (*Record_8_get_mut()).TransactTopic = hszItem;
     (*Record_8_get_mut()).TransactFormat = wFmt;
     (*Record_8_get_mut()).TransactType = wType;
-    (*Record_8_get_mut()).TransactTimeout = dwTimeout;
+    (*Record_8_get_mut()).TransactTimeout = (dwTimeout as u32);
     (*Record_8_get_mut()).TransactDataLen =
         if ((n as usize) > (::std::mem::size_of::<[u8; 64]>())) {
             (::std::mem::size_of::<[u8; 64]>() as i32)
@@ -819,7 +843,7 @@ unsafe impl<T> Sync for id_inst_5_SyncCell<T> {}
 unsafe impl<T> Send for id_inst_5_SyncCell<T> {}
 
 unsafe fn __static_init_id_inst_5() -> id_inst_5_SyncCell<u64> {
-    id_inst_5_SyncCell(unsafe {  0_u64 
+    id_inst_5_SyncCell(unsafe {  0_u64
     })
 }
 
@@ -852,7 +876,7 @@ unsafe impl<T> Sync for process_pokes_6_SyncCell<T> {}
 unsafe impl<T> Send for process_pokes_6_SyncCell<T> {}
 
 unsafe fn __static_init_process_pokes_6() -> process_pokes_6_SyncCell<i32> {
-    process_pokes_6_SyncCell(unsafe {  0_i32 
+    process_pokes_6_SyncCell(unsafe {  0_i32
     })
 }
 
@@ -885,7 +909,7 @@ unsafe impl<T> Sync for ascii_name_7_SyncCell<T> {}
 unsafe impl<T> Send for ascii_name_7_SyncCell<T> {}
 
 unsafe fn __static_init_ascii_name_7() -> ascii_name_7_SyncCell<[c_char; 32]> {
-    ascii_name_7_SyncCell(unsafe {  [(0 as c_char); 32] 
+    ascii_name_7_SyncCell(unsafe {  [(0 as c_char); 32]
     })
 }
 
@@ -907,6 +931,34 @@ pub unsafe fn ascii_name_7_get_mut() -> &'static mut [c_char; 32] {
     &mut (*(cell as *const ascii_name_7_SyncCell<[c_char; 32]> as *mut ascii_name_7_SyncCell<[c_char; 32]>)).0
 }
 
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
@@ -919,16 +971,16 @@ unsafe impl<T> Sync for DDEServer_10_SyncCell<T> {}
 unsafe impl<T> Send for DDEServer_10_SyncCell<T> {}
 
 unsafe fn __static_init_DDEServer_10() -> DDEServer_10_SyncCell<DDEServerClass> {
-    DDEServer_10_SyncCell(unsafe { 
+    DDEServer_10_SyncCell(unsafe {
         {
             let mut __static = {
                 let mut __v: DDEServerClass = std::mem::zeroed();
-                
+
                 __v
             };
                         __static
         }
-    
+
     })
 }
 
@@ -961,7 +1013,7 @@ unsafe impl<T> Sync for DDE_Class_27_SyncCell<T> {}
 unsafe impl<T> Send for DDE_Class_27_SyncCell<T> {}
 
 unsafe fn __static_init_DDE_Class_27() -> DDE_Class_27_SyncCell<*mut Instance_Class> {
-    DDE_Class_27_SyncCell(unsafe {  std::ptr::null_mut() 
+    DDE_Class_27_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -994,7 +1046,7 @@ unsafe impl<T> Sync for RA95AlreadyRunning_28_SyncCell<T> {}
 unsafe impl<T> Send for RA95AlreadyRunning_28_SyncCell<T> {}
 
 unsafe fn __static_init_RA95AlreadyRunning_28() -> RA95AlreadyRunning_28_SyncCell<i32> {
-    RA95AlreadyRunning_28_SyncCell(unsafe {  0 
+    RA95AlreadyRunning_28_SyncCell(unsafe {  0
     })
 }
 
@@ -1015,7 +1067,7 @@ pub unsafe fn RA95AlreadyRunning_28_get_mut() -> &'static mut i32 {
     let cell = RA95AlreadyRunning_28.get_or_init(|| unsafe { __static_init_RA95AlreadyRunning_28() });
     &mut (*(cell as *const RA95AlreadyRunning_28_SyncCell<i32> as *mut RA95AlreadyRunning_28_SyncCell<i32>)).0
 }
-pub unsafe fn DDE_Callback_29(mut data: *mut u8, mut length: i64) -> i32 {
+pub unsafe fn DDE_Callback_29(mut data: *mut u8, mut length: i32) -> i32 {
     return (unsafe {
         DDEServerClass::Callback(
             &raw mut (*DDEServer_10_get_mut()),

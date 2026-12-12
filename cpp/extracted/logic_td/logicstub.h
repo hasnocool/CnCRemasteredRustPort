@@ -1,3 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // The closure `logic.cpp` needs from the object model -- the Tiberian Dawn
 // copy.
 //
@@ -150,45 +155,45 @@ class HouseClass {
 		unsigned IsActive;
 		unsigned IsHuman;
 
-		unsigned long NewUScan;
-		unsigned long NewActiveUScan;
-		unsigned long NewIScan;
-		unsigned long NewActiveIScan;
-		unsigned long NewAScan;
-		unsigned long NewActiveAScan;
-		unsigned long NewBScan;
-		unsigned long NewActiveBScan;
+		cnc_ulong NewUScan;
+		cnc_ulong NewActiveUScan;
+		cnc_ulong NewIScan;
+		cnc_ulong NewActiveIScan;
+		cnc_ulong NewAScan;
+		cnc_ulong NewActiveAScan;
+		cnc_ulong NewBScan;
+		cnc_ulong NewActiveBScan;
 
 		/* Fixture-only: the harness's stable identity for this house. */
 		int FixtureId;
 };
 
 /* `EXTERNS.H:112`'s frame clock, read by the shipped timer. */
-extern long Frame;
+extern cnc_long Frame;
 
 /* `FTIMER.H:41-87`, narrowed to the reached `Expired` and assignment. */
 class TCountDownTimerClass {
 	public:
-		TCountDownTimerClass(long set = 0) {
+		TCountDownTimerClass(cnc_long set = 0) {
 			Started = Frame;
 			DelayTime = set;
 		}
 		int Expired(void) const {
 			return(Time() == 0);
 		}
-		long Time(void) const {
-			long remain = DelayTime - (Frame - Started);
+		cnc_long Time(void) const {
+			cnc_long remain = DelayTime - (Frame - Started);
 			if (remain < 0) remain = 0;
 			return(remain);
 		}
-		TCountDownTimerClass &operator=(long set) {
+		TCountDownTimerClass &operator=(cnc_long set) {
 			Started = Frame;
 			DelayTime = set;
 			return(*this);
 		}
 
-		long Started;
-		long DelayTime;
+		cnc_long Started;
+		cnc_long DelayTime;
 };
 
 /* `FUNCTION.H:788`'s `IRandom` route, kept by the `Random_Picky` template. */
@@ -235,7 +240,7 @@ class TFixedIHeapClass {
 extern GameType GameToPlay;
 extern bool CrateMaker;
 extern MapClass Map;
-extern long Frame;
+extern cnc_long Frame;
 extern TCountDownTimerClass CrateTimer;
 extern TFixedIHeapClass<UnitClass> Units;
 extern TFixedIHeapClass<InfantryClass> Infantry;

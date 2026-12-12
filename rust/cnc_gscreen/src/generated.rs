@@ -78,13 +78,36 @@ pub unsafe fn To_Buffer(
             CNC_Record_ToBuffer_10(_page, _dest)
         });
     }
+pub unsafe fn Get_Width(this: *mut Self) -> i32 {
+        return (*this).Width;
+    }
+pub unsafe fn Get_Height(this: *mut Self) -> i32 {
+        return (*this).Height;
+    }
+pub unsafe fn Blit(
+        this: *mut Self,
+        dest: *mut GraphicViewPortClass,
+        mut _a1: i32,
+        mut _a2: i32,
+        mut _a3: i32,
+        mut _a4: i32,
+        mut _a5: i32,
+        mut _a6: i32,
+        mut _a7: i32,
+    ) {
+        (unsafe {
+            let _src: i32 = (*this).CNC_ID;
+            let _dst: i32 = (*dest).CNC_ID;
+            CNC_Record_ShadowBlit_11(_src, _dst)
+        });
+    }
 }
 impl Default for GraphicBufferClass {
     fn default() -> Self {
         unsafe {
             {
                 let mut __v: GraphicBufferClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -290,7 +313,7 @@ impl Default for GadgetClass {
         unsafe {
             {
                 let mut __v: GadgetClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -536,13 +559,19 @@ pub unsafe fn Blit_Display(&mut self) {
         });
         (unsafe { BEnd_27((anon_4_BENCH_BLIT_DISPLAY as i32)) });
     }
+pub unsafe fn AI(&mut self, key: *mut i32, _a1: i32, _a2: i32) {
+        (unsafe { cnc_gscreen_rec_ai(((*key) as i32)) });
+    }
+pub unsafe fn Draw_It(&mut self, forced: bool) {
+        (unsafe { cnc_gscreen_rec_draw_it((forced as i32)) });
+    }
 }
 impl Default for GScreenClass {
     fn default() -> Self {
         unsafe {
             {
                 let mut __v: GScreenClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -560,7 +589,7 @@ unsafe impl<T> Sync for Buttons_19_SyncCell<T> {}
 unsafe impl<T> Send for Buttons_19_SyncCell<T> {}
 
 unsafe fn __static_init_Buttons_19() -> Buttons_19_SyncCell<*mut GadgetClass> {
-    Buttons_19_SyncCell(unsafe {  std::ptr::null_mut() 
+    Buttons_19_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -593,7 +622,7 @@ unsafe impl<T> Sync for ShadowPage_20_SyncCell<T> {}
 unsafe impl<T> Send for ShadowPage_20_SyncCell<T> {}
 
 unsafe fn __static_init_ShadowPage_20() -> ShadowPage_20_SyncCell<*mut GraphicBufferClass> {
-    ShadowPage_20_SyncCell(unsafe {  std::ptr::null_mut() 
+    ShadowPage_20_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -618,233 +647,233 @@ pub unsafe fn ShadowPage_20_get_mut() -> &'static mut *mut GraphicBufferClass {
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct RECORD_29_SyncCell<T>(T);
-impl<T> std::ops::Deref for RECORD_29_SyncCell<T> {
+struct RECORD_31_SyncCell<T>(T);
+impl<T> std::ops::Deref for RECORD_31_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for RECORD_29_SyncCell<T> {}
-unsafe impl<T> Send for RECORD_29_SyncCell<T> {}
+unsafe impl<T> Sync for RECORD_31_SyncCell<T> {}
+unsafe impl<T> Send for RECORD_31_SyncCell<T> {}
 
-unsafe fn __static_init_RECORD_29() -> RECORD_29_SyncCell<CNC_GScreen_Record> {
-    RECORD_29_SyncCell(unsafe {  <CNC_GScreen_Record>::default() 
+unsafe fn __static_init_RECORD_31() -> RECORD_31_SyncCell<CNC_GScreen_Record> {
+    RECORD_31_SyncCell(unsafe {  <CNC_GScreen_Record>::default()
     })
 }
 
 /// The static, initialised exactly once.
-pub static RECORD_29: std::sync::OnceLock<RECORD_29_SyncCell<CNC_GScreen_Record>> = std::sync::OnceLock::new();
+pub static RECORD_31: std::sync::OnceLock<RECORD_31_SyncCell<CNC_GScreen_Record>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn RECORD_29_get() -> &'static CNC_GScreen_Record {
-    &RECORD_29.get_or_init(|| unsafe { __static_init_RECORD_29() }).0
+pub unsafe fn RECORD_31_get() -> &'static CNC_GScreen_Record {
+    &RECORD_31.get_or_init(|| unsafe { __static_init_RECORD_31() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn RECORD_29_get_mut() -> &'static mut CNC_GScreen_Record {
-    let cell = RECORD_29.get_or_init(|| unsafe { __static_init_RECORD_29() });
-    &mut (*(cell as *const RECORD_29_SyncCell<CNC_GScreen_Record> as *mut RECORD_29_SyncCell<CNC_GScreen_Record>)).0
+pub unsafe fn RECORD_31_get_mut() -> &'static mut CNC_GScreen_Record {
+    let cell = RECORD_31.get_or_init(|| unsafe { __static_init_RECORD_31() });
+    &mut (*(cell as *const RECORD_31_SyncCell<CNC_GScreen_Record> as *mut RECORD_31_SyncCell<CNC_GScreen_Record>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct KEY_QUEUE_30_SyncCell<T>(T);
-impl<T> std::ops::Deref for KEY_QUEUE_30_SyncCell<T> {
+struct KEY_QUEUE_32_SyncCell<T>(T);
+impl<T> std::ops::Deref for KEY_QUEUE_32_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for KEY_QUEUE_30_SyncCell<T> {}
-unsafe impl<T> Send for KEY_QUEUE_30_SyncCell<T> {}
+unsafe impl<T> Sync for KEY_QUEUE_32_SyncCell<T> {}
+unsafe impl<T> Send for KEY_QUEUE_32_SyncCell<T> {}
 
-unsafe fn __static_init_KEY_QUEUE_30() -> KEY_QUEUE_30_SyncCell<[i32; 16]> {
-    KEY_QUEUE_30_SyncCell(unsafe {  [0_i32; 16] 
+unsafe fn __static_init_KEY_QUEUE_32() -> KEY_QUEUE_32_SyncCell<[i32; 16]> {
+    KEY_QUEUE_32_SyncCell(unsafe {  [0_i32; 16]
     })
 }
 
 /// The static, initialised exactly once.
-pub static KEY_QUEUE_30: std::sync::OnceLock<KEY_QUEUE_30_SyncCell<[i32; 16]>> = std::sync::OnceLock::new();
+pub static KEY_QUEUE_32: std::sync::OnceLock<KEY_QUEUE_32_SyncCell<[i32; 16]>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn KEY_QUEUE_30_get() -> &'static [i32; 16] {
-    &KEY_QUEUE_30.get_or_init(|| unsafe { __static_init_KEY_QUEUE_30() }).0
+pub unsafe fn KEY_QUEUE_32_get() -> &'static [i32; 16] {
+    &KEY_QUEUE_32.get_or_init(|| unsafe { __static_init_KEY_QUEUE_32() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn KEY_QUEUE_30_get_mut() -> &'static mut [i32; 16] {
-    let cell = KEY_QUEUE_30.get_or_init(|| unsafe { __static_init_KEY_QUEUE_30() });
-    &mut (*(cell as *const KEY_QUEUE_30_SyncCell<[i32; 16]> as *mut KEY_QUEUE_30_SyncCell<[i32; 16]>)).0
+pub unsafe fn KEY_QUEUE_32_get_mut() -> &'static mut [i32; 16] {
+    let cell = KEY_QUEUE_32.get_or_init(|| unsafe { __static_init_KEY_QUEUE_32() });
+    &mut (*(cell as *const KEY_QUEUE_32_SyncCell<[i32; 16]> as *mut KEY_QUEUE_32_SyncCell<[i32; 16]>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct KEY_HEAD_31_SyncCell<T>(T);
-impl<T> std::ops::Deref for KEY_HEAD_31_SyncCell<T> {
+struct KEY_HEAD_33_SyncCell<T>(T);
+impl<T> std::ops::Deref for KEY_HEAD_33_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for KEY_HEAD_31_SyncCell<T> {}
-unsafe impl<T> Send for KEY_HEAD_31_SyncCell<T> {}
+unsafe impl<T> Sync for KEY_HEAD_33_SyncCell<T> {}
+unsafe impl<T> Send for KEY_HEAD_33_SyncCell<T> {}
 
-unsafe fn __static_init_KEY_HEAD_31() -> KEY_HEAD_31_SyncCell<i32> {
-    KEY_HEAD_31_SyncCell(unsafe {  0_i32 
+unsafe fn __static_init_KEY_HEAD_33() -> KEY_HEAD_33_SyncCell<i32> {
+    KEY_HEAD_33_SyncCell(unsafe {  0_i32
     })
 }
 
 /// The static, initialised exactly once.
-pub static KEY_HEAD_31: std::sync::OnceLock<KEY_HEAD_31_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static KEY_HEAD_33: std::sync::OnceLock<KEY_HEAD_33_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn KEY_HEAD_31_get() -> &'static i32 {
-    &KEY_HEAD_31.get_or_init(|| unsafe { __static_init_KEY_HEAD_31() }).0
+pub unsafe fn KEY_HEAD_33_get() -> &'static i32 {
+    &KEY_HEAD_33.get_or_init(|| unsafe { __static_init_KEY_HEAD_33() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn KEY_HEAD_31_get_mut() -> &'static mut i32 {
-    let cell = KEY_HEAD_31.get_or_init(|| unsafe { __static_init_KEY_HEAD_31() });
-    &mut (*(cell as *const KEY_HEAD_31_SyncCell<i32> as *mut KEY_HEAD_31_SyncCell<i32>)).0
+pub unsafe fn KEY_HEAD_33_get_mut() -> &'static mut i32 {
+    let cell = KEY_HEAD_33.get_or_init(|| unsafe { __static_init_KEY_HEAD_33() });
+    &mut (*(cell as *const KEY_HEAD_33_SyncCell<i32> as *mut KEY_HEAD_33_SyncCell<i32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct KEY_TAIL_32_SyncCell<T>(T);
-impl<T> std::ops::Deref for KEY_TAIL_32_SyncCell<T> {
+struct KEY_TAIL_34_SyncCell<T>(T);
+impl<T> std::ops::Deref for KEY_TAIL_34_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for KEY_TAIL_32_SyncCell<T> {}
-unsafe impl<T> Send for KEY_TAIL_32_SyncCell<T> {}
+unsafe impl<T> Sync for KEY_TAIL_34_SyncCell<T> {}
+unsafe impl<T> Send for KEY_TAIL_34_SyncCell<T> {}
 
-unsafe fn __static_init_KEY_TAIL_32() -> KEY_TAIL_32_SyncCell<i32> {
-    KEY_TAIL_32_SyncCell(unsafe {  0_i32 
+unsafe fn __static_init_KEY_TAIL_34() -> KEY_TAIL_34_SyncCell<i32> {
+    KEY_TAIL_34_SyncCell(unsafe {  0_i32
     })
 }
 
 /// The static, initialised exactly once.
-pub static KEY_TAIL_32: std::sync::OnceLock<KEY_TAIL_32_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static KEY_TAIL_34: std::sync::OnceLock<KEY_TAIL_34_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn KEY_TAIL_32_get() -> &'static i32 {
-    &KEY_TAIL_32.get_or_init(|| unsafe { __static_init_KEY_TAIL_32() }).0
+pub unsafe fn KEY_TAIL_34_get() -> &'static i32 {
+    &KEY_TAIL_34.get_or_init(|| unsafe { __static_init_KEY_TAIL_34() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn KEY_TAIL_32_get_mut() -> &'static mut i32 {
-    let cell = KEY_TAIL_32.get_or_init(|| unsafe { __static_init_KEY_TAIL_32() });
-    &mut (*(cell as *const KEY_TAIL_32_SyncCell<i32> as *mut KEY_TAIL_32_SyncCell<i32>)).0
+pub unsafe fn KEY_TAIL_34_get_mut() -> &'static mut i32 {
+    let cell = KEY_TAIL_34.get_or_init(|| unsafe { __static_init_KEY_TAIL_34() });
+    &mut (*(cell as *const KEY_TAIL_34_SyncCell<i32> as *mut KEY_TAIL_34_SyncCell<i32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct INPUT_QUEUE_33_SyncCell<T>(T);
-impl<T> std::ops::Deref for INPUT_QUEUE_33_SyncCell<T> {
+struct INPUT_QUEUE_35_SyncCell<T>(T);
+impl<T> std::ops::Deref for INPUT_QUEUE_35_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for INPUT_QUEUE_33_SyncCell<T> {}
-unsafe impl<T> Send for INPUT_QUEUE_33_SyncCell<T> {}
+unsafe impl<T> Sync for INPUT_QUEUE_35_SyncCell<T> {}
+unsafe impl<T> Send for INPUT_QUEUE_35_SyncCell<T> {}
 
-unsafe fn __static_init_INPUT_QUEUE_33() -> INPUT_QUEUE_33_SyncCell<[i32; 16]> {
-    INPUT_QUEUE_33_SyncCell(unsafe {  [0_i32; 16] 
+unsafe fn __static_init_INPUT_QUEUE_35() -> INPUT_QUEUE_35_SyncCell<[i32; 16]> {
+    INPUT_QUEUE_35_SyncCell(unsafe {  [0_i32; 16]
     })
 }
 
 /// The static, initialised exactly once.
-pub static INPUT_QUEUE_33: std::sync::OnceLock<INPUT_QUEUE_33_SyncCell<[i32; 16]>> = std::sync::OnceLock::new();
+pub static INPUT_QUEUE_35: std::sync::OnceLock<INPUT_QUEUE_35_SyncCell<[i32; 16]>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn INPUT_QUEUE_33_get() -> &'static [i32; 16] {
-    &INPUT_QUEUE_33.get_or_init(|| unsafe { __static_init_INPUT_QUEUE_33() }).0
+pub unsafe fn INPUT_QUEUE_35_get() -> &'static [i32; 16] {
+    &INPUT_QUEUE_35.get_or_init(|| unsafe { __static_init_INPUT_QUEUE_35() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn INPUT_QUEUE_33_get_mut() -> &'static mut [i32; 16] {
-    let cell = INPUT_QUEUE_33.get_or_init(|| unsafe { __static_init_INPUT_QUEUE_33() });
-    &mut (*(cell as *const INPUT_QUEUE_33_SyncCell<[i32; 16]> as *mut INPUT_QUEUE_33_SyncCell<[i32; 16]>)).0
+pub unsafe fn INPUT_QUEUE_35_get_mut() -> &'static mut [i32; 16] {
+    let cell = INPUT_QUEUE_35.get_or_init(|| unsafe { __static_init_INPUT_QUEUE_35() });
+    &mut (*(cell as *const INPUT_QUEUE_35_SyncCell<[i32; 16]> as *mut INPUT_QUEUE_35_SyncCell<[i32; 16]>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct INPUT_HEAD_34_SyncCell<T>(T);
-impl<T> std::ops::Deref for INPUT_HEAD_34_SyncCell<T> {
+struct INPUT_HEAD_36_SyncCell<T>(T);
+impl<T> std::ops::Deref for INPUT_HEAD_36_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for INPUT_HEAD_34_SyncCell<T> {}
-unsafe impl<T> Send for INPUT_HEAD_34_SyncCell<T> {}
+unsafe impl<T> Sync for INPUT_HEAD_36_SyncCell<T> {}
+unsafe impl<T> Send for INPUT_HEAD_36_SyncCell<T> {}
 
-unsafe fn __static_init_INPUT_HEAD_34() -> INPUT_HEAD_34_SyncCell<i32> {
-    INPUT_HEAD_34_SyncCell(unsafe {  0_i32 
+unsafe fn __static_init_INPUT_HEAD_36() -> INPUT_HEAD_36_SyncCell<i32> {
+    INPUT_HEAD_36_SyncCell(unsafe {  0_i32
     })
 }
 
 /// The static, initialised exactly once.
-pub static INPUT_HEAD_34: std::sync::OnceLock<INPUT_HEAD_34_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static INPUT_HEAD_36: std::sync::OnceLock<INPUT_HEAD_36_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn INPUT_HEAD_34_get() -> &'static i32 {
-    &INPUT_HEAD_34.get_or_init(|| unsafe { __static_init_INPUT_HEAD_34() }).0
+pub unsafe fn INPUT_HEAD_36_get() -> &'static i32 {
+    &INPUT_HEAD_36.get_or_init(|| unsafe { __static_init_INPUT_HEAD_36() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn INPUT_HEAD_34_get_mut() -> &'static mut i32 {
-    let cell = INPUT_HEAD_34.get_or_init(|| unsafe { __static_init_INPUT_HEAD_34() });
-    &mut (*(cell as *const INPUT_HEAD_34_SyncCell<i32> as *mut INPUT_HEAD_34_SyncCell<i32>)).0
+pub unsafe fn INPUT_HEAD_36_get_mut() -> &'static mut i32 {
+    let cell = INPUT_HEAD_36.get_or_init(|| unsafe { __static_init_INPUT_HEAD_36() });
+    &mut (*(cell as *const INPUT_HEAD_36_SyncCell<i32> as *mut INPUT_HEAD_36_SyncCell<i32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct INPUT_TAIL_35_SyncCell<T>(T);
-impl<T> std::ops::Deref for INPUT_TAIL_35_SyncCell<T> {
+struct INPUT_TAIL_37_SyncCell<T>(T);
+impl<T> std::ops::Deref for INPUT_TAIL_37_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for INPUT_TAIL_35_SyncCell<T> {}
-unsafe impl<T> Send for INPUT_TAIL_35_SyncCell<T> {}
+unsafe impl<T> Sync for INPUT_TAIL_37_SyncCell<T> {}
+unsafe impl<T> Send for INPUT_TAIL_37_SyncCell<T> {}
 
-unsafe fn __static_init_INPUT_TAIL_35() -> INPUT_TAIL_35_SyncCell<i32> {
-    INPUT_TAIL_35_SyncCell(unsafe {  0_i32 
+unsafe fn __static_init_INPUT_TAIL_37() -> INPUT_TAIL_37_SyncCell<i32> {
+    INPUT_TAIL_37_SyncCell(unsafe {  0_i32
     })
 }
 
 /// The static, initialised exactly once.
-pub static INPUT_TAIL_35: std::sync::OnceLock<INPUT_TAIL_35_SyncCell<i32>> = std::sync::OnceLock::new();
+pub static INPUT_TAIL_37: std::sync::OnceLock<INPUT_TAIL_37_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn INPUT_TAIL_35_get() -> &'static i32 {
-    &INPUT_TAIL_35.get_or_init(|| unsafe { __static_init_INPUT_TAIL_35() }).0
+pub unsafe fn INPUT_TAIL_37_get() -> &'static i32 {
+    &INPUT_TAIL_37.get_or_init(|| unsafe { __static_init_INPUT_TAIL_37() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn INPUT_TAIL_35_get_mut() -> &'static mut i32 {
-    let cell = INPUT_TAIL_35.get_or_init(|| unsafe { __static_init_INPUT_TAIL_35() });
-    &mut (*(cell as *const INPUT_TAIL_35_SyncCell<i32> as *mut INPUT_TAIL_35_SyncCell<i32>)).0
+pub unsafe fn INPUT_TAIL_37_get_mut() -> &'static mut i32 {
+    let cell = INPUT_TAIL_37.get_or_init(|| unsafe { __static_init_INPUT_TAIL_37() });
+    &mut (*(cell as *const INPUT_TAIL_37_SyncCell<i32> as *mut INPUT_TAIL_37_SyncCell<i32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
@@ -858,7 +887,7 @@ unsafe impl<T> Sync for SeenBuff_1_SyncCell<T> {}
 unsafe impl<T> Send for SeenBuff_1_SyncCell<T> {}
 
 unsafe fn __static_init_SeenBuff_1() -> SeenBuff_1_SyncCell<GraphicViewPortClass> {
-    SeenBuff_1_SyncCell(unsafe {  <GraphicViewPortClass>::default() 
+    SeenBuff_1_SyncCell(unsafe {  <GraphicViewPortClass>::default()
     })
 }
 
@@ -891,13 +920,13 @@ unsafe impl<T> Sync for HidPage_2_SyncCell<T> {}
 unsafe impl<T> Send for HidPage_2_SyncCell<T> {}
 
 unsafe fn __static_init_HidPage_2() -> HidPage_2_SyncCell<GraphicBufferClass> {
-    HidPage_2_SyncCell(unsafe { 
+    HidPage_2_SyncCell(unsafe {
         {
             let mut __v: GraphicBufferClass = std::mem::zeroed();
-            
+
             __v
         }
-    
+
     })
 }
 
@@ -930,13 +959,13 @@ unsafe impl<T> Sync for SeenPage_3_SyncCell<T> {}
 unsafe impl<T> Send for SeenPage_3_SyncCell<T> {}
 
 unsafe fn __static_init_SeenPage_3() -> SeenPage_3_SyncCell<GraphicBufferClass> {
-    SeenPage_3_SyncCell(unsafe { 
+    SeenPage_3_SyncCell(unsafe {
         {
             let mut __v: GraphicBufferClass = std::mem::zeroed();
-            
+
             __v
         }
-    
+
     })
 }
 
@@ -969,7 +998,7 @@ unsafe impl<T> Sync for Keyboard_5_SyncCell<T> {}
 unsafe impl<T> Send for Keyboard_5_SyncCell<T> {}
 
 unsafe fn __static_init_Keyboard_5() -> Keyboard_5_SyncCell<*mut KeyboardClass> {
-    Keyboard_5_SyncCell(unsafe {  std::ptr::null_mut() 
+    Keyboard_5_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -1002,7 +1031,7 @@ unsafe impl<T> Sync for WWMouse_6_SyncCell<T> {}
 unsafe impl<T> Send for WWMouse_6_SyncCell<T> {}
 
 unsafe fn __static_init_WWMouse_6() -> WWMouse_6_SyncCell<*mut MouseClass> {
-    WWMouse_6_SyncCell(unsafe {  std::ptr::null_mut() 
+    WWMouse_6_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -1035,7 +1064,7 @@ unsafe impl<T> Sync for Map_7_SyncCell<T> {}
 unsafe impl<T> Send for Map_7_SyncCell<T> {}
 
 unsafe fn __static_init_Map_7() -> Map_7_SyncCell<MapClass> {
-    Map_7_SyncCell(unsafe {  <MapClass>::default() 
+    Map_7_SyncCell(unsafe {  <MapClass>::default()
     })
 }
 
@@ -1068,7 +1097,7 @@ unsafe impl<T> Sync for Session_8_SyncCell<T> {}
 unsafe impl<T> Send for Session_8_SyncCell<T> {}
 
 unsafe fn __static_init_Session_8() -> Session_8_SyncCell<SessionClass> {
-    Session_8_SyncCell(unsafe {  <SessionClass>::default() 
+    Session_8_SyncCell(unsafe {  <SessionClass>::default()
     })
 }
 
@@ -1092,103 +1121,103 @@ pub unsafe fn Session_8_get_mut() -> &'static mut SessionClass {
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct KEYBOARD_36_SyncCell<T>(T);
-impl<T> std::ops::Deref for KEYBOARD_36_SyncCell<T> {
+struct KEYBOARD_38_SyncCell<T>(T);
+impl<T> std::ops::Deref for KEYBOARD_38_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for KEYBOARD_36_SyncCell<T> {}
-unsafe impl<T> Send for KEYBOARD_36_SyncCell<T> {}
+unsafe impl<T> Sync for KEYBOARD_38_SyncCell<T> {}
+unsafe impl<T> Send for KEYBOARD_38_SyncCell<T> {}
 
-unsafe fn __static_init_KEYBOARD_36() -> KEYBOARD_36_SyncCell<KeyboardClass> {
-    KEYBOARD_36_SyncCell(unsafe {  <KeyboardClass>::default() 
+unsafe fn __static_init_KEYBOARD_38() -> KEYBOARD_38_SyncCell<KeyboardClass> {
+    KEYBOARD_38_SyncCell(unsafe {  <KeyboardClass>::default()
     })
 }
 
 /// The static, initialised exactly once.
-pub static KEYBOARD_36: std::sync::OnceLock<KEYBOARD_36_SyncCell<KeyboardClass>> = std::sync::OnceLock::new();
+pub static KEYBOARD_38: std::sync::OnceLock<KEYBOARD_38_SyncCell<KeyboardClass>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn KEYBOARD_36_get() -> &'static KeyboardClass {
-    &KEYBOARD_36.get_or_init(|| unsafe { __static_init_KEYBOARD_36() }).0
+pub unsafe fn KEYBOARD_38_get() -> &'static KeyboardClass {
+    &KEYBOARD_38.get_or_init(|| unsafe { __static_init_KEYBOARD_38() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn KEYBOARD_36_get_mut() -> &'static mut KeyboardClass {
-    let cell = KEYBOARD_36.get_or_init(|| unsafe { __static_init_KEYBOARD_36() });
-    &mut (*(cell as *const KEYBOARD_36_SyncCell<KeyboardClass> as *mut KEYBOARD_36_SyncCell<KeyboardClass>)).0
+pub unsafe fn KEYBOARD_38_get_mut() -> &'static mut KeyboardClass {
+    let cell = KEYBOARD_38.get_or_init(|| unsafe { __static_init_KEYBOARD_38() });
+    &mut (*(cell as *const KEYBOARD_38_SyncCell<KeyboardClass> as *mut KEYBOARD_38_SyncCell<KeyboardClass>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct MOUSE_37_SyncCell<T>(T);
-impl<T> std::ops::Deref for MOUSE_37_SyncCell<T> {
+struct MOUSE_39_SyncCell<T>(T);
+impl<T> std::ops::Deref for MOUSE_39_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for MOUSE_37_SyncCell<T> {}
-unsafe impl<T> Send for MOUSE_37_SyncCell<T> {}
+unsafe impl<T> Sync for MOUSE_39_SyncCell<T> {}
+unsafe impl<T> Send for MOUSE_39_SyncCell<T> {}
 
-unsafe fn __static_init_MOUSE_37() -> MOUSE_37_SyncCell<MouseClass> {
-    MOUSE_37_SyncCell(unsafe {  <MouseClass>::default() 
+unsafe fn __static_init_MOUSE_39() -> MOUSE_39_SyncCell<MouseClass> {
+    MOUSE_39_SyncCell(unsafe {  <MouseClass>::default()
     })
 }
 
 /// The static, initialised exactly once.
-pub static MOUSE_37: std::sync::OnceLock<MOUSE_37_SyncCell<MouseClass>> = std::sync::OnceLock::new();
+pub static MOUSE_39: std::sync::OnceLock<MOUSE_39_SyncCell<MouseClass>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn MOUSE_37_get() -> &'static MouseClass {
-    &MOUSE_37.get_or_init(|| unsafe { __static_init_MOUSE_37() }).0
+pub unsafe fn MOUSE_39_get() -> &'static MouseClass {
+    &MOUSE_39.get_or_init(|| unsafe { __static_init_MOUSE_39() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn MOUSE_37_get_mut() -> &'static mut MouseClass {
-    let cell = MOUSE_37.get_or_init(|| unsafe { __static_init_MOUSE_37() });
-    &mut (*(cell as *const MOUSE_37_SyncCell<MouseClass> as *mut MOUSE_37_SyncCell<MouseClass>)).0
+pub unsafe fn MOUSE_39_get_mut() -> &'static mut MouseClass {
+    let cell = MOUSE_39.get_or_init(|| unsafe { __static_init_MOUSE_39() });
+    &mut (*(cell as *const MOUSE_39_SyncCell<MouseClass> as *mut MOUSE_39_SyncCell<MouseClass>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct LOGIC_PAGE_38_SyncCell<T>(T);
-impl<T> std::ops::Deref for LOGIC_PAGE_38_SyncCell<T> {
+struct LOGIC_PAGE_40_SyncCell<T>(T);
+impl<T> std::ops::Deref for LOGIC_PAGE_40_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for LOGIC_PAGE_38_SyncCell<T> {}
-unsafe impl<T> Send for LOGIC_PAGE_38_SyncCell<T> {}
+unsafe impl<T> Sync for LOGIC_PAGE_40_SyncCell<T> {}
+unsafe impl<T> Send for LOGIC_PAGE_40_SyncCell<T> {}
 
-unsafe fn __static_init_LOGIC_PAGE_38() -> LOGIC_PAGE_38_SyncCell<*mut GraphicViewPortClass> {
-    LOGIC_PAGE_38_SyncCell(unsafe {  std::ptr::null_mut() 
+unsafe fn __static_init_LOGIC_PAGE_40() -> LOGIC_PAGE_40_SyncCell<*mut GraphicViewPortClass> {
+    LOGIC_PAGE_40_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
 /// The static, initialised exactly once.
-pub static LOGIC_PAGE_38: std::sync::OnceLock<LOGIC_PAGE_38_SyncCell<*mut GraphicViewPortClass>> = std::sync::OnceLock::new();
+pub static LOGIC_PAGE_40: std::sync::OnceLock<LOGIC_PAGE_40_SyncCell<*mut GraphicViewPortClass>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn LOGIC_PAGE_38_get() -> &'static *mut GraphicViewPortClass {
-    &LOGIC_PAGE_38.get_or_init(|| unsafe { __static_init_LOGIC_PAGE_38() }).0
+pub unsafe fn LOGIC_PAGE_40_get() -> &'static *mut GraphicViewPortClass {
+    &LOGIC_PAGE_40.get_or_init(|| unsafe { __static_init_LOGIC_PAGE_40() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn LOGIC_PAGE_38_get_mut() -> &'static mut *mut GraphicViewPortClass {
-    let cell = LOGIC_PAGE_38.get_or_init(|| unsafe { __static_init_LOGIC_PAGE_38() });
-    &mut (*(cell as *const LOGIC_PAGE_38_SyncCell<*mut GraphicViewPortClass> as *mut LOGIC_PAGE_38_SyncCell<*mut GraphicViewPortClass>)).0
+pub unsafe fn LOGIC_PAGE_40_get_mut() -> &'static mut *mut GraphicViewPortClass {
+    let cell = LOGIC_PAGE_40.get_or_init(|| unsafe { __static_init_LOGIC_PAGE_40() });
+    &mut (*(cell as *const LOGIC_PAGE_40_SyncCell<*mut GraphicViewPortClass> as *mut LOGIC_PAGE_40_SyncCell<*mut GraphicViewPortClass>)).0
 }
-pub unsafe fn Init_Pages_39() {
+pub unsafe fn Init_Pages_41() {
     (*SeenBuff_1_get_mut()).Width = 320;
     (*SeenBuff_1_get_mut()).Height = 200;
     (*SeenBuff_1_get_mut()).CNC_ID = 0;
@@ -1199,11 +1228,11 @@ pub unsafe fn Init_Pages_39() {
     (*SeenPage_3_get_mut()).Height = 200;
     (*SeenPage_3_get_mut()).CNC_ID = 2;
     (*Keyboard_5_get_mut()) =
-        (&raw mut (*KEYBOARD_36_get_mut())
+        (&raw mut (*KEYBOARD_38_get_mut())
             as *mut KeyboardClass);
     (*WWMouse_6_get_mut()) =
-        (&raw mut (*MOUSE_37_get_mut()) as *mut MouseClass);
-    (*LOGIC_PAGE_38_get_mut()) =
+        (&raw mut (*MOUSE_39_get_mut()) as *mut MouseClass);
+    (*LOGIC_PAGE_40_get_mut()) =
         (&raw mut (*SeenBuff_1_get_mut())
             as *mut GraphicViewPortClass);
     (*Map_7_get_mut()).TacLeptonWidth = 24;
@@ -1213,87 +1242,87 @@ pub unsafe fn Init_Pages_39() {
     (*Session_8_get_mut()).Type = 0;
 }
 pub unsafe fn cnc_gscreen_record_get() -> *const CNC_GScreen_Record {
-    return (&raw mut (*RECORD_29_get_mut())
+    return (&raw mut (*RECORD_31_get_mut())
         as *mut CNC_GScreen_Record)
         .cast_const();
 }
 pub unsafe fn cnc_gscreen_record_reset_fn() {
-    (unsafe { Init_Pages_39() });
-    (*RECORD_29_get_mut()) = <CNC_GScreen_Record>::default();
-    (*KEY_HEAD_31_get_mut()) = 0;
-    (*KEY_TAIL_32_get_mut()) = 0;
-    (*INPUT_HEAD_34_get_mut()) = 0;
-    (*INPUT_TAIL_35_get_mut()) = 0;
-    (*LOGIC_PAGE_38_get_mut()) =
+    (unsafe { Init_Pages_41() });
+    (*RECORD_31_get_mut()) = <CNC_GScreen_Record>::default();
+    (*KEY_HEAD_33_get_mut()) = 0;
+    (*KEY_TAIL_34_get_mut()) = 0;
+    (*INPUT_HEAD_36_get_mut()) = 0;
+    (*INPUT_TAIL_37_get_mut()) = 0;
+    (*LOGIC_PAGE_40_get_mut()) =
         (&raw mut (*SeenBuff_1_get_mut())
             as *mut GraphicViewPortClass);
 }
 pub unsafe fn cnc_gscreen_push_key_fn(mut key: i32) {
-    (*KEY_QUEUE_30_get_mut())
-        [((*KEY_TAIL_32_get_mut()) % (16)) as usize] = key;
-    (*KEY_TAIL_32_get_mut()).postfix_inc();
+    (*KEY_QUEUE_32_get_mut())
+        [((*KEY_TAIL_34_get_mut()) % (16)) as usize] = key;
+    (*KEY_TAIL_34_get_mut()).postfix_inc();
 }
 pub unsafe fn cnc_gscreen_push_input_fn(mut key: i32) {
-    (*INPUT_QUEUE_33_get_mut())
-        [((*INPUT_TAIL_35_get_mut()) % (16)) as usize] = key;
-    (*INPUT_TAIL_35_get_mut()).postfix_inc();
+    (*INPUT_QUEUE_35_get_mut())
+        [((*INPUT_TAIL_37_get_mut()) % (16)) as usize] = key;
+    (*INPUT_TAIL_37_get_mut()).postfix_inc();
 }
-pub unsafe fn CNC_Peek_Key_44() -> i32 {
-    if ((*KEY_HEAD_31_get_mut())
-        == (*KEY_TAIL_32_get_mut()))
+pub unsafe fn CNC_Peek_Key_46() -> i32 {
+    if ((*KEY_HEAD_33_get_mut())
+        == (*KEY_TAIL_34_get_mut()))
     {
         return (0);
     }
-    return ((*KEY_QUEUE_30_get_mut())
-        [((*KEY_HEAD_31_get_mut()) % (16)) as usize]);
+    return ((*KEY_QUEUE_32_get_mut())
+        [((*KEY_HEAD_33_get_mut()) % (16)) as usize]);
 }
-pub unsafe fn CNC_Next_Key_45() -> i32 {
-    if ((*KEY_HEAD_31_get_mut())
-        == (*KEY_TAIL_32_get_mut()))
+pub unsafe fn CNC_Next_Key_47() -> i32 {
+    if ((*KEY_HEAD_33_get_mut())
+        == (*KEY_TAIL_34_get_mut()))
     {
         return (0);
     }
-    let mut key: i32 = (*KEY_QUEUE_30_get_mut())
-        [((*KEY_HEAD_31_get_mut()) % (16)) as usize];
-    (*KEY_HEAD_31_get_mut()).postfix_inc();
+    let mut key: i32 = (*KEY_QUEUE_32_get_mut())
+        [((*KEY_HEAD_33_get_mut()) % (16)) as usize];
+    (*KEY_HEAD_33_get_mut()).postfix_inc();
     return (key);
 }
 pub unsafe fn CNC_Next_Input_17() -> i32 {
-    if ((*INPUT_HEAD_34_get_mut())
-        == (*INPUT_TAIL_35_get_mut()))
+    if ((*INPUT_HEAD_36_get_mut())
+        == (*INPUT_TAIL_37_get_mut()))
     {
         return (0);
     }
-    let mut key: i32 = (*INPUT_QUEUE_33_get_mut())
-        [((*INPUT_HEAD_34_get_mut()) % (16)) as usize];
-    (*INPUT_HEAD_34_get_mut()).postfix_inc();
+    let mut key: i32 = (*INPUT_QUEUE_35_get_mut())
+        [((*INPUT_HEAD_36_get_mut()) % (16)) as usize];
+    (*INPUT_HEAD_36_get_mut()).postfix_inc();
     return (key);
 }
 pub unsafe fn CNC_Record_NewShadow_0(mut w: i32, mut h: i32) {
-    (*RECORD_29_get_mut())
+    (*RECORD_31_get_mut())
         .NewShadowCalls
         .postfix_inc();
-    (*RECORD_29_get_mut()).ShadowW = w;
-    (*RECORD_29_get_mut()).ShadowH = h;
+    (*RECORD_31_get_mut()).ShadowW = w;
+    (*RECORD_31_get_mut()).ShadowH = h;
 }
 pub unsafe fn CNC_Record_Clear_9(mut page: i32) {
     if ((page) == (1)) {
-        (*RECORD_29_get_mut())
+        (*RECORD_31_get_mut())
             .HidClears
             .postfix_inc();
     } else {
-        (*RECORD_29_get_mut())
+        (*RECORD_31_get_mut())
             .ShadowClears
             .postfix_inc();
     }
 }
-pub unsafe fn CNC_Record_SetLogicPage_46(mut page: i32) {
-    if (((*RECORD_29_get_mut()).SetLogicCalls) < (8)) {
-        (*RECORD_29_get_mut()).SetLogicPages
-            [((*RECORD_29_get_mut()).SetLogicCalls)
+pub unsafe fn CNC_Record_SetLogicPage_48(mut page: i32) {
+    if (((*RECORD_31_get_mut()).SetLogicCalls) < (8)) {
+        (*RECORD_31_get_mut()).SetLogicPages
+            [((*RECORD_31_get_mut()).SetLogicCalls)
                 as usize] = page;
     }
-    (*RECORD_29_get_mut())
+    (*RECORD_31_get_mut())
         .SetLogicCalls
         .postfix_inc();
 }
@@ -1303,178 +1332,178 @@ pub unsafe fn CNC_Record_AddTail_12(
     mut list_kind: i32,
     mut list_id: i32,
 ) {
-    if (((*RECORD_29_get_mut()).AddTailCalls) < (8)) {
-        (*RECORD_29_get_mut()).AddTailThisID
-            [((*RECORD_29_get_mut()).AddTailCalls) as usize] =
+    if (((*RECORD_31_get_mut()).AddTailCalls) < (8)) {
+        (*RECORD_31_get_mut()).AddTailThisID
+            [((*RECORD_31_get_mut()).AddTailCalls) as usize] =
             this_id;
-        (*RECORD_29_get_mut()).AddTailListID
-            [((*RECORD_29_get_mut()).AddTailCalls) as usize] =
+        (*RECORD_31_get_mut()).AddTailListID
+            [((*RECORD_31_get_mut()).AddTailCalls) as usize] =
             list_id;
     }
-    (*RECORD_29_get_mut())
+    (*RECORD_31_get_mut())
         .AddTailCalls
         .postfix_inc();
 }
 pub unsafe fn CNC_Record_Remove_13(mut page: i32) {
-    if (((*RECORD_29_get_mut()).RemoveCalls) < (8)) {
-        (*RECORD_29_get_mut()).RemoveID
-            [((*RECORD_29_get_mut()).RemoveCalls) as usize] =
+    if (((*RECORD_31_get_mut()).RemoveCalls) < (8)) {
+        (*RECORD_31_get_mut()).RemoveID
+            [((*RECORD_31_get_mut()).RemoveCalls) as usize] =
             page;
     }
-    (*RECORD_29_get_mut())
+    (*RECORD_31_get_mut())
         .RemoveCalls
         .postfix_inc();
 }
 pub unsafe fn CNC_Record_DrawAll_15(mut forced: i32) {
-    if (((*RECORD_29_get_mut()).DrawAllCalls) < (8)) {
-        (*RECORD_29_get_mut()).DrawAllForced
-            [((*RECORD_29_get_mut()).DrawAllCalls) as usize] =
+    if (((*RECORD_31_get_mut()).DrawAllCalls) < (8)) {
+        (*RECORD_31_get_mut()).DrawAllForced
+            [((*RECORD_31_get_mut()).DrawAllCalls) as usize] =
             forced;
     }
-    (*RECORD_29_get_mut())
+    (*RECORD_31_get_mut())
         .DrawAllCalls
         .postfix_inc();
 }
 pub unsafe fn CNC_Record_DrawVisit_16(mut _a0: i32, mut _a1: i32, mut _a2: i32, mut _a3: i32) {
-    (*RECORD_29_get_mut())
+    (*RECORD_31_get_mut())
         .VisitCalls
         .postfix_inc();
 }
 pub unsafe fn CNC_Record_Input_18(mut key: i32) {
-    if (((*RECORD_29_get_mut()).InputCalls) < (8)) {
-        (*RECORD_29_get_mut()).InputKeys
-            [((*RECORD_29_get_mut()).InputCalls) as usize] =
+    if (((*RECORD_31_get_mut()).InputCalls) < (8)) {
+        (*RECORD_31_get_mut()).InputKeys
+            [((*RECORD_31_get_mut()).InputCalls) as usize] =
             key;
     }
-    (*RECORD_29_get_mut())
+    (*RECORD_31_get_mut())
         .InputCalls
         .postfix_inc();
 }
 pub unsafe fn CNC_Record_IsList_14(mut result: i32) {
-    if (((*RECORD_29_get_mut()).IsListCalls) < (8)) {
-        (*RECORD_29_get_mut()).IsListResult
-            [((*RECORD_29_get_mut()).IsListCalls) as usize] =
+    if (((*RECORD_31_get_mut()).IsListCalls) < (8)) {
+        (*RECORD_31_get_mut()).IsListResult
+            [((*RECORD_31_get_mut()).IsListCalls) as usize] =
             result;
     }
-    (*RECORD_29_get_mut())
+    (*RECORD_31_get_mut())
         .IsListCalls
         .postfix_inc();
 }
-pub unsafe fn CNC_Record_KeyCheck_47(mut key: i32) {
-    if (((*RECORD_29_get_mut()).KeyCheckCalls) < (8)) {
-        (*RECORD_29_get_mut()).KeyCheckResult
-            [((*RECORD_29_get_mut()).KeyCheckCalls)
+pub unsafe fn CNC_Record_KeyCheck_49(mut key: i32) {
+    if (((*RECORD_31_get_mut()).KeyCheckCalls) < (8)) {
+        (*RECORD_31_get_mut()).KeyCheckResult
+            [((*RECORD_31_get_mut()).KeyCheckCalls)
                 as usize] = key;
     }
-    (*RECORD_29_get_mut())
+    (*RECORD_31_get_mut())
         .KeyCheckCalls
         .postfix_inc();
 }
-pub unsafe fn CNC_Record_KeyGet_48(mut key: i32) {
-    if (((*RECORD_29_get_mut()).KeyGetCalls) < (8)) {
-        (*RECORD_29_get_mut()).KeyGetResult
-            [((*RECORD_29_get_mut()).KeyGetCalls) as usize] =
+pub unsafe fn CNC_Record_KeyGet_50(mut key: i32) {
+    if (((*RECORD_31_get_mut()).KeyGetCalls) < (8)) {
+        (*RECORD_31_get_mut()).KeyGetResult
+            [((*RECORD_31_get_mut()).KeyGetCalls) as usize] =
             key;
     }
-    (*RECORD_29_get_mut())
+    (*RECORD_31_get_mut())
         .KeyGetCalls
         .postfix_inc();
 }
-pub unsafe fn CNC_Record_MouseX_49(mut _a0: i32) {
-    (*RECORD_29_get_mut())
+pub unsafe fn CNC_Record_MouseX_51(mut _a0: i32) {
+    (*RECORD_31_get_mut())
         .MouseXCalls
         .postfix_inc();
 }
-pub unsafe fn CNC_Record_MouseY_50(mut _a0: i32) {
-    (*RECORD_29_get_mut())
+pub unsafe fn CNC_Record_MouseY_52(mut _a0: i32) {
+    (*RECORD_31_get_mut())
         .MouseYCalls
         .postfix_inc();
 }
 pub unsafe fn cnc_gscreen_rec_draw_it(mut forced: i32) {
-    if (((*RECORD_29_get_mut()).DrawItCalls) < (8)) {
-        (*RECORD_29_get_mut()).DrawItForced
-            [((*RECORD_29_get_mut()).DrawItCalls) as usize] =
+    if (((*RECORD_31_get_mut()).DrawItCalls) < (8)) {
+        (*RECORD_31_get_mut()).DrawItForced
+            [((*RECORD_31_get_mut()).DrawItCalls) as usize] =
             forced;
     }
-    (*RECORD_29_get_mut())
+    (*RECORD_31_get_mut())
         .DrawItCalls
         .postfix_inc();
 }
 pub unsafe fn cnc_gscreen_rec_ai(mut key: i32) {
-    if (((*RECORD_29_get_mut()).AICalls) < (8)) {
-        (*RECORD_29_get_mut()).AIKeys
-            [((*RECORD_29_get_mut()).AICalls) as usize] = key;
+    if (((*RECORD_31_get_mut()).AICalls) < (8)) {
+        (*RECORD_31_get_mut()).AIKeys
+            [((*RECORD_31_get_mut()).AICalls) as usize] = key;
     }
-    (*RECORD_29_get_mut())
+    (*RECORD_31_get_mut())
         .AICalls
         .postfix_inc();
 }
 pub unsafe fn CNC_Record_MapFlag_53(mut _a0: bool) {
-    (*RECORD_29_get_mut())
+    (*RECORD_31_get_mut())
         .MapFlagCalls
         .postfix_inc();
 }
 pub unsafe fn CNC_Record_MapRender_54() {
-    (*RECORD_29_get_mut())
+    (*RECORD_31_get_mut())
         .MapRenderCalls
         .postfix_inc();
 }
 pub unsafe fn CNC_Record_MsgWidth_55(mut width: i32) {
-    (*RECORD_29_get_mut())
+    (*RECORD_31_get_mut())
         .MsgWidthCalls
         .postfix_inc();
-    (*RECORD_29_get_mut()).MsgWidth = width;
+    (*RECORD_31_get_mut()).MsgWidth = width;
 }
 pub unsafe fn CNC_Record_MsgDraw_56(mut _a0: i32) {
-    (*RECORD_29_get_mut())
+    (*RECORD_31_get_mut())
         .MsgDrawCalls
         .postfix_inc();
 }
 pub unsafe fn CNC_Record_HideMouse_57() {
-    (*RECORD_29_get_mut())
+    (*RECORD_31_get_mut())
         .HideMouseCalls
         .postfix_inc();
 }
 pub unsafe fn CNC_Record_ShowMouse_58() {
-    (*RECORD_29_get_mut())
+    (*RECORD_31_get_mut())
         .ShowMouseCalls
         .postfix_inc();
 }
 pub unsafe fn CNC_Record_ToBuffer_10(mut page: i32, mut dest: i32) {
-    (*RECORD_29_get_mut())
+    (*RECORD_31_get_mut())
         .ToBufferCalls
         .postfix_inc();
 }
 pub unsafe fn CNC_Record_ShadowBlit_11(mut src: i32, mut dst: i32) {
-    (*RECORD_29_get_mut())
+    (*RECORD_31_get_mut())
         .ShadowBlitCalls
         .postfix_inc();
 }
 pub unsafe fn CNC_Record_BStart_59(mut _a0: i32) {
-    (*RECORD_29_get_mut())
+    (*RECORD_31_get_mut())
         .BStartCalls
         .postfix_inc();
 }
 pub unsafe fn CNC_Record_BEnd_60(mut _a0: i32) {
-    (*RECORD_29_get_mut())
+    (*RECORD_31_get_mut())
         .BEndCalls
         .postfix_inc();
 }
 pub unsafe fn Set_Logic_Page_21(page: *mut GraphicViewPortClass) -> *mut GraphicBufferClass {
-    (unsafe { CNC_Record_SetLogicPage_46((*page).CNC_ID) });
+    (unsafe { CNC_Record_SetLogicPage_48((*page).CNC_ID) });
     let mut old: *mut GraphicViewPortClass =
-        (*LOGIC_PAGE_38_get_mut());
-    (*LOGIC_PAGE_38_get_mut()) = (page);
+        (*LOGIC_PAGE_40_get_mut());
+    (*LOGIC_PAGE_40_get_mut()) = (page);
     return (old as *mut GraphicBufferClass);
 }
 pub unsafe fn Set_Logic_Page_22(mut page: *mut GraphicViewPortClass) -> *mut GraphicBufferClass {
     if (page).is_null() {
         return std::ptr::null_mut();
     }
-    (unsafe { CNC_Record_SetLogicPage_46((*page).CNC_ID) });
+    (unsafe { CNC_Record_SetLogicPage_48((*page).CNC_ID) });
     let mut old: *mut GraphicViewPortClass =
-        (*LOGIC_PAGE_38_get_mut());
-    (*LOGIC_PAGE_38_get_mut()) = page;
+        (*LOGIC_PAGE_40_get_mut());
+    (*LOGIC_PAGE_40_get_mut()) = page;
     return (old as *mut GraphicBufferClass);
 }
 pub unsafe fn Shadow_Blit_28(
@@ -1506,21 +1535,21 @@ pub unsafe fn Show_Mouse_25() {
 }
 impl KeyboardClass {
 pub unsafe fn Check() -> i32 {
-        let mut key: i32 = (unsafe { CNC_Peek_Key_44() });
-        (unsafe { CNC_Record_KeyCheck_47((key as i32)) });
+        let mut key: i32 = (unsafe { CNC_Peek_Key_46() });
+        (unsafe { CNC_Record_KeyCheck_49((key as i32)) });
         return (key);
     }
 pub unsafe fn Get() -> i32 {
-        let mut key: i32 = (unsafe { CNC_Next_Key_45() });
-        (unsafe { CNC_Record_KeyGet_48((key as i32)) });
+        let mut key: i32 = (unsafe { CNC_Next_Key_47() });
+        (unsafe { CNC_Record_KeyGet_50((key as i32)) });
         return (key);
     }
 pub unsafe fn Mouse_X() -> i32 {
-        (unsafe { CNC_Record_MouseX_49(10) });
+        (unsafe { CNC_Record_MouseX_51(10) });
         return (10);
     }
 pub unsafe fn Mouse_Y() -> i32 {
-        (unsafe { CNC_Record_MouseY_50(20) });
+        (unsafe { CNC_Record_MouseY_52(20) });
         return (20);
     }
 }
@@ -1546,13 +1575,13 @@ pub unsafe fn Lepton_To_Cell_26(mut leptons: i32) -> i32 {
 pub unsafe fn __cpp2rust_init_globals() {
     *Buttons_19_get();
     *ShadowPage_20_get();
-    *RECORD_29_get();
-    *KEY_QUEUE_30_get();
-    *KEY_HEAD_31_get();
-    *KEY_TAIL_32_get();
-    *INPUT_QUEUE_33_get();
-    *INPUT_HEAD_34_get();
-    *INPUT_TAIL_35_get();
+    *RECORD_31_get();
+    *KEY_QUEUE_32_get();
+    *KEY_HEAD_33_get();
+    *KEY_TAIL_34_get();
+    *INPUT_QUEUE_35_get();
+    *INPUT_HEAD_36_get();
+    *INPUT_TAIL_37_get();
     *SeenBuff_1_get();
     *HidPage_2_get();
     *SeenPage_3_get();
@@ -1560,9 +1589,9 @@ pub unsafe fn __cpp2rust_init_globals() {
     *WWMouse_6_get();
     *Map_7_get();
     *Session_8_get();
-    *KEYBOARD_36_get();
-    *MOUSE_37_get();
-    *LOGIC_PAGE_38_get();
+    *KEYBOARD_38_get();
+    *MOUSE_39_get();
+    *LOGIC_PAGE_40_get();
 }
 
 // ---------------------------------------------------------------------------
@@ -1578,16 +1607,6 @@ impl GScreenClass {
         (*this).IsToRedraw = (true as u32);
     }
 
-    /// `GSCREEN.H`'s inline empty body; the stub seam records the dispatch.
-    /// cpp2rust drops this inline virtual because the class is polymorphic.
-    pub unsafe fn AI(&mut self, key: *mut i32, _x: i32, _y: i32) {
-        cnc_gscreen_rec_ai((*key) as i32);
-    }
-
-    /// `GSCREEN.H`'s inline empty body, recorded the same way.
-    pub unsafe fn Draw_It(&mut self, forced: bool) {
-        cnc_gscreen_rec_draw_it(forced as i32);
-    }
 }
 
 pub unsafe fn cnc_gscreen_flags(this: *const GScreenClass) -> i32 {

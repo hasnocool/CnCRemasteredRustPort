@@ -76,17 +76,17 @@ impl Flasher {
 
     /// The total count, which is what `Process` drives.
     pub fn flash_count(&self) -> u32 {
-        self.raw.FlashCount
+        self.raw.get_FlashCount()
     }
 
     /// Set the total count. `Process` walks it down one tick at a time.
     pub fn set_flash_count(&mut self, count: u32) {
-        self.raw.FlashCount = count;
+        self.raw.set_FlashCount(count);
     }
 
     /// `IsBlushing`, which `Process` sets on the odd ticks.
     pub fn is_blushing(&self) -> bool {
-        self.raw.IsBlushing != 0
+        self.raw.get_IsBlushing() != 0
     }
 
     /// Player `index`'s count, which the 2019 per-player change keeps separate

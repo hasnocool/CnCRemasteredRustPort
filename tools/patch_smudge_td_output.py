@@ -7,7 +7,8 @@ The unit is `TIBERIANDAWN/SMUDGE.CPP` (144 own live lines): `Init`, `Mark`,
 
 This pass asserts the shipped shape, then restores what cpp2rust dropped:
 
-1. the `ObjectTypeClass` prefix in `SmudgeTypeClass` / `OverlayTypeClass`;
+1. the `ObjectTypeClass` prefix in `SmudgeTypeClass` / `OverlayTypeClass`
+   (hoisted by normalize --hierarchy, hoist_only pairs in prepare);
 2. the base padding byte run in `SmudgeClass` so the `ObjectClass` cast is
    layout-correct;
 3. the base `Unlimbo`/`Limbo`/`Mark` dispatch, and the base's virtual `Mark`
@@ -35,24 +36,6 @@ SHIPPED = {
     "OverlayType_OVERLAY_SANDBAG_WALL": 1,
     "OverlayType_OVERLAY_WOOD_WALL": 5,
 }
-
-TYPE_FIELDS = """\
-    pub IniName: [c_char; 9],
-    pub Name: i32,
-    pub IsCrushable: u32,
-    pub IsStealthy: u32,
-    pub IsSelectable: u32,
-    pub IsLegalTarget: u32,
-    pub IsInsignificant: u32,
-    pub IsImmune: u32,
-    pub IsFlammable: u32,
-    pub IsSentient: u32,
-    pub Armor: ArmorType,
-    pub MaxStrength: u16,
-    pub ImageData: *const c_void,
-    pub RadarIcon: *const c_void,
-"""
-
 
 def fail(message: str) -> None:
     raise SystemExit("patch_smudge_td_output: " + message)
@@ -91,15 +74,6 @@ def replace_function(text: str, signature: str, replacement: str) -> str:
     return text[:start] + replacement + text[end:]
 
 
-def hoist_type_fields(text: str, struct: str) -> str:
-    marker = "pub struct %s {" % struct
-    start = text.find(marker)
-    if start < 0:
-        fail("missing struct %s" % struct)
-    body_start = start + len(marker)
-    if "pub IniName: [c_char; 9]," in text[body_start:text.find("}", body_start)]:
-        return text
-    return text[:body_start] + "\n" + TYPE_FIELDS + text[body_start:]
 
 
 def main() -> int:
@@ -150,9 +124,8 @@ def main() -> int:
                    "fn Write_INI(", "fn operator_new(", "fn operator_delete("):
         expect(text, member, "a SmudgeClass member")
 
-    # 3. The base type prefix cpp2rust dropped from the two type records.
-    text = hoist_type_fields(text, "SmudgeTypeClass")
-    text = hoist_type_fields(text, "OverlayTypeClass")
+    # 3. The base type prefix is hoisted by normalize --hierarchy
+    # (hoist_only pairs in prepare_smudge_td.py).
 
     # 4. The base padding in SmudgeClass: the derived `SaveLoadPadding` keeps
     #    its name, so the base's eight bytes get their own field.
@@ -370,7 +343,7 @@ def main() -> int:
         "pub unsafe fn overlay_types_mut() -> &'static mut [OverlayTypeClass; 32] { " + overlay_types_get + "() }\n"
         "pub unsafe fn smudge_game_active_mut() -> &'static mut bool { " + gameactive_get + "() }\n"
         "pub unsafe fn smudge_scenario_init_mut() -> &'static mut i32 { " + scenario_get + "() }\n"
-        "pub unsafe fn smudge_shape_buffer_size_mut() -> &'static mut i64 { " + shapebuffer_get + "() }\n"
+        "pub unsafe fn smudge_shape_buffer_size_mut() -> &'static mut i32 { " + shapebuffer_get + "() }\n"
         "pub unsafe fn smudge_strtok_state_mut() -> &'static mut *mut c_char { " + strtok_get + "() }\n"
         "pub unsafe fn smudge_types_ready_mut() -> &'static mut bool { " + types_ready_get + "() }\n"
     ) + "\n"

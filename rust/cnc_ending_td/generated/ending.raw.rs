@@ -6,6 +6,10 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub type ThemeType = libc::c_char;
 pub const ThemeType_THEME_PICK_ANOTHER: ThemeType = -2;
 pub const ThemeType_THEME_NONE: ThemeType = -1;
@@ -40,7 +44,7 @@ impl CCFileClass {}
 )]
 #[memberwise(copy_assign)]
 pub struct CountDownTimerClass {
-    pub DelayTime: i64,
+    pub DelayTime: i32,
 }
 #[repr(C)]
 #[derive(
@@ -200,7 +204,7 @@ pub unsafe fn GDI_Ending_17() {
             )
         });
         (unsafe { Clear_KeyBuffer_22() });
-        (unsafe { CountDownTimerClass::Set(&raw mut count, (((60) * (3)) as i64), 1) });
+        (unsafe { CountDownTimerClass::Set(&raw mut count, ((60) * (3)), 1) });
         'loop_: while ((unsafe { CountDownTimerClass::Time(&raw mut count) }) != 0) {
             (unsafe { Call_Back_20() });
         }
@@ -261,7 +265,7 @@ pub unsafe fn GDI_Ending_17() {
         )
     });
     (unsafe { Clear_KeyBuffer_22() });
-    (unsafe { CountDownTimerClass::Set(&raw mut count, (((60) * (3)) as i64), 1) });
+    (unsafe { CountDownTimerClass::Set(&raw mut count, ((60) * (3)), 1) });
     'loop_: while ((unsafe { CountDownTimerClass::Time(&raw mut count) }) != 0) {
         (unsafe { Call_Back_20() });
     }
@@ -583,7 +587,7 @@ pub unsafe fn Nod_Ending_23() {
             )
         });
         (unsafe { Clear_KeyBuffer_22() });
-        (unsafe { CountDownTimerClass::Set(&raw mut count, (((60) * (3)) as i64), 1) });
+        (unsafe { CountDownTimerClass::Set(&raw mut count, ((60) * (3)), 1) });
         'loop_: while ((unsafe { CountDownTimerClass::Time(&raw mut count) }) != 0) {
             (unsafe { Call_Back_20() });
         }
@@ -644,7 +648,7 @@ pub unsafe fn Nod_Ending_23() {
         )
     });
     (unsafe { Clear_KeyBuffer_22() });
-    (unsafe { CountDownTimerClass::Set(&raw mut count, (((60) * (3)) as i64), 1) });
+    (unsafe { CountDownTimerClass::Set(&raw mut count, ((60) * (3)), 1) });
     'loop_: while ((unsafe { CountDownTimerClass::Time(&raw mut count) }) != 0) {
         (unsafe { Call_Back_20() });
     }

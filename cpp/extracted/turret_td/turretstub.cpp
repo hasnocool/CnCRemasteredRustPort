@@ -1,10 +1,13 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // Recorder/config TU for the turret_td closure. The reached DriveClass
 // methods and the As_Coord/Target_Legal hooks record their arguments here
 // and return harness-configurable values; the Rust side mirrors this exact
 // record in `rust/cnc_turret_td/src/lib.rs`.
 #include "turret.h"
 
-long Frame = 1000;
+cnc_long Frame = 1000;
 
 WeaponTypeClass const Weapons[64] = {};
 BulletTypeClass const BulletTypes[64] = {};
@@ -154,12 +157,12 @@ const CNC_TurretTd_Record *CNC_TurretTd_Record_Get(void)
 	return &Record;
 }
 
-void CNC_TurretTd_Set_Frame(long value)
+void CNC_TurretTd_Set_Frame(cnc_long value)
 {
 	Frame = value;
 }
 
-long CNC_TurretTd_Get_Frame(void)
+cnc_long CNC_TurretTd_Get_Frame(void)
 {
 	return Frame;
 }

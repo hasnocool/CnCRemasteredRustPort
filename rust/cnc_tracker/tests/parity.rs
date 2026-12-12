@@ -34,7 +34,7 @@ fn the_two_rtti_values_and_the_mantissa_shift_are_the_shipped_ones() {
 
     // `Build_Target` (`DEFINES.H:605-613`) packs the mantissa low and the
     // exponent 24 bits up.
-    assert_eq!(build_target(27, 0), 27i64 << 24);
+    assert_eq!(build_target(27, 0), 27i32 << 24);
     assert_eq!(build_target(27, 0), 0x1B00_0000);
     assert_eq!(build_target(26, 10), 0x1A00_000A);
 

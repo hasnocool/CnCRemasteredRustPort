@@ -126,12 +126,7 @@ pub unsafe extern "C" fn cnc_init_file_snapshot(
     if file.is_null() || out.is_null() || len <= 0 {
         return 0;
     }
-    let n = unsafe {
-        (*file)
-            .DataLen
-            .min(len as i64)
-            .min((*file).Data.len() as i64)
-    };
+    let n = unsafe { (*file).DataLen.min(len).min((*file).Data.len() as i32) };
     if n <= 0 {
         return 0;
     }
@@ -175,7 +170,7 @@ pub unsafe extern "C" fn cnc_init_stub_set(id: i32, value: i64) {
 pub unsafe extern "C" fn cnc_init_set_state(id: i32, value: i64) {
     unsafe {
         match id {
-            0 => *Seed_133_get_mut() = value,
+            0 => *Seed_133_get_mut() = value as i32,
             1 => *CustomSeed_134_get_mut() = value as u16,
             2 => (*Session_69_get_mut()).Type = i32::cast_unsigned(value as i32),
             3 => (*Session_69_get_mut()).Play = value != 0,
@@ -193,7 +188,7 @@ pub unsafe extern "C" fn cnc_init_set_state(id: i32, value: i64) {
             15 => *RunningFromEditor_125_get_mut() = value != 0,
             16 => *Debug_Map_119_get_mut() = value != 0,
             17 => (*Session_69_get_mut()).CurGame = value as i32,
-            18 => (*Scen_70_get_mut()).RandomNumber = value,
+            18 => (*Scen_70_get_mut()).RandomNumber = value as i32,
             19 => *RandNumb_206_get_mut() = value as i32,
             20 => *ScreenHeight_38_get_mut() = value as i32,
             21 => {

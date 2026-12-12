@@ -196,14 +196,14 @@ impl RadioClass {
         _this: *mut Self,
         _from: *mut RadioClass,
         _message: RadioMessageType,
-        _param: *mut i64,
+        _param: *mut i32,
     ) -> RadioMessageType {
         0
     }
     pub unsafe fn Transmit_Message_6(
         _this: *mut Self,
         _message: RadioMessageType,
-        _param: *mut i64,
+        _param: *mut i32,
         _source: *mut RadioClass,
     ) -> RadioMessageType {
         0
@@ -288,7 +288,7 @@ impl HouseClass {
     pub unsafe fn Active_Add(_this: *mut Self, _t: *mut TechnoClass) {}
     pub unsafe fn Active_Remove(_this: *mut Self, _t: *mut TechnoClass) {}
     pub unsafe fn Adjust_Capacity(this: *mut Self, adjust: i32, _inanger: bool) -> i32 {
-        (*this).Capacity += adjust as i64;
+        (*this).Capacity += adjust;
         (*this).Capacity as i32
     }
     pub unsafe fn Adjust_Drain(this: *mut Self, adjust: i32) {
@@ -301,7 +301,7 @@ impl HouseClass {
         std::ptr::null_mut()
     }
     pub unsafe fn Attacked(_this: *mut Self, _t: *mut TechnoClass) {}
-    pub unsafe fn Available_Money(this: *const Self) -> i64 {
+    pub unsafe fn Available_Money(this: *const Self) -> i32 {
         (*this).Credits
     }
     pub unsafe fn Can_Build(
@@ -338,7 +338,7 @@ impl HouseClass {
     pub unsafe fn Production_Begun(_this: *mut Self, _t: *mut TechnoClass) {}
     pub unsafe fn Recalc_Center(_this: *mut Self) {}
     pub unsafe fn Refund_Money(this: *mut Self, money: u32) {
-        (*this).Credits += money as i64;
+        (*this).Credits += money as i32;
     }
     pub unsafe fn Remap_Table(
         _this: *const Self,
@@ -348,7 +348,7 @@ impl HouseClass {
         std::ptr::null()
     }
     pub unsafe fn Spend_Money(this: *mut Self, money: u32) {
-        (*this).Credits -= money as i64;
+        (*this).Credits -= money as i32;
     }
     pub unsafe fn Stole(_this: *mut Self, _amount: i32) {}
     pub unsafe fn Suggest_New_Object(

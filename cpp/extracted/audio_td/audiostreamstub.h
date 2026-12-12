@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // The closure `TIBERIANDAWN/AUDIO.CPP` needs from the object model.
 //
 // The unit includes `function.h`, the umbrella that pulls in the whole object
@@ -202,7 +205,7 @@ typedef enum VocType : char{
 #ifdef PETROGLYPH_EXAMPLE_MOD
 	VOC_NUKE_LOB,		// Modded unit firing sound
 #endif
-			
+
 	VOC_COUNT,
 	VOC_BUILD_SELECT=VOC_TARGET,
 	VOC_FIRST=0
@@ -453,8 +456,8 @@ int File_Stream_Sample_Vol(char const * filename, int volume,
 void __cdecl Sound_Callback(void);
 void __cdecl far maintenance_callback(void);
 void * Load_Sample(char const * filename);
-int32_t Load_Sample_Into_Buffer(char const * filename, void * buffer, long size);
-int32_t Sample_Read(int fh, void * buffer, long size);
+int32_t Load_Sample_Into_Buffer(char const * filename, void * buffer, cnc_long size);
+int32_t Sample_Read(int fh, void * buffer, cnc_long size);
 void Free_Sample(void const * sample);
 BOOL Audio_Init(HWND window, int bits_per_sample, BOOL stereo, int rate,
 	int reverse_channels);

@@ -17,7 +17,7 @@ root="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$root"
 export PATH="$HOME/.cargo/bin:$PATH"
 
-cpp2rust="${CPP2RUST:-/tmp/opencode/cpp2rust/build/cpp2rust/cpp2rust}"
+cpp2rust="${CPP2RUST:-$root/tools/run_cpp2rust.sh}"
 [[ -x "$cpp2rust" ]] || { echo "cpp2rust not found (set CPP2RUST=...)" >&2; exit 1; }
 
 python3 "$root/tools/prepare_jshell.py" cpp/extracted/jshell
@@ -29,7 +29,7 @@ JSON
 rm -f jshell.raw.rs
 "$cpp2rust" --model=unsafe --dir=. -o jshell.raw.rs
 cd "$root"
-python3 tools/normalize_cpp2rust.py cpp/extracted/jshell/jshell.raw.rs /tmp/cnc_jshell.1.rs
+python3 tools/normalize_cpp2rust.py cpp/extracted/jshell/jshell.raw.rs /tmp/cnc_jshell.1.rs --hierarchy cpp/extracted/jshell/hierarchy.json
 python3 tools/patch_jshell_output.py /tmp/cnc_jshell.1.rs /tmp/cnc_jshell.2.rs
 cp /tmp/cnc_jshell.2.rs rust/cnc_jshell/src/generated.rs
 mkdir -p rust/cnc_jshell/generated

@@ -21,10 +21,14 @@ This pass:
 
 Idempotent: every rewrite guards its post state. Usage: prepare_jshell.py [DIR]
 """
+import json
 import re
 import subprocess
 import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from class_hierarchy import scan_hierarchy
 
 DEFAULT = Path(__file__).resolve().parent.parent / "cpp" / "extracted" / "jshell"
 
@@ -284,6 +288,24 @@ def run_probe(root: Path) -> list:
         binary.unlink(missing_ok=True)
 
 
+HOIST_ONLY_PAIRS = [
+    ("CCFileClass", "FileClass"),
+]
+
+def write_hierarchy(root: Path) -> None:
+    """Write hierarchy.json from the module headers for normalize."""
+    texts = {
+        h.name: h.read_text(errors="replace")
+        for h in sorted(root.glob("*.h"))
+    }
+    manifest = scan_hierarchy(texts, hoist_only_pairs=HOIST_ONLY_PAIRS)
+    keep = set(HOIST_ONLY_PAIRS)
+    manifest["pairs"] = [
+        p for p in manifest["pairs"]
+        if (p["derived"], p["base"]) in keep]
+    (root / "hierarchy.json").write_text(
+        json.dumps(manifest, indent=2) + "\n")
+
 def main() -> int:
     root = (Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT).resolve()
     for name in ("jshell.cpp", "jshell.h", "jshellstub.h", "jshellstub.cpp"):
@@ -340,6 +362,7 @@ def main() -> int:
         if not re.search(r"\b%s\b" % re.escape(name), stub):
             raise SystemExit("prepare_jshell: the stub does not carry %s" % name)
 
+    write_hierarchy(root)
     print("prepare_jshell: function.h routed at jshell.h; 0 errors, "
           "%d functions, %d closure names verified"
           % (len(MEMBERS), len(CLOSURE_STUB)))

@@ -1,3 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // Stub closure for REDALERT/SESSION.CPP (cnc_session): the reached
 // slice of the multiplayer session model -- SessionClass fields
 // (shipped SESSION.H), scripted Pipe/Straw/CCFile byte streams,
@@ -57,8 +62,8 @@
 #define TARGET_NONE 0
 #define TBLACK 0
 
-typedef long COORDINATE;
-typedef long TARGET;
+typedef cnc_long COORDINATE;
+typedef cnc_long TARGET;
 typedef int CELL;
 
 typedef enum GameEnum {
@@ -131,9 +136,9 @@ inline char *_strlwr(char *s)
 }
 
 // WIN32 directory scan surface (scripted in the stub TU).
-typedef unsigned long DWORD;
+typedef cnc_ulong DWORD;
 typedef void *HANDLE;
-#define INVALID_HANDLE_VALUE ((HANDLE)(long)-1)
+#define INVALID_HANDLE_VALUE ((HANDLE)(cnc_long)-1)
 #define FILE_ATTRIBUTE_DIRECTORY 0x00000010
 #define FILE_ATTRIBUTE_HIDDEN 0x00000002
 #define FILE_ATTRIBUTE_SYSTEM 0x00000004
@@ -208,7 +213,7 @@ typedef struct {
 	int Color;
 	int ID;
 	int ProcessTime;
-	unsigned long LastTime;
+	cnc_ulong LastTime;
 	unsigned char IsOpen;
 } NodeNameType;
 
@@ -247,42 +252,42 @@ class CellClass {
 class AircraftClass {
 	public:
 		COORDINATE Coord;
-		long TargetVal;
+		cnc_long TargetVal;
 		AircraftClass(void) : Coord(0), TargetVal(0) {}
 		TARGET As_Target(void) const { return (TARGET)TargetVal; }
 };
 class AnimClass {
 	public:
 		COORDINATE Coord;
-		long TargetVal;
+		cnc_long TargetVal;
 		AnimClass(void) : Coord(0), TargetVal(0) {}
 		TARGET As_Target(void) const { return (TARGET)TargetVal; }
 };
 class BuildingClass {
 	public:
 		COORDINATE Coord;
-		long TargetVal;
+		cnc_long TargetVal;
 		BuildingClass(void) : Coord(0), TargetVal(0) {}
 		TARGET As_Target(void) const { return (TARGET)TargetVal; }
 };
 class BulletClass {
 	public:
 		COORDINATE Coord;
-		long TargetVal;
+		cnc_long TargetVal;
 		BulletClass(void) : Coord(0), TargetVal(0) {}
 		TARGET As_Target(void) const { return (TARGET)TargetVal; }
 };
 class InfantryClass {
 	public:
 		COORDINATE Coord;
-		long TargetVal;
+		cnc_long TargetVal;
 		InfantryClass(void) : Coord(0), TargetVal(0) {}
 		TARGET As_Target(void) const { return (TARGET)TargetVal; }
 };
 class UnitClass {
 	public:
 		COORDINATE Coord;
-		long TargetVal;
+		cnc_long TargetVal;
 		UnitClass(void) : Coord(0), TargetVal(0) {}
 		TARGET As_Target(void) const { return (TARGET)TargetVal; }
 };
@@ -412,7 +417,7 @@ class SessionClass {
 		void Free_Scenario_Descriptions(void);
 		int Create_Connections(void);
 		bool Am_I_Master(void);
-		unsigned long Compute_Unique_ID(void);
+		cnc_ulong Compute_Unique_ID(void);
 		int Save(Pipe &file) const;
 		int Load(Straw &file);
 		int Save(CCFileClass &file);
@@ -422,7 +427,7 @@ class SessionClass {
 		GameType Type;
 		CommProtocolType CommProtocol;
 		GameOptionsType Options;
-		unsigned long UniqueID;
+		cnc_ulong UniqueID;
 		char Handle[MPLAYER_NAME_MAX];
 		PlayerColorType PrefColor;
 		PlayerColorType ColorIdx;
@@ -431,8 +436,8 @@ class SessionClass {
 		int Solo;
 		int MaxPlayers;
 		int NumPlayers;
-		unsigned long MaxAhead;
-		unsigned long FrameSendRate;
+		cnc_ulong MaxAhead;
+		cnc_ulong FrameSendRate;
 		int DesiredFrameRate;
 		int ProcessTimer;
 		int ProcessTicks;
@@ -488,14 +493,14 @@ class SessionClass {
 		DynamicVectorClass<char *> InitStrings;
 		static char *DialMethodCheck[DIAL_METHODS];
 		static char *CallWaitStrings[CALL_WAIT_STRINGS_NUM];
-		long TrapFrame;
+		cnc_long TrapFrame;
 		RTTIType TrapObjType;
 		TrapObjectType TrapObject;
 		COORDINATE TrapCoord;
 		TARGET TrapTarget;
 		CellClass *TrapCell;
 		int TrapCheckHeap;
-		long TrapPrintCRC;
+		cnc_long TrapPrintCRC;
 };
 extern SessionClass Session;
 

@@ -32,6 +32,7 @@ Then it:
 
 Usage: patch_vessel_output.py IN.rs OUT.rs
 """
+import json
 import re
 import sys
 from pathlib import Path
@@ -41,7 +42,7 @@ RAFT = r'''
 // The object-model state the translation reaches but could not define.
 // ---------------------------------------------------------------------------
 
-pub static mut Frame_53: std::cell::LazyCell<i64> =
+pub static mut Frame_53: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| 0);
 pub static mut BodyShape_56: std::cell::LazyCell<[i32; 32]> =
     std::cell::LazyCell::new(|| [0; 32]);
@@ -160,7 +161,7 @@ def main():
             ("HousesType_HOUSE_COUNT: HousesType = 20", "HOUSE_COUNT is not 20"),
             ("StructType_STRUCT_COUNT: StructType = 87", "STRUCT_COUNT is not 87"),
             ("RTTIType_RTTI_BUILDING: RTTIType = 5", "RTTI_BUILDING is not 5"),
-            ("pub IsToSelfRepair:", "VesselClass.IsToSelfRepair missing"),
+            ("pub Bits: u32,", "VesselClass packed Bits word missing"),
             ("fn Start_Driver(&mut self", "VesselClass::Start_Driver missing"),
             ("fn Per_Cell_Process(&mut self", "VesselClass::Per_Cell_Process missing"),
             ("fn Mission_Unload(&mut self", "VesselClass::Mission_Unload missing"),
@@ -462,6 +463,264 @@ def main():
             fail("stray %s route remains" % bad)
     if text.count("{") != text.count("}"):
         fail("braces do not balance")
+
+    # --- duplicate ancestor accessors onto VesselClass; rewrite sites -----
+    # VesselClass methods access flattened ancestor flags (`self.IsActive`
+    # and kin) that normalize left unpacked (the fields only exist after
+    # the restore above, and the accessors live on the ancestors). Copy
+    # each chain ancestor's accessor impl onto VesselClass (field names
+    # are unique within the chain) and rewrite the remaining unpacked
+    # accesses whole-text (receivers include self/this, casts and
+    # pointer fields; RHS scanned balanced).
+    def _scan_rhs(s, i):
+        dp = db = dk = 0
+        j = i
+        while j < len(s):
+            c = s[j]
+            if c == '"':
+                j += 1
+                while j < len(s):
+                    if s[j] == "\\":
+                        j += 2
+                        continue
+                    if s[j] == '"':
+                        break
+                    j += 1
+            elif c == "(":
+                dp += 1
+            elif c == ")":
+                dp -= 1
+                if dp < 0:
+                    return -1
+            elif c == "{":
+                db += 1
+            elif c == "}":
+                if db == 0:
+                    return -1
+                db -= 1
+            elif c == "[":
+                dk += 1
+            elif c == "]":
+                dk -= 1
+                if dk < 0:
+                    return -1
+            elif c == ";" and dp == 0 and db == 0 and dk == 0:
+                return j
+            j += 1
+        return -1
+
+    _repo = Path(__file__).resolve().parent.parent
+    _manifest = json.loads(
+        (_repo / "cpp/extracted/vessel/bitfields.json").read_text())
+    _by_name = {e["struct_name"]: e for e in _manifest}
+    # Duplicate each chain ancestor's accessors onto every derived struct
+    # (receivers in derived methods and through CCPtr arrows are typed by
+    # the derived class; field names are unique within each chain).
+    def _accessor_block(_anc, _first):
+        # The normalize accessor impl for _anc is the `impl _anc` block
+        # containing get_<first>; extract exactly that block (a regex
+        # span from `impl _anc {` can swallow intervening method impls,
+        # and get_<first> alone may first appear in another struct).
+        for _m in re.finditer(r"impl %s \{" % re.escape(_anc), text):
+            _e = text.index("\n}\n", _m.start()) + 3
+            _blk = text[_m.start():_e]
+            if re.search(r"pub fn get_%s\(" % re.escape(_first), _blk):
+                return _blk
+        return None
+
+    _derived = list(BASE) + [e["struct_name"] for e in _manifest
+                             if e["struct_name"] not in BASE
+                             and ("pub struct %s {" % e["struct_name"]) in text]
+    _inserted = set()
+    for _der in _derived:
+        _ancestors = [a for a in chain(_der) if a in _by_name]
+        if not _ancestors:
+            continue
+        _acc_blocks = []
+        for _anc in _ancestors:
+            _ent = _by_name[_anc]
+            _first = _ent["fields"][0]["name"]
+            if (_der, _first) in _inserted:
+                continue
+            # Skip when the derived struct already carries this accessor
+            # (native impl from normalize, e.g. TechnoTypeClass itself).
+            _has = False
+            for _m in re.finditer(r"impl %s \{" % re.escape(_der), text):
+                _e = text.index("\n}\n", _m.start()) + 3
+                if re.search(r"pub fn get_%s\(" % re.escape(_first),
+                             text[_m.start():_e]):
+                    _has = True
+                    break
+            if _has:
+                continue
+            _blk = _accessor_block(_anc, _first)
+            if _blk is None:
+                fail("the %s bitfield accessors are missing" % _anc)
+            _inserted.add((_der, _first))
+            # Strip accessors for fields the derived struct already
+            # carries natively (same-named fields on different ancestors,
+            # e.g. TechnoTypeClass::IsCloakable vs UnitTypeClass's own).
+            _existing = set()
+            for _m in re.finditer(r"impl %s \{" % re.escape(_der), text):
+                _e = text.index("\n}\n", _m.start()) + 3
+                _existing.update(re.findall(r"pub fn ((?:get|set)_\w+)\(",
+                                            text[_m.start():_e]))
+            for _f in _ent["fields"]:
+                _fname = _f["name"]
+                if "get_%s" % _fname in _existing:
+                    _blk = re.sub(
+                        r"\n    #\[inline\]\n    pub fn get_%s\(&self\)[^{]*\{[^}]*\}\n"
+                        % re.escape(_fname), "\n", _blk)
+                    _blk = re.sub(
+                        r"\n    #\[inline\]\n    pub fn set_%s\(&mut self, value: u32\)[^{]*\{[^}]*\}\n"
+                        % re.escape(_fname), "\n", _blk)
+            if "pub fn get_" not in _blk:
+                continue
+            _acc_blocks.append(_blk.replace(
+                "impl %s {" % _anc, "impl %s {" % _der, 1))
+        if not _acc_blocks:
+            continue
+        _insert_at = text.index(
+            "\n}\n", text.index("pub struct %s {" % _der)) + 3
+        text = (text[:_insert_at] + "\n".join(_acc_blocks) + "\n"
+                + text[_insert_at:])
+
+    _fields = sorted({f["name"] for e in _manifest for f in e["fields"]})
+    _pat = re.compile(r"\.(%s)\b" % "|".join(re.escape(f) for f in _fields))
+    _ops = r"\s*(?:\|=|&=|\+=|-=|\^=|<<=|>>=|=(?![=>]))"
+
+    def _recv_span(s, dot):
+        """(start, receiver_text) for the expression ending at s[dot]=='.'.
+
+        Walks backward balancing (), [] and {}; `(`/`[` positions that
+        return the depth to zero are receiver candidates -- prefer the
+        first (nearest) candidate starting with `(*` (a deref group),
+        else the nearest candidate. Stops at a depth-0 operator boundary.
+        """
+        i = dot
+        dp = db = dk = 0
+        cands = []
+        stop = set(";,<>!|+-/%?=&")
+        while i > 0:
+            c = s[i - 1]
+            if dp == 0 and db == 0 and dk == 0 and c in stop:
+                break
+            if c == ")":
+                dp += 1
+            elif c == "}":
+                db += 1
+            elif c == "]":
+                dk += 1
+            elif c == "(":
+                if dp == 0 and db == 0 and dk == 0:
+                    cands.append(i - 1)
+                else:
+                    dp -= 1
+                    if dp == 0 and db == 0 and dk == 0:
+                        cands.append(i - 1)
+            elif c == "{":
+                if db == 0:
+                    break
+                db -= 1
+            elif c == "[":
+                if dk == 0:
+                    cands.append(i - 1)
+                else:
+                    dk -= 1
+                    if dp == 0 and db == 0 and dk == 0:
+                        cands.append(i - 1)
+            i -= 1
+        start = i
+        for cand in cands:
+            if s[cand:cand + 2] == "(*":
+                start = cand
+                break
+        else:
+            if cands:
+                start = cands[0]
+        return start, s[start:dot].strip()
+
+    def _rewrite_reads(s):
+        out = []
+        pos = 0
+        for m in _pat.finditer(s):
+            if m.start() < pos:
+                continue
+            if re.match(r"\s*(?:\.navigate|\(|%s)" % _ops, s[m.end():]) \
+                    or re.match(r"\s*\.", s[m.end():]):
+                continue
+            st, recv = _recv_span(s, m.start())
+            if st < pos or not recv:
+                continue
+            out.append(s[pos:st])
+            out.append("%s.get_%s()" % (recv, m.group(1)))
+            pos = m.end()
+        out.append(s[pos:])
+        return "".join(out)
+
+    _out = []
+    _pos = 0
+    for _m in _pat.finditer(text):
+        if _m.start() < _pos:
+            continue
+        _start, _recv_t = _recv_span(text, _m.start())
+        if _start < _pos or not _recv_t:
+            continue
+        _rest = text[_m.end():]
+        _wm = re.match(r"\s*(?P<op>\|=|&=|\+=|-=|\^=|<<=|>>=|=(?![=>]))", _rest)
+        _f = _m.group(1)
+        if _wm:
+            _end = _scan_rhs(text, _m.end() + _wm.end())
+            if _end < 0:
+                continue
+            _rhs = _rewrite_reads(text[_m.end() + _wm.end():_end])
+            if _wm.group("op") == "=":
+                _repl = "%s.set_%s(%s);" % (_recv_t, _f, _rhs)
+            else:
+                _repl = "%s.set_%s(%s.get_%s() %s %s);" % (
+                    _recv_t, _f, _recv_t, _f, _wm.group("op")[:-1], _rhs)
+            _out.append(text[_pos:_start])
+            _out.append(_repl)
+            _pos = _end + 1
+        elif re.match(r"\s*\.", _rest) or re.match(r"\s*\(", _rest):
+            continue
+        else:
+            _out.append(text[_pos:_start])
+            _out.append("%s.get_%s()" % (_recv_t, _f))
+            _pos = _m.end()
+    _out.append(text[_pos:])
+    text = "".join(_out)
+
+    # --- packed bitfield word guards ----------------------------------------
+    # The normalize --bitfields pass (manifest from prepare_vessel.py)
+    # lowered every chain struct's `unsigned` runs into Bits_* words with
+    # get_/set_ accessors. Assert each present struct carries its words,
+    # every field has accessors, and no unpacked access survives.
+    _repo = Path(__file__).resolve().parent.parent
+    _manifest = json.loads(
+        (_repo / "cpp/extracted/vessel/bitfields.json").read_text())
+    _all_fields = []
+    for _ent in _manifest:
+        _all_fields += [f["name"] for f in _ent["fields"]]
+        _sname = _ent["struct_name"]
+        _m = re.search(r"pub struct %s \{([\s\S]*?)\n\}" % re.escape(_sname), text)
+        if not _m:
+            continue
+        _body = _m.group(1)
+        for _run in _ent.get("runs") or []:
+            if len(_ent.get("runs") or []) == 1:
+                _word = _ent.get("word_name") or "Bits"
+            else:
+                _word = "Bits_" + _run["fields"][0]["name"]
+            if "%s: u32," % _word not in _body:
+                fail("packed word %s missing for %s" % (_word, _sname))
+        for _f in _ent["fields"]:
+            if not re.search(r"pub fn (?:get|set)_%s\(&(?:mut )?self[,)]"
+                             % re.escape(_f["name"]), text):
+                fail("bitfield accessor for %s::%s is missing"
+                     % (_sname, _f["name"]))
+    if re.search(r"\.(?:%s)\b" % "|".join(sorted(set(_all_fields))), text):
+        fail("an unpacked bitfield access survived the pass")
 
     Path(sys.argv[2]).write_text(text)
     print("patch_vessel_output: wrote %s" % sys.argv[2])

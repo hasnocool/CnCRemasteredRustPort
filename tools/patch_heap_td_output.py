@@ -131,7 +131,7 @@ def main() -> int:
 
     # 1. Restore the derived constructor.
     old_ctor = ("pub unsafe fn construct(this: *mut Self, mut size: i32) {\n"
-                "        \n"
+                "\n"
                 "    }")
     if text.count(old_ctor) != 1:
         raise SystemExit(

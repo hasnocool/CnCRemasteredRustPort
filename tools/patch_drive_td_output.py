@@ -71,7 +71,7 @@ macro_rules! switch {
     };
 }
 
-pub static mut Frame_17: std::cell::LazyCell<i64> =
+pub static mut Frame_17: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { std::mem::zeroed() });
 pub static mut GameToPlay_51: std::cell::LazyCell<GameEnum> =
     std::cell::LazyCell::new(|| 0);

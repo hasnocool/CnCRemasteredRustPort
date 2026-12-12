@@ -116,12 +116,12 @@ pub fn screen_height() -> i32 {
 
 /// The current frame number (`Frame`, `GLOBALS.CPP:346`).
 pub fn frame() -> i64 {
-    unsafe { *Frame_149_get() }
+    unsafe { *Frame_149_get() as i64 }
 }
 
 /// Set the current frame number.
 pub fn set_frame(value: i64) {
-    unsafe { *Frame_149_get_mut() = value }
+    unsafe { *Frame_149_get_mut() = value as i32 }
 }
 
 /// The multiplayer random seed (`Seed`, `GLOBALS.CPP:687`).

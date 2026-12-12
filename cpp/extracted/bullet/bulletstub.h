@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // The closure `bullet.cpp` needs from the object model.
 //
 // `REDALERT/BULLET.CPP` is `BulletClass`: a projectile in flight -- pool
@@ -642,8 +645,8 @@ class CCPtr {
 		bool operator != (T * rvalue) const { return(Ptr != rvalue); };
 		CCPtr<T> & operator = (T * ptr) { Ptr = ptr; return(*this); };
 		CCPtr<T> & operator = (CCPtr<T> const & rvalue) { Ptr = rvalue.Ptr; return(*this); };
-		long Raw(void) const { return((long)Ptr); };
-		void Set_Raw(long value) { Ptr = (T *)value; };
+		cnc_long Raw(void) const { return((cnc_long)Ptr); };
+		void Set_Raw(cnc_long value) { Ptr = (T *)value; };
 		T * Ptr;
 };
 
@@ -914,7 +917,7 @@ inline int __cdecl calcx(signed short param1, short distance)
 	dx = ((dx << 1) | cf) & 0xFFFFu;
 	ax = (((dx & 0xFFu) << 8) | ((ax >> 8) & 0xFFu)) & 0xFFFFu;
 	int result = (int)ax;
-	
+
 	return(result);
 }
 
@@ -2110,7 +2113,7 @@ class FuseClass {
 };
 
 /* Free-function recorders the unit calls. */
-void CC_Draw_Shape(ObjectClass const * object, void const * shapefile, int shapenum, int x, int y, WindowNumberType window, ShapeFlags_Type flags, void const * fadingdata = 0, void const * ghostdata = 0, DirType rotation = DIR_N, long virtualscale = 0x0100, int width = 0, int height = 0);
+void CC_Draw_Shape(ObjectClass const * object, void const * shapefile, int shapenum, int x, int y, WindowNumberType window, ShapeFlags_Type flags, void const * fadingdata = 0, void const * ghostdata = 0, DirType rotation = DIR_N, cnc_long virtualscale = 0x0100, int width = 0, int height = 0);
 void Explosion_Damage(COORDINATE coord, int strength, TechnoClass * source, WarheadType warhead);
 AnimType Combat_Anim(int damage, WarheadType warhead, LandType land);
 void GlyphX_Debug_Print(char const * message);

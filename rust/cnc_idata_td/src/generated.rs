@@ -1,4 +1,12 @@
 use std::ffi::{c_char, c_void};
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub type RTTIType = u8;
 pub const RTTIType_RTTI_NONE: RTTIType = 0;
 pub const RTTIType_RTTI_INFANTRY: RTTIType = 1;
@@ -265,7 +273,7 @@ impl Default for ObjectClass {
         unsafe {
             {
                 let mut __v: ObjectClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -409,7 +417,7 @@ impl Default for AbstractTypeClass {
         unsafe {
             {
                 let mut __v: AbstractTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -514,7 +522,7 @@ pub struct TechnoTypeClass {
     pub Cost: i32,
     pub Scenario: u8,
     pub Level: u8,
-    pub Pre: i64,
+    pub Pre: i32,
     pub Risk: i32,
     pub Reward: i32,
     pub MaxSpeed: MPHType,
@@ -530,7 +538,7 @@ impl TechnoTypeClass {
         mut name: i32,
         mut ininame: *const c_char,
         mut level: u8,
-        mut pre: i64,
+        mut pre: i32,
         mut is_leader: bool,
         mut is_scanner: bool,
         mut is_nominal: bool,
@@ -591,7 +599,7 @@ impl TechnoTypeClass {
         (&raw mut (*this).Cost).write(0_i32);
         (&raw mut (*this).Scenario).write(0_u8);
         (&raw mut (*this).Level).write(0_u8);
-        (&raw mut (*this).Pre).write(0_i64);
+        (&raw mut (*this).Pre).write(0_i32);
         (&raw mut (*this).Risk).write(0_i32);
         (&raw mut (*this).Reward).write(0_i32);
         (&raw mut (*this).MaxSpeed).write(0_u8);
@@ -673,7 +681,7 @@ pub struct InfantryTypeClass {
     pub Cost: i32,
     pub Scenario: u8,
     pub Level: u8,
-    pub Pre: i64,
+    pub Pre: i32,
     pub Risk: i32,
     pub Reward: i32,
     pub MaxSpeed: MPHType,
@@ -700,7 +708,7 @@ pub unsafe fn construct(
         mut name: i32,
         mut ininame: *const c_char,
         mut level: u8,
-        mut pre: i64,
+        mut pre: i32,
         mut is_female: bool,
         mut is_leader: bool,
         mut is_crawling: bool,
@@ -1066,7 +1074,7 @@ unsafe impl<T> Sync for MiniGunnerDos_23_SyncCell<T> {}
 unsafe impl<T> Send for MiniGunnerDos_23_SyncCell<T> {}
 
 unsafe fn __static_init_MiniGunnerDos_23() -> MiniGunnerDos_23_SyncCell<[[i32; 3]; 34]> {
-    MiniGunnerDos_23_SyncCell(unsafe { 
+    MiniGunnerDos_23_SyncCell(unsafe {
         [
             [0, 1, 1],
             [8, 1, 1],
@@ -1103,7 +1111,7 @@ unsafe fn __static_init_MiniGunnerDos_23() -> MiniGunnerDos_23_SyncCell<[[i32; 3
             [0, 1, 1],
             [0, 1, 1],
         ]
-    
+
     })
 }
 
@@ -1136,7 +1144,7 @@ unsafe impl<T> Sync for E1_24_SyncCell<T> {}
 unsafe impl<T> Send for E1_24_SyncCell<T> {}
 
 unsafe fn __static_init_E1_24() -> E1_24_SyncCell<InfantryTypeClass> {
-    E1_24_SyncCell(unsafe { 
+    E1_24_SyncCell(unsafe {
         {
             let mut __v: InfantryTypeClass = std::mem::zeroed();
             InfantryTypeClass::construct(
@@ -1145,7 +1153,7 @@ unsafe fn __static_init_E1_24() -> E1_24_SyncCell<InfantryTypeClass> {
                 101,
                 c"E1".as_ptr(),
                 1_u8,
-                0_i64,
+                0_i32,
                 false,
                 true,
                 true,
@@ -1180,7 +1188,7 @@ unsafe fn __static_init_E1_24() -> E1_24_SyncCell<InfantryTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -1213,7 +1221,7 @@ unsafe impl<T> Sync for GrenadierDos_25_SyncCell<T> {}
 unsafe impl<T> Send for GrenadierDos_25_SyncCell<T> {}
 
 unsafe fn __static_init_GrenadierDos_25() -> GrenadierDos_25_SyncCell<[[i32; 3]; 34]> {
-    GrenadierDos_25_SyncCell(unsafe { 
+    GrenadierDos_25_SyncCell(unsafe {
         [
             [0, 1, 1],
             [8, 1, 1],
@@ -1250,7 +1258,7 @@ unsafe fn __static_init_GrenadierDos_25() -> GrenadierDos_25_SyncCell<[[i32; 3];
             [0, 1, 1],
             [0, 1, 1],
         ]
-    
+
     })
 }
 
@@ -1283,7 +1291,7 @@ unsafe impl<T> Sync for E2_26_SyncCell<T> {}
 unsafe impl<T> Send for E2_26_SyncCell<T> {}
 
 unsafe fn __static_init_E2_26() -> E2_26_SyncCell<InfantryTypeClass> {
-    E2_26_SyncCell(unsafe { 
+    E2_26_SyncCell(unsafe {
         {
             let mut __v: InfantryTypeClass = std::mem::zeroed();
             InfantryTypeClass::construct(
@@ -1292,7 +1300,7 @@ unsafe fn __static_init_E2_26() -> E2_26_SyncCell<InfantryTypeClass> {
                 102,
                 c"E2".as_ptr(),
                 1_u8,
-                0_i64,
+                0_i32,
                 false,
                 true,
                 true,
@@ -1326,7 +1334,7 @@ unsafe fn __static_init_E2_26() -> E2_26_SyncCell<InfantryTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -1359,7 +1367,7 @@ unsafe impl<T> Sync for BazookaDos_27_SyncCell<T> {}
 unsafe impl<T> Send for BazookaDos_27_SyncCell<T> {}
 
 unsafe fn __static_init_BazookaDos_27() -> BazookaDos_27_SyncCell<[[i32; 3]; 34]> {
-    BazookaDos_27_SyncCell(unsafe { 
+    BazookaDos_27_SyncCell(unsafe {
         [
             [0, 1, 1],
             [8, 1, 1],
@@ -1396,7 +1404,7 @@ unsafe fn __static_init_BazookaDos_27() -> BazookaDos_27_SyncCell<[[i32; 3]; 34]
             [0, 1, 1],
             [0, 1, 1],
         ]
-    
+
     })
 }
 
@@ -1429,7 +1437,7 @@ unsafe impl<T> Sync for E3_28_SyncCell<T> {}
 unsafe impl<T> Send for E3_28_SyncCell<T> {}
 
 unsafe fn __static_init_E3_28() -> E3_28_SyncCell<InfantryTypeClass> {
-    E3_28_SyncCell(unsafe { 
+    E3_28_SyncCell(unsafe {
         {
             let mut __v: InfantryTypeClass = std::mem::zeroed();
             InfantryTypeClass::construct(
@@ -1438,7 +1446,7 @@ unsafe fn __static_init_E3_28() -> E3_28_SyncCell<InfantryTypeClass> {
                 103,
                 c"E3".as_ptr(),
                 2_u8,
-                0_i64,
+                0_i32,
                 false,
                 true,
                 true,
@@ -1473,7 +1481,7 @@ unsafe fn __static_init_E3_28() -> E3_28_SyncCell<InfantryTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -1506,7 +1514,7 @@ unsafe impl<T> Sync for FlamethrowerDos_29_SyncCell<T> {}
 unsafe impl<T> Send for FlamethrowerDos_29_SyncCell<T> {}
 
 unsafe fn __static_init_FlamethrowerDos_29() -> FlamethrowerDos_29_SyncCell<[[i32; 3]; 34]> {
-    FlamethrowerDos_29_SyncCell(unsafe { 
+    FlamethrowerDos_29_SyncCell(unsafe {
         [
             [0, 1, 1],
             [8, 1, 1],
@@ -1543,7 +1551,7 @@ unsafe fn __static_init_FlamethrowerDos_29() -> FlamethrowerDos_29_SyncCell<[[i3
             [0, 1, 1],
             [0, 1, 1],
         ]
-    
+
     })
 }
 
@@ -1576,7 +1584,7 @@ unsafe impl<T> Sync for E4_30_SyncCell<T> {}
 unsafe impl<T> Send for E4_30_SyncCell<T> {}
 
 unsafe fn __static_init_E4_30() -> E4_30_SyncCell<InfantryTypeClass> {
-    E4_30_SyncCell(unsafe { 
+    E4_30_SyncCell(unsafe {
         {
             let mut __v: InfantryTypeClass = std::mem::zeroed();
             InfantryTypeClass::construct(
@@ -1585,7 +1593,7 @@ unsafe fn __static_init_E4_30() -> E4_30_SyncCell<InfantryTypeClass> {
                 104,
                 c"E4".as_ptr(),
                 1_u8,
-                0_i64,
+                0_i32,
                 false,
                 true,
                 true,
@@ -1619,7 +1627,7 @@ unsafe fn __static_init_E4_30() -> E4_30_SyncCell<InfantryTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -1652,7 +1660,7 @@ unsafe impl<T> Sync for ChemwarriorDos_31_SyncCell<T> {}
 unsafe impl<T> Send for ChemwarriorDos_31_SyncCell<T> {}
 
 unsafe fn __static_init_ChemwarriorDos_31() -> ChemwarriorDos_31_SyncCell<[[i32; 3]; 34]> {
-    ChemwarriorDos_31_SyncCell(unsafe { 
+    ChemwarriorDos_31_SyncCell(unsafe {
         [
             [0, 1, 1],
             [8, 1, 1],
@@ -1689,7 +1697,7 @@ unsafe fn __static_init_ChemwarriorDos_31() -> ChemwarriorDos_31_SyncCell<[[i32;
             [0, 1, 1],
             [0, 1, 1],
         ]
-    
+
     })
 }
 
@@ -1722,7 +1730,7 @@ unsafe impl<T> Sync for E5_32_SyncCell<T> {}
 unsafe impl<T> Send for E5_32_SyncCell<T> {}
 
 unsafe fn __static_init_E5_32() -> E5_32_SyncCell<InfantryTypeClass> {
-    E5_32_SyncCell(unsafe { 
+    E5_32_SyncCell(unsafe {
         {
             let mut __v: InfantryTypeClass = std::mem::zeroed();
             InfantryTypeClass::construct(
@@ -1731,7 +1739,7 @@ unsafe fn __static_init_E5_32() -> E5_32_SyncCell<InfantryTypeClass> {
                 105,
                 c"E5".as_ptr(),
                 7_u8,
-                ((1_i64) << (StructType_STRUCT_EYE as i32)),
+                (((1_i64) << (StructType_STRUCT_EYE as i32)) as i32),
                 false,
                 true,
                 true,
@@ -1765,7 +1773,7 @@ unsafe fn __static_init_E5_32() -> E5_32_SyncCell<InfantryTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -1798,7 +1806,7 @@ unsafe impl<T> Sync for EngineerDos_33_SyncCell<T> {}
 unsafe impl<T> Send for EngineerDos_33_SyncCell<T> {}
 
 unsafe fn __static_init_EngineerDos_33() -> EngineerDos_33_SyncCell<[[i32; 3]; 34]> {
-    EngineerDos_33_SyncCell(unsafe { 
+    EngineerDos_33_SyncCell(unsafe {
         [
             [0, 1, 1],
             [8, 1, 1],
@@ -1835,7 +1843,7 @@ unsafe fn __static_init_EngineerDos_33() -> EngineerDos_33_SyncCell<[[i32; 3]; 3
             [0, 1, 1],
             [0, 1, 1],
         ]
-    
+
     })
 }
 
@@ -1868,7 +1876,7 @@ unsafe impl<T> Sync for E7_34_SyncCell<T> {}
 unsafe impl<T> Send for E7_34_SyncCell<T> {}
 
 unsafe fn __static_init_E7_34() -> E7_34_SyncCell<InfantryTypeClass> {
-    E7_34_SyncCell(unsafe { 
+    E7_34_SyncCell(unsafe {
         {
             let mut __v: InfantryTypeClass = std::mem::zeroed();
             InfantryTypeClass::construct(
@@ -1877,7 +1885,7 @@ unsafe fn __static_init_E7_34() -> E7_34_SyncCell<InfantryTypeClass> {
                 599,
                 c"E6".as_ptr(),
                 3_u8,
-                0_i64,
+                0_i32,
                 false,
                 false,
                 false,
@@ -1912,7 +1920,7 @@ unsafe fn __static_init_E7_34() -> E7_34_SyncCell<InfantryTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -1945,7 +1953,7 @@ unsafe impl<T> Sync for CommandoDos_35_SyncCell<T> {}
 unsafe impl<T> Send for CommandoDos_35_SyncCell<T> {}
 
 unsafe fn __static_init_CommandoDos_35() -> CommandoDos_35_SyncCell<[[i32; 3]; 34]> {
-    CommandoDos_35_SyncCell(unsafe { 
+    CommandoDos_35_SyncCell(unsafe {
         [
             [0, 1, 1],
             [8, 1, 1],
@@ -1982,7 +1990,7 @@ unsafe fn __static_init_CommandoDos_35() -> CommandoDos_35_SyncCell<[[i32; 3]; 3
             [0, 1, 1],
             [0, 1, 1],
         ]
-    
+
     })
 }
 
@@ -2015,7 +2023,7 @@ unsafe impl<T> Sync for Commando_36_SyncCell<T> {}
 unsafe impl<T> Send for Commando_36_SyncCell<T> {}
 
 unsafe fn __static_init_Commando_36() -> Commando_36_SyncCell<InfantryTypeClass> {
-    Commando_36_SyncCell(unsafe { 
+    Commando_36_SyncCell(unsafe {
         {
             let mut __v: InfantryTypeClass = std::mem::zeroed();
             InfantryTypeClass::construct(
@@ -2024,7 +2032,7 @@ unsafe fn __static_init_Commando_36() -> Commando_36_SyncCell<InfantryTypeClass>
                 106,
                 c"RMBO".as_ptr(),
                 7_u8,
-                ((1_i64) << (StructType_STRUCT_EYE as i32)),
+                (((1_i64) << (StructType_STRUCT_EYE as i32)) as i32),
                 false,
                 true,
                 true,
@@ -2059,7 +2067,7 @@ unsafe fn __static_init_Commando_36() -> Commando_36_SyncCell<InfantryTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -2092,7 +2100,7 @@ unsafe impl<T> Sync for CivilianDos1_37_SyncCell<T> {}
 unsafe impl<T> Send for CivilianDos1_37_SyncCell<T> {}
 
 unsafe fn __static_init_CivilianDos1_37() -> CivilianDos1_37_SyncCell<[[i32; 3]; 34]> {
-    CivilianDos1_37_SyncCell(unsafe { 
+    CivilianDos1_37_SyncCell(unsafe {
         [
             [0, 1, 1],
             [0, 1, 1],
@@ -2129,7 +2137,7 @@ unsafe fn __static_init_CivilianDos1_37() -> CivilianDos1_37_SyncCell<[[i32; 3];
             [237, 40, 0],
             [277, 6, 0],
         ]
-    
+
     })
 }
 
@@ -2162,7 +2170,7 @@ unsafe impl<T> Sync for C1_38_SyncCell<T> {}
 unsafe impl<T> Send for C1_38_SyncCell<T> {}
 
 unsafe fn __static_init_C1_38() -> C1_38_SyncCell<InfantryTypeClass> {
-    C1_38_SyncCell(unsafe { 
+    C1_38_SyncCell(unsafe {
         {
             let mut __v: InfantryTypeClass = std::mem::zeroed();
             InfantryTypeClass::construct(
@@ -2171,7 +2179,7 @@ unsafe fn __static_init_C1_38() -> C1_38_SyncCell<InfantryTypeClass> {
                 218,
                 c"C1".as_ptr(),
                 99_u8,
-                0_i64,
+                0_i32,
                 false,
                 true,
                 false,
@@ -2207,7 +2215,7 @@ unsafe fn __static_init_C1_38() -> C1_38_SyncCell<InfantryTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -2240,7 +2248,7 @@ unsafe impl<T> Sync for CivilianDos2_39_SyncCell<T> {}
 unsafe impl<T> Send for CivilianDos2_39_SyncCell<T> {}
 
 unsafe fn __static_init_CivilianDos2_39() -> CivilianDos2_39_SyncCell<[[i32; 3]; 34]> {
-    CivilianDos2_39_SyncCell(unsafe { 
+    CivilianDos2_39_SyncCell(unsafe {
         [
             [0, 1, 1],
             [0, 1, 1],
@@ -2277,7 +2285,7 @@ unsafe fn __static_init_CivilianDos2_39() -> CivilianDos2_39_SyncCell<[[i32; 3];
             [237, 40, 0],
             [277, 6, 0],
         ]
-    
+
     })
 }
 
@@ -2310,7 +2318,7 @@ unsafe impl<T> Sync for C2_40_SyncCell<T> {}
 unsafe impl<T> Send for C2_40_SyncCell<T> {}
 
 unsafe fn __static_init_C2_40() -> C2_40_SyncCell<InfantryTypeClass> {
-    C2_40_SyncCell(unsafe { 
+    C2_40_SyncCell(unsafe {
         {
             let mut __v: InfantryTypeClass = std::mem::zeroed();
             InfantryTypeClass::construct(
@@ -2319,7 +2327,7 @@ unsafe fn __static_init_C2_40() -> C2_40_SyncCell<InfantryTypeClass> {
                 219,
                 c"C2".as_ptr(),
                 99_u8,
-                0_i64,
+                0_i32,
                 false,
                 false,
                 false,
@@ -2355,7 +2363,7 @@ unsafe fn __static_init_C2_40() -> C2_40_SyncCell<InfantryTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -2388,7 +2396,7 @@ unsafe impl<T> Sync for CivilianDos3_41_SyncCell<T> {}
 unsafe impl<T> Send for CivilianDos3_41_SyncCell<T> {}
 
 unsafe fn __static_init_CivilianDos3_41() -> CivilianDos3_41_SyncCell<[[i32; 3]; 34]> {
-    CivilianDos3_41_SyncCell(unsafe { 
+    CivilianDos3_41_SyncCell(unsafe {
         [
             [0, 1, 1],
             [0, 1, 1],
@@ -2425,7 +2433,7 @@ unsafe fn __static_init_CivilianDos3_41() -> CivilianDos3_41_SyncCell<[[i32; 3];
             [237, 40, 0],
             [277, 6, 0],
         ]
-    
+
     })
 }
 
@@ -2458,7 +2466,7 @@ unsafe impl<T> Sync for C3_42_SyncCell<T> {}
 unsafe impl<T> Send for C3_42_SyncCell<T> {}
 
 unsafe fn __static_init_C3_42() -> C3_42_SyncCell<InfantryTypeClass> {
-    C3_42_SyncCell(unsafe { 
+    C3_42_SyncCell(unsafe {
         {
             let mut __v: InfantryTypeClass = std::mem::zeroed();
             InfantryTypeClass::construct(
@@ -2467,7 +2475,7 @@ unsafe fn __static_init_C3_42() -> C3_42_SyncCell<InfantryTypeClass> {
                 220,
                 c"C3".as_ptr(),
                 99_u8,
-                0_i64,
+                0_i32,
                 true,
                 false,
                 false,
@@ -2503,7 +2511,7 @@ unsafe fn __static_init_C3_42() -> C3_42_SyncCell<InfantryTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -2536,7 +2544,7 @@ unsafe impl<T> Sync for CivilianDos4_43_SyncCell<T> {}
 unsafe impl<T> Send for CivilianDos4_43_SyncCell<T> {}
 
 unsafe fn __static_init_CivilianDos4_43() -> CivilianDos4_43_SyncCell<[[i32; 3]; 34]> {
-    CivilianDos4_43_SyncCell(unsafe { 
+    CivilianDos4_43_SyncCell(unsafe {
         [
             [0, 1, 1],
             [0, 1, 1],
@@ -2573,7 +2581,7 @@ unsafe fn __static_init_CivilianDos4_43() -> CivilianDos4_43_SyncCell<[[i32; 3];
             [237, 40, 0],
             [277, 6, 0],
         ]
-    
+
     })
 }
 
@@ -2606,7 +2614,7 @@ unsafe impl<T> Sync for C4_44_SyncCell<T> {}
 unsafe impl<T> Send for C4_44_SyncCell<T> {}
 
 unsafe fn __static_init_C4_44() -> C4_44_SyncCell<InfantryTypeClass> {
-    C4_44_SyncCell(unsafe { 
+    C4_44_SyncCell(unsafe {
         {
             let mut __v: InfantryTypeClass = std::mem::zeroed();
             InfantryTypeClass::construct(
@@ -2615,7 +2623,7 @@ unsafe fn __static_init_C4_44() -> C4_44_SyncCell<InfantryTypeClass> {
                 221,
                 c"C4".as_ptr(),
                 99_u8,
-                0_i64,
+                0_i32,
                 true,
                 false,
                 false,
@@ -2651,7 +2659,7 @@ unsafe fn __static_init_C4_44() -> C4_44_SyncCell<InfantryTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -2684,7 +2692,7 @@ unsafe impl<T> Sync for CivilianDos5_45_SyncCell<T> {}
 unsafe impl<T> Send for CivilianDos5_45_SyncCell<T> {}
 
 unsafe fn __static_init_CivilianDos5_45() -> CivilianDos5_45_SyncCell<[[i32; 3]; 34]> {
-    CivilianDos5_45_SyncCell(unsafe { 
+    CivilianDos5_45_SyncCell(unsafe {
         [
             [0, 1, 1],
             [0, 1, 1],
@@ -2721,7 +2729,7 @@ unsafe fn __static_init_CivilianDos5_45() -> CivilianDos5_45_SyncCell<[[i32; 3];
             [237, 40, 0],
             [277, 6, 0],
         ]
-    
+
     })
 }
 
@@ -2754,7 +2762,7 @@ unsafe impl<T> Sync for C5_46_SyncCell<T> {}
 unsafe impl<T> Send for C5_46_SyncCell<T> {}
 
 unsafe fn __static_init_C5_46() -> C5_46_SyncCell<InfantryTypeClass> {
-    C5_46_SyncCell(unsafe { 
+    C5_46_SyncCell(unsafe {
         {
             let mut __v: InfantryTypeClass = std::mem::zeroed();
             InfantryTypeClass::construct(
@@ -2763,7 +2771,7 @@ unsafe fn __static_init_C5_46() -> C5_46_SyncCell<InfantryTypeClass> {
                 222,
                 c"C5".as_ptr(),
                 99_u8,
-                0_i64,
+                0_i32,
                 false,
                 false,
                 false,
@@ -2799,7 +2807,7 @@ unsafe fn __static_init_C5_46() -> C5_46_SyncCell<InfantryTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -2832,7 +2840,7 @@ unsafe impl<T> Sync for CivilianDos6_47_SyncCell<T> {}
 unsafe impl<T> Send for CivilianDos6_47_SyncCell<T> {}
 
 unsafe fn __static_init_CivilianDos6_47() -> CivilianDos6_47_SyncCell<[[i32; 3]; 34]> {
-    CivilianDos6_47_SyncCell(unsafe { 
+    CivilianDos6_47_SyncCell(unsafe {
         [
             [0, 1, 1],
             [0, 1, 1],
@@ -2869,7 +2877,7 @@ unsafe fn __static_init_CivilianDos6_47() -> CivilianDos6_47_SyncCell<[[i32; 3];
             [237, 40, 0],
             [277, 6, 0],
         ]
-    
+
     })
 }
 
@@ -2902,7 +2910,7 @@ unsafe impl<T> Sync for C6_48_SyncCell<T> {}
 unsafe impl<T> Send for C6_48_SyncCell<T> {}
 
 unsafe fn __static_init_C6_48() -> C6_48_SyncCell<InfantryTypeClass> {
-    C6_48_SyncCell(unsafe { 
+    C6_48_SyncCell(unsafe {
         {
             let mut __v: InfantryTypeClass = std::mem::zeroed();
             InfantryTypeClass::construct(
@@ -2911,7 +2919,7 @@ unsafe fn __static_init_C6_48() -> C6_48_SyncCell<InfantryTypeClass> {
                 223,
                 c"C6".as_ptr(),
                 99_u8,
-                0_i64,
+                0_i32,
                 false,
                 false,
                 false,
@@ -2947,7 +2955,7 @@ unsafe fn __static_init_C6_48() -> C6_48_SyncCell<InfantryTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -2980,7 +2988,7 @@ unsafe impl<T> Sync for CivilianDos7_49_SyncCell<T> {}
 unsafe impl<T> Send for CivilianDos7_49_SyncCell<T> {}
 
 unsafe fn __static_init_CivilianDos7_49() -> CivilianDos7_49_SyncCell<[[i32; 3]; 34]> {
-    CivilianDos7_49_SyncCell(unsafe { 
+    CivilianDos7_49_SyncCell(unsafe {
         [
             [0, 1, 1],
             [0, 1, 1],
@@ -3017,7 +3025,7 @@ unsafe fn __static_init_CivilianDos7_49() -> CivilianDos7_49_SyncCell<[[i32; 3];
             [237, 40, 0],
             [277, 6, 0],
         ]
-    
+
     })
 }
 
@@ -3050,7 +3058,7 @@ unsafe impl<T> Sync for C7_50_SyncCell<T> {}
 unsafe impl<T> Send for C7_50_SyncCell<T> {}
 
 unsafe fn __static_init_C7_50() -> C7_50_SyncCell<InfantryTypeClass> {
-    C7_50_SyncCell(unsafe { 
+    C7_50_SyncCell(unsafe {
         {
             let mut __v: InfantryTypeClass = std::mem::zeroed();
             InfantryTypeClass::construct(
@@ -3059,7 +3067,7 @@ unsafe fn __static_init_C7_50() -> C7_50_SyncCell<InfantryTypeClass> {
                 224,
                 c"C7".as_ptr(),
                 99_u8,
-                0_i64,
+                0_i32,
                 false,
                 true,
                 false,
@@ -3095,7 +3103,7 @@ unsafe fn __static_init_C7_50() -> C7_50_SyncCell<InfantryTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -3128,7 +3136,7 @@ unsafe impl<T> Sync for CivilianDos8_51_SyncCell<T> {}
 unsafe impl<T> Send for CivilianDos8_51_SyncCell<T> {}
 
 unsafe fn __static_init_CivilianDos8_51() -> CivilianDos8_51_SyncCell<[[i32; 3]; 34]> {
-    CivilianDos8_51_SyncCell(unsafe { 
+    CivilianDos8_51_SyncCell(unsafe {
         [
             [0, 1, 1],
             [0, 1, 1],
@@ -3165,7 +3173,7 @@ unsafe fn __static_init_CivilianDos8_51() -> CivilianDos8_51_SyncCell<[[i32; 3];
             [237, 40, 0],
             [277, 6, 0],
         ]
-    
+
     })
 }
 
@@ -3198,7 +3206,7 @@ unsafe impl<T> Sync for C8_52_SyncCell<T> {}
 unsafe impl<T> Send for C8_52_SyncCell<T> {}
 
 unsafe fn __static_init_C8_52() -> C8_52_SyncCell<InfantryTypeClass> {
-    C8_52_SyncCell(unsafe { 
+    C8_52_SyncCell(unsafe {
         {
             let mut __v: InfantryTypeClass = std::mem::zeroed();
             InfantryTypeClass::construct(
@@ -3207,7 +3215,7 @@ unsafe fn __static_init_C8_52() -> C8_52_SyncCell<InfantryTypeClass> {
                 225,
                 c"C8".as_ptr(),
                 99_u8,
-                0_i64,
+                0_i32,
                 false,
                 false,
                 false,
@@ -3243,7 +3251,7 @@ unsafe fn __static_init_C8_52() -> C8_52_SyncCell<InfantryTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -3276,7 +3284,7 @@ unsafe impl<T> Sync for CivilianDos9_53_SyncCell<T> {}
 unsafe impl<T> Send for CivilianDos9_53_SyncCell<T> {}
 
 unsafe fn __static_init_CivilianDos9_53() -> CivilianDos9_53_SyncCell<[[i32; 3]; 34]> {
-    CivilianDos9_53_SyncCell(unsafe { 
+    CivilianDos9_53_SyncCell(unsafe {
         [
             [0, 1, 1],
             [0, 1, 1],
@@ -3313,7 +3321,7 @@ unsafe fn __static_init_CivilianDos9_53() -> CivilianDos9_53_SyncCell<[[i32; 3];
             [237, 40, 0],
             [277, 6, 0],
         ]
-    
+
     })
 }
 
@@ -3346,7 +3354,7 @@ unsafe impl<T> Sync for C9_54_SyncCell<T> {}
 unsafe impl<T> Send for C9_54_SyncCell<T> {}
 
 unsafe fn __static_init_C9_54() -> C9_54_SyncCell<InfantryTypeClass> {
-    C9_54_SyncCell(unsafe { 
+    C9_54_SyncCell(unsafe {
         {
             let mut __v: InfantryTypeClass = std::mem::zeroed();
             InfantryTypeClass::construct(
@@ -3355,7 +3363,7 @@ unsafe fn __static_init_C9_54() -> C9_54_SyncCell<InfantryTypeClass> {
                 226,
                 c"C9".as_ptr(),
                 99_u8,
-                0_i64,
+                0_i32,
                 false,
                 false,
                 false,
@@ -3391,7 +3399,7 @@ unsafe fn __static_init_C9_54() -> C9_54_SyncCell<InfantryTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -3424,7 +3432,7 @@ unsafe impl<T> Sync for NikoombaDos_55_SyncCell<T> {}
 unsafe impl<T> Send for NikoombaDos_55_SyncCell<T> {}
 
 unsafe fn __static_init_NikoombaDos_55() -> NikoombaDos_55_SyncCell<[[i32; 3]; 34]> {
-    NikoombaDos_55_SyncCell(unsafe { 
+    NikoombaDos_55_SyncCell(unsafe {
         [
             [0, 1, 1],
             [0, 1, 1],
@@ -3461,7 +3469,7 @@ unsafe fn __static_init_NikoombaDos_55() -> NikoombaDos_55_SyncCell<[[i32; 3]; 3
             [237, 40, 0],
             [277, 6, 0],
         ]
-    
+
     })
 }
 
@@ -3494,7 +3502,7 @@ unsafe impl<T> Sync for C10_56_SyncCell<T> {}
 unsafe impl<T> Send for C10_56_SyncCell<T> {}
 
 unsafe fn __static_init_C10_56() -> C10_56_SyncCell<InfantryTypeClass> {
-    C10_56_SyncCell(unsafe { 
+    C10_56_SyncCell(unsafe {
         {
             let mut __v: InfantryTypeClass = std::mem::zeroed();
             InfantryTypeClass::construct(
@@ -3503,7 +3511,7 @@ unsafe fn __static_init_C10_56() -> C10_56_SyncCell<InfantryTypeClass> {
                 643,
                 c"C10".as_ptr(),
                 99_u8,
-                0_i64,
+                0_i32,
                 false,
                 false,
                 false,
@@ -3539,7 +3547,7 @@ unsafe fn __static_init_C10_56() -> C10_56_SyncCell<InfantryTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -3572,7 +3580,7 @@ unsafe impl<T> Sync for MoebiusDos_57_SyncCell<T> {}
 unsafe impl<T> Send for MoebiusDos_57_SyncCell<T> {}
 
 unsafe fn __static_init_MoebiusDos_57() -> MoebiusDos_57_SyncCell<[[i32; 3]; 34]> {
-    MoebiusDos_57_SyncCell(unsafe { 
+    MoebiusDos_57_SyncCell(unsafe {
         [
             [0, 1, 1],
             [0, 1, 1],
@@ -3609,7 +3617,7 @@ unsafe fn __static_init_MoebiusDos_57() -> MoebiusDos_57_SyncCell<[[i32; 3]; 34]
             [120, 31, 0],
             [151, 14, 0],
         ]
-    
+
     })
 }
 
@@ -3642,7 +3650,7 @@ unsafe impl<T> Sync for Moebius_58_SyncCell<T> {}
 unsafe impl<T> Send for Moebius_58_SyncCell<T> {}
 
 unsafe fn __static_init_Moebius_58() -> Moebius_58_SyncCell<InfantryTypeClass> {
-    Moebius_58_SyncCell(unsafe { 
+    Moebius_58_SyncCell(unsafe {
         {
             let mut __v: InfantryTypeClass = std::mem::zeroed();
             InfantryTypeClass::construct(
@@ -3651,7 +3659,7 @@ unsafe fn __static_init_Moebius_58() -> Moebius_58_SyncCell<InfantryTypeClass> {
                 227,
                 c"MOEBIUS".as_ptr(),
                 99_u8,
-                0_i64,
+                0_i32,
                 false,
                 false,
                 false,
@@ -3687,7 +3695,7 @@ unsafe fn __static_init_Moebius_58() -> Moebius_58_SyncCell<InfantryTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -3720,7 +3728,7 @@ unsafe impl<T> Sync for DelphiDos_59_SyncCell<T> {}
 unsafe impl<T> Send for DelphiDos_59_SyncCell<T> {}
 
 unsafe fn __static_init_DelphiDos_59() -> DelphiDos_59_SyncCell<[[i32; 3]; 34]> {
-    DelphiDos_59_SyncCell(unsafe { 
+    DelphiDos_59_SyncCell(unsafe {
         [
             [0, 1, 1],
             [0, 1, 1],
@@ -3757,7 +3765,7 @@ unsafe fn __static_init_DelphiDos_59() -> DelphiDos_59_SyncCell<[[i32; 3]; 34]> 
             [237, 40, 0],
             [277, 6, 0],
         ]
-    
+
     })
 }
 
@@ -3790,7 +3798,7 @@ unsafe impl<T> Sync for Delphi_60_SyncCell<T> {}
 unsafe impl<T> Send for Delphi_60_SyncCell<T> {}
 
 unsafe fn __static_init_Delphi_60() -> Delphi_60_SyncCell<InfantryTypeClass> {
-    Delphi_60_SyncCell(unsafe { 
+    Delphi_60_SyncCell(unsafe {
         {
             let mut __v: InfantryTypeClass = std::mem::zeroed();
             InfantryTypeClass::construct(
@@ -3799,7 +3807,7 @@ unsafe fn __static_init_Delphi_60() -> Delphi_60_SyncCell<InfantryTypeClass> {
                 655,
                 c"DELPHI".as_ptr(),
                 99_u8,
-                0_i64,
+                0_i32,
                 false,
                 false,
                 false,
@@ -3834,7 +3842,7 @@ unsafe fn __static_init_Delphi_60() -> Delphi_60_SyncCell<InfantryTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -3867,7 +3875,7 @@ unsafe impl<T> Sync for DrChanDos_61_SyncCell<T> {}
 unsafe impl<T> Send for DrChanDos_61_SyncCell<T> {}
 
 unsafe fn __static_init_DrChanDos_61() -> DrChanDos_61_SyncCell<[[i32; 3]; 34]> {
-    DrChanDos_61_SyncCell(unsafe { 
+    DrChanDos_61_SyncCell(unsafe {
         [
             [0, 1, 1],
             [0, 1, 1],
@@ -3904,7 +3912,7 @@ unsafe fn __static_init_DrChanDos_61() -> DrChanDos_61_SyncCell<[[i32; 3]; 34]> 
             [120, 31, 0],
             [151, 14, 0],
         ]
-    
+
     })
 }
 
@@ -3937,7 +3945,7 @@ unsafe impl<T> Sync for DrChan_62_SyncCell<T> {}
 unsafe impl<T> Send for DrChan_62_SyncCell<T> {}
 
 unsafe fn __static_init_DrChan_62() -> DrChan_62_SyncCell<InfantryTypeClass> {
-    DrChan_62_SyncCell(unsafe { 
+    DrChan_62_SyncCell(unsafe {
         {
             let mut __v: InfantryTypeClass = std::mem::zeroed();
             InfantryTypeClass::construct(
@@ -3946,7 +3954,7 @@ unsafe fn __static_init_DrChan_62() -> DrChan_62_SyncCell<InfantryTypeClass> {
                 672,
                 c"CHAN".as_ptr(),
                 99_u8,
-                0_i64,
+                0_i32,
                 false,
                 false,
                 false,
@@ -3981,7 +3989,7 @@ unsafe fn __static_init_DrChan_62() -> DrChan_62_SyncCell<InfantryTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -4014,7 +4022,7 @@ unsafe impl<T> Sync for Pointers_22_SyncCell<T> {}
 unsafe impl<T> Send for Pointers_22_SyncCell<T> {}
 
 unsafe fn __static_init_Pointers_22() -> Pointers_22_SyncCell<[*const InfantryTypeClass; 20]> {
-    Pointers_22_SyncCell(unsafe { 
+    Pointers_22_SyncCell(unsafe {
         [
             (&raw const (*E1_24_get_mut())
                 as *const InfantryTypeClass),
@@ -4057,7 +4065,7 @@ unsafe fn __static_init_Pointers_22() -> Pointers_22_SyncCell<[*const InfantryTy
             (&raw const (*DrChan_62_get_mut())
                 as *const InfantryTypeClass),
         ]
-    
+
     })
 }
 
@@ -4091,7 +4099,7 @@ unsafe impl<T> Sync for _list_63_SyncCell<T> {}
 unsafe impl<T> Send for _list_63_SyncCell<T> {}
 
 unsafe fn __static_init__list_63() -> _list_63_SyncCell<[i16; 2]> {
-    _list_63_SyncCell(unsafe {  [0_i16, 32767_i16] 
+    _list_63_SyncCell(unsafe {  [0_i16, 32767_i16]
     })
 }
 
@@ -4113,6 +4121,10 @@ pub unsafe fn _list_63_get_mut() -> &'static mut [i16; 2] {
     &mut (*(cell as *const _list_63_SyncCell<[i16; 2]> as *mut _list_63_SyncCell<[i16; 2]>)).0
 }
 
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 impl InfantryClass {
 pub unsafe fn construct(this: *mut Self, mut type_: InfantryType, mut house: HousesType) {
         (&raw mut (*this).Type).write(type_);
@@ -4152,7 +4164,7 @@ unsafe impl<T> Sync for Weapons_5_SyncCell<T> {}
 unsafe impl<T> Send for Weapons_5_SyncCell<T> {}
 
 unsafe fn __static_init_Weapons_5() -> Weapons_5_SyncCell<[WeaponTypeClass; 25]> {
-    Weapons_5_SyncCell(unsafe { 
+    Weapons_5_SyncCell(unsafe {
         [
             WeaponTypeClass {
                 Attack: 125_u8,
@@ -4280,7 +4292,7 @@ unsafe fn __static_init_Weapons_5() -> Weapons_5_SyncCell<[WeaponTypeClass; 25]>
                 Range: 384,
             },
         ]
-    
+
     })
 }
 
@@ -4313,7 +4325,7 @@ unsafe impl<T> Sync for Theaters_3_SyncCell<T> {}
 unsafe impl<T> Send for Theaters_3_SyncCell<T> {}
 
 unsafe fn __static_init_Theaters_3() -> Theaters_3_SyncCell<[TheaterDataType; 4]> {
-    Theaters_3_SyncCell(unsafe { 
+    Theaters_3_SyncCell(unsafe {
         [
             TheaterDataType {
                 Name: std::mem::transmute(*b"DESERT\0\0\0\0\0\0\0\0\0\0"),
@@ -4336,7 +4348,7 @@ unsafe fn __static_init_Theaters_3() -> Theaters_3_SyncCell<[TheaterDataType; 4]
                 Suffix: std::mem::transmute(*b"WIN\0"),
             },
         ]
-    
+
     })
 }
 
@@ -4369,7 +4381,7 @@ unsafe impl<T> Sync for LastTheater_4_SyncCell<T> {}
 unsafe impl<T> Send for LastTheater_4_SyncCell<T> {}
 
 unsafe fn __static_init_LastTheater_4() -> LastTheater_4_SyncCell<TheaterType> {
-    LastTheater_4_SyncCell(unsafe {  TheaterType_THEATER_NONE 
+    LastTheater_4_SyncCell(unsafe {  TheaterType_THEATER_NONE
     })
 }
 
@@ -4402,7 +4414,7 @@ unsafe impl<T> Sync for Debug_Map_8_SyncCell<T> {}
 unsafe impl<T> Send for Debug_Map_8_SyncCell<T> {}
 
 unsafe fn __static_init_Debug_Map_8() -> Debug_Map_8_SyncCell<bool> {
-    Debug_Map_8_SyncCell(unsafe {  false 
+    Debug_Map_8_SyncCell(unsafe {  false
     })
 }
 
@@ -4435,7 +4447,7 @@ unsafe impl<T> Sync for Special_9_SyncCell<T> {}
 unsafe impl<T> Send for Special_9_SyncCell<T> {}
 
 unsafe fn __static_init_Special_9() -> Special_9_SyncCell<SpecialClass> {
-    Special_9_SyncCell(unsafe {  <SpecialClass>::default() 
+    Special_9_SyncCell(unsafe {  <SpecialClass>::default()
     })
 }
 
@@ -4468,7 +4480,7 @@ unsafe impl<T> Sync for Buildings_6_SyncCell<T> {}
 unsafe impl<T> Send for Buildings_6_SyncCell<T> {}
 
 unsafe fn __static_init_Buildings_6() -> Buildings_6_SyncCell<BuildingList> {
-    Buildings_6_SyncCell(unsafe {  <BuildingList>::default() 
+    Buildings_6_SyncCell(unsafe {  <BuildingList>::default()
     })
 }
 
@@ -4501,7 +4513,7 @@ unsafe impl<T> Sync for IdataCreateCalls_13_SyncCell<T> {}
 unsafe impl<T> Send for IdataCreateCalls_13_SyncCell<T> {}
 
 unsafe fn __static_init_IdataCreateCalls_13() -> IdataCreateCalls_13_SyncCell<i32> {
-    IdataCreateCalls_13_SyncCell(unsafe {  0 
+    IdataCreateCalls_13_SyncCell(unsafe {  0
     })
 }
 
@@ -4534,7 +4546,7 @@ unsafe impl<T> Sync for IdataCreateType_14_SyncCell<T> {}
 unsafe impl<T> Send for IdataCreateType_14_SyncCell<T> {}
 
 unsafe fn __static_init_IdataCreateType_14() -> IdataCreateType_14_SyncCell<[i32; 32]> {
-    IdataCreateType_14_SyncCell(unsafe {  [0_i32; 32] 
+    IdataCreateType_14_SyncCell(unsafe {  [0_i32; 32]
     })
 }
 
@@ -4567,7 +4579,7 @@ unsafe impl<T> Sync for IdataCreateHouse_15_SyncCell<T> {}
 unsafe impl<T> Send for IdataCreateHouse_15_SyncCell<T> {}
 
 unsafe fn __static_init_IdataCreateHouse_15() -> IdataCreateHouse_15_SyncCell<[i32; 32]> {
-    IdataCreateHouse_15_SyncCell(unsafe {  [0_i32; 32] 
+    IdataCreateHouse_15_SyncCell(unsafe {  [0_i32; 32]
     })
 }
 
@@ -4600,7 +4612,7 @@ unsafe impl<T> Sync for IdataUnlimboCalls_16_SyncCell<T> {}
 unsafe impl<T> Send for IdataUnlimboCalls_16_SyncCell<T> {}
 
 unsafe fn __static_init_IdataUnlimboCalls_16() -> IdataUnlimboCalls_16_SyncCell<i32> {
-    IdataUnlimboCalls_16_SyncCell(unsafe {  0 
+    IdataUnlimboCalls_16_SyncCell(unsafe {  0
     })
 }
 
@@ -4633,7 +4645,7 @@ unsafe impl<T> Sync for IdataUnlimboType_17_SyncCell<T> {}
 unsafe impl<T> Send for IdataUnlimboType_17_SyncCell<T> {}
 
 unsafe fn __static_init_IdataUnlimboType_17() -> IdataUnlimboType_17_SyncCell<[i32; 32]> {
-    IdataUnlimboType_17_SyncCell(unsafe {  [0_i32; 32] 
+    IdataUnlimboType_17_SyncCell(unsafe {  [0_i32; 32]
     })
 }
 
@@ -4666,7 +4678,7 @@ unsafe impl<T> Sync for IdataUnlimboCoord_18_SyncCell<T> {}
 unsafe impl<T> Send for IdataUnlimboCoord_18_SyncCell<T> {}
 
 unsafe fn __static_init_IdataUnlimboCoord_18() -> IdataUnlimboCoord_18_SyncCell<[u32; 32]> {
-    IdataUnlimboCoord_18_SyncCell(unsafe {  [0_u32; 32] 
+    IdataUnlimboCoord_18_SyncCell(unsafe {  [0_u32; 32]
     })
 }
 
@@ -4699,7 +4711,7 @@ unsafe impl<T> Sync for IdataUnlimboDir_19_SyncCell<T> {}
 unsafe impl<T> Send for IdataUnlimboDir_19_SyncCell<T> {}
 
 unsafe fn __static_init_IdataUnlimboDir_19() -> IdataUnlimboDir_19_SyncCell<[i32; 32]> {
-    IdataUnlimboDir_19_SyncCell(unsafe {  [0_i32; 32] 
+    IdataUnlimboDir_19_SyncCell(unsafe {  [0_i32; 32]
     })
 }
 
@@ -4732,7 +4744,7 @@ unsafe impl<T> Sync for IdataCell_66_SyncCell<T> {}
 unsafe impl<T> Send for IdataCell_66_SyncCell<T> {}
 
 unsafe fn __static_init_IdataCell_66() -> IdataCell_66_SyncCell<CellClass> {
-    IdataCell_66_SyncCell(unsafe {  <CellClass>::default() 
+    IdataCell_66_SyncCell(unsafe {  <CellClass>::default()
     })
 }
 
@@ -4770,7 +4782,7 @@ unsafe impl<T> Sync for Map_7_SyncCell<T> {}
 unsafe impl<T> Send for Map_7_SyncCell<T> {}
 
 unsafe fn __static_init_Map_7() -> Map_7_SyncCell<MapClass> {
-    Map_7_SyncCell(unsafe {  <MapClass>::default() 
+    Map_7_SyncCell(unsafe {  <MapClass>::default()
     })
 }
 

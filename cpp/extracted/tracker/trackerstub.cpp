@@ -1,3 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // The behaviour `tracker.cpp` drives -- collections, trigger targets, deletes.
 //
 // `Detach_This_From_All` is a sweep, not arithmetic: it visits ten object
@@ -66,12 +71,12 @@ TrackerRecord Record;
 
 int target_kind(TARGET target)
 {
-	return((int)(((unsigned long)target >> TRACKER_TARGET_MANTISSA) & 0xFF));
+	return((int)(((cnc_ulong)target >> TRACKER_TARGET_MANTISSA) & 0xFF));
 }
 
 int target_value(TARGET target)
 {
-	return((int)((unsigned long)target & ((1UL << TRACKER_TARGET_MANTISSA) - 1)));
+	return((int)((cnc_ulong)target & ((1UL << TRACKER_TARGET_MANTISSA) - 1)));
 }
 
 void record_call(int kind, int index, TARGET target, int all)
@@ -79,7 +84,7 @@ void record_call(int kind, int index, TARGET target, int all)
 	if (Record.Calls < 64) {
 		Record.Kind[Record.Calls] = kind;
 		Record.Index[Record.Calls] = index;
-		Record.Target[Record.Calls] = (long)target;
+		Record.Target[Record.Calls] = (cnc_long)target;
 		Record.All[Record.Calls] = all;
 	}
 	Record.Calls++;
@@ -340,7 +345,7 @@ extern "C" int CNC_Tracker_Trigger_Count(void)
 	return Triggers.CountValue;
 }
 
-extern "C" void CNC_Tracker_Detach(long target, int all)
+extern "C" void CNC_Tracker_Detach(cnc_long target, int all)
 {
 	Detach_This_From_All((TARGET)target, all != 0);
 }

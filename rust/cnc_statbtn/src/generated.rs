@@ -1,4 +1,8 @@
 use std::ffi::{c_char, c_void};
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub type anon_0 = u32;
 pub const anon_0_TPF_8POINT: anon_0 = 2;
 pub const anon_0_TPF_CENTER: anon_0 = 256;
@@ -134,7 +138,7 @@ impl Default for GadgetClass {
         unsafe {
             {
                 let mut __v: GadgetClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -259,8 +263,7 @@ pub unsafe fn Draw_Background(&mut self) {
                     let _h: i32 = self.Height;
                     let _buff: *mut c_void =
                         (unsafe { Buffer::to_pmutlibcc_void(&raw const self.Background) });
-                    let _size: i64 =
-                        ((unsafe { Buffer::Get_Size(&raw const self.Background) }) as i64);
+                    let _size: i32 = (unsafe { Buffer::Get_Size(&raw const self.Background) });
                     GraphicViewPortClass::To_Buffer(
                         &raw mut (*statbtn_current_page()),
                         _x,
@@ -461,8 +464,8 @@ impl GraphicViewPortClass {
         w: i32,
         h: i32,
         buff: *mut c_void,
-        size: i64,
-    ) -> i64 {
+        size: i32,
+    ) -> i32 {
         crate::rec_to_buffer(x, y, w, h, buff, size);
         0
     }

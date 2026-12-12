@@ -21,7 +21,8 @@
 # shape -- the base pointer, the two `CargoClass` members, the six methods and
 # the three shipped bodies -- before it:
 #
-#   * flattens `ObjectClass` into `FootClass` (the base's `Next` first);
+#   * flattens `ObjectClass` into `FootClass` via normalize --hierarchy
+#     (the base's `Next` first; prepare_cargo_td.py writes the manifest);
 #   * restores the two implicit upcasts of a `FootClass *` into the
 #     `ObjectClass *` list slots;
 #   * publishes `Quantity` and `CargoHold` for the Rust API;
@@ -31,7 +32,7 @@ root="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$root"
 export PATH="$HOME/.cargo/bin:$PATH"
 
-cpp2rust="${CPP2RUST:-/tmp/opencode/cpp2rust/build/cpp2rust/cpp2rust}"
+cpp2rust="${CPP2RUST:-$root/tools/run_cpp2rust.sh}"
 [[ -x "$cpp2rust" ]] || { echo "cpp2rust not found (set CPP2RUST=...)" >&2; exit 1; }
 
 python3 "$root/tools/prepare_cargo_td.py" cpp/extracted/cargo_td
@@ -43,7 +44,7 @@ JSON2
 rm -f cargo.raw.rs
 "$cpp2rust" --model=unsafe --dir=. -o cargo.raw.rs
 cd "$root"
-python3 tools/normalize_cpp2rust.py cpp/extracted/cargo_td/cargo.raw.rs /tmp/cnc_cargo_td.1.rs
+python3 tools/normalize_cpp2rust.py cpp/extracted/cargo_td/cargo.raw.rs /tmp/cnc_cargo_td.1.rs --hierarchy cpp/extracted/cargo_td/hierarchy.json
 python3 tools/patch_cargo_td_output.py /tmp/cnc_cargo_td.1.rs /tmp/cnc_cargo_td.2.rs
 cp /tmp/cnc_cargo_td.2.rs rust/cnc_cargo_td/src/generated.rs
 mkdir -p rust/cnc_cargo_td/generated

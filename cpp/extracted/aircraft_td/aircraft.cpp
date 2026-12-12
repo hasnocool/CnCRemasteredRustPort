@@ -1,16 +1,19 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 /* $Header:   F:\projects\c&c\vcs\code\aircraft.cpv   2.12   19 Jun 1995 09:27:22   JOE_BOSTIC  $ */
@@ -2546,7 +2549,7 @@ COORDINATE AircraftClass::Target_Coord(void) const
  * HISTORY:                                                                                    *
  *   06/19/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
-RadioMessageType AircraftClass::Receive_Message(RadioClass * from, RadioMessageType message, long & param)
+RadioMessageType AircraftClass::Receive_Message(RadioClass * from, RadioMessageType message, cnc_long & param)
 {
 	Validate();
 	switch (message) {
@@ -2641,7 +2644,7 @@ RadioMessageType AircraftClass::Receive_Message(RadioClass * from, RadioMessageT
 						if (cell == 0) {
 							Transmit_Message(RADIO_OVER_OUT, from);
 						} else {
-							param = (long)::As_Target(cell);
+							param = (cnc_long)::As_Target(cell);
 
 							/*
 							**	Tell the potential passenger where it should go. If the passenger is
@@ -2649,7 +2652,7 @@ RadioMessageType AircraftClass::Receive_Message(RadioClass * from, RadioMessageT
 							**	directly.
 							*/
 							if (Transmit_Message(RADIO_MOVE_HERE, param, from) == RADIO_YEA_NOW_WHAT) {
-								param = (long)As_Target();
+								param = (cnc_long)As_Target();
 								Transmit_Message(RADIO_TETHER);
 								if (Transmit_Message(RADIO_MOVE_HERE, param, from) != RADIO_ROGER) {
 									Transmit_Message(RADIO_OVER_OUT, from);
@@ -3212,7 +3215,7 @@ DirType AircraftClass::Fire_Direction(void) const
 AircraftClass::~AircraftClass(void)
 {
 	if (GameActive && Class) {
-		
+
 #ifdef USE_RA_AI
 		//
 		// Added for RA AI in TD. ST - 7/26/2019 9:12AM
@@ -3569,7 +3572,7 @@ void AircraftClass::Response_Select(void)
 	}
 }
 
-void AircraftClass::Set_Reinforcement_Delay(long delay)
+void AircraftClass::Set_Reinforcement_Delay(cnc_long delay)
 {
 	ReinforcementStart = Frame + delay;
 }

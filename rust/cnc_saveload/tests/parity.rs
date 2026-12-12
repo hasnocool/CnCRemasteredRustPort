@@ -91,7 +91,7 @@ fn version_matches_shipped_formula() {
     let _g = lock();
     setup_globals();
     // Measured from the C++ stub: DESCRIP_MAX(44) + 0x01000006 + sizeof sum.
-    assert_eq!(save_version(), 16780126);
+    assert_eq!(save_version(), 16780118);
 }
 #[test]
 fn misc_roundtrip() {
@@ -180,7 +180,7 @@ fn code_decode_pointers() {
     let o1 = selection_get(0, 0);
     let target = unsafe { (*o1).ITarget };
     unsafe { Code_All_Pointers_70() };
-    assert_eq!(selection_get(0, 0) as i64, target);
+    assert_eq!(selection_get(0, 0) as i64, target as i64);
     unsafe { Decode_All_Pointers_72() };
     let back = selection_get(0, 0);
     // As_Object returns one shared storage; the last decoded entry (vec2[1], o2) wins.

@@ -1,3 +1,11 @@
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub unsafe fn Destroy_Connection_0(mut _a0: i32, mut _a1: i32) {}
 pub unsafe fn Process_Global_Packet_1(
     mut _a0: *mut GlobalPacketType,

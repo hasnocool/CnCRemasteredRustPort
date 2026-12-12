@@ -6,6 +6,22 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 #[repr(C)]
 #[derive(
     Copy,
@@ -77,7 +93,7 @@ impl fixed {}
 pub unsafe fn ABS_1(mut a: i32) -> i32 {
     return if ((a) < (0)) { -a } else { a };
 }
-pub unsafe fn max_2(mut value1: i64, mut value2: i64) -> i64 {
+pub unsafe fn max_2(mut value1: i32, mut value2: i32) -> i32 {
     if ((value1) > (value2)) {
         return (value1);
     }
@@ -161,44 +177,44 @@ pub struct GraphicViewPortClass {
 #[derive(
     Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, TriviallyCopyableUnsafe,
 )]
-#[cpp_from(u64, construct, value)]
-#[cpp_into(u64, to_u64)]
+#[cpp_from(u32, construct, value)]
+#[cpp_into(u32, to_u32)]
 pub struct CDTimerClass {
-    pub Started: u64,
-    pub DelayTime: u64,
+    pub Started: u32,
+    pub DelayTime: u32,
     pub WasStarted: bool,
 }
 impl CDTimerClass {
-    pub unsafe fn construct(this: *mut Self, mut set: u64) {
+    pub unsafe fn construct(this: *mut Self, mut set: u32) {
         (&raw mut (*this).Started)
-            .write(((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_5)) as u64));
+            .write(((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_5)) as u32));
         (&raw mut (*this).DelayTime).write(set);
         (&raw mut (*this).WasStarted).write(false);
     }
-    pub unsafe fn Value(this: *const Self) -> u64 {
-        let mut remain: u64 = (*this).DelayTime;
-        if (((*this).Started) != (4294967295_u64)) {
-            let mut value: u64 = ((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_5)) as u64)
+    pub unsafe fn Value(this: *const Self) -> u32 {
+        let mut remain: u32 = (*this).DelayTime;
+        if (((*this).Started) != (4294967295_u32)) {
+            let mut value: u32 = ((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_5)) as u32)
                 .wrapping_sub((*this).Started);
             if ((value) < (remain)) {
                 return ((remain).wrapping_sub(value));
             } else {
-                return ((0) as u64);
+                return ((0) as u32);
             }
         }
         return (remain);
     }
-    pub unsafe fn to_u64(this: *const Self) -> u64 {
+    pub unsafe fn to_u32(this: *const Self) -> u32 {
         return (unsafe { CDTimerClass::Value(this) });
     }
     pub unsafe fn Is_Active(this: *const Self) -> bool {
-        return (((*this).Started) != (4294967295_u64));
+        return (((*this).Started) != (4294967295_u32));
     }
 }
 impl DefaultConstructibleUnsafe for CDTimerClass {
     unsafe fn default_constructor(this: *mut Self) {
         unsafe {
-            CDTimerClass::construct(this, 0_u64);
+            CDTimerClass::construct(this, 0_u32);
         }
     }
 }
@@ -207,7 +223,7 @@ impl Default for CDTimerClass {
         unsafe {
             {
                 let mut __v: CDTimerClass = <CDTimerClass>::zero_init();
-                CDTimerClass::construct(&raw mut __v, 0_u64);
+                CDTimerClass::construct(&raw mut __v, 0_u32);
                 __v
             }
         }
@@ -222,7 +238,7 @@ pub struct ScenarioClass {
 }
 impl DefaultConstructibleUnsafe for ScenarioClass {
     unsafe fn default_constructor(this: *mut Self) {
-        CDTimerClass::construct(&raw mut (*this).MissionTimer, 0_u64);
+        CDTimerClass::construct(&raw mut (*this).MissionTimer, 0_u32);
     }
 }
 #[repr(C)]
@@ -249,11 +265,11 @@ pub struct MouseClass {}
     Default,
 )]
 pub struct HouseClass {
-    pub Tiberium: i64,
-    pub Credits: i64,
+    pub Tiberium: i32,
+    pub Credits: i32,
 }
 impl HouseClass {
-    pub unsafe fn Available_Money(this: *const Self) -> i64 {
+    pub unsafe fn Available_Money(this: *const Self) -> i32 {
         return (((*this).Credits) + ((*this).Tiberium));
     }
 }
@@ -263,8 +279,8 @@ impl HouseClass {
 )]
 #[cpp_from(NoInitClass, construct_1, ptr)]
 pub struct CreditClass {
-    pub Credits: i64,
-    pub Current: i64,
+    pub Credits: i32,
+    pub Current: i32,
     pub IsToRedraw: u32,
     pub IsUp: u32,
     pub IsAudible: u32,
@@ -272,8 +288,8 @@ pub struct CreditClass {
 }
 impl CreditClass {
     pub unsafe fn construct_1(this: *mut Self, _a0: *const NoInitClass) {
-        (&raw mut (*this).Credits).write(0_i64);
-        (&raw mut (*this).Current).write(0_i64);
+        (&raw mut (*this).Credits).write(0_i32);
+        (&raw mut (*this).Current).write(0_i32);
         (&raw mut (*this).IsToRedraw).write(0_u32);
         (&raw mut (*this).IsUp).write(0_u32);
         (&raw mut (*this).IsAudible).write(0_u32);
@@ -282,8 +298,8 @@ impl CreditClass {
 }
 impl DefaultConstructibleUnsafe for CreditClass {
     unsafe fn default_constructor(this: *mut Self) {
-        (&raw mut (*this).Credits).write(0_i64);
-        (&raw mut (*this).Current).write(0_i64);
+        (&raw mut (*this).Credits).write(0);
+        (&raw mut (*this).Current).write(0);
         (&raw mut (*this).IsToRedraw).write((false as u32));
         (&raw mut (*this).IsUp).write((false as u32));
         (&raw mut (*this).IsAudible).write((false as u32));
@@ -335,17 +351,17 @@ impl CreditClass {
                         .MissionTimer,
                 )
             }) {
-                let mut secs: i64 = (((unsafe {
-                    CDTimerClass::to_u64(
+                let mut secs: i32 = (((unsafe {
+                    CDTimerClass::to_u32(
                         &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut Scen_6))
                             .MissionTimer,
                     )
                 })
-                .wrapping_div(15_u64)) as i64);
-                let mut mins: i64 = ((secs) / (60_i64));
-                let mut hours: i64 = ((mins) / (60_i64));
-                secs %= 60_i64;
-                mins %= 60_i64;
+                .wrapping_div(15_u32)) as i32);
+                let mut mins: i32 = ((secs) / (60));
+                let mut hours: i32 = ((mins) / (60));
+                secs %= 60;
+                mins %= 60;
             }
             (*this).IsToRedraw = (false as u32);
             (*this).IsAudible = (false as u32);
@@ -361,26 +377,26 @@ impl CreditClass {
     ) {
         if ((!(forced)) && (!(logic_only)))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_5))
-                == ((*std::cell::LazyCell::force_mut(&mut *&raw mut _last_10)) as i64))
+                == (*std::cell::LazyCell::force_mut(&mut *&raw mut _last_10)))
         {
             return;
         }
         if !(logic_only) {
             (*std::cell::LazyCell::force_mut(&mut *&raw mut _last_10)) =
-                ((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_5)) as i32);
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_5));
         }
         if (player_ptr).is_null() {
             return;
         }
         (*this).Credits =
             (unsafe { HouseClass::Available_Money(&raw const (*(player_ptr).cast_const())) });
-        (*this).Credits = (unsafe { max_2((*this).Credits, 0_i64) });
+        (*this).Credits = (unsafe { max_2((*this).Credits, 0) });
         if (unsafe {
             CDTimerClass::Is_Active(
                 &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut Scen_6)).MissionTimer,
             )
         }) || ((unsafe {
-            CDTimerClass::to_u64(
+            CDTimerClass::to_u32(
                 &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut Scen_6)).MissionTimer,
             )
         }) != 0)
@@ -406,7 +422,7 @@ impl CreditClass {
             if ((*this).Countdown != 0) {
                 return;
             }
-            let mut adder: i32 = ((((*this).Credits) - ((*this).Current)) as i32);
+            let mut adder: i32 = (((*this).Credits) - ((*this).Current));
             if ((adder) > (0)) {
                 (*this).Countdown = 1;
             } else {
@@ -418,8 +434,8 @@ impl CreditClass {
             if (((*this).Current) > ((*this).Credits)) {
                 adder = -adder;
             }
-            (*this).Current += (adder as i64);
-            if ((((*this).Current) - (adder as i64)) != ((*this).Current)) {
+            (*this).Current += adder;
+            if ((((*this).Current) - (adder)) != ((*this).Current)) {
                 (*this).IsAudible = (true as u32);
                 (*this).IsUp = (((adder) > (0)) as u32);
             }

@@ -1,4 +1,8 @@
 use std::ffi::{c_void};
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub type WWKey_Type = u32;
 pub const WWKey_Type_WWKEY_SHIFT_BIT: WWKey_Type = 256;
 pub const WWKey_Type_WWKEY_CTRL_BIT: WWKey_Type = 512;
@@ -20,8 +24,8 @@ pub struct WWKeyboardClass {
     AsciiRemap: [u8; 2048],
     Buffer: [u16; 256],
     ToggleKeys: [u8; 256],
-    Head: i64,
-    Tail: i64,
+    Head: i32,
+    Tail: i32,
     MState: i32,
     Conditional: i32,
     CurrentCursor: *mut c_void,
@@ -36,8 +40,8 @@ impl Default for WWKeyboardClass {
                 AsciiRemap: [0_u8; 2048],
                 Buffer: [0_u16; 256],
                 ToggleKeys: [0_u8; 256],
-                Head: 0_i64,
-                Tail: 0_i64,
+                Head: 0_i32,
+                Tail: 0_i32,
                 MState: 0_i32,
                 Conditional: 0_i32,
                 CurrentCursor: std::ptr::null_mut(),
@@ -57,7 +61,7 @@ unsafe impl<T> Sync for KeyState_2_SyncCell<T> {}
 unsafe impl<T> Send for KeyState_2_SyncCell<T> {}
 
 unsafe fn __static_init_KeyState_2() -> KeyState_2_SyncCell<[i16; 256]> {
-    KeyState_2_SyncCell(unsafe {  [0_i16; 256] 
+    KeyState_2_SyncCell(unsafe {  [0_i16; 256]
     })
 }
 
@@ -90,7 +94,7 @@ unsafe impl<T> Sync for AsyncKeyState_3_SyncCell<T> {}
 unsafe impl<T> Send for AsyncKeyState_3_SyncCell<T> {}
 
 unsafe fn __static_init_AsyncKeyState_3() -> AsyncKeyState_3_SyncCell<[i16; 256]> {
-    AsyncKeyState_3_SyncCell(unsafe {  [0_i16; 256] 
+    AsyncKeyState_3_SyncCell(unsafe {  [0_i16; 256]
     })
 }
 
@@ -123,7 +127,7 @@ unsafe impl<T> Sync for PeekCount_4_SyncCell<T> {}
 unsafe impl<T> Send for PeekCount_4_SyncCell<T> {}
 
 unsafe fn __static_init_PeekCount_4() -> PeekCount_4_SyncCell<i32> {
-    PeekCount_4_SyncCell(unsafe {  0 
+    PeekCount_4_SyncCell(unsafe {  0
     })
 }
 
@@ -232,6 +236,10 @@ pub unsafe fn CNC_KEYBOARD_W32_TD_GetAsyncKeyState(mut vk: i32) -> i16 {
 pub unsafe fn CNC_KEYBOARD_W32_TD_PeekCount() -> i32 {
     return (*PeekCount_4_get_mut());
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
@@ -244,7 +252,7 @@ unsafe impl<T> Sync for _Kbd_1_SyncCell<T> {}
 unsafe impl<T> Send for _Kbd_1_SyncCell<T> {}
 
 unsafe fn __static_init__Kbd_1() -> _Kbd_1_SyncCell<*mut WWKeyboardClass> {
-    _Kbd_1_SyncCell(unsafe {  std::ptr::null_mut() 
+    _Kbd_1_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -269,18 +277,16 @@ impl WWKeyboardClass {
 unsafe fn Buff_Get(this: *mut Self) -> i32 {
         'loop_: while !((unsafe { WWKeyboardClass::Check(this) }) != 0) {}
         let mut temp: i32 = ((*this).Buffer[((*this).Head) as usize] as i32);
-        let mut newhead: i32 = ((*this).Head as i32);
+        let mut newhead: i32 = (*this).Head;
         if ((unsafe { WWKeyboardClass::Is_Mouse_Key(this, temp) }) != 0) {
-            (*this).MouseQX =
-                ((*this).Buffer[((((*this).Head) + (1_i64)) & (255_i64)) as usize] as i32);
-            (*this).MouseQY =
-                ((*this).Buffer[((((*this).Head) + (2_i64)) & (255_i64)) as usize] as i32);
+            (*this).MouseQX = ((*this).Buffer[((((*this).Head) + (1)) & (255)) as usize] as i32);
+            (*this).MouseQY = ((*this).Buffer[((((*this).Head) + (2)) & (255)) as usize] as i32);
             newhead += 3;
         } else {
             newhead += 1;
         }
         newhead &= 255;
-        (*this).Head = (newhead as i64);
+        (*this).Head = newhead;
         return (temp);
     }
 pub unsafe fn Is_Mouse_Key(this: *mut Self, mut key: i32) -> i32 {
@@ -308,10 +314,10 @@ pub unsafe fn Get(this: *mut Self) -> i32 {
         return (temp);
     }
 pub unsafe fn Put(this: *mut Self, mut key: i32) -> i32 {
-        let mut temp: i32 = (((((*this).Tail) + (1_i64)) & (255_i64)) as i32);
-        if ((temp as i64) != ((*this).Head)) {
+        let mut temp: i32 = ((((*this).Tail) + (1)) & (255));
+        if ((temp) != ((*this).Head)) {
             (*this).Buffer[((*this).Tail) as usize] = ((key as i16) as u16);
-            (*this).Tail = (temp as i64);
+            (*this).Tail = temp;
             return (1);
         }
         return (0);
@@ -577,8 +583,8 @@ impl WWKeyboardClass {
         (&raw mut (*this).AsciiRemap).write([0_u8; 2048]);
         (&raw mut (*this).Buffer).write([0_u16; 256]);
         (&raw mut (*this).ToggleKeys).write([0_u8; 256]);
-        (&raw mut (*this).Head).write(0_i64);
-        (&raw mut (*this).Tail).write(0_i64);
+        (&raw mut (*this).Head).write(0_i32);
+        (&raw mut (*this).Tail).write(0_i32);
         (&raw mut (*this).MState).write(0_i32);
         (&raw mut (*this).Conditional).write(0_i32);
         (&raw mut (*this).CurrentCursor).write(std::ptr::null_mut());
@@ -606,8 +612,8 @@ impl WWKeyboardClass {
             }
             lp += 1;
         }
-        (*this).Head = 0_i64;
-        (*this).Tail = 0_i64;
+        (*this).Head = 0_i32;
+        (*this).Tail = 0_i32;
         (*this).MouseQX = 0;
         (*this).MouseQY = 0;
         (*this).MState = 0;

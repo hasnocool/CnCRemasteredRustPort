@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // vortexstub.cpp -- recorder definitions for REDALERT/VORTEX.CPP closure.
 // Translated with the unit; lib.rs mirrors the record accessors.
 #include "vortexstub.h"
@@ -138,14 +141,14 @@ void BufferClass::To_Page(int x, int y, int width, int height, GraphicViewPortCl
 CCFileClass::CCFileClass(char const *filename) { if (filename) std::snprintf(FileName, sizeof(FileName), "%s", filename); else FileName[0] = 0; }
 CCFileClass::CCFileClass(void) { FileName[0] = 0; }
 bool CCFileClass::Is_Available(void) { return record.FileAvailable != 0; }
-long CCFileClass::Read(void *buffer, long size)
+cnc_long CCFileClass::Read(void *buffer, cnc_long size)
 {
 	record.FileReadCalls++;
-	long n = size < record.FileFillLen ? size : record.FileFillLen;
+	cnc_long n = size < record.FileFillLen ? size : record.FileFillLen;
 	if (buffer && n > 0) memcpy(buffer, record.FileFill, (size_t)n);
 	return n;
 }
-long CCFileClass::Write(void const *buffer, long size)
+cnc_long CCFileClass::Write(void const *buffer, cnc_long size)
 {
 	(void)buffer;
 	record.FileWriteCalls++;
@@ -159,7 +162,7 @@ void const * MFCD::Retrieve(char const *filename)
 	if (!record.MFCDPresent) return 0;
 	memset(LutData, 0, sizeof(LutData));
 	for (int i = 0; i < record.LutFillLen && i < 64; i++) {
-		long v = record.LutFill[i];
+		cnc_long v = record.LutFill[i];
 		LutData[i * 3] = (unsigned char)(v & 0xFF);
 		LutData[i * 3 + 1] = (unsigned char)((v >> 8) & 0xFF);
 		LutData[i * 3 + 2] = (unsigned char)((v >> 16) & 0xFF);
@@ -223,7 +226,7 @@ BuildingClass::BuildingClass(int type, HousesType house) : TypeId(type), HouseId
 TARGET As_Target(COORDINATE coord) { return (TARGET)coord; }
 ObjectClass * As_Object(TARGET target)
 {
-	long idx = (long)(uintptr_t)target % 64;
+	cnc_long idx = (cnc_long)(uintptr_t)target % 64;
 	if (idx < 0) idx += 64;
 	return &ObjectTable[idx];
 }
@@ -232,7 +235,7 @@ void Sound_Effect(int sound, COORDINATE coord)
 {
 	record.SoundCalls++;
 	record.LastSound = sound;
-	record.LastSoundCoord = (long)coord;
+	record.LastSoundCoord = (cnc_long)coord;
 }
 
 void * HouseClass::Remap_Table(bool disc, int type)

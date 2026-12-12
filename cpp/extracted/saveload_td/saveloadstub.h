@@ -1,3 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // Closure TIBERIANDAWN/SAVELOAD.CPP needs. Measured (shipped): 542 own live
 // lines. All macro classes padded to 64 bytes so SAVEGAME_VERSION matches
 // between the C++ and Rust translations.
@@ -91,21 +96,21 @@ typedef enum GameType : char { GAME_NORMAL, GAME_MPLAYER, GAME_COUNT } GameType;
 class FileClass {
 	public:
 		char Name[64];
-		long Pos;
+		cnc_long Pos;
 		int Mode;
 		bool IsOpen;
 		FileClass(void) : Pos(0), Mode(0), IsOpen(false) { Name[0] = '\0'; }
 		int Open(char const *filename, int rights=READ);
 		int Open(int rights=READ);
-		long Seek(long pos, int dir=SEEK_CUR);
-		long Size(void);
+		cnc_long Seek(cnc_long pos, int dir=SEEK_CUR);
+		cnc_long Size(void);
 		int Read(void *buf, int size);
 		int Write(const void *buf, int size);
 		void Close(void);
 };
 class RawFileClass : public FileClass {};
-void CNC_File_Put(const char *name, const unsigned char *data, long len);
-long CNC_File_Get(const char *name, unsigned char *buf, long cap);
+void CNC_File_Put(const char *name, const unsigned char *data, cnc_long len);
+cnc_long CNC_File_Get(const char *name, unsigned char *buf, cnc_long cap);
 void CNC_File_ClearAll(void);
 int CNC_File_Exists(const char *name);
 void CNC_File_FailOpen_Set(int v);
@@ -273,7 +278,7 @@ extern HeapStub Houses, TeamTypes, Teams, Triggers, Aircraft, Anims, Buildings, 
 extern SelectedObjectsType CurrentObject;
 extern HouseClass *PlayerPtr;
 extern unsigned Scenario;
-extern long Frame;
+extern cnc_long Frame;
 extern char WinMovie[_MAX_FNAME+_MAX_EXT];
 extern char LoseMovie[_MAX_FNAME+_MAX_EXT];
 extern char BriefMovie[_MAX_FNAME+_MAX_EXT];
@@ -301,6 +306,6 @@ bool Force_CD_Available(int cd);
 void Prog_End(char const *msg, bool alert);
 void Check_Ptr(void *ptr, char const *file, int line);
 void Set_Scenario_Name(char *name, unsigned scenario, ScenarioPlayerType player, ScenarioDirType dir, ScenarioVarType var);
-unsigned long CNC_SaveVersion(void);
+cnc_ulong CNC_SaveVersion(void);
 inline HousesType operator++(HousesType &e, int) { return e = (HousesType)((int)e + 1); }
 #endif

@@ -6,6 +6,14 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub type ColorType = u32;
 pub const ColorType_TBLACK: ColorType = 0;
 pub const ColorType_PURPLE: ColorType = 1;
@@ -259,7 +267,7 @@ pub struct CNC_Radar_Record {
     pub MouseStateCalls: i32,
     pub Overflow: i32,
     pub DelayCalls: i32,
-    pub DelayTotal: i64,
+    pub DelayTotal: i32,
     pub CallbackCalls: i32,
     pub EventsCount: i32,
     pub Events: [CNC_Radar_Event; 8192],
@@ -271,7 +279,7 @@ impl Default for CNC_Radar_Record {
                 MouseStateCalls: 0_i32,
                 Overflow: 0_i32,
                 DelayCalls: 0_i32,
-                DelayTotal: 0_i64,
+                DelayTotal: 0_i32,
                 CallbackCalls: 0_i32,
                 EventsCount: 0_i32,
                 Events: [<CNC_Radar_Event>::default(); 8192],
@@ -314,7 +322,7 @@ pub struct KeyboardClass {
 }
 pub unsafe fn Add_Long_To_Pointer_9(
     mut ptr: *mut ::libc::c_void,
-    mut off: i64,
+    mut off: i32,
 ) -> *mut ::libc::c_void {
     return (((ptr as *mut libc::c_char).offset((off) as isize)) as *mut ::libc::c_void);
 }
@@ -1345,7 +1353,7 @@ impl RadarClass {
             if ((color) == (ColorType_TBLACK as i32)) {
                 if (((*this).ZoomFactor) > (1)) {
                     let mut ptr: *const ::libc::c_void = std::ptr::null();
-                    let mut offset: i64 = 0_i64;
+                    let mut offset: i32 = 0_i32;
                     let mut icon: i32 = 0_i32;
                     if (((*cellptr).TType) != (TemplateType_TEMPLATE_NONE as i32)) {
                         ptr = (unsafe {
@@ -1370,22 +1378,17 @@ impl RadarClass {
                     }
                     (unsafe {
                         let _source: *const ::libc::c_void =
-                            ((&mut offset as *mut i64) as *const ::libc::c_void);
-                        let _size: usize = ::std::mem::size_of::<i64>();
+                            ((&mut offset as *mut i32) as *const ::libc::c_void);
+                        let _size: usize = ::std::mem::size_of::<i32>();
                         Mem_Copy_10(
-                            (unsafe {
-                                Add_Long_To_Pointer_9((ptr as *mut ::libc::c_void), 28_i64)
-                            }),
+                            (unsafe { Add_Long_To_Pointer_9((ptr as *mut ::libc::c_void), 28) }),
                             _source,
                             _size,
                         )
                     });
                     (unsafe {
                         let _dest: *mut ::libc::c_void = (unsafe {
-                            Add_Long_To_Pointer_9(
-                                (ptr as *mut ::libc::c_void),
-                                ((offset) + (icon as i64)),
-                            )
+                            Add_Long_To_Pointer_9((ptr as *mut ::libc::c_void), ((offset) + (icon)))
                         });
                         let _source: *const ::libc::c_void =
                             ((&mut icon as *mut i32) as *const ::libc::c_void);
@@ -1394,12 +1397,10 @@ impl RadarClass {
                     icon &= 255;
                     (unsafe {
                         let _source: *const ::libc::c_void =
-                            ((&mut offset as *mut i64) as *const ::libc::c_void);
-                        let _size: usize = ::std::mem::size_of::<i64>();
+                            ((&mut offset as *mut i32) as *const ::libc::c_void);
+                        let _size: usize = ::std::mem::size_of::<i32>();
                         Mem_Copy_10(
-                            (unsafe {
-                                Add_Long_To_Pointer_9((ptr as *mut ::libc::c_void), 12_i64)
-                            }),
+                            (unsafe { Add_Long_To_Pointer_9((ptr as *mut ::libc::c_void), 12) }),
                             _source,
                             _size,
                         )
@@ -1407,7 +1408,7 @@ impl RadarClass {
                     ptr = (unsafe {
                         Add_Long_To_Pointer_9(
                             (ptr as *mut ::libc::c_void),
-                            ((offset) + (((icon) * ((24) * (24))) as i64)),
+                            ((offset) + ((icon) * ((24) * (24)))),
                         )
                     })
                     .cast_const();
@@ -2829,6 +2830,10 @@ impl RadarClass {
         }
     }
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 impl GraphicViewPortClass {
     pub unsafe fn construct_2(this: *mut Self, mut w: i32, mut h: i32) {
         (&raw mut (*this).Width).write(w);

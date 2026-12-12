@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // The behaviour the menu's closure carries -- recorders and scripted inputs,
 // not a screen or a keyboard.
 //
@@ -43,7 +46,7 @@ OptionsClass Options;
 KeyboardClass *Keyboard = &KeyboardInstance;
 DDEServerClass DDEServer;
 
-unsigned long TickCount;
+cnc_ulong TickCount;
 int RequiredCD;
 int RunningAsDLL;
 bool AntsEnabled;

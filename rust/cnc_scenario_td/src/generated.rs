@@ -1,4 +1,12 @@
 use std::ffi::{c_char};
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub type HousesType = c_char;
 pub const HousesType_HOUSE_NONE: HousesType = -1;
 pub const HousesType_HOUSE_GOOD: HousesType = 0;
@@ -156,7 +164,7 @@ pub struct BuildingListClass {}
 #[repr(C)]
 #[derive(Copy, Clone, Default)]
 pub struct UnitTypeClass {
-    pub Pre: u64,
+    pub Pre: u32,
 }
 #[repr(C)]
 #[derive(Copy, Clone, Default)]
@@ -401,8 +409,8 @@ pub unsafe fn Read_Scenario_52(mut root: *mut c_char) -> bool {
             )
         });
         if ((*crate::scenario_ptr()) < (5_u32)) {
-            (*crate::tutor_flags_ptr())[(0) as usize] = 0_i64;
-            (*crate::tutor_flags_ptr())[(1) as usize] = 0_i64;
+            (*crate::tutor_flags_ptr())[(0) as usize] = 0_i32;
+            (*crate::tutor_flags_ptr())[(1) as usize] = 0_i32;
         }
     } else {
         let mut message: [c_char; 200] = [(0 as c_char); 200];
@@ -469,9 +477,9 @@ pub unsafe fn Fill_In_Data_61() {
     crate::scenario_init_dec();
 }
 pub unsafe fn Clear_Scenario_59() {
-    (*crate::end_count_down_ptr()) = (((15) * (30)) as i64);
+    (*crate::end_count_down_ptr()) = ((15) * (30));
     (*crate::crate_count_ptr()) = 0;
-    (*crate::crate_timer_ptr()) = 0_i64;
+    (*crate::crate_timer_ptr()) = 0;
     (*crate::crate_maker_ptr()) = false;
     (unsafe {
         MapClass::Init_Clear(&raw mut (*crate::map_ptr()))
@@ -861,7 +869,7 @@ pub unsafe fn Do_Lose_80() {
             ((unsafe {
                 CCMessageBox::Process_3(
                     &mut (*{
-                        
+
                         &mut __tmp_0
                     }),
                     656,
@@ -905,7 +913,7 @@ pub unsafe fn Do_Restart_81() {
         (unsafe {
             CCMessageBox::Process_3(
                 &mut (*{
-                    
+
                     &mut __tmp_1
                 }),
                 706,
@@ -1031,7 +1039,7 @@ unsafe impl<T> Sync for _buff_84_SyncCell<T> {}
 unsafe impl<T> Send for _buff_84_SyncCell<T> {}
 
 unsafe fn __static_init__buff_84() -> _buff_84_SyncCell<[c_char; 512]> {
-    _buff_84_SyncCell(unsafe {  [(0 as c_char); 512] 
+    _buff_84_SyncCell(unsafe {  [(0 as c_char); 512]
     })
 }
 
@@ -1089,12 +1097,24 @@ pub unsafe fn Fixup_Scenario_86() {
     }
     if ((*crate::special_ptr()).ModernBalance != 0) {
         (*(unsafe { BuildingTypeClass::As_Reference(StructType_STRUCT_WEAP) })).MaxStrength = 520;
-        (*(unsafe { UnitTypeClass::As_Reference(UnitType_UNIT_APC) })).Pre |=
-            (((1_i64) << (12)) as u64);
+        match (
+            { ((1_i64) << (12)) },
+            &mut ((*(unsafe { UnitTypeClass::As_Reference(UnitType_UNIT_APC) })).Pre),
+        ) {
+            (__tmp_3, __tmp_4) => {
+                (*__tmp_4) = (((*__tmp_4) as i64) | __tmp_3) as u32;
+            }
+        };
     } else {
         (*(unsafe { BuildingTypeClass::As_Reference(StructType_STRUCT_WEAP) })).MaxStrength = 400;
-        (*(unsafe { UnitTypeClass::As_Reference(UnitType_UNIT_APC) })).Pre &=
-            (!((1_i64) << (12)) as u64);
+        match (
+            { !((1_i64) << (12)) },
+            &mut ((*(unsafe { UnitTypeClass::As_Reference(UnitType_UNIT_APC) })).Pre),
+        ) {
+            (__tmp_5, __tmp_6) => {
+                (*__tmp_6) = (((*__tmp_6) as i64) & __tmp_5) as u32;
+            }
+        };
     }
 }
 

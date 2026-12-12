@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // The behaviour the credit display's closure carries -- recorders, not paint.
 //
 // `CREDITS.CPP:76-98` draws the credit tab, prints the running value and plays
@@ -31,7 +34,7 @@ struct CNC_Credits_Record {
 	int PrintFore[4];
 	int PrintBack[4];
 	int PrintFlag[4];
-	long PrintData[4];
+	cnc_long PrintData[4];
 
 	int MapCalls;
 	int MapComplete[4];
@@ -99,7 +102,7 @@ void Fancy_Text_Print(char const *text, unsigned x, unsigned y, unsigned fore, u
 {
 	va_list ap;
 	va_start(ap, flag);
-	long data = va_arg(ap, long);
+	cnc_long data = va_arg(ap, cnc_long);
 	va_end(ap);
 
 	int i = Record.PrintCalls;

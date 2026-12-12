@@ -149,7 +149,7 @@ impl Default for OverlayTypeClass {
         unsafe {
             {
                 let mut __v: OverlayTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -177,7 +177,7 @@ impl Default for OverlayTypeHeapClass {
         unsafe {
             {
                 let mut __v: OverlayTypeHeapClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -239,7 +239,7 @@ impl Default for SessionClass {
         unsafe {
             {
                 let mut __v: SessionClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -316,7 +316,7 @@ impl Default for CellClass {
         unsafe {
             {
                 let mut __v: CellClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -387,7 +387,7 @@ impl Default for MapClass {
         unsafe {
             {
                 let mut __v: MapClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -412,7 +412,7 @@ impl Default for BuildingClass {
         unsafe {
             {
                 let mut __v: BuildingClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -440,7 +440,7 @@ impl Default for BuildingHeapClass {
         unsafe {
             {
                 let mut __v: BuildingHeapClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -582,7 +582,7 @@ impl Default for CCINIClass {
         unsafe {
             {
                 let mut __v: CCINIClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1025,7 +1025,7 @@ impl Default for OverlayHeapClass {
         unsafe {
             {
                 let mut __v: OverlayHeapClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1135,7 +1135,7 @@ pub unsafe fn Read_INI(ini: *mut CCINIClass) {
             });
             if ((len) > (0)) {
                 let mut bpipe: BufferStraw = std::mem::zeroed();
-    BufferStraw::construct(&raw mut bpipe, 
+    BufferStraw::construct(&raw mut bpipe,
                         ((*staging_buffer_mut())
                             .as_mut_ptr() as *const c_void),
                         len
@@ -1521,7 +1521,7 @@ unsafe impl<T> Sync for ToOwn_16_SyncCell<T> {}
 unsafe impl<T> Send for ToOwn_16_SyncCell<T> {}
 
 unsafe fn __static_init_ToOwn_16() -> ToOwn_16_SyncCell<HousesType> {
-    ToOwn_16_SyncCell(unsafe {  HousesType_HOUSE_NONE 
+    ToOwn_16_SyncCell(unsafe {  HousesType_HOUSE_NONE
     })
 }
 

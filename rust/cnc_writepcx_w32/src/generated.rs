@@ -1,4 +1,20 @@
 use std::ffi::{c_char, c_void};
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 #[repr(C)]
 #[derive(Copy, Clone, Default)]
 pub struct RGB {
@@ -54,13 +70,13 @@ impl Default for PCX_HEADER {
 
 pub struct GraphicBufferClass {
     pub Buffer: *mut c_void,
-    pub Size: i64,
+    pub Size: i32,
     pub Allocated: i32,
 }
 impl GraphicBufferClass {
-    pub unsafe fn construct(this: *mut Self, mut buffer: *mut c_void, mut size: i64) {
+    pub unsafe fn construct(this: *mut Self, mut buffer: *mut c_void, mut size: i32) {
         (&raw mut (*this).Buffer).write(std::ptr::null_mut());
-        (&raw mut (*this).Size).write(0_i64);
+        (&raw mut (*this).Size).write(0_i32);
         (&raw mut (*this).Allocated).write(0_i32);
         (*this).Buffer = buffer;
         (*this).Size = size;
@@ -69,7 +85,7 @@ impl GraphicBufferClass {
     pub unsafe fn Get_Buffer(this: *mut Self) -> *mut c_void {
         return ((*this).Buffer);
     }
-    pub unsafe fn Get_Size(this: *mut Self) -> i64 {
+    pub unsafe fn Get_Size(this: *mut Self) -> i32 {
         return ((*this).Size);
     }
 }
@@ -87,7 +103,7 @@ impl GraphicViewPortClass {
     pub unsafe fn construct(
         this: *mut Self,
         mut buffer: *mut c_void,
-        mut size: i64,
+        mut size: i32,
         mut width: i32,
         mut height: i32,
         mut xpos: i32,
@@ -137,7 +153,7 @@ unsafe impl<T> Sync for Files_0_SyncCell<T> {}
 unsafe impl<T> Send for Files_0_SyncCell<T> {}
 
 unsafe fn __static_init_Files_0() -> Files_0_SyncCell<[*mut c_void; 16]> {
-    Files_0_SyncCell(unsafe {  [std::ptr::null_mut(); 16] 
+    Files_0_SyncCell(unsafe {  [std::ptr::null_mut(); 16]
     })
 }
 
@@ -170,7 +186,7 @@ unsafe impl<T> Sync for MemCopyCalls_1_SyncCell<T> {}
 unsafe impl<T> Send for MemCopyCalls_1_SyncCell<T> {}
 
 unsafe fn __static_init_MemCopyCalls_1() -> MemCopyCalls_1_SyncCell<i32> {
-    MemCopyCalls_1_SyncCell(unsafe {  0 
+    MemCopyCalls_1_SyncCell(unsafe {  0
     })
 }
 
@@ -203,7 +219,7 @@ unsafe impl<T> Sync for OpenCalls_2_SyncCell<T> {}
 unsafe impl<T> Send for OpenCalls_2_SyncCell<T> {}
 
 unsafe fn __static_init_OpenCalls_2() -> OpenCalls_2_SyncCell<i32> {
-    OpenCalls_2_SyncCell(unsafe {  0 
+    OpenCalls_2_SyncCell(unsafe {  0
     })
 }
 
@@ -265,29 +281,30 @@ pub unsafe fn Close_File(mut handle: i32) {
             std::ptr::null_mut();
     }
 }
-pub unsafe fn Write_File(mut handle: i32, mut buf: *const c_void, mut bytes: u64) -> i64 {
+pub unsafe fn Write_File(mut handle: i32, mut buf: *const c_void, mut bytes: u32) -> i32 {
     if (((handle) < (0)) || ((handle) >= (16)))
         || (!(!((*Files_0_get_mut())[(handle) as usize])
             .is_null()))
     {
-        return ((0) as i64);
+        return (0);
     }
     return ((cnc_fwrite(
         buf,
         1_usize,
         (bytes as usize),
         (*Files_0_get_mut())[(handle) as usize],
-    )) as i64);
+    )) as i32);
 }
 pub unsafe fn Mem_Copy(
     mut source: *const c_void,
     mut dest: *mut c_void,
-    mut length: u64,
+    mut length: u32,
 ) {
     (*MemCopyCalls_1_get_mut()).postfix_inc();
     {
-        if (length as usize) != 0 {
-            ::std::ptr::copy_nonoverlapping(source, dest, (length as usize))
+        let mut __tmp_0 = { (length as usize) };
+        if __tmp_0 != 0 {
+            ::std::ptr::copy_nonoverlapping(source, dest, __tmp_0)
         }
         dest
     };
@@ -317,6 +334,14 @@ pub unsafe fn CNC_WRITEPCX_W32_MemCopyCalls() -> i32 {
 pub unsafe fn CNC_WRITEPCX_W32_OpenCalls() -> i32 {
     return (*OpenCalls_2_get_mut());
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub unsafe fn Write_PCX_File(
     mut name: *mut c_char,
     pic: *mut GraphicViewPortClass,
@@ -379,7 +404,7 @@ pub unsafe fn Write_PCX_File(
         Write_File(
             file_handle,
             ((&mut header as *mut PCX_HEADER) as *const c_void),
-            (::std::mem::size_of::<PCX_HEADER>() as u64),
+            (::std::mem::size_of::<PCX_HEADER>() as u32),
         )
     });
     VP_Scan_Line = ((unsafe { GraphicViewPortClass::Get_Width(&raw mut (*pic)) })
@@ -408,7 +433,7 @@ pub unsafe fn Write_PCX_File(
         Mem_Copy(
             (palette as *const c_void),
             (palcopy.as_mut_ptr() as *mut c_void),
-            (((256) * (3)) as u64),
+            (((256) * (3)) as u32),
         )
     });
     pal = (palcopy.as_mut_ptr() as *mut RGB);
@@ -427,14 +452,14 @@ pub unsafe fn Write_PCX_File(
         Write_File(
             file_handle,
             ((&mut i as *mut u32) as *const c_void),
-            1_u64,
+            1_u32,
         )
     });
     (unsafe {
         Write_File(
             file_handle,
             (palcopy.as_mut_ptr() as *const c_void),
-            ((256_usize).wrapping_mul((::std::mem::size_of::<RGB>() as usize)) as u64),
+            (((256_usize).wrapping_mul((::std::mem::size_of::<RGB>() as usize))) as u32),
         )
     });
     (unsafe { Close_File(file_handle) });
@@ -464,7 +489,7 @@ pub unsafe fn Write_Pcx_ScanLine(mut file_handle: i32, mut scansize: i32, mut pt
                                 Write_File(
                                     file_handle,
                                     (pool.as_mut_ptr() as *const c_void),
-                                    2048_u64,
+                                    2048_u32,
                                 )
                             });
                             file_ptr = pool.as_mut_ptr();
@@ -477,7 +502,7 @@ pub unsafe fn Write_Pcx_ScanLine(mut file_handle: i32, mut scansize: i32, mut pt
                                 Write_File(
                                     file_handle,
                                     (pool.as_mut_ptr() as *const c_void),
-                                    2048_u64,
+                                    2048_u32,
                                 )
                             });
                             file_ptr = pool.as_mut_ptr();
@@ -495,7 +520,7 @@ pub unsafe fn Write_Pcx_ScanLine(mut file_handle: i32, mut scansize: i32, mut pt
                                     Write_File(
                                         file_handle,
                                         (pool.as_mut_ptr() as *const c_void),
-                                        2048_u64,
+                                        2048_u32,
                                     )
                                 });
                                 file_ptr = pool.as_mut_ptr();
@@ -509,7 +534,7 @@ pub unsafe fn Write_Pcx_ScanLine(mut file_handle: i32, mut scansize: i32, mut pt
                                     Write_File(
                                         file_handle,
                                         (pool.as_mut_ptr() as *const c_void),
-                                        2048_u64,
+                                        2048_u32,
                                     )
                                 });
                                 file_ptr = pool.as_mut_ptr();
@@ -522,7 +547,7 @@ pub unsafe fn Write_Pcx_ScanLine(mut file_handle: i32, mut scansize: i32, mut pt
                                     Write_File(
                                         file_handle,
                                         (pool.as_mut_ptr() as *const c_void),
-                                        2048_u64,
+                                        2048_u32,
                                     )
                                 });
                                 file_ptr = pool.as_mut_ptr();
@@ -545,7 +570,7 @@ pub unsafe fn Write_Pcx_ScanLine(mut file_handle: i32, mut scansize: i32, mut pt
                         Write_File(
                             file_handle,
                             (pool.as_mut_ptr() as *const c_void),
-                            2048_u64,
+                            2048_u32,
                         )
                     });
                     file_ptr = pool.as_mut_ptr();
@@ -559,7 +584,7 @@ pub unsafe fn Write_Pcx_ScanLine(mut file_handle: i32, mut scansize: i32, mut pt
                         Write_File(
                             file_handle,
                             (pool.as_mut_ptr() as *const c_void),
-                            2048_u64,
+                            2048_u32,
                         )
                     });
                     file_ptr = pool.as_mut_ptr();
@@ -572,7 +597,7 @@ pub unsafe fn Write_Pcx_ScanLine(mut file_handle: i32, mut scansize: i32, mut pt
                         Write_File(
                             file_handle,
                             (pool.as_mut_ptr() as *const c_void),
-                            2048_u64,
+                            2048_u32,
                         )
                     });
                     file_ptr = pool.as_mut_ptr();
@@ -582,7 +607,7 @@ pub unsafe fn Write_Pcx_ScanLine(mut file_handle: i32, mut scansize: i32, mut pt
     }
     (unsafe {
         let _buf: *const c_void = (pool.as_mut_ptr() as *const c_void);
-        let _bytes: u64 = (((file_ptr as i32) - (pool.as_mut_ptr() as i32)) as u64);
+        let _bytes: u32 = (((file_ptr as i32) - (pool.as_mut_ptr() as i32)) as u32);
         Write_File(file_handle, _buf, _bytes)
     });
 }

@@ -23,6 +23,7 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from cnc_long import ws_eq
 
 REPO = Path(__file__).resolve().parent.parent
 DEFAULT = REPO / "cpp" / "extracted" / "terrain"
@@ -83,7 +84,7 @@ def extract(root: Path) -> bool:
             raise SystemExit("prepare_terrain: %s is %d bytes, expected %d"
                              % (vendor_name, len(data), want_bytes))
         dst = root / local_name
-        if not dst.exists() or dst.read_bytes() != data:
+        if not ws_eq(not dst.exists() or dst.read_bytes(), data):
             dst.write_bytes(data)
             changed = True
     return changed

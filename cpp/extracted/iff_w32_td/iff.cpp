@@ -1,16 +1,21 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 /***************************************************************************
@@ -70,7 +75,7 @@
 int __cdecl Open_Iff_File(char const *filename)
 {
 	int	fh;		// File handle.
-	long	type;		// IFF file type.
+	cnc_long	type;		// IFF file type.
 
 
 	/* We want to be able to open the file for READ | WRITE, but we do not
@@ -140,10 +145,10 @@ void __cdecl Close_Iff_File(int fh)
  *   06/03/1991  CY : Created.                                             *
  *   04/19/1994 SKB : Update to 32 bit library.                            *
  *=========================================================================*/
-unsigned long __cdecl Get_Iff_Chunk_Size(int fh, long id)
+cnc_ulong __cdecl Get_Iff_Chunk_Size(int fh, cnc_long id)
 {
-	long	form;					// Chunk iff form name.
-	long	chunksize;			// Size of the chunk.
+	cnc_long	form;					// Chunk iff form name.
+	cnc_long	chunksize;			// Size of the chunk.
 	char	first_iteration;	// Check once the current chunk name
 
 
@@ -208,10 +213,10 @@ unsigned long __cdecl Get_Iff_Chunk_Size(int fh, long id)
  *   05/16/1991 JLB : Created.                                             *
  *   04/19/1994 SKB : Update to 32 bit library.                            *
  *=========================================================================*/
-unsigned long __cdecl Read_Iff_Chunk(int fh, long id, void *buffer, unsigned long maxsize)
+cnc_ulong __cdecl Read_Iff_Chunk(int fh, cnc_long id, void *buffer, cnc_ulong maxsize)
 {
-	long	form;					// Chunk iff form name.
-	unsigned long	chunksize;			// Size of the chunk.
+	cnc_long	form;					// Chunk iff form name.
+	cnc_ulong	chunksize;			// Size of the chunk.
 	char	first_iteration;	// Check once the current chunk name
 
 	first_iteration = TRUE;
@@ -268,12 +273,12 @@ unsigned long __cdecl Read_Iff_Chunk(int fh, long id, void *buffer, unsigned lon
  * HISTORY:                                                                *
  *   04/19/1994 SKB : Created.                                             *
  *=========================================================================*/
-void __cdecl Write_Iff_Chunk(int file, long id, void *buffer, long length)
+void __cdecl Write_Iff_Chunk(int file, cnc_long id, void *buffer, cnc_long length)
 {
-	long	pos;		// Current position in the IFF file.
-	long	oldpos;	// Record of start of chunk offset.
-	long	endpos;	// end of file offset before we write our data
-	long	value;
+	cnc_long	pos;		// Current position in the IFF file.
+	cnc_long	oldpos;	// Record of start of chunk offset.
+	cnc_long	endpos;	// end of file offset before we write our data
+	cnc_long	value;
 	BOOL	odd;		// Is length odd?
 	char	pad = 0;	// Optional padding byte for even sized chunks.
 

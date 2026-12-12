@@ -430,7 +430,7 @@ impl Default for SHAEngine {
         unsafe {
             {
                 let mut __v: SHAEngine = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -452,7 +452,7 @@ impl Default for SHAStraw {
         unsafe {
             {
                 let mut __v: SHAStraw = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -464,7 +464,7 @@ pub unsafe fn Result(this: *mut Self, mut result: *mut c_void) -> i32 {
     }
 unsafe fn Get(&mut self, mut source: *mut c_void, slen: i32) -> i32 {
         let chain: *mut Straw = unsafe { std::ptr::from_mut(self).cast::<Straw>() };
-        
+
         if ((source).is_null()) || ((slen) < (1)) {
             return (0);
         }

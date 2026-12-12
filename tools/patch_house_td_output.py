@@ -47,7 +47,7 @@ RAFT = r'''
 // definitions from `cpp/extracted/house_td/housestub.cpp`.
 // ---------------------------------------------------------------------------
 
-pub static mut Frame_14: std::cell::LazyCell<i64> =
+pub static mut Frame_14: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { std::mem::zeroed() });
 pub static mut Map_18: std::cell::LazyCell<MapClass> =
     std::cell::LazyCell::new(|| unsafe { std::mem::zeroed() });

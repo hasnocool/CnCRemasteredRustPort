@@ -10,11 +10,11 @@ Measured: 18 errors to 0, by qualifying exactly the 16 lines the compiler names.
 
 What the translation still needs is small:
 
-1. **The base's fields, hoisted to the derived's offset zero.** The stage's timer
-   is a `CDTimerClass<BasicTimerClass<FrameTimerClass>>`, and the module reads
-   `Control.Stage`, `Control.Rate` and the timer's value — all members of the
-   stage, which is a member of the door. That is a member, not a base, so no
-   flattening is needed; what is needed is that the wrapper can reach them.
+1. **The base's fields, hoisted to the derived's offset zero** by
+   `normalize --hierarchy` (hoist_only pair in prepare_door.py): the stage's
+   timer derives from the basic timer, so its object begins with the base's
+   two fields. That is a member, not a base, so no further flattening is
+   needed; what is needed is that the wrapper can reach them.
 2. **Every field published.** cpp2rust leaves them private, and the wrapper
    reads the door's state, the stage count, the timer's value and the redraw
    flag.
@@ -73,51 +73,23 @@ def assert_frame_is_reachable(text: str) -> None:
                 "cannot be read" % accessor)
 
 
-def flatten_base_into_derived(text: str) -> str:
-    """Hoist `BasicTimerClass<T>`'s fields into `CDTimerClass<T>`'s layout.
+def fix_base_cast(text: str) -> str:
+    """Rewrite the base-member call through the derived pointer.
 
-    The shipped class derives from the basic timer, so its object begins with the
-    base's two fields and its own two follow. cpp2rust emits the derived struct
-    with only its own fields, but the method bodies it *did* translate reach
-    `(*this).Started` -- a base member -- so the layout must carry them or the
-    translation does not compile at all. This is the same flattening the tool
-    does for a member; here it has to be done for a base.
-
-    The order matters: `Timer` then `Started` then the derived's own two, which
-    is exactly `CDTimerClass<T>`'s layout.
+    The base's fields are hoisted by normalize --hierarchy (hoist_only pair
+    in prepare_door.py). What hierarchy does not do: the bodies cpp2rust
+    translated reach the base member through a `cast_const()`, a no-op that
+    cannot change type. Reaching a base member through the derived is a real
+    cast, spelled `cast()` everywhere else.
     """
     marker = "pub struct CDTimerClass_FrameTimerClass_ {"
     if marker not in text:
         raise SystemExit("patch_door_output: the countdown timer struct is missing")
-    i = text.index(marker)
-    j = text.index("\n}\n", i)
-    body = text[i:j]
-    if "pub Started" in body:
-        return text          # already flattened: the pre-pass is idempotent
-
-    # The base's two fields go first, at offset zero, and the derived's own two
-    # follow.
-    head, _, rest = body.partition("{")
-    own = [l for l in rest.strip("\n").split("\n")
-           if "DelayTime" in l or "WasStarted" in l]
-    if len(own) != 2:
-        raise SystemExit(
-            "patch_door_output: the countdown timer carries %d of its own fields"
-            % len(own))
-    body = (head + "{\n    pub Timer: FrameTimerClass,\n    pub Started: u64,\n"
-            + "\n".join(l.rstrip(",") + "," for l in own))
-    text = text[:i] + body + text[j:]
-
-    # The bodies the tool *did* translate reach the base's member through a
-    # `cast_const()`, which is a no-op on an already-const pointer and cannot
-    # change the type. Reaching a base member through the derived is a real
-    # cast, and the tool spells base conversions that way everywhere else, so
-    # these call sites are rewritten to match.
+    if "Started" not in text[text.index(marker):text.index("\n}\n", text.index(marker))]:
+        raise SystemExit("patch_door_output: the base's fields did not survive")
     text = text.replace(
         "BasicTimerClass_FrameTimerClass_::Value((this).cast_const())",
         "BasicTimerClass_FrameTimerClass_::Value((this).cast())")
-    if "Started" not in text[text.index(marker):text.index("\n}\n", text.index(marker))]:
-        raise SystemExit("patch_door_output: the base's fields did not survive")
     return text
 
 
@@ -138,10 +110,10 @@ impl BasicTimerClass_FrameTimerClass_ {
     ///
     /// Starts counting from `Frame - set`, which is what makes a timer whose
     /// value was captured earlier still read correctly.
-    pub unsafe fn construct_1(this: *mut Self, mut set: u64) {
+    pub unsafe fn construct_1(this: *mut Self, mut set: u32) {
         (&raw mut (*this).Timer).write(Default::default());
         (&raw mut (*this).Started).write(
-            ((unsafe { FrameTimerClass::operator_call(&raw const (*this).Timer) }) as u64)
+            ((unsafe { FrameTimerClass::operator_call(&raw const (*this).Timer) }) as u32)
                 .wrapping_sub(set));
     }
 
@@ -162,8 +134,8 @@ impl CDTimerClass_FrameTimerClass_ {
     ///
     /// The base is constructed with 0 (so it counts from now), the remaining
     /// ticks are `set`, and the timer has not been started.
-    pub unsafe fn construct_1(this: *mut Self, mut set: u64) {
-        BasicTimerClass_FrameTimerClass_::construct_1(this.cast(), 0_u64);
+    pub unsafe fn construct_1(this: *mut Self, mut set: u32) {
+        BasicTimerClass_FrameTimerClass_::construct_1(this.cast(), 0_u32);
         (&raw mut (*this).DelayTime).write(set);
         (&raw mut (*this).WasStarted).write(false);
     }
@@ -173,7 +145,7 @@ impl CDTimerClass_FrameTimerClass_ {
     /// The base is left uninitialised, and the timer has not been started.
     pub unsafe fn construct_2(this: *mut Self, x: *const NoInitClass) {
         BasicTimerClass_FrameTimerClass_::construct_2(this.cast(), x);
-        (&raw mut (*this).DelayTime).write(0_u64);
+        (&raw mut (*this).DelayTime).write(0_u32);
         (&raw mut (*this).WasStarted).write(false);
     }
 
@@ -186,12 +158,12 @@ impl CDTimerClass_FrameTimerClass_ {
     /// and what is left is the difference; once it has run past the end the
     /// answer is zero, and a stopped timer still holds exactly what `Stop()`
     /// stored in it.
-    pub unsafe fn operator_call(this: *const Self) -> u64 {
-        let mut remain: u64 = (*this).DelayTime;
+    pub unsafe fn operator_call(this: *const Self) -> u32 {
+        let mut remain: u32 = (*this).DelayTime;
         if (((unsafe { BasicTimerClass_FrameTimerClass_::Value((this).cast()) }))
             != (0))
         {
-            let mut value: u64 = unsafe {
+            let mut value: u32 = unsafe {
                 BasicTimerClass_FrameTimerClass_::Value((this).cast())
             };
             if ((value) < (remain)) {
@@ -211,7 +183,7 @@ impl CDTimerClass_FrameTimerClass_ {
     pub unsafe fn Stop(this: *mut Self) {
         if (((unsafe { BasicTimerClass_FrameTimerClass_::Value((this).cast()) })) != (0)) {
             (*this).DelayTime = unsafe { CDTimerClass_FrameTimerClass_::operator_call((this).cast_const()) };
-            unsafe { (&raw mut (*(this as *mut BasicTimerClass_FrameTimerClass_)).Started).write(4294967295_u64) };
+            unsafe { (&raw mut (*(this as *mut BasicTimerClass_FrameTimerClass_)).Started).write(4294967295_u32) };
         }
     }
 
@@ -222,17 +194,17 @@ impl CDTimerClass_FrameTimerClass_ {
     pub unsafe fn Start(this: *mut Self) {
         (*this).WasStarted = true;
         let started = unsafe { (*this.cast::<BasicTimerClass_FrameTimerClass_>()).Started };
-        if (started == (4294967295_u64)) {
+        if (started == (4294967295_u32)) {
             unsafe {
                 (*this.cast::<BasicTimerClass_FrameTimerClass_>()).Started =
-                    ((unsafe { FrameTimerClass::operator_call(&raw const (*this.cast::<BasicTimerClass_FrameTimerClass_>()).Timer) }) as u64);
+                    ((unsafe { FrameTimerClass::operator_call(&raw const (*this.cast::<BasicTimerClass_FrameTimerClass_>()).Timer) }) as u32);
             }
         }
     }
 
     /// `CDTimerClass<T>::Is_Active()` — is the countdown running?
     pub unsafe fn Is_Active(this: *const Self) -> bool {
-        return (unsafe { (*this.cast::<BasicTimerClass_FrameTimerClass_>()).Started } != (4294967295_u64));
+        return (unsafe { (*this.cast::<BasicTimerClass_FrameTimerClass_>()).Started } != (4294967295_u32));
     }
 }
 '''
@@ -277,7 +249,7 @@ DOOR_DEFAULT_CTOR = '''impl DoorClass {
         // rate-zero countdown timer.
         let __c = &mut *(&raw mut (*this).Control);
         let mut __t: CDTimerClass_FrameTimerClass_ = std::mem::zeroed();
-        CDTimerClass_FrameTimerClass_::construct_1(&raw mut __t, 0_u64);
+        CDTimerClass_FrameTimerClass_::construct_1(&raw mut __t, 0_u32);
         __c.Stage = 0_u32;
         __c.Timer = __t;
         __c.Rate = 0_i32;
@@ -325,7 +297,7 @@ def main() -> int:
 
     assert_frame_is_reachable(text)
     text = publish_state(text)
-    text = flatten_base_into_derived(text)
+    text = fix_base_cast(text)
     text = add_missing_timer_bodies(text)
     text = add_default_constructor(text)
 

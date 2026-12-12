@@ -6,6 +6,10 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub type RTTIType = u8;
 pub const RTTIType_RTTI_NONE: RTTIType = 0;
 pub const RTTIType_RTTI_INFANTRY: RTTIType = 1;
@@ -3613,7 +3617,7 @@ impl BulletClass {
                 ((*std::cell::LazyCell::force_mut(&mut *&raw mut UnitShadow_85)).as_mut_ptr()
                     as *const ::libc::c_void),
                 (anon_20_DIR_N as u8),
-                256_i64,
+                256,
                 0,
                 0,
             )
@@ -3838,6 +3842,18 @@ impl BulletClass {
         });
     }
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 impl AnimClass {
     pub unsafe fn construct_2(
         this: *mut Self,
@@ -4598,7 +4614,7 @@ pub unsafe fn CC_Draw_Shape_116(
     mut fadingdata: *const ::libc::c_void,
     mut ghostdata: *const ::libc::c_void,
     mut rotation: u8,
-    mut virtualscale: i64,
+    mut virtualscale: i32,
     mut width: i32,
     mut height: i32,
 ) {
@@ -4638,8 +4654,8 @@ pub unsafe fn BulletStub_SetExplosionVictim_143(mut victim: *mut ::libc::c_void)
 }
 impl AbstractClass {
     pub unsafe fn Delete_This(this: *mut Self) {
-        let mut this_ptr: *mut u64 = (this as *mut u64);
-        let mut vtable_ptr: u64 = (*this_ptr);
+        let mut this_ptr: *mut u32 = (this as *mut u32);
+        let mut vtable_ptr: u32 = (*this_ptr);
         {
             let __p = this;
             if !__p.is_null() {
@@ -4913,7 +4929,7 @@ unsafe impl ObjectClass for BulletClass {
                 ((*std::cell::LazyCell::force_mut(&mut *&raw mut UnitShadow_85)).as_mut_ptr()
                     as *const ::libc::c_void),
                 (anon_20_DIR_N as u8),
-                256_i64,
+                256,
                 0,
                 0,
             )

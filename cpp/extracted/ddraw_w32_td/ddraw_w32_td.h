@@ -1,3 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // Closure TIBERIANDAWN/WIN32LIB/DDRAW.CPP needs, narrowed to the reached slice
 // with shipped spellings/values (DDRAW.H DDERR_*/DDCAPS_*, MISC.H
 // SurfaceMonitorClass/VIDEO_*). DirectDraw objects/surfaces/palettes and
@@ -17,7 +22,7 @@ typedef void VOID;
 #define FALSE 0
 #endif
 
-typedef long HRESULT;
+typedef cnc_long HRESULT;
 #ifndef E_NOTIMPL
 #define E_NOTIMPL ((HRESULT)0x80004001L)
 #endif
@@ -30,7 +35,7 @@ typedef long HRESULT;
 #ifndef E_OUTOFMEMORY
 #define E_OUTOFMEMORY ((HRESULT)0x8007000EL)
 #endif
-#define MAKE_DDHRESULT(code) ((HRESULT)(((unsigned long)1 << 31) | ((unsigned long)0x876 << 16) | ((unsigned long)(code))))
+#define MAKE_DDHRESULT(code) ((HRESULT)(((cnc_ulong)1 << 31) | ((cnc_ulong)0x876 << 16) | ((cnc_ulong)(code))))
 #define DD_OK 0
 #define DDERR_ALREADYINITIALIZED MAKE_DDHRESULT( 5 )
 #define DDERR_BLTFASTCANTCLIP MAKE_DDHRESULT( 574 )
@@ -169,14 +174,14 @@ class DirectDrawSurfaceStub {
 		void Release(void);
 		HRESULT SetPalette(void *palette);
 		HRESULT GetBltStatus(DWORD flags);
-		long StubId;
+		cnc_long StubId;
 };
 typedef DirectDrawSurfaceStub *LPDIRECTDRAWSURFACE;
 
 class DirectDrawPaletteStub {
 	public:
 		HRESULT SetEntries(DWORD flags, DWORD start, DWORD count, PALETTEENTRY *entries);
-		long StubId;
+		cnc_long StubId;
 };
 typedef DirectDrawPaletteStub *LPDIRECTDRAWPALETTE;
 
@@ -202,15 +207,15 @@ class GraphicBufferClass {
 	public:
 		GraphicBufferClass(void);
 		~GraphicBufferClass(void);
-		void Init(int w, int h, void *buffer, long size, GBC_Enum flags);
+		void Init(int w, int h, void *buffer, cnc_long size, GBC_Enum flags);
 		void Clear(void);
 		void Put_Pixel(int x, int y, unsigned char color);
 		int Get_Pixel(int x, int y);
-		long Blit(GraphicBufferClass &dest, int sx, int sy, int dx, int dy, int w, int h);
+		cnc_long Blit(GraphicBufferClass &dest, int sx, int sy, int dx, int dy, int w, int h);
 		int Get_Width(void) { return(Width); }
 		int Get_Height(void) { return(Height); }
 		unsigned char *Buffer;
-		long Size;
+		cnc_long Size;
 		int Width;
 		int Height;
 		BOOL Allocated;
@@ -244,11 +249,11 @@ void Wait_Blit(void);
 void CNC_DDRAW_W32_TD_Reset(void);
 DirectDrawSurfaceStub *CNC_DDRAW_W32_TD_NewSurface(void);
 DirectDrawStub *CNC_DDRAW_W32_TD_GetDD(void);
-void CNC_DDRAW_W32_TD_SetGetCapsResult(long value);
-void CNC_DDRAW_W32_TD_SetCaps(unsigned long caps, unsigned long vid_mem_free);
-void CNC_DDRAW_W32_TD_SetWaitResult(long value);
-void CNC_DDRAW_W32_TD_SetRestoreResult(long value);
-void CNC_DDRAW_W32_TD_SetBltStatusBusy(long calls);
+void CNC_DDRAW_W32_TD_SetGetCapsResult(cnc_long value);
+void CNC_DDRAW_W32_TD_SetCaps(cnc_ulong caps, cnc_ulong vid_mem_free);
+void CNC_DDRAW_W32_TD_SetWaitResult(cnc_long value);
+void CNC_DDRAW_W32_TD_SetRestoreResult(cnc_long value);
+void CNC_DDRAW_W32_TD_SetBltStatusBusy(cnc_long calls);
 void CNC_DDRAW_W32_TD_SetBltStatusLost(int value);
 void CNC_DDRAW_W32_TD_SetBlitSmear(int value);
 void CNC_DDRAW_W32_TD_SetScreenWidth(int value);
@@ -260,7 +265,7 @@ int CNC_DDRAW_W32_TD_RestoreDisplayModeCalls(void);
 int CNC_DDRAW_W32_TD_ReleaseCalls(void);
 int CNC_DDRAW_W32_TD_GetCapsCalls(void);
 int CNC_DDRAW_W32_TD_WaitCalls(void);
-unsigned long CNC_DDRAW_W32_TD_WaitFlags(void);
+cnc_ulong CNC_DDRAW_W32_TD_WaitFlags(void);
 int CNC_DDRAW_W32_TD_SetPaletteCalls(void);
 int CNC_DDRAW_W32_TD_SetEntriesCalls(void);
 void CNC_DDRAW_W32_TD_SetEntriesLast(PALETTEENTRY *out);

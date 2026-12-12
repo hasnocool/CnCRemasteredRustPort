@@ -122,16 +122,20 @@ def main():
     if not root.is_dir():
         print("prepare_map: %s is not a directory" % root, file=sys.stderr)
         return 1
+    from cnc_long import pin_long, pin_long_file
+    for f in sorted(root.rglob("*")):
+        if f.suffix in (".cpp", ".h", ".hpp") and f.is_file():
+            pin_long_file(f)
 
     # Byte-exactness against the vendor tree modulo the transforms above.
     vendor_cpp = (VENDOR / "MAP.CPP").read_bytes()
     vendor_h = (VENDOR / "MAP.H").read_bytes()
     extracted_cpp = (root / "map.cpp").read_bytes()
     extracted_h = (root / "map.h").read_bytes()
-    if transform_cpp(vendor_cpp.decode()).encode() != extracted_cpp:
+    if pin_long(transform_cpp(vendor_cpp.decode("utf-8", "surrogateescape"))).encode("utf-8", "surrogateescape") != extracted_cpp:
         raise SystemExit("prepare_map: map.cpp differs from vendor MAP.CPP "
                          "beyond the function.h routing")
-    if transform_header(vendor_h.decode()).encode() != extracted_h:
+    if pin_long(transform_header(vendor_h.decode("utf-8", "surrogateescape"))).encode("utf-8", "surrogateescape") != extracted_h:
         raise SystemExit("prepare_map: map.h differs from vendor MAP.H beyond "
                          "the include/virtual/appendage transforms")
     print("prepare_map: vendor bytes MAP.CPP=%d MAP.H=%d; extracted map.cpp=%d map.h=%d"

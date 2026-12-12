@@ -82,6 +82,8 @@ def assert_shape(text: str) -> None:
         r"MouseType_MOUSE_NORMAL: MouseType = 0;",
         r"\[0, -1_i32, 0, 1, 0, -1_i32, -2_i32, -1_i32, 0, 1, 2, 1, 0\]",
         r'struct PowerClass_PowerButtonClass \{\}',
+        r"pub Bits_IsToRedraw: u32,",
+        r"Bits_IsActive: u32,",
     )
     for pattern in required:
         if not re.search(pattern, text):

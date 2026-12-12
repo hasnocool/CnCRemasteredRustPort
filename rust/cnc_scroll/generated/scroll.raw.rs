@@ -6,6 +6,10 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub type KeyNumType = u32;
 pub const KeyNumType_KN_NONE: KeyNumType = 0;
 pub const KeyNumType_KN_BUTTON: KeyNumType = 32768;
@@ -37,17 +41,17 @@ pub struct SystemTimerClass {}
 #[derive(
     Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, TriviallyCopyableUnsafe,
 )]
-#[cpp_from(u64, construct_1, value)]
+#[cpp_from(u32, construct_1, value)]
 pub struct CDTimerClass_SystemTimerClass_ {
-    pub DelayTime: u64,
+    pub DelayTime: u32,
 }
 impl CDTimerClass_SystemTimerClass_ {
-    pub unsafe fn construct_1(this: *mut Self, mut set: u64) {
+    pub unsafe fn construct_1(this: *mut Self, mut set: u32) {
         (&raw mut (*this).DelayTime).write(set);
     }
     pub unsafe fn operator_assign_3(
         this: *mut Self,
-        mut set: u64,
+        mut set: u32,
     ) -> *mut CDTimerClass_SystemTimerClass_ {
         (*this).DelayTime = set;
         return &mut (*this);
@@ -56,7 +60,7 @@ impl CDTimerClass_SystemTimerClass_ {
 impl DefaultConstructibleUnsafe for CDTimerClass_SystemTimerClass_ {
     unsafe fn default_constructor(this: *mut Self) {
         unsafe {
-            CDTimerClass_SystemTimerClass_::construct_1(this, 0_u64);
+            CDTimerClass_SystemTimerClass_::construct_1(this, 0_u32);
         }
     }
 }
@@ -66,7 +70,7 @@ impl Default for CDTimerClass_SystemTimerClass_ {
             {
                 let mut __v: CDTimerClass_SystemTimerClass_ =
                     <CDTimerClass_SystemTimerClass_>::zero_init();
-                CDTimerClass_SystemTimerClass_::construct_1(&raw mut __v, 0_u64);
+                CDTimerClass_SystemTimerClass_::construct_1(&raw mut __v, 0_u32);
                 __v
             }
         }
@@ -135,7 +139,7 @@ impl DefaultConstructibleUnsafe for ScrollClass {
         (unsafe {
             CDTimerClass_SystemTimerClass_::operator_assign_3(
                 &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Counter_0)),
-                1_u64,
+                1_u32,
             )
         });
         (*this).Inertia = 0;
@@ -157,7 +161,7 @@ static mut Counter_0: std::cell::LazyCell<CDTimerClass_SystemTimerClass_> =
         {
             let mut __v: CDTimerClass_SystemTimerClass_ =
                 <CDTimerClass_SystemTimerClass_>::zero_init();
-            CDTimerClass_SystemTimerClass_::construct_1(&raw mut __v, 0_u64);
+            CDTimerClass_SystemTimerClass_::construct_1(&raw mut __v, 0_u32);
             __v
         }
     });
@@ -179,6 +183,10 @@ impl ScrollClass {
         return (old);
     }
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 #[repr(C)]
 #[derive(
     Copy,
@@ -251,7 +259,7 @@ unsafe impl HelpClass for ScrollClass {
         (unsafe {
             CDTimerClass_SystemTimerClass_::operator_assign_3(
                 &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Counter_0)),
-                0_u64,
+                0_u32,
             )
         });
         (unsafe { self.Init_IO() });

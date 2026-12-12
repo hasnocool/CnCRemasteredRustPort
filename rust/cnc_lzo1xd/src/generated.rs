@@ -1,4 +1,12 @@
 use std::ffi::{c_void};
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub unsafe fn lzo1x_decompress_0(
     mut in_: *const u8,
     mut in_len: u32,

@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // The definitions the `bullet` closure needs, and only those.
 #include "bullet.h"
 
@@ -447,7 +450,7 @@ void Shorten_Attached_Anims(ObjectClass * obj)
 	}
 }
 
-void CC_Draw_Shape(ObjectClass const * object, void const * shapefile, int shapenum, int x, int y, WindowNumberType window, ShapeFlags_Type flags, void const * fadingdata, void const * ghostdata, DirType rotation, long virtualscale, int width, int height)
+void CC_Draw_Shape(ObjectClass const * object, void const * shapefile, int shapenum, int x, int y, WindowNumberType window, ShapeFlags_Type flags, void const * fadingdata, void const * ghostdata, DirType rotation, cnc_long virtualscale, int width, int height)
 {
 	(void)rotation;
 	(void)virtualscale;

@@ -4,12 +4,27 @@
 //   cpp/harness/team_diff.cpp cpp/extracted/team/team.cpp \
 //   cpp/extracted/team/teamstub.cpp \
 //   rust/target/release/libcnc_team.a -lpthread -ldl -lm -o /tmp/cnc_team_diff
+#include <cstddef>
 #include <cstdio>
 #include <cstring>
 #include <cstdint>
 #define private public
 #include "team.h"
 #undef private
+
+// The shipped layout of `TeamClass`. `TEAM.H` puts twelve
+// `unsigned ...:1` flags after the `Class`/`House` smart pointers; they
+// occupy one 4-byte `unsigned` word, so `Zone` lands immediately after
+// it. The Rust struct is flattened without the vptr, so every Rust
+// offset is the C++ offset minus `sizeof(void *)`.
+static_assert(offsetof(TeamClass, Class) == sizeof(void *) + 16,
+	"Class is not the shipped member after AbstractClass");
+static_assert(offsetof(TeamClass, House) == sizeof(void *) + 24,
+	"House is not the shipped second member");
+static_assert(offsetof(TeamClass, Zone) == sizeof(void *) + 36,
+	"the flag word does not occupy one unsigned after House");
+static_assert(offsetof(TeamClass, Total) == sizeof(void *) + 52,
+	"Total is not the shipped member after Zone");
 extern "C" {
 void CNC_Team_TargetRegClear(void);
 void cnc_team_target_reg_clear(void);
@@ -21,14 +36,14 @@ void cnc_team_ai(void *);
 int cnc_team_add(void *, void *);
 int cnc_team_can_add(const void *, void *, int *);
 int cnc_team_remove(void *, void *, int);
-void cnc_team_detach(void *, int64_t, int);
-void cnc_team_assign_mission_target(void *, int64_t);
+void cnc_team_detach(void *, int32_t, int);
+void cnc_team_assign_mission_target(void *, int32_t);
 void cnc_team_took_damage(void *, void *, int, void *);
 int cnc_team_is_leaving_map(const void *);
 int cnc_team_has_entered_map(const void *);
 void cnc_team_scan_limit(void *);
 void cnc_team_suspend_teams(int, const void *);
-void cnc_team_calc_center(const void *, int64_t *, int64_t *);
+void cnc_team_calc_center(const void *, int32_t *, int32_t *);
 int cnc_team_is_a_member(const void *, const void *);
 void cnc_team_force_active(void *);
 int cnc_team_is_empty(const void *);
@@ -56,18 +71,18 @@ void *cnc_team_house_as_pointer(int);
 void *cnc_team_house_pool(int);
 void *cnc_team_trigger_new(void);
 void cnc_team_register_target(void *);
-int64_t cnc_team_as_target_cell(int);
-int64_t cnc_team_as_target_coord(unsigned long);
-int cnc_team_as_cell(int64_t);
-unsigned long cnc_team_as_coord(int64_t);
-int cnc_team_target_legal(int64_t);
-void *cnc_team_as_techno(int64_t);
-unsigned long cnc_team_xy_coord(int, int);
+int32_t cnc_team_as_target_cell(int);
+int32_t cnc_team_as_target_coord(uint32_t);
+int cnc_team_as_cell(int32_t);
+uint32_t cnc_team_as_coord(int32_t);
+int cnc_team_target_legal(int32_t);
+void *cnc_team_as_techno(int32_t);
+uint32_t cnc_team_xy_coord(int, int);
 int cnc_team_xy_cell(int, int);
-unsigned long cnc_team_cell_coord(int);
-int cnc_team_coord_cell(unsigned long);
-void cnc_team_frame_set(int64_t);
-int64_t cnc_team_frame_get(void);
+uint32_t cnc_team_cell_coord(int);
+int cnc_team_coord_cell(uint32_t);
+void cnc_team_frame_set(int32_t);
+int32_t cnc_team_frame_get(void);
 void cnc_team_game_active_set(int);
 void cnc_team_scenario_init_set(int);
 void cnc_team_session_type_set(int);
@@ -79,8 +94,8 @@ void cnc_team_rec_reset(void);
 int cnc_team_rec_count(void);
 int cnc_team_rec_kind(int);
 void *cnc_team_rec_obj(int);
-int64_t cnc_team_rec_a(int);
-int64_t cnc_team_rec_b(int);
+int32_t cnc_team_rec_a(int);
+int32_t cnc_team_rec_b(int);
 void *cnc_team_map_cell(int);
 void *cnc_team_team_form_data(int);
 void cnc_team_buildings_register(void *);
@@ -110,10 +125,10 @@ void *cnc_team_logictriggers_ptr(int);
 void *cnc_team_foot_member(void *);
 int cnc_team_foot_id(const void *);
 int cnc_team_foot_rtti(const void *);
-unsigned long cnc_team_foot_coord(const void *);
+uint32_t cnc_team_foot_coord(const void *);
 int cnc_team_foot_mission(const void *);
-int64_t cnc_team_foot_tarcom(const void *);
-int64_t cnc_team_foot_navcom(const void *);
+int32_t cnc_team_foot_tarcom(const void *);
+int32_t cnc_team_foot_navcom(const void *);
 int cnc_team_foot_is_initiated(const void *);
 int cnc_team_foot_group(const void *);
 int cnc_team_foot_xoff(const void *);
@@ -121,7 +136,7 @@ int cnc_team_foot_yoff(const void *);
 int cnc_team_foot_is_formation_move(const void *);
 int cnc_team_foot_iron(const void *);
 int cnc_team_foot_is_scan_limited(const void *);
-void cnc_team_foot_set_coord(void *, unsigned long);
+void cnc_team_foot_set_coord(void *, uint32_t);
 void cnc_team_foot_set_strength(void *, int);
 void cnc_team_foot_set_active(void *, int);
 void cnc_team_foot_set_limbo(void *, int);
@@ -129,13 +144,13 @@ void cnc_team_foot_set_locked(void *, int);
 void cnc_team_foot_set_house(void *, void *);
 void cnc_team_foot_set_typeptr(void *, const void *);
 void cnc_team_foot_set_mission(void *, int);
-void cnc_team_foot_set_tarcom(void *, int64_t);
-void cnc_team_foot_set_navcom(void *, int64_t);
+void cnc_team_foot_set_tarcom(void *, int32_t);
+void cnc_team_foot_set_navcom(void *, int32_t);
 void cnc_team_foot_set_riskval(void *, int);
 void cnc_team_foot_set_ammo(void *, int);
 void cnc_team_foot_set_inradio(void *, int);
 void cnc_team_foot_set_weapon(void *, int);
-void cnc_team_foot_set_greatest(void *, int64_t);
+void cnc_team_foot_set_greatest(void *, int32_t);
 void cnc_team_foot_set_canenter(void *, int);
 void cnc_team_foot_set_safety(void *, int);
 void cnc_team_foot_set_adjust(void *, int);
@@ -175,16 +190,18 @@ void cnc_team_house_set_player(void *, int);
 void cnc_team_house_set_ally(void *, int);
 void cnc_team_trigger_set_attachcount(void *, int);
 void cnc_team_trigger_set_spring(void *, int);
-void cnc_team_trigger_set_target(void *, int64_t);
+void cnc_team_trigger_set_target(void *, int32_t);
 void cnc_team_team_set_flags(void *, int64_t);
-void cnc_team_team_set_zone(void *, int64_t);
-void cnc_team_team_set_target(void *, int64_t);
-void cnc_team_team_set_mission_target(void *, int64_t);
-void cnc_team_team_set_closest(void *, int64_t);
+size_t cnc_team_struct_size(void);
+size_t cnc_team_field_offset(int field);
+void cnc_team_team_set_zone(void *, int32_t);
+void cnc_team_team_set_target(void *, int32_t);
+void cnc_team_team_set_mission_target(void *, int32_t);
+void cnc_team_team_set_closest(void *, int32_t);
 void cnc_team_team_set_current_mission(void *, int);
 void cnc_team_team_set_formation(void *, int);
-void cnc_team_team_set_suspend_timer(void *, unsigned long);
-void cnc_team_team_set_timeout(void *, unsigned long);
+void cnc_team_team_set_suspend_timer(void *, uint32_t);
+void cnc_team_team_set_timeout(void *, uint32_t);
 void cnc_team_team_set_trigger(void *, void *);
 void *cnc_team_team_trigger(const void *);
 void cnc_team_cell_set_ttype(int, int);
@@ -318,6 +335,30 @@ static void compare_foot_state(int cf, int rf, const char *tag) {
 	CHECK(c->IronCurtainCountDown == cnc_team_foot_iron(r), tag);
 	CHECK((int)c->IsScanLimited == cnc_team_foot_is_scan_limited(r), tag);
 }
+static void scenario_layout(void) {
+	// `TEAM.H`'s twelve flags share one packed word on the Rust side. The
+	// translator would otherwise give each flag its own `u32`, inflating
+	// TeamClass by 44 bytes and shifting every following field, which
+	// the snapshot comparisons cannot see. The Rust struct omits the
+	// vptr, so each C++ offset must exceed the Rust offset by exactly
+	// `sizeof(void *)`.
+	CHECK(sizeof(TeamClass) - cnc_team_struct_size() == sizeof(void *),
+		"sizeof TeamClass (minus vptr)");
+	static char const *const names[] = { "Class", "House", "Bits", "Zone", "Total" };
+	size_t const cpp_offsets[] = {
+		offsetof(TeamClass, Class),
+		offsetof(TeamClass, House),
+		offsetof(TeamClass, Zone) - 4,
+		offsetof(TeamClass, Zone),
+		offsetof(TeamClass, Total),
+	};
+	for (int i = 0; i < (int)(sizeof names / sizeof names[0]); ++i) {
+		char msg[64];
+		std::snprintf(msg, sizeof msg, "offsetof TeamClass.%s (minus vptr)", names[i]);
+		CHECK(cpp_offsets[i] - cnc_team_field_offset(i) == sizeof(void *), msg);
+	}
+}
+
 static void scenario_ctor(void) {
 	reset_all();
 	int ctm1 = -1, ctm2 = -1, rtm1 = -1, rtm2 = -1, ctt1 = -1, rtt1 = -1;
@@ -442,7 +483,7 @@ static void scenario_assign_target(void) {
 }
 static void scenario_calc_center(void) {
 	reset_all();
-	int64_t cc = 0, cm = 0, rc = 0, rm = 0;
+	int32_t cc = 0, cm = 0, rc = 0, rm = 0;
 	int ct = -1, rt = -1;
 	for (int side = 0; side < 2; side++) {
 		bool rs = side == 1;
@@ -551,6 +592,7 @@ static void scenario_suspend(void) {
 	compare_rec("suspend rec");
 }
 int main(void) {
+	scenario_layout();
 	scenario_ctor();
 	scenario_can_add();
 	scenario_add_remove();

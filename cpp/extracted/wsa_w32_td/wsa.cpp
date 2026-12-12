@@ -1,16 +1,21 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 /* $Header: g:/library/source/rcs/./wsa.c 1.16 1994/05/20 15:35:27 joe_bostic Exp $ */
@@ -104,13 +109,13 @@ typedef struct {
 	short flags;
 	// New fields that animate does not know about below this point. SEE EXTRA_charS_ANIMATE_NOT_KNOW_ABOUT
 	short file_handle;
-	unsigned long anim_mem_size;
+	cnc_ulong anim_mem_size;
 } SysAnimHeaderType;
 
 // NOTE:"THIS IS A BAD THING. SINCE sizeof(SysAnimHeaderType) CHANGED, THE ANIMATE.EXE
 // UTILITY DID NOT KNOW I UPDATED IT, IT ADDS IT TO largest_frame_size BEFORE SAVING
 // IT TO THE FILE.  THIS MEANS I HAVE TO ADD THESE charS ON NOW FOR IT TO WORK.
-#define EXTRA_charS_ANIMATE_NOT_KNOW_ABOUT	(sizeof(short) + sizeof(unsigned long))
+#define EXTRA_charS_ANIMATE_NOT_KNOW_ABOUT	(sizeof(short) + sizeof(cnc_ulong))
 
 
 //
@@ -126,19 +131,19 @@ typedef struct {
 	unsigned short pixel_height;
 	unsigned short largest_frame_size;
 	short	flags;
-	unsigned long frame0_offset;
-	unsigned long frame0_end;
+	cnc_ulong frame0_offset;
+	cnc_ulong frame0_end;
 	/* unsigned long data_seek_offset, unsigned short frame_size ... */
 } WSA_FileHeaderType;
 
-#define WSA_FILE_HEADER_SIZE	( sizeof(WSA_FileHeaderType) - (2 * sizeof(unsigned long)) )
+#define WSA_FILE_HEADER_SIZE	( sizeof(WSA_FileHeaderType) - (2 * sizeof(cnc_ulong)) )
 
 /*=========================================================================*/
 /* The following PRIVATE functions are in this file:                       */
 /*=========================================================================*/
 
-PRIVATE unsigned long Get_Resident_Frame_Offset( char *file_buffer, int frame );
-PRIVATE unsigned long Get_File_Frame_Offset( int file_handle, int frame, int palette_adjust);
+PRIVATE cnc_ulong Get_Resident_Frame_Offset( char *file_buffer, int frame );
+PRIVATE cnc_ulong Get_File_Frame_Offset( int file_handle, int frame, int palette_adjust);
 PRIVATE BOOL Apply_Delta(SysAnimHeaderType *sys_header, int curr_frame, char *dest_ptr, int dest_w);
 /*= = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = =*/
 
@@ -160,14 +165,14 @@ PRIVATE BOOL Apply_Delta(SysAnimHeaderType *sys_header, int curr_frame, char *de
  * HISTORY:                                                                *
  *   11/26/1991  SB : Created.                                             *
  *=========================================================================*/
-void * __cdecl Open_Animation(char const *file_name, char *user_buffer, long user_buffer_size, WSAOpenType user_flags, unsigned char *palette)
+void * __cdecl Open_Animation(char const *file_name, char *user_buffer, cnc_long user_buffer_size, WSAOpenType user_flags, unsigned char *palette)
 {
 	int						fh, anim_flags;
 	int						palette_adjust;
 	unsigned int						offsets_size;
 	unsigned int						frame0_size;
-	long						target_buffer_size, delta_buffer_size, file_buffer_size;
-	long						max_buffer_size,    min_buffer_size;
+	cnc_long						target_buffer_size, delta_buffer_size, file_buffer_size;
+	cnc_long						max_buffer_size,    min_buffer_size;
 	char						*sys_anim_header_buffer;
 	char						*target_buffer;
 	char						*delta_buffer, *delta_back;
@@ -192,7 +197,7 @@ void * __cdecl Open_Animation(char const *file_name, char *user_buffer, long use
 		palette_adjust	 = 768;
 
 		if (palette != NULL) {
-			Seek_File(fh, sizeof(unsigned long) * (file_header.total_frames), SEEK_CUR);
+			Seek_File(fh, sizeof(cnc_ulong) * (file_header.total_frames), SEEK_CUR);
 			Read_File(fh, palette, 768L);
 		}
 
@@ -213,7 +218,7 @@ void * __cdecl Open_Animation(char const *file_name, char *user_buffer, long use
 	file_buffer_size = Seek_File(fh, 0L, SEEK_END);
 
 	if (file_header.frame0_offset) {
-		long tlong;
+		cnc_long tlong;
 
 		tlong = file_header.frame0_end - file_header.frame0_offset;
 		frame0_size = (unsigned short) tlong;
@@ -236,17 +241,17 @@ void * __cdecl Open_Animation(char const *file_name, char *user_buffer, long use
 	// Else size is zero.
 	//
 	if (user_flags & WSA_OPEN_DIRECT) {
-	 	target_buffer_size = 0L;
+		target_buffer_size = 0L;
 	}
 	else {
 		anim_flags |= WSA_TARGET_IN_BUFFER;
-		target_buffer_size = (unsigned long) file_header.pixel_width * file_header.pixel_height;
+		target_buffer_size = (cnc_ulong) file_header.pixel_width * file_header.pixel_height;
 	}
 
 	// NOTE:"THIS IS A BAD THING. SINCE sizeof(SysAnimHeaderType) CHANGED, THE ANIMATE.EXE
 	// UTILITY DID NOT KNOW I UPDATED IT, IT ADDS IT TO largest_frame_size BEFORE SAVING
 	// IT TO THE FILE.  THIS MEANS I HAVE TO ADD THESE charS ON NOW FOR IT TO WORK.
-	delta_buffer_size  = (unsigned long) file_header.largest_frame_size + EXTRA_charS_ANIMATE_NOT_KNOW_ABOUT;
+	delta_buffer_size  = (cnc_ulong) file_header.largest_frame_size + EXTRA_charS_ANIMATE_NOT_KNOW_ABOUT;
 	min_buffer_size = target_buffer_size + delta_buffer_size;
 	max_buffer_size = min_buffer_size + file_buffer_size;
 
@@ -281,7 +286,7 @@ void * __cdecl Open_Animation(char const *file_name, char *user_buffer, long use
 		// Check to see if enough RAM available for buffer_size.
 		if (user_buffer_size > Ram_Free(MEM_NORMAL)) {
 
- 			// If not enough room for even the min, return no buffer.
+			// If not enough room for even the min, return no buffer.
 
 			if (min_buffer_size > Ram_Free(MEM_NORMAL)) {
 				Close_File(fh);
@@ -300,10 +305,10 @@ void * __cdecl Open_Animation(char const *file_name, char *user_buffer, long use
 	else {
 		// Check to see if the user_buffer_size should be min or max.
 		if ((user_flags & WSA_OPEN_FROM_DISK) || (user_buffer_size < max_buffer_size)) {
-		 	user_buffer_size = min_buffer_size;
+			user_buffer_size = min_buffer_size;
 		}
 		else {
-		 	user_buffer_size = max_buffer_size;
+			user_buffer_size = max_buffer_size;
 		}
 		anim_flags |= WSA_USER_ALLOCATED;
 	}
@@ -391,7 +396,7 @@ void * __cdecl Open_Animation(char const *file_name, char *user_buffer, long use
 	// We do not use the file handle when it is in RAM.
 	if (anim_flags & WSA_RESIDENT) {
 		sys_header -> file_handle = (short) -1;
-	 	Close_File(fh);
+		Close_File(fh);
 	}
 	else {
 		sys_header -> file_handle = (short)fh;
@@ -524,7 +529,7 @@ BOOL __cdecl Animate_Frame(void *handle, GraphicViewPortClass& view,
 				// copy while FALSE is XOR.
 
 				Apply_XOR_Delta_To_Page_Or_Viewport(frame_buffer, sys_header->delta_buffer,
-				                        	sys_header->pixel_width, dest_width, //dest_width - sys_header->pixel_width,
+					sys_header->pixel_width, dest_width, //dest_width - sys_header->pixel_width,
 													(sys_header->flags & WSA_FRAME_0_IS_DELTA)? DO_XOR : DO_COPY);
 			}
 			else {
@@ -544,7 +549,7 @@ BOOL __cdecl Animate_Frame(void *handle, GraphicViewPortClass& view,
 	// not - it will be slower.
 	if ( (sys_header->flags & WSA_LINEAR_ONLY) && (frame_number < cur_frame) ) {
 		view.Unlock();
-	 	return FALSE;
+		return FALSE;
 	}
 #endif
 
@@ -719,7 +724,7 @@ BOOL __cdecl Animate_Frame(void *handle, GraphicViewPortClass& view,
 				// first frame is a DELTA, then it must be XOR'd.  A TRUE is
 				// copy while FALSE is XOR.
 				Apply_XOR_Delta_To_Page_Or_Viewport(frame_buffer, sys_header->delta_buffer,
-				                        	sys_header->pixel_width, dest_width, //dest_width - sys_header->pixel_width,
+					sys_header->pixel_width, dest_width, //dest_width - sys_header->pixel_width,
 													(sys_header->flags & WSA_FRAME_0_IS_DELTA)? DO_XOR : DO_COPY);
 			}
 			else {
@@ -738,7 +743,7 @@ BOOL __cdecl Animate_Frame(void *handle, GraphicViewPortClass& view,
 	// This is commented out since we will let them loop even though they should
 	// not - it will be slower.
 	if ( (sys_header->flags & WSA_LINEAR_ONLY) && (frame_number < cur_frame) ) {
-	 	return FALSE;
+		return FALSE;
 	}
 #endif
 
@@ -870,7 +875,7 @@ int __cdecl Get_Animation_Frame_Count(void *handle)
  *=========================================================================*/
 int __cdecl Get_Animation_X(void const *handle)
 {
- 	SysAnimHeaderType const *sys_header;
+	SysAnimHeaderType const *sys_header;
 
 	if (!handle) {
 		return FALSE;
@@ -894,7 +899,7 @@ int __cdecl Get_Animation_X(void const *handle)
  *=========================================================================*/
 int __cdecl Get_Animation_Y(void const *handle)
 {
- 	SysAnimHeaderType const *sys_header;
+	SysAnimHeaderType const *sys_header;
 
 	if (!handle) {
 		return FALSE;
@@ -918,7 +923,7 @@ int __cdecl Get_Animation_Y(void const *handle)
  *=========================================================================*/
 int __cdecl Get_Animation_Width(void const *handle)
 {
- 	SysAnimHeaderType const *sys_header;
+	SysAnimHeaderType const *sys_header;
 
 	if (!handle) {
 		return FALSE;
@@ -939,7 +944,7 @@ int __cdecl Get_Animation_Width(void const *handle)
  *=========================================================================*/
 int __cdecl Get_Animation_Height(void const *handle)
 {
- 	SysAnimHeaderType const *sys_header;
+	SysAnimHeaderType const *sys_header;
 
 	if (!handle) {
 		return FALSE;
@@ -962,7 +967,7 @@ int __cdecl Get_Animation_Height(void const *handle)
  *=========================================================================*/
 int __cdecl Get_Animation_Palette(void const *handle)
 {
- 	SysAnimHeaderType const *sys_header;
+	SysAnimHeaderType const *sys_header;
 
 	if (!handle) {
 		return FALSE;
@@ -985,9 +990,9 @@ int __cdecl Get_Animation_Palette(void const *handle)
  * HISTORY:                                                                *
  *   05/23/1994 SKB : Created.                                             *
  *=========================================================================*/
-unsigned long __cdecl Get_Animation_Size(void const *handle)
+cnc_ulong __cdecl Get_Animation_Size(void const *handle)
 {
- 	SysAnimHeaderType const *sys_header;
+	SysAnimHeaderType const *sys_header;
 
 	if (!handle) {
 		return FALSE;
@@ -1012,18 +1017,18 @@ unsigned long __cdecl Get_Animation_Size(void const *handle)
  * HISTORY:                                                                *
  *   11/26/1991  SB : Created.                                             *
  *=========================================================================*/
-PRIVATE unsigned long Get_Resident_Frame_Offset( char *file_buffer, int frame )
+PRIVATE cnc_ulong Get_Resident_Frame_Offset( char *file_buffer, int frame )
 {
-	unsigned long frame0_size;
-	unsigned long *lptr;
+	cnc_ulong frame0_size;
+	cnc_ulong *lptr;
 
 	// If there is a frame 0, the calculate its size.
-	lptr = (unsigned long *) file_buffer;
+	lptr = (cnc_ulong *) file_buffer;
 
 	if (*lptr) {
 		frame0_size = lptr[1] - *lptr;
 	} else {
-	 	frame0_size = 0;
+		frame0_size = 0;
 	}
 
 	// Return the offset into RAM for the frame.
@@ -1048,13 +1053,13 @@ PRIVATE unsigned long Get_Resident_Frame_Offset( char *file_buffer, int frame )
  * HISTORY:                                                                *
  *   11/26/1991  SB : Created.                                             *
  *=========================================================================*/
-PRIVATE unsigned long Get_File_Frame_Offset( int file_handle, int frame, int palette_adjust)
+PRIVATE cnc_ulong Get_File_Frame_Offset( int file_handle, int frame, int palette_adjust)
 {
-	unsigned long offset;
+	cnc_ulong offset;
 
 	Seek_File(file_handle, (frame << 2) + WSA_FILE_HEADER_SIZE, SEEK_SET);
 
-	if (Read_File(file_handle, (char *) &offset, sizeof(unsigned long)) != sizeof(unsigned long)) {
+	if (Read_File(file_handle, (char *) &offset, sizeof(cnc_ulong)) != sizeof(cnc_ulong)) {
 		offset = 0L;
 	}
 	offset += palette_adjust;
@@ -1079,7 +1084,7 @@ PRIVATE BOOL Apply_Delta(SysAnimHeaderType *sys_header, int curr_frame, char *de
 {
 	char *data_ptr, *delta_back;
 	int file_handle, palette_adjust;
-	unsigned long frame_data_size, frame_offset;
+	cnc_ulong frame_data_size, frame_offset;
 
 
 	palette_adjust = ((sys_header->flags & WSA_PALETTE_PRESENT) ? 768 : 0);
@@ -1095,9 +1100,9 @@ PRIVATE BOOL Apply_Delta(SysAnimHeaderType *sys_header, int curr_frame, char *de
 		frame_offset = Get_Resident_Frame_Offset(sys_header->file_buffer, curr_frame);
 		frame_data_size = Get_Resident_Frame_Offset(sys_header->file_buffer, curr_frame + 1) -	frame_offset;
 
-	  	data_ptr 	= (char *)Add_Long_To_Pointer(sys_header->file_buffer, frame_offset);
-	  	delta_back 	= (char *)Add_Long_To_Pointer(delta_back,
-	  						 sys_header->largest_frame_size - frame_data_size);
+		data_ptr 	= (char *)Add_Long_To_Pointer(sys_header->file_buffer, frame_offset);
+		delta_back 	= (char *)Add_Long_To_Pointer(delta_back,
+							 sys_header->largest_frame_size - frame_data_size);
 
 		Mem_Copy( data_ptr, delta_back, frame_data_size );
 

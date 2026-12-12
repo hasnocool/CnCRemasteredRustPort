@@ -37,8 +37,8 @@ struct CNC_Scroll_BaseRecord {
 
 extern "C" const CNC_Scroll_BaseRecord *CNC_Scroll_Base_Record_Get(void);
 extern "C" void CNC_Scroll_Base_Record_Reset(void);
-extern "C" void CNC_Scroll_Set_Ticks(long ticks);
-extern "C" long CNC_Scroll_Get_Ticks(void);
+extern "C" void CNC_Scroll_Set_Ticks(int32_t ticks);
+extern "C" int32_t CNC_Scroll_Get_Ticks(void);
 
 // --- the Rust recorder (`CNC_Scroll_BaseRecord`) --------------------------
 
@@ -64,11 +64,11 @@ void cnc_scroll_td_code_pointers(void *scroll);
 void cnc_scroll_td_decode_pointers(void *scroll);
 int cnc_scroll_td_get_auto_scroll(const void *scroll);
 int cnc_scroll_td_get_inertia(const void *scroll);
-int64_t cnc_scroll_td_counter(void);
+int32_t cnc_scroll_td_counter(void);
 const RustBaseRecord *cnc_scroll_td_base_record(void);
 void cnc_scroll_td_base_reset(void);
-void cnc_scroll_td_set_ticks(int64_t value);
-int64_t cnc_scroll_td_get_ticks(void);
+void cnc_scroll_td_set_ticks(int32_t value);
+int32_t cnc_scroll_td_get_ticks(void);
 }
 
 // --- harness state --------------------------------------------------------

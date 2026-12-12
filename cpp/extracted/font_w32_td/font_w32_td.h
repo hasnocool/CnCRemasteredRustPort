@@ -1,3 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // Closure TIBERIANDAWN/WIN32LIB/FONT.CPP needs, narrowed to the reached slice
 // with shipped spellings (FONT.H globals/prototypes, WWSTD.H MAX,
 // GBUFFER.H GraphicViewPortClass accessors). FontWidthBlockPtr/FontXSpacing
@@ -22,10 +27,10 @@ class GraphicViewPortClass {
 		GraphicViewPortClass(void);
 		int Get_Width(void) { return(Width); }
 		int Get_XAdd(void) { return(XAdd); }
-		long Get_Offset(void) { return(Offset); }
+		cnc_long Get_Offset(void) { return(Offset); }
 		int Width;
 		int XAdd;
-		long Offset;
+		cnc_long Offset;
 };
 
 extern char *FontWidthBlockPtr;
@@ -33,7 +38,7 @@ extern "C" int FontXSpacing;
 
 int __cdecl Char_Pixel_Width(char chr);
 unsigned int __cdecl String_Pixel_Width(char const *string);
-VOID __cdecl Get_Next_Text_Print_XY(GraphicViewPortClass &gp, unsigned long offset, INT *x, INT *y);
+VOID __cdecl Get_Next_Text_Print_XY(GraphicViewPortClass &gp, cnc_ulong offset, INT *x, INT *y);
 
 void CNC_FONT_W32_TD_Reset(void);
 void CNC_FONT_W32_TD_SetFontXSpacing(int value);

@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // The behaviour the message box's closure carries -- recorders, not a screen.
 //
 // `TIBERIANDAWN/MSGBOX.CPP` is the dialog's arithmetic: the button geometry
@@ -256,7 +259,7 @@ void Keyboard::Clear(void)
 
 /* The countdown clock: `Time()` yields the remaining ticks and consumes one
 ** per call, so the wait loop runs exactly `Set` times. */
-CountDownTimerClass::CountDownTimerClass(BaseTimerEnum, long set, int)
+CountDownTimerClass::CountDownTimerClass(BaseTimerEnum, long long set, int)
 {
 	DelayTime = set;
 	Accumulated = 0;
@@ -268,21 +271,21 @@ CountDownTimerClass::CountDownTimerClass(BaseTimerEnum, int)
 	Accumulated = 0;
 }
 
-long CountDownTimerClass::Set(long set, BOOL)
+cnc_long CountDownTimerClass::Set(cnc_long set, BOOL)
 {
 	DelayTime = set;
 	Accumulated = 0;
 	return (DelayTime);
 }
 
-long CountDownTimerClass::Start(void)
+cnc_long CountDownTimerClass::Start(void)
 {
 	return (Time());
 }
 
-long CountDownTimerClass::Time(void)
+cnc_long CountDownTimerClass::Time(void)
 {
-	long remaining = DelayTime - Accumulated;
+	cnc_long remaining = DelayTime - Accumulated;
 	Accumulated++;
 	return (remaining);
 }

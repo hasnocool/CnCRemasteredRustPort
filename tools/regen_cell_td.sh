@@ -25,16 +25,20 @@
 # `tools/patch_cell_td_output.py` is the second post-step. It asserts
 # the shipped shape before it restores the dropped base-class prefixes,
 # defines the object-model state, and spells the derived-to-base pointer
-# casts the flattened structs need.
+# casts the flattened structs need. The Flag.Occupy bitfields are
+# lowered by the normalize pass from the manifest `prepare_cell_td.py`
+# scans out of the extracted headers (`--bitfields`,
+# `cpp/extracted/cell_td/bitfields.json`).
 set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$root"
 export PATH="$HOME/.cargo/bin:$PATH"
 
-cpp2rust="${CPP2RUST:-/tmp/opencode/cpp2rust/build/cpp2rust/cpp2rust}"
+cpp2rust="${CPP2RUST:-$root/tools/run_cpp2rust.sh}"
 [[ -x "$cpp2rust" ]] || { echo "cpp2rust not found (set CPP2RUST=...)" >&2; exit 1; }
 
 python3 "$root/tools/prepare_cell_td.py" cpp/extracted/cell_td
+find cpp/extracted/cell_td \( -name '*.cpp' -o -name '*.h' -o -name '*.hpp' \) -print0 | xargs -0 -r python3 "$root/tools/cnc_long.py"
 
 cd cpp/extracted/cell_td
 cat > compile_commands.json <<JSON2
@@ -43,7 +47,7 @@ JSON2
 rm -f cell_td.raw.rs
 "$cpp2rust" --model=unsafe --dir=. -o cell_td.raw.rs
 cd "$root"
-python3 tools/normalize_cpp2rust.py cpp/extracted/cell_td/cell_td.raw.rs /tmp/cnc_cell_td.1.rs
+python3 tools/normalize_cpp2rust.py cpp/extracted/cell_td/cell_td.raw.rs /tmp/cnc_cell_td.1.rs --bitfields cpp/extracted/cell_td/bitfields.json
 python3 tools/patch_cell_td_output.py /tmp/cnc_cell_td.1.rs /tmp/cnc_cell_td.2.rs
 cp /tmp/cnc_cell_td.2.rs rust/cnc_cell_td/src/generated.rs
 cp cpp/extracted/cell_td/cell_td.raw.rs rust/cnc_cell_td/generated/cell_td.raw.rs

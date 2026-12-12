@@ -19,6 +19,7 @@ object model. `VESSEL.H` includes `drive.h`, `radio.h`, `cargo.h`,
 
 Usage: prepare_vessel.py [extracted-dir]
 """
+import json
 import re
 import subprocess
 import sys
@@ -49,7 +50,7 @@ MEMBERS = (
     "void VesselClass::Init(void)",
     "TARGET VesselClass::Greatest_Threat(ThreatType threat) const",
     "void VesselClass::Enter_Idle_Mode(bool )",
-    "RadioMessageType VesselClass::Receive_Message(RadioClass * from, RadioMessageType message, long & param)",
+    "RadioMessageType VesselClass::Receive_Message(RadioClass * from, RadioMessageType message, cnc_long & param)",
     "DirType VesselClass::Desired_Load_Dir(ObjectClass * passenger, CELL & moveto) const",
     "void VesselClass::LST_Open_Door(void)",
     "void VesselClass::LST_Close_Door(void)",
@@ -255,6 +256,60 @@ def assert_closure(root: Path) -> None:
             raise SystemExit("prepare_vessel: the shipped body `%s` is missing" % body)
 
 
+def write_bitfield_manifest(root):
+    """Write bitfields.json from the module headers for normalize.
+
+    The vessel TU's closure declares the whole AbstractClass..VesselClass
+    chain (plus the *TypeClass family the stub carries) with `unsigned`
+    bitfield runs in nearly every class. MSVC x86 packs each contiguous
+    same-type run into ONE unsigned allocation unit; the translator
+    lowers each flag to a full `u32`, inflating every chain struct. The
+    shared `normalize_cpp2rust.py --bitfields` pass lowers each run back
+    to one word with get_/set_ accessors (the cell/target/coord
+    precedent).
+
+    Every ok entry in the module headers becomes a manifest entry
+    (first definition wins on duplicate struct names across
+    vessel.h/vesselstub.h). Word naming: the TU's own VesselClass keeps
+    `Bits`; every other single-run struct gets `Bits_<FirstField>` via
+    the manifest `word_name`, so flattened derived structs carrying
+    several ancestors' words cannot rebind accessor sets to the wrong
+    word through the patch base-field restore's duplicate renaming
+    (the foot AbstractClass lesson). Multi-run structs already get
+    per-run `Bits_<FirstField>` names from the pass.
+
+    The manifest is scanned out of the module's own headers (the same
+    files the harness compiles), so a change to the shipped widths
+    fails here rather than as silently mis-sized chain structs.
+    """
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import scan_bitfields
+    entries = []
+    seen = set()
+    for hdr in sorted(root.glob("*.h")):
+        for e in scan_bitfields.scan(hdr):
+            if e["status"] != "ok" or not e.get("runs") \
+                    or not e.get("struct_name"):
+                continue
+            if e["struct_name"] in seen:
+                continue
+            seen.add(e["struct_name"])
+            ent = dict(e)
+            if ent["struct_name"] != "VesselClass" \
+                    and len(ent.get("runs", [])) == 1:
+                ent["word_name"] = "Bits_" + ent["fields"][0]["name"]
+            entries.append(ent)
+    vessel = [e for e in entries if e["struct_name"] == "VesselClass"]
+    if len(vessel) != 1 \
+            or [(f["name"], f["width"], f["offset"]) for f in vessel[0]["fields"]] \
+            != [("IsToSelfRepair", 1, 0), ("IsSelfRepairing", 1, 1)]:
+        raise SystemExit(
+            "prepare_vessel: VesselClass flag widths moved: %s"
+            % ([(f["name"], f["width"], f["offset"]) for f in vessel[0]["fields"]]
+               if vessel else "missing"))
+    (root / "bitfields.json").write_text(json.dumps(entries, indent=2) + "\n")
+
+
 def main() -> int:
     root = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT
     if not root.is_dir():
@@ -264,6 +319,7 @@ def main() -> int:
     assert_closure(root)
     compile_one(root, "vessel.cpp")
     compile_one(root, "vesselstub.cpp")
+    write_bitfield_manifest(root)
     print("prepare_vessel: prepared %s" % root)
     return 0
 

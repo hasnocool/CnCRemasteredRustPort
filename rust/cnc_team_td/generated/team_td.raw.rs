@@ -6,6 +6,18 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub type KindType = u8;
 pub const KindType_KIND_NONE: KindType = 0;
 pub const KindType_KIND_CELL: KindType = 1;
@@ -281,14 +293,14 @@ pub unsafe fn Is_Target_Object_6(mut t: u16) -> bool {
     return ((t as i32) != ((0_u16) as i32))
         && ((unsafe { Target_Kind_4(t) }) != (KindType_KIND_CELL as i32));
 }
-pub unsafe fn Coord_X_7(mut c: u64) -> i32 {
-    return (((c) & (65535_u64)) as i32);
+pub unsafe fn Coord_X_7(mut c: u32) -> i32 {
+    return (((c) & (65535_u32)) as i32);
 }
-pub unsafe fn Coord_Y_8(mut c: u64) -> i32 {
-    return ((((c) >> (16)) & (65535_u64)) as i32);
+pub unsafe fn Coord_Y_8(mut c: u32) -> i32 {
+    return ((((c) >> (16)) & (65535_u32)) as i32);
 }
-pub unsafe fn XY_Coord_9(mut x: i32, mut y: i32) -> u64 {
-    return (((((x) & (65535)) as u64) | ((((y) & (65535)) as u64) << (16))) as u64);
+pub unsafe fn XY_Coord_9(mut x: i32, mut y: i32) -> u32 {
+    return (((((x) & (65535)) as u32) | ((((y) & (65535)) as u32) << (16))) as u32);
 }
 pub unsafe fn Cell_X_10(mut cell: i16) -> i32 {
     return ((cell as i32) & (127));
@@ -299,29 +311,29 @@ pub unsafe fn Cell_Y_11(mut cell: i16) -> i32 {
 pub unsafe fn XY_Cell_12(mut x: i32, mut y: i32) -> i16 {
     return ((((x) & (127)) | (((y) & (127)) << (7))) as i16);
 }
-pub unsafe fn Cell_Coord_13(mut cell: i16) -> u64 {
+pub unsafe fn Cell_Coord_13(mut cell: i16) -> u32 {
     return (unsafe {
         let _x: i32 = (((unsafe { Cell_X_10(cell) }) * (256)) + ((256) / (2)));
         let _y: i32 = (((unsafe { Cell_Y_11(cell) }) * (256)) + ((256) / (2)));
         XY_Coord_9(_x, _y)
     });
 }
-pub unsafe fn Coord_Cell_14(mut coord: u64) -> i16 {
+pub unsafe fn Coord_Cell_14(mut coord: u32) -> i16 {
     return (unsafe {
         let _x: i32 = (((unsafe { Coord_X_7(coord) }) >> (8)) & (255));
         let _y: i32 = (((unsafe { Coord_Y_8(coord) }) >> (8)) & (255));
         XY_Cell_12(_x, _y)
     });
 }
-pub unsafe fn Distance_15(mut a: u64, mut b: u64) -> i32 {
+pub unsafe fn Distance_15(mut a: u32, mut b: u32) -> i32 {
     let mut dx: i32 = ((unsafe { Coord_X_7(a) }) - (unsafe { Coord_X_7(b) }));
     let mut dy: i32 = ((unsafe { Coord_Y_8(a) }) - (unsafe { Coord_Y_8(b) }));
     return (((unsafe { sqrt_16(((((dx) * (dx)) + ((dy) * (dy))) as f64)) }) / (256_f64)) as i32);
 }
 pub unsafe fn Distance_17(mut a: i16, mut b: i16) -> i32 {
     return (unsafe {
-        let _a: u64 = (unsafe { Cell_Coord_13(a) });
-        let _b: u64 = (unsafe { Cell_Coord_13(b) });
+        let _a: u32 = (unsafe { Cell_Coord_13(a) });
+        let _b: u32 = (unsafe { Cell_Coord_13(b) });
         Distance_15(_a, _b)
     });
 }
@@ -354,10 +366,10 @@ impl NoInitClass {
 pub struct CNCRec {
     pub Kind: i32,
     pub Obj: *mut ::libc::c_void,
-    pub A: i64,
-    pub B: i64,
+    pub A: i32,
+    pub B: i32,
 }
-pub unsafe fn CNC_Record_24(mut kind: i32, mut obj: *mut ::libc::c_void, mut a: i64, mut b: i64) {
+pub unsafe fn CNC_Record_24(mut kind: i32, mut obj: *mut ::libc::c_void, mut a: i32, mut b: i32) {
     if ((*std::cell::LazyCell::force_mut(&mut *&raw mut CNC_RecN_23)) < (512)) {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut CNC_Rec_22))
             [(*std::cell::LazyCell::force_mut(&mut *&raw mut CNC_RecN_23)) as usize]
@@ -378,55 +390,55 @@ pub unsafe fn CNC_Record_24(mut kind: i32, mut obj: *mut ::libc::c_void, mut a: 
 #[derive(
     Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, TriviallyCopyableUnsafe,
 )]
-#[cpp_from(i64, construct_1, value)]
+#[cpp_from(i32, construct_1, value)]
 #[cpp_from(NoInitClass, construct_2, ptr)]
-#[cpp_into(i64, to_i64)]
+#[cpp_into(i32, to_i32)]
 pub struct TCountDownTimerClass {
-    pub Started: i64,
-    pub DelayTime: i64,
+    pub Started: i32,
+    pub DelayTime: i32,
 }
 impl TCountDownTimerClass {
-    pub unsafe fn construct_1(this: *mut Self, mut set: i64) {
-        (&raw mut (*this).Started).write(0_i64);
-        (&raw mut (*this).DelayTime).write(0_i64);
+    pub unsafe fn construct_1(this: *mut Self, mut set: i32) {
+        (&raw mut (*this).Started).write(0_i32);
+        (&raw mut (*this).DelayTime).write(0_i32);
         (unsafe { TCountDownTimerClass::Set(this, set) });
     }
     pub unsafe fn construct_2(this: *mut Self, _a0: *const NoInitClass) {
-        (&raw mut (*this).Started).write(0_i64);
-        (&raw mut (*this).DelayTime).write(0_i64);
+        (&raw mut (*this).Started).write(0);
+        (&raw mut (*this).DelayTime).write(0);
     }
-    pub unsafe fn to_i64(this: *const Self) -> i64 {
+    pub unsafe fn to_i32(this: *const Self) -> i32 {
         return (unsafe { TCountDownTimerClass::Time(this) });
     }
-    pub unsafe fn Set(this: *mut Self, mut set: i64) {
+    pub unsafe fn Set(this: *mut Self, mut set: i32) {
         (*this).Started = (*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_18));
         (*this).DelayTime = set;
     }
     pub unsafe fn Clear(this: *mut Self) {
-        (*this).Started = (-1_i32 as i64);
-        (*this).DelayTime = 0_i64;
+        (*this).Started = -1_i32;
+        (*this).DelayTime = 0;
     }
-    pub unsafe fn Get_Start(this: *const Self) -> i64 {
+    pub unsafe fn Get_Start(this: *const Self) -> i32 {
         return (*this).Started;
     }
-    pub unsafe fn Get_Delay(this: *const Self) -> i64 {
+    pub unsafe fn Get_Delay(this: *const Self) -> i32 {
         return (*this).DelayTime;
     }
     pub unsafe fn Active(this: *const Self) -> bool {
-        return (((*this).Started) != (-1_i32 as i64));
+        return (((*this).Started) != (-1_i32));
     }
     pub unsafe fn Expired(this: *const Self) -> i32 {
-        return (((unsafe { TCountDownTimerClass::Time(this) }) == (0_i64)) as i32);
+        return (((unsafe { TCountDownTimerClass::Time(this) }) == (0)) as i32);
     }
-    pub unsafe fn Time(this: *const Self) -> i64 {
-        let mut remain: i64 = (((*this).DelayTime)
+    pub unsafe fn Time(this: *const Self) -> i32 {
+        let mut remain: i32 = (((*this).DelayTime)
             - ((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_18)) - ((*this).Started)));
-        if ((remain) < (0_i64)) {
-            remain = 0_i64;
+        if ((remain) < (0)) {
+            remain = 0;
         }
         return remain;
     }
-    pub unsafe fn operator_assign_11(this: *mut Self, mut set: i64) -> *mut TCountDownTimerClass {
+    pub unsafe fn operator_assign_11(this: *mut Self, mut set: i32) -> *mut TCountDownTimerClass {
         (unsafe { TCountDownTimerClass::Set(this, set) });
         return &mut (*this);
     }
@@ -434,7 +446,7 @@ impl TCountDownTimerClass {
 impl DefaultConstructibleUnsafe for TCountDownTimerClass {
     unsafe fn default_constructor(this: *mut Self) {
         unsafe {
-            TCountDownTimerClass::construct_1(this, 0_i64);
+            TCountDownTimerClass::construct_1(this, 0);
         }
     }
 }
@@ -443,7 +455,7 @@ impl Default for TCountDownTimerClass {
         unsafe {
             {
                 let mut __v: TCountDownTimerClass = <TCountDownTimerClass>::zero_init();
-                TCountDownTimerClass::construct_1(&raw mut __v, 0_i64);
+                TCountDownTimerClass::construct_1(&raw mut __v, 0);
                 __v
             }
         }
@@ -764,10 +776,10 @@ impl AbstractClass {
             Build_Target_2(_kind, _value)
         });
     }
-    pub unsafe fn Center_Coord(this: *const Self) -> u64 {
-        return 0_u64;
+    pub unsafe fn Center_Coord(this: *const Self) -> u32 {
+        return 0_u32;
     }
-    pub unsafe fn Target_Coord(this: *const Self) -> u64 {
+    pub unsafe fn Target_Coord(this: *const Self) -> u32 {
         return (unsafe { AbstractClass::Center_Coord(this) });
     }
 }
@@ -804,7 +816,7 @@ impl Default for AbstractClass {
 )]
 #[cpp_from(NoInitClass, construct_1, ptr)]
 pub struct ObjectClass {
-    pub Coord: u64,
+    pub Coord: u32,
     pub Strength: i32,
     pub IsInLimbo: u32,
     pub IsLocked: u32,
@@ -814,7 +826,7 @@ pub struct ObjectClass {
 }
 impl ObjectClass {
     pub unsafe fn construct_2(this: *mut Self, mut rtti: RTTIType, mut id: i32) {
-        (&raw mut (*this).Coord).write(0_u64);
+        (&raw mut (*this).Coord).write(0_u32);
         (&raw mut (*this).Strength).write(0);
         (&raw mut (*this).IsInLimbo).write(0_u32);
         (&raw mut (*this).IsLocked).write(0_u32);
@@ -823,7 +835,7 @@ impl ObjectClass {
         (&raw mut (*this).OwnerHouse).write(HousesType_HOUSE_NONE);
     }
     pub unsafe fn construct_1(this: *mut Self, x: *const NoInitClass) {
-        (&raw mut (*this).Coord).write(0_u64);
+        (&raw mut (*this).Coord).write(0_u32);
         (&raw mut (*this).Strength).write(0);
         (&raw mut (*this).IsInLimbo).write(0_u32);
         (&raw mut (*this).IsLocked).write(0_u32);
@@ -831,10 +843,10 @@ impl ObjectClass {
         (&raw mut (*this).Next).write(std::ptr::null_mut());
         (&raw mut (*this).OwnerHouse).write(HousesType_HOUSE_NONE);
     }
-    pub unsafe fn Center_Coord(this: *const Self) -> u64 {
+    pub unsafe fn Center_Coord(this: *const Self) -> u32 {
         return (*this).Coord;
     }
-    pub unsafe fn Target_Coord(this: *const Self) -> u64 {
+    pub unsafe fn Target_Coord(this: *const Self) -> u32 {
         return (*this).Coord;
     }
     pub unsafe fn Owner(this: *const Self) -> HousesType {
@@ -875,10 +887,10 @@ impl MissionClass {
     }
     pub unsafe fn Assign_Mission(this: *mut Self, mut m: MissionType) {
         (*this).Mission = m;
-        (unsafe { CNC_Record_24(1, (this as *mut ::libc::c_void), (m as i64), 0_i64) });
+        (unsafe { CNC_Record_24(1, (this as *mut ::libc::c_void), (m as i32), 0) });
     }
     pub unsafe fn Commence(this: *mut Self) {
-        (unsafe { CNC_Record_24(6, (this as *mut ::libc::c_void), 0_i64, 0_i64) });
+        (unsafe { CNC_Record_24(6, (this as *mut ::libc::c_void), 0, 0) });
     }
 }
 #[repr(C)]
@@ -924,9 +936,9 @@ impl TechnoClass {
     }
     pub unsafe fn Assign_Target(this: *mut Self, mut t: u16) {
         (*this).TarCom = t;
-        (unsafe { CNC_Record_24(2, (this as *mut ::libc::c_void), (t as i64), 0_i64) });
+        (unsafe { CNC_Record_24(2, (this as *mut ::libc::c_void), (t as i32), 0) });
     }
-    pub unsafe fn In_Range(this: *const Self, mut coord: u64, mut which: i32) -> bool {
+    pub unsafe fn In_Range(this: *const Self, mut coord: u32, mut which: i32) -> bool {
         return false;
     }
     pub unsafe fn In_Radio_Contact(this: *const Self) -> bool {
@@ -997,11 +1009,11 @@ impl FootClass {
     }
     pub unsafe fn Assign_Destination(this: *mut Self, mut t: u16) {
         (*this).NavCom = t;
-        (unsafe { CNC_Record_24(3, (this as *mut ::libc::c_void), (t as i64), 0_i64) });
+        (unsafe { CNC_Record_24(3, (this as *mut ::libc::c_void), (t as i32), 0) });
     }
     pub unsafe fn Enter_Idle_Mode(this: *mut Self) {
         (*this).Mission = MissionType_MISSION_GUARD;
-        (unsafe { CNC_Record_24(4, (this as *mut ::libc::c_void), 0_i64, 0_i64) });
+        (unsafe { CNC_Record_24(4, (this as *mut ::libc::c_void), 0, 0) });
     }
     pub unsafe fn Is_Something_Attached(this: *const Self) -> bool {
         return !(((*this).Attached).is_null());
@@ -1057,7 +1069,7 @@ impl InfantryClass {
         return (((*this).Type as i32) != (t as i32));
     }
     pub unsafe fn Do_Action(this: *mut Self, mut action: DoType) {
-        (unsafe { CNC_Record_24(7, (this as *mut ::libc::c_void), (action as i64), 0_i64) });
+        (unsafe { CNC_Record_24(7, (this as *mut ::libc::c_void), (action as i32), 0) });
     }
 }
 #[repr(C)]
@@ -1412,9 +1424,9 @@ impl TeamClass {
         (&raw mut (*this).Target).write(0_u16);
         (&raw mut (*this).Total).write(0_i32);
         (&raw mut (*this).Risk).write(0_i32);
-        TCountDownTimerClass::construct_1(&raw mut (*this).SuspendTimer, 0_i64);
+        TCountDownTimerClass::construct_1(&raw mut (*this).SuspendTimer, 0);
         (&raw mut (*this).CurrentMission).write(0_i32);
-        TCountDownTimerClass::construct_1(&raw mut (*this).TimeOut, 0_i64);
+        TCountDownTimerClass::construct_1(&raw mut (*this).TimeOut, 0);
         (&raw mut (*this).Member).write(std::ptr::null_mut());
         (&raw mut (*this).Quantity).write([0_u8; 5]);
         (&raw mut (*this).SaveLoadPadding).write([0_u8; 32]);
@@ -1443,7 +1455,7 @@ impl TeamClass {
         (*this).Risk = 0;
         (*this).CurrentMission = -1_i32;
         (*this).IsNextMission = (true as u32);
-        (unsafe { TCountDownTimerClass::operator_assign_11(&raw mut (*this).TimeOut, 0_i64) });
+        (unsafe { TCountDownTimerClass::operator_assign_11(&raw mut (*this).TimeOut, 0) });
         (unsafe { TCountDownTimerClass::Clear(&raw mut (*this).SuspendTimer) });
         (*this).Suspended = (false as u32);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut Number_32))[(unsafe {
@@ -1479,9 +1491,9 @@ impl DefaultConstructibleUnsafe for TeamClass {
         (&raw mut (*this).Target).write(0_u16);
         (&raw mut (*this).Total).write(0_i32);
         (&raw mut (*this).Risk).write(0_i32);
-        TCountDownTimerClass::construct_1(&raw mut (*this).SuspendTimer, 0_i64);
+        TCountDownTimerClass::construct_1(&raw mut (*this).SuspendTimer, 0);
         (&raw mut (*this).CurrentMission).write(0_i32);
-        TCountDownTimerClass::construct_1(&raw mut (*this).TimeOut, 0_i64);
+        TCountDownTimerClass::construct_1(&raw mut (*this).TimeOut, 0);
         (&raw mut (*this).Member).write(std::ptr::null_mut());
         (&raw mut (*this).Quantity).write([0_u8; 5]);
         (&raw mut (*this).SaveLoadPadding).write([0_u8; 32]);
@@ -1490,6 +1502,14 @@ impl DefaultConstructibleUnsafe for TeamClass {
         (*this).IsAltered = (true as u32);
     }
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub static mut Number_32: std::cell::LazyCell<[u8; 60]> =
     std::cell::LazyCell::new(|| unsafe { [0_u8; 60] });
 static mut Success_33: std::cell::LazyCell<[u8; 60]> =
@@ -1849,7 +1869,7 @@ impl TeamClass {
                 (unsafe {
                     TCountDownTimerClass::operator_assign_11(
                         &raw mut (*this).TimeOut,
-                        ((((*mission).Argument) * (((15) * (60)) / (10))) as i64),
+                        (((*mission).Argument) * (((15) * (60)) / (10))),
                     )
                 });
                 (*this).Target = (0_u16);
@@ -2309,8 +2329,8 @@ impl TeamClass {
 }
 impl TeamClass {
     unsafe fn Calc_Center(this: *const Self, center: *mut i16, obj_center: *mut i16) {
-        let mut x: i64 = 0_i64;
-        let mut y: i64 = 0_i64;
+        let mut x: i32 = 0;
+        let mut y: i32 = 0;
         let mut dist: i32 = 2147483647;
         let mut quantity: i32 = 0;
         let mut unit: *mut FootClass = std::ptr::null_mut();
@@ -2328,15 +2348,15 @@ impl TeamClass {
                     dist = (unsafe { ObjectClass::Distance_5(&raw const (*unit), (*this).Target) });
                     (*obj_center) = c;
                 }
-                x += ((unsafe { Cell_X_10(c) }) as i64);
-                y += ((unsafe { Cell_Y_11(c) }) as i64);
+                x += (unsafe { Cell_X_10(c) });
+                y += (unsafe { Cell_Y_11(c) });
                 quantity.postfix_inc();
             }
             unit = (*unit).Member;
         }
         if (quantity != 0) {
-            x /= (quantity as i64);
-            y /= (quantity as i64);
+            x /= quantity;
+            y /= quantity;
             let mut cell: i16 = (unsafe { XY_Cell_12((x as i32), (y as i32)) });
             (*center) = cell;
         }
@@ -2724,7 +2744,7 @@ impl TeamClass {
                         (unsafe {
                             TCountDownTimerClass::operator_assign_11(
                                 &raw mut (*team).SuspendTimer,
-                                ((((15) * (60)) * (2)) as i64),
+                                (((15) * (60)) * (2)),
                             )
                         });
                         (*team).Suspended = (true as u32);

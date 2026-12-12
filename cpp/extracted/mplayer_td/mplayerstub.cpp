@@ -1,3 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // The closure MPLAYER.CPP reaches: recorders over scripted inputs.
 // Translated with the unit (see mplayerstub.h).
 #include "mplayerstub.h"
@@ -38,8 +43,8 @@ static void stub_copy(char * dst, char const * src, unsigned size)
 }
 
 static HouseClass StubHouses[HOUSE_COUNT];
-static unsigned long StubRandomState = 12345;
-static unsigned long StubSimRandomState = 12345;
+static cnc_ulong StubRandomState = 12345;
+static cnc_ulong StubSimRandomState = 12345;
 
 void Stub_Reset(void)
 {
@@ -528,8 +533,8 @@ DynamicVectorClass<int> MPlayerFilenum;
 char ScenarioName[512];
 static char StubShapeBufferData[32768];
 char * _ShapeBuffer = StubShapeBufferData;
-long _ShapeBufferSize = 32768;
-struct StubMemFile { char Name[64]; unsigned char Data[32768]; long Len; bool Used; };
+cnc_long _ShapeBufferSize = 32768;
+struct StubMemFile { char Name[64]; unsigned char Data[32768]; cnc_long Len; bool Used; };
 static StubMemFile * StubMemFiles = new StubMemFile[16];
 static StubMemFile * StubFindFile(char const * name, bool create)
 {
@@ -548,7 +553,7 @@ static StubMemFile * StubFindFile(char const * name, bool create)
 	}
 	return 0;
 }
-void CNC_File_Put(const char * name, const unsigned char * data, long len)
+void CNC_File_Put(const char * name, const unsigned char * data, cnc_long len)
 {
 	StubMemFile * f = StubFindFile(name, true);
 	if (!f) return;
@@ -556,11 +561,11 @@ void CNC_File_Put(const char * name, const unsigned char * data, long len)
 	memcpy(f->Data, data, (size_t)len);
 	f->Len = len;
 }
-long CNC_File_Get(const char * name, unsigned char * buf, long cap)
+cnc_long CNC_File_Get(const char * name, unsigned char * buf, cnc_long cap)
 {
 	StubMemFile * f = StubFindFile(name, false);
 	if (!f) return -1;
-	long n = f->Len < cap ? f->Len : cap;
+	cnc_long n = f->Len < cap ? f->Len : cap;
 	memcpy(buf, f->Data, (size_t)n);
 	return f->Len;
 }
@@ -580,9 +585,9 @@ int CCFileClass::Read(void * buffer, int size)
 	StubMemFile * f = StubFindFile(Name, false);
 	StubRecord.FileReadCalls++;
 	if (!f || !buffer || size <= 0) return 0;
-	long avail = f->Len - Pos;
+	cnc_long avail = f->Len - Pos;
 	if (avail < 0) avail = 0;
-	long n = size < avail ? size : avail;
+	cnc_long n = size < avail ? size : avail;
 	memcpy(buffer, f->Data + Pos, (size_t)n);
 	Pos += n;
 	return (int)n;
@@ -657,7 +662,7 @@ void Set_Scenario_Name(char * name, int scenario, ScenarioPlayerType player, Sce
 		snprintf(name, 512, "SCEN%03d", scenario);
 	}
 }
-extern "C" void CNC_MPlayer_Random_Set(unsigned long value)
+extern "C" void CNC_MPlayer_Random_Set(cnc_ulong value)
 {
 	StubRandomState = value;
 	StubSimRandomState = value;
@@ -667,12 +672,12 @@ int IRandom(int low, int high)
 	StubRecord.IRandomCalls++;
 	StubRandomState = StubRandomState * 1103515245UL + 12345UL;
 	if (high < low) return low;
-	return low + (int)(((StubRandomState >> 16) & 0x7FFF) % (unsigned long)(high - low + 1));
+	return low + (int)(((StubRandomState >> 16) & 0x7FFF) % (cnc_ulong)(high - low + 1));
 }
 int Sim_IRandom(int low, int high)
 {
 	StubRecord.SimIRandomCalls++;
 	StubSimRandomState = StubSimRandomState * 1103515245UL + 12345UL;
 	if (high < low) return low;
-	return low + (int)(((StubSimRandomState >> 16) & 0x7FFF) % (unsigned long)(high - low + 1));
+	return low + (int)(((StubSimRandomState >> 16) & 0x7FFF) % (cnc_ulong)(high - low + 1));
 }

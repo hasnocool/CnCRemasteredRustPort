@@ -33,10 +33,11 @@ root="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$root"
 export PATH="$HOME/.cargo/bin:$PATH"
 
-cpp2rust="${CPP2RUST:-/tmp/opencode/cpp2rust/build/cpp2rust/cpp2rust}"
+cpp2rust="${CPP2RUST:-$root/tools/run_cpp2rust.sh}"
 [[ -x "$cpp2rust" ]] || { echo "cpp2rust not found (set CPP2RUST=...)" >&2; exit 1; }
 
 python3 "$root/tools/prepare_door.py" cpp/extracted/door
+find "$root/cpp/extracted/door" \( -name '*.cpp' -o -name '*.h' -o -name '*.hpp' \) -print0 | xargs -0 -r python3 "$root/tools/cnc_long.py"
 
 cd cpp/extracted/door
 cat > compile_commands.json <<JSON2
@@ -46,7 +47,7 @@ JSON2
 rm -f door.raw.rs
 "$cpp2rust" --model=unsafe --dir=. -o door.raw.rs
 cd "$root"
-python3 tools/normalize_cpp2rust.py cpp/extracted/door/door.raw.rs /tmp/cnc_door.1.rs
+python3 tools/normalize_cpp2rust.py cpp/extracted/door/door.raw.rs /tmp/cnc_door.1.rs --hierarchy cpp/extracted/door/hierarchy.json
 python3 tools/patch_door_output.py /tmp/cnc_door.1.rs /tmp/cnc_door.2.rs
 cp /tmp/cnc_door.2.rs rust/cnc_door/src/generated.rs
 cp cpp/extracted/door/door.raw.rs rust/cnc_door/generated/door.raw.rs

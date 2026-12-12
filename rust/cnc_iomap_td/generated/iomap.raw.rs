@@ -6,6 +6,14 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub type TheaterType = libc::c_char;
 pub const TheaterType_THEATER_NONE: TheaterType = -1;
 pub const TheaterType_THEATER_DESERT: TheaterType = 0;
@@ -61,11 +69,11 @@ impl Default for AnimClass {
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
 pub struct TriggerClass {
-    pub TargetValue: i64,
+    pub TargetValue: i32,
 }
 impl DefaultConstructibleUnsafe for TriggerClass {
     unsafe fn default_constructor(this: *mut Self) {
-        (&raw mut (*this).TargetValue).write(0_i64);
+        (&raw mut (*this).TargetValue).write(0);
     }
 }
 impl Default for TriggerClass {
@@ -83,13 +91,13 @@ impl Default for TriggerClass {
 #[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
 pub struct ObjectClass {
     pub IsActive: bool,
-    pub TargetValue: i64,
+    pub TargetValue: i32,
     pub Id: i32,
 }
 impl DefaultConstructibleUnsafe for ObjectClass {
     unsafe fn default_constructor(this: *mut Self) {
         (&raw mut (*this).IsActive).write(false);
-        (&raw mut (*this).TargetValue).write(0_i64);
+        (&raw mut (*this).TargetValue).write(0);
         (&raw mut (*this).Id).write(0);
     }
 }
@@ -108,16 +116,16 @@ impl Default for ObjectClass {
 #[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
 pub struct FileClass {
     pub Buffer: [u8; 65536],
-    pub Length: i64,
-    pub Pos: i64,
+    pub Length: i32,
+    pub Pos: i32,
 }
 impl Default for FileClass {
     fn default() -> Self {
         unsafe {
             FileClass {
                 Buffer: [0_u8; 65536],
-                Length: 0_i64,
-                Pos: 0_i64,
+                Length: 0_i32,
+                Pos: 0_i32,
             }
         }
     }
@@ -656,7 +664,7 @@ impl CellClass {
                 if (((unsafe {
                     let _buffer: *mut ::libc::c_void =
                         ((&mut trig as *mut *mut TriggerClass) as *mut ::libc::c_void);
-                    let _size: i64 = (::std::mem::size_of::<*mut TriggerClass>() as i64);
+                    let _size: i32 = (::std::mem::size_of::<*mut TriggerClass>() as i32);
                     FileClass::Read(&raw mut (*file), _buffer, _size)
                 }) as usize)
                     != (::std::mem::size_of::<*mut TriggerClass>()))
@@ -689,7 +697,7 @@ impl CellClass {
                 if (((unsafe {
                     let _buffer: *const ::libc::c_void =
                         ((&mut trig as *mut *mut TriggerClass) as *const ::libc::c_void);
-                    let _size: i64 = (::std::mem::size_of::<*mut TriggerClass>() as i64);
+                    let _size: i32 = (::std::mem::size_of::<*mut TriggerClass>() as i32);
                     FileClass::Write(&raw mut (*file), _buffer, _size)
                 }) as usize)
                     != (::std::mem::size_of::<*mut TriggerClass>()))
@@ -749,7 +757,7 @@ impl CellClass {
     pub unsafe fn Decode_Pointers(this: *mut Self) {
         let mut bad: [libc::c_char; 128] = [(0 as libc::c_char); 128];
         if !((*this).OccupierPtr).is_null() {
-            (*this).OccupierPtr = (unsafe { As_Object_6(((*this).OccupierPtr as i64), false) });
+            (*this).OccupierPtr = (unsafe { As_Object_6(((*this).OccupierPtr as i32), false) });
             ();
             let mut optr: *mut ObjectClass =
                 (unsafe { CellClass::Cell_Occupier((this).cast_const()) });
@@ -776,17 +784,17 @@ impl CellClass {
         }
         if !((*this).Overlapper[(0) as usize]).is_null() {
             (*this).Overlapper[(0) as usize] =
-                (unsafe { As_Object_6(((*this).Overlapper[(0) as usize] as i64), false) });
+                (unsafe { As_Object_6(((*this).Overlapper[(0) as usize] as i32), false) });
             ();
         }
         if !((*this).Overlapper[(1) as usize]).is_null() {
             (*this).Overlapper[(1) as usize] =
-                (unsafe { As_Object_6(((*this).Overlapper[(1) as usize] as i64), false) });
+                (unsafe { As_Object_6(((*this).Overlapper[(1) as usize] as i32), false) });
             ();
         }
         if !((*this).Overlapper[(2) as usize]).is_null() {
             (*this).Overlapper[(2) as usize] =
-                (unsafe { As_Object_6(((*this).Overlapper[(2) as usize] as i64), false) });
+                (unsafe { As_Object_6(((*this).Overlapper[(2) as usize] as i32), false) });
             ();
         }
         {
@@ -830,7 +838,7 @@ impl CellClass {
                 As_Trigger_9(
                     ((*(*std::cell::LazyCell::force_mut(&mut *&raw mut CellTriggers_1))
                         .offset((unsafe { CellClass::Cell_Number((this).cast_const()) }) as isize))
-                        as i64),
+                        as i32),
                     false,
                 )
             });
@@ -849,7 +857,7 @@ impl MouseClass {
         if (((unsafe {
             let _buffer: *mut ::libc::c_void =
                 ((&mut (*this).Theater as *mut TheaterType) as *mut ::libc::c_void);
-            let _size: i64 = (::std::mem::size_of::<TheaterType>() as i64);
+            let _size: i32 = (::std::mem::size_of::<TheaterType>() as i32);
             FileClass::Read(&raw mut (*file), _buffer, _size)
         }) as usize)
             != (::std::mem::size_of::<TheaterType>()))
@@ -891,7 +899,7 @@ impl MouseClass {
         (unsafe { MapClass::Init_Cells(this) });
         if (((unsafe {
             let _buffer: *mut ::libc::c_void = ((&mut count as *mut u32) as *mut ::libc::c_void);
-            let _size: i64 = (::std::mem::size_of::<u32>() as i64);
+            let _size: i32 = (::std::mem::size_of::<u32>() as i32);
             FileClass::Read(&raw mut (*file), _buffer, _size)
         }) as usize)
             != (::std::mem::size_of::<u32>()))
@@ -904,7 +912,7 @@ impl MouseClass {
                 if (((unsafe {
                     let _buffer: *mut ::libc::c_void =
                         ((&mut cell as *mut i16) as *mut ::libc::c_void);
-                    let _size: i64 = (::std::mem::size_of::<i16>() as i64);
+                    let _size: i32 = (::std::mem::size_of::<i16>() as i32);
                     FileClass::Read(&raw mut (*file), _buffer, _size)
                 }) as usize)
                     != (::std::mem::size_of::<i16>()))
@@ -930,11 +938,11 @@ impl MouseClass {
 impl MouseClass {
     pub unsafe fn Save(this: *mut Self, file: *mut FileClass) -> bool {
         let mut count: u32 = 0_u32;
-        let mut pos: i64 = 0_i64;
+        let mut pos: i32 = 0_i32;
         if (((unsafe {
             let _buffer: *const ::libc::c_void =
                 ((&mut (*this).Theater as *mut TheaterType) as *const ::libc::c_void);
-            let _size: i64 = (::std::mem::size_of::<TheaterType>() as i64);
+            let _size: i32 = (::std::mem::size_of::<TheaterType>() as i32);
             FileClass::Write(&raw mut (*file), _buffer, _size)
         }) as usize)
             != (::std::mem::size_of::<TheaterType>()))
@@ -950,11 +958,11 @@ impl MouseClass {
         }) {
             return (false);
         }
-        pos = (unsafe { FileClass::Seek(&raw mut (*file), 0_i64, ::libc::SEEK_CUR) });
+        pos = (unsafe { FileClass::Seek(&raw mut (*file), 0, ::libc::SEEK_CUR) });
         if (((unsafe {
             let _buffer: *const ::libc::c_void =
                 ((&mut count as *mut u32) as *const ::libc::c_void);
-            let _size: i64 = (::std::mem::size_of::<u32>() as i64);
+            let _size: i32 = (::std::mem::size_of::<u32>() as i32);
             FileClass::Write(&raw mut (*file), _buffer, _size)
         }) as usize)
             != (::std::mem::size_of::<u32>()))
@@ -976,7 +984,7 @@ impl MouseClass {
                         if (((unsafe {
                             let _buffer: *const ::libc::c_void =
                                 ((&mut cell as *mut i16) as *const ::libc::c_void);
-                            let _size: i64 = (::std::mem::size_of::<i16>() as i64);
+                            let _size: i32 = (::std::mem::size_of::<i16>() as i32);
                             FileClass::Write(&raw mut (*file), _buffer, _size)
                         }) as usize)
                             != (::std::mem::size_of::<i16>()))
@@ -1003,14 +1011,14 @@ impl MouseClass {
         if (((unsafe {
             let _buffer: *const ::libc::c_void =
                 ((&mut count as *mut u32) as *const ::libc::c_void);
-            let _size: i64 = (::std::mem::size_of::<u32>() as i64);
+            let _size: i32 = (::std::mem::size_of::<u32>() as i32);
             FileClass::Write(&raw mut (*file), _buffer, _size)
         }) as usize)
             != (::std::mem::size_of::<u32>()))
         {
             return (false);
         }
-        (unsafe { FileClass::Seek(&raw mut (*file), 0_i64, ::libc::SEEK_END) });
+        (unsafe { FileClass::Seek(&raw mut (*file), 0, ::libc::SEEK_END) });
         return (true);
     }
 }
@@ -1155,7 +1163,7 @@ impl DisplayClass {
     pub unsafe fn Decode_Pointers(this: *mut Self) {
         if !((*this).PendingObjectPtr).is_null() {
             (*this).PendingObjectPtr =
-                (unsafe { As_Object_6(((*this).PendingObjectPtr as i64), false) });
+                (unsafe { As_Object_6(((*this).PendingObjectPtr as i32), false) });
             ();
         }
         if !((*this).CursorSize).is_null() {

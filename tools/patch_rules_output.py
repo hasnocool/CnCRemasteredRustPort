@@ -49,9 +49,9 @@ DIFFICULTY_FIELDS = (
     ("BuildSpeedBias", "fixed"),
     ("RepairDelay", "fixed"),
     ("BuildDelay", "fixed"),
-    ("IsBuildSlowdown", "u32"),
-    ("IsWallDestroyer", "u32"),
-    ("IsContentScan", "u32"),
+    # `RULES.H:54-56`'s three `unsigned ...:1` flags share one packed word
+    # (see the --bitfields manifest in prepare_rules.py).
+    ("Bits", "u32"),
 )
 
 # `RULES.H:60-895`, in declaration order, with the shipped width.
@@ -338,6 +338,22 @@ def assert_shape(text: str) -> None:
 
     assert_struct(text, "DifficultyClass", DIFFICULTY_FIELDS)
     assert_struct(text, "RulesClass", RULES_FIELDS)
+
+    # --- packed RULES.H bitfield word guards -------------------------------
+    # The normalize --bitfields pass (manifest from prepare_rules.py)
+    # lowered RULES.H:54-56's three `unsigned Is...:1` members
+    # (IsBuildSlowdown, IsWallDestroyer, IsContentScan) into one
+    # `pub Bits: u32` word with get_/set_ accessors on DifficultyClass.
+    # Assert the accessors so a manifest or pass regression fails here.
+    for acc in ("get_IsBuildSlowdown", "set_IsBuildSlowdown",
+                "get_IsWallDestroyer", "set_IsWallDestroyer",
+                "get_IsContentScan", "set_IsContentScan"):
+        if not re.search(r"pub fn %s\(&(?:mut )?self[,)]" % acc, text):
+            raise SystemExit(
+                "patch_rules_output: the bitfield accessor %s is missing" % acc)
+    if re.search(r"\.(?:IsBuildSlowdown|IsWallDestroyer|IsContentScan)\b", text):
+        raise SystemExit(
+            "patch_rules_output: an unpacked RULES.H bitfield access survived")
 
     if text.count("#[derive(Default)]\npub struct RulesClass {") != 1:
         raise SystemExit(

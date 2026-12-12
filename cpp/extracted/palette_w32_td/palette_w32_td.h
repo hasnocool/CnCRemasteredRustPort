@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // Closure TIBERIANDAWN/WIN32LIB/PALETTE.CPP needs, narrowed to the reached slice
 // with shipped spellings (PALETTE.H, TIMER.H TickCount, WWSTD.H ABS/MIN/MAX,
 // PALETTE.H constants). CurrentPalette and Set_Palette_Range are recorders
@@ -35,7 +38,7 @@ extern "C" void __cdecl Set_Palette_Range(void *palette);
 class TimerClass {
 	public:
 		TimerClass(void);
-		long Time(void);
+		cnc_long Time(void);
 };
 extern TimerClass TickCount;
 
@@ -49,8 +52,8 @@ unsigned char CNC_PALETTE_W32_TD_CurrentByte(int index);
 void CNC_PALETTE_W32_TD_SetCurrentByte(int index, unsigned char value);
 unsigned char CNC_PALETTE_W32_TD_RecByte(int index);
 int CNC_PALETTE_W32_TD_RecCount(void);
-void CNC_PALETTE_W32_TD_SetTick(long value);
-long CNC_PALETTE_W32_TD_Tick(void);
-long CNC_PALETTE_W32_TD_TimeCalls(void);
+void CNC_PALETTE_W32_TD_SetTick(cnc_long value);
+cnc_long CNC_PALETTE_W32_TD_Tick(void);
+cnc_long CNC_PALETTE_W32_TD_TimeCalls(void);
 
 #endif

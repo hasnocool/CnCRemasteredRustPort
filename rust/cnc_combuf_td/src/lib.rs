@@ -194,7 +194,7 @@ impl CommBuffer {
     pub fn max_send(&self) -> i32 {
         unsafe { CommBufferClass::Max_Send(self.raw) }
     }
-    pub fn send_total(&self) -> u64 {
+    pub fn send_total(&self) -> u32 {
         unsafe { CommBufferClass::Send_Total(self.raw) }
     }
     pub fn num_receive(&self) -> i32 {
@@ -203,17 +203,17 @@ impl CommBuffer {
     pub fn max_receive(&self) -> i32 {
         unsafe { CommBufferClass::Max_Receive(self.raw) }
     }
-    pub fn receive_total(&self) -> u64 {
+    pub fn receive_total(&self) -> u32 {
         unsafe { CommBufferClass::Receive_Total(self.raw) }
     }
 
-    pub fn add_delay(&mut self, delay: u64) {
+    pub fn add_delay(&mut self, delay: u32) {
         unsafe { CommBufferClass::Add_Delay(self.raw, delay) };
     }
-    pub fn avg_response_time(&self) -> u64 {
+    pub fn avg_response_time(&self) -> u32 {
         unsafe { CommBufferClass::Avg_Response_Time(self.raw) }
     }
-    pub fn max_response_time(&self) -> u64 {
+    pub fn max_response_time(&self) -> u32 {
         unsafe { CommBufferClass::Max_Response_Time(self.raw) }
     }
     pub fn reset_response_time(&mut self) {
@@ -349,14 +349,14 @@ pub unsafe extern "C" fn cnc_combuf_td_get_receive(ptr: *mut c_void, index: i32)
 }
 
 #[no_mangle]
-pub extern "C" fn cnc_combuf_td_add_delay(ptr: *mut c_void, delay: u64) {
+pub extern "C" fn cnc_combuf_td_add_delay(ptr: *mut c_void, delay: u32) {
     if !ptr.is_null() {
         unsafe { CommBufferClass::Add_Delay(ptr as *mut CommBufferClass, delay) };
     }
 }
 
 #[no_mangle]
-pub extern "C" fn cnc_combuf_td_avg_response_time(ptr: *mut c_void) -> u64 {
+pub extern "C" fn cnc_combuf_td_avg_response_time(ptr: *mut c_void) -> u32 {
     if ptr.is_null() {
         return 0;
     }
@@ -364,7 +364,7 @@ pub extern "C" fn cnc_combuf_td_avg_response_time(ptr: *mut c_void) -> u64 {
 }
 
 #[no_mangle]
-pub extern "C" fn cnc_combuf_td_max_response_time(ptr: *mut c_void) -> u64 {
+pub extern "C" fn cnc_combuf_td_max_response_time(ptr: *mut c_void) -> u32 {
     if ptr.is_null() {
         return 0;
     }

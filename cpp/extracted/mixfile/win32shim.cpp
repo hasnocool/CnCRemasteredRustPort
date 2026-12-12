@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // POSIX implementations for cpp/win32shim/io.h and direct.h.
 //
 // These let the shimmed headers be used for real (and differentially tested)
@@ -46,9 +49,9 @@ int _write(int handle, const void *buffer, unsigned int count) {
 
 int _close(int handle) { return close(handle); }
 
-long _lseek(int handle, long offset, int origin) { return (long)lseek(handle, (off_t)offset, origin); }
+cnc_long _lseek(int handle, cnc_long offset, int origin) { return (cnc_long)lseek(handle, (off_t)offset, origin); }
 
-long _tell(int handle) { return (long)lseek(handle, 0, SEEK_CUR); }
+cnc_long _tell(int handle) { return (cnc_long)lseek(handle, 0, SEEK_CUR); }
 
 int _eof(int handle) {
 	struct stat st;
@@ -56,13 +59,13 @@ int _eof(int handle) {
 	return (off_t)lseek(handle, 0, SEEK_CUR) >= st.st_size ? 1 : 0;
 }
 
-long _filelength(int handle) {
+cnc_long _filelength(int handle) {
 	struct stat st;
 	if (fstat(handle, &st) != 0) return -1;
-	return (long)st.st_size;
+	return (cnc_long)st.st_size;
 }
 
-int _chsize(int handle, long size) { return ftruncate(handle, (off_t)size) == 0 ? 0 : -1; }
+int _chsize(int handle, cnc_long size) { return ftruncate(handle, (off_t)size) == 0 ? 0 : -1; }
 
 int _commit(int handle) { return fsync(handle) == 0 ? 0 : -1; }
 

@@ -6,6 +6,10 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 #[repr(C)]
 #[derive(
     Copy,
@@ -66,7 +70,7 @@ pub struct anon_1 {
     TriviallyCopyableUnsafe,
 )]
 pub union COORD_COMPOSITE {
-    pub Coord: u64,
+    pub Coord: u32,
     pub Sub: anon_1,
 }
 impl Default for COORD_COMPOSITE {
@@ -123,18 +127,18 @@ pub const anon_3_DIR_MAX: anon_3 = 255;
 #[derive(
     Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, TriviallyCopyableUnsafe,
 )]
-#[cpp_into(u64, to_u64)]
+#[cpp_into(u32, to_u32)]
 pub struct TargetClass {
-    Value: u64,
+    Value: u32,
 }
 impl TargetClass {
-    pub unsafe fn to_u64(this: *const Self) -> u64 {
+    pub unsafe fn to_u32(this: *const Self) -> u32 {
         return (*this).Value;
     }
 }
 impl DefaultConstructibleUnsafe for TargetClass {
     unsafe fn default_constructor(this: *mut Self) {
-        (&raw mut (*this).Value).write(0_u64);
+        (&raw mut (*this).Value).write(0_u32);
     }
 }
 impl Default for TargetClass {
@@ -150,22 +154,22 @@ impl Default for TargetClass {
 }
 pub type anon_4 = u32;
 pub const anon_4_FACING_COUNT: anon_4 = 8;
-pub unsafe fn Coord_X_5(mut coord: u64) -> u16 {
+pub unsafe fn Coord_X_5(mut coord: u32) -> u16 {
     return ((coord).Sub.X.Raw);
 }
-pub unsafe fn Coord_Y_6(mut coord: u64) -> u16 {
+pub unsafe fn Coord_Y_6(mut coord: u32) -> u16 {
     return ((coord).Sub.Y.Raw);
 }
-pub unsafe fn Coord_XCell_7(mut coord: u64) -> i16 {
+pub unsafe fn Coord_XCell_7(mut coord: u32) -> i16 {
     return (((coord).Sub.X.Sub.Cell) as i16);
 }
-pub unsafe fn Coord_YCell_8(mut coord: u64) -> i16 {
+pub unsafe fn Coord_YCell_8(mut coord: u32) -> i16 {
     return (((coord).Sub.Y.Sub.Cell) as i16);
 }
-pub unsafe fn Coord_XLepton_9(mut coord: u64) -> u16 {
+pub unsafe fn Coord_XLepton_9(mut coord: u32) -> u16 {
     return (((coord).Sub.X.Sub.Lepton) as u16);
 }
-pub unsafe fn Coord_YLepton_10(mut coord: u64) -> u16 {
+pub unsafe fn Coord_YLepton_10(mut coord: u32) -> u16 {
     return (((coord).Sub.Y.Sub.Lepton) as u16);
 }
 pub unsafe fn Cell_To_Lepton_11(mut cell_distance: i32) -> u16 {
@@ -174,9 +178,9 @@ pub unsafe fn Cell_To_Lepton_11(mut cell_distance: i32) -> u16 {
 pub unsafe fn Lepton_To_Cell_12(mut lepton_distance: u16) -> i16 {
     return (((lepton_distance as i32) >> (8)) as i16);
 }
-pub unsafe fn XY_Coord_13(mut x: u16, mut y: u16) -> u64 {
+pub unsafe fn XY_Coord_13(mut x: u16, mut y: u16) -> u32 {
     let mut c: COORD_COMPOSITE = <COORD_COMPOSITE>::default();
-    c.Coord = 0_u64;
+    c.Coord = 0_u32;
     c.Sub.X.Raw = x;
     c.Sub.Y.Raw = y;
     return (c.Coord);
@@ -188,10 +192,10 @@ pub unsafe fn XY_Cell_14(mut x: i32, mut y: i32) -> i16 {
     c.Sub.Y = (y as u32);
     return (c.Cell);
 }
-pub unsafe fn As_Coord_15(mut target: TargetClass) -> u64 {
-    return (unsafe { TargetClass::to_u64(&raw const target) });
+pub unsafe fn As_Coord_15(mut target: TargetClass) -> u32 {
+    return (unsafe { TargetClass::to_u32(&raw const target) });
 }
-pub unsafe fn Direction_16(mut coord1: u64, mut coord2: u64) -> u8 {
+pub unsafe fn Direction_16(mut coord1: u32, mut coord2: u32) -> u8 {
     let mut x: i32 = ((((unsafe { Coord_X_5(coord2) }) as i16) as i32)
         - (((unsafe { Coord_X_5(coord1) }) as i16) as i32));
     let mut y: i32 = ((((unsafe { Coord_Y_6(coord2) }) as i16) as i32)
@@ -368,10 +372,10 @@ pub static mut Pixel2Lepton_20: std::cell::LazyCell<[u8; 24]> =
 pub unsafe fn Random_Pick_21(mut low: i32, mut high: i32) -> i32 {
     return low;
 }
-pub unsafe fn Coord_Snap_22(mut coord: u64) -> u64 {
+pub unsafe fn Coord_Snap_22(mut coord: u32) -> u32 {
     return coord;
 }
-pub unsafe fn Coord_Cell_23(mut coord: u64) -> i16 {
+pub unsafe fn Coord_Cell_23(mut coord: u32) -> i16 {
     let mut cell: CELL_COMPOSITE = <CELL_COMPOSITE>::default();
     cell.Cell = 0_i16;
     cell.Sub.X = ((coord).Sub.X.Sub.Cell as u32);
@@ -380,12 +384,12 @@ pub unsafe fn Coord_Cell_23(mut coord: u64) -> i16 {
 }
 pub unsafe fn Distance_24(mut target1: TargetClass, mut target2: TargetClass) -> i32 {
     return (unsafe {
-        let _coord1: u64 = (unsafe { As_Coord_15(target1) });
-        let _coord2: u64 = (unsafe { As_Coord_15(target2) });
+        let _coord1: u32 = (unsafe { As_Coord_15(target1) });
+        let _coord2: u32 = (unsafe { As_Coord_15(target2) });
         Distance_25(_coord1, _coord2)
     });
 }
-pub unsafe fn Distance_25(mut coord1: u64, mut coord2: u64) -> i32 {
+pub unsafe fn Distance_25(mut coord1: u32, mut coord2: u32) -> i32 {
     let mut diff1: i32 = 0_i32;
     let mut diff2: i32 = 0_i32;
     diff1 = (((unsafe { Coord_Y_6(coord1) }) as i32) - ((unsafe { Coord_Y_6(coord2) }) as i32));
@@ -401,7 +405,7 @@ pub unsafe fn Distance_25(mut coord1: u64, mut coord2: u64) -> i32 {
     }
     return (((diff2 as u32).wrapping_add(((diff1 as u32).wrapping_div(2_u32)))) as i32);
 }
-pub unsafe fn Coord_Spillage_List_26(mut coord: u64, mut maxsize: i32) -> *const i16 {
+pub unsafe fn Coord_Spillage_List_26(mut coord: u32, mut maxsize: i32) -> *const i16 {
     let mut index: i32 = 0;
     let mut x: i32 = 0_i32;
     let mut y: i32 = 0_i32;
@@ -561,7 +565,7 @@ static mut _gigundo_30: std::cell::LazyCell<[i16; 26]> = std::cell::LazyCell::ne
     ]
 });
 pub unsafe fn Coord_Spillage_List_31(
-    mut coord: u64,
+    mut coord: u32,
     rect: *const TRect_unsigned_short_,
     mut nocenter: bool,
 ) -> *const i16 {
@@ -637,16 +641,16 @@ static mut _list_32: std::cell::LazyCell<[i16; 1]> =
     std::cell::LazyCell::new(|| unsafe { [32767_i16] });
 static mut _spillagelist_33: std::cell::LazyCell<[i16; 128]> =
     std::cell::LazyCell::new(|| unsafe { [0_i16; 128] });
-pub unsafe fn Coord_Move_34(mut start: u64, mut dir: u8, mut distance: u16) -> u64 {
+pub unsafe fn Coord_Move_34(mut start: u32, mut dir: u8, mut distance: u16) -> u32 {
     (unsafe {
-        let _x: *mut i16 = &mut (*((&mut start as *mut u64) as *mut i16));
-        let _y: *mut i16 = &mut (*(((&mut start as *mut u64) as *mut i16).offset((1) as isize)));
+        let _x: *mut i16 = &mut (*((&mut start as *mut u32) as *mut i16));
+        let _y: *mut i16 = &mut (*(((&mut start as *mut u32) as *mut i16).offset((1) as isize)));
         Move_Point_35(_x, _y, dir, distance)
     });
     return (start);
 }
-pub unsafe fn Coord_Scatter_36(mut coord: u64, mut distance: u32, mut lock: bool) -> u64 {
-    let mut newcoord: u64 = 0_u64;
+pub unsafe fn Coord_Scatter_36(mut coord: u32, mut distance: u32, mut lock: bool) -> u32 {
+    let mut newcoord: u32 = 0_u32;
     newcoord = (unsafe {
         Coord_Move_34(
             coord,
@@ -654,7 +658,7 @@ pub unsafe fn Coord_Scatter_36(mut coord: u64, mut distance: u32, mut lock: bool
             (distance as u16),
         )
     });
-    if (((newcoord) & (4026531840_u64)) != 0) {
+    if (((newcoord as i64) & (4026531840_i64)) != 0) {
         newcoord = coord;
     }
     if lock {

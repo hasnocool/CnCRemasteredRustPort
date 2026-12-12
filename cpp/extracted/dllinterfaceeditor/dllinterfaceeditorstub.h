@@ -1,3 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // The closure `REDALERT/DLLInterfaceEditor.cpp` needs from the game core.
 //
 // The shipped TU includes the umbrella `function.h` plus `externs.h`,
@@ -168,7 +173,7 @@ size_t editor_strnlen(const char *s, size_t maxlen);
 #define strnlen editor_strnlen
 
 /* `MIXFILE.H`/`EXTERNS.H`: the mix-file key type and its global. */
-typedef unsigned long PKey;
+typedef cnc_ulong PKey;
 extern PKey FastKey;
 
 /* `EXTERNS.H` game globals the editor body writes. */
@@ -178,15 +183,15 @@ extern int BuildLevel;
 extern int NewINIFormat;
 
 /* COM surface the editor host consumes. */
-typedef long HRESULT;
+typedef cnc_long HRESULT;
 typedef struct tagSAFEARRAYBOUND {
-	long lLbound;
-	unsigned long cElements;
+	cnc_long lLbound;
+	cnc_ulong cElements;
 } SAFEARRAYBOUND;
 typedef struct tagSAFEARRAY {
 	unsigned short vt;
 	unsigned int dims;
-	unsigned long cElements;
+	cnc_ulong cElements;
 	void *data;
 } SAFEARRAY;
 #define VT_UI1 17
@@ -197,7 +202,7 @@ HRESULT SafeArrayAccessData(SAFEARRAY *psa, void **ppvData);
 HRESULT SafeArrayUnaccessData(SAFEARRAY *psa);
 extern int Stub_SafeArrayCreateCount;
 extern int Stub_SafeArrayLastVT;
-extern unsigned long Stub_SafeArrayLastElements;
+extern cnc_ulong Stub_SafeArrayLastElements;
 extern int Stub_SafeArrayAccessCount;
 extern int Stub_SafeArrayUnaccessCount;
 extern int Stub_SafeArrayFailAccess;

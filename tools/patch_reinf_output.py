@@ -217,7 +217,7 @@ def main():
     # TeamTypeClass construction in Create_Special.
     old_new = """        let mut team: *mut TeamTypeClass = {
             let mut __p: *mut TeamTypeClass = Box::leak(Box::new(std::mem::zeroed()));
-            
+
             __p
         };"""
     if old_new not in text:

@@ -5748,13 +5748,6 @@ impl MouseClass {
         (*x) = 0;
         (*y) = 0;
     }
-    pub unsafe fn Compute_Start_Pos_24(this: *mut Self, x: *mut i64, y: *mut i64) {
-        let mut cx: i32 = 0;
-        let mut cy: i32 = 0;
-        (unsafe { MouseClass::Compute_Start_Pos_23(this, &mut cx, &mut cy) });
-        (*x) = (cx as i64);
-        (*y) = (cy as i64);
-    }
     pub unsafe fn Next_Object(this: *mut Self, mut object: *mut ObjectClass) -> *mut ObjectClass {
         return std::ptr::null_mut();
     }
@@ -5764,10 +5757,10 @@ impl MouseClass {
     pub unsafe fn Destroy_Bridge_At(this: *mut Self, mut cell: i16) {}
     pub unsafe fn Help_Text(this: *mut Self, mut text: i32) {}
     pub unsafe fn Redraw_Tab(this: *mut Self) {}
-    pub unsafe fn operator_index_30(this: *mut Self, mut cell: i16) -> *mut CellClass {
+    pub unsafe fn operator_index_29(this: *mut Self, mut cell: i16) -> *mut CellClass {
         return &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut instance_32));
     }
-    pub unsafe fn operator_index_31(this: *const Self, mut cell: i16) -> *const CellClass {
+    pub unsafe fn operator_index_30(this: *const Self, mut cell: i16) -> *const CellClass {
         return &(*std::cell::LazyCell::force_mut(&mut *&raw mut instance_33));
     }
 }
@@ -6456,6 +6449,10 @@ pub unsafe fn Sidebar_Glyphx_Load_158(
 }
 pub unsafe fn Sidebar_Glyphx_Code_Pointers_159(mut sidebar: *mut SidebarGlyphxClass) {}
 pub unsafe fn Sidebar_Glyphx_Decode_Pointers_160(mut sidebar: *mut SidebarGlyphxClass) {}
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub unsafe fn floor_161(
     mut tp : std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000000000___,
 ) -> std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000000___
@@ -7033,8 +7030,8 @@ pub unsafe fn CNC_Get_Visible_Page_213(
         return false;
     }
     let mut raw_buffer: *mut u8 = (unsafe { GraphicBufferClass::Get_Buffer(&raw mut (*gbuffer)) });
-    let mut raw_size: i64 =
-        ((unsafe { GraphicBufferClass::Get_Size(&raw const (*(gbuffer).cast_const())) }) as i64);
+    let mut raw_size: i32 =
+        (unsafe { GraphicBufferClass::Get_Size(&raw const (*(gbuffer).cast_const())) });
     if (((raw_buffer).is_null())
         || ((unsafe { GraphicBufferClass::Get_Width(&raw const (*(gbuffer).cast_const())) })
             < (view_port_width)))
@@ -9453,10 +9450,10 @@ impl DLLExportClass {
 }
 impl DLLExportClass {
     unsafe fn RA_Calculate_Economy(
-        mut available_money: i64,
+        mut available_money: i32,
         mut stolen_buildings_credits: i32,
         mut harvested_credits: u32,
-        mut initial_credits: i64,
+        mut initial_credits: i32,
     ) -> i32 {
         let mut economy: i32 = ((100)
             * (unsafe {
@@ -9991,14 +9988,13 @@ impl DLLExportClass {
                             )
                         });
                         let mut economy: i32 = (unsafe {
-                            let _available_money: i64 = ((unsafe {
+                            let _available_money: i32 = (unsafe {
                                 HouseClass::Available_Money(&raw const (*(player_ptr).cast_const()))
-                            }) as i64);
+                            });
                             let _stolen_buildings_credits: i32 =
                                 (*player_ptr).StolenBuildingsCredits;
                             let _harvested_credits: u32 = ((*player_ptr).HarvestedCredits as u32);
-                            let _initial_credits: i64 =
-                                ((*player_ptr).Control.InitialCredits as i64);
+                            let _initial_credits: i32 = (*player_ptr).Control.InitialCredits;
                             DLLExportClass::RA_Calculate_Economy(
                                 _available_money,
                                 _stolen_buildings_credits,
@@ -10452,7 +10448,7 @@ pub unsafe fn CNC_Get_Game_State_241(
                                             XY_Cell_110(((map_cell_x) + (x)), ((map_cell_y) + (y)))
                                         });
                                         let mut cellptr: *mut CellClass = (&mut (*(unsafe {
-                                            MouseClass::operator_index_30(
+                                            MouseClass::operator_index_29(
                                                 &raw mut (*std::cell::LazyCell::force_mut(
                                                     &mut *&raw mut Map_35,
                                                 )),
@@ -10583,7 +10579,7 @@ pub unsafe fn DLL_Draw_Intercept_245(
     mut flags: i32,
     mut object: *const ObjectClass,
     mut rotation: DirType,
-    mut scale: i64,
+    mut scale: i32,
     mut shape_file_name: *const libc::c_char,
     mut override_owner: libc::c_char,
 ) {
@@ -10616,7 +10612,7 @@ impl DLLExportClass {
         mut flags: i32,
         mut object: *const ObjectClass,
         mut rotation: DirType,
-        mut scale: i64,
+        mut scale: i32,
         mut shape_file_name: *const libc::c_char,
         mut override_owner: libc::c_char,
     ) {
@@ -10813,7 +10809,7 @@ impl DLLExportClass {
             (*new_object).IsTheaterSpecific =
                 (*std::cell::LazyCell::force_mut(&mut *&raw mut IsTheaterShape_67));
             (*new_object).Rotation = (rotation as u8);
-            (*new_object).Scale = (scale as i32);
+            (*new_object).Scale = scale;
             (*new_object).FlashingFlags = 0_u32;
             (*new_object).Cloak = (if ((*std::cell::LazyCell::force_mut(
                 &mut *&raw mut CurrentDrawCount_171,
@@ -11259,7 +11255,7 @@ impl DLLExportClass {
             (*new_object).IsTheaterSpecific =
                 (*std::cell::LazyCell::force_mut(&mut *&raw mut IsTheaterShape_67));
             (*new_object).Rotation = (rotation as u8);
-            (*new_object).Scale = (scale as i32);
+            (*new_object).Scale = scale;
             (*new_object).SubObject = sub_object;
             (*new_object).BaseObjectID = (*base_object).ID;
             (*new_object).BaseObjectType = (*base_object).Type;
@@ -13527,7 +13523,7 @@ impl DLLExportClass {
                                 let mut base: *mut BuildingClass = ((unsafe {
                                     CellClass::Cell_Find_Object(
                                         &raw const (*(unsafe {
-                                            MouseClass::operator_index_30(
+                                            MouseClass::operator_index_29(
                                                 &raw mut (*std::cell::LazyCell::force_mut(
                                                     &mut *&raw mut Map_35,
                                                 )),
@@ -13552,7 +13548,7 @@ impl DLLExportClass {
                                             as i32)))
                                     && ((*(*base).Class).IsBase))
                                     || ((((*placement_type).IsWall) || ((((*(unsafe {
-                                        MouseClass::operator_index_30(
+                                        MouseClass::operator_index_29(
                                             &raw mut (*std::cell::LazyCell::force_mut(
                                                 &mut *&raw mut Map_35,
                                             )),
@@ -13565,7 +13561,7 @@ impl DLLExportClass {
                                         && ((*(unsafe {
                                             SmudgeTypeClass::As_Reference(
                                                 (*(unsafe {
-                                                    MouseClass::operator_index_30(
+                                                    MouseClass::operator_index_29(
                                                         &raw mut (*std::cell::LazyCell::force_mut(
                                                             &mut *&raw mut Map_35,
                                                         )),
@@ -13577,7 +13573,7 @@ impl DLLExportClass {
                                         }))
                                         .IsBib)))
                                         && (((*(unsafe {
-                                            MouseClass::operator_index_30(
+                                            MouseClass::operator_index_29(
                                                 &raw mut (*std::cell::LazyCell::force_mut(
                                                     &mut *&raw mut Map_35,
                                                 )),
@@ -13788,7 +13784,7 @@ impl DLLExportClass {
                                     )
                                 });
                                 let mut cellptr: *mut CellClass = (&mut (*(unsafe {
-                                    MouseClass::operator_index_30(
+                                    MouseClass::operator_index_29(
                                         &raw mut (*std::cell::LazyCell::force_mut(
                                             &mut *&raw mut Map_35,
                                         )),
@@ -14905,7 +14901,7 @@ impl DLLExportClass {
                                     )
                                 });
                                 let mut cellptr: *mut CellClass = (&mut (*(unsafe {
-                                    MouseClass::operator_index_30(
+                                    MouseClass::operator_index_29(
                                         &raw mut (*std::cell::LazyCell::force_mut(
                                             &mut *&raw mut Map_35,
                                         )),
@@ -15068,7 +15064,7 @@ impl DLLExportClass {
                                     XY_Cell_110(((map_cell_x) + (x)), ((map_cell_y) + (y)))
                                 });
                                 let mut cellptr: *mut CellClass = (&mut (*(unsafe {
-                                    MouseClass::operator_index_30(
+                                    MouseClass::operator_index_29(
                                         &raw mut (*std::cell::LazyCell::force_mut(
                                             &mut *&raw mut Map_35,
                                         )),
@@ -15590,7 +15586,7 @@ impl DLLExportClass {
                                     )
                                 }) {
                                     let mut cellptr: *mut CellClass = (&mut (*(unsafe {
-                                        MouseClass::operator_index_30(
+                                        MouseClass::operator_index_29(
                                             &raw mut (*std::cell::LazyCell::force_mut(
                                                 &mut *&raw mut Map_35,
                                             )),
@@ -16554,10 +16550,10 @@ impl DLLExportClass {
                         )
                     });
                     if !(*std::cell::LazyCell::force_mut(&mut *&raw mut PlayerPtr_34)).is_null() {
-                        let mut x: i64 = 0_i64;
-                        let mut y: i64 = 0_i64;
+                        let mut x: i32 = 0_i32;
+                        let mut y: i32 = 0_i32;
                         (unsafe {
-                            MouseClass::Compute_Start_Pos_24(
+                            MouseClass::Compute_Start_Pos_23(
                                 &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Map_35)),
                                 &mut x,
                                 &mut y,
@@ -16565,7 +16561,7 @@ impl DLLExportClass {
                         });
                         (*std::cell::LazyCell::force_mut(
                             &mut *&raw mut MultiplayerStartPositions_181,
-                        ))[(i) as usize] = (unsafe { XY_Cell_110((x as i32), (y as i32)) });
+                        ))[(i) as usize] = (unsafe { XY_Cell_110(x, y) });
                     }
                 }
                 i.postfix_inc();
@@ -17112,10 +17108,10 @@ impl DLLExportClass {
             return;
         }
         let mut team: i32 = 10;
-        let mut minx: i64 = 2147483647_i64;
-        let mut miny: i64 = 2147483647_i64;
-        let mut maxx: i64 = 0_i64;
-        let mut maxy: i64 = 0_i64;
+        let mut minx: i32 = 2147483647_i32;
+        let mut miny: i32 = 2147483647_i32;
+        let mut maxx: i32 = 0;
+        let mut maxy: i32 = 0;
         let mut index: i32 = 0_i32;
         let mut setform: bool = false;
         let team_form_data: *mut TeamFormDataStruct =
@@ -17287,7 +17283,7 @@ impl DLLExportClass {
                 {
                     (unsafe { ObjectClass::Mark(&raw mut (*obj), MarkType_MARK_CHANGE) });
                     if setform {
-                        let mut xc: i64 = ((unsafe {
+                        let mut xc: i32 = (unsafe {
                             Cell_X_112(
                                 (unsafe {
                                     Coord_Cell_111(
@@ -17295,8 +17291,8 @@ impl DLLExportClass {
                                     )
                                 }),
                             )
-                        }) as i64);
-                        let mut yc: i64 = ((unsafe {
+                        });
+                        let mut yc: i32 = (unsafe {
                             Cell_Y_113(
                                 (unsafe {
                                     Coord_Cell_111(
@@ -17304,7 +17300,7 @@ impl DLLExportClass {
                                     )
                                 }),
                             )
-                        }) as i64);
+                        });
                         if ((xc) < (minx)) {
                             minx = xc;
                         }
@@ -17357,7 +17353,7 @@ impl DLLExportClass {
                 {
                     (unsafe { ObjectClass::Mark(&raw mut (*obj), MarkType_MARK_CHANGE) });
                     if setform {
-                        let mut xc: i64 = ((unsafe {
+                        let mut xc: i32 = (unsafe {
                             Cell_X_112(
                                 (unsafe {
                                     Coord_Cell_111(
@@ -17365,8 +17361,8 @@ impl DLLExportClass {
                                     )
                                 }),
                             )
-                        }) as i64);
-                        let mut yc: i64 = ((unsafe {
+                        });
+                        let mut yc: i32 = (unsafe {
                             Cell_Y_113(
                                 (unsafe {
                                     Coord_Cell_111(
@@ -17374,7 +17370,7 @@ impl DLLExportClass {
                                     )
                                 }),
                             )
-                        }) as i64);
+                        });
                         if ((xc) < (minx)) {
                             minx = xc;
                         }
@@ -17425,7 +17421,7 @@ impl DLLExportClass {
                 {
                     (unsafe { ObjectClass::Mark(&raw mut (*obj), MarkType_MARK_CHANGE) });
                     if setform {
-                        let mut xc: i64 = ((unsafe {
+                        let mut xc: i32 = (unsafe {
                             Cell_X_112(
                                 (unsafe {
                                     Coord_Cell_111(
@@ -17433,8 +17429,8 @@ impl DLLExportClass {
                                     )
                                 }),
                             )
-                        }) as i64);
-                        let mut yc: i64 = ((unsafe {
+                        });
+                        let mut yc: i32 = (unsafe {
                             Cell_Y_113(
                                 (unsafe {
                                     Coord_Cell_111(
@@ -17442,7 +17438,7 @@ impl DLLExportClass {
                                     )
                                 }),
                             )
-                        }) as i64);
+                        });
                         if ((xc) < (minx)) {
                             minx = xc;
                         }
@@ -17472,10 +17468,8 @@ impl DLLExportClass {
             index.postfix_inc();
         }
         if setform {
-            let mut centerx: i32 =
-                (((((((maxx) - (minx)) / (2_i64)) as i32) as i64) + (minx)) as i32);
-            let mut centery: i32 =
-                (((((((maxy) - (miny)) / (2_i64)) as i32) as i64) + (miny)) as i32);
+            let mut centerx: i32 = ((((maxx) - (minx)) / (2)) + (minx));
+            let mut centery: i32 = ((((maxy) - (miny)) / (2)) + (miny));
             index = 0;
             'loop_: while ((index)
                 < (unsafe {
@@ -17497,7 +17491,7 @@ impl DLLExportClass {
                         }) == (*std::cell::LazyCell::force_mut(&mut *&raw mut PlayerPtr_34))))
                         && (((*obj).Group as i32) == (team))
                     {
-                        let mut xc: i64 = ((unsafe {
+                        let mut xc: i32 = (unsafe {
                             Cell_X_112(
                                 (unsafe {
                                     Coord_Cell_111(
@@ -17505,8 +17499,8 @@ impl DLLExportClass {
                                     )
                                 }),
                             )
-                        }) as i64);
-                        let mut yc: i64 = ((unsafe {
+                        });
+                        let mut yc: i32 = (unsafe {
                             Cell_Y_113(
                                 (unsafe {
                                     Coord_Cell_111(
@@ -17514,9 +17508,9 @@ impl DLLExportClass {
                                     )
                                 }),
                             )
-                        }) as i64);
-                        (*obj).XFormOffset = (((xc) - (centerx as i64)) as i32);
-                        (*obj).YFormOffset = (((yc) - (centery as i64)) as i32);
+                        });
+                        (*obj).XFormOffset = ((xc) - (centerx));
+                        (*obj).YFormOffset = ((yc) - (centery));
                     }
                 }
                 index.postfix_inc();
@@ -17542,7 +17536,7 @@ impl DLLExportClass {
                         }) == (*std::cell::LazyCell::force_mut(&mut *&raw mut PlayerPtr_34))))
                         && (((*obj).Group as i32) == (team))
                     {
-                        let mut xc: i64 = ((unsafe {
+                        let mut xc: i32 = (unsafe {
                             Cell_X_112(
                                 (unsafe {
                                     Coord_Cell_111(
@@ -17550,8 +17544,8 @@ impl DLLExportClass {
                                     )
                                 }),
                             )
-                        }) as i64);
-                        let mut yc: i64 = ((unsafe {
+                        });
+                        let mut yc: i32 = (unsafe {
                             Cell_Y_113(
                                 (unsafe {
                                     Coord_Cell_111(
@@ -17559,9 +17553,9 @@ impl DLLExportClass {
                                     )
                                 }),
                             )
-                        }) as i64);
-                        (*obj).XFormOffset = (((xc) - (centerx as i64)) as i32);
-                        (*obj).YFormOffset = (((yc) - (centery as i64)) as i32);
+                        });
+                        (*obj).XFormOffset = ((xc) - (centerx));
+                        (*obj).YFormOffset = ((yc) - (centery));
                     }
                 }
                 index.postfix_inc();
@@ -17587,7 +17581,7 @@ impl DLLExportClass {
                         }) == (*std::cell::LazyCell::force_mut(&mut *&raw mut PlayerPtr_34))))
                         && (((*obj).Group as i32) == (team))
                     {
-                        let mut xc: i64 = ((unsafe {
+                        let mut xc: i32 = (unsafe {
                             Cell_X_112(
                                 (unsafe {
                                     Coord_Cell_111(
@@ -17595,8 +17589,8 @@ impl DLLExportClass {
                                     )
                                 }),
                             )
-                        }) as i64);
-                        let mut yc: i64 = ((unsafe {
+                        });
+                        let mut yc: i32 = (unsafe {
                             Cell_Y_113(
                                 (unsafe {
                                     Coord_Cell_111(
@@ -17604,9 +17598,9 @@ impl DLLExportClass {
                                     )
                                 }),
                             )
-                        }) as i64);
-                        (*obj).XFormOffset = (((xc) - (centerx as i64)) as i32);
-                        (*obj).YFormOffset = (((yc) - (centery as i64)) as i32);
+                        });
+                        (*obj).XFormOffset = ((xc) - (centerx));
+                        (*obj).YFormOffset = ((yc) - (centery));
                     }
                 }
                 index.postfix_inc();
@@ -18367,7 +18361,7 @@ impl DLLExportClass {
         });
         let mut cell: i16 = (unsafe { Coord_Cell_111(coord) });
         let mut cellptr: *mut CellClass = (&mut (*(unsafe {
-            MouseClass::operator_index_30(
+            MouseClass::operator_index_29(
                 &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Map_35)),
                 cell,
             )
@@ -18400,7 +18394,7 @@ impl DLLExportClass {
                         (unsafe {
                             CellClass::Reduce_Wall(
                                 &raw mut (*(unsafe {
-                                    MouseClass::operator_index_30(
+                                    MouseClass::operator_index_29(
                                         &raw mut (*std::cell::LazyCell::force_mut(
                                             &mut *&raw mut Map_35,
                                         )),
@@ -18447,7 +18441,7 @@ impl DLLExportClass {
         });
         let mut cell: i16 = (unsafe { Coord_Cell_111(coord) });
         let mut cellptr: *mut CellClass = (&mut (*(unsafe {
-            MouseClass::operator_index_30(
+            MouseClass::operator_index_29(
                 &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Map_35)),
                 cell,
             )

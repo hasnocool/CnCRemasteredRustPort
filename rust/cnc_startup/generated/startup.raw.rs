@@ -6,6 +6,14 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub type GBCEnum = u32;
 pub const GBCEnum_GBC_SYSTEMMEMORY: GBCEnum = 0;
 pub const GBCEnum_GBC_VIDEOMEM: GBCEnum = 1;
@@ -614,12 +622,12 @@ impl Default for StartupStubRecord {
 }
 pub static mut StubRecord_2: std::cell::LazyCell<StartupStubRecord> =
     std::cell::LazyCell::new(|| unsafe { <StartupStubRecord>::default() });
-pub static mut StubRamFreeValue_40: std::cell::LazyCell<i64> =
-    std::cell::LazyCell::new(|| unsafe { 0_i64 });
+pub static mut StubRamFreeValue_40: std::cell::LazyCell<i32> =
+    std::cell::LazyCell::new(|| unsafe { 0_i32 });
 pub static mut StubParseResult_41: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { false });
-pub static mut StubDiskFreeValue_42: std::cell::LazyCell<i64> =
-    std::cell::LazyCell::new(|| unsafe { 0_i64 });
+pub static mut StubDiskFreeValue_42: std::cell::LazyCell<i32> =
+    std::cell::LazyCell::new(|| unsafe { 0_i32 });
 pub static mut StubConfigAvailable_1: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { false });
 pub static mut StubAudioResult_43: std::cell::LazyCell<bool> =
@@ -960,9 +968,9 @@ pub unsafe fn Stub_Reset_55() {
         ((&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut StubRecord_2))
             as *mut StartupStubRecord) as *mut ::libc::c_void)
     };
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut StubRamFreeValue_40)) = 20000000_i64;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut StubRamFreeValue_40)) = 20000000;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut StubParseResult_41)) = true;
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut StubDiskFreeValue_42)) = 20000000_i64;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut StubDiskFreeValue_42)) = 20000000;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut StubConfigAvailable_1)) = true;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut StubAudioResult_43)) = true;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut StubDDEGameInfo_44)) = false;
@@ -1247,7 +1255,7 @@ impl OptionsClass {
             .postfix_inc();
     }
 }
-pub unsafe fn Ram_Free_59(mut type_: i32) -> i64 {
+pub unsafe fn Ram_Free_59(mut type_: i32) -> i32 {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut StubRecord_2))
         .RamFreeCalls
         .postfix_inc();
@@ -1259,7 +1267,7 @@ pub unsafe fn Parse_Command_Line_60(mut argc: i32, mut argv: *mut *mut libc::c_c
         .postfix_inc();
     return (*std::cell::LazyCell::force_mut(&mut *&raw mut StubParseResult_41));
 }
-pub unsafe fn Disk_Space_Available_61() -> i64 {
+pub unsafe fn Disk_Space_Available_61() -> i32 {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut StubRecord_2))
         .DiskCalls
         .postfix_inc();
@@ -1442,6 +1450,10 @@ pub unsafe fn GetModuleFileName_76(
 pub unsafe fn getch_77() -> i32 {
     return 0;
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub static mut ProgramInstance_79: std::cell::LazyCell<*mut ::libc::c_void> =
     std::cell::LazyCell::new(|| unsafe { std::ptr::null_mut() });
 pub static mut VideoBackBufferAllowed_80: std::cell::LazyCell<bool> =
@@ -1532,7 +1544,7 @@ pub unsafe fn DLL_Startup_83(mut command_line_in: *const libc::c_char) -> i32 {
     let mut command_line: [libc::c_char; 1024] = [(0 as libc::c_char); 1024];
     (unsafe { strcpy_56(command_line.as_mut_ptr(), command_line_in) });
     (*std::cell::LazyCell::force_mut(&mut *&raw mut SpawnedFromWChat_27)) = false;
-    if ((unsafe { Ram_Free_59(0) }) < (7000000_i64)) {
+    if ((unsafe { Ram_Free_59(0) }) < (7000000)) {
         (unsafe { libc::printf(c"Insufficient RAM available.\n".as_ptr() as *const libc::c_char) });
         return (1);
     }
@@ -1626,7 +1638,7 @@ pub unsafe fn DLL_Startup_83(mut command_line_in: *const libc::c_char) -> i32 {
             __p
         };
         (unsafe { Check_Use_Compressed_Shapes_65() });
-        if ((unsafe { Disk_Space_Available_61() }) < (8388608_i64)) {}
+        if ((unsafe { Disk_Space_Available_61() }) < (8388608)) {}
         if (unsafe { RawFileClass::Is_Available(&raw mut cfile) }) {
             (unsafe {
                 Read_Private_Config_Struct_66(

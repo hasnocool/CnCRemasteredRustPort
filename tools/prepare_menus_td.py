@@ -82,6 +82,10 @@ def main() -> int:
         raise SystemExit(
             "prepare_menus_td: the extraction is %r, expected %r"
             % (files, expected))
+    from cnc_long import pin_long_file
+    for f in sorted(root.rglob("*")):
+        if f.suffix in (".cpp", ".h", ".hpp") and f.is_file():
+            pin_long_file(f)
 
     source = (root / "menus.cpp").read_text()
     header = (root / "menus.h").read_text()
@@ -137,7 +141,7 @@ def main() -> int:
     if re.search(r'#include\s+"(?:function|ccdde)\.h"',
                  strip_comments(stub_cpp), re.I):
         raise SystemExit("prepare_menus_td: the recorder TU includes the umbrella")
-    if "int Main_Menu(unsigned long timeout);" not in strip_comments(header):
+    if "int Main_Menu(cnc_ulong timeout);" not in strip_comments(header):
         raise SystemExit("prepare_menus_td: menus.h does not declare Main_Menu")
 
     for name in ("menus.cpp", "menusstub.cpp"):

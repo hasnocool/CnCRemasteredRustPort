@@ -122,7 +122,7 @@ impl Default for CCFileClass {
         unsafe {
             {
                 let mut __v: CCFileClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -140,7 +140,7 @@ unsafe impl<T> Sync for InterpolationPaletteChanged_3_SyncCell<T> {}
 unsafe impl<T> Send for InterpolationPaletteChanged_3_SyncCell<T> {}
 
 unsafe fn __static_init_InterpolationPaletteChanged_3() -> InterpolationPaletteChanged_3_SyncCell<i32> {
-    InterpolationPaletteChanged_3_SyncCell(unsafe {  0 
+    InterpolationPaletteChanged_3_SyncCell(unsafe {  0
     })
 }
 
@@ -173,7 +173,7 @@ unsafe impl<T> Sync for PaletteInterpolationTable_4_SyncCell<T> {}
 unsafe impl<T> Send for PaletteInterpolationTable_4_SyncCell<T> {}
 
 unsafe fn __static_init_PaletteInterpolationTable_4() -> PaletteInterpolationTable_4_SyncCell<[[u8; 256]; 256]> {
-    PaletteInterpolationTable_4_SyncCell(unsafe {  [[0_u8; 256]; 256] 
+    PaletteInterpolationTable_4_SyncCell(unsafe {  [[0_u8; 256]; 256]
     })
 }
 
@@ -206,7 +206,7 @@ unsafe impl<T> Sync for InterpolationPalette_2_SyncCell<T> {}
 unsafe impl<T> Send for InterpolationPalette_2_SyncCell<T> {}
 
 unsafe fn __static_init_InterpolationPalette_2() -> InterpolationPalette_2_SyncCell<*mut u8> {
-    InterpolationPalette_2_SyncCell(unsafe {  std::ptr::null_mut() 
+    InterpolationPalette_2_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -315,7 +315,7 @@ unsafe impl<T> Sync for CopyType_9_SyncCell<T> {}
 unsafe impl<T> Send for CopyType_9_SyncCell<T> {}
 
 unsafe fn __static_init_CopyType_9() -> CopyType_9_SyncCell<i32> {
-    CopyType_9_SyncCell(unsafe {  0 
+    CopyType_9_SyncCell(unsafe {  0
     })
 }
 

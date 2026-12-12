@@ -1,3 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 #include "load_w32.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -8,7 +13,7 @@ static int LCWCalls = 0;
 static int MemCopyCalls = 0;
 static int OpenCalls = 0;
 
-BufferClass::BufferClass(void *buffer, long size)
+BufferClass::BufferClass(void *buffer, cnc_long size)
 {
 	Size = size;
 	if (buffer) {
@@ -20,7 +25,7 @@ BufferClass::BufferClass(void *buffer, long size)
 	}
 }
 
-BufferClass::BufferClass(long size)
+BufferClass::BufferClass(cnc_long size)
 {
 	Size = size;
 	Buffer = new BYTE[Size];
@@ -66,37 +71,37 @@ void __cdecl Close_File(int handle)
 	}
 }
 
-long __cdecl Read_File(int handle, void *buf, unsigned long bytes)
+cnc_long __cdecl Read_File(int handle, void *buf, cnc_ulong bytes)
 {
 	if (handle < 0 || handle >= 16 || !Files[handle]) return(0);
-	return((long)fread(buf, 1, bytes, Files[handle]));
+	return((cnc_long)fread(buf, 1, bytes, Files[handle]));
 }
 
-long __cdecl Write_File(int handle, void const *buf, unsigned long bytes)
+cnc_long __cdecl Write_File(int handle, void const *buf, cnc_ulong bytes)
 {
 	if (handle < 0 || handle >= 16 || !Files[handle]) return(0);
-	return((long)fwrite(buf, 1, bytes, Files[handle]));
+	return((cnc_long)fwrite(buf, 1, bytes, Files[handle]));
 }
 
-unsigned long __cdecl Seek_File(int handle, long offset, int starting)
+cnc_ulong __cdecl Seek_File(int handle, cnc_long offset, int starting)
 {
 	if (handle < 0 || handle >= 16 || !Files[handle]) return(0);
 	fseek(Files[handle], offset, starting);
-	return((unsigned long)ftell(Files[handle]));
+	return((cnc_ulong)ftell(Files[handle]));
 }
 
-unsigned long __cdecl File_Size(int handle)
+cnc_ulong __cdecl File_Size(int handle)
 {
-	long pos, size;
+	cnc_long pos, size;
 	if (handle < 0 || handle >= 16 || !Files[handle]) return(0);
 	pos = ftell(Files[handle]);
 	fseek(Files[handle], 0, SEEK_END);
 	size = ftell(Files[handle]);
 	fseek(Files[handle], pos, SEEK_SET);
-	return((unsigned long)size);
+	return((cnc_ulong)size);
 }
 
-void *Alloc(unsigned long bytes_to_alloc, MemoryFlagType flags)
+void *Alloc(cnc_ulong bytes_to_alloc, MemoryFlagType flags)
 {
 	void *p = malloc(bytes_to_alloc);
 	if (p && (flags & MEM_CLEAR)) {
@@ -110,13 +115,13 @@ void Free(void const *pointer)
 	free((void *)pointer);
 }
 
-void Mem_Copy(void const *source, void *dest, unsigned long length)
+void Mem_Copy(void const *source, void *dest, cnc_ulong length)
 {
 	MemCopyCalls++;
 	memcpy(dest, source, length);
 }
 
-extern "C" unsigned long __cdecl LCW_Uncompress(void *source, void *dest, unsigned long length)
+extern "C" cnc_ulong __cdecl LCW_Uncompress(void *source, void *dest, cnc_ulong length)
 {
 	LCWCalls++;
 	memcpy(dest, source, length);

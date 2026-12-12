@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // The closure `TIBERIANDAWN/OPTIONS.CPP` needs from the object model.
 //
 // The unit is the options store: the constructor's defaults, the eight
@@ -117,7 +120,7 @@ void WWWritePrivateProfileInt(char const *section, char const *entry, int value,
 	char *buffer);
 
 // `INIT.CPP:2896`: the pass-phrase hash, reduced to a recorder.
-long Obfuscate(char const *string);
+cnc_long Obfuscate(char const *string);
 
 // `SPECIAL.H`: the bits `Load_Settings` sets.
 class SpecialClass {

@@ -1,31 +1,34 @@
+#include <stdint.h>
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 #include "tenmgrstub.h"
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
-/*************************************************************************** 
- *                                                                         * 
- *                 Project Name : Command & Conquer                        * 
- *                                                                         * 
- *                    File Name : TENMGR.H                                 * 
- *                                                                         * 
- *                   Programmer : Bill R. Randolph                         * 
- *                                                                         * 
- *                   Start Date : 06/26/96                                 * 
- *                                                                         * 
- *                  Last Update : June 26, 1996 [BRR]                      * 
- *                                                                         * 
+/***************************************************************************
+ *                                                                         *
+ *                 Project Name : Command & Conquer                        *
+ *                                                                         *
+ *                    File Name : TENMGR.H                                 *
+ *                                                                         *
+ *                   Programmer : Bill R. Randolph                         *
+ *                                                                         *
+ *                   Start Date : 06/26/96                                 *
+ *                                                                         *
+ *                  Last Update : June 26, 1996 [BRR]                      *
+ *                                                                         *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
 
 class TenConnManClass : public ConnManClass
@@ -50,15 +53,15 @@ class TenConnManClass : public ConnManClass
 		//
 		// Sending & receiving data
 		//
-		virtual int Send_Private_Message (void *buf, int buflen, 
+		virtual int Send_Private_Message (void *buf, int buflen,
 			int ack_req = 1, int conn_id = CONNECTION_NONE);
-		virtual int Get_Private_Message (void *buf, int *buflen, 
+		virtual int Get_Private_Message (void *buf, int *buflen,
 			int *conn_id);
 
-	   int Send_Global_Message(void *buf, int buflen, 
-	   	int ack_req = 0, int address = 0);
-	   int Get_Global_Message(void *buf, int *buflen, 
-	   	int *address = 0);
+	   int Send_Global_Message(void *buf, int buflen,
+		int ack_req = 0, int address = 0);
+	   int Get_Global_Message(void *buf, int *buflen,
+		int *address = 0);
 
 		//
 		// Connection management
@@ -86,14 +89,14 @@ class TenConnManClass : public ConnManClass
 		// Timing management
 		//
 		virtual void Reset_Response_Time(void);
-		virtual unsigned long Response_Time(void);
-		virtual void Set_Timing (unsigned long retrydelta, 
-			unsigned long maxretries, unsigned long timeout);
+		virtual cnc_ulong Response_Time(void);
+		virtual void Set_Timing (cnc_ulong retrydelta,
+			cnc_ulong maxretries, cnc_ulong timeout);
 
 		//
 		// Debugging
 		//
-		virtual void Configure_Debug(int index, int type_offset, int type_size, 
+		virtual void Configure_Debug(int index, int type_offset, int type_size,
 			char **names, int namestart, int namecount);
 		virtual void Mono_Debug_Print(int index, int refresh);
 

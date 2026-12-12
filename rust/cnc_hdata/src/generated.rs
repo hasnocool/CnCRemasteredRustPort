@@ -194,7 +194,7 @@ impl Default for CCINIClass {
         unsafe {
             {
                 let mut __v: CCINIClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -302,7 +302,7 @@ impl Default for TFixedIHeapClass {
         unsafe {
             {
                 let mut __v: TFixedIHeapClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -671,7 +671,7 @@ unsafe impl<T> Sync for HouseEngland_4_SyncCell<T> {}
 unsafe impl<T> Send for HouseEngland_4_SyncCell<T> {}
 
 unsafe fn __static_init_HouseEngland_4() -> HouseEngland_4_SyncCell<HouseTypeClass> {
-    HouseEngland_4_SyncCell(unsafe { 
+    HouseEngland_4_SyncCell(unsafe {
         {
             let mut __v: HouseTypeClass = std::mem::zeroed();
             HouseTypeClass::construct(
@@ -686,7 +686,7 @@ unsafe fn __static_init_HouseEngland_4() -> HouseEngland_4_SyncCell<HouseTypeCla
             );
             __v
         }
-    
+
     })
 }
 
@@ -719,7 +719,7 @@ unsafe impl<T> Sync for HouseGermany_5_SyncCell<T> {}
 unsafe impl<T> Send for HouseGermany_5_SyncCell<T> {}
 
 unsafe fn __static_init_HouseGermany_5() -> HouseGermany_5_SyncCell<HouseTypeClass> {
-    HouseGermany_5_SyncCell(unsafe { 
+    HouseGermany_5_SyncCell(unsafe {
         {
             let mut __v: HouseTypeClass = std::mem::zeroed();
             HouseTypeClass::construct(
@@ -734,7 +734,7 @@ unsafe fn __static_init_HouseGermany_5() -> HouseGermany_5_SyncCell<HouseTypeCla
             );
             __v
         }
-    
+
     })
 }
 
@@ -767,7 +767,7 @@ unsafe impl<T> Sync for HouseFrance_6_SyncCell<T> {}
 unsafe impl<T> Send for HouseFrance_6_SyncCell<T> {}
 
 unsafe fn __static_init_HouseFrance_6() -> HouseFrance_6_SyncCell<HouseTypeClass> {
-    HouseFrance_6_SyncCell(unsafe { 
+    HouseFrance_6_SyncCell(unsafe {
         {
             let mut __v: HouseTypeClass = std::mem::zeroed();
             HouseTypeClass::construct(
@@ -782,7 +782,7 @@ unsafe fn __static_init_HouseFrance_6() -> HouseFrance_6_SyncCell<HouseTypeClass
             );
             __v
         }
-    
+
     })
 }
 
@@ -815,7 +815,7 @@ unsafe impl<T> Sync for HouseUkraine_7_SyncCell<T> {}
 unsafe impl<T> Send for HouseUkraine_7_SyncCell<T> {}
 
 unsafe fn __static_init_HouseUkraine_7() -> HouseUkraine_7_SyncCell<HouseTypeClass> {
-    HouseUkraine_7_SyncCell(unsafe { 
+    HouseUkraine_7_SyncCell(unsafe {
         {
             let mut __v: HouseTypeClass = std::mem::zeroed();
             HouseTypeClass::construct(
@@ -830,7 +830,7 @@ unsafe fn __static_init_HouseUkraine_7() -> HouseUkraine_7_SyncCell<HouseTypeCla
             );
             __v
         }
-    
+
     })
 }
 
@@ -863,7 +863,7 @@ unsafe impl<T> Sync for HouseUSSR_8_SyncCell<T> {}
 unsafe impl<T> Send for HouseUSSR_8_SyncCell<T> {}
 
 unsafe fn __static_init_HouseUSSR_8() -> HouseUSSR_8_SyncCell<HouseTypeClass> {
-    HouseUSSR_8_SyncCell(unsafe { 
+    HouseUSSR_8_SyncCell(unsafe {
         {
             let mut __v: HouseTypeClass = std::mem::zeroed();
             HouseTypeClass::construct(
@@ -878,7 +878,7 @@ unsafe fn __static_init_HouseUSSR_8() -> HouseUSSR_8_SyncCell<HouseTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -911,7 +911,7 @@ unsafe impl<T> Sync for HouseGreece_9_SyncCell<T> {}
 unsafe impl<T> Send for HouseGreece_9_SyncCell<T> {}
 
 unsafe fn __static_init_HouseGreece_9() -> HouseGreece_9_SyncCell<HouseTypeClass> {
-    HouseGreece_9_SyncCell(unsafe { 
+    HouseGreece_9_SyncCell(unsafe {
         {
             let mut __v: HouseTypeClass = std::mem::zeroed();
             HouseTypeClass::construct(
@@ -926,7 +926,7 @@ unsafe fn __static_init_HouseGreece_9() -> HouseGreece_9_SyncCell<HouseTypeClass
             );
             __v
         }
-    
+
     })
 }
 
@@ -959,7 +959,7 @@ unsafe impl<T> Sync for HouseTurkey_10_SyncCell<T> {}
 unsafe impl<T> Send for HouseTurkey_10_SyncCell<T> {}
 
 unsafe fn __static_init_HouseTurkey_10() -> HouseTurkey_10_SyncCell<HouseTypeClass> {
-    HouseTurkey_10_SyncCell(unsafe { 
+    HouseTurkey_10_SyncCell(unsafe {
         {
             let mut __v: HouseTypeClass = std::mem::zeroed();
             HouseTypeClass::construct(
@@ -974,7 +974,7 @@ unsafe fn __static_init_HouseTurkey_10() -> HouseTurkey_10_SyncCell<HouseTypeCla
             );
             __v
         }
-    
+
     })
 }
 
@@ -1007,7 +1007,7 @@ unsafe impl<T> Sync for HouseSpain_11_SyncCell<T> {}
 unsafe impl<T> Send for HouseSpain_11_SyncCell<T> {}
 
 unsafe fn __static_init_HouseSpain_11() -> HouseSpain_11_SyncCell<HouseTypeClass> {
-    HouseSpain_11_SyncCell(unsafe { 
+    HouseSpain_11_SyncCell(unsafe {
         {
             let mut __v: HouseTypeClass = std::mem::zeroed();
             HouseTypeClass::construct(
@@ -1022,7 +1022,7 @@ unsafe fn __static_init_HouseSpain_11() -> HouseSpain_11_SyncCell<HouseTypeClass
             );
             __v
         }
-    
+
     })
 }
 
@@ -1055,7 +1055,7 @@ unsafe impl<T> Sync for HouseGood_12_SyncCell<T> {}
 unsafe impl<T> Send for HouseGood_12_SyncCell<T> {}
 
 unsafe fn __static_init_HouseGood_12() -> HouseGood_12_SyncCell<HouseTypeClass> {
-    HouseGood_12_SyncCell(unsafe { 
+    HouseGood_12_SyncCell(unsafe {
         {
             let mut __v: HouseTypeClass = std::mem::zeroed();
             HouseTypeClass::construct(
@@ -1070,7 +1070,7 @@ unsafe fn __static_init_HouseGood_12() -> HouseGood_12_SyncCell<HouseTypeClass> 
             );
             __v
         }
-    
+
     })
 }
 
@@ -1103,7 +1103,7 @@ unsafe impl<T> Sync for HouseBad_13_SyncCell<T> {}
 unsafe impl<T> Send for HouseBad_13_SyncCell<T> {}
 
 unsafe fn __static_init_HouseBad_13() -> HouseBad_13_SyncCell<HouseTypeClass> {
-    HouseBad_13_SyncCell(unsafe { 
+    HouseBad_13_SyncCell(unsafe {
         {
             let mut __v: HouseTypeClass = std::mem::zeroed();
             HouseTypeClass::construct(
@@ -1118,7 +1118,7 @@ unsafe fn __static_init_HouseBad_13() -> HouseBad_13_SyncCell<HouseTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -1151,7 +1151,7 @@ unsafe impl<T> Sync for HouseCivilian_14_SyncCell<T> {}
 unsafe impl<T> Send for HouseCivilian_14_SyncCell<T> {}
 
 unsafe fn __static_init_HouseCivilian_14() -> HouseCivilian_14_SyncCell<HouseTypeClass> {
-    HouseCivilian_14_SyncCell(unsafe { 
+    HouseCivilian_14_SyncCell(unsafe {
         {
             let mut __v: HouseTypeClass = std::mem::zeroed();
             HouseTypeClass::construct(
@@ -1166,7 +1166,7 @@ unsafe fn __static_init_HouseCivilian_14() -> HouseCivilian_14_SyncCell<HouseTyp
             );
             __v
         }
-    
+
     })
 }
 
@@ -1199,7 +1199,7 @@ unsafe impl<T> Sync for HouseJP_15_SyncCell<T> {}
 unsafe impl<T> Send for HouseJP_15_SyncCell<T> {}
 
 unsafe fn __static_init_HouseJP_15() -> HouseJP_15_SyncCell<HouseTypeClass> {
-    HouseJP_15_SyncCell(unsafe { 
+    HouseJP_15_SyncCell(unsafe {
         {
             let mut __v: HouseTypeClass = std::mem::zeroed();
             HouseTypeClass::construct(
@@ -1214,7 +1214,7 @@ unsafe fn __static_init_HouseJP_15() -> HouseJP_15_SyncCell<HouseTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -1247,7 +1247,7 @@ unsafe impl<T> Sync for HouseMulti1_16_SyncCell<T> {}
 unsafe impl<T> Send for HouseMulti1_16_SyncCell<T> {}
 
 unsafe fn __static_init_HouseMulti1_16() -> HouseMulti1_16_SyncCell<HouseTypeClass> {
-    HouseMulti1_16_SyncCell(unsafe { 
+    HouseMulti1_16_SyncCell(unsafe {
         {
             let mut __v: HouseTypeClass = std::mem::zeroed();
             HouseTypeClass::construct(
@@ -1262,7 +1262,7 @@ unsafe fn __static_init_HouseMulti1_16() -> HouseMulti1_16_SyncCell<HouseTypeCla
             );
             __v
         }
-    
+
     })
 }
 
@@ -1295,7 +1295,7 @@ unsafe impl<T> Sync for HouseMulti2_17_SyncCell<T> {}
 unsafe impl<T> Send for HouseMulti2_17_SyncCell<T> {}
 
 unsafe fn __static_init_HouseMulti2_17() -> HouseMulti2_17_SyncCell<HouseTypeClass> {
-    HouseMulti2_17_SyncCell(unsafe { 
+    HouseMulti2_17_SyncCell(unsafe {
         {
             let mut __v: HouseTypeClass = std::mem::zeroed();
             HouseTypeClass::construct(
@@ -1310,7 +1310,7 @@ unsafe fn __static_init_HouseMulti2_17() -> HouseMulti2_17_SyncCell<HouseTypeCla
             );
             __v
         }
-    
+
     })
 }
 
@@ -1343,7 +1343,7 @@ unsafe impl<T> Sync for HouseMulti3_18_SyncCell<T> {}
 unsafe impl<T> Send for HouseMulti3_18_SyncCell<T> {}
 
 unsafe fn __static_init_HouseMulti3_18() -> HouseMulti3_18_SyncCell<HouseTypeClass> {
-    HouseMulti3_18_SyncCell(unsafe { 
+    HouseMulti3_18_SyncCell(unsafe {
         {
             let mut __v: HouseTypeClass = std::mem::zeroed();
             HouseTypeClass::construct(
@@ -1358,7 +1358,7 @@ unsafe fn __static_init_HouseMulti3_18() -> HouseMulti3_18_SyncCell<HouseTypeCla
             );
             __v
         }
-    
+
     })
 }
 
@@ -1391,7 +1391,7 @@ unsafe impl<T> Sync for HouseMulti4_19_SyncCell<T> {}
 unsafe impl<T> Send for HouseMulti4_19_SyncCell<T> {}
 
 unsafe fn __static_init_HouseMulti4_19() -> HouseMulti4_19_SyncCell<HouseTypeClass> {
-    HouseMulti4_19_SyncCell(unsafe { 
+    HouseMulti4_19_SyncCell(unsafe {
         {
             let mut __v: HouseTypeClass = std::mem::zeroed();
             HouseTypeClass::construct(
@@ -1406,7 +1406,7 @@ unsafe fn __static_init_HouseMulti4_19() -> HouseMulti4_19_SyncCell<HouseTypeCla
             );
             __v
         }
-    
+
     })
 }
 
@@ -1439,7 +1439,7 @@ unsafe impl<T> Sync for HouseMulti5_20_SyncCell<T> {}
 unsafe impl<T> Send for HouseMulti5_20_SyncCell<T> {}
 
 unsafe fn __static_init_HouseMulti5_20() -> HouseMulti5_20_SyncCell<HouseTypeClass> {
-    HouseMulti5_20_SyncCell(unsafe { 
+    HouseMulti5_20_SyncCell(unsafe {
         {
             let mut __v: HouseTypeClass = std::mem::zeroed();
             HouseTypeClass::construct(
@@ -1454,7 +1454,7 @@ unsafe fn __static_init_HouseMulti5_20() -> HouseMulti5_20_SyncCell<HouseTypeCla
             );
             __v
         }
-    
+
     })
 }
 
@@ -1487,7 +1487,7 @@ unsafe impl<T> Sync for HouseMulti6_21_SyncCell<T> {}
 unsafe impl<T> Send for HouseMulti6_21_SyncCell<T> {}
 
 unsafe fn __static_init_HouseMulti6_21() -> HouseMulti6_21_SyncCell<HouseTypeClass> {
-    HouseMulti6_21_SyncCell(unsafe { 
+    HouseMulti6_21_SyncCell(unsafe {
         {
             let mut __v: HouseTypeClass = std::mem::zeroed();
             HouseTypeClass::construct(
@@ -1502,7 +1502,7 @@ unsafe fn __static_init_HouseMulti6_21() -> HouseMulti6_21_SyncCell<HouseTypeCla
             );
             __v
         }
-    
+
     })
 }
 
@@ -1535,7 +1535,7 @@ unsafe impl<T> Sync for HouseMulti7_22_SyncCell<T> {}
 unsafe impl<T> Send for HouseMulti7_22_SyncCell<T> {}
 
 unsafe fn __static_init_HouseMulti7_22() -> HouseMulti7_22_SyncCell<HouseTypeClass> {
-    HouseMulti7_22_SyncCell(unsafe { 
+    HouseMulti7_22_SyncCell(unsafe {
         {
             let mut __v: HouseTypeClass = std::mem::zeroed();
             HouseTypeClass::construct(
@@ -1550,7 +1550,7 @@ unsafe fn __static_init_HouseMulti7_22() -> HouseMulti7_22_SyncCell<HouseTypeCla
             );
             __v
         }
-    
+
     })
 }
 
@@ -1583,7 +1583,7 @@ unsafe impl<T> Sync for HouseMulti8_23_SyncCell<T> {}
 unsafe impl<T> Send for HouseMulti8_23_SyncCell<T> {}
 
 unsafe fn __static_init_HouseMulti8_23() -> HouseMulti8_23_SyncCell<HouseTypeClass> {
-    HouseMulti8_23_SyncCell(unsafe { 
+    HouseMulti8_23_SyncCell(unsafe {
         {
             let mut __v: HouseTypeClass = std::mem::zeroed();
             HouseTypeClass::construct(
@@ -1598,7 +1598,7 @@ unsafe fn __static_init_HouseMulti8_23() -> HouseMulti8_23_SyncCell<HouseTypeCla
             );
             __v
         }
-    
+
     })
 }
 

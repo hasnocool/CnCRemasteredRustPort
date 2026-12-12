@@ -149,7 +149,7 @@ impl Default for DynamicVectorClass_void_ptr_ {
             {
                 let mut __v: DynamicVectorClass_void_ptr_ =
                     std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -194,7 +194,7 @@ impl Default for Pipe {
         unsafe {
             {
                 let mut __v: Pipe = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -258,7 +258,7 @@ impl Default for Straw {
         unsafe {
             {
                 let mut __v: Straw = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -279,7 +279,7 @@ impl Default for HeapRecord {
         unsafe {
             {
                 let mut __v: HeapRecord = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -292,7 +292,8 @@ const _: () = assert!(
 #[repr(C)]
 
 pub struct FixedHeapClass {
-    IsAllocated: u32,
+    /// Packed bitfields: IsAllocated bits 0..1.
+    Bits: u32,
     Size: i32,
     TotalCount: i32,
     ActiveCount: i32,
@@ -300,8 +301,21 @@ pub struct FixedHeapClass {
     FreeFlag: BooleanVectorClass,
 }
 impl FixedHeapClass {
+    #[inline]
+    pub fn get_IsAllocated(&self) -> u32 {
+        (((self.Bits >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsAllocated(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+}
+
+impl FixedHeapClass {
 pub unsafe fn construct(this: *mut Self, mut size: i32) {
-        (&raw mut (*this).IsAllocated).write((false as u32));
+        (*this).set_IsAllocated((false as u32));
         (&raw mut (*this).Size).write(size);
         (&raw mut (*this).TotalCount).write(0);
         (&raw mut (*this).ActiveCount).write(0);
@@ -340,7 +354,7 @@ pub unsafe fn Set_Heap(&mut self, count: i32, mut buffer: *mut c_void) -> i32 {
                     (unsafe { BooleanVectorClass::Clear(&raw mut self.FreeFlag) });
                     return ((false) as i32);
                 }
-                self.IsAllocated = (true as u32);
+                self.set_IsAllocated( (true as u32));
             }
             self.Buffer = buffer;
             self.TotalCount = count;
@@ -393,7 +407,7 @@ pub unsafe fn ID(&self, pointer: *const c_void) -> i32 {
         return (-1_i32);
     }
 pub unsafe fn Clear(&mut self) {
-        if (!(self.Buffer).is_null()) && (self.IsAllocated != 0) {
+        if (!(self.Buffer).is_null()) && (self.get_IsAllocated() != 0) {
             {
                 let mut __p = self.Buffer;
                 if !__p.is_null() {
@@ -407,7 +421,7 @@ pub unsafe fn Clear(&mut self) {
             };
         }
         self.Buffer = std::ptr::null_mut();
-        self.IsAllocated = (false as u32);
+        self.set_IsAllocated( (false as u32));
         self.ActiveCount = 0;
         self.TotalCount = 0;
         (unsafe { BooleanVectorClass::Clear(&raw mut self.FreeFlag) });
@@ -421,7 +435,7 @@ pub unsafe fn Free_All(&mut self) -> i32 {
 #[repr(C)]
 
 pub struct FixedIHeapClass {
-    IsAllocated: u32,
+    Bits: u32,
     Size: i32,
     TotalCount: i32,
     ActiveCount: i32,
@@ -526,12 +540,13 @@ pub unsafe fn Active_Ptr_11(&self, mut index: i32) -> *const c_void {
 #[repr(C)]
 
 pub struct TFixedIHeapClass {
-    IsAllocated: u32,
+    Bits: u32,
     Size: i32,
     TotalCount: i32,
     ActiveCount: i32,
     Buffer: *mut c_void,
     FreeFlag: BooleanVectorClass,
+
     pub ActivePointers: DynamicVectorClass_void_ptr_,
 }
 

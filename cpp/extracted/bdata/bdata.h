@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // REDALERT/BDATA.CPP's declarations: `TYPE.H:50-110`'s `AbstractTypeClass`,
 // `TYPE.H:180-314`'s `ObjectTypeClass`, `TYPE.H:318-592`'s
 // `TechnoTypeClass` and `TYPE.H:593-830`'s `BuildingTypeClass`, with the
@@ -118,12 +121,12 @@ class TechnoTypeClass : public ObjectTypeClass
 		int SightRange;
 		int Cost;
 		unsigned Level;
-		long Prerequisite;
+		cnc_long Prerequisite;
 		int Risk, Reward;
 		MPHType MaxSpeed;
 		SpeedType Speed;
 		int MaxAmmo;
-		long Ownable;
+		cnc_long Ownable;
 		void const * CameoData;
 		int Rotation;
 		int ROT;

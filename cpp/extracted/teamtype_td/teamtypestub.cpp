@@ -1,5 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 #include "teamtype_td.h"
-long ShapeBufferSize = 32768;
+cnc_long ShapeBufferSize = 32768;
 int ScenarioInit = 0;
 unsigned char TeamClass::Number[TEAMTYPE_MAX] = {0};
 // ---- type tables (narrowed to reached names) ----

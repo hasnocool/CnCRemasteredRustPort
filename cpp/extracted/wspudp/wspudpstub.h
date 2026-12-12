@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // The closure `wspudp.cpp` needs from the object model and from Winsock.
 //
 // `REDALERT/WSPUDP.CPP` includes `function.h`, the umbrella that pulls in the
@@ -59,7 +62,7 @@ typedef void *HWND;
 typedef char *LPSTR;
 typedef unsigned short u_short;
 typedef unsigned int u_int;
-typedef unsigned long u_long;
+typedef cnc_ulong u_long;
 
 #define INVALID_SOCKET ((SOCKET)0xFFFFFFFFu)
 #define SOCKET_ERROR (-1)

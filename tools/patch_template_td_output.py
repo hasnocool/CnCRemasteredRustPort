@@ -353,7 +353,7 @@ def main() -> int:
         "pub unsafe fn template_types_mut() -> &'static mut [TemplateTypeClass; 32] { " + types_get + "() }\n"
         "pub unsafe fn template_game_active_mut() -> &'static mut bool { " + gameactive_get + "() }\n"
         "pub unsafe fn template_scenario_init_mut() -> &'static mut i32 { " + scenario_get + "() }\n"
-        "pub unsafe fn template_shape_buffer_size_mut() -> &'static mut i64 { " + shapebuffer_get + "() }\n"
+        "pub unsafe fn template_shape_buffer_size_mut() -> &'static mut i32 { " + shapebuffer_get + "() }\n"
         "pub unsafe fn template_strtok_state_mut() -> &'static mut *mut c_char { " + strtok_get + "() }\n"
         "pub unsafe fn template_types_ready_mut() -> &'static mut bool { " + types_ready_get + "() }\n"
     ) + "\n"

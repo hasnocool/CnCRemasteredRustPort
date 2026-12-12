@@ -1,16 +1,21 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 /* $Header: /CounterStrike/CELL.CPP 4     3/14/97 1:15p Joe_b $ */
@@ -198,7 +203,7 @@ TechnoClass * CellClass::Cell_Techno(int x, int y) const
 	ObjectClass * object;
 	COORDINATE		click;			// Coordinate of click relative to cell corner.
 	TechnoClass * close = NULL;
-	long		distance = 0;	// Recorded closest distance.
+	cnc_long		distance = 0;	// Recorded closest distance.
 
 	/*
 	**	Create a coordinate value that represent the pixel location within the cell. This is
@@ -211,7 +216,7 @@ TechnoClass * CellClass::Cell_Techno(int x, int y) const
 		while (object && object->IsActive) {
 			if (object->Is_Techno()) {
 				COORDINATE coord = Coord_Fraction(object->Center_Coord());
-				long dist = Distance(coord, click);
+				cnc_long dist = Distance(coord, click);
 				if (!close || dist < distance) {
 					close = (TechnoClass *)object;
 					distance = dist;
@@ -629,7 +634,7 @@ void CellClass::Occupy_Down(ObjectClass * object)
 			object->Revealed(PlayerPtr);
 		}
 	} else {
-		
+
 		for (int i = 0; i < Session.Players.Count(); i++) {
 			HousesType house_type = Session.Players[i]->Player.ID;
 			if (Is_Visible(house_type)) {
@@ -638,7 +643,7 @@ void CellClass::Occupy_Down(ObjectClass * object)
 			}
 		}
 	}
-	
+
 	/*
 	**	Special occupy bit set.
 	*/
@@ -2086,7 +2091,7 @@ void CellClass::Adjust_Threat(HousesType house, int threat_value)
  *   05/16/1995 JLB : Created.                                                                 *
  *   02/20/1996 JLB : Takes into account the ore type.                                         *
  *=============================================================================================*/
-long CellClass::Tiberium_Adjust(bool pregame)
+cnc_long CellClass::Tiberium_Adjust(bool pregame)
 {
 	assert((unsigned)Cell_Number() <= MAP_CELL_TOTAL);
 	if (Overlay != OVERLAY_NONE) {
@@ -2300,7 +2305,7 @@ bool CellClass::Goodie_Check(FootClass * object)
 						int i,ucount;
 						int minunits = 1000;
 						bool found = false;
-						unsigned long minutes = (Score.ElapsedTime / TIMER_MINUTE);
+						cnc_ulong minutes = (Score.ElapsedTime / TIMER_MINUTE);
 						if (minutes > 100) minutes = 100;
 						if (Random_Pick(0,100-(int)minutes) == 0) {
 							for (i=0; i < (Session.Players.Count() + Session.Options.AIPlayers); i++) {
@@ -2559,7 +2564,7 @@ crate_money:
 							Map.Add(RTTI_SPECIAL, SPC_PARA_BOMB);
 							Map.Column[1].Flag_To_Redraw();
 						}
-					}					
+					}
 				}
 				break;
 
@@ -2578,7 +2583,7 @@ crate_money:
 							Map.Add(RTTI_SPECIAL, SPC_SONAR_PULSE);
 							Map.Column[1].Flag_To_Redraw();
 						}
-					}					
+					}
 				}
 				break;
 
@@ -2929,7 +2934,7 @@ bool CellClass::Is_Clear_To_Move(SpeedType loco, bool ignoreinfantry, bool ignor
 	*/
 	OverlayTypeClass const * overlay = NULL;
 	if (Overlay != OVERLAY_NONE) {
-	 	overlay = &OverlayTypeClass::As_Reference(Overlay);
+		overlay = &OverlayTypeClass::As_Reference(Overlay);
 	}
 	if (overlay != NULL && overlay->IsWall) {
 		if (check != MZONE_DESTROYER && (check != MZONE_CRUSHER || !overlay->IsCrushable)) {
@@ -3173,11 +3178,11 @@ bool CellClass::Can_Tiberium_Germinate(void) const
 
 /*
 **  Additions to CellClass to track visibility per-player. ST - 8/2/2019 2:59PM
-** 
-** 
-** 
-** 
-** 
+**
+**
+**
+**
+**
 */
 
 /***********************************************************************************************
@@ -3194,8 +3199,8 @@ void CellClass::Set_Mapped(HousesType house, bool set)
 		IsMappedByPlayerMask |= (1 << shift);
 	} else {
 		IsMappedByPlayerMask &= ~(1 << shift);
-	}	
-}			  
+	}
+}
 
 
 /***********************************************************************************************
@@ -3213,7 +3218,7 @@ void CellClass::Set_Mapped(HouseClass *player, bool set)
 			IsMapped = set;			// Also set the regular flag in single player
 		}
 	}
-}			  
+}
 
 /***********************************************************************************************
  * CellClass::Is_Mapped -- Is the cell mapped for the given player                             *
@@ -3226,7 +3231,7 @@ bool CellClass::Is_Mapped(HousesType house) const
 {
 	int shift = (int) house;
 	return (IsMappedByPlayerMask & (1 << shift)) ? true : false;
-}			  
+}
 
 /***********************************************************************************************
  * CellClass::Is_Mapped -- Is the cell mapped for the given player                             *
@@ -3241,7 +3246,7 @@ bool CellClass::Is_Mapped(HouseClass *player) const
 		return Is_Mapped(player->Class->House);
 	}
 	return false;
-}			  
+}
 
 /***********************************************************************************************
  * CellClass::Set_Visible -- Set the cell visible for the given player                         *
@@ -3257,8 +3262,8 @@ void CellClass::Set_Visible(HousesType house, bool set)
 		IsVisibleByPlayerMask |= (1 << shift);
 	} else {
 		IsVisibleByPlayerMask &= ~(1 << shift);
-	}	
-}			  
+	}
+}
 
 
 /***********************************************************************************************
@@ -3276,7 +3281,7 @@ void CellClass::Set_Visible(HouseClass *player, bool set)
 			IsVisible = set;			// Also set the regular flag in single player. This is needed for rendering
 		}
 	}
-}			  
+}
 
 /***********************************************************************************************
  * CellClass::Is_Visible -- Is the cell visible for the given player                           *
@@ -3289,7 +3294,7 @@ bool CellClass::Is_Visible(HousesType house) const
 {
 	int shift = (int) house;
 	return (IsVisibleByPlayerMask & (1 << shift)) ? true : false;
-}			  
+}
 
 /***********************************************************************************************
  * CellClass::Is_Visible -- Is the cell visible for the given player                           *

@@ -21,6 +21,7 @@ the stub carries the closure.
 
 Usage: prepare_foot_td.py [DIR]
 """
+import json
 import re
 import subprocess
 import sys
@@ -199,11 +200,71 @@ def assert_shipped(root: Path) -> None:
             raise SystemExit("prepare_foot_td: foot.h still includes %s" % inc)
 
 
+def write_bitfield_manifest(root):
+    """Write bitfields.json from the module headers for normalize.
+
+    `FOOT.H` declares eight contiguous `unsigned Is...:1` members
+    (IsInitiated..IsUnloading) and the closure's `AbstractClass`
+    (footstub.h) declares `IsActive:1`, `IsRecentlyCreated:1`. MSVC x86
+    packs each contiguous same-type run into ONE unsigned allocation
+    unit, so the shared `normalize_cpp2rust.py --bitfields` pass lowers
+    each run to one word with get_/set_ accessors (the cell/target/coord
+    precedent): `Bits` for FootClass's run, `Bits_IsActive` for
+    AbstractClass's (distinct so flattened derived structs carrying both
+    words cannot rebind either accessor set to the wrong word through
+    the patch base-field restore). The Tiberian Dawn FootClass run is
+    eight flags where Red Alert's is thirteen; the variants are separate
+    modules.
+    """
+    sys.path.insert(0, str(REPO / "tools"))
+    import scan_bitfields
+    want = ["IsInitiated", "IsNewNavCom", "IsPlanningToLook",
+            "IsDeploying", "IsFiring", "IsRotating", "IsDriving",
+            "IsUnloading"]
+    foot = [e for e in scan_bitfields.scan(root / "foot.h")
+            if e.get("struct_name") == "FootClass"
+            and [f["name"] for f in e["fields"]] == want]
+    if len(foot) != 1 or foot[0]["status"] != "ok" or foot[0]["storage"] != "u32":
+        raise SystemExit(
+            "prepare_foot_td: expected one ok FootClass 8-bit bitfield "
+            "entry, got %s" % [(e.get("struct_name"), e["status"]) for e in foot])
+    widths = [(f["name"], f["width"], f["offset"]) for f in foot[0]["fields"]]
+    if widths != [(n, 1, i) for i, n in enumerate(want)]:
+        raise SystemExit(
+            "prepare_foot_td: FootClass flag widths moved: %s" % (widths,))
+    want_abs = ["IsActive", "IsRecentlyCreated"]
+    abstract = [e for e in scan_bitfields.scan(root / "footstub.h")
+                if e.get("struct_name") == "AbstractClass"
+                and [f["name"] for f in e["fields"]] == want_abs]
+    if len(abstract) != 1 or abstract[0]["status"] != "ok" \
+            or abstract[0]["storage"] != "u32":
+        raise SystemExit(
+            "prepare_foot_td: expected one ok AbstractClass 2-bit bitfield "
+            "entry, got %s" % [(e.get("struct_name"), e["status"])
+                               for e in abstract])
+    abs_widths = [(f["name"], f["width"], f["offset"])
+                  for f in abstract[0]["fields"]]
+    if abs_widths != [("IsActive", 1, 0), ("IsRecentlyCreated", 1, 1)]:
+        raise SystemExit(
+            "prepare_foot_td: AbstractClass flag widths moved: %s" % (abs_widths,))
+    abstract[0]["word_name"] = "Bits_IsActive"
+    (root / "bitfields.json").write_text(
+        json.dumps(foot + abstract, indent=2) + "\n")
+
+
 def main() -> int:
     root = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT
     changed = extract(root)
     changed = route(root) or changed
     assert_shipped(root)
+    # Pin Win32 long widths (32-bit) after the shipped-body asserts and
+    # before compiling: extract() resets foot.cpp/foot.h from the vendor
+    # copies each run, so the committed stub must be re-pinned with them
+    # or the two disagree on `long &` parameters.
+    from cnc_long import pin_long_file, ws_eq
+    for f in sorted(root.rglob("*")):
+        if f.suffix in (".cpp", ".h", ".hpp") and f.is_file():
+            pin_long_file(f)
     compile_one(root, "foot.cpp")
     compile_one(root, "footstub.cpp")
     text = preprocess(root)
@@ -212,6 +273,7 @@ def main() -> int:
             raise SystemExit("prepare_foot_td: `%s` is not reached by the module" % name)
     print("prepare_foot_td: %s, closure ok, 0 compile errors"
           % ("rewritten" if changed else "already prepared"))
+    write_bitfield_manifest(root)
     return 0
 
 

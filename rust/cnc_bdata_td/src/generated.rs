@@ -1,4 +1,24 @@
 use std::ffi::{c_char, c_void};
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub type RTTIType = u8;
 pub const RTTIType_RTTI_NONE: RTTIType = 0;
 pub const RTTIType_RTTI_INFANTRY: RTTIType = 1;
@@ -479,7 +499,7 @@ impl Default for BuildingHeap {
         unsafe {
             {
                 let mut __v: BuildingHeap = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -632,7 +652,7 @@ pub struct TechnoTypeClass {
     pub Cost: i32,
     pub Scenario: u8,
     pub Level: u8,
-    pub Pre: i64,
+    pub Pre: i32,
     pub Risk: i32,
     pub Reward: i32,
     pub MaxSpeed: MPHType,
@@ -648,7 +668,7 @@ impl TechnoTypeClass {
         mut name: i32,
         mut ininame: *const c_char,
         mut level: u8,
-        mut pre: i64,
+        mut pre: i32,
         mut is_leader: bool,
         mut is_scanner: bool,
         mut is_nominal: bool,
@@ -709,7 +729,7 @@ impl TechnoTypeClass {
         (&raw mut (*this).Cost).write(0_i32);
         (&raw mut (*this).Scenario).write(0_u8);
         (&raw mut (*this).Level).write(0_u8);
-        (&raw mut (*this).Pre).write(0_i64);
+        (&raw mut (*this).Pre).write(0_i32);
         (&raw mut (*this).Risk).write(0_i32);
         (&raw mut (*this).Reward).write(0_i32);
         (&raw mut (*this).MaxSpeed).write(0_u8);
@@ -803,7 +823,7 @@ pub struct BuildingTypeClass {
     pub Cost: i32,
     pub Scenario: u8,
     pub Level: u8,
-    pub Pre: i64,
+    pub Pre: i32,
     pub Risk: i32,
     pub Reward: i32,
     pub MaxSpeed: MPHType,
@@ -824,7 +844,7 @@ pub struct BuildingTypeClass {
     pub ExitPoint: u32,
     pub ExitList: *const i16,
     pub Type: StructType,
-    pub CanEnter: u64,
+    pub CanEnter: u32,
     pub StartFace: DirType,
     pub Capacity: u32,
     pub Power: i32,
@@ -843,7 +863,7 @@ pub unsafe fn construct(
         mut ininame: *const c_char,
         mut exitpoint: u32,
         mut level: u8,
-        mut pre: i64,
+        mut pre: i32,
         mut is_scanner: bool,
         mut is_regulated: bool,
         mut is_bibbed: bool,
@@ -877,7 +897,7 @@ pub unsafe fn construct(
         mut primary: WeaponType,
         mut secondary: WeaponType,
         mut armor: ArmorType,
-        mut canenter: u64,
+        mut canenter: u32,
         mut capacity: u32,
         mut power: i32,
         mut drain: i32,
@@ -936,7 +956,7 @@ pub unsafe fn construct(
         (&raw mut (*this).ExitPoint).write(0_u32);
         (&raw mut (*this).ExitList).write(std::ptr::null());
         (&raw mut (*this).Type).write((0 as c_char));
-        (&raw mut (*this).CanEnter).write(0_u64);
+        (&raw mut (*this).CanEnter).write(0_u32);
         (&raw mut (*this).StartFace).write(0_u8);
         (&raw mut (*this).Capacity).write(0_u32);
         (&raw mut (*this).Power).write(0_i32);
@@ -1539,7 +1559,7 @@ unsafe impl<T> Sync for ExitPyle_26_SyncCell<T> {}
 unsafe impl<T> Send for ExitPyle_26_SyncCell<T> {}
 
 unsafe fn __static_init_ExitPyle_26() -> ExitPyle_26_SyncCell<[i16; 14]> {
-    ExitPyle_26_SyncCell(unsafe { 
+    ExitPyle_26_SyncCell(unsafe {
     [
         ((((2) * (64)) + (1)) as i16),
         ((((2) * (64)) + (2)) as i16),
@@ -1589,7 +1609,7 @@ unsafe impl<T> Sync for ExitHand_27_SyncCell<T> {}
 unsafe impl<T> Send for ExitHand_27_SyncCell<T> {}
 
 unsafe fn __static_init_ExitHand_27() -> ExitHand_27_SyncCell<[i16; 13]> {
-    ExitHand_27_SyncCell(unsafe { 
+    ExitHand_27_SyncCell(unsafe {
     [
         ((((3) * (64)) + (2)) as i16),
         ((((3) * (64)) + (1)) as i16),
@@ -1638,7 +1658,7 @@ unsafe impl<T> Sync for ExitWeap_28_SyncCell<T> {}
 unsafe impl<T> Send for ExitWeap_28_SyncCell<T> {}
 
 unsafe fn __static_init_ExitWeap_28() -> ExitWeap_28_SyncCell<[i16; 10]> {
-    ExitWeap_28_SyncCell(unsafe { 
+    ExitWeap_28_SyncCell(unsafe {
     [
         ((((3) * (64)) + (-1_i32)) as i16),
         ((((3) * (64)) + (0)) as i16),
@@ -1684,7 +1704,7 @@ unsafe impl<T> Sync for ExitAirstrip_29_SyncCell<T> {}
 unsafe impl<T> Send for ExitAirstrip_29_SyncCell<T> {}
 
 unsafe fn __static_init_ExitAirstrip_29() -> ExitAirstrip_29_SyncCell<[i16; 17]> {
-    ExitAirstrip_29_SyncCell(unsafe { 
+    ExitAirstrip_29_SyncCell(unsafe {
         [
             ((((-1_i32) * (64)) + (-1_i32)) as i16),
             ((((0) * (64)) + (-1_i32)) as i16),
@@ -1704,7 +1724,7 @@ unsafe fn __static_init_ExitAirstrip_29() -> ExitAirstrip_29_SyncCell<[i16; 17]>
             ((((2) * (64)) + (4)) as i16),
             32767_i16,
         ]
-    
+
     })
 }
 
@@ -1737,7 +1757,7 @@ unsafe impl<T> Sync for OListSAM_30_SyncCell<T> {}
 unsafe impl<T> Send for OListSAM_30_SyncCell<T> {}
 
 unsafe fn __static_init_OListSAM_30() -> OListSAM_30_SyncCell<[i16; 3]> {
-    OListSAM_30_SyncCell(unsafe {  [(-64_i32 as i16), (-((64) - (1)) as i16), 32767_i16] 
+    OListSAM_30_SyncCell(unsafe {  [(-64_i32 as i16), (-((64) - (1)) as i16), 32767_i16]
     })
 }
 
@@ -1770,7 +1790,7 @@ unsafe impl<T> Sync for List32_31_SyncCell<T> {}
 unsafe impl<T> Send for List32_31_SyncCell<T> {}
 
 unsafe fn __static_init_List32_31() -> List32_31_SyncCell<[i16; 7]> {
-    List32_31_SyncCell(unsafe { 
+    List32_31_SyncCell(unsafe {
     [
         0_i16,
         1_i16,
@@ -1813,7 +1833,7 @@ unsafe impl<T> Sync for List22_0011_32_SyncCell<T> {}
 unsafe impl<T> Send for List22_0011_32_SyncCell<T> {}
 
 unsafe fn __static_init_List22_0011_32() -> List22_0011_32_SyncCell<[i16; 3]> {
-    List22_0011_32_SyncCell(unsafe {  [64_i16, (((64) + (1)) as i16), 32767_i16] 
+    List22_0011_32_SyncCell(unsafe {  [64_i16, (((64) + (1)) as i16), 32767_i16]
     })
 }
 
@@ -1846,7 +1866,7 @@ unsafe impl<T> Sync for List22_1100_33_SyncCell<T> {}
 unsafe impl<T> Send for List22_1100_33_SyncCell<T> {}
 
 unsafe fn __static_init_List22_1100_33() -> List22_1100_33_SyncCell<[i16; 3]> {
-    List22_1100_33_SyncCell(unsafe {  [0_i16, 1_i16, 32767_i16] 
+    List22_1100_33_SyncCell(unsafe {  [0_i16, 1_i16, 32767_i16]
     })
 }
 
@@ -1879,7 +1899,7 @@ unsafe impl<T> Sync for ListFix_34_SyncCell<T> {}
 unsafe impl<T> Send for ListFix_34_SyncCell<T> {}
 
 unsafe fn __static_init_ListFix_34() -> ListFix_34_SyncCell<[i16; 6]> {
-    ListFix_34_SyncCell(unsafe { 
+    ListFix_34_SyncCell(unsafe {
     [
         1_i16,
         64_i16,
@@ -1921,7 +1941,7 @@ unsafe impl<T> Sync for StoreList_35_SyncCell<T> {}
 unsafe impl<T> Send for StoreList_35_SyncCell<T> {}
 
 unsafe fn __static_init_StoreList_35() -> StoreList_35_SyncCell<[i16; 3]> {
-    StoreList_35_SyncCell(unsafe {  [0_i16, 1_i16, 32767_i16] 
+    StoreList_35_SyncCell(unsafe {  [0_i16, 1_i16, 32767_i16]
     })
 }
 
@@ -1954,7 +1974,7 @@ unsafe impl<T> Sync for List2_36_SyncCell<T> {}
 unsafe impl<T> Send for List2_36_SyncCell<T> {}
 
 unsafe fn __static_init_List2_36() -> List2_36_SyncCell<[i16; 5]> {
-    List2_36_SyncCell(unsafe { 
+    List2_36_SyncCell(unsafe {
     [0_i16, 1_i16, (((64) + (1)) as i16), 64_i16, 32767_i16]
 
     })
@@ -1989,7 +2009,7 @@ unsafe impl<T> Sync for List42_37_SyncCell<T> {}
 unsafe impl<T> Send for List42_37_SyncCell<T> {}
 
 unsafe fn __static_init_List42_37() -> List42_37_SyncCell<[i16; 9]> {
-    List42_37_SyncCell(unsafe { 
+    List42_37_SyncCell(unsafe {
     [
         0_i16,
         1_i16,
@@ -2034,7 +2054,7 @@ unsafe impl<T> Sync for ListWestwood_38_SyncCell<T> {}
 unsafe impl<T> Send for ListWestwood_38_SyncCell<T> {}
 
 unsafe fn __static_init_ListWestwood_38() -> ListWestwood_38_SyncCell<[i16; 7]> {
-    ListWestwood_38_SyncCell(unsafe { 
+    ListWestwood_38_SyncCell(unsafe {
         [
             1_i16,
             2_i16,
@@ -2044,7 +2064,7 @@ unsafe fn __static_init_ListWestwood_38() -> ListWestwood_38_SyncCell<[i16; 7]> 
             (((64) + (3)) as i16),
             32767_i16,
         ]
-    
+
     })
 }
 
@@ -2077,7 +2097,7 @@ unsafe impl<T> Sync for OListWestwood_39_SyncCell<T> {}
 unsafe impl<T> Send for OListWestwood_39_SyncCell<T> {}
 
 unsafe fn __static_init_OListWestwood_39() -> OListWestwood_39_SyncCell<[i16; 3]> {
-    OListWestwood_39_SyncCell(unsafe {  [0_i16, 64_i16, 32767_i16] 
+    OListWestwood_39_SyncCell(unsafe {  [0_i16, 64_i16, 32767_i16]
     })
 }
 
@@ -2110,7 +2130,7 @@ unsafe impl<T> Sync for ComList_40_SyncCell<T> {}
 unsafe impl<T> Send for ComList_40_SyncCell<T> {}
 
 unsafe fn __static_init_ComList_40() -> ComList_40_SyncCell<[i16; 4]> {
-    ComList_40_SyncCell(unsafe {  [0_i16, 64_i16, (((64) + (1)) as i16), 32767_i16] 
+    ComList_40_SyncCell(unsafe {  [0_i16, 64_i16, (((64) + (1)) as i16), 32767_i16]
     })
 }
 
@@ -2143,7 +2163,7 @@ unsafe impl<T> Sync for List21_41_SyncCell<T> {}
 unsafe impl<T> Send for List21_41_SyncCell<T> {}
 
 unsafe fn __static_init_List21_41() -> List21_41_SyncCell<[i16; 3]> {
-    List21_41_SyncCell(unsafe {  [0_i16, 1_i16, 32767_i16] 
+    List21_41_SyncCell(unsafe {  [0_i16, 1_i16, 32767_i16]
     })
 }
 
@@ -2176,7 +2196,7 @@ unsafe impl<T> Sync for ListWeap_42_SyncCell<T> {}
 unsafe impl<T> Send for ListWeap_42_SyncCell<T> {}
 
 unsafe fn __static_init_ListWeap_42() -> ListWeap_42_SyncCell<[i16; 7]> {
-    ListWeap_42_SyncCell(unsafe { 
+    ListWeap_42_SyncCell(unsafe {
     [
         (((64) * (1)) as i16),
         ((((64) * (1)) + (1)) as i16),
@@ -2219,7 +2239,7 @@ unsafe impl<T> Sync for List12_43_SyncCell<T> {}
 unsafe impl<T> Send for List12_43_SyncCell<T> {}
 
 unsafe fn __static_init_List12_43() -> List12_43_SyncCell<[i16; 2]> {
-    List12_43_SyncCell(unsafe {  [64_i16, 32767_i16] 
+    List12_43_SyncCell(unsafe {  [64_i16, 32767_i16]
     })
 }
 
@@ -2252,7 +2272,7 @@ unsafe impl<T> Sync for ListHand_44_SyncCell<T> {}
 unsafe impl<T> Send for ListHand_44_SyncCell<T> {}
 
 unsafe fn __static_init_ListHand_44() -> ListHand_44_SyncCell<[i16; 4]> {
-    ListHand_44_SyncCell(unsafe { 
+    ListHand_44_SyncCell(unsafe {
     [
         64_i16,
         (((64) + (1)) as i16),
@@ -2292,7 +2312,7 @@ unsafe impl<T> Sync for ListTmpl_45_SyncCell<T> {}
 unsafe impl<T> Send for ListTmpl_45_SyncCell<T> {}
 
 unsafe fn __static_init_ListTmpl_45() -> ListTmpl_45_SyncCell<[i16; 7]> {
-    ListTmpl_45_SyncCell(unsafe { 
+    ListTmpl_45_SyncCell(unsafe {
     [
         64_i16,
         (((64) + (1)) as i16),
@@ -2335,7 +2355,7 @@ unsafe impl<T> Sync for List0011_46_SyncCell<T> {}
 unsafe impl<T> Send for List0011_46_SyncCell<T> {}
 
 unsafe fn __static_init_List0011_46() -> List0011_46_SyncCell<[i16; 3]> {
-    List0011_46_SyncCell(unsafe { 
+    List0011_46_SyncCell(unsafe {
     [
         (((64) * (1)) as i16),
         ((((64) * (1)) + (1)) as i16),
@@ -2374,7 +2394,7 @@ unsafe impl<T> Sync for List1101_47_SyncCell<T> {}
 unsafe impl<T> Send for List1101_47_SyncCell<T> {}
 
 unsafe fn __static_init_List1101_47() -> List1101_47_SyncCell<[i16; 4]> {
-    List1101_47_SyncCell(unsafe { 
+    List1101_47_SyncCell(unsafe {
     [0_i16, 1_i16, ((((64) * (1)) + (1)) as i16), 32767_i16]
 
     })
@@ -2409,7 +2429,7 @@ unsafe impl<T> Sync for List11_48_SyncCell<T> {}
 unsafe impl<T> Send for List11_48_SyncCell<T> {}
 
 unsafe fn __static_init_List11_48() -> List11_48_SyncCell<[i16; 3]> {
-    List11_48_SyncCell(unsafe {  [0_i16, 1_i16, 32767_i16] 
+    List11_48_SyncCell(unsafe {  [0_i16, 1_i16, 32767_i16]
     })
 }
 
@@ -2442,7 +2462,7 @@ unsafe impl<T> Sync for List1_49_SyncCell<T> {}
 unsafe impl<T> Send for List1_49_SyncCell<T> {}
 
 unsafe fn __static_init_List1_49() -> List1_49_SyncCell<[i16; 2]> {
-    List1_49_SyncCell(unsafe {  [0_i16, 32767_i16] 
+    List1_49_SyncCell(unsafe {  [0_i16, 32767_i16]
     })
 }
 
@@ -2475,7 +2495,7 @@ unsafe impl<T> Sync for List1100_50_SyncCell<T> {}
 unsafe impl<T> Send for List1100_50_SyncCell<T> {}
 
 unsafe fn __static_init_List1100_50() -> List1100_50_SyncCell<[i16; 3]> {
-    List1100_50_SyncCell(unsafe {  [0_i16, 1_i16, 32767_i16] 
+    List1100_50_SyncCell(unsafe {  [0_i16, 1_i16, 32767_i16]
     })
 }
 
@@ -2508,7 +2528,7 @@ unsafe impl<T> Sync for List0010_51_SyncCell<T> {}
 unsafe impl<T> Send for List0010_51_SyncCell<T> {}
 
 unsafe fn __static_init_List0010_51() -> List0010_51_SyncCell<[i16; 2]> {
-    List0010_51_SyncCell(unsafe {  [64_i16, 32767_i16] 
+    List0010_51_SyncCell(unsafe {  [64_i16, 32767_i16]
     })
 }
 
@@ -2541,7 +2561,7 @@ unsafe impl<T> Sync for List1000_52_SyncCell<T> {}
 unsafe impl<T> Send for List1000_52_SyncCell<T> {}
 
 unsafe fn __static_init_List1000_52() -> List1000_52_SyncCell<[i16; 2]> {
-    List1000_52_SyncCell(unsafe {  [0_i16, 32767_i16] 
+    List1000_52_SyncCell(unsafe {  [0_i16, 32767_i16]
     })
 }
 
@@ -2574,7 +2594,7 @@ unsafe impl<T> Sync for List0100_53_SyncCell<T> {}
 unsafe impl<T> Send for List0100_53_SyncCell<T> {}
 
 unsafe fn __static_init_List0100_53() -> List0100_53_SyncCell<[i16; 2]> {
-    List0100_53_SyncCell(unsafe {  [1_i16, 32767_i16] 
+    List0100_53_SyncCell(unsafe {  [1_i16, 32767_i16]
     })
 }
 
@@ -2607,7 +2627,7 @@ unsafe impl<T> Sync for List0111_54_SyncCell<T> {}
 unsafe impl<T> Send for List0111_54_SyncCell<T> {}
 
 unsafe fn __static_init_List0111_54() -> List0111_54_SyncCell<[i16; 4]> {
-    List0111_54_SyncCell(unsafe { 
+    List0111_54_SyncCell(unsafe {
     [
         1_i16,
         (((64) * (1)) as i16),
@@ -2647,7 +2667,7 @@ unsafe impl<T> Sync for List1011_55_SyncCell<T> {}
 unsafe impl<T> Send for List1011_55_SyncCell<T> {}
 
 unsafe fn __static_init_List1011_55() -> List1011_55_SyncCell<[i16; 4]> {
-    List1011_55_SyncCell(unsafe { 
+    List1011_55_SyncCell(unsafe {
     [
         0_i16,
         (((64) * (1)) as i16),
@@ -2687,7 +2707,7 @@ unsafe impl<T> Sync for List010111000_56_SyncCell<T> {}
 unsafe impl<T> Send for List010111000_56_SyncCell<T> {}
 
 unsafe fn __static_init_List010111000_56() -> List010111000_56_SyncCell<[i16; 5]> {
-    List010111000_56_SyncCell(unsafe { 
+    List010111000_56_SyncCell(unsafe {
         [
             1_i16,
             (((64) * (1)) as i16),
@@ -2695,7 +2715,7 @@ unsafe fn __static_init_List010111000_56() -> List010111000_56_SyncCell<[i16; 5]
             ((((64) * (1)) + (2)) as i16),
             32767_i16,
         ]
-    
+
     })
 }
 
@@ -2728,7 +2748,7 @@ unsafe impl<T> Sync for List101000111_57_SyncCell<T> {}
 unsafe impl<T> Send for List101000111_57_SyncCell<T> {}
 
 unsafe fn __static_init_List101000111_57() -> List101000111_57_SyncCell<[i16; 6]> {
-    List101000111_57_SyncCell(unsafe { 
+    List101000111_57_SyncCell(unsafe {
         [
             0_i16,
             2_i16,
@@ -2737,7 +2757,7 @@ unsafe fn __static_init_List101000111_57() -> List101000111_57_SyncCell<[i16; 6]
             ((((64) * (2)) + (2)) as i16),
             32767_i16,
         ]
-    
+
     })
 }
 
@@ -2770,7 +2790,7 @@ unsafe impl<T> Sync for OListFix_58_SyncCell<T> {}
 unsafe impl<T> Send for OListFix_58_SyncCell<T> {}
 
 unsafe fn __static_init_OListFix_58() -> OListFix_58_SyncCell<[i16; 5]> {
-    OListFix_58_SyncCell(unsafe { 
+    OListFix_58_SyncCell(unsafe {
     [
         0_i16,
         2_i16,
@@ -2811,7 +2831,7 @@ unsafe impl<T> Sync for OListWeap_59_SyncCell<T> {}
 unsafe impl<T> Send for OListWeap_59_SyncCell<T> {}
 
 unsafe fn __static_init_OListWeap_59() -> OListWeap_59_SyncCell<[i16; 4]> {
-    OListWeap_59_SyncCell(unsafe {  [0_i16, 1_i16, 2_i16, 32767_i16] 
+    OListWeap_59_SyncCell(unsafe {  [0_i16, 1_i16, 2_i16, 32767_i16]
     })
 }
 
@@ -2844,7 +2864,7 @@ unsafe impl<T> Sync for OComList_60_SyncCell<T> {}
 unsafe impl<T> Send for OComList_60_SyncCell<T> {}
 
 unsafe fn __static_init_OComList_60() -> OComList_60_SyncCell<[i16; 2]> {
-    OComList_60_SyncCell(unsafe {  [1_i16, 32767_i16] 
+    OComList_60_SyncCell(unsafe {  [1_i16, 32767_i16]
     })
 }
 
@@ -2877,7 +2897,7 @@ unsafe impl<T> Sync for OList12_61_SyncCell<T> {}
 unsafe impl<T> Send for OList12_61_SyncCell<T> {}
 
 unsafe fn __static_init_OList12_61() -> OList12_61_SyncCell<[i16; 2]> {
-    OList12_61_SyncCell(unsafe {  [0_i16, 32767_i16] 
+    OList12_61_SyncCell(unsafe {  [0_i16, 32767_i16]
     })
 }
 
@@ -2910,7 +2930,7 @@ unsafe impl<T> Sync for OListHand_62_SyncCell<T> {}
 unsafe impl<T> Send for OListHand_62_SyncCell<T> {}
 
 unsafe fn __static_init_OListHand_62() -> OListHand_62_SyncCell<[i16; 5]> {
-    OListHand_62_SyncCell(unsafe { 
+    OListHand_62_SyncCell(unsafe {
     [
         0_i16,
         1_i16,
@@ -2951,7 +2971,7 @@ unsafe impl<T> Sync for OListTmpl_63_SyncCell<T> {}
 unsafe impl<T> Send for OListTmpl_63_SyncCell<T> {}
 
 unsafe fn __static_init_OListTmpl_63() -> OListTmpl_63_SyncCell<[i16; 4]> {
-    OListTmpl_63_SyncCell(unsafe {  [0_i16, 1_i16, 2_i16, 32767_i16] 
+    OListTmpl_63_SyncCell(unsafe {  [0_i16, 1_i16, 2_i16, 32767_i16]
     })
 }
 
@@ -2984,7 +3004,7 @@ unsafe impl<T> Sync for ClassTemple_64_SyncCell<T> {}
 unsafe impl<T> Send for ClassTemple_64_SyncCell<T> {}
 
 unsafe fn __static_init_ClassTemple_64() -> ClassTemple_64_SyncCell<BuildingTypeClass> {
-    ClassTemple_64_SyncCell(unsafe { 
+    ClassTemple_64_SyncCell(unsafe {
         {
             let mut __v: BuildingTypeClass = std::mem::zeroed();
             BuildingTypeClass::construct(
@@ -2992,9 +3012,9 @@ unsafe fn __static_init_ClassTemple_64() -> ClassTemple_64_SyncCell<BuildingType
                 StructType_STRUCT_TEMPLE,
                 176,
                 c"TMPL".as_ptr(),
-                ((((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u32),
                 7_u8,
-                ((1_i64) << (StructType_STRUCT_RADAR as i32)),
+                (((1_i64) << (StructType_STRUCT_RADAR as i32)) as i32),
                 false,
                 false,
                 true,
@@ -3035,7 +3055,7 @@ unsafe fn __static_init_ClassTemple_64() -> ClassTemple_64_SyncCell<BuildingType
                 WeaponType_WEAPON_NONE,
                 WeaponType_WEAPON_NONE,
                 ArmorType_ARMOR_ALUMINUM,
-                0_u64,
+                0_u32,
                 0_u32,
                 0,
                 150,
@@ -3047,7 +3067,7 @@ unsafe fn __static_init_ClassTemple_64() -> ClassTemple_64_SyncCell<BuildingType
             );
             __v
         }
-    
+
     })
 }
 
@@ -3080,7 +3100,7 @@ unsafe impl<T> Sync for ClassEye_65_SyncCell<T> {}
 unsafe impl<T> Send for ClassEye_65_SyncCell<T> {}
 
 unsafe fn __static_init_ClassEye_65() -> ClassEye_65_SyncCell<BuildingTypeClass> {
-    ClassEye_65_SyncCell(unsafe { 
+    ClassEye_65_SyncCell(unsafe {
         {
             let mut __v: BuildingTypeClass = std::mem::zeroed();
             BuildingTypeClass::construct(
@@ -3088,9 +3108,9 @@ unsafe fn __static_init_ClassEye_65() -> ClassEye_65_SyncCell<BuildingTypeClass>
                 StructType_STRUCT_EYE,
                 91,
                 c"EYE".as_ptr(),
-                ((((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u32),
                 7_u8,
-                ((1_i64) << (StructType_STRUCT_RADAR as i32)),
+                (((1_i64) << (StructType_STRUCT_RADAR as i32)) as i32),
                 false,
                 true,
                 true,
@@ -3131,7 +3151,7 @@ unsafe fn __static_init_ClassEye_65() -> ClassEye_65_SyncCell<BuildingTypeClass>
                 WeaponType_WEAPON_NONE,
                 WeaponType_WEAPON_NONE,
                 ArmorType_ARMOR_WOOD,
-                0_u64,
+                0_u32,
                 0_u32,
                 0,
                 200,
@@ -3143,7 +3163,7 @@ unsafe fn __static_init_ClassEye_65() -> ClassEye_65_SyncCell<BuildingTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -3176,7 +3196,7 @@ unsafe impl<T> Sync for ClassWeapon_66_SyncCell<T> {}
 unsafe impl<T> Send for ClassWeapon_66_SyncCell<T> {}
 
 unsafe fn __static_init_ClassWeapon_66() -> ClassWeapon_66_SyncCell<BuildingTypeClass> {
-    ClassWeapon_66_SyncCell(unsafe { 
+    ClassWeapon_66_SyncCell(unsafe {
         {
             let mut __v: BuildingTypeClass = std::mem::zeroed();
             BuildingTypeClass::construct(
@@ -3184,11 +3204,11 @@ unsafe fn __static_init_ClassWeapon_66() -> ClassWeapon_66_SyncCell<BuildingType
                 StructType_STRUCT_WEAP,
                 171,
                 c"WEAP".as_ptr(),
-                (((((((10) + ((24) / (2))) * (256)) / (24))
+                ((((((10) + ((24) / (2))) * (256)) / (24))
                     + (((((((24) * (3)) - ((24) / (2))) - (21)) * (256)) / (24)) << (16)))
-                    as u64) as u32),
+                    as u32),
                 2_u8,
-                ((1_i64) << (StructType_STRUCT_REFINERY as i32)),
+                (((1_i64) << (StructType_STRUCT_REFINERY as i32)) as i32),
                 false,
                 false,
                 true,
@@ -3229,7 +3249,7 @@ unsafe fn __static_init_ClassWeapon_66() -> ClassWeapon_66_SyncCell<BuildingType
                 WeaponType_WEAPON_NONE,
                 WeaponType_WEAPON_NONE,
                 ArmorType_ARMOR_ALUMINUM,
-                0_u64,
+                0_u32,
                 0_u32,
                 0,
                 30,
@@ -3241,7 +3261,7 @@ unsafe fn __static_init_ClassWeapon_66() -> ClassWeapon_66_SyncCell<BuildingType
             );
             __v
         }
-    
+
     })
 }
 
@@ -3274,7 +3294,7 @@ unsafe impl<T> Sync for ClassGTower_67_SyncCell<T> {}
 unsafe impl<T> Send for ClassGTower_67_SyncCell<T> {}
 
 unsafe fn __static_init_ClassGTower_67() -> ClassGTower_67_SyncCell<BuildingTypeClass> {
-    ClassGTower_67_SyncCell(unsafe { 
+    ClassGTower_67_SyncCell(unsafe {
         {
             let mut __v: BuildingTypeClass = std::mem::zeroed();
             BuildingTypeClass::construct(
@@ -3282,9 +3302,9 @@ unsafe fn __static_init_ClassGTower_67() -> ClassGTower_67_SyncCell<BuildingType
                 StructType_STRUCT_GTOWER,
                 111,
                 c"GTWR".as_ptr(),
-                ((((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u32),
                 2_u8,
-                ((1_i64) << (StructType_STRUCT_BARRACKS as i32)),
+                (((1_i64) << (StructType_STRUCT_BARRACKS as i32)) as i32),
                 true,
                 false,
                 false,
@@ -3325,7 +3345,7 @@ unsafe fn __static_init_ClassGTower_67() -> ClassGTower_67_SyncCell<BuildingType
                 WeaponType_WEAPON_CHAIN_GUN,
                 WeaponType_WEAPON_NONE,
                 ArmorType_ARMOR_WOOD,
-                0_u64,
+                0_u32,
                 0_u32,
                 0,
                 10,
@@ -3337,7 +3357,7 @@ unsafe fn __static_init_ClassGTower_67() -> ClassGTower_67_SyncCell<BuildingType
             );
             __v
         }
-    
+
     })
 }
 
@@ -3370,7 +3390,7 @@ unsafe impl<T> Sync for ClassATower_68_SyncCell<T> {}
 unsafe impl<T> Send for ClassATower_68_SyncCell<T> {}
 
 unsafe fn __static_init_ClassATower_68() -> ClassATower_68_SyncCell<BuildingTypeClass> {
-    ClassATower_68_SyncCell(unsafe { 
+    ClassATower_68_SyncCell(unsafe {
         {
             let mut __v: BuildingTypeClass = std::mem::zeroed();
             BuildingTypeClass::construct(
@@ -3378,9 +3398,9 @@ unsafe fn __static_init_ClassATower_68() -> ClassATower_68_SyncCell<BuildingType
                 StructType_STRUCT_ATOWER,
                 172,
                 c"ATWR".as_ptr(),
-                ((((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u32),
                 4_u8,
-                ((1_i64) << (StructType_STRUCT_RADAR as i32)),
+                (((1_i64) << (StructType_STRUCT_RADAR as i32)) as i32),
                 true,
                 false,
                 false,
@@ -3421,7 +3441,7 @@ unsafe fn __static_init_ClassATower_68() -> ClassATower_68_SyncCell<BuildingType
                 WeaponType_WEAPON_TOW_TWO,
                 WeaponType_WEAPON_NONE,
                 ArmorType_ARMOR_ALUMINUM,
-                0_u64,
+                0_u32,
                 0_u32,
                 0,
                 20,
@@ -3433,7 +3453,7 @@ unsafe fn __static_init_ClassATower_68() -> ClassATower_68_SyncCell<BuildingType
             );
             __v
         }
-    
+
     })
 }
 
@@ -3466,7 +3486,7 @@ unsafe impl<T> Sync for ClassObelisk_69_SyncCell<T> {}
 unsafe impl<T> Send for ClassObelisk_69_SyncCell<T> {}
 
 unsafe fn __static_init_ClassObelisk_69() -> ClassObelisk_69_SyncCell<BuildingTypeClass> {
-    ClassObelisk_69_SyncCell(unsafe { 
+    ClassObelisk_69_SyncCell(unsafe {
         {
             let mut __v: BuildingTypeClass = std::mem::zeroed();
             BuildingTypeClass::construct(
@@ -3474,9 +3494,9 @@ unsafe fn __static_init_ClassObelisk_69() -> ClassObelisk_69_SyncCell<BuildingTy
                 StructType_STRUCT_OBELISK,
                 173,
                 c"OBLI".as_ptr(),
-                ((((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u32),
                 4_u8,
-                ((1_i64) << (StructType_STRUCT_RADAR as i32)),
+                (((1_i64) << (StructType_STRUCT_RADAR as i32)) as i32),
                 true,
                 false,
                 false,
@@ -3517,7 +3537,7 @@ unsafe fn __static_init_ClassObelisk_69() -> ClassObelisk_69_SyncCell<BuildingTy
                 WeaponType_WEAPON_OBELISK_LASER,
                 WeaponType_WEAPON_NONE,
                 ArmorType_ARMOR_ALUMINUM,
-                0_u64,
+                0_u32,
                 0_u32,
                 0,
                 150,
@@ -3529,7 +3549,7 @@ unsafe fn __static_init_ClassObelisk_69() -> ClassObelisk_69_SyncCell<BuildingTy
             );
             __v
         }
-    
+
     })
 }
 
@@ -3562,7 +3582,7 @@ unsafe impl<T> Sync for ClassTurret_70_SyncCell<T> {}
 unsafe impl<T> Send for ClassTurret_70_SyncCell<T> {}
 
 unsafe fn __static_init_ClassTurret_70() -> ClassTurret_70_SyncCell<BuildingTypeClass> {
-    ClassTurret_70_SyncCell(unsafe { 
+    ClassTurret_70_SyncCell(unsafe {
         {
             let mut __v: BuildingTypeClass = std::mem::zeroed();
             BuildingTypeClass::construct(
@@ -3570,9 +3590,9 @@ unsafe fn __static_init_ClassTurret_70() -> ClassTurret_70_SyncCell<BuildingType
                 StructType_STRUCT_TURRET,
                 155,
                 c"GUN".as_ptr(),
-                ((((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u32),
                 2_u8,
-                ((1_i64) << (StructType_STRUCT_BARRACKS as i32)),
+                (((1_i64) << (StructType_STRUCT_BARRACKS as i32)) as i32),
                 true,
                 false,
                 false,
@@ -3613,7 +3633,7 @@ unsafe fn __static_init_ClassTurret_70() -> ClassTurret_70_SyncCell<BuildingType
                 WeaponType_WEAPON_TURRET_GUN,
                 WeaponType_WEAPON_NONE,
                 ArmorType_ARMOR_STEEL,
-                0_u64,
+                0_u32,
                 0_u32,
                 0,
                 20,
@@ -3625,7 +3645,7 @@ unsafe fn __static_init_ClassTurret_70() -> ClassTurret_70_SyncCell<BuildingType
             );
             __v
         }
-    
+
     })
 }
 
@@ -3658,7 +3678,7 @@ unsafe impl<T> Sync for ClassConst_71_SyncCell<T> {}
 unsafe impl<T> Send for ClassConst_71_SyncCell<T> {}
 
 unsafe fn __static_init_ClassConst_71() -> ClassConst_71_SyncCell<BuildingTypeClass> {
-    ClassConst_71_SyncCell(unsafe { 
+    ClassConst_71_SyncCell(unsafe {
         {
             let mut __v: BuildingTypeClass = std::mem::zeroed();
             BuildingTypeClass::construct(
@@ -3666,9 +3686,9 @@ unsafe fn __static_init_ClassConst_71() -> ClassConst_71_SyncCell<BuildingTypeCl
                 StructType_STRUCT_CONST,
                 116,
                 c"FACT".as_ptr(),
-                ((((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u32),
                 99_u8,
-                0_i64,
+                0_i32,
                 false,
                 false,
                 true,
@@ -3710,7 +3730,7 @@ unsafe fn __static_init_ClassConst_71() -> ClassConst_71_SyncCell<BuildingTypeCl
                 WeaponType_WEAPON_NONE,
                 WeaponType_WEAPON_NONE,
                 ArmorType_ARMOR_WOOD,
-                0_u64,
+                0_u32,
                 0_u32,
                 30,
                 15,
@@ -3722,7 +3742,7 @@ unsafe fn __static_init_ClassConst_71() -> ClassConst_71_SyncCell<BuildingTypeCl
             );
             __v
         }
-    
+
     })
 }
 
@@ -3755,7 +3775,7 @@ unsafe impl<T> Sync for ClassRefinery_72_SyncCell<T> {}
 unsafe impl<T> Send for ClassRefinery_72_SyncCell<T> {}
 
 unsafe fn __static_init_ClassRefinery_72() -> ClassRefinery_72_SyncCell<BuildingTypeClass> {
-    ClassRefinery_72_SyncCell(unsafe { 
+    ClassRefinery_72_SyncCell(unsafe {
         {
             let mut __v: BuildingTypeClass = std::mem::zeroed();
             BuildingTypeClass::construct(
@@ -3763,9 +3783,9 @@ unsafe fn __static_init_ClassRefinery_72() -> ClassRefinery_72_SyncCell<Building
                 StructType_STRUCT_REFINERY,
                 117,
                 c"PROC".as_ptr(),
-                ((((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u32),
                 1_u8,
-                ((1_i64) << (StructType_STRUCT_POWER as i32)),
+                (((1_i64) << (StructType_STRUCT_POWER as i32)) as i32),
                 false,
                 false,
                 true,
@@ -3807,7 +3827,7 @@ unsafe fn __static_init_ClassRefinery_72() -> ClassRefinery_72_SyncCell<Building
                 WeaponType_WEAPON_NONE,
                 WeaponType_WEAPON_NONE,
                 ArmorType_ARMOR_WOOD,
-                0_u64,
+                0_u32,
                 1000_u32,
                 10,
                 40,
@@ -3819,7 +3839,7 @@ unsafe fn __static_init_ClassRefinery_72() -> ClassRefinery_72_SyncCell<Building
             );
             __v
         }
-    
+
     })
 }
 
@@ -3852,7 +3872,7 @@ unsafe impl<T> Sync for ClassStorage_73_SyncCell<T> {}
 unsafe impl<T> Send for ClassStorage_73_SyncCell<T> {}
 
 unsafe fn __static_init_ClassStorage_73() -> ClassStorage_73_SyncCell<BuildingTypeClass> {
-    ClassStorage_73_SyncCell(unsafe { 
+    ClassStorage_73_SyncCell(unsafe {
         {
             let mut __v: BuildingTypeClass = std::mem::zeroed();
             BuildingTypeClass::construct(
@@ -3860,9 +3880,9 @@ unsafe fn __static_init_ClassStorage_73() -> ClassStorage_73_SyncCell<BuildingTy
                 StructType_STRUCT_STORAGE,
                 115,
                 c"SILO".as_ptr(),
-                ((((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u32),
                 1_u8,
-                ((1_i64) << (StructType_STRUCT_REFINERY as i32)),
+                (((1_i64) << (StructType_STRUCT_REFINERY as i32)) as i32),
                 false,
                 false,
                 true,
@@ -3904,7 +3924,7 @@ unsafe fn __static_init_ClassStorage_73() -> ClassStorage_73_SyncCell<BuildingTy
                 WeaponType_WEAPON_NONE,
                 WeaponType_WEAPON_NONE,
                 ArmorType_ARMOR_WOOD,
-                0_u64,
+                0_u32,
                 1500_u32,
                 0,
                 10,
@@ -3916,7 +3936,7 @@ unsafe fn __static_init_ClassStorage_73() -> ClassStorage_73_SyncCell<BuildingTy
             );
             __v
         }
-    
+
     })
 }
 
@@ -3949,7 +3969,7 @@ unsafe impl<T> Sync for ClassHelipad_74_SyncCell<T> {}
 unsafe impl<T> Send for ClassHelipad_74_SyncCell<T> {}
 
 unsafe fn __static_init_ClassHelipad_74() -> ClassHelipad_74_SyncCell<BuildingTypeClass> {
-    ClassHelipad_74_SyncCell(unsafe { 
+    ClassHelipad_74_SyncCell(unsafe {
         {
             let mut __v: BuildingTypeClass = std::mem::zeroed();
             BuildingTypeClass::construct(
@@ -3957,9 +3977,9 @@ unsafe fn __static_init_ClassHelipad_74() -> ClassHelipad_74_SyncCell<BuildingTy
                 StructType_STRUCT_HELIPAD,
                 113,
                 c"HPAD".as_ptr(),
-                ((((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u32),
                 6_u8,
-                ((1_i64) << (StructType_STRUCT_BARRACKS as i32)),
+                (((1_i64) << (StructType_STRUCT_BARRACKS as i32)) as i32),
                 false,
                 false,
                 true,
@@ -4001,7 +4021,7 @@ unsafe fn __static_init_ClassHelipad_74() -> ClassHelipad_74_SyncCell<BuildingTy
                 WeaponType_WEAPON_NONE,
                 WeaponType_WEAPON_NONE,
                 ArmorType_ARMOR_WOOD,
-                0_u64,
+                0_u32,
                 0_u32,
                 0,
                 10,
@@ -4013,7 +4033,7 @@ unsafe fn __static_init_ClassHelipad_74() -> ClassHelipad_74_SyncCell<BuildingTy
             );
             __v
         }
-    
+
     })
 }
 
@@ -4046,7 +4066,7 @@ unsafe impl<T> Sync for ClassCommand_75_SyncCell<T> {}
 unsafe impl<T> Send for ClassCommand_75_SyncCell<T> {}
 
 unsafe fn __static_init_ClassCommand_75() -> ClassCommand_75_SyncCell<BuildingTypeClass> {
-    ClassCommand_75_SyncCell(unsafe { 
+    ClassCommand_75_SyncCell(unsafe {
         {
             let mut __v: BuildingTypeClass = std::mem::zeroed();
             BuildingTypeClass::construct(
@@ -4054,9 +4074,9 @@ unsafe fn __static_init_ClassCommand_75() -> ClassCommand_75_SyncCell<BuildingTy
                 StructType_STRUCT_RADAR,
                 112,
                 c"HQ".as_ptr(),
-                ((((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u32),
                 2_u8,
-                ((1_i64) << (StructType_STRUCT_REFINERY as i32)),
+                (((1_i64) << (StructType_STRUCT_REFINERY as i32)) as i32),
                 true,
                 true,
                 true,
@@ -4098,7 +4118,7 @@ unsafe fn __static_init_ClassCommand_75() -> ClassCommand_75_SyncCell<BuildingTy
                 WeaponType_WEAPON_NONE,
                 WeaponType_WEAPON_NONE,
                 ArmorType_ARMOR_WOOD,
-                0_u64,
+                0_u32,
                 0_u32,
                 0,
                 40,
@@ -4110,7 +4130,7 @@ unsafe fn __static_init_ClassCommand_75() -> ClassCommand_75_SyncCell<BuildingTy
             );
             __v
         }
-    
+
     })
 }
 
@@ -4143,7 +4163,7 @@ unsafe impl<T> Sync for ClassSAM_76_SyncCell<T> {}
 unsafe impl<T> Send for ClassSAM_76_SyncCell<T> {}
 
 unsafe fn __static_init_ClassSAM_76() -> ClassSAM_76_SyncCell<BuildingTypeClass> {
-    ClassSAM_76_SyncCell(unsafe { 
+    ClassSAM_76_SyncCell(unsafe {
         {
             let mut __v: BuildingTypeClass = std::mem::zeroed();
             BuildingTypeClass::construct(
@@ -4151,9 +4171,9 @@ unsafe fn __static_init_ClassSAM_76() -> ClassSAM_76_SyncCell<BuildingTypeClass>
                 StructType_STRUCT_SAM,
                 90,
                 c"SAM".as_ptr(),
-                ((((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u32),
                 6_u8,
-                ((1_i64) << (StructType_STRUCT_BARRACKS as i32)),
+                (((1_i64) << (StructType_STRUCT_BARRACKS as i32)) as i32),
                 false,
                 false,
                 false,
@@ -4194,7 +4214,7 @@ unsafe fn __static_init_ClassSAM_76() -> ClassSAM_76_SyncCell<BuildingTypeClass>
                 WeaponType_WEAPON_NIKE,
                 WeaponType_WEAPON_NONE,
                 ArmorType_ARMOR_STEEL,
-                0_u64,
+                0_u32,
                 0_u32,
                 0,
                 20,
@@ -4206,7 +4226,7 @@ unsafe fn __static_init_ClassSAM_76() -> ClassSAM_76_SyncCell<BuildingTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -4239,7 +4259,7 @@ unsafe impl<T> Sync for ClassAirStrip_77_SyncCell<T> {}
 unsafe impl<T> Send for ClassAirStrip_77_SyncCell<T> {}
 
 unsafe fn __static_init_ClassAirStrip_77() -> ClassAirStrip_77_SyncCell<BuildingTypeClass> {
-    ClassAirStrip_77_SyncCell(unsafe { 
+    ClassAirStrip_77_SyncCell(unsafe {
         {
             let mut __v: BuildingTypeClass = std::mem::zeroed();
             BuildingTypeClass::construct(
@@ -4247,9 +4267,9 @@ unsafe fn __static_init_ClassAirStrip_77() -> ClassAirStrip_77_SyncCell<Building
                 StructType_STRUCT_AIRSTRIP,
                 114,
                 c"AFLD".as_ptr(),
-                ((((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u32),
                 2_u8,
-                ((1_i64) << (StructType_STRUCT_REFINERY as i32)),
+                (((1_i64) << (StructType_STRUCT_REFINERY as i32)) as i32),
                 false,
                 true,
                 true,
@@ -4290,7 +4310,7 @@ unsafe fn __static_init_ClassAirStrip_77() -> ClassAirStrip_77_SyncCell<Building
                 WeaponType_WEAPON_NONE,
                 WeaponType_WEAPON_NONE,
                 ArmorType_ARMOR_STEEL,
-                0_u64,
+                0_u32,
                 0_u32,
                 0,
                 30,
@@ -4302,7 +4322,7 @@ unsafe fn __static_init_ClassAirStrip_77() -> ClassAirStrip_77_SyncCell<Building
             );
             __v
         }
-    
+
     })
 }
 
@@ -4335,7 +4355,7 @@ unsafe impl<T> Sync for ClassPower_78_SyncCell<T> {}
 unsafe impl<T> Send for ClassPower_78_SyncCell<T> {}
 
 unsafe fn __static_init_ClassPower_78() -> ClassPower_78_SyncCell<BuildingTypeClass> {
-    ClassPower_78_SyncCell(unsafe { 
+    ClassPower_78_SyncCell(unsafe {
         {
             let mut __v: BuildingTypeClass = std::mem::zeroed();
             BuildingTypeClass::construct(
@@ -4343,9 +4363,9 @@ unsafe fn __static_init_ClassPower_78() -> ClassPower_78_SyncCell<BuildingTypeCl
                 StructType_STRUCT_POWER,
                 159,
                 c"NUKE".as_ptr(),
-                ((((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u32),
                 0_u8,
-                0_i64,
+                0_i32,
                 false,
                 true,
                 true,
@@ -4387,7 +4407,7 @@ unsafe fn __static_init_ClassPower_78() -> ClassPower_78_SyncCell<BuildingTypeCl
                 WeaponType_WEAPON_NONE,
                 WeaponType_WEAPON_NONE,
                 ArmorType_ARMOR_WOOD,
-                0_u64,
+                0_u32,
                 0_u32,
                 100,
                 0,
@@ -4399,7 +4419,7 @@ unsafe fn __static_init_ClassPower_78() -> ClassPower_78_SyncCell<BuildingTypeCl
             );
             __v
         }
-    
+
     })
 }
 
@@ -4432,7 +4452,7 @@ unsafe impl<T> Sync for ClassAdvancedPower_79_SyncCell<T> {}
 unsafe impl<T> Send for ClassAdvancedPower_79_SyncCell<T> {}
 
 unsafe fn __static_init_ClassAdvancedPower_79() -> ClassAdvancedPower_79_SyncCell<BuildingTypeClass> {
-    ClassAdvancedPower_79_SyncCell(unsafe { 
+    ClassAdvancedPower_79_SyncCell(unsafe {
         {
             let mut __v: BuildingTypeClass = std::mem::zeroed();
             BuildingTypeClass::construct(
@@ -4440,9 +4460,9 @@ unsafe fn __static_init_ClassAdvancedPower_79() -> ClassAdvancedPower_79_SyncCel
                 StructType_STRUCT_ADVANCED_POWER,
                 160,
                 c"NUK2".as_ptr(),
-                ((((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u32),
                 5_u8,
-                ((1_i64) << (StructType_STRUCT_POWER as i32)),
+                (((1_i64) << (StructType_STRUCT_POWER as i32)) as i32),
                 false,
                 true,
                 true,
@@ -4484,7 +4504,7 @@ unsafe fn __static_init_ClassAdvancedPower_79() -> ClassAdvancedPower_79_SyncCel
                 WeaponType_WEAPON_NONE,
                 WeaponType_WEAPON_NONE,
                 ArmorType_ARMOR_WOOD,
-                0_u64,
+                0_u32,
                 0_u32,
                 200,
                 0,
@@ -4496,7 +4516,7 @@ unsafe fn __static_init_ClassAdvancedPower_79() -> ClassAdvancedPower_79_SyncCel
             );
             __v
         }
-    
+
     })
 }
 
@@ -4529,7 +4549,7 @@ unsafe impl<T> Sync for ClassHospital_80_SyncCell<T> {}
 unsafe impl<T> Send for ClassHospital_80_SyncCell<T> {}
 
 unsafe fn __static_init_ClassHospital_80() -> ClassHospital_80_SyncCell<BuildingTypeClass> {
-    ClassHospital_80_SyncCell(unsafe { 
+    ClassHospital_80_SyncCell(unsafe {
         {
             let mut __v: BuildingTypeClass = std::mem::zeroed();
             BuildingTypeClass::construct(
@@ -4537,9 +4557,9 @@ unsafe fn __static_init_ClassHospital_80() -> ClassHospital_80_SyncCell<Building
                 StructType_STRUCT_HOSPITAL,
                 161,
                 c"HOSP".as_ptr(),
-                ((((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u32),
                 99_u8,
-                ((1_i64) << (StructType_STRUCT_BARRACKS as i32)),
+                (((1_i64) << (StructType_STRUCT_BARRACKS as i32)) as i32),
                 false,
                 true,
                 true,
@@ -4581,7 +4601,7 @@ unsafe fn __static_init_ClassHospital_80() -> ClassHospital_80_SyncCell<Building
                 WeaponType_WEAPON_NONE,
                 WeaponType_WEAPON_NONE,
                 ArmorType_ARMOR_WOOD,
-                0_u64,
+                0_u32,
                 100_u32,
                 0,
                 20,
@@ -4593,7 +4613,7 @@ unsafe fn __static_init_ClassHospital_80() -> ClassHospital_80_SyncCell<Building
             );
             __v
         }
-    
+
     })
 }
 
@@ -4626,7 +4646,7 @@ unsafe impl<T> Sync for ClassBioLab_81_SyncCell<T> {}
 unsafe impl<T> Send for ClassBioLab_81_SyncCell<T> {}
 
 unsafe fn __static_init_ClassBioLab_81() -> ClassBioLab_81_SyncCell<BuildingTypeClass> {
-    ClassBioLab_81_SyncCell(unsafe { 
+    ClassBioLab_81_SyncCell(unsafe {
         {
             let mut __v: BuildingTypeClass = std::mem::zeroed();
             BuildingTypeClass::construct(
@@ -4634,9 +4654,9 @@ unsafe fn __static_init_ClassBioLab_81() -> ClassBioLab_81_SyncCell<BuildingType
                 StructType_STRUCT_BIO_LAB,
                 174,
                 c"BIO".as_ptr(),
-                ((((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u32),
                 99_u8,
-                ((1_i64) << (StructType_STRUCT_HOSPITAL as i32)),
+                (((1_i64) << (StructType_STRUCT_HOSPITAL as i32)) as i32),
                 false,
                 true,
                 true,
@@ -4677,7 +4697,7 @@ unsafe fn __static_init_ClassBioLab_81() -> ClassBioLab_81_SyncCell<BuildingType
                 WeaponType_WEAPON_NONE,
                 WeaponType_WEAPON_NONE,
                 ArmorType_ARMOR_WOOD,
-                0_u64,
+                0_u32,
                 100_u32,
                 0,
                 40,
@@ -4689,7 +4709,7 @@ unsafe fn __static_init_ClassBioLab_81() -> ClassBioLab_81_SyncCell<BuildingType
             );
             __v
         }
-    
+
     })
 }
 
@@ -4722,7 +4742,7 @@ unsafe impl<T> Sync for ClassBarracks_82_SyncCell<T> {}
 unsafe impl<T> Send for ClassBarracks_82_SyncCell<T> {}
 
 unsafe fn __static_init_ClassBarracks_82() -> ClassBarracks_82_SyncCell<BuildingTypeClass> {
-    ClassBarracks_82_SyncCell(unsafe { 
+    ClassBarracks_82_SyncCell(unsafe {
         {
             let mut __v: BuildingTypeClass = std::mem::zeroed();
             BuildingTypeClass::construct(
@@ -4730,9 +4750,9 @@ unsafe fn __static_init_ClassBarracks_82() -> ClassBarracks_82_SyncCell<Building
                 StructType_STRUCT_BARRACKS,
                 162,
                 c"PYLE".as_ptr(),
-                ((((((30) * (256)) / (24)) + ((((33) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((30) * (256)) / (24)) + ((((33) * (256)) / (24)) << (16))) as u32),
                 0_u8,
-                ((1_i64) << (StructType_STRUCT_POWER as i32)),
+                (((1_i64) << (StructType_STRUCT_POWER as i32)) as i32),
                 false,
                 true,
                 true,
@@ -4773,7 +4793,7 @@ unsafe fn __static_init_ClassBarracks_82() -> ClassBarracks_82_SyncCell<Building
                 WeaponType_WEAPON_NONE,
                 WeaponType_WEAPON_NONE,
                 ArmorType_ARMOR_WOOD,
-                0_u64,
+                0_u32,
                 0_u32,
                 0,
                 20,
@@ -4785,7 +4805,7 @@ unsafe fn __static_init_ClassBarracks_82() -> ClassBarracks_82_SyncCell<Building
             );
             __v
         }
-    
+
     })
 }
 
@@ -4818,7 +4838,7 @@ unsafe impl<T> Sync for ClassHand_83_SyncCell<T> {}
 unsafe impl<T> Send for ClassHand_83_SyncCell<T> {}
 
 unsafe fn __static_init_ClassHand_83() -> ClassHand_83_SyncCell<BuildingTypeClass> {
-    ClassHand_83_SyncCell(unsafe { 
+    ClassHand_83_SyncCell(unsafe {
         {
             let mut __v: BuildingTypeClass = std::mem::zeroed();
             BuildingTypeClass::construct(
@@ -4826,9 +4846,9 @@ unsafe fn __static_init_ClassHand_83() -> ClassHand_83_SyncCell<BuildingTypeClas
                 StructType_STRUCT_HAND,
                 175,
                 c"HAND".as_ptr(),
-                ((((((36) * (256)) / (24)) + ((((63) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((36) * (256)) / (24)) + ((((63) * (256)) / (24)) << (16))) as u32),
                 0_u8,
-                ((1_i64) << (StructType_STRUCT_POWER as i32)),
+                (((1_i64) << (StructType_STRUCT_POWER as i32)) as i32),
                 false,
                 true,
                 true,
@@ -4869,7 +4889,7 @@ unsafe fn __static_init_ClassHand_83() -> ClassHand_83_SyncCell<BuildingTypeClas
                 WeaponType_WEAPON_NONE,
                 WeaponType_WEAPON_NONE,
                 ArmorType_ARMOR_WOOD,
-                0_u64,
+                0_u32,
                 0_u32,
                 0,
                 20,
@@ -4881,7 +4901,7 @@ unsafe fn __static_init_ClassHand_83() -> ClassHand_83_SyncCell<BuildingTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -4914,7 +4934,7 @@ unsafe impl<T> Sync for ClassTanker_84_SyncCell<T> {}
 unsafe impl<T> Send for ClassTanker_84_SyncCell<T> {}
 
 unsafe fn __static_init_ClassTanker_84() -> ClassTanker_84_SyncCell<BuildingTypeClass> {
-    ClassTanker_84_SyncCell(unsafe { 
+    ClassTanker_84_SyncCell(unsafe {
         {
             let mut __v: BuildingTypeClass = std::mem::zeroed();
             BuildingTypeClass::construct(
@@ -4922,9 +4942,9 @@ unsafe fn __static_init_ClassTanker_84() -> ClassTanker_84_SyncCell<BuildingType
                 StructType_STRUCT_TANKER,
                 165,
                 c"ARCO".as_ptr(),
-                ((((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u32),
                 99_u8,
-                ((1_i64) << (StructType_STRUCT_POWER as i32)),
+                (((1_i64) << (StructType_STRUCT_POWER as i32)) as i32),
                 false,
                 true,
                 false,
@@ -4965,7 +4985,7 @@ unsafe fn __static_init_ClassTanker_84() -> ClassTanker_84_SyncCell<BuildingType
                 WeaponType_WEAPON_NONE,
                 WeaponType_WEAPON_NONE,
                 ArmorType_ARMOR_WOOD,
-                0_u64,
+                0_u32,
                 0_u32,
                 0,
                 0,
@@ -4977,7 +4997,7 @@ unsafe fn __static_init_ClassTanker_84() -> ClassTanker_84_SyncCell<BuildingType
             );
             __v
         }
-    
+
     })
 }
 
@@ -5010,7 +5030,7 @@ unsafe impl<T> Sync for ClassRepair_85_SyncCell<T> {}
 unsafe impl<T> Send for ClassRepair_85_SyncCell<T> {}
 
 unsafe fn __static_init_ClassRepair_85() -> ClassRepair_85_SyncCell<BuildingTypeClass> {
-    ClassRepair_85_SyncCell(unsafe { 
+    ClassRepair_85_SyncCell(unsafe {
         {
             let mut __v: BuildingTypeClass = std::mem::zeroed();
             BuildingTypeClass::construct(
@@ -5018,9 +5038,9 @@ unsafe fn __static_init_ClassRepair_85() -> ClassRepair_85_SyncCell<BuildingType
                 StructType_STRUCT_REPAIR,
                 177,
                 c"FIX".as_ptr(),
-                ((((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u32),
                 5_u8,
-                ((1_i64) << (StructType_STRUCT_POWER as i32)),
+                (((1_i64) << (StructType_STRUCT_POWER as i32)) as i32),
                 false,
                 true,
                 true,
@@ -5062,7 +5082,7 @@ unsafe fn __static_init_ClassRepair_85() -> ClassRepair_85_SyncCell<BuildingType
                 WeaponType_WEAPON_NONE,
                 WeaponType_WEAPON_NONE,
                 ArmorType_ARMOR_WOOD,
-                0_u64,
+                0_u32,
                 0_u32,
                 0,
                 30,
@@ -5074,7 +5094,7 @@ unsafe fn __static_init_ClassRepair_85() -> ClassRepair_85_SyncCell<BuildingType
             );
             __v
         }
-    
+
     })
 }
 
@@ -5107,7 +5127,7 @@ unsafe impl<T> Sync for ClassV01_86_SyncCell<T> {}
 unsafe impl<T> Send for ClassV01_86_SyncCell<T> {}
 
 unsafe fn __static_init_ClassV01_86() -> ClassV01_86_SyncCell<BuildingTypeClass> {
-    ClassV01_86_SyncCell(unsafe { 
+    ClassV01_86_SyncCell(unsafe {
         {
             let mut __v: BuildingTypeClass = std::mem::zeroed();
             BuildingTypeClass::construct(
@@ -5115,9 +5135,9 @@ unsafe fn __static_init_ClassV01_86() -> ClassV01_86_SyncCell<BuildingTypeClass>
                 StructType_STRUCT_V01,
                 118,
                 c"V01".as_ptr(),
-                ((((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u32),
                 99_u8,
-                0_i64,
+                0_i32,
                 false,
                 true,
                 false,
@@ -5158,7 +5178,7 @@ unsafe fn __static_init_ClassV01_86() -> ClassV01_86_SyncCell<BuildingTypeClass>
                 WeaponType_WEAPON_NONE,
                 WeaponType_WEAPON_NONE,
                 ArmorType_ARMOR_WOOD,
-                0_u64,
+                0_u32,
                 0_u32,
                 0,
                 0,
@@ -5170,7 +5190,7 @@ unsafe fn __static_init_ClassV01_86() -> ClassV01_86_SyncCell<BuildingTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -5203,7 +5223,7 @@ unsafe impl<T> Sync for ClassV02_87_SyncCell<T> {}
 unsafe impl<T> Send for ClassV02_87_SyncCell<T> {}
 
 unsafe fn __static_init_ClassV02_87() -> ClassV02_87_SyncCell<BuildingTypeClass> {
-    ClassV02_87_SyncCell(unsafe { 
+    ClassV02_87_SyncCell(unsafe {
         {
             let mut __v: BuildingTypeClass = std::mem::zeroed();
             BuildingTypeClass::construct(
@@ -5211,9 +5231,9 @@ unsafe fn __static_init_ClassV02_87() -> ClassV02_87_SyncCell<BuildingTypeClass>
                 StructType_STRUCT_V02,
                 119,
                 c"V02".as_ptr(),
-                ((((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u32),
                 99_u8,
-                0_i64,
+                0_i32,
                 false,
                 true,
                 false,
@@ -5254,7 +5274,7 @@ unsafe fn __static_init_ClassV02_87() -> ClassV02_87_SyncCell<BuildingTypeClass>
                 WeaponType_WEAPON_NONE,
                 WeaponType_WEAPON_NONE,
                 ArmorType_ARMOR_WOOD,
-                0_u64,
+                0_u32,
                 0_u32,
                 0,
                 0,
@@ -5266,7 +5286,7 @@ unsafe fn __static_init_ClassV02_87() -> ClassV02_87_SyncCell<BuildingTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -5299,7 +5319,7 @@ unsafe impl<T> Sync for ClassV03_88_SyncCell<T> {}
 unsafe impl<T> Send for ClassV03_88_SyncCell<T> {}
 
 unsafe fn __static_init_ClassV03_88() -> ClassV03_88_SyncCell<BuildingTypeClass> {
-    ClassV03_88_SyncCell(unsafe { 
+    ClassV03_88_SyncCell(unsafe {
         {
             let mut __v: BuildingTypeClass = std::mem::zeroed();
             BuildingTypeClass::construct(
@@ -5307,9 +5327,9 @@ unsafe fn __static_init_ClassV03_88() -> ClassV03_88_SyncCell<BuildingTypeClass>
                 StructType_STRUCT_V03,
                 120,
                 c"V03".as_ptr(),
-                ((((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u32),
                 99_u8,
-                0_i64,
+                0_i32,
                 false,
                 true,
                 false,
@@ -5350,7 +5370,7 @@ unsafe fn __static_init_ClassV03_88() -> ClassV03_88_SyncCell<BuildingTypeClass>
                 WeaponType_WEAPON_NONE,
                 WeaponType_WEAPON_NONE,
                 ArmorType_ARMOR_WOOD,
-                0_u64,
+                0_u32,
                 0_u32,
                 0,
                 0,
@@ -5362,7 +5382,7 @@ unsafe fn __static_init_ClassV03_88() -> ClassV03_88_SyncCell<BuildingTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -5395,7 +5415,7 @@ unsafe impl<T> Sync for ClassV04_89_SyncCell<T> {}
 unsafe impl<T> Send for ClassV04_89_SyncCell<T> {}
 
 unsafe fn __static_init_ClassV04_89() -> ClassV04_89_SyncCell<BuildingTypeClass> {
-    ClassV04_89_SyncCell(unsafe { 
+    ClassV04_89_SyncCell(unsafe {
         {
             let mut __v: BuildingTypeClass = std::mem::zeroed();
             BuildingTypeClass::construct(
@@ -5403,9 +5423,9 @@ unsafe fn __static_init_ClassV04_89() -> ClassV04_89_SyncCell<BuildingTypeClass>
                 StructType_STRUCT_V04,
                 121,
                 c"V04".as_ptr(),
-                ((((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u32),
                 99_u8,
-                0_i64,
+                0_i32,
                 false,
                 true,
                 false,
@@ -5446,7 +5466,7 @@ unsafe fn __static_init_ClassV04_89() -> ClassV04_89_SyncCell<BuildingTypeClass>
                 WeaponType_WEAPON_NONE,
                 WeaponType_WEAPON_NONE,
                 ArmorType_ARMOR_WOOD,
-                0_u64,
+                0_u32,
                 0_u32,
                 0,
                 0,
@@ -5458,7 +5478,7 @@ unsafe fn __static_init_ClassV04_89() -> ClassV04_89_SyncCell<BuildingTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -5491,7 +5511,7 @@ unsafe impl<T> Sync for ClassV05_90_SyncCell<T> {}
 unsafe impl<T> Send for ClassV05_90_SyncCell<T> {}
 
 unsafe fn __static_init_ClassV05_90() -> ClassV05_90_SyncCell<BuildingTypeClass> {
-    ClassV05_90_SyncCell(unsafe { 
+    ClassV05_90_SyncCell(unsafe {
         {
             let mut __v: BuildingTypeClass = std::mem::zeroed();
             BuildingTypeClass::construct(
@@ -5499,9 +5519,9 @@ unsafe fn __static_init_ClassV05_90() -> ClassV05_90_SyncCell<BuildingTypeClass>
                 StructType_STRUCT_V05,
                 122,
                 c"V05".as_ptr(),
-                ((((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u32),
                 99_u8,
-                0_i64,
+                0_i32,
                 false,
                 true,
                 false,
@@ -5542,7 +5562,7 @@ unsafe fn __static_init_ClassV05_90() -> ClassV05_90_SyncCell<BuildingTypeClass>
                 WeaponType_WEAPON_NONE,
                 WeaponType_WEAPON_NONE,
                 ArmorType_ARMOR_WOOD,
-                0_u64,
+                0_u32,
                 0_u32,
                 0,
                 0,
@@ -5554,7 +5574,7 @@ unsafe fn __static_init_ClassV05_90() -> ClassV05_90_SyncCell<BuildingTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -5587,7 +5607,7 @@ unsafe impl<T> Sync for ClassV06_91_SyncCell<T> {}
 unsafe impl<T> Send for ClassV06_91_SyncCell<T> {}
 
 unsafe fn __static_init_ClassV06_91() -> ClassV06_91_SyncCell<BuildingTypeClass> {
-    ClassV06_91_SyncCell(unsafe { 
+    ClassV06_91_SyncCell(unsafe {
         {
             let mut __v: BuildingTypeClass = std::mem::zeroed();
             BuildingTypeClass::construct(
@@ -5595,9 +5615,9 @@ unsafe fn __static_init_ClassV06_91() -> ClassV06_91_SyncCell<BuildingTypeClass>
                 StructType_STRUCT_V06,
                 123,
                 c"V06".as_ptr(),
-                ((((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u32),
                 99_u8,
-                0_i64,
+                0_i32,
                 false,
                 true,
                 false,
@@ -5638,7 +5658,7 @@ unsafe fn __static_init_ClassV06_91() -> ClassV06_91_SyncCell<BuildingTypeClass>
                 WeaponType_WEAPON_NONE,
                 WeaponType_WEAPON_NONE,
                 ArmorType_ARMOR_WOOD,
-                0_u64,
+                0_u32,
                 0_u32,
                 0,
                 0,
@@ -5650,7 +5670,7 @@ unsafe fn __static_init_ClassV06_91() -> ClassV06_91_SyncCell<BuildingTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -5683,7 +5703,7 @@ unsafe impl<T> Sync for ClassV07_92_SyncCell<T> {}
 unsafe impl<T> Send for ClassV07_92_SyncCell<T> {}
 
 unsafe fn __static_init_ClassV07_92() -> ClassV07_92_SyncCell<BuildingTypeClass> {
-    ClassV07_92_SyncCell(unsafe { 
+    ClassV07_92_SyncCell(unsafe {
         {
             let mut __v: BuildingTypeClass = std::mem::zeroed();
             BuildingTypeClass::construct(
@@ -5691,9 +5711,9 @@ unsafe fn __static_init_ClassV07_92() -> ClassV07_92_SyncCell<BuildingTypeClass>
                 StructType_STRUCT_V07,
                 124,
                 c"V07".as_ptr(),
-                ((((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u32),
                 99_u8,
-                0_i64,
+                0_i32,
                 false,
                 true,
                 false,
@@ -5734,7 +5754,7 @@ unsafe fn __static_init_ClassV07_92() -> ClassV07_92_SyncCell<BuildingTypeClass>
                 WeaponType_WEAPON_NONE,
                 WeaponType_WEAPON_NONE,
                 ArmorType_ARMOR_WOOD,
-                0_u64,
+                0_u32,
                 0_u32,
                 0,
                 0,
@@ -5746,7 +5766,7 @@ unsafe fn __static_init_ClassV07_92() -> ClassV07_92_SyncCell<BuildingTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -5779,7 +5799,7 @@ unsafe impl<T> Sync for ClassV08_93_SyncCell<T> {}
 unsafe impl<T> Send for ClassV08_93_SyncCell<T> {}
 
 unsafe fn __static_init_ClassV08_93() -> ClassV08_93_SyncCell<BuildingTypeClass> {
-    ClassV08_93_SyncCell(unsafe { 
+    ClassV08_93_SyncCell(unsafe {
         {
             let mut __v: BuildingTypeClass = std::mem::zeroed();
             BuildingTypeClass::construct(
@@ -5787,9 +5807,9 @@ unsafe fn __static_init_ClassV08_93() -> ClassV08_93_SyncCell<BuildingTypeClass>
                 StructType_STRUCT_V08,
                 125,
                 c"V08".as_ptr(),
-                ((((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u32),
                 99_u8,
-                0_i64,
+                0_i32,
                 false,
                 true,
                 false,
@@ -5830,7 +5850,7 @@ unsafe fn __static_init_ClassV08_93() -> ClassV08_93_SyncCell<BuildingTypeClass>
                 WeaponType_WEAPON_NONE,
                 WeaponType_WEAPON_NONE,
                 ArmorType_ARMOR_WOOD,
-                0_u64,
+                0_u32,
                 0_u32,
                 0,
                 0,
@@ -5842,7 +5862,7 @@ unsafe fn __static_init_ClassV08_93() -> ClassV08_93_SyncCell<BuildingTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -5875,7 +5895,7 @@ unsafe impl<T> Sync for ClassV09_94_SyncCell<T> {}
 unsafe impl<T> Send for ClassV09_94_SyncCell<T> {}
 
 unsafe fn __static_init_ClassV09_94() -> ClassV09_94_SyncCell<BuildingTypeClass> {
-    ClassV09_94_SyncCell(unsafe { 
+    ClassV09_94_SyncCell(unsafe {
         {
             let mut __v: BuildingTypeClass = std::mem::zeroed();
             BuildingTypeClass::construct(
@@ -5883,9 +5903,9 @@ unsafe fn __static_init_ClassV09_94() -> ClassV09_94_SyncCell<BuildingTypeClass>
                 StructType_STRUCT_V09,
                 126,
                 c"V09".as_ptr(),
-                ((((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u32),
                 99_u8,
-                0_i64,
+                0_i32,
                 false,
                 true,
                 false,
@@ -5926,7 +5946,7 @@ unsafe fn __static_init_ClassV09_94() -> ClassV09_94_SyncCell<BuildingTypeClass>
                 WeaponType_WEAPON_NONE,
                 WeaponType_WEAPON_NONE,
                 ArmorType_ARMOR_WOOD,
-                0_u64,
+                0_u32,
                 0_u32,
                 0,
                 0,
@@ -5938,7 +5958,7 @@ unsafe fn __static_init_ClassV09_94() -> ClassV09_94_SyncCell<BuildingTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -5971,7 +5991,7 @@ unsafe impl<T> Sync for ClassV10_95_SyncCell<T> {}
 unsafe impl<T> Send for ClassV10_95_SyncCell<T> {}
 
 unsafe fn __static_init_ClassV10_95() -> ClassV10_95_SyncCell<BuildingTypeClass> {
-    ClassV10_95_SyncCell(unsafe { 
+    ClassV10_95_SyncCell(unsafe {
         {
             let mut __v: BuildingTypeClass = std::mem::zeroed();
             BuildingTypeClass::construct(
@@ -5979,9 +5999,9 @@ unsafe fn __static_init_ClassV10_95() -> ClassV10_95_SyncCell<BuildingTypeClass>
                 StructType_STRUCT_V10,
                 127,
                 c"V10".as_ptr(),
-                ((((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u32),
                 99_u8,
-                0_i64,
+                0_i32,
                 false,
                 true,
                 false,
@@ -6022,7 +6042,7 @@ unsafe fn __static_init_ClassV10_95() -> ClassV10_95_SyncCell<BuildingTypeClass>
                 WeaponType_WEAPON_NONE,
                 WeaponType_WEAPON_NONE,
                 ArmorType_ARMOR_WOOD,
-                0_u64,
+                0_u32,
                 0_u32,
                 0,
                 0,
@@ -6034,7 +6054,7 @@ unsafe fn __static_init_ClassV10_95() -> ClassV10_95_SyncCell<BuildingTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -6067,7 +6087,7 @@ unsafe impl<T> Sync for ClassV11_96_SyncCell<T> {}
 unsafe impl<T> Send for ClassV11_96_SyncCell<T> {}
 
 unsafe fn __static_init_ClassV11_96() -> ClassV11_96_SyncCell<BuildingTypeClass> {
-    ClassV11_96_SyncCell(unsafe { 
+    ClassV11_96_SyncCell(unsafe {
         {
             let mut __v: BuildingTypeClass = std::mem::zeroed();
             BuildingTypeClass::construct(
@@ -6075,9 +6095,9 @@ unsafe fn __static_init_ClassV11_96() -> ClassV11_96_SyncCell<BuildingTypeClass>
                 StructType_STRUCT_V11,
                 128,
                 c"V11".as_ptr(),
-                ((((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u32),
                 99_u8,
-                0_i64,
+                0_i32,
                 false,
                 true,
                 false,
@@ -6118,7 +6138,7 @@ unsafe fn __static_init_ClassV11_96() -> ClassV11_96_SyncCell<BuildingTypeClass>
                 WeaponType_WEAPON_NONE,
                 WeaponType_WEAPON_NONE,
                 ArmorType_ARMOR_WOOD,
-                0_u64,
+                0_u32,
                 0_u32,
                 0,
                 0,
@@ -6130,7 +6150,7 @@ unsafe fn __static_init_ClassV11_96() -> ClassV11_96_SyncCell<BuildingTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -6163,7 +6183,7 @@ unsafe impl<T> Sync for ClassV12_97_SyncCell<T> {}
 unsafe impl<T> Send for ClassV12_97_SyncCell<T> {}
 
 unsafe fn __static_init_ClassV12_97() -> ClassV12_97_SyncCell<BuildingTypeClass> {
-    ClassV12_97_SyncCell(unsafe { 
+    ClassV12_97_SyncCell(unsafe {
         {
             let mut __v: BuildingTypeClass = std::mem::zeroed();
             BuildingTypeClass::construct(
@@ -6171,9 +6191,9 @@ unsafe fn __static_init_ClassV12_97() -> ClassV12_97_SyncCell<BuildingTypeClass>
                 StructType_STRUCT_V12,
                 129,
                 c"V12".as_ptr(),
-                ((((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u32),
                 99_u8,
-                0_i64,
+                0_i32,
                 false,
                 true,
                 false,
@@ -6214,7 +6234,7 @@ unsafe fn __static_init_ClassV12_97() -> ClassV12_97_SyncCell<BuildingTypeClass>
                 WeaponType_WEAPON_NONE,
                 WeaponType_WEAPON_NONE,
                 ArmorType_ARMOR_WOOD,
-                0_u64,
+                0_u32,
                 0_u32,
                 0,
                 0,
@@ -6226,7 +6246,7 @@ unsafe fn __static_init_ClassV12_97() -> ClassV12_97_SyncCell<BuildingTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -6259,7 +6279,7 @@ unsafe impl<T> Sync for ClassV13_98_SyncCell<T> {}
 unsafe impl<T> Send for ClassV13_98_SyncCell<T> {}
 
 unsafe fn __static_init_ClassV13_98() -> ClassV13_98_SyncCell<BuildingTypeClass> {
-    ClassV13_98_SyncCell(unsafe { 
+    ClassV13_98_SyncCell(unsafe {
         {
             let mut __v: BuildingTypeClass = std::mem::zeroed();
             BuildingTypeClass::construct(
@@ -6267,9 +6287,9 @@ unsafe fn __static_init_ClassV13_98() -> ClassV13_98_SyncCell<BuildingTypeClass>
                 StructType_STRUCT_V13,
                 130,
                 c"V13".as_ptr(),
-                ((((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u32),
                 99_u8,
-                0_i64,
+                0_i32,
                 false,
                 true,
                 false,
@@ -6310,7 +6330,7 @@ unsafe fn __static_init_ClassV13_98() -> ClassV13_98_SyncCell<BuildingTypeClass>
                 WeaponType_WEAPON_NONE,
                 WeaponType_WEAPON_NONE,
                 ArmorType_ARMOR_WOOD,
-                0_u64,
+                0_u32,
                 0_u32,
                 0,
                 0,
@@ -6322,7 +6342,7 @@ unsafe fn __static_init_ClassV13_98() -> ClassV13_98_SyncCell<BuildingTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -6355,7 +6375,7 @@ unsafe impl<T> Sync for ClassV14_99_SyncCell<T> {}
 unsafe impl<T> Send for ClassV14_99_SyncCell<T> {}
 
 unsafe fn __static_init_ClassV14_99() -> ClassV14_99_SyncCell<BuildingTypeClass> {
-    ClassV14_99_SyncCell(unsafe { 
+    ClassV14_99_SyncCell(unsafe {
         {
             let mut __v: BuildingTypeClass = std::mem::zeroed();
             BuildingTypeClass::construct(
@@ -6363,9 +6383,9 @@ unsafe fn __static_init_ClassV14_99() -> ClassV14_99_SyncCell<BuildingTypeClass>
                 StructType_STRUCT_V14,
                 131,
                 c"V14".as_ptr(),
-                ((((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u32),
                 99_u8,
-                0_i64,
+                0_i32,
                 false,
                 true,
                 false,
@@ -6406,7 +6426,7 @@ unsafe fn __static_init_ClassV14_99() -> ClassV14_99_SyncCell<BuildingTypeClass>
                 WeaponType_WEAPON_NONE,
                 WeaponType_WEAPON_NONE,
                 ArmorType_ARMOR_WOOD,
-                0_u64,
+                0_u32,
                 0_u32,
                 0,
                 0,
@@ -6418,7 +6438,7 @@ unsafe fn __static_init_ClassV14_99() -> ClassV14_99_SyncCell<BuildingTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -6451,7 +6471,7 @@ unsafe impl<T> Sync for ClassV15_100_SyncCell<T> {}
 unsafe impl<T> Send for ClassV15_100_SyncCell<T> {}
 
 unsafe fn __static_init_ClassV15_100() -> ClassV15_100_SyncCell<BuildingTypeClass> {
-    ClassV15_100_SyncCell(unsafe { 
+    ClassV15_100_SyncCell(unsafe {
         {
             let mut __v: BuildingTypeClass = std::mem::zeroed();
             BuildingTypeClass::construct(
@@ -6459,9 +6479,9 @@ unsafe fn __static_init_ClassV15_100() -> ClassV15_100_SyncCell<BuildingTypeClas
                 StructType_STRUCT_V15,
                 132,
                 c"V15".as_ptr(),
-                ((((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u32),
                 99_u8,
-                0_i64,
+                0_i32,
                 false,
                 true,
                 false,
@@ -6502,7 +6522,7 @@ unsafe fn __static_init_ClassV15_100() -> ClassV15_100_SyncCell<BuildingTypeClas
                 WeaponType_WEAPON_NONE,
                 WeaponType_WEAPON_NONE,
                 ArmorType_ARMOR_WOOD,
-                0_u64,
+                0_u32,
                 0_u32,
                 0,
                 0,
@@ -6514,7 +6534,7 @@ unsafe fn __static_init_ClassV15_100() -> ClassV15_100_SyncCell<BuildingTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -6547,7 +6567,7 @@ unsafe impl<T> Sync for ClassV16_101_SyncCell<T> {}
 unsafe impl<T> Send for ClassV16_101_SyncCell<T> {}
 
 unsafe fn __static_init_ClassV16_101() -> ClassV16_101_SyncCell<BuildingTypeClass> {
-    ClassV16_101_SyncCell(unsafe { 
+    ClassV16_101_SyncCell(unsafe {
         {
             let mut __v: BuildingTypeClass = std::mem::zeroed();
             BuildingTypeClass::construct(
@@ -6555,9 +6575,9 @@ unsafe fn __static_init_ClassV16_101() -> ClassV16_101_SyncCell<BuildingTypeClas
                 StructType_STRUCT_V16,
                 133,
                 c"V16".as_ptr(),
-                ((((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u32),
                 99_u8,
-                0_i64,
+                0_i32,
                 false,
                 true,
                 false,
@@ -6598,7 +6618,7 @@ unsafe fn __static_init_ClassV16_101() -> ClassV16_101_SyncCell<BuildingTypeClas
                 WeaponType_WEAPON_NONE,
                 WeaponType_WEAPON_NONE,
                 ArmorType_ARMOR_WOOD,
-                0_u64,
+                0_u32,
                 0_u32,
                 0,
                 0,
@@ -6610,7 +6630,7 @@ unsafe fn __static_init_ClassV16_101() -> ClassV16_101_SyncCell<BuildingTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -6643,7 +6663,7 @@ unsafe impl<T> Sync for ClassV17_102_SyncCell<T> {}
 unsafe impl<T> Send for ClassV17_102_SyncCell<T> {}
 
 unsafe fn __static_init_ClassV17_102() -> ClassV17_102_SyncCell<BuildingTypeClass> {
-    ClassV17_102_SyncCell(unsafe { 
+    ClassV17_102_SyncCell(unsafe {
         {
             let mut __v: BuildingTypeClass = std::mem::zeroed();
             BuildingTypeClass::construct(
@@ -6651,9 +6671,9 @@ unsafe fn __static_init_ClassV17_102() -> ClassV17_102_SyncCell<BuildingTypeClas
                 StructType_STRUCT_V17,
                 134,
                 c"V17".as_ptr(),
-                ((((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u32),
                 99_u8,
-                0_i64,
+                0_i32,
                 false,
                 true,
                 false,
@@ -6694,7 +6714,7 @@ unsafe fn __static_init_ClassV17_102() -> ClassV17_102_SyncCell<BuildingTypeClas
                 WeaponType_WEAPON_NONE,
                 WeaponType_WEAPON_NONE,
                 ArmorType_ARMOR_WOOD,
-                0_u64,
+                0_u32,
                 0_u32,
                 0,
                 0,
@@ -6706,7 +6726,7 @@ unsafe fn __static_init_ClassV17_102() -> ClassV17_102_SyncCell<BuildingTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -6739,7 +6759,7 @@ unsafe impl<T> Sync for ClassV18_103_SyncCell<T> {}
 unsafe impl<T> Send for ClassV18_103_SyncCell<T> {}
 
 unsafe fn __static_init_ClassV18_103() -> ClassV18_103_SyncCell<BuildingTypeClass> {
-    ClassV18_103_SyncCell(unsafe { 
+    ClassV18_103_SyncCell(unsafe {
         {
             let mut __v: BuildingTypeClass = std::mem::zeroed();
             BuildingTypeClass::construct(
@@ -6747,9 +6767,9 @@ unsafe fn __static_init_ClassV18_103() -> ClassV18_103_SyncCell<BuildingTypeClas
                 StructType_STRUCT_V18,
                 135,
                 c"V18".as_ptr(),
-                ((((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u32),
                 99_u8,
-                0_i64,
+                0_i32,
                 false,
                 true,
                 false,
@@ -6790,7 +6810,7 @@ unsafe fn __static_init_ClassV18_103() -> ClassV18_103_SyncCell<BuildingTypeClas
                 WeaponType_WEAPON_NONE,
                 WeaponType_WEAPON_NONE,
                 ArmorType_ARMOR_WOOD,
-                0_u64,
+                0_u32,
                 0_u32,
                 0,
                 0,
@@ -6802,7 +6822,7 @@ unsafe fn __static_init_ClassV18_103() -> ClassV18_103_SyncCell<BuildingTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -6835,7 +6855,7 @@ unsafe impl<T> Sync for ClassV19_104_SyncCell<T> {}
 unsafe impl<T> Send for ClassV19_104_SyncCell<T> {}
 
 unsafe fn __static_init_ClassV19_104() -> ClassV19_104_SyncCell<BuildingTypeClass> {
-    ClassV19_104_SyncCell(unsafe { 
+    ClassV19_104_SyncCell(unsafe {
         {
             let mut __v: BuildingTypeClass = std::mem::zeroed();
             BuildingTypeClass::construct(
@@ -6843,9 +6863,9 @@ unsafe fn __static_init_ClassV19_104() -> ClassV19_104_SyncCell<BuildingTypeClas
                 StructType_STRUCT_PUMP,
                 164,
                 c"V19".as_ptr(),
-                ((((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u32),
                 99_u8,
-                0_i64,
+                0_i32,
                 false,
                 true,
                 false,
@@ -6887,7 +6907,7 @@ unsafe fn __static_init_ClassV19_104() -> ClassV19_104_SyncCell<BuildingTypeClas
                 WeaponType_WEAPON_NONE,
                 WeaponType_WEAPON_NONE,
                 ArmorType_ARMOR_WOOD,
-                0_u64,
+                0_u32,
                 0_u32,
                 0,
                 0,
@@ -6899,7 +6919,7 @@ unsafe fn __static_init_ClassV19_104() -> ClassV19_104_SyncCell<BuildingTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -6932,7 +6952,7 @@ unsafe impl<T> Sync for ClassV20_105_SyncCell<T> {}
 unsafe impl<T> Send for ClassV20_105_SyncCell<T> {}
 
 unsafe fn __static_init_ClassV20_105() -> ClassV20_105_SyncCell<BuildingTypeClass> {
-    ClassV20_105_SyncCell(unsafe { 
+    ClassV20_105_SyncCell(unsafe {
         {
             let mut __v: BuildingTypeClass = std::mem::zeroed();
             BuildingTypeClass::construct(
@@ -6940,9 +6960,9 @@ unsafe fn __static_init_ClassV20_105() -> ClassV20_105_SyncCell<BuildingTypeClas
                 StructType_STRUCT_V20,
                 136,
                 c"V20".as_ptr(),
-                ((((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u32),
                 99_u8,
-                0_i64,
+                0_i32,
                 false,
                 true,
                 false,
@@ -6984,7 +7004,7 @@ unsafe fn __static_init_ClassV20_105() -> ClassV20_105_SyncCell<BuildingTypeClas
                 WeaponType_WEAPON_NONE,
                 WeaponType_WEAPON_NONE,
                 ArmorType_ARMOR_WOOD,
-                0_u64,
+                0_u32,
                 0_u32,
                 0,
                 0,
@@ -6996,7 +7016,7 @@ unsafe fn __static_init_ClassV20_105() -> ClassV20_105_SyncCell<BuildingTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -7029,7 +7049,7 @@ unsafe impl<T> Sync for ClassV21_106_SyncCell<T> {}
 unsafe impl<T> Send for ClassV21_106_SyncCell<T> {}
 
 unsafe fn __static_init_ClassV21_106() -> ClassV21_106_SyncCell<BuildingTypeClass> {
-    ClassV21_106_SyncCell(unsafe { 
+    ClassV21_106_SyncCell(unsafe {
         {
             let mut __v: BuildingTypeClass = std::mem::zeroed();
             BuildingTypeClass::construct(
@@ -7037,9 +7057,9 @@ unsafe fn __static_init_ClassV21_106() -> ClassV21_106_SyncCell<BuildingTypeClas
                 StructType_STRUCT_V21,
                 137,
                 c"V21".as_ptr(),
-                ((((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u32),
                 99_u8,
-                0_i64,
+                0_i32,
                 false,
                 true,
                 false,
@@ -7081,7 +7101,7 @@ unsafe fn __static_init_ClassV21_106() -> ClassV21_106_SyncCell<BuildingTypeClas
                 WeaponType_WEAPON_NONE,
                 WeaponType_WEAPON_NONE,
                 ArmorType_ARMOR_WOOD,
-                0_u64,
+                0_u32,
                 0_u32,
                 0,
                 0,
@@ -7093,7 +7113,7 @@ unsafe fn __static_init_ClassV21_106() -> ClassV21_106_SyncCell<BuildingTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -7126,7 +7146,7 @@ unsafe impl<T> Sync for ClassV22_107_SyncCell<T> {}
 unsafe impl<T> Send for ClassV22_107_SyncCell<T> {}
 
 unsafe fn __static_init_ClassV22_107() -> ClassV22_107_SyncCell<BuildingTypeClass> {
-    ClassV22_107_SyncCell(unsafe { 
+    ClassV22_107_SyncCell(unsafe {
         {
             let mut __v: BuildingTypeClass = std::mem::zeroed();
             BuildingTypeClass::construct(
@@ -7134,9 +7154,9 @@ unsafe fn __static_init_ClassV22_107() -> ClassV22_107_SyncCell<BuildingTypeClas
                 StructType_STRUCT_V22,
                 138,
                 c"V22".as_ptr(),
-                ((((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u32),
                 99_u8,
-                0_i64,
+                0_i32,
                 false,
                 true,
                 false,
@@ -7178,7 +7198,7 @@ unsafe fn __static_init_ClassV22_107() -> ClassV22_107_SyncCell<BuildingTypeClas
                 WeaponType_WEAPON_NONE,
                 WeaponType_WEAPON_NONE,
                 ArmorType_ARMOR_WOOD,
-                0_u64,
+                0_u32,
                 0_u32,
                 0,
                 0,
@@ -7190,7 +7210,7 @@ unsafe fn __static_init_ClassV22_107() -> ClassV22_107_SyncCell<BuildingTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -7223,7 +7243,7 @@ unsafe impl<T> Sync for ClassV23_108_SyncCell<T> {}
 unsafe impl<T> Send for ClassV23_108_SyncCell<T> {}
 
 unsafe fn __static_init_ClassV23_108() -> ClassV23_108_SyncCell<BuildingTypeClass> {
-    ClassV23_108_SyncCell(unsafe { 
+    ClassV23_108_SyncCell(unsafe {
         {
             let mut __v: BuildingTypeClass = std::mem::zeroed();
             BuildingTypeClass::construct(
@@ -7231,9 +7251,9 @@ unsafe fn __static_init_ClassV23_108() -> ClassV23_108_SyncCell<BuildingTypeClas
                 StructType_STRUCT_V23,
                 139,
                 c"V23".as_ptr(),
-                ((((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u32),
                 99_u8,
-                0_i64,
+                0_i32,
                 false,
                 true,
                 false,
@@ -7275,7 +7295,7 @@ unsafe fn __static_init_ClassV23_108() -> ClassV23_108_SyncCell<BuildingTypeClas
                 WeaponType_WEAPON_NONE,
                 WeaponType_WEAPON_NONE,
                 ArmorType_ARMOR_WOOD,
-                0_u64,
+                0_u32,
                 0_u32,
                 0,
                 0,
@@ -7287,7 +7307,7 @@ unsafe fn __static_init_ClassV23_108() -> ClassV23_108_SyncCell<BuildingTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -7320,7 +7340,7 @@ unsafe impl<T> Sync for ClassV24_109_SyncCell<T> {}
 unsafe impl<T> Send for ClassV24_109_SyncCell<T> {}
 
 unsafe fn __static_init_ClassV24_109() -> ClassV24_109_SyncCell<BuildingTypeClass> {
-    ClassV24_109_SyncCell(unsafe { 
+    ClassV24_109_SyncCell(unsafe {
         {
             let mut __v: BuildingTypeClass = std::mem::zeroed();
             BuildingTypeClass::construct(
@@ -7328,9 +7348,9 @@ unsafe fn __static_init_ClassV24_109() -> ClassV24_109_SyncCell<BuildingTypeClas
                 StructType_STRUCT_V24,
                 140,
                 c"V24".as_ptr(),
-                ((((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u32),
                 99_u8,
-                0_i64,
+                0_i32,
                 false,
                 true,
                 false,
@@ -7372,7 +7392,7 @@ unsafe fn __static_init_ClassV24_109() -> ClassV24_109_SyncCell<BuildingTypeClas
                 WeaponType_WEAPON_NONE,
                 WeaponType_WEAPON_NONE,
                 ArmorType_ARMOR_WOOD,
-                0_u64,
+                0_u32,
                 0_u32,
                 0,
                 0,
@@ -7384,7 +7404,7 @@ unsafe fn __static_init_ClassV24_109() -> ClassV24_109_SyncCell<BuildingTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -7417,7 +7437,7 @@ unsafe impl<T> Sync for ClassV25_110_SyncCell<T> {}
 unsafe impl<T> Send for ClassV25_110_SyncCell<T> {}
 
 unsafe fn __static_init_ClassV25_110() -> ClassV25_110_SyncCell<BuildingTypeClass> {
-    ClassV25_110_SyncCell(unsafe { 
+    ClassV25_110_SyncCell(unsafe {
         {
             let mut __v: BuildingTypeClass = std::mem::zeroed();
             BuildingTypeClass::construct(
@@ -7425,9 +7445,9 @@ unsafe fn __static_init_ClassV25_110() -> ClassV25_110_SyncCell<BuildingTypeClas
                 StructType_STRUCT_V25,
                 141,
                 c"V25".as_ptr(),
-                ((((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u32),
                 99_u8,
-                0_i64,
+                0_i32,
                 false,
                 true,
                 false,
@@ -7469,7 +7489,7 @@ unsafe fn __static_init_ClassV25_110() -> ClassV25_110_SyncCell<BuildingTypeClas
                 WeaponType_WEAPON_NONE,
                 WeaponType_WEAPON_NONE,
                 ArmorType_ARMOR_WOOD,
-                0_u64,
+                0_u32,
                 0_u32,
                 0,
                 0,
@@ -7481,7 +7501,7 @@ unsafe fn __static_init_ClassV25_110() -> ClassV25_110_SyncCell<BuildingTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -7514,7 +7534,7 @@ unsafe impl<T> Sync for ClassV26_111_SyncCell<T> {}
 unsafe impl<T> Send for ClassV26_111_SyncCell<T> {}
 
 unsafe fn __static_init_ClassV26_111() -> ClassV26_111_SyncCell<BuildingTypeClass> {
-    ClassV26_111_SyncCell(unsafe { 
+    ClassV26_111_SyncCell(unsafe {
         {
             let mut __v: BuildingTypeClass = std::mem::zeroed();
             BuildingTypeClass::construct(
@@ -7522,9 +7542,9 @@ unsafe fn __static_init_ClassV26_111() -> ClassV26_111_SyncCell<BuildingTypeClas
                 StructType_STRUCT_V26,
                 142,
                 c"V26".as_ptr(),
-                ((((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u32),
                 99_u8,
-                0_i64,
+                0_i32,
                 false,
                 true,
                 false,
@@ -7566,7 +7586,7 @@ unsafe fn __static_init_ClassV26_111() -> ClassV26_111_SyncCell<BuildingTypeClas
                 WeaponType_WEAPON_NONE,
                 WeaponType_WEAPON_NONE,
                 ArmorType_ARMOR_WOOD,
-                0_u64,
+                0_u32,
                 0_u32,
                 0,
                 0,
@@ -7578,7 +7598,7 @@ unsafe fn __static_init_ClassV26_111() -> ClassV26_111_SyncCell<BuildingTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -7611,7 +7631,7 @@ unsafe impl<T> Sync for ClassV27_112_SyncCell<T> {}
 unsafe impl<T> Send for ClassV27_112_SyncCell<T> {}
 
 unsafe fn __static_init_ClassV27_112() -> ClassV27_112_SyncCell<BuildingTypeClass> {
-    ClassV27_112_SyncCell(unsafe { 
+    ClassV27_112_SyncCell(unsafe {
         {
             let mut __v: BuildingTypeClass = std::mem::zeroed();
             BuildingTypeClass::construct(
@@ -7619,9 +7639,9 @@ unsafe fn __static_init_ClassV27_112() -> ClassV27_112_SyncCell<BuildingTypeClas
                 StructType_STRUCT_V27,
                 143,
                 c"V27".as_ptr(),
-                ((((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u32),
                 99_u8,
-                0_i64,
+                0_i32,
                 false,
                 true,
                 false,
@@ -7663,7 +7683,7 @@ unsafe fn __static_init_ClassV27_112() -> ClassV27_112_SyncCell<BuildingTypeClas
                 WeaponType_WEAPON_NONE,
                 WeaponType_WEAPON_NONE,
                 ArmorType_ARMOR_WOOD,
-                0_u64,
+                0_u32,
                 0_u32,
                 0,
                 0,
@@ -7675,7 +7695,7 @@ unsafe fn __static_init_ClassV27_112() -> ClassV27_112_SyncCell<BuildingTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -7708,7 +7728,7 @@ unsafe impl<T> Sync for ClassV28_113_SyncCell<T> {}
 unsafe impl<T> Send for ClassV28_113_SyncCell<T> {}
 
 unsafe fn __static_init_ClassV28_113() -> ClassV28_113_SyncCell<BuildingTypeClass> {
-    ClassV28_113_SyncCell(unsafe { 
+    ClassV28_113_SyncCell(unsafe {
         {
             let mut __v: BuildingTypeClass = std::mem::zeroed();
             BuildingTypeClass::construct(
@@ -7716,9 +7736,9 @@ unsafe fn __static_init_ClassV28_113() -> ClassV28_113_SyncCell<BuildingTypeClas
                 StructType_STRUCT_V28,
                 144,
                 c"V28".as_ptr(),
-                ((((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u32),
                 99_u8,
-                0_i64,
+                0_i32,
                 false,
                 true,
                 false,
@@ -7760,7 +7780,7 @@ unsafe fn __static_init_ClassV28_113() -> ClassV28_113_SyncCell<BuildingTypeClas
                 WeaponType_WEAPON_NONE,
                 WeaponType_WEAPON_NONE,
                 ArmorType_ARMOR_WOOD,
-                0_u64,
+                0_u32,
                 0_u32,
                 0,
                 0,
@@ -7772,7 +7792,7 @@ unsafe fn __static_init_ClassV28_113() -> ClassV28_113_SyncCell<BuildingTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -7805,7 +7825,7 @@ unsafe impl<T> Sync for ClassV29_114_SyncCell<T> {}
 unsafe impl<T> Send for ClassV29_114_SyncCell<T> {}
 
 unsafe fn __static_init_ClassV29_114() -> ClassV29_114_SyncCell<BuildingTypeClass> {
-    ClassV29_114_SyncCell(unsafe { 
+    ClassV29_114_SyncCell(unsafe {
         {
             let mut __v: BuildingTypeClass = std::mem::zeroed();
             BuildingTypeClass::construct(
@@ -7813,9 +7833,9 @@ unsafe fn __static_init_ClassV29_114() -> ClassV29_114_SyncCell<BuildingTypeClas
                 StructType_STRUCT_V29,
                 145,
                 c"V29".as_ptr(),
-                ((((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u32),
                 99_u8,
-                0_i64,
+                0_i32,
                 false,
                 true,
                 false,
@@ -7857,7 +7877,7 @@ unsafe fn __static_init_ClassV29_114() -> ClassV29_114_SyncCell<BuildingTypeClas
                 WeaponType_WEAPON_NONE,
                 WeaponType_WEAPON_NONE,
                 ArmorType_ARMOR_WOOD,
-                0_u64,
+                0_u32,
                 0_u32,
                 0,
                 0,
@@ -7869,7 +7889,7 @@ unsafe fn __static_init_ClassV29_114() -> ClassV29_114_SyncCell<BuildingTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -7902,7 +7922,7 @@ unsafe impl<T> Sync for ClassV30_115_SyncCell<T> {}
 unsafe impl<T> Send for ClassV30_115_SyncCell<T> {}
 
 unsafe fn __static_init_ClassV30_115() -> ClassV30_115_SyncCell<BuildingTypeClass> {
-    ClassV30_115_SyncCell(unsafe { 
+    ClassV30_115_SyncCell(unsafe {
         {
             let mut __v: BuildingTypeClass = std::mem::zeroed();
             BuildingTypeClass::construct(
@@ -7910,9 +7930,9 @@ unsafe fn __static_init_ClassV30_115() -> ClassV30_115_SyncCell<BuildingTypeClas
                 StructType_STRUCT_V30,
                 146,
                 c"V30".as_ptr(),
-                ((((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u32),
                 99_u8,
-                0_i64,
+                0_i32,
                 false,
                 true,
                 false,
@@ -7954,7 +7974,7 @@ unsafe fn __static_init_ClassV30_115() -> ClassV30_115_SyncCell<BuildingTypeClas
                 WeaponType_WEAPON_NONE,
                 WeaponType_WEAPON_NONE,
                 ArmorType_ARMOR_WOOD,
-                0_u64,
+                0_u32,
                 0_u32,
                 0,
                 0,
@@ -7966,7 +7986,7 @@ unsafe fn __static_init_ClassV30_115() -> ClassV30_115_SyncCell<BuildingTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -7999,7 +8019,7 @@ unsafe impl<T> Sync for ClassV31_116_SyncCell<T> {}
 unsafe impl<T> Send for ClassV31_116_SyncCell<T> {}
 
 unsafe fn __static_init_ClassV31_116() -> ClassV31_116_SyncCell<BuildingTypeClass> {
-    ClassV31_116_SyncCell(unsafe { 
+    ClassV31_116_SyncCell(unsafe {
         {
             let mut __v: BuildingTypeClass = std::mem::zeroed();
             BuildingTypeClass::construct(
@@ -8007,9 +8027,9 @@ unsafe fn __static_init_ClassV31_116() -> ClassV31_116_SyncCell<BuildingTypeClas
                 StructType_STRUCT_V31,
                 147,
                 c"V31".as_ptr(),
-                ((((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u32),
                 99_u8,
-                0_i64,
+                0_i32,
                 false,
                 true,
                 false,
@@ -8051,7 +8071,7 @@ unsafe fn __static_init_ClassV31_116() -> ClassV31_116_SyncCell<BuildingTypeClas
                 WeaponType_WEAPON_NONE,
                 WeaponType_WEAPON_NONE,
                 ArmorType_ARMOR_WOOD,
-                0_u64,
+                0_u32,
                 0_u32,
                 0,
                 0,
@@ -8063,7 +8083,7 @@ unsafe fn __static_init_ClassV31_116() -> ClassV31_116_SyncCell<BuildingTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -8096,7 +8116,7 @@ unsafe impl<T> Sync for ClassV32_117_SyncCell<T> {}
 unsafe impl<T> Send for ClassV32_117_SyncCell<T> {}
 
 unsafe fn __static_init_ClassV32_117() -> ClassV32_117_SyncCell<BuildingTypeClass> {
-    ClassV32_117_SyncCell(unsafe { 
+    ClassV32_117_SyncCell(unsafe {
         {
             let mut __v: BuildingTypeClass = std::mem::zeroed();
             BuildingTypeClass::construct(
@@ -8104,9 +8124,9 @@ unsafe fn __static_init_ClassV32_117() -> ClassV32_117_SyncCell<BuildingTypeClas
                 StructType_STRUCT_V32,
                 148,
                 c"V32".as_ptr(),
-                ((((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u32),
                 99_u8,
-                0_i64,
+                0_i32,
                 false,
                 true,
                 false,
@@ -8148,7 +8168,7 @@ unsafe fn __static_init_ClassV32_117() -> ClassV32_117_SyncCell<BuildingTypeClas
                 WeaponType_WEAPON_NONE,
                 WeaponType_WEAPON_NONE,
                 ArmorType_ARMOR_WOOD,
-                0_u64,
+                0_u32,
                 0_u32,
                 0,
                 0,
@@ -8160,7 +8180,7 @@ unsafe fn __static_init_ClassV32_117() -> ClassV32_117_SyncCell<BuildingTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -8193,7 +8213,7 @@ unsafe impl<T> Sync for ClassV33_118_SyncCell<T> {}
 unsafe impl<T> Send for ClassV33_118_SyncCell<T> {}
 
 unsafe fn __static_init_ClassV33_118() -> ClassV33_118_SyncCell<BuildingTypeClass> {
-    ClassV33_118_SyncCell(unsafe { 
+    ClassV33_118_SyncCell(unsafe {
         {
             let mut __v: BuildingTypeClass = std::mem::zeroed();
             BuildingTypeClass::construct(
@@ -8201,9 +8221,9 @@ unsafe fn __static_init_ClassV33_118() -> ClassV33_118_SyncCell<BuildingTypeClas
                 StructType_STRUCT_V33,
                 149,
                 c"V33".as_ptr(),
-                ((((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u32),
                 99_u8,
-                0_i64,
+                0_i32,
                 false,
                 true,
                 false,
@@ -8245,7 +8265,7 @@ unsafe fn __static_init_ClassV33_118() -> ClassV33_118_SyncCell<BuildingTypeClas
                 WeaponType_WEAPON_NONE,
                 WeaponType_WEAPON_NONE,
                 ArmorType_ARMOR_WOOD,
-                0_u64,
+                0_u32,
                 0_u32,
                 0,
                 0,
@@ -8257,7 +8277,7 @@ unsafe fn __static_init_ClassV33_118() -> ClassV33_118_SyncCell<BuildingTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -8290,7 +8310,7 @@ unsafe impl<T> Sync for ClassV34_119_SyncCell<T> {}
 unsafe impl<T> Send for ClassV34_119_SyncCell<T> {}
 
 unsafe fn __static_init_ClassV34_119() -> ClassV34_119_SyncCell<BuildingTypeClass> {
-    ClassV34_119_SyncCell(unsafe { 
+    ClassV34_119_SyncCell(unsafe {
         {
             let mut __v: BuildingTypeClass = std::mem::zeroed();
             BuildingTypeClass::construct(
@@ -8298,9 +8318,9 @@ unsafe fn __static_init_ClassV34_119() -> ClassV34_119_SyncCell<BuildingTypeClas
                 StructType_STRUCT_V34,
                 150,
                 c"V34".as_ptr(),
-                ((((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u32),
                 99_u8,
-                0_i64,
+                0_i32,
                 false,
                 true,
                 false,
@@ -8342,7 +8362,7 @@ unsafe fn __static_init_ClassV34_119() -> ClassV34_119_SyncCell<BuildingTypeClas
                 WeaponType_WEAPON_NONE,
                 WeaponType_WEAPON_NONE,
                 ArmorType_ARMOR_WOOD,
-                0_u64,
+                0_u32,
                 0_u32,
                 0,
                 0,
@@ -8354,7 +8374,7 @@ unsafe fn __static_init_ClassV34_119() -> ClassV34_119_SyncCell<BuildingTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -8387,7 +8407,7 @@ unsafe impl<T> Sync for ClassV35_120_SyncCell<T> {}
 unsafe impl<T> Send for ClassV35_120_SyncCell<T> {}
 
 unsafe fn __static_init_ClassV35_120() -> ClassV35_120_SyncCell<BuildingTypeClass> {
-    ClassV35_120_SyncCell(unsafe { 
+    ClassV35_120_SyncCell(unsafe {
         {
             let mut __v: BuildingTypeClass = std::mem::zeroed();
             BuildingTypeClass::construct(
@@ -8395,9 +8415,9 @@ unsafe fn __static_init_ClassV35_120() -> ClassV35_120_SyncCell<BuildingTypeClas
                 StructType_STRUCT_V35,
                 151,
                 c"V35".as_ptr(),
-                ((((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u32),
                 99_u8,
-                0_i64,
+                0_i32,
                 false,
                 true,
                 false,
@@ -8439,7 +8459,7 @@ unsafe fn __static_init_ClassV35_120() -> ClassV35_120_SyncCell<BuildingTypeClas
                 WeaponType_WEAPON_NONE,
                 WeaponType_WEAPON_NONE,
                 ArmorType_ARMOR_WOOD,
-                0_u64,
+                0_u32,
                 0_u32,
                 0,
                 0,
@@ -8451,7 +8471,7 @@ unsafe fn __static_init_ClassV35_120() -> ClassV35_120_SyncCell<BuildingTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -8484,7 +8504,7 @@ unsafe impl<T> Sync for ClassV36_121_SyncCell<T> {}
 unsafe impl<T> Send for ClassV36_121_SyncCell<T> {}
 
 unsafe fn __static_init_ClassV36_121() -> ClassV36_121_SyncCell<BuildingTypeClass> {
-    ClassV36_121_SyncCell(unsafe { 
+    ClassV36_121_SyncCell(unsafe {
         {
             let mut __v: BuildingTypeClass = std::mem::zeroed();
             BuildingTypeClass::construct(
@@ -8492,9 +8512,9 @@ unsafe fn __static_init_ClassV36_121() -> ClassV36_121_SyncCell<BuildingTypeClas
                 StructType_STRUCT_V36,
                 152,
                 c"V36".as_ptr(),
-                ((((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u32),
                 99_u8,
-                0_i64,
+                0_i32,
                 false,
                 true,
                 false,
@@ -8536,7 +8556,7 @@ unsafe fn __static_init_ClassV36_121() -> ClassV36_121_SyncCell<BuildingTypeClas
                 WeaponType_WEAPON_NONE,
                 WeaponType_WEAPON_NONE,
                 ArmorType_ARMOR_WOOD,
-                0_u64,
+                0_u32,
                 0_u32,
                 0,
                 0,
@@ -8548,7 +8568,7 @@ unsafe fn __static_init_ClassV36_121() -> ClassV36_121_SyncCell<BuildingTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -8581,7 +8601,7 @@ unsafe impl<T> Sync for ClassV37_122_SyncCell<T> {}
 unsafe impl<T> Send for ClassV37_122_SyncCell<T> {}
 
 unsafe fn __static_init_ClassV37_122() -> ClassV37_122_SyncCell<BuildingTypeClass> {
-    ClassV37_122_SyncCell(unsafe { 
+    ClassV37_122_SyncCell(unsafe {
         {
             let mut __v: BuildingTypeClass = std::mem::zeroed();
             BuildingTypeClass::construct(
@@ -8589,9 +8609,9 @@ unsafe fn __static_init_ClassV37_122() -> ClassV37_122_SyncCell<BuildingTypeClas
                 StructType_STRUCT_V37,
                 153,
                 c"V37".as_ptr(),
-                ((((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u32),
                 99_u8,
-                0_i64,
+                0_i32,
                 false,
                 true,
                 false,
@@ -8633,7 +8653,7 @@ unsafe fn __static_init_ClassV37_122() -> ClassV37_122_SyncCell<BuildingTypeClas
                 WeaponType_WEAPON_NONE,
                 WeaponType_WEAPON_NONE,
                 ArmorType_ARMOR_WOOD,
-                0_u64,
+                0_u32,
                 0_u32,
                 0,
                 0,
@@ -8645,7 +8665,7 @@ unsafe fn __static_init_ClassV37_122() -> ClassV37_122_SyncCell<BuildingTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -8678,7 +8698,7 @@ unsafe impl<T> Sync for ClassMission_123_SyncCell<T> {}
 unsafe impl<T> Send for ClassMission_123_SyncCell<T> {}
 
 unsafe fn __static_init_ClassMission_123() -> ClassMission_123_SyncCell<BuildingTypeClass> {
-    ClassMission_123_SyncCell(unsafe { 
+    ClassMission_123_SyncCell(unsafe {
         {
             let mut __v: BuildingTypeClass = std::mem::zeroed();
             BuildingTypeClass::construct(
@@ -8686,9 +8706,9 @@ unsafe fn __static_init_ClassMission_123() -> ClassMission_123_SyncCell<Building
                 StructType_STRUCT_MISSION,
                 154,
                 c"MISS".as_ptr(),
-                ((((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u32),
                 99_u8,
-                0_i64,
+                0_i32,
                 true,
                 true,
                 true,
@@ -8731,7 +8751,7 @@ unsafe fn __static_init_ClassMission_123() -> ClassMission_123_SyncCell<Building
                 WeaponType_WEAPON_NONE,
                 WeaponType_WEAPON_NONE,
                 ArmorType_ARMOR_WOOD,
-                0_u64,
+                0_u32,
                 0_u32,
                 0,
                 0,
@@ -8743,7 +8763,7 @@ unsafe fn __static_init_ClassMission_123() -> ClassMission_123_SyncCell<Building
             );
             __v
         }
-    
+
     })
 }
 
@@ -8776,7 +8796,7 @@ unsafe impl<T> Sync for Sandbag_124_SyncCell<T> {}
 unsafe impl<T> Send for Sandbag_124_SyncCell<T> {}
 
 unsafe fn __static_init_Sandbag_124() -> Sandbag_124_SyncCell<BuildingTypeClass> {
-    Sandbag_124_SyncCell(unsafe { 
+    Sandbag_124_SyncCell(unsafe {
         {
             let mut __v: BuildingTypeClass = std::mem::zeroed();
             BuildingTypeClass::construct(
@@ -8784,9 +8804,9 @@ unsafe fn __static_init_Sandbag_124() -> Sandbag_124_SyncCell<BuildingTypeClass>
                 StructType_STRUCT_SANDBAG_WALL,
                 166,
                 c"SBAG".as_ptr(),
-                ((((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u32),
                 2_u8,
-                0_i64,
+                0_i32,
                 false,
                 false,
                 false,
@@ -8828,7 +8848,7 @@ unsafe fn __static_init_Sandbag_124() -> Sandbag_124_SyncCell<BuildingTypeClass>
                 WeaponType_WEAPON_NONE,
                 WeaponType_WEAPON_NONE,
                 ArmorType_ARMOR_ALUMINUM,
-                0_u64,
+                0_u32,
                 0_u32,
                 0,
                 0,
@@ -8840,7 +8860,7 @@ unsafe fn __static_init_Sandbag_124() -> Sandbag_124_SyncCell<BuildingTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -8873,7 +8893,7 @@ unsafe impl<T> Sync for Cyclone_125_SyncCell<T> {}
 unsafe impl<T> Send for Cyclone_125_SyncCell<T> {}
 
 unsafe fn __static_init_Cyclone_125() -> Cyclone_125_SyncCell<BuildingTypeClass> {
-    Cyclone_125_SyncCell(unsafe { 
+    Cyclone_125_SyncCell(unsafe {
         {
             let mut __v: BuildingTypeClass = std::mem::zeroed();
             BuildingTypeClass::construct(
@@ -8881,9 +8901,9 @@ unsafe fn __static_init_Cyclone_125() -> Cyclone_125_SyncCell<BuildingTypeClass>
                 StructType_STRUCT_CYCLONE_WALL,
                 167,
                 c"CYCL".as_ptr(),
-                ((((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u32),
                 5_u8,
-                0_i64,
+                0_i32,
                 false,
                 false,
                 false,
@@ -8925,7 +8945,7 @@ unsafe fn __static_init_Cyclone_125() -> Cyclone_125_SyncCell<BuildingTypeClass>
                 WeaponType_WEAPON_NONE,
                 WeaponType_WEAPON_NONE,
                 ArmorType_ARMOR_ALUMINUM,
-                0_u64,
+                0_u32,
                 0_u32,
                 0,
                 0,
@@ -8937,7 +8957,7 @@ unsafe fn __static_init_Cyclone_125() -> Cyclone_125_SyncCell<BuildingTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -8970,7 +8990,7 @@ unsafe impl<T> Sync for Brick_126_SyncCell<T> {}
 unsafe impl<T> Send for Brick_126_SyncCell<T> {}
 
 unsafe fn __static_init_Brick_126() -> Brick_126_SyncCell<BuildingTypeClass> {
-    Brick_126_SyncCell(unsafe { 
+    Brick_126_SyncCell(unsafe {
         {
             let mut __v: BuildingTypeClass = std::mem::zeroed();
             BuildingTypeClass::construct(
@@ -8978,9 +8998,9 @@ unsafe fn __static_init_Brick_126() -> Brick_126_SyncCell<BuildingTypeClass> {
                 StructType_STRUCT_BRICK_WALL,
                 168,
                 c"BRIK".as_ptr(),
-                ((((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u32),
                 7_u8,
-                0_i64,
+                0_i32,
                 false,
                 false,
                 false,
@@ -9022,7 +9042,7 @@ unsafe fn __static_init_Brick_126() -> Brick_126_SyncCell<BuildingTypeClass> {
                 WeaponType_WEAPON_NONE,
                 WeaponType_WEAPON_NONE,
                 ArmorType_ARMOR_ALUMINUM,
-                0_u64,
+                0_u32,
                 0_u32,
                 0,
                 0,
@@ -9034,7 +9054,7 @@ unsafe fn __static_init_Brick_126() -> Brick_126_SyncCell<BuildingTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -9067,7 +9087,7 @@ unsafe impl<T> Sync for Barbwire_127_SyncCell<T> {}
 unsafe impl<T> Send for Barbwire_127_SyncCell<T> {}
 
 unsafe fn __static_init_Barbwire_127() -> Barbwire_127_SyncCell<BuildingTypeClass> {
-    Barbwire_127_SyncCell(unsafe { 
+    Barbwire_127_SyncCell(unsafe {
         {
             let mut __v: BuildingTypeClass = std::mem::zeroed();
             BuildingTypeClass::construct(
@@ -9075,9 +9095,9 @@ unsafe fn __static_init_Barbwire_127() -> Barbwire_127_SyncCell<BuildingTypeClas
                 StructType_STRUCT_BARBWIRE_WALL,
                 169,
                 c"BARB".as_ptr(),
-                ((((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u32),
                 98_u8,
-                0_i64,
+                0_i32,
                 false,
                 false,
                 false,
@@ -9120,7 +9140,7 @@ unsafe fn __static_init_Barbwire_127() -> Barbwire_127_SyncCell<BuildingTypeClas
                 WeaponType_WEAPON_NONE,
                 WeaponType_WEAPON_NONE,
                 ArmorType_ARMOR_ALUMINUM,
-                0_u64,
+                0_u32,
                 0_u32,
                 0,
                 0,
@@ -9132,7 +9152,7 @@ unsafe fn __static_init_Barbwire_127() -> Barbwire_127_SyncCell<BuildingTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -9165,7 +9185,7 @@ unsafe impl<T> Sync for Wood_128_SyncCell<T> {}
 unsafe impl<T> Send for Wood_128_SyncCell<T> {}
 
 unsafe fn __static_init_Wood_128() -> Wood_128_SyncCell<BuildingTypeClass> {
-    Wood_128_SyncCell(unsafe { 
+    Wood_128_SyncCell(unsafe {
         {
             let mut __v: BuildingTypeClass = std::mem::zeroed();
             BuildingTypeClass::construct(
@@ -9173,9 +9193,9 @@ unsafe fn __static_init_Wood_128() -> Wood_128_SyncCell<BuildingTypeClass> {
                 StructType_STRUCT_WOOD_WALL,
                 170,
                 c"WOOD".as_ptr(),
-                ((((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((0) * (256)) / (24)) + ((((0) * (256)) / (24)) << (16))) as u32),
                 99_u8,
-                0_i64,
+                0_i32,
                 false,
                 false,
                 false,
@@ -9217,7 +9237,7 @@ unsafe fn __static_init_Wood_128() -> Wood_128_SyncCell<BuildingTypeClass> {
                 WeaponType_WEAPON_NONE,
                 WeaponType_WEAPON_NONE,
                 ArmorType_ARMOR_ALUMINUM,
-                0_u64,
+                0_u32,
                 0_u32,
                 0,
                 0,
@@ -9229,7 +9249,7 @@ unsafe fn __static_init_Wood_128() -> Wood_128_SyncCell<BuildingTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -9262,7 +9282,7 @@ unsafe impl<T> Sync for Pointers_25_SyncCell<T> {}
 unsafe impl<T> Send for Pointers_25_SyncCell<T> {}
 
 unsafe fn __static_init_Pointers_25() -> Pointers_25_SyncCell<[*const BuildingTypeClass; 65]> {
-    Pointers_25_SyncCell(unsafe { 
+    Pointers_25_SyncCell(unsafe {
         [
             (&raw const (*ClassWeapon_66_get_mut())
                 as *const BuildingTypeClass),
@@ -9395,7 +9415,7 @@ unsafe fn __static_init_Pointers_25() -> Pointers_25_SyncCell<[*const BuildingTy
             (&raw const (*Wood_128_get_mut())
                 as *const BuildingTypeClass),
         ]
-    
+
     })
 }
 
@@ -9428,7 +9448,7 @@ unsafe impl<T> Sync for WarFactoryOverlay_129_SyncCell<T> {}
 unsafe impl<T> Send for WarFactoryOverlay_129_SyncCell<T> {}
 
 unsafe fn __static_init_WarFactoryOverlay_129() -> WarFactoryOverlay_129_SyncCell<*const c_void> {
-    WarFactoryOverlay_129_SyncCell(unsafe {  std::ptr::null() 
+    WarFactoryOverlay_129_SyncCell(unsafe {  std::ptr::null()
     })
 }
 
@@ -9471,7 +9491,7 @@ unsafe impl<T> Sync for _anims_131_SyncCell<T> {}
 unsafe impl<T> Send for _anims_131_SyncCell<T> {}
 
 unsafe fn __static_init__anims_131() -> _anims_131_SyncCell<[anon_130; 29]> {
-    _anims_131_SyncCell(unsafe { 
+    _anims_131_SyncCell(unsafe {
     [
         anon_130 {
             Class: StructType_STRUCT_OBELISK,
@@ -9717,7 +9737,7 @@ unsafe impl<T> Sync for _dimensions_135_SyncCell<T> {}
 unsafe impl<T> Send for _dimensions_135_SyncCell<T> {}
 
 unsafe fn __static_init__dimensions_135() -> _dimensions_135_SyncCell<[anon_134; 9]> {
-    _dimensions_135_SyncCell(unsafe { 
+    _dimensions_135_SyncCell(unsafe {
         [
             anon_134 {
                 Width: 1,
@@ -9756,7 +9776,7 @@ unsafe fn __static_init__dimensions_135() -> _dimensions_135_SyncCell<[anon_134;
                 Height: 5,
             },
         ]
-    
+
     })
 }
 
@@ -9790,7 +9810,7 @@ unsafe impl<T> Sync for _list_136_SyncCell<T> {}
 unsafe impl<T> Send for _list_136_SyncCell<T> {}
 
 unsafe fn __static_init__list_136() -> _list_136_SyncCell<[i16; 25]> {
-    _list_136_SyncCell(unsafe {  [0_i16; 25] 
+    _list_136_SyncCell(unsafe {  [0_i16; 25]
     })
 }
 
@@ -9823,7 +9843,7 @@ unsafe impl<T> Sync for _templap_137_SyncCell<T> {}
 unsafe impl<T> Send for _templap_137_SyncCell<T> {}
 
 unsafe fn __static_init__templap_137() -> _templap_137_SyncCell<[i16; 1]> {
-    _templap_137_SyncCell(unsafe {  [32767_i16] 
+    _templap_137_SyncCell(unsafe {  [32767_i16]
     })
 }
 
@@ -9857,7 +9877,7 @@ unsafe impl<T> Sync for _templap_138_SyncCell<T> {}
 unsafe impl<T> Send for _templap_138_SyncCell<T> {}
 
 unsafe fn __static_init__templap_138() -> _templap_138_SyncCell<[i16; 1]> {
-    _templap_138_SyncCell(unsafe {  [32767_i16] 
+    _templap_138_SyncCell(unsafe {  [32767_i16]
     })
 }
 
@@ -9891,7 +9911,7 @@ unsafe impl<T> Sync for width_139_SyncCell<T> {}
 unsafe impl<T> Send for width_139_SyncCell<T> {}
 
 unsafe fn __static_init_width_139() -> width_139_SyncCell<[i32; 9]> {
-    width_139_SyncCell(unsafe {  [1, 2, 1, 2, 2, 3, 3, 4, 5] 
+    width_139_SyncCell(unsafe {  [1, 2, 1, 2, 2, 3, 3, 4, 5]
     })
 }
 
@@ -9925,7 +9945,7 @@ unsafe impl<T> Sync for height_140_SyncCell<T> {}
 unsafe impl<T> Send for height_140_SyncCell<T> {}
 
 unsafe fn __static_init_height_140() -> height_140_SyncCell<[i32; 9]> {
-    height_140_SyncCell(unsafe {  [1, 1, 2, 2, 3, 2, 3, 2, 5] 
+    height_140_SyncCell(unsafe {  [1, 1, 2, 2, 3, 2, 3, 2, 5]
     })
 }
 
@@ -9947,6 +9967,19 @@ pub unsafe fn height_140_get_mut() -> &'static mut [i32; 9] {
     &mut (*(cell as *const height_140_SyncCell<[i32; 9]> as *mut height_140_SyncCell<[i32; 9]>)).0
 }
 
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
@@ -9959,7 +9992,7 @@ unsafe impl<T> Sync for Theaters_0_SyncCell<T> {}
 unsafe impl<T> Send for Theaters_0_SyncCell<T> {}
 
 unsafe fn __static_init_Theaters_0() -> Theaters_0_SyncCell<[TheaterDataType; 4]> {
-    Theaters_0_SyncCell(unsafe { 
+    Theaters_0_SyncCell(unsafe {
         [
             TheaterDataType {
                 Name: std::mem::transmute(*b"DESERT\0\0\0\0\0\0\0\0\0\0"),
@@ -9982,7 +10015,7 @@ unsafe fn __static_init_Theaters_0() -> Theaters_0_SyncCell<[TheaterDataType; 4]
                 Suffix: std::mem::transmute(*b"WIN\0"),
             },
         ]
-    
+
     })
 }
 
@@ -10015,7 +10048,7 @@ unsafe impl<T> Sync for LastTheater_1_SyncCell<T> {}
 unsafe impl<T> Send for LastTheater_1_SyncCell<T> {}
 
 unsafe fn __static_init_LastTheater_1() -> LastTheater_1_SyncCell<TheaterType> {
-    LastTheater_1_SyncCell(unsafe {  TheaterType_THEATER_NONE 
+    LastTheater_1_SyncCell(unsafe {  TheaterType_THEATER_NONE
     })
 }
 
@@ -10048,7 +10081,7 @@ unsafe impl<T> Sync for UnitCosts_141_SyncCell<T> {}
 unsafe impl<T> Send for UnitCosts_141_SyncCell<T> {}
 
 unsafe fn __static_init_UnitCosts_141() -> UnitCosts_141_SyncCell<UnitTypeClass> {
-    UnitCosts_141_SyncCell(unsafe {  UnitTypeClass { Cost: 1400 } 
+    UnitCosts_141_SyncCell(unsafe {  UnitTypeClass { Cost: 1400 }
     })
 }
 
@@ -10081,7 +10114,7 @@ unsafe impl<T> Sync for AircraftCosts_142_SyncCell<T> {}
 unsafe impl<T> Send for AircraftCosts_142_SyncCell<T> {}
 
 unsafe fn __static_init_AircraftCosts_142() -> AircraftCosts_142_SyncCell<AircraftTypeClass> {
-    AircraftCosts_142_SyncCell(unsafe {  AircraftTypeClass { Cost: 1200 } 
+    AircraftCosts_142_SyncCell(unsafe {  AircraftTypeClass { Cost: 1200 }
     })
 }
 
@@ -10124,7 +10157,7 @@ unsafe impl<T> Sync for BibType_143_SyncCell<T> {}
 unsafe impl<T> Send for BibType_143_SyncCell<T> {}
 
 unsafe fn __static_init_BibType_143() -> BibType_143_SyncCell<SmudgeTypeClass> {
-    BibType_143_SyncCell(unsafe {  <SmudgeTypeClass>::default() 
+    BibType_143_SyncCell(unsafe {  <SmudgeTypeClass>::default()
     })
 }
 
@@ -10157,7 +10190,7 @@ unsafe impl<T> Sync for BibOccupy_144_SyncCell<T> {}
 unsafe impl<T> Send for BibOccupy_144_SyncCell<T> {}
 
 unsafe fn __static_init_BibOccupy_144() -> BibOccupy_144_SyncCell<[i16; 2]> {
-    BibOccupy_144_SyncCell(unsafe {  [0_i16, 32767_i16] 
+    BibOccupy_144_SyncCell(unsafe {  [0_i16, 32767_i16]
     })
 }
 
@@ -10205,13 +10238,13 @@ unsafe impl<T> Sync for Buildings_12_SyncCell<T> {}
 unsafe impl<T> Send for Buildings_12_SyncCell<T> {}
 
 unsafe fn __static_init_Buildings_12() -> Buildings_12_SyncCell<BuildingHeap> {
-    Buildings_12_SyncCell(unsafe { 
+    Buildings_12_SyncCell(unsafe {
         {
             let mut __v: BuildingHeap = std::mem::zeroed();
-            
+
             __v
         }
-    
+
     })
 }
 
@@ -10244,11 +10277,11 @@ unsafe impl<T> Sync for BdataHouseType_10_SyncCell<T> {}
 unsafe impl<T> Send for BdataHouseType_10_SyncCell<T> {}
 
 unsafe fn __static_init_BdataHouseType_10() -> BdataHouseType_10_SyncCell<HouseTypeClass> {
-    BdataHouseType_10_SyncCell(unsafe { 
+    BdataHouseType_10_SyncCell(unsafe {
         HouseTypeClass {
             House: HousesType_HOUSE_GOOD,
         }
-    
+
     })
 }
 
@@ -10281,12 +10314,12 @@ unsafe impl<T> Sync for BdataHouse_9_SyncCell<T> {}
 unsafe impl<T> Send for BdataHouse_9_SyncCell<T> {}
 
 unsafe fn __static_init_BdataHouse_9() -> BdataHouse_9_SyncCell<HouseClass> {
-    BdataHouse_9_SyncCell(unsafe { 
+    BdataHouse_9_SyncCell(unsafe {
         HouseClass {
             Class: (&raw mut (*BdataHouseType_10_get_mut())
                 as *mut HouseTypeClass),
         }
-    
+
     })
 }
 
@@ -10320,13 +10353,13 @@ unsafe impl<T> Sync for Special_13_SyncCell<T> {}
 unsafe impl<T> Send for Special_13_SyncCell<T> {}
 
 unsafe fn __static_init_Special_13() -> Special_13_SyncCell<SpecialClass> {
-    Special_13_SyncCell(unsafe { 
+    Special_13_SyncCell(unsafe {
         SpecialClass {
             IsRoad: 0,
             IsSeparate: 0,
             IsNamed: 0,
         }
-    
+
     })
 }
 
@@ -10359,7 +10392,7 @@ unsafe impl<T> Sync for Scenario_14_SyncCell<T> {}
 unsafe impl<T> Send for Scenario_14_SyncCell<T> {}
 
 unsafe fn __static_init_Scenario_14() -> Scenario_14_SyncCell<i32> {
-    Scenario_14_SyncCell(unsafe {  0 
+    Scenario_14_SyncCell(unsafe {  0
     })
 }
 
@@ -10392,7 +10425,7 @@ unsafe impl<T> Sync for Debug_Map_15_SyncCell<T> {}
 unsafe impl<T> Send for Debug_Map_15_SyncCell<T> {}
 
 unsafe fn __static_init_Debug_Map_15() -> Debug_Map_15_SyncCell<bool> {
-    Debug_Map_15_SyncCell(unsafe {  false 
+    Debug_Map_15_SyncCell(unsafe {  false
     })
 }
 
@@ -10425,7 +10458,7 @@ unsafe impl<T> Sync for ClearCell_145_SyncCell<T> {}
 unsafe impl<T> Send for ClearCell_145_SyncCell<T> {}
 
 unsafe fn __static_init_ClearCell_145() -> ClearCell_145_SyncCell<CellClass> {
-    ClearCell_145_SyncCell(unsafe {  <CellClass>::default() 
+    ClearCell_145_SyncCell(unsafe {  <CellClass>::default()
     })
 }
 
@@ -10459,7 +10492,7 @@ unsafe impl<T> Sync for Map_16_SyncCell<T> {}
 unsafe impl<T> Send for Map_16_SyncCell<T> {}
 
 unsafe fn __static_init_Map_16() -> Map_16_SyncCell<MapClass> {
-    Map_16_SyncCell(unsafe {  <MapClass>::default() 
+    Map_16_SyncCell(unsafe {  <MapClass>::default()
     })
 }
 
@@ -10492,7 +10525,7 @@ unsafe impl<T> Sync for BdataCreateCalls_17_SyncCell<T> {}
 unsafe impl<T> Send for BdataCreateCalls_17_SyncCell<T> {}
 
 unsafe fn __static_init_BdataCreateCalls_17() -> BdataCreateCalls_17_SyncCell<i32> {
-    BdataCreateCalls_17_SyncCell(unsafe {  0 
+    BdataCreateCalls_17_SyncCell(unsafe {  0
     })
 }
 
@@ -10525,7 +10558,7 @@ unsafe impl<T> Sync for BdataCreateType_18_SyncCell<T> {}
 unsafe impl<T> Send for BdataCreateType_18_SyncCell<T> {}
 
 unsafe fn __static_init_BdataCreateType_18() -> BdataCreateType_18_SyncCell<[i32; 32]> {
-    BdataCreateType_18_SyncCell(unsafe {  [0_i32; 32] 
+    BdataCreateType_18_SyncCell(unsafe {  [0_i32; 32]
     })
 }
 
@@ -10558,7 +10591,7 @@ unsafe impl<T> Sync for BdataCreateHouse_19_SyncCell<T> {}
 unsafe impl<T> Send for BdataCreateHouse_19_SyncCell<T> {}
 
 unsafe fn __static_init_BdataCreateHouse_19() -> BdataCreateHouse_19_SyncCell<[i32; 32]> {
-    BdataCreateHouse_19_SyncCell(unsafe {  [0_i32; 32] 
+    BdataCreateHouse_19_SyncCell(unsafe {  [0_i32; 32]
     })
 }
 
@@ -10591,7 +10624,7 @@ unsafe impl<T> Sync for BdataUnlimboCalls_20_SyncCell<T> {}
 unsafe impl<T> Send for BdataUnlimboCalls_20_SyncCell<T> {}
 
 unsafe fn __static_init_BdataUnlimboCalls_20() -> BdataUnlimboCalls_20_SyncCell<i32> {
-    BdataUnlimboCalls_20_SyncCell(unsafe {  0 
+    BdataUnlimboCalls_20_SyncCell(unsafe {  0
     })
 }
 
@@ -10624,7 +10657,7 @@ unsafe impl<T> Sync for BdataUnlimboType_21_SyncCell<T> {}
 unsafe impl<T> Send for BdataUnlimboType_21_SyncCell<T> {}
 
 unsafe fn __static_init_BdataUnlimboType_21() -> BdataUnlimboType_21_SyncCell<[i32; 32]> {
-    BdataUnlimboType_21_SyncCell(unsafe {  [0_i32; 32] 
+    BdataUnlimboType_21_SyncCell(unsafe {  [0_i32; 32]
     })
 }
 
@@ -10657,7 +10690,7 @@ unsafe impl<T> Sync for BdataUnlimboCoord_22_SyncCell<T> {}
 unsafe impl<T> Send for BdataUnlimboCoord_22_SyncCell<T> {}
 
 unsafe fn __static_init_BdataUnlimboCoord_22() -> BdataUnlimboCoord_22_SyncCell<[u32; 32]> {
-    BdataUnlimboCoord_22_SyncCell(unsafe {  [0_u32; 32] 
+    BdataUnlimboCoord_22_SyncCell(unsafe {  [0_u32; 32]
     })
 }
 
@@ -10690,7 +10723,7 @@ unsafe impl<T> Sync for BdataUnlimboDir_23_SyncCell<T> {}
 unsafe impl<T> Send for BdataUnlimboDir_23_SyncCell<T> {}
 
 unsafe fn __static_init_BdataUnlimboDir_23() -> BdataUnlimboDir_23_SyncCell<[i32; 32]> {
-    BdataUnlimboDir_23_SyncCell(unsafe {  [0_i32; 32] 
+    BdataUnlimboDir_23_SyncCell(unsafe {  [0_i32; 32]
     })
 }
 

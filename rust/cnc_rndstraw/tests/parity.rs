@@ -6,11 +6,12 @@
 
 use cnc_rndstraw::RandomStraw;
 
-/// The seed buffer is 32 `RandomClass`s of eight bytes: 2048 bits.
+/// The seed buffer is 32 `RandomClass`s of four bytes (`cnc_ulong` pinned
+/// to 32 bits): 1024 bits.
 #[test]
-fn seed_buffer_is_two_thousand_forty_eight_bits() {
+fn seed_buffer_is_one_thousand_twenty_four_bits() {
     let straw = RandomStraw::new();
-    assert_eq!(straw.seed_bits_needed(), 2048);
+    assert_eq!(straw.seed_bits_needed(), 1024);
 }
 
 /// A cleared straw serves the cleared buffer's bytes through `RandomClass`'s
@@ -63,7 +64,7 @@ fn scrambled_buffer_matches_the_reference_digest() {
 fn reset_drops_the_accumulated_seed() {
     let mut straw = RandomStraw::new();
     straw.seed_byte(0xAB);
-    assert_eq!(straw.seed_bits_needed(), 2048 - 8);
+    assert_eq!(straw.seed_bits_needed(), 1024 - 8);
     straw.reset();
-    assert_eq!(straw.seed_bits_needed(), 2048);
+    assert_eq!(straw.seed_bits_needed(), 1024);
 }

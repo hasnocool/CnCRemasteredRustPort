@@ -1,3 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // Closure REDALERT/WIN32LIB/GBUFFER.CPP needs, narrowed to the reached slice
 // with shipped spellings/layouts (GBUFFER.H GraphicViewPortClass/
 // GraphicBufferClass, BUFFER.H BufferClass, MISC.H SurfaceMonitorClass,
@@ -17,8 +22,8 @@ typedef void VOID;
 #define FALSE 0
 #endif
 
-typedef long HRESULT;
-#define MAKE_DDHRESULT(code) ((HRESULT)(((unsigned long)1 << 31) | ((unsigned long)0x876 << 16) | ((unsigned long)(code))))
+typedef cnc_long HRESULT;
+#define MAKE_DDHRESULT(code) ((HRESULT)(((cnc_ulong)1 << 31) | ((cnc_ulong)0x876 << 16) | ((cnc_ulong)(code))))
 #define DD_OK 0
 #define DDERR_SURFACELOST MAKE_DDHRESULT(450)
 #define DDSD_CAPS 0x00000001l
@@ -55,7 +60,7 @@ class DirectDrawSurfaceStub {
 		HRESULT Blt(RECT *dest_rect, DirectDrawSurfaceStub *src_surface, RECT *src_rect, DWORD flags, void *reserved);
 		HRESULT AddAttachedSurface(DirectDrawSurfaceStub *surface);
 		void Release(void);
-		long StubId;
+		cnc_long StubId;
 };
 typedef DirectDrawSurfaceStub *LPDIRECTDRAWSURFACE;
 
@@ -93,14 +98,14 @@ enum GBC_Enum {
 
 class BufferClass {
 	public:
-		BufferClass(void *ptr, long size);
-		BufferClass(long size);
+		BufferClass(void *ptr, cnc_long size);
+		BufferClass(cnc_long size);
 		BufferClass();
 		~BufferClass();
 		void *Get_Buffer(void) { return(Buffer); }
-		long Get_Size(void) { return(Size); }
+		cnc_long Get_Size(void) { return(Size); }
 		void *Buffer;
-		long Size;
+		cnc_long Size;
 		BOOL Allocated;
 	private:
 		BufferClass(BufferClass const &);
@@ -114,13 +119,13 @@ class GraphicViewPortClass {
 		GraphicViewPortClass(GraphicBufferClass *graphic_buff, int x, int y, int w, int h);
 		GraphicViewPortClass(void);
 		~GraphicViewPortClass();
-		long Get_Offset(void) { return(Offset); }
+		cnc_long Get_Offset(void) { return(Offset); }
 		int Get_Height(void) { return(Height); }
 		int Get_Width(void) { return(Width); }
 		int Get_XAdd(void) { return(XAdd); }
 		int Get_XPos(void) { return(XPos); }
 		int Get_YPos(void) { return(YPos); }
-		long Get_Pitch(void) { return(Pitch); }
+		cnc_long Get_Pitch(void) { return(Pitch); }
 		BOOL Get_IsDirectDraw(void) { return(IsDirectDraw); }
 		GraphicBufferClass *Get_Graphic_Buffer(void) { return(GraphicBuff); }
 		BOOL Change(int x, int y, int w, int h);
@@ -129,13 +134,13 @@ class GraphicViewPortClass {
 		int Get_LockCount(void) { return(LockCount); }
 		HRESULT DD_Linear_Blit_To_Linear(GraphicViewPortClass &dest, int source_x, int source_y, int dest_x, int dest_y, int width, int height, BOOL mask);
 		VOID Attach(GraphicBufferClass *graphic_buff, int x, int y, int w, int h);
-		long Offset;
+		cnc_long Offset;
 		int Width;
 		int Height;
 		int XAdd;
 		int XPos;
 		int YPos;
-		long Pitch;
+		cnc_long Pitch;
 		GraphicBufferClass *GraphicBuff;
 		BOOL IsDirectDraw;
 		int LockCount;
@@ -144,12 +149,12 @@ class GraphicViewPortClass {
 class GraphicBufferClass : public GraphicViewPortClass, public BufferClass {
 	public:
 		GraphicBufferClass(int w, int h, GBC_Enum flags);
-		GraphicBufferClass(int w, int h, void *buffer, long size);
+		GraphicBufferClass(int w, int h, void *buffer, cnc_long size);
 		GraphicBufferClass(int w, int h, void *buffer = 0);
 		GraphicBufferClass(void);
 		~GraphicBufferClass();
 		void DD_Init(GBC_Enum flags);
-		void Init(int w, int h, void *buffer, long size, GBC_Enum flags);
+		void Init(int w, int h, void *buffer, cnc_long size, GBC_Enum flags);
 		void Un_Init(void);
 		void Attach_DD_Surface(GraphicBufferClass *attach_buffer);
 		BOOL Lock(void);
@@ -187,11 +192,11 @@ void Unblock_Mouse(GraphicBufferClass *buffer);
 
 void CNC_GBUFFER_W32_Reset(void);
 void CNC_GBUFFER_W32_SetGameInFocus(int value);
-void CNC_GBUFFER_W32_SetLockResult(long value);
-void CNC_GBUFFER_W32_SetUnlockResult(long value);
-void CNC_GBUFFER_W32_SetBltResult(long value);
+void CNC_GBUFFER_W32_SetLockResult(cnc_long value);
+void CNC_GBUFFER_W32_SetUnlockResult(cnc_long value);
+void CNC_GBUFFER_W32_SetBltResult(cnc_long value);
 void CNC_GBUFFER_W32_SetSurfacePtr(void *ptr);
-void CNC_GBUFFER_W32_SetPitch(long value);
+void CNC_GBUFFER_W32_SetPitch(cnc_long value);
 int CNC_GBUFFER_W32_CreateCalls(void);
 int CNC_GBUFFER_W32_AddCalls(void);
 int CNC_GBUFFER_W32_RemoveCalls(void);
@@ -199,15 +204,15 @@ int CNC_GBUFFER_W32_RestoreCalls(void);
 int CNC_GBUFFER_W32_SurfaceLockCalls(void);
 int CNC_GBUFFER_W32_SurfaceUnlockCalls(void);
 int CNC_GBUFFER_W32_BltCalls(void);
-unsigned long CNC_GBUFFER_W32_BltFlags(void);
-long CNC_GBUFFER_W32_BltDestLeft(void);
-long CNC_GBUFFER_W32_BltDestTop(void);
-long CNC_GBUFFER_W32_BltDestRight(void);
-long CNC_GBUFFER_W32_BltDestBottom(void);
-long CNC_GBUFFER_W32_BltSrcLeft(void);
-long CNC_GBUFFER_W32_BltSrcTop(void);
-long CNC_GBUFFER_W32_BltSrcRight(void);
-long CNC_GBUFFER_W32_BltSrcBottom(void);
+cnc_ulong CNC_GBUFFER_W32_BltFlags(void);
+cnc_long CNC_GBUFFER_W32_BltDestLeft(void);
+cnc_long CNC_GBUFFER_W32_BltDestTop(void);
+cnc_long CNC_GBUFFER_W32_BltDestRight(void);
+cnc_long CNC_GBUFFER_W32_BltDestBottom(void);
+cnc_long CNC_GBUFFER_W32_BltSrcLeft(void);
+cnc_long CNC_GBUFFER_W32_BltSrcTop(void);
+cnc_long CNC_GBUFFER_W32_BltSrcRight(void);
+cnc_long CNC_GBUFFER_W32_BltSrcBottom(void);
 int CNC_GBUFFER_W32_ReleaseCalls(void);
 int CNC_GBUFFER_W32_AttachSurfaceCalls(void);
 int CNC_GBUFFER_W32_BlockCalls(void);

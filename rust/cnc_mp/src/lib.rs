@@ -12,7 +12,7 @@
 //! * `libc::bsearch` and the `<ctype.h>` predicates map onto `cnc_support`'s
 //!   libc shim.
 //!
-//! The numbers themselves are little-endian arrays of 64-bit digits with a
+//! The numbers themselves are little-endian arrays of 32-bit digits with a
 //! separate sign encoding, so the public API here is a thin, safe wrapper over
 //! the raw pointer entry points.
 
@@ -52,13 +52,13 @@ mod generated {
 /// `XMP_*` function. Written by `tools/gen_mp_abi.py`.
 mod abi;
 
-/// A multiple-precision integer: `precision` little-endian 64-bit digits.
+/// A multiple-precision integer: `precision` little-endian 32-bit digits.
 ///
 /// The original stores the sign in the top digit, so `XMP_Is_Negative` is what
 /// a caller must consult rather than looking at the array directly.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Mp {
-    digits: Vec<u64>,
+    digits: Vec<u32>,
 }
 
 impl Mp {
@@ -66,8 +66,8 @@ impl Mp {
     ///
     /// `XMP_Init` zeroes every digit and stores `value` in digit 0, exactly as
     /// the original does.
-    pub fn new(value: u64, precision: usize) -> Self {
-        let mut digits = vec![0u64; precision];
+    pub fn new(value: u32, precision: usize) -> Self {
+        let mut digits = vec![0u32; precision];
         unsafe { generated::XMP_Init_25(digits.as_mut_ptr(), value, precision as i32) };
         Self { digits }
     }
@@ -83,12 +83,12 @@ impl Mp {
     }
 
     /// `XMP_Bits_To_Mask`.
-    pub fn bits_to_mask(bits: i32) -> u64 {
+    pub fn bits_to_mask(bits: i32) -> u32 {
         unsafe { generated::XMP_Bits_To_Mask_3(bits) }
     }
 
     /// `XMP_DER_Length_Encode`: returns the header bytes and their count.
-    pub fn der_length_encode(length: u64) -> (Vec<u8>, i32) {
+    pub fn der_length_encode(length: u32) -> (Vec<u8>, i32) {
         let mut buffer = [0u8; 16];
         let len = unsafe { generated::XMP_DER_Length_Encode_10(length, buffer.as_mut_ptr()) };
         (buffer[..len as usize].to_vec(), len)
@@ -96,7 +96,7 @@ impl Mp {
 
     /// `XMP_DER_Encode`: returns the DER INTEGER bytes and their count.
     pub fn der_encode(&self) -> (Vec<u8>, i32) {
-        let mut buffer = vec![0u8; self.precision() * 8 + 8];
+        let mut buffer = vec![0u8; self.precision() * 4 + 8];
         let len = unsafe {
             generated::XMP_DER_Encode_11(
                 self.digits.as_ptr(),
@@ -108,7 +108,7 @@ impl Mp {
     }
 
     /// `XMP_DER_Decode` into a caller-provided digit array.
-    pub fn der_decode_into(input: &[u8], out: &mut [u64]) {
+    pub fn der_decode_into(input: &[u8], out: &mut [u32]) {
         unsafe { generated::XMP_DER_Decode_13(out.as_mut_ptr(), input.as_ptr(), out.len() as i32) }
     }
 
@@ -155,11 +155,11 @@ impl Mp {
     }
 
     /// Create from a little-endian digit array, exactly as stored.
-    pub fn from_digits(digits: Vec<u64>) -> Self {
+    pub fn from_digits(digits: Vec<u32>) -> Self {
         Self { digits }
     }
 
-    pub fn digits(&self) -> &[u64] {
+    pub fn digits(&self) -> &[u32] {
         &self.digits
     }
 
@@ -215,7 +215,7 @@ impl Mp {
             generated::XMP_Add_Int_31(
                 result.digits.as_mut_ptr(),
                 self.digits.as_ptr(),
-                value as u64,
+                value as u32,
                 false,
                 self.precision() as i32,
             )
@@ -231,11 +231,11 @@ impl Mp {
 /// `XMP_Compare(left, right, precision)`.
 ///
 /// # Safety
-/// Both pointers must reference `precision` readable 64-bit digits.
+/// Both pointers must reference `precision` readable 32-bit digits.
 #[no_mangle]
 pub unsafe extern "C" fn cnc_mp_compare(
-    left: *const u64,
-    right: *const u64,
+    left: *const u32,
+    right: *const u32,
     precision: i32,
 ) -> i32 {
     generated::XMP_Compare_29(left, right, precision)
@@ -244,18 +244,18 @@ pub unsafe extern "C" fn cnc_mp_compare(
 /// `XMP_Count_Bits(number, precision)`.
 ///
 /// # Safety
-/// `number` must reference `precision` readable 64-bit digits.
+/// `number` must reference `precision` readable 32-bit digits.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_mp_count_bits(number: *const u64, precision: i32) -> u32 {
+pub unsafe extern "C" fn cnc_mp_count_bits(number: *const u32, precision: i32) -> u32 {
     generated::XMP_Count_Bits_26(number, precision)
 }
 
 /// `XMP_Is_Negative(number, precision)`.
 ///
 /// # Safety
-/// `number` must reference `precision` readable 64-bit digits.
+/// `number` must reference `precision` readable 32-bit digits.
 #[no_mangle]
-pub unsafe extern "C" fn cnc_mp_is_negative(number: *const u64, precision: i32) -> bool {
+pub unsafe extern "C" fn cnc_mp_is_negative(number: *const u32, precision: i32) -> bool {
     generated::XMP_Is_Negative_4(number, precision)
 }
 

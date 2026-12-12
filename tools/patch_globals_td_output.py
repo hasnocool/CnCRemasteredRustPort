@@ -28,7 +28,9 @@ CONSTANTS = (
     ("anon_1_COMMAND_AND_CONQUER: anon_1 = 43521",
      1, "IPXGlobalConnClass::COMMAND_AND_CONQUER (0xaa01)"),
     ('c"RECORD.BIN".as_ptr()', 1, "RecordFile filename"),
-    ("2147483647_i64", 1, "TrapFrame (0x7fffffff)"),
+    # Pinned: TrapFrame is cnc_long (i32), so the literal is plain
+    # `2147483647` (pre-pin: `2147483647_i64`).
+    ("2147483647", 1, "TrapFrame (0x7fffffff)"),
     ("BaseTimerEnum_BT_SYSTEM", 3, "FrameTimer/DebugTimer/CountDownTimer"),
     ("[5, 127, 135, 26, 4, 202]", 1, "MPlayerGColors shipped table"),
     ("546_usize", 2, "Ipx Arg2 and MetaSize packet-size arithmetic"),

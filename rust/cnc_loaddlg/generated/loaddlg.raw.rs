@@ -6,6 +6,22 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub type GameEnum = u32;
 pub const GameEnum_GAME_NORMAL: GameEnum = 0;
 pub const GameEnum_GAME_MODEM: GameEnum = 1;
@@ -973,38 +989,38 @@ impl ListClass {
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[cpp_into(i64, to_i64)]
+#[cpp_into(i32, to_i32)]
 pub struct SystemTimerClass {}
 impl SystemTimerClass {
-    pub unsafe fn operator_call(this: *const Self) -> i64 {
-        return ((0) as i64);
+    pub unsafe fn operator_call(this: *const Self) -> i32 {
+        return (0);
     }
-    pub unsafe fn to_i64(this: *const Self) -> i64 {
-        return ((0) as i64);
+    pub unsafe fn to_i32(this: *const Self) -> i32 {
+        return (0);
     }
 }
 #[repr(C)]
 #[derive(
     Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, TriviallyCopyableUnsafe,
 )]
-#[cpp_from(u64, construct, value)]
-#[cpp_into(u64, to_u64, mut_ptr)]
+#[cpp_from(u32, construct, value)]
+#[cpp_into(u32, to_u32, mut_ptr)]
 pub struct CDTimerClass_SystemTimerClass_ {
-    pub DelayTime: u64,
+    pub DelayTime: u32,
 }
 impl CDTimerClass_SystemTimerClass_ {
-    pub unsafe fn construct(this: *mut Self, mut set: u64) {
+    pub unsafe fn construct(this: *mut Self, mut set: u32) {
         (&raw mut (*this).DelayTime).write(set);
     }
     pub unsafe fn operator_assign_2(
         this: *mut Self,
-        mut set: u64,
+        mut set: u32,
     ) -> *mut CDTimerClass_SystemTimerClass_ {
         (*this).DelayTime = set;
         return &mut (*this);
     }
-    pub unsafe fn to_u64(this: *mut Self) -> u64 {
-        if (((*this).DelayTime) > (0_u64)) {
+    pub unsafe fn to_u32(this: *mut Self) -> u32 {
+        if (((*this).DelayTime) > (0_u32)) {
             (*this).DelayTime.postfix_dec();
         }
         return ((*this).DelayTime);
@@ -1013,7 +1029,7 @@ impl CDTimerClass_SystemTimerClass_ {
 impl DefaultConstructibleUnsafe for CDTimerClass_SystemTimerClass_ {
     unsafe fn default_constructor(this: *mut Self) {
         unsafe {
-            CDTimerClass_SystemTimerClass_::construct(this, 0_u64);
+            CDTimerClass_SystemTimerClass_::construct(this, 0_u32);
         }
     }
 }
@@ -1023,7 +1039,7 @@ impl Default for CDTimerClass_SystemTimerClass_ {
             {
                 let mut __v: CDTimerClass_SystemTimerClass_ =
                     <CDTimerClass_SystemTimerClass_>::zero_init();
-                CDTimerClass_SystemTimerClass_::construct(&raw mut __v, 0_u64);
+                CDTimerClass_SystemTimerClass_::construct(&raw mut __v, 0_u32);
                 __v
             }
         }
@@ -1044,7 +1060,7 @@ pub struct FileEntryClass {
     pub Scenario: u32,
     pub House: i32,
     pub Num: i32,
-    pub DateTime: u64,
+    pub DateTime: u32,
     pub Valid: bool,
 }
 impl Default for FileEntryClass {
@@ -1055,7 +1071,7 @@ impl Default for FileEntryClass {
                 Scenario: 0_u32,
                 House: 0_i32,
                 Num: 0_i32,
-                DateTime: 0_u64,
+                DateTime: 0_u32,
                 Valid: false,
             }
         }
@@ -1404,11 +1420,11 @@ impl LoadOptionsClass {
                         })))
                         .Valid
                         {
-                            object_unsafe!(timer, CDTimerClass_SystemTimerClass_(0_u64));
+                            object_unsafe!(timer, CDTimerClass_SystemTimerClass_(0_u32));
                             (unsafe {
                                 CDTimerClass_SystemTimerClass_::operator_assign_2(
                                     &raw mut timer,
-                                    (((15) * (4)) as u64),
+                                    (((15) * (4)) as u32),
                                 )
                             });
                             {
@@ -1435,8 +1451,8 @@ impl LoadOptionsClass {
                             });
                             rc = (unsafe { Load_Game_37(game_num) });
                             'loop_: while ((unsafe {
-                                CDTimerClass_SystemTimerClass_::to_u64(&raw mut timer)
-                            }) > (0_u64))
+                                CDTimerClass_SystemTimerClass_::to_u32(&raw mut timer)
+                            }) > (0_u32))
                             {
                                 (unsafe { Call_Back_30() });
                             }
@@ -1579,11 +1595,11 @@ impl LoadOptionsClass {
                             'loop_: while (unsafe { Is_Speaking_39() }) {
                                 (unsafe { Call_Back_30() });
                             }
-                            object_unsafe!(timer, CDTimerClass_SystemTimerClass_(0_u64));
+                            object_unsafe!(timer, CDTimerClass_SystemTimerClass_(0_u32));
                             (unsafe {
                                 CDTimerClass_SystemTimerClass_::operator_assign_2(
                                     &raw mut timer,
-                                    (((15) * (4)) as u64),
+                                    (((15) * (4)) as u32),
                                 )
                             });
                             {
@@ -1602,8 +1618,8 @@ impl LoadOptionsClass {
                                 })
                             };
                             'loop_: while ((unsafe {
-                                CDTimerClass_SystemTimerClass_::to_u64(&raw mut timer)
-                            }) > (0_u64))
+                                CDTimerClass_SystemTimerClass_::to_u32(&raw mut timer)
+                            }) > (0_u32))
                             {
                                 (unsafe { Call_Back_30() });
                             }
@@ -1831,6 +1847,18 @@ impl LoadOptionsClass {
         return (0);
     }
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub static mut RECORD_48: std::cell::LazyCell<CNC_LoadDlg_Record> =
     std::cell::LazyCell::new(|| unsafe { <CNC_LoadDlg_Record>::default() });
 pub static mut INPUT_QUEUE_49: std::cell::LazyCell<[i32; 16]> =

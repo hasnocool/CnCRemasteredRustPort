@@ -1,3 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // The closure `anim_td.cpp` needs from the object model.
 //
 // `TIBERIANDAWN/ANIM.CPP` is `AnimClass` + `StageClass`: shape-animation
@@ -591,7 +596,7 @@ inline int __cdecl calcx(signed short param1, short distance)
 	dx = ((dx << 1) | cf) & 0xFFFFu;
 	ax = (((dx & 0xFFu) << 8) | ((ax >> 8) & 0xFFu)) & 0xFFFFu;
 	int result = (int)ax;
-	
+
 	return(result);
 }
 
@@ -1418,7 +1423,7 @@ class UnitClass : public TechnoClass {
 };
 
 /* Free-function recorders the unit calls. */
-void CC_Draw_Shape(ObjectClass const * object, void const * shapefile, int shapenum, int x, int y, WindowNumberType window, ShapeFlags_Type flags, void const * fadingdata, void const * ghostdata, long virtualscale, int width, int height);
+void CC_Draw_Shape(ObjectClass const * object, void const * shapefile, int shapenum, int x, int y, WindowNumberType window, ShapeFlags_Type flags, void const * fadingdata, void const * ghostdata, cnc_long virtualscale, int width, int height);
 void Explosion_Damage(COORDINATE coord, int strength, TechnoClass * source, WarheadType warhead);
 AnimTypeClass * AnimStub_TypeSlot(int type);
 void Fade_Palette_To(void const * palette, int ticks, void const * adj);
@@ -1515,8 +1520,8 @@ void Shake_The_Screen(int intensity);
 int Get_Build_Frame_Count(void const * shape);
 int Get_Build_Frame_Height(void const * shape);
 struct FILETIME {
-	unsigned long dwLowDateTime;
-	unsigned long dwHighDateTime;
+	cnc_ulong dwLowDateTime;
+	cnc_ulong dwHighDateTime;
 };
 void GetSystemTimeAsFileTime(FILETIME * ft);
 /* `OPTIONS.H` OptionsClass narrowed to Normalize_Delay (shipped body). */

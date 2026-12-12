@@ -213,11 +213,11 @@ pub fn game_active() -> bool {
 }
 pub fn set_scenario_crc(v: u64) {
     unsafe {
-        *std::cell::LazyCell::force_mut(&mut *&raw mut ScenarioCRC_24) = v;
+        *std::cell::LazyCell::force_mut(&mut *&raw mut ScenarioCRC_24) = v as u32;
     }
 }
 pub fn scenario_crc() -> u64 {
-    unsafe { *std::cell::LazyCell::force_mut(&mut *&raw mut ScenarioCRC_24) }
+    unsafe { *std::cell::LazyCell::force_mut(&mut *&raw mut ScenarioCRC_24) as u64 }
 }
 pub fn set_special_dialog(v: i32) {
     unsafe {
@@ -310,8 +310,8 @@ pub fn globals_set(
         *std::cell::LazyCell::force_mut(&mut *&raw mut AllowAttract_28) = attract;
         *std::cell::LazyCell::force_mut(&mut *&raw mut CommProtocol_29) =
             protocol as CommProtocolType;
-        *std::cell::LazyCell::force_mut(&mut *&raw mut FrameSendRate_30) = sendrate as u64;
-        *std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerMaxAhead_31) = maxahead as u64;
+        *std::cell::LazyCell::force_mut(&mut *&raw mut FrameSendRate_30) = sendrate as u32;
+        *std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerMaxAhead_31) = maxahead as u32;
         *std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerMax_32) = mplayermax;
         *std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerCount_33) = mplayercount;
         *std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerLocalID_34) = localid as u8;
@@ -464,7 +464,7 @@ pub fn conn_sent_bytes(buf: *mut c_void, cap: i32) -> i32 {
 }
 pub fn set_response_time(v: u64) {
     unsafe {
-        CNC_RESP_TIME = v;
+        CNC_RESP_TIME = v as u32;
     }
 }
 pub fn set_private_num_send(v: i32) {
@@ -474,9 +474,9 @@ pub fn set_private_num_send(v: i32) {
 }
 pub fn conn_get_timing(retry: *mut u64, maxretries: *mut i32, timeout: *mut u64) {
     unsafe {
-        *retry = CNC_TIMING_RETRY;
+        *retry = CNC_TIMING_RETRY as u64;
         *maxretries = CNC_TIMING_RETRIES;
-        *timeout = CNC_TIMING_TIMEOUT;
+        *timeout = CNC_TIMING_TIMEOUT as u64;
     }
 }
 pub fn keyboard_set(checkkeynum: i32, getkey: i32, checkkey: i32, getkeynum: i32) {
@@ -759,7 +759,7 @@ pub fn do_type(i: i32) -> i32 {
 pub fn out_frame(i: i32) -> u32 {
     unsafe {
         if i >= 0 && i < (*out_ptr()).Count {
-            (*QueueClass_EventClass__256_::operator_index(out_ptr(), i)).Frame
+            (*QueueClass_EventClass__256_::operator_index(out_ptr(), i)).get_Frame()
         } else {
             0
         }
@@ -768,7 +768,7 @@ pub fn out_frame(i: i32) -> u32 {
 pub fn do_frame(i: i32) -> u32 {
     unsafe {
         if i >= 0 && i < (*do_ptr()).Count {
-            (*QueueClass_EventClass__2048_::operator_index(do_ptr(), i)).Frame
+            (*QueueClass_EventClass__2048_::operator_index(do_ptr(), i)).get_Frame()
         } else {
             0
         }
@@ -777,7 +777,7 @@ pub fn do_frame(i: i32) -> u32 {
 pub fn out_id(i: i32) -> u32 {
     unsafe {
         if i >= 0 && i < (*out_ptr()).Count {
-            (*QueueClass_EventClass__256_::operator_index(out_ptr(), i)).ID
+            (*QueueClass_EventClass__256_::operator_index(out_ptr(), i)).get_ID()
         } else {
             0
         }
@@ -786,7 +786,7 @@ pub fn out_id(i: i32) -> u32 {
 pub fn do_id(i: i32) -> u32 {
     unsafe {
         if i >= 0 && i < (*do_ptr()).Count {
-            (*QueueClass_EventClass__2048_::operator_index(do_ptr(), i)).ID
+            (*QueueClass_EventClass__2048_::operator_index(do_ptr(), i)).get_ID()
         } else {
             0
         }
@@ -795,7 +795,7 @@ pub fn do_id(i: i32) -> u32 {
 pub fn out_executed(i: i32) -> i32 {
     unsafe {
         if i >= 0 && i < (*out_ptr()).Count {
-            (*QueueClass_EventClass__256_::operator_index(out_ptr(), i)).IsExecuted as i32
+            (*QueueClass_EventClass__256_::operator_index(out_ptr(), i)).get_IsExecuted() as i32
         } else {
             0
         }
@@ -804,7 +804,7 @@ pub fn out_executed(i: i32) -> i32 {
 pub fn do_executed(i: i32) -> i32 {
     unsafe {
         if i >= 0 && i < (*do_ptr()).Count {
-            (*QueueClass_EventClass__2048_::operator_index(do_ptr(), i)).IsExecuted as i32
+            (*QueueClass_EventClass__2048_::operator_index(do_ptr(), i)).get_IsExecuted() as i32
         } else {
             0
         }
@@ -930,7 +930,7 @@ pub fn do_crc(i: i32) -> u64 {
             (*QueueClass_EventClass__2048_::operator_index(do_ptr(), i))
                 .Data
                 .FrameInfo
-                .CRC
+                .CRC as u64
         } else {
             0
         }
@@ -964,10 +964,10 @@ pub fn do_add_raw(type_: i32, frame: u32, id: u32, mplayerid: i32, executed: i32
     unsafe {
         let mut ev: EventClass = std::mem::zeroed();
         ev.Type = type_ as EventClass_EventType;
-        ev.Frame = frame & 0x07FF_FFFF;
-        ev.ID = id & 15;
+        ev.set_Frame(frame & 0x07FF_FFFF);
+        ev.set_ID(id & 15);
         ev.MPlayerID = mplayerid as u8;
-        ev.IsExecuted = (executed as u32) & 1;
+        ev.set_IsExecuted((executed as u32) & 1);
         QueueClass_EventClass__2048_::Add(do_ptr(), &ev);
     }
 }
@@ -975,10 +975,10 @@ pub fn out_add_raw(type_: i32, frame: u32, id: u32, mplayerid: i32, executed: i3
     unsafe {
         let mut ev: EventClass = std::mem::zeroed();
         ev.Type = type_ as EventClass_EventType;
-        ev.Frame = frame & 0x07FF_FFFF;
-        ev.ID = id & 15;
+        ev.set_Frame(frame & 0x07FF_FFFF);
+        ev.set_ID(id & 15);
         ev.MPlayerID = mplayerid as u8;
-        ev.IsExecuted = (executed as u32) & 1;
+        ev.set_IsExecuted((executed as u32) & 1);
         QueueClass_EventClass__256_::Add(out_ptr(), &ev);
     }
 }
@@ -988,7 +988,7 @@ pub fn do_set_frame_info(i: i32, crc: u64, cmdcount: i32, delay: i32) {
             return;
         }
         let ev = QueueClass_EventClass__2048_::operator_index(do_ptr(), i);
-        (*ev).Data.FrameInfo.CRC = crc;
+        (*ev).Data.FrameInfo.CRC = crc as u32;
         (*ev).Data.FrameInfo.CommandCount = cmdcount as u16;
         (*ev).Data.FrameInfo.Delay = delay as u8;
     }
@@ -1008,10 +1008,10 @@ pub fn event_write_fields(
     unsafe {
         let mut ev: EventClass = std::mem::zeroed();
         ev.Type = type_ as EventClass_EventType;
-        ev.Frame = frame & 0x07FF_FFFF;
-        ev.ID = id & 15;
+        ev.set_Frame(frame & 0x07FF_FFFF);
+        ev.set_ID(id & 15);
         ev.MPlayerID = mplayerid as u8;
-        ev.IsExecuted = (executed as u32) & 1;
+        ev.set_IsExecuted((executed as u32) & 1);
         ev.Data.MegaMission.Whom = whom as u16;
         ev.Data.MegaMission.Mission = mission as MissionType;
         ev.Data.MegaMission.Target = target as u16;
@@ -1034,10 +1034,10 @@ pub fn event_read_fields(
     unsafe {
         let ev = &*(evp as *const EventClass);
         *type_ = ev.Type as i32;
-        *frame = ev.Frame;
-        *id = ev.ID;
+        *frame = ev.get_Frame();
+        *id = ev.get_ID();
         *mplayerid = ev.MPlayerID as i32;
-        *executed = ev.IsExecuted as i32;
+        *executed = ev.get_IsExecuted() as i32;
         *whom = ev.Data.MegaMission.Whom as i32;
         *mission = ev.Data.MegaMission.Mission as i32;
         *target = ev.Data.MegaMission.Target as i32;
@@ -1082,7 +1082,11 @@ pub fn extract_compressed_events(buf: *mut c_void, bufsize: i32) -> i32 {
     unsafe { Extract_Compressed_Events_126(buf, bufsize) }
 }
 pub fn add_crc(crc: *mut u64, val: u64) {
-    unsafe { Add_CRC_135(crc, val) }
+    unsafe {
+        let mut c = *crc as u32;
+        Add_CRC_135(&mut c, val as u32);
+        *crc = c as u64;
+    }
 }
 pub fn print_crcs(ev: *mut EventClass) {
     unsafe { Print_CRCs_128(ev) }

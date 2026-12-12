@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Post-cpp2rust fixes for TIBERIANDAWN/QUEUE.CPP.
-Hoists ObjectClass/xTargetClass base fields the translator dropped, rewrites
+Base fields hoisted by normalize --hierarchy (hoist_only pairs in
+prepare_queue_td.py); this pass rewrites
 libc::fprintf/printf to CrtArg-boxed shims, defines the extern globals
 (LazyCell statics), EventClass constructors/Execute recorder, QueueClass
 FIFO impls, and the ConnMan/Keyboard/Mono/Map/session recorder closure with
@@ -95,11 +96,11 @@ pub static mut CNC_CONN_LASTLEN: i32 = 0;
 pub static mut CNC_CONN_LASTACK: i32 = 0;
 pub static mut CNC_CONN_SENT: [u8; 65536] = [0; 65536];
 pub static mut CNC_CONN_SENTLEN: i32 = 0;
-pub static mut CNC_RESP_TIME: u64 = 0;
+pub static mut CNC_RESP_TIME: u32 = 0;
 pub static mut CNC_PRIV_SEND: i32 = 0;
-pub static mut CNC_TIMING_RETRY: u64 = 0;
+pub static mut CNC_TIMING_RETRY: u32 = 0;
 pub static mut CNC_TIMING_RETRIES: i32 = 0;
-pub static mut CNC_TIMING_TIMEOUT: u64 = 0;
+pub static mut CNC_TIMING_TIMEOUT: u32 = 0;
 pub static mut CNC_IN_DATA: [[u8; 4096]; 16] = [[0; 4096]; 16];
 pub static mut CNC_IN_LEN: [i32; 16] = [0; 16];
 pub static mut CNC_IN_ID: [i32; 16] = [0; 16];
@@ -254,7 +255,7 @@ pub static mut HidPage_21: std::cell::LazyCell<GraphicViewPortClass> =
 pub static mut AllSurfaces_22: std::cell::LazyCell<SurfaceMonitorClass> =
     std::cell::LazyCell::new(|| SurfaceMonitorClass::default());
 pub static mut GameActive_23: std::cell::LazyCell<bool> = std::cell::LazyCell::new(|| false);
-pub static mut ScenarioCRC_24: std::cell::LazyCell<u64> = std::cell::LazyCell::new(|| 0);
+pub static mut ScenarioCRC_24: std::cell::LazyCell<u32> = std::cell::LazyCell::new(|| 0);
 pub static mut GameToPlay_25: std::cell::LazyCell<GameType> =
     std::cell::LazyCell::new(|| GameType_GAME_NORMAL);
 pub static mut PlaybackGame_26: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| 0);
@@ -262,8 +263,8 @@ pub static mut RecordGame_27: std::cell::LazyCell<i32> = std::cell::LazyCell::ne
 pub static mut AllowAttract_28: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| 0);
 pub static mut CommProtocol_29: std::cell::LazyCell<CommProtocolType> =
     std::cell::LazyCell::new(|| CommProtocolType_COMM_PROTOCOL_SINGLE_NO_COMP);
-pub static mut FrameSendRate_30: std::cell::LazyCell<u64> = std::cell::LazyCell::new(|| 1);
-pub static mut MPlayerMaxAhead_31: std::cell::LazyCell<u64> = std::cell::LazyCell::new(|| 0);
+pub static mut FrameSendRate_30: std::cell::LazyCell<u32> = std::cell::LazyCell::new(|| 1);
+pub static mut MPlayerMaxAhead_31: std::cell::LazyCell<u32> = std::cell::LazyCell::new(|| 0);
 pub static mut MPlayerMax_32: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| 0);
 pub static mut MPlayerCount_33: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| 0);
 pub static mut MPlayerLocalID_34: std::cell::LazyCell<u8> = std::cell::LazyCell::new(|| 0);
@@ -310,9 +311,9 @@ unsafe fn cnc_td_frame_val() -> u32 {
 impl EventClass {
     pub unsafe fn construct_1(this: *mut Self, mut src: u16, mut mission: MissionType, mut target: u16, mut destination: u16) {
         (*this) = std::mem::zeroed();
-        (*this).ID = cnc_td_player_house_id();
+        (*this).set_ID(cnc_td_player_house_id());
         (*this).Type = EventClass_EventType_MEGAMISSION;
-        (*this).Frame = cnc_td_frame_val() & 0x07FF_FFFF;
+        (*this).set_Frame(cnc_td_frame_val() & 0x07FF_FFFF);
         (*this).Data.MegaMission.Whom = src;
         (*this).Data.MegaMission.Mission = mission;
         (*this).Data.MegaMission.Target = target;
@@ -320,15 +321,15 @@ impl EventClass {
     }
     pub unsafe fn construct_2(this: *mut Self, mut type_: EventClass_EventType) {
         (*this) = std::mem::zeroed();
-        (*this).ID = cnc_td_player_house_id();
+        (*this).set_ID(cnc_td_player_house_id());
         (*this).Type = type_;
-        (*this).Frame = cnc_td_frame_val() & 0x07FF_FFFF;
+        (*this).set_Frame(cnc_td_frame_val() & 0x07FF_FFFF);
     }
     pub unsafe fn Execute(this: *mut Self) {
         if CNC_EXEC_N < 512 {
             CNC_EXEC_TYPE[CNC_EXEC_N as usize] = (*this).Type as i32;
-            CNC_EXEC_FRAME[CNC_EXEC_N as usize] = (*this).Frame;
-            CNC_EXEC_ID[CNC_EXEC_N as usize] = (*this).ID;
+            CNC_EXEC_FRAME[CNC_EXEC_N as usize] = (*this).get_Frame();
+            CNC_EXEC_ID[CNC_EXEC_N as usize] = (*this).get_ID();
             CNC_EXEC_WHOM[CNC_EXEC_N as usize] = (*this).Data.MegaMission.Whom as i32;
             CNC_EXEC_MISSION[CNC_EXEC_N as usize] = (*this).Data.MegaMission.Mission as i32;
             CNC_EXEC_MPLAYER[CNC_EXEC_N as usize] = (*this).MPlayerID as i32;
@@ -347,7 +348,7 @@ macro_rules! cnc_queue_td_impl {
                     1
                 } else {
                     // TIBERIANDAWN/QUEUE.H:187 Add() Mono_Printf on full.
-                    Mono_Printf_113(c"Queue Add failed Count %d size %d tail %d head %d \n".as_ptr(), Box::new([(*this).Count.into(), ($N).into(), (*this).Tail.into(), (*this).Head.into()]));
+                    Mono_Printf_113(c"Queue Add failed Count %d size %d tail %d head %d\n".as_ptr(), Box::new([(*this).Count.into(), ($N).into(), (*this).Tail.into(), (*this).Head.into()]));
                     0
                 }
             }
@@ -393,19 +394,19 @@ impl HouseHeapClass {
     }
 }
 impl CountDownTimerClass {
-    pub unsafe fn Set(this: *mut Self, set: i64, start: i32) -> i64 {
+    pub unsafe fn Set(this: *mut Self, set: i32, start: i32) -> i32 {
         (*this).DelayTime = set;
         (*this).Started = start != 0;
         set
     }
-    pub unsafe fn Time(this: *const Self) -> i64 { (*this).DelayTime }
-    pub unsafe fn Reset(this: *mut Self, start: i32) -> i64 {
+    pub unsafe fn Time(this: *const Self) -> i32 { (*this).DelayTime }
+    pub unsafe fn Reset(this: *mut Self, start: i32) -> i32 {
         (*this).DelayTime = 0;
         (*this).Started = start != 0;
         0
     }
-    pub unsafe fn Stop(this: *mut Self) -> i64 { (*this).Started = false; (*this).DelayTime }
-    pub unsafe fn Start(this: *mut Self) -> i64 { (*this).Started = true; (*this).DelayTime }
+    pub unsafe fn Stop(this: *mut Self) -> i32 { (*this).Started = false; (*this).DelayTime }
+    pub unsafe fn Start(this: *mut Self) -> i32 { (*this).Started = true; (*this).DelayTime }
 }
 impl ConnManClass {
     pub unsafe fn Num_Connections(this: *const Self) -> i32 { CNC_CONN_NUM }
@@ -437,8 +438,8 @@ impl ConnManClass {
         }
     }
     pub unsafe fn Private_Num_Send(this: *const Self) -> i32 { CNC_PRIV_SEND }
-    pub unsafe fn Response_Time(this: *const Self) -> u64 { CNC_RESP_TIME }
-    pub unsafe fn Set_Timing(this: *mut Self, retry: u64, maxretries: i32, timeout: u64) {
+    pub unsafe fn Response_Time(this: *const Self) -> u32 { CNC_RESP_TIME }
+    pub unsafe fn Set_Timing(this: *mut Self, retry: u32, maxretries: i32, timeout: u32) {
         CNC_TIMING_RETRY = retry;
         CNC_TIMING_RETRIES = maxretries;
         CNC_TIMING_TIMEOUT = timeout;
@@ -600,28 +601,23 @@ def main():
     text = Path(src).read_text()
     for n in ["pub struct EventClass", "OutList_67", "QueueClass_EventClass__256_", "Mono_Printf_113"]:
         if n not in text: fail(f"missing marker {n}")
-    # Hoist ObjectClass fields into every derived struct (base-first layout).
-    derived = ["InfantryClass", "UnitClass", "BuildingClass"]
-    hoist = ("    pub Coord: u32,\n    pub IRTTI: RTTIType,\n"
-             "    pub IOwner: HousesType,\n    pub IType: i32,\n")
-    for name in derived:
-        pat = f"pub struct {name} {{}}"
-        if pat in text:
-            text = text.replace(pat, f"pub struct {name} {{\n{hoist}}}")
-            continue
-        marker = f"pub struct {name} {{"
-        if marker not in text: fail(f"derived struct {name} missing")
-        at = text.index(marker) + len(marker)
-        text = text[:at] + "\n" + hoist + text[at:]
+    # ObjectClass fields hoisted into every derived struct by
+    # normalize --hierarchy (hoist_only pairs in prepare_queue_td.py).
     # Packet buffers are unaligned by protocol design (compressed events
     # are packed back-to-back); read EventClass fields unaligned. The one
     # assignment site (Extract_Uncompressed, stride-aligned) stays direct.
-    keep = "(*event).IsExecuted = 0_u32;"
+    # After --bitfields packing the direct sites are get_/set_ calls, so
+    # the keep string and the replacements match those forms.
+    keep = "(*event).set_IsExecuted( 0_u32);"
     if keep in text:
         text = text.replace(keep, "CNC_KEEP_EVENT_ASSIGN;")
-        for f in ["Type", "Frame", "ID", "IsExecuted", "Data"]:
+        for f in ["Type", "Data"]:
             text = text.replace(f"(*event).{f}", f"(std::ptr::read_unaligned(event)).{f}")
+        text = text.replace("(*event).get_", "(std::ptr::read_unaligned(event)).get_")
+        text = text.replace("(*event).set_", "(std::ptr::read_unaligned(event)).set_")
         text = text.replace("CNC_KEEP_EVENT_ASSIGN;", keep)
+    else:
+        fail("the Extract_Uncompressed IsExecuted keep site is missing")
     # Owner() on derived pointers: read the hoisted field directly.
     for v in ["infp", "unitp", "vesselp", "bldgp"]:
         old = f"ObjectClass::Owner(&raw const (*{v}))"
@@ -636,6 +632,27 @@ def main():
     text = rewrite_variadic(text, "printf", "cnc_queue_printf", 1)
     if "libc::" in text:
         fail("unrewritten libc:: remains: " + ", ".join(sorted(set(re.findall(r"libc::\w+", text)))))
+
+    # --- packed QUEUE.H bitfield word guards -------------------------------
+    # The normalize --bitfields pass (manifest from prepare_queue_td.py)
+    # lowered QUEUE.H:21-23's `Frame:27`, `ID:4`, `IsExecuted:1` into one
+    # `pub Bits: u32` word with get_/set_ accessors on EventClass. Assert
+    # the packed shape in the struct block (other types legitimately carry
+    # .ID/.Frame fields, so a whole-text residual check would
+    # false-positive on those).
+    ev_start = text.find("pub struct EventClass {")
+    if ev_start < 0:
+        fail("the EventClass struct is missing")
+    ev_body = text[ev_start:text.index("\n}\n", ev_start)]
+    if "pub Bits: u32," not in ev_body:
+        fail("EventClass does not carry the packed Bits word")
+    for flag in ("Frame", "ID", "IsExecuted"):
+        if re.search(r"\n\s*pub\s+%s\s*:" % flag, ev_body):
+            fail("EventClass still declares %s unpacked" % flag)
+    for acc in ("get_Frame", "set_Frame", "get_ID", "set_ID",
+                "get_IsExecuted", "set_IsExecuted"):
+        if not re.search(r"pub fn %s\(&(?:mut )?self[,)]" % acc, text):
+            fail("the bitfield accessor %s is missing" % acc)
     text = text.rstrip() + "\n" + POSTLUDE
     Path(dst).write_text(text)
 

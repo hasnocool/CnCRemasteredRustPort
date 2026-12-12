@@ -323,7 +323,7 @@ impl Default for GadgetClass {
         unsafe {
             {
                 let mut __v: GadgetClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -554,7 +554,7 @@ impl Default for EventClass {
         unsafe {
             {
                 let mut __v: EventClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -577,7 +577,7 @@ pub unsafe fn Special_Dialog_21() {
     let mut oldspecial: SpecialClass = (*crate::special());
     let mut buttons: *mut GadgetClass = std::ptr::null_mut();
     let mut ok: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct(&raw mut ok, 
+    TextButtonClass::construct(&raw mut ok,
             200_u32,
             37,
             (unsafe { operator_bitor_0(TextPrintType_TPF_6PT_GRAD, TextPrintType_TPF_NOSHADOW,) }),
@@ -588,7 +588,7 @@ pub unsafe fn Special_Dialog_21() {
             (false as i32)
         );
     let mut cancel: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct(&raw mut cancel, 
+    TextButtonClass::construct(&raw mut cancel,
             201_u32,
             27,
             (unsafe { operator_bitor_0(TextPrintType_TPF_6PT_GRAD, TextPrintType_TPF_NOSHADOW,) }),
@@ -1010,7 +1010,7 @@ unsafe impl<T> Sync for _options_23_SyncCell<T> {}
 unsafe impl<T> Send for _options_23_SyncCell<T> {}
 
 unsafe fn __static_init__options_23() -> _options_23_SyncCell<[anon_22; 10]> {
-    _options_23_SyncCell(unsafe { 
+    _options_23_SyncCell(unsafe {
     [
         anon_22 {
             Description: 676,

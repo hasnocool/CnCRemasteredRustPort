@@ -113,7 +113,7 @@ unsafe impl<T> Sync for SourceName_0_SyncCell<T> {}
 unsafe impl<T> Send for SourceName_0_SyncCell<T> {}
 
 unsafe fn __static_init_SourceName_0() -> SourceName_0_SyncCell<[*const c_char; 11]> {
-    SourceName_0_SyncCell(unsafe { 
+    SourceName_0_SyncCell(unsafe {
         [
             c"North".as_ptr(),
             c"East".as_ptr(),
@@ -127,7 +127,7 @@ unsafe fn __static_init_SourceName_0() -> SourceName_0_SyncCell<[*const c_char; 
             c"HomeBase".as_ptr(),
             c"Ocean".as_ptr(),
         ]
-    
+
     })
 }
 
@@ -160,7 +160,7 @@ unsafe impl<T> Sync for StoppingCoordAbs_1_SyncCell<T> {}
 unsafe impl<T> Send for StoppingCoordAbs_1_SyncCell<T> {}
 
 unsafe fn __static_init_StoppingCoordAbs_1() -> StoppingCoordAbs_1_SyncCell<[u32; 5]> {
-    StoppingCoordAbs_1_SyncCell(unsafe { 
+    StoppingCoordAbs_1_SyncCell(unsafe {
         [
             8388736_u32,
             4194368_u32,
@@ -168,7 +168,7 @@ unsafe fn __static_init_StoppingCoordAbs_1() -> StoppingCoordAbs_1_SyncCell<[u32
             12582976_u32,
             12583104_u32,
         ]
-    
+
     })
 }
 
@@ -201,7 +201,7 @@ unsafe impl<T> Sync for Weapons_2_SyncCell<T> {}
 unsafe impl<T> Send for Weapons_2_SyncCell<T> {}
 
 unsafe fn __static_init_Weapons_2() -> Weapons_2_SyncCell<[WeaponTypeClass; 25]> {
-    Weapons_2_SyncCell(unsafe { 
+    Weapons_2_SyncCell(unsafe {
         [
             WeaponTypeClass {
                 Fires: BulletType_BULLET_SNIPER,
@@ -404,7 +404,7 @@ unsafe fn __static_init_Weapons_2() -> Weapons_2_SyncCell<[WeaponTypeClass; 25]>
                 Anim: AnimType_ANIM_NONE,
             },
         ]
-    
+
     })
 }
 
@@ -437,7 +437,7 @@ unsafe impl<T> Sync for Warheads_3_SyncCell<T> {}
 unsafe impl<T> Send for Warheads_3_SyncCell<T> {}
 
 unsafe fn __static_init_Warheads_3() -> Warheads_3_SyncCell<[WarheadTypeClass; 12]> {
-    Warheads_3_SyncCell(unsafe { 
+    Warheads_3_SyncCell(unsafe {
         [
             WarheadTypeClass {
                 SpreadFactor: 2,
@@ -524,7 +524,7 @@ unsafe fn __static_init_Warheads_3() -> Warheads_3_SyncCell<[WarheadTypeClass; 1
                 Modifier: [256_u32, 192_u32, 128_u32, 32_u32, 8_u32],
             },
         ]
-    
+
     })
 }
 
@@ -557,13 +557,13 @@ unsafe impl<T> Sync for Pixel2Lepton_4_SyncCell<T> {}
 unsafe impl<T> Send for Pixel2Lepton_4_SyncCell<T> {}
 
 unsafe fn __static_init_Pixel2Lepton_4() -> Pixel2Lepton_4_SyncCell<[u8; 24]> {
-    Pixel2Lepton_4_SyncCell(unsafe { 
+    Pixel2Lepton_4_SyncCell(unsafe {
         [
             0_u8, 11_u8, 21_u8, 32_u8, 43_u8, 53_u8, 64_u8, 75_u8, 85_u8, 96_u8, 107_u8, 117_u8,
             128_u8, 139_u8, 149_u8, 160_u8, 171_u8, 181_u8, 192_u8, 203_u8, 213_u8, 224_u8, 235_u8,
             245_u8,
         ]
-    
+
     })
 }
 
@@ -596,7 +596,7 @@ unsafe impl<T> Sync for AdjacentCell_5_SyncCell<T> {}
 unsafe impl<T> Send for AdjacentCell_5_SyncCell<T> {}
 
 unsafe fn __static_init_AdjacentCell_5() -> AdjacentCell_5_SyncCell<[i16; 8]> {
-    AdjacentCell_5_SyncCell(unsafe { 
+    AdjacentCell_5_SyncCell(unsafe {
         [
             (-(64) as i16),
             (-((64) - (1)) as i16),
@@ -607,7 +607,7 @@ unsafe fn __static_init_AdjacentCell_5() -> AdjacentCell_5_SyncCell<[i16; 8]> {
             (-1_i32 as i16),
             (-((64) + (1)) as i16),
         ]
-    
+
     })
 }
 
@@ -640,7 +640,7 @@ unsafe impl<T> Sync for AdjacentCoord_6_SyncCell<T> {}
 unsafe impl<T> Send for AdjacentCoord_6_SyncCell<T> {}
 
 unsafe fn __static_init_AdjacentCoord_6() -> AdjacentCoord_6_SyncCell<[u32; 8]> {
-    AdjacentCoord_6_SyncCell(unsafe { 
+    AdjacentCoord_6_SyncCell(unsafe {
         [
             4278190080_u32,
             4278190336_u32,
@@ -651,7 +651,7 @@ unsafe fn __static_init_AdjacentCoord_6() -> AdjacentCoord_6_SyncCell<[u32; 8]> 
             65280_u32,
             4278255360_u32,
         ]
-    
+
     })
 }
 
@@ -684,7 +684,7 @@ unsafe impl<T> Sync for Facing8_7_SyncCell<T> {}
 unsafe impl<T> Send for Facing8_7_SyncCell<T> {}
 
 unsafe fn __static_init_Facing8_7() -> Facing8_7_SyncCell<[u8; 256]> {
-    Facing8_7_SyncCell(unsafe { 
+    Facing8_7_SyncCell(unsafe {
     [
         0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8,
         0_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8,
@@ -738,7 +738,7 @@ unsafe impl<T> Sync for Facing32_8_SyncCell<T> {}
 unsafe impl<T> Send for Facing32_8_SyncCell<T> {}
 
 unsafe fn __static_init_Facing32_8() -> Facing32_8_SyncCell<[u8; 256]> {
-    Facing32_8_SyncCell(unsafe { 
+    Facing32_8_SyncCell(unsafe {
     [
         0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 2_u8,
         2_u8, 2_u8, 2_u8, 2_u8, 2_u8, 2_u8, 2_u8, 3_u8, 3_u8, 3_u8, 3_u8, 3_u8, 3_u8, 3_u8, 3_u8,
@@ -793,7 +793,7 @@ unsafe impl<T> Sync for Ground_9_SyncCell<T> {}
 unsafe impl<T> Send for Ground_9_SyncCell<T> {}
 
 unsafe fn __static_init_Ground_9() -> Ground_9_SyncCell<[GroundType; 7]> {
-    Ground_9_SyncCell(unsafe { 
+    Ground_9_SyncCell(unsafe {
         [
             GroundType {
                 Color: 66,
@@ -831,7 +831,7 @@ unsafe fn __static_init_Ground_9() -> Ground_9_SyncCell<[GroundType; 7]> {
                 Build: false,
             },
         ]
-    
+
     })
 }
 
@@ -864,7 +864,7 @@ unsafe impl<T> Sync for Theaters_10_SyncCell<T> {}
 unsafe impl<T> Send for Theaters_10_SyncCell<T> {}
 
 unsafe fn __static_init_Theaters_10() -> Theaters_10_SyncCell<[TheaterDataType; 4]> {
-    Theaters_10_SyncCell(unsafe { 
+    Theaters_10_SyncCell(unsafe {
         [
             TheaterDataType {
                 Name: std::mem::transmute(*b"DESERT\0\0\0\0\0\0\0\0\0\0"),
@@ -887,7 +887,7 @@ unsafe fn __static_init_Theaters_10() -> Theaters_10_SyncCell<[TheaterDataType; 
                 Suffix: std::mem::transmute(*b"WIN\0"),
             },
         ]
-    
+
     })
 }
 
@@ -920,7 +920,7 @@ unsafe impl<T> Sync for RemapGold_11_SyncCell<T> {}
 unsafe impl<T> Send for RemapGold_11_SyncCell<T> {}
 
 unsafe fn __static_init_RemapGold_11() -> RemapGold_11_SyncCell<[u8; 256]> {
-    RemapGold_11_SyncCell(unsafe { 
+    RemapGold_11_SyncCell(unsafe {
     [
         0_u8, 1_u8, 2_u8, 3_u8, 4_u8, 5_u8, 6_u8, 7_u8, 8_u8, 9_u8, 10_u8, 11_u8, 12_u8, 13_u8,
         14_u8, 15_u8, 16_u8, 17_u8, 18_u8, 19_u8, 20_u8, 21_u8, 22_u8, 23_u8, 24_u8, 25_u8, 26_u8,
@@ -978,7 +978,7 @@ unsafe impl<T> Sync for RemapRed_12_SyncCell<T> {}
 unsafe impl<T> Send for RemapRed_12_SyncCell<T> {}
 
 unsafe fn __static_init_RemapRed_12() -> RemapRed_12_SyncCell<[u8; 256]> {
-    RemapRed_12_SyncCell(unsafe { 
+    RemapRed_12_SyncCell(unsafe {
     [
         0_u8, 1_u8, 2_u8, 3_u8, 4_u8, 5_u8, 6_u8, 7_u8, 8_u8, 9_u8, 10_u8, 11_u8, 12_u8, 13_u8,
         14_u8, 15_u8, 16_u8, 17_u8, 18_u8, 19_u8, 20_u8, 21_u8, 22_u8, 23_u8, 24_u8, 25_u8, 26_u8,
@@ -1036,7 +1036,7 @@ unsafe impl<T> Sync for RemapBlue_13_SyncCell<T> {}
 unsafe impl<T> Send for RemapBlue_13_SyncCell<T> {}
 
 unsafe fn __static_init_RemapBlue_13() -> RemapBlue_13_SyncCell<[u8; 256]> {
-    RemapBlue_13_SyncCell(unsafe { 
+    RemapBlue_13_SyncCell(unsafe {
     [
         0_u8, 1_u8, 2_u8, 3_u8, 4_u8, 5_u8, 6_u8, 7_u8, 8_u8, 9_u8, 10_u8, 11_u8, 12_u8, 13_u8,
         14_u8, 15_u8, 16_u8, 17_u8, 18_u8, 19_u8, 20_u8, 21_u8, 22_u8, 23_u8, 24_u8, 25_u8, 26_u8,
@@ -1094,7 +1094,7 @@ unsafe impl<T> Sync for RemapOrange_14_SyncCell<T> {}
 unsafe impl<T> Send for RemapOrange_14_SyncCell<T> {}
 
 unsafe fn __static_init_RemapOrange_14() -> RemapOrange_14_SyncCell<[u8; 256]> {
-    RemapOrange_14_SyncCell(unsafe { 
+    RemapOrange_14_SyncCell(unsafe {
         [
             0_u8, 1_u8, 2_u8, 3_u8, 4_u8, 5_u8, 6_u8, 7_u8, 8_u8, 9_u8, 10_u8, 11_u8, 12_u8, 13_u8,
             14_u8, 15_u8, 16_u8, 17_u8, 18_u8, 19_u8, 20_u8, 21_u8, 22_u8, 23_u8, 24_u8, 25_u8,
@@ -1120,7 +1120,7 @@ unsafe fn __static_init_RemapOrange_14() -> RemapOrange_14_SyncCell<[u8; 256]> {
             242_u8, 243_u8, 244_u8, 245_u8, 246_u8, 247_u8, 248_u8, 249_u8, 250_u8, 251_u8, 252_u8,
             253_u8, 254_u8, 255_u8,
         ]
-    
+
     })
 }
 
@@ -1153,7 +1153,7 @@ unsafe impl<T> Sync for RemapGreen_15_SyncCell<T> {}
 unsafe impl<T> Send for RemapGreen_15_SyncCell<T> {}
 
 unsafe fn __static_init_RemapGreen_15() -> RemapGreen_15_SyncCell<[u8; 256]> {
-    RemapGreen_15_SyncCell(unsafe { 
+    RemapGreen_15_SyncCell(unsafe {
         [
             0_u8, 1_u8, 2_u8, 3_u8, 4_u8, 5_u8, 6_u8, 7_u8, 8_u8, 9_u8, 10_u8, 11_u8, 12_u8, 13_u8,
             14_u8, 15_u8, 16_u8, 17_u8, 18_u8, 19_u8, 20_u8, 21_u8, 22_u8, 23_u8, 24_u8, 25_u8,
@@ -1179,7 +1179,7 @@ unsafe fn __static_init_RemapGreen_15() -> RemapGreen_15_SyncCell<[u8; 256]> {
             241_u8, 242_u8, 243_u8, 244_u8, 245_u8, 246_u8, 247_u8, 248_u8, 249_u8, 250_u8, 251_u8,
             252_u8, 253_u8, 254_u8, 255_u8,
         ]
-    
+
     })
 }
 
@@ -1212,7 +1212,7 @@ unsafe impl<T> Sync for RemapLtBlue_16_SyncCell<T> {}
 unsafe impl<T> Send for RemapLtBlue_16_SyncCell<T> {}
 
 unsafe fn __static_init_RemapLtBlue_16() -> RemapLtBlue_16_SyncCell<[u8; 256]> {
-    RemapLtBlue_16_SyncCell(unsafe { 
+    RemapLtBlue_16_SyncCell(unsafe {
         [
             0_u8, 1_u8, 2_u8, 3_u8, 4_u8, 5_u8, 6_u8, 7_u8, 8_u8, 9_u8, 10_u8, 11_u8, 12_u8, 13_u8,
             14_u8, 15_u8, 16_u8, 17_u8, 18_u8, 19_u8, 20_u8, 21_u8, 22_u8, 23_u8, 24_u8, 25_u8,
@@ -1238,7 +1238,7 @@ unsafe fn __static_init_RemapLtBlue_16() -> RemapLtBlue_16_SyncCell<[u8; 256]> {
             241_u8, 242_u8, 243_u8, 244_u8, 245_u8, 246_u8, 247_u8, 248_u8, 249_u8, 250_u8, 251_u8,
             252_u8, 253_u8, 254_u8, 255_u8,
         ]
-    
+
     })
 }
 
@@ -1271,7 +1271,7 @@ unsafe impl<T> Sync for RemapNone_17_SyncCell<T> {}
 unsafe impl<T> Send for RemapNone_17_SyncCell<T> {}
 
 unsafe fn __static_init_RemapNone_17() -> RemapNone_17_SyncCell<[u8; 256]> {
-    RemapNone_17_SyncCell(unsafe { 
+    RemapNone_17_SyncCell(unsafe {
     [
         0_u8, 1_u8, 2_u8, 3_u8, 4_u8, 5_u8, 6_u8, 7_u8, 8_u8, 9_u8, 10_u8, 11_u8, 12_u8, 13_u8,
         14_u8, 15_u8, 16_u8, 17_u8, 18_u8, 19_u8, 20_u8, 21_u8, 22_u8, 23_u8, 24_u8, 25_u8, 26_u8,

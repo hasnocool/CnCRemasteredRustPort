@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // The DOS file API `RAWFILE.CPP` drives, spelled over stdio.
 //
 // `REDALERT/RAWFILE.CPP` is `RawFileClass`: the first class in the file chain
@@ -137,13 +140,13 @@ static inline int32_t filelength(HANDLE_TYPE handle)
 		return (-1);
 	}
 	end = (int32_t)ftell(handle);
-	fseek(handle, (long)here, SEEK_SET);
+	fseek(handle, (cnc_long)here, SEEK_SET);
 	return (end);
 }
 
 static inline int32_t lseek(HANDLE_TYPE handle, int32_t pos, int dir)
 {
-	if (fseek(handle, (long)pos, dir) != 0) {
+	if (fseek(handle, (cnc_long)pos, dir) != 0) {
 		return (-1);
 	}
 	return ((int32_t)ftell(handle));

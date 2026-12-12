@@ -184,6 +184,7 @@ pub struct GaugeClass {
     pub IsToRepaint: u32,
     pub IsSticky: u32,
     pub IsDisabled: u32,
+
     pub ID: u32,
     pub Peer: *mut GadgetClass,
 
@@ -499,8 +500,10 @@ pub struct SliderClass {
     pub IsToRepaint: u32,
     pub IsSticky: u32,
     pub IsDisabled: u32,
+
     pub ID: u32,
     pub Peer: *mut GadgetClass,
+
     pub IsColorized: u32,
     pub HasThumb: u32,
     pub IsHorizontal: u32,
@@ -789,7 +792,7 @@ unsafe impl<T> Sync for StuckOn_5_SyncCell<T> {}
 unsafe impl<T> Send for StuckOn_5_SyncCell<T> {}
 
 unsafe fn __static_init_StuckOn_5() -> StuckOn_5_SyncCell<*mut GadgetClass> {
-    StuckOn_5_SyncCell(unsafe {  std::ptr::null_mut() 
+    StuckOn_5_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -822,7 +825,7 @@ unsafe impl<T> Sync for SeenBuff_1_SyncCell<T> {}
 unsafe impl<T> Send for SeenBuff_1_SyncCell<T> {}
 
 unsafe fn __static_init_SeenBuff_1() -> SeenBuff_1_SyncCell<GraphicViewPortClass> {
-    SeenBuff_1_SyncCell(unsafe {  <GraphicViewPortClass>::default() 
+    SeenBuff_1_SyncCell(unsafe {  <GraphicViewPortClass>::default()
     })
 }
 
@@ -855,7 +858,7 @@ unsafe impl<T> Sync for OtherPage_13_SyncCell<T> {}
 unsafe impl<T> Send for OtherPage_13_SyncCell<T> {}
 
 unsafe fn __static_init_OtherPage_13() -> OtherPage_13_SyncCell<GraphicViewPortClass> {
-    OtherPage_13_SyncCell(unsafe {  <GraphicViewPortClass>::default() 
+    OtherPage_13_SyncCell(unsafe {  <GraphicViewPortClass>::default()
     })
 }
 
@@ -888,10 +891,10 @@ unsafe impl<T> Sync for LogicPage_0_SyncCell<T> {}
 unsafe impl<T> Send for LogicPage_0_SyncCell<T> {}
 
 unsafe fn __static_init_LogicPage_0() -> LogicPage_0_SyncCell<*mut GraphicViewPortClass> {
-    LogicPage_0_SyncCell(unsafe { 
+    LogicPage_0_SyncCell(unsafe {
         (&raw mut (*SeenBuff_1_get_mut())
             as *mut GraphicViewPortClass)
-    
+
     })
 }
 
@@ -924,7 +927,7 @@ unsafe impl<T> Sync for CNC_Slider_MouseX_14_SyncCell<T> {}
 unsafe impl<T> Send for CNC_Slider_MouseX_14_SyncCell<T> {}
 
 unsafe fn __static_init_CNC_Slider_MouseX_14() -> CNC_Slider_MouseX_14_SyncCell<i32> {
-    CNC_Slider_MouseX_14_SyncCell(unsafe {  0 
+    CNC_Slider_MouseX_14_SyncCell(unsafe {  0
     })
 }
 
@@ -957,7 +960,7 @@ unsafe impl<T> Sync for CNC_Slider_MouseY_15_SyncCell<T> {}
 unsafe impl<T> Send for CNC_Slider_MouseY_15_SyncCell<T> {}
 
 unsafe fn __static_init_CNC_Slider_MouseY_15() -> CNC_Slider_MouseY_15_SyncCell<i32> {
-    CNC_Slider_MouseY_15_SyncCell(unsafe {  0 
+    CNC_Slider_MouseY_15_SyncCell(unsafe {  0
     })
 }
 
@@ -1028,7 +1031,7 @@ unsafe impl<T> Sync for Record_16_SyncCell<T> {}
 unsafe impl<T> Send for Record_16_SyncCell<T> {}
 
 unsafe fn __static_init_Record_16() -> Record_16_SyncCell<CNC_Slider_Record> {
-    Record_16_SyncCell(unsafe {  <CNC_Slider_Record>::default() 
+    Record_16_SyncCell(unsafe {  <CNC_Slider_Record>::default()
     })
 }
 
@@ -1061,7 +1064,7 @@ unsafe impl<T> Sync for PlusShapeTag_17_SyncCell<T> {}
 unsafe impl<T> Send for PlusShapeTag_17_SyncCell<T> {}
 
 unsafe fn __static_init_PlusShapeTag_17() -> PlusShapeTag_17_SyncCell<c_char> {
-    PlusShapeTag_17_SyncCell(unsafe {  (0 as c_char) 
+    PlusShapeTag_17_SyncCell(unsafe {  (0 as c_char)
     })
 }
 
@@ -1094,7 +1097,7 @@ unsafe impl<T> Sync for MinusShapeTag_18_SyncCell<T> {}
 unsafe impl<T> Send for MinusShapeTag_18_SyncCell<T> {}
 
 unsafe fn __static_init_MinusShapeTag_18() -> MinusShapeTag_18_SyncCell<c_char> {
-    MinusShapeTag_18_SyncCell(unsafe {  (0 as c_char) 
+    MinusShapeTag_18_SyncCell(unsafe {  (0 as c_char)
     })
 }
 

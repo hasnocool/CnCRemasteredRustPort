@@ -1,16 +1,21 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 /***************************************************************************
@@ -40,7 +45,7 @@
 /*
 ********************************* Constants *********************************
 */
-#define SCALE(a,b,c) (((((long)(a)<<8) / (long)(b) ) * (unsigned long)(c)) >>8)
+#define SCALE(a,b,c) (((((cnc_long)(a)<<8) / (cnc_long)(b) ) * (cnc_ulong)(c)) >>8)
 
 
 /*
@@ -51,7 +56,7 @@
 ******************************** Prototypes *********************************
 */
 
-PRIVATE int __cdecl Palette_To_Palette(void *src_palette, void *dst_palette, unsigned long current_time, unsigned long delay);
+PRIVATE int __cdecl Palette_To_Palette(void *src_palette, void *dst_palette, cnc_ulong current_time, cnc_ulong delay);
 
 
 /***************************************************************************
@@ -75,7 +80,7 @@ void cdecl Morph_Palette (void *src_pal, void *dst_pal, unsigned int delay,
 	void (*callback) (void) )
 {
 	int	result;
-	unsigned long	pal_start = TickCount.Time();
+	cnc_ulong	pal_start = TickCount.Time();
 	extern void   (*cb_ptr) ( void ) ;	// callback function pointer
 
 //	(void *)cb_ptr = callback;
@@ -88,7 +93,7 @@ void cdecl Morph_Palette (void *src_pal, void *dst_pal, unsigned int delay,
 	while (1) {
 		if (src_pal && dst_pal) {
 			result = Palette_To_Palette (src_pal, dst_pal,
-				(TickCount.Time() - pal_start), (unsigned long)delay);
+				(TickCount.Time() - pal_start), (cnc_ulong)delay);
 			if (!result)
 				break;
 
@@ -126,7 +131,7 @@ void cdecl Morph_Palette (void *src_pal, void *dst_pal, unsigned int delay,
  *   05/24/1993  MC : Created.                                             *
  *=========================================================================*/
 PRIVATE int cdecl Palette_To_Palette(void *src_palette, void *dst_palette,
-	unsigned long current_time, unsigned long delay)
+	cnc_ulong current_time, cnc_ulong delay)
 {
 	char	colour;
 	char	diff;

@@ -78,7 +78,7 @@ SOURCE_BODIES = (
     "TabClass::Draw_Credits_Tab();",
     'Fancy_Text_Print("%ld", xx, 0, 11, TBLACK, TPF_GREEN12_GRAD|TPF_CENTER | TPF_USE_GRAD_PAL, Current);',
     "Credits = player_ptr->Available_Money();",
-    "Credits = MAX(Credits, 0L);",
+    "Credits = MAX(Credits, 0);",
     "if (Current == Credits) return;",
     "adder = ABS(adder);", "adder >>= 5;",
     "adder = Bound(adder, 1L, 71+72);",
@@ -106,6 +106,14 @@ def route(root: Path) -> bool:
     if new != text:
         source.write_text(new)
         changed = True
+    # Pin-aware: `Credits` is cnc_long (int32) after pinning, so the
+    # shipped `0L` (64-bit long here) no longer deduces for template
+    # `MAX`. Spell the zero as plain int (precedent: prepare_random).
+    new = new.replace("MAX(Credits, 0L)", "MAX(Credits, 0)")
+    if new != text:
+        source.write_text(new)
+        changed = True
+        text = new
 
     header = root / "credits.h"
     text = header.read_text()
@@ -193,6 +201,13 @@ def main() -> int:
     if not root.is_dir():
         print("prepare_credits_td: %s is not a directory" % root, file=sys.stderr)
         return 1
+    # Pin-aware: pin here (idempotent) so compile/asserts see cnc_long
+    # forms on every run, not only after regen's own pin step.
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from cnc_long import pin_long_file
+    for f in sorted(root.rglob("*")):
+        if f.suffix in (".cpp", ".h", ".hpp") and f.is_file():
+            pin_long_file(f)
 
     changed = route(root)
     compile_one(root, "credits.cpp")

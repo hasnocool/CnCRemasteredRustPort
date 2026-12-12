@@ -1,16 +1,19 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 /* $Header:   F:\projects\c&c\vcs\code\infantry.cpv   2.19   16 Oct 1995 16:50:30   JOE_BOSTIC  $ */
@@ -621,7 +624,7 @@ void InfantryClass::Draw_It(int x, int y, WindowNumberType window)
 					}
 				}
 			}
-		}					  
+		}
 	}
 
 	shapenum = Class->DoControls[doit].Count;
@@ -1906,7 +1909,7 @@ void InfantryClass::Enter_Idle_Mode(bool )
 					}
 				}
 #endif
-				
+
 			}
 		}
 	}
@@ -2268,7 +2271,7 @@ bool InfantryClass::Start_Driver(COORDINATE & headto)
 		/*
 		**	Remove the occupation bit from the infantry's current location.
 		*/
-  		Clear_Occupy_Bit(Coord);
+		Clear_Occupy_Bit(Coord);
 
 		/*
 		**	Set the occupation bit for the new headto location.
@@ -2768,7 +2771,7 @@ COORDINATE InfantryClass::Fire_Coord(int) const
  *   01/19/1995 BWG : Created.                                             *
  *   05/14/1995 JLB : Handles loading maneuver messages.                   *
  *=========================================================================*/
-RadioMessageType InfantryClass::Receive_Message(RadioClass * from, RadioMessageType message, long & param)
+RadioMessageType InfantryClass::Receive_Message(RadioClass * from, RadioMessageType message, cnc_long & param)
 {
 	Validate();
 	int damage;

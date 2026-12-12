@@ -191,7 +191,7 @@ def add_default_ctor(text: str) -> str:
     text = insert_after(text, marker, DEFAULT_CTOR)
 
     old = ("                let mut __v: IPXAddressClass = std::mem::zeroed();\n"
-           "                \n"
+           "\n"
            "                __v\n")
     new = ("                let mut __v: IPXAddressClass = std::mem::zeroed();\n"
            "                IPXAddressClass::construct_0(&raw mut __v);\n"

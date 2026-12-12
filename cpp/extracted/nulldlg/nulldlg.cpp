@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
@@ -219,7 +222,7 @@ void Shutdown_Modem( void )
  *=========================================================================*/
 void Modem_Signoff( void )
 {
-	unsigned long starttime;
+	cnc_ulong starttime;
 	EventClass event;
 
 	if (!Session.Play) {
@@ -275,7 +278,7 @@ int Test_Null_Modem( void )
 	bool process = true;						// process while true
 
 	int retval;
-	unsigned long starttime;
+	cnc_ulong starttime;
 	int packetlen;
 
 	int x,y,width,height;					// dialog dimensions
@@ -606,8 +609,8 @@ static int Reconnect_Null_Modem( void )
 	KeyNumType input;
 
 	int retval;
-	unsigned long starttime;
-	unsigned long lastmsgtime;
+	cnc_ulong starttime;
+	cnc_ulong lastmsgtime;
 	int packetlen;
 	RemapControlType * scheme = GadgetClass::Get_Color_Scheme();
 
@@ -3088,19 +3091,19 @@ int Com_Scenario_Dialog(bool skirmish)
 	int rc;
 	int recsignedoff = false;
 	int i;
-	unsigned long version;
-	unsigned long starttime;
-	unsigned long timingtime;
-	unsigned long lastmsgtime;
-	unsigned long lastredrawtime;
-	unsigned long transmittime = 0;
-	unsigned long theirresponsetime;
+	cnc_ulong version;
+	cnc_ulong starttime;
+	cnc_ulong timingtime;
+	cnc_ulong lastmsgtime;
+	cnc_ulong lastredrawtime;
+	cnc_ulong transmittime = 0;
+	cnc_ulong theirresponsetime;
 	int packetlen;
 	static bool first_time = true;
 	bool oppscorescreen = false;
 	bool gameoptions = Session.Type == GAME_SKIRMISH;
 	EventClass *event;					// event ptr
-	unsigned long msg_timeout = 1200;	// init to 20 seconds
+	cnc_ulong msg_timeout = 1200;	// init to 20 seconds
 
 	CCFileClass loadfile ("SAVEGAME.NET");
 	bool load_game = false;					// 1 = load a saved game
@@ -4946,18 +4949,18 @@ int Com_Show_Scenario_Dialog(void)
 	int rc;
 	int recsignedoff = 0;
 	int i;
-	unsigned long version;
+	cnc_ulong version;
 	char txt[80];
-	unsigned long starttime;
-	unsigned long timingtime;
-	unsigned long lastmsgtime;
-	unsigned long lastredrawtime;
-	unsigned long transmittime = 0;
+	cnc_ulong starttime;
+	cnc_ulong timingtime;
+	cnc_ulong lastmsgtime;
+	cnc_ulong lastredrawtime;
+	cnc_ulong transmittime = 0;
 	int packetlen;
 	bool oppscorescreen = false;
 	bool gameoptions = false;
 	EventClass *event;					// event ptr
-	unsigned long msg_timeout = 1200;	// init to 20 seconds
+	cnc_ulong msg_timeout = 1200;	// init to 20 seconds
 	bool load_game = false;					// 1 = load saved game
 	NodeNameType *who;					// node to add to Players
 	char *item;								// for filling in lists
@@ -7697,8 +7700,8 @@ void Log_Start_Time( char *string )
 void Log_End_Time( char *string )
 {
 	int i;
-	unsigned long currtime;
-	unsigned long ticks;
+	cnc_ulong currtime;
+	cnc_ulong ticks;
 
 
 	currtime = TickCount;
@@ -7728,8 +7731,8 @@ void Log_End_Time( char *string )
 void Log_Time( char *string )
 {
 	int i;
-	unsigned long currtime;
-	unsigned long ticks;
+	cnc_ulong currtime;
+	cnc_ulong ticks;
 
 
 	currtime = TickCount;
@@ -7759,8 +7762,8 @@ void Log_Time( char *string )
 void Log_Start_Nest_Time( char *string )
 {
 	int i;
-	unsigned long currtime;
-	unsigned long ticks;
+	cnc_ulong currtime;
+	cnc_ulong ticks;
 
 
 	currtime = TickCount;
@@ -7796,8 +7799,8 @@ void Log_Start_Nest_Time( char *string )
 void Log_End_Nest_Time( char *string )
 {
 	int i;
-	unsigned long currtime;
-	unsigned long ticks;
+	cnc_ulong currtime;
+	cnc_ulong ticks;
 
 
 	currtime = TickCount;

@@ -612,12 +612,12 @@ pub extern "C" fn cnc_mission_control_set(
 ) {
     let control = control(index as usize);
     control.Mission = mission as MissionType;
-    control.IsNoThreat = no_threat as u32;
-    control.IsZombie = zombie as u32;
-    control.IsRecruitable = recruitable as u32;
-    control.IsParalyzed = paralyzed as u32;
-    control.IsRetaliate = retaliate as u32;
-    control.IsScatter = scatter as u32;
+    control.set_IsNoThreat(no_threat as u32);
+    control.set_IsZombie(zombie as u32);
+    control.set_IsRecruitable(recruitable as u32);
+    control.set_IsParalyzed(paralyzed as u32);
+    control.set_IsRetaliate(retaliate as u32);
+    control.set_IsScatter(scatter as u32);
     control.Rate.Raw = rate_raw;
     control.AARate.Raw = aarate_raw;
 }
@@ -630,12 +630,12 @@ pub extern "C" fn cnc_mission_control_mission(index: i32) -> i32 {
 #[no_mangle]
 pub extern "C" fn cnc_mission_control_flags(index: i32) -> u32 {
     let control = control(index as usize);
-    (control.IsNoThreat & 1)
-        | ((control.IsZombie & 1) << 1)
-        | ((control.IsRecruitable & 1) << 2)
-        | ((control.IsParalyzed & 1) << 3)
-        | ((control.IsRetaliate & 1) << 4)
-        | ((control.IsScatter & 1) << 5)
+    (control.get_IsNoThreat() & 1)
+        | ((control.get_IsZombie() & 1) << 1)
+        | ((control.get_IsRecruitable() & 1) << 2)
+        | ((control.get_IsParalyzed() & 1) << 3)
+        | ((control.get_IsRetaliate() & 1) << 4)
+        | ((control.get_IsScatter() & 1) << 5)
 }
 
 #[no_mangle]

@@ -77,16 +77,17 @@ def struct_body(text: str, name: str) -> str:
 TIMER_FIELDS = ("Started", "Accumulated", "TickType")
 
 CDT_BODY_OLD = """pub struct CountDownTimerClass {
-    pub DelayTime: i64,
+    pub DelayTime: i32,
 }"""
 
 CDT_BODY_NEW = """pub struct CountDownTimerClass {
     // The shipped private base `TimerClass` (`TIMER.H:64-88`), flattened ahead
     // of the derived storage exactly as the C++ layout places it.
-    Started: i64,
-    Accumulated: i64,
+    // cnc_long pin: long -> i32.
+    Started: i32,
+    Accumulated: i32,
     TickType: BaseTimerEnum,
-    pub DelayTime: i64,
+    pub DelayTime: i32,
 }"""
 
 BASE_CAST_OLD = "TimerClass::%s(this"
@@ -105,7 +106,7 @@ CONSTRUCT = """
         (unsafe {
             CountDownTimerClass::Set(
                 &raw mut (*Counter_2_get_mut()),
-                1_i64,
+                1_i32,
                 1,
             )
         });
@@ -171,10 +172,10 @@ def assert_shape(text: str) -> None:
         r"unsafe fn Init_IO\(&mut self\) \{(.*?)\n    \}", scroll_impl, re.S)
     if init is None:
         raise SystemExit("patch_scroll_td_output: ScrollClass::Init_IO is missing")
-    if "0_i64" not in init.group(1):
+    if "0," not in init.group(1):  # cnc_long pin: cpp2rust emits bare 0 for i32 arg
         raise SystemExit(
             "patch_scroll_td_output: Init_IO does not reset the counter to 0")
-    if init.group(1).find("0_i64") > init.group(1).find("self.Init_IO()"):
+    if init.group(1).find("0,") > init.group(1).find("self.Init_IO()"):
         raise SystemExit(
             "patch_scroll_td_output: Init_IO calls the base before resetting")
 
@@ -270,7 +271,7 @@ APPENDIX = """
 // `scrollstub.cpp` record of the base hooks.
 // ---------------------------------------------------------------------------
 
-pub unsafe fn cnc_scroll_td_counter() -> i64 {
+pub unsafe fn cnc_scroll_td_counter() -> i32 {
     (*Counter_2_get()).DelayTime
 }
 
@@ -290,11 +291,11 @@ pub unsafe fn cnc_scroll_td_base_reset() {
     CNC_Scroll_Base_Record_Reset_5()
 }
 
-pub unsafe fn cnc_scroll_td_set_ticks(ticks: i64) {
+pub unsafe fn cnc_scroll_td_set_ticks(ticks: i32) {
     CNC_Scroll_Set_Ticks_6(ticks);
 }
 
-pub unsafe fn cnc_scroll_td_get_ticks() -> i64 {
+pub unsafe fn cnc_scroll_td_get_ticks() -> i32 {
     CNC_Scroll_Get_Ticks_7()
 }
 """
@@ -317,15 +318,15 @@ def main() -> int:
             ("pub unsafe fn construct_0", "the shipped constructor was not restored"),
             ("ScrollClass::construct_0(&raw mut __v);",
              "Default does not run the shipped constructor"),
-            ("CountDownTimerClass::Set(\n                &raw mut (*Counter_2_get_mut()),\n                1_i64,",
+            ("CountDownTimerClass::Set(\n                &raw mut (*Counter_2_get_mut()),\n                1_i32,",
              "the constructor does not arm the counter with SCROLL_DELAY"),
             ("CountDownTimerClass::Start(&raw mut (*Counter_2_get_mut()))",
              "the constructor does not start the counter"),
-            ("pub unsafe fn cnc_scroll_td_counter() -> i64",
+            ("pub unsafe fn cnc_scroll_td_counter() -> i32",
              "the stable counter accessor is missing")):
         if needle not in text:
             raise SystemExit("patch_scroll_td_output: " + why)
-    if "pub Started: i64" in text:
+    if "pub Started: i32" in text:
         raise SystemExit("patch_scroll_td_output: unexpected pub base field")
     for method in ("Time", "Start", "Stop", "Reset"):
         cast = ("TimerClass::%s(&mut *(this as *mut CountDownTimerClass "

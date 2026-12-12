@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // The closure `radio.cpp` needs from the object model -- the Red Alert copy.
 //
 // `REDALERT/RADIO.CPP` includes `function.h`, the umbrella that pulls in the
@@ -110,7 +113,7 @@ typedef enum MarkType : unsigned char {
 /* `FUNCTION.H:275-276`, the two globals the reached base bodies and the
 ** module's default parameter name. Defined in `radiostub.cpp`. */
 extern bool GameActive;
-extern long LParam;
+extern cnc_long LParam;
 
 class RadioClass;
 
@@ -124,7 +127,7 @@ class MissionClass {
 
 		/* `OBJECT.CPP:1635-1657`, body verbatim. The `from` and `param`
 		** parameters are unnamed in the shipped definition. */
-		RadioMessageType Receive_Message(RadioClass * from, RadioMessageType message, long & param);
+		RadioMessageType Receive_Message(RadioClass * from, RadioMessageType message, cnc_long & param);
 
 		/* `OBJECT.CPP:1456-1482`, the guard, the two flag writes and the return
 		** values verbatim; the global display/logic calls are documented above
@@ -149,7 +152,7 @@ class MissionClass {
 };
 
 /* `OBJECT.CPP:1635-1657`, body verbatim. */
-inline RadioMessageType MissionClass::Receive_Message(RadioClass *, RadioMessageType message, long &)
+inline RadioMessageType MissionClass::Receive_Message(RadioClass *, RadioMessageType message, cnc_long &)
 {
 	switch (message) {
 

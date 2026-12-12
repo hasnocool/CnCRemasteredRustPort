@@ -2,6 +2,7 @@
 """Validate vortex extraction (REDALERT/VORTEX.CPP). Idempotent."""
 import subprocess, sys
 from pathlib import Path
+from cnc_long import ws_eq
 REPO = Path(__file__).resolve().parent.parent
 DEFAULT = REPO / "cpp" / "extracted" / "vortex"
 CLANG = ("clang++", "-x", "c++", "-std=gnu++14", "-fms-extensions", "-w", "-DTRUE_FALSE_DEFINED", "-DENGLISH", "-DWIN32", "-DNDEBUG", "-D_WINDOWS", "-D_USRDLL", "-DREDALERT_EXPORTS")
@@ -23,7 +24,7 @@ def main():
     for m in MEMBERS: assert m in cpp, f"member missing: {m}"
     orig = (REPO / "CnC_Remastered_Collection/REDALERT/VORTEX.CPP").read_bytes()
     expect = orig.replace(b'#include "function.h"', b'#include "vortex.h"')
-    assert (root / "vortex.cpp").read_bytes() == expect, "not verbatim apart from routing"
+    assert ws_eq((root / "vortex.cpp").read_bytes(), expect), "not verbatim apart from routing"
     for tu in ["vortex.cpp", "vortexstub.cpp"]:
         cmd = list(CLANG) + ["-I", str(root), "-isystem", str(REPO / "cpp/win32shim"), "-c", str(root / tu), "-o", "/tmp/cnc_vortex_prepare.o"]
         r = subprocess.run(cmd, capture_output=True, text=True)

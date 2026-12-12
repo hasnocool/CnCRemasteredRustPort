@@ -40,7 +40,7 @@ RAFT = r'''
 // The object-model state the translation reaches but could not define.
 // ---------------------------------------------------------------------------
 
-pub static mut Frame_53: std::cell::LazyCell<i64> =
+pub static mut Frame_53: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| 0);
 pub static mut BodyShape_79: std::cell::LazyCell<[i32; 32]> =
     std::cell::LazyCell::new(|| [0; 32]);

@@ -1,4 +1,16 @@
 use std::ffi::{c_char, c_void};
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub unsafe fn min_0(mut a: i32, mut b: i32) -> i32 {
     return if ((a) < (b)) { a } else { b };
 }
@@ -222,13 +234,13 @@ pub const MissionType_MISSION_MISSILE: MissionType = 21;
 pub const MissionType_MISSION_HARMLESS: MissionType = 22;
 pub const MissionType_MISSION_COUNT: MissionType = 23;
 pub const MissionType_MISSION_FIRST: MissionType = 0;
-pub unsafe fn Build_Target_3(mut kind: RTTIType, mut value: i32) -> i64 {
-    return ((((kind as u32) << (24)) | (value as u32)) as i64);
+pub unsafe fn Build_Target_3(mut kind: RTTIType, mut value: i32) -> i32 {
+    return ((((kind as u32) << (24)) | (value as u32)) as i32);
 }
-pub unsafe fn Target_Kind_4(mut a: i64) -> RTTIType {
-    return ((((a) >> (24)) & (255_i64)) as RTTIType);
+pub unsafe fn Target_Kind_4(mut a: i32) -> RTTIType {
+    return ((((a) >> (24)) & (255)) as RTTIType);
 }
-pub unsafe fn Target_Value_5(mut a: i64) -> u32 {
+pub unsafe fn Target_Value_5(mut a: i32) -> u32 {
     return ((a as u32) & (16777215_u32));
 }
 #[repr(C)]
@@ -248,7 +260,7 @@ impl Default for TechnoTypeClass {
         unsafe {
             {
                 let mut __v: TechnoTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -268,7 +280,7 @@ impl Default for InfantryTypeClass {
         unsafe {
             {
                 let mut __v: InfantryTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -288,7 +300,7 @@ impl Default for UnitTypeClass {
         unsafe {
             {
                 let mut __v: UnitTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -308,7 +320,7 @@ impl Default for VesselTypeClass {
         unsafe {
             {
                 let mut __v: VesselTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -328,7 +340,7 @@ impl Default for AircraftTypeClass {
         unsafe {
             {
                 let mut __v: AircraftTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -356,7 +368,7 @@ impl Default for HouseTypeClass {
         unsafe {
             {
                 let mut __v: HouseTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -372,7 +384,7 @@ impl Default for HouseClass {
         unsafe {
             {
                 let mut __v: HouseClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -388,13 +400,13 @@ impl Default for TriggerTypeClass {
         unsafe {
             {
                 let mut __v: TriggerTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
     }
 }
-pub unsafe fn Is_Target_TriggerType_8(mut a: i64) -> bool {
+pub unsafe fn Is_Target_TriggerType_8(mut a: i32) -> bool {
     return (((unsafe { Target_Kind_4(a) }) as i32) == (RTTIType_RTTI_TRIGGERTYPE as i32));
 }
 #[repr(C)]
@@ -413,10 +425,10 @@ impl TriggerCCPtr {
     pub unsafe fn Is_Valid(this: *const Self) -> bool {
         return (((*this).ID) != (-1_i32));
     }
-    pub unsafe fn Raw(this: *const Self) -> i64 {
-        return ((*this).ID as i64);
+    pub unsafe fn Raw(this: *const Self) -> i32 {
+        return (*this).ID;
     }
-    pub unsafe fn Set_Raw(this: *mut Self, mut value: i64) {
+    pub unsafe fn Set_Raw(this: *mut Self, mut value: i32) {
         (*this).ID = (value as i32);
     }
     pub unsafe fn operator_assign_6(
@@ -447,7 +459,7 @@ impl Default for TriggerCCPtr {
         unsafe {
             {
                 let mut __v: TriggerCCPtr = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -467,7 +479,7 @@ impl Default for CCINIClass {
         unsafe {
             {
                 let mut __v: CCINIClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -606,7 +618,7 @@ impl Default for AbstractTypeClass {
         unsafe {
             {
                 let mut __v: AbstractTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -799,10 +811,10 @@ pub unsafe fn Destroy_All_Of(this: *const Self) {
     }
 pub unsafe fn Suggested_New_Team(
         mut house: *mut HouseClass,
-        mut _a1: i64,
-        mut _a2: i64,
-        mut _a3: i64,
-        mut _a4: i64,
+        mut _a1: i32,
+        mut _a2: i32,
+        mut _a3: i32,
+        mut _a4: i32,
         mut alerted: bool,
     ) -> *const TeamTypeClass {
         let mut choices: [*const TeamTypeClass; 20] = [std::ptr::null(); 20];
@@ -903,7 +915,7 @@ pub unsafe fn From_Name(mut name: *const c_char) -> *mut TeamTypeClass {
         }
         return std::ptr::null_mut();
     }
-pub unsafe fn Detach(this: *mut Self, mut target: i64, mut _a1: bool) {
+pub unsafe fn Detach(this: *mut Self, mut target: i32, mut _a1: bool) {
         if ((unsafe { Is_Target_TriggerType_8(target) })
             && (unsafe { TriggerCCPtr::Is_Valid(&raw const (*this).Trigger) }))
             && (unsafe {
@@ -933,7 +945,7 @@ pub unsafe fn Read_INI(ini: *mut CCINIClass) {
                 'for_body: {
                     team = {
                         let mut __p: *mut TeamTypeClass = TeamTypeHeap::Allocate(&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut TeamTypes_19))) as *mut TeamTypeClass; if !__p.is_null() { TeamTypeClass::construct_0(__p); (*__p).IsActive = 1; }
-                        
+
                         __p
                     };
                     if !((team).is_null()) {
@@ -1060,12 +1072,12 @@ pub unsafe fn Fill_In(
                     (unsafe {
                         TriggerCCPtr::Set_Raw(
                             &raw mut (*this).Trigger,
-                            ((unsafe {
+                            (unsafe {
                                 cnc_atoi(
                                     (unsafe { strtok_27(std::ptr::null_mut(), c",".as_ptr()) })
                                         .cast_const(),
                                 )
-                            }) as i64),
+                            }),
                         )
                     });
                     break 'switch;
@@ -1159,12 +1171,12 @@ pub unsafe fn Fill_In(
             (unsafe {
                 TriggerCCPtr::Set_Raw(
                     &raw mut (*this).Trigger,
-                    ((unsafe {
+                    (unsafe {
                         cnc_atoi(
                             (unsafe { strtok_27(std::ptr::null_mut(), c",".as_ptr()) })
                                 .cast_const(),
                         )
-                    }) as i64),
+                    }),
                 )
             });
         }
@@ -1347,7 +1359,7 @@ impl Default for TeamHeap {
         unsafe {
             {
                 let mut __v: TeamHeap = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1365,7 +1377,7 @@ unsafe impl<T> Sync for TeamMissions_22_SyncCell<T> {}
 unsafe impl<T> Send for TeamMissions_22_SyncCell<T> {}
 
 unsafe fn __static_init_TeamMissions_22() -> TeamMissions_22_SyncCell<[TeamMissionClass; 17]> {
-    TeamMissions_22_SyncCell(unsafe { 
+    TeamMissions_22_SyncCell(unsafe {
         [
             TeamMissionClass {
                 Mission: TeamMissionType_TMISSION_ATTACK,
@@ -1433,7 +1445,7 @@ unsafe fn __static_init_TeamMissions_22() -> TeamMissions_22_SyncCell<[TeamMissi
             },
             <TeamMissionClass>::default(),
         ]
-    
+
     })
 }
 
@@ -1466,7 +1478,7 @@ unsafe impl<T> Sync for TMissions_18_SyncCell<T> {}
 unsafe impl<T> Send for TMissions_18_SyncCell<T> {}
 
 unsafe fn __static_init_TMissions_18() -> TMissions_18_SyncCell<[*const c_char; 17]> {
-    TMissions_18_SyncCell(unsafe { 
+    TMissions_18_SyncCell(unsafe {
         [
             c"Attack...".as_ptr(),
             c"Attack Waypoint...".as_ptr(),
@@ -1486,7 +1498,7 @@ unsafe fn __static_init_TMissions_18() -> TMissions_18_SyncCell<[*const c_char; 
             c"Spy on bldg @ waypt...".as_ptr(),
             c"Patrol to waypoint...".as_ptr(),
         ]
-    
+
     })
 }
 
@@ -1636,7 +1648,7 @@ pub unsafe fn cnc_team_delete(p: *mut TeamClass) {
 pub unsafe fn CNC_TriggerType_ID_9(p: *const TriggerTypeClass) -> i32 {
     TriggerTypeHeap::ID(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut TriggerTypes_20)), p)
 }
-pub unsafe fn As_TriggerType_25(a: i64) -> *mut TriggerTypeClass {
+pub unsafe fn As_TriggerType_25(a: i32) -> *mut TriggerTypeClass {
     if !Is_Target_TriggerType_8(a) { return std::ptr::null_mut(); }
     TriggerTypeHeap::Ptr(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut TriggerTypes_20)), Target_Value_5(a) as i32)
 }

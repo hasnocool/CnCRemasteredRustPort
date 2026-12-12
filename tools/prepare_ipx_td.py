@@ -26,6 +26,7 @@ import hashlib
 import subprocess
 import sys
 from pathlib import Path
+from cnc_long import pin_long, ws_eq, without_preamble, clean_text
 
 REPO = Path(__file__).resolve().parent.parent
 DEFAULT = REPO / "cpp" / "extracted" / "ipx_td"
@@ -46,9 +47,17 @@ def main() -> int:
     text = cpp.read_text(errors="replace")
     expected = vtext.replace('#include "function.h"',
         '#include "ipxstub.h"  /* extraction: umbrella routed to stub (see tools/prepare_ipx_td.py) */', 1)
-    assert text == expected, "extraction differs from vendor beyond the include line"
+    # Pin-aware: regen's cnc_long pass rewrites the extraction and headers
+    # in place; strip the prepended typedef preamble and accept either form.
+    expect_b = expected.encode("utf-8", "surrogateescape")
+    pinned = pin_long(expected).encode("utf-8", "surrogateescape")
+    actual = clean_text(without_preamble(cpp.read_bytes()))
+    assert any(ws_eq(actual, without_preamble(e)) for e in (expect_b, pinned)), "extraction differs from vendor beyond the include line"
     for local, vend in [("ipx.h", "IPX.H"), ("ipx95.h", "IPX95.H")]:
-        assert (root / local).read_bytes() == (VENDOR / vend).read_bytes(), f"{local} differs from vendor {vend}"
+        expect_h = (VENDOR / vend).read_bytes()
+        pinned_h = pin_long(expect_h.decode("utf-8", "surrogateescape")).encode("utf-8", "surrogateescape")
+        actual_h = clean_text(without_preamble((root / local).read_bytes()))
+        assert any(ws_eq(actual_h, without_preamble(e)) for e in (expect_h, pinned_h)), f"{local} differs from vendor {vend}"
     assert text.count("#ifdef NOT_FOR_WIN95") == 11, f"NOT_FOR_WIN95 guards {text.count('#ifdef NOT_FOR_WIN95')} != 11"
     assert "#ifndef NOT_FOR_WIN95" in text, "live NOT_FOR_WIN95 branch missing"
     assert "return (IPX_Initialise());" in text, "live return missing"

@@ -74,12 +74,12 @@ pub use generated::*;
 /// copy -- which would leave the timers counting against a clock nobody is
 /// advancing.
 pub fn frame() -> i64 {
-    unsafe { *generated::Frame_0_get() }
+    unsafe { (*generated::Frame_0_get()).into() }
 }
 
 /// Advance the game's frame counter, the way `CONQUER.CPP` does.
 pub fn set_frame(frame: i64) {
-    unsafe { *generated::Frame_0_get_mut() = frame }
+    unsafe { *generated::Frame_0_get_mut() = frame as i32 }
 }
 
 /// A door, with its stage and its clock.

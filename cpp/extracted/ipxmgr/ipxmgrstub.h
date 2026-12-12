@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // The closure `ipxmgr.cpp` (Red Alert) needs from the object model and IPX.
 //
 // `REDALERT/IPXMGR.CPP` includes `function.h`, the umbrella that pulls in
@@ -111,9 +114,9 @@ typedef struct {
 typedef struct {
 	unsigned int IsActive;
 	unsigned int IsACK;
-	unsigned long FirstTime;
-	unsigned long LastTime;
-	unsigned long SendCount;
+	cnc_ulong FirstTime;
+	cnc_ulong LastTime;
+	cnc_ulong SendCount;
 	int BufLen;
 	char *Buffer;
 	int ExtraLen;
@@ -155,7 +158,7 @@ int cnc_ipxmgr_conn_stop_listening(void);
 int cnc_ipxmgr_queue_num_send(int slot);
 int cnc_ipxmgr_queue_max_send(int slot);
 int cnc_ipxmgr_queue_num_receive(int slot);
-unsigned long cnc_ipxmgr_queue_avg_response_time(int slot);
+cnc_ulong cnc_ipxmgr_queue_avg_response_time(int slot);
 void cnc_ipxmgr_queue_reset_response_time(int slot);
 void cnc_ipxmgr_queue_configure_debug(int slot, int type_offset,
                                       int type_size, const char *first_name,
@@ -274,7 +277,7 @@ class CommBufferClass
 		int Num_Send(void) { return cnc_ipxmgr_queue_num_send(ScriptSlot); }
 		int Max_Send(void) { return cnc_ipxmgr_queue_max_send(ScriptSlot); }
 		int Num_Receive(void) { return cnc_ipxmgr_queue_num_receive(ScriptSlot); }
-		unsigned long Avg_Response_Time(void) {
+		cnc_ulong Avg_Response_Time(void) {
 			return cnc_ipxmgr_queue_avg_response_time(ScriptSlot);
 		}
 		void Reset_Response_Time(void) {
@@ -334,7 +337,7 @@ class IPXConnClass
 		             int id, char *name, int extralen = 0) {
 			MagicNum = magicnum;
 			RetryDelta = 2;
-			MaxRetries = (unsigned long)-1;
+			MaxRetries = (cnc_ulong)-1;
 			Timeout = 60;
 			Queue = new CommBufferClass(numrecieve, numsend, maxlen, extralen);
 			if (address)
@@ -364,9 +367,9 @@ class IPXConnClass
 		int Service(void) { return cnc_ipxmgr_conn_service(ConnSlot); }
 
 		unsigned short Magic_Num(void) { return (MagicNum); }
-		void Set_Retry_Delta(unsigned long delta) { RetryDelta = delta; }
-		void Set_Max_Retries(unsigned long retries) { MaxRetries = retries; }
-		void Set_TimeOut(unsigned long t) { Timeout = t; }
+		void Set_Retry_Delta(cnc_ulong delta) { RetryDelta = delta; }
+		void Set_Max_Retries(cnc_ulong retries) { MaxRetries = retries; }
+		void Set_TimeOut(cnc_ulong t) { Timeout = t; }
 
 		static void Configure(unsigned short socket, int conn_num,
 		                      ECBType *listen_ecb, ECBType *send_ecb,
@@ -393,9 +396,9 @@ class IPXConnClass
 
 		CommBufferClass *Queue;
 		unsigned short MagicNum;
-		unsigned long RetryDelta;
-		unsigned long MaxRetries;
-		unsigned long Timeout;
+		cnc_ulong RetryDelta;
+		cnc_ulong MaxRetries;
+		cnc_ulong Timeout;
 
 		IPXAddressClass Address;
 		NetNodeType ImmediateAddress;
@@ -426,7 +429,7 @@ class IPXGlobalConnClass
 		                   unsigned short product_id) {
 			MagicNum = GLOBAL_MAGICNUM;
 			RetryDelta = 2;
-			MaxRetries = (unsigned long)-1;
+			MaxRetries = (cnc_ulong)-1;
 			Timeout = 60;
 			Queue = new CommBufferClass(numrecieve, numsend,
 			                            maxlen + (int)sizeof(GlobalHeaderType) - (int)sizeof(CommHeaderType),
@@ -465,17 +468,17 @@ class IPXGlobalConnClass
 			cnc_ipxmgr_global_set_bridge_record(ConnSlot, BridgeNet);
 		}
 		unsigned short Magic_Num(void) { return (MagicNum); }
-		void Set_Retry_Delta(unsigned long delta) { RetryDelta = delta; }
-		void Set_Max_Retries(unsigned long retries) { MaxRetries = retries; }
-		void Set_TimeOut(unsigned long t) { Timeout = t; }
+		void Set_Retry_Delta(cnc_ulong delta) { RetryDelta = delta; }
+		void Set_Max_Retries(cnc_ulong retries) { MaxRetries = retries; }
+		void Set_TimeOut(cnc_ulong t) { Timeout = t; }
 		void Init(void) { cnc_ipxmgr_conn_init_record(ConnSlot); }
 		int Service(void) { return cnc_ipxmgr_conn_service(ConnSlot); }
 
 		CommBufferClass *Queue;
 		unsigned short MagicNum;
-		unsigned long RetryDelta;
-		unsigned long MaxRetries;
-		unsigned long Timeout;
+		cnc_ulong RetryDelta;
+		cnc_ulong MaxRetries;
+		cnc_ulong Timeout;
 
 		IPXAddressClass Address;
 		NetNodeType ImmediateAddress;

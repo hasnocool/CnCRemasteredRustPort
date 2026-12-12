@@ -404,7 +404,7 @@ impl Default for CCINIClass {
         unsafe {
             {
                 let mut __v: CCINIClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -535,7 +535,7 @@ impl Default for NoInitClass {
         unsafe {
             {
                 let mut __v: NoInitClass = std::mem::zeroed();
-                
+
                 __v
             }
         }

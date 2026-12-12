@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // The closure `debug.cpp` (TIBERIANDAWN/DEBUG.CPP) needs from the game.
 //
 // DEBUG.CPP includes "function.h", the umbrella that pulls in the whole
@@ -370,10 +373,10 @@ class MonoClass {
 		int LastAttrib;
 		int LastCursorX;
 		int LastCursorY;
-		long LastPrintfA;
-		long LastPrintfB;
-		long LastPrintfC;
-		long LastPrintfD;
+		cnc_long LastPrintfA;
+		cnc_long LastPrintfB;
+		cnc_long LastPrintfC;
+		cnc_long LastPrintfD;
 		MonoClass(void) {
 			X = 0;
 			Y = 0;
@@ -397,7 +400,7 @@ class MonoClass {
 		void Set_Default_Attribute(char attrib) { Attrib = attrib; LastAttrib = attrib; }
 		void Clear(void) { ClearCalls++; }
 		void Set_Cursor(int x, int y) { X = (char)x; Y = (char)y; LastCursorX = x; LastCursorY = y; CursorCalls++; }
-		void Printf(char const *text, long a, long b, long c, long d) {
+		void Printf(char const *text, cnc_long a, cnc_long b, cnc_long c, cnc_long d) {
 			PrintfCalls++;
 			LastPrintfA = a;
 			LastPrintfB = b;
@@ -607,7 +610,7 @@ class Keyboard {
 
 class CountDownTimerClass {
 	public:
-		long Remaining;
+		cnc_long Remaining;
 		int SetCalls;
 		BaseTimerEnum TimerKind;
 		CountDownTimerClass(BaseTimerEnum timer=BT_SYSTEM) {
@@ -615,8 +618,8 @@ class CountDownTimerClass {
 			SetCalls = 0;
 			TimerKind = timer;
 		}
-		long Time(void) { return Remaining; }
-		void Set(long set) { Remaining = set; SetCalls++; }
+		cnc_long Time(void) { return Remaining; }
+		void Set(cnc_long set) { Remaining = set; SetCalls++; }
 };
 
 class WeaponTypeClass {
@@ -634,18 +637,18 @@ extern unsigned int StubExplosionStrength;
 extern COORDINATE StubExplosionCoord;
 extern WarheadType StubExplosionWarhead;
 extern int StubGdiEndingCalls;
-extern long StubHeapSize;
-extern long StubRamFree;
-extern long StubTotalRamFree;
+extern cnc_long StubHeapSize;
+extern cnc_long StubRamFree;
+extern cnc_long StubTotalRamFree;
 extern int StubSetLogicPageCalls;
 
 inline int Get_Mouse_X(void) { return StubMouseX; }
 inline int Get_Mouse_Y(void) { return StubMouseY; }
 inline void Sound_Callback(void) { StubSoundCalls++; }
 inline void GDI_Ending(void) { StubGdiEndingCalls++; }
-inline long Heap_Size(MemoryFlagType flag) { return StubHeapSize; }
-inline long Ram_Free(MemoryFlagType flag) { return StubRamFree; }
-inline long Total_Ram_Free(MemoryFlagType flag) { return StubTotalRamFree; }
+inline cnc_long Heap_Size(MemoryFlagType flag) { return StubHeapSize; }
+inline cnc_long Ram_Free(MemoryFlagType flag) { return StubRamFree; }
+inline cnc_long Total_Ram_Free(MemoryFlagType flag) { return StubTotalRamFree; }
 inline COORDINATE Coord_Move(COORDINATE start, DirType facing, unsigned short distance) {
 	return start + (((COORDINATE)facing) << 16) + (COORDINATE)distance;
 }

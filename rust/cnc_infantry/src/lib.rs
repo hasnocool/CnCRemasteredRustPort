@@ -196,7 +196,7 @@ impl RadioClass {
     pub unsafe fn Transmit_Message_15(
         _this: *mut Self,
         _message: RadioMessageType,
-        _param: *mut i64,
+        _param: *mut i32,
         _to: *mut RadioClass,
     ) -> RadioMessageType {
         RadioMessageType_RADIO_ROGER
@@ -367,7 +367,7 @@ impl FootClass {
         this: *mut Self,
         _from: *mut RadioClass,
         message: RadioMessageType,
-        _param: *mut i64,
+        _param: *mut i32,
     ) -> RadioMessageType {
         (*this).LastMessage = message;
         RadioMessageType_RADIO_ROGER
@@ -604,7 +604,7 @@ impl HouseClass {
 }
 
 impl HouseClass {
-    pub unsafe fn Available_Money(_this: *const Self) -> i64 {
+    pub unsafe fn Available_Money(_this: *const Self) -> i32 {
         0
     }
     pub unsafe fn Spend_Money(_this: *mut Self, _money: u32) {}

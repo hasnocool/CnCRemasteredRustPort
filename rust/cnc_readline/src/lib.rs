@@ -245,22 +245,22 @@ unsafe impl FileClass for CallbackFile<'_> {
         }
     }
 
-    unsafe fn Read(&mut self, buffer: *mut c_void, size: i64) -> i64 {
+    unsafe fn Read(&mut self, buffer: *mut c_void, size: i32) -> i32 {
         match self.cb.read {
-            Some(f) => unsafe { f(self.cb.ctx, buffer, size) },
+            Some(f) => unsafe { f(self.cb.ctx, buffer, size as i64) as i32 },
             None => 0,
         }
     }
 
-    unsafe fn Seek(&mut self, _pos: i64, _dir: i32) -> i64 {
+    unsafe fn Seek(&mut self, _pos: i32, _dir: i32) -> i32 {
         0
     }
 
-    unsafe fn Size(&mut self) -> i64 {
+    unsafe fn Size(&mut self) -> i32 {
         0
     }
 
-    unsafe fn Write(&mut self, _buffer: *const c_void, _size: i64) -> i64 {
+    unsafe fn Write(&mut self, _buffer: *const c_void, _size: i32) -> i32 {
         0
     }
 

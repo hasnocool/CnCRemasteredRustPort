@@ -25,11 +25,13 @@ bodies survive.
 
 Usage: prepare_foot.py [DIR]
 """
+import json
 import re
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from cnc_long import ws_eq
 
 REPO = Path(__file__).resolve().parent.parent
 DEFAULT = REPO / "cpp" / "extracted" / "foot"
@@ -125,7 +127,7 @@ def extract(root: Path) -> bool:
             raise SystemExit("prepare_foot: %s is %d bytes, expected %d"
                              % (vendor_name, len(data), want_bytes))
         dst = root / local_name
-        if not dst.exists() or dst.read_bytes() != data:
+        if not ws_eq(not dst.exists() or dst.read_bytes(), data):
             dst.write_bytes(data)
             changed = True
     return changed
@@ -776,7 +778,9 @@ def assert_shipped(root: Path) -> None:
                    "SpeedBias;",
                    "PathThreshhold;",
                    "TARGET NavCom;",
-                   "TARGET SuspendedNavCom;"):
+                   "TARGET SuspendedNavCom;",
+                   "unsigned IsScanLimited:1;",
+                   "unsigned IsMovingOntoBridge:1;"):
         if needle not in header:
             raise SystemExit("prepare_foot: the header lost `%s`" % needle)
     theader = strip_comments((root / "techno.h").read_text())
@@ -797,6 +801,63 @@ def assert_shipped(root: Path) -> None:
         raise SystemExit("prepare_foot: the umbrella is still included")
 
 
+def write_bitfield_manifest(root: Path) -> None:
+    # Bitfield manifest for normalize_cpp2rust --bitfields. FOOT.H
+    # (FOOT.H:64 through FOOT.H:155) declares 13 contiguous
+    # `unsigned Is...:1` members (IsScanLimited..IsMovingOntoBridge); MSVC
+    # x86 packs a contiguous same-type run into ONE unsigned allocation
+    # unit, so the shared pass lowers the run to a single `pub Bits: u32`
+    # word with get_/set_ accessors (the cell/target precedent: storage =
+    # the run type's unsigned counterpart). Only the translator's FootClass
+    # struct carries the fields at normalize time -- the flattened derived
+    # structs (Unit/Infantry/Aircraft/Vessel/Drive/TurretClass) inherit the
+    # packed word later through patch_foot_output.py's base-field restore,
+    # and the virtual-override trait impl (`unsafe impl TechnoClass for
+    # FootClass`) is rewritten in place by the shared pass.
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import scan_bitfields
+    scanned = scan_bitfields.scan(root / "foot.h")
+    want = ["IsScanLimited", "IsInitiated", "IsNewNavCom", "IsPlanningToLook",
+            "IsDeploying", "IsFiring", "IsRotating", "IsDriving",
+            "IsUnloading", "IsFormationMove", "IsNavQueueLoop",
+            "IsScattering", "IsMovingOntoBridge"]
+    foot = [e for e in scanned
+            if e.get("struct_name") == "FootClass"
+            and [f["name"] for f in e["fields"]] == want]
+    if len(foot) != 1 or foot[0]["status"] != "ok" or foot[0]["storage"] != "u32":
+        raise SystemExit(
+            "prepare_foot: expected one ok FootClass 13-bit bitfield entry, "
+            "got %s" % [(e.get("struct_name"), e["status"]) for e in foot])
+    # Second run: AbstractClass's `IsActive:1`, `IsRecentlyCreated:1`
+    # (footstub.h, the closure's AbstractClass) share one word the same
+    # way. The flattened derived structs inherit that word through the
+    # same base-field restore (renamed Bits_AbstractClass on collision
+    # with FootClass's own Bits), with accessors on AbstractClass.
+    scanned_stub = scan_bitfields.scan(root / "footstub.h")
+    want_abs = ["IsActive", "IsRecentlyCreated"]
+    abstract = [e for e in scanned_stub
+                if e.get("struct_name") == "AbstractClass"
+                and [f["name"] for f in e["fields"]] == want_abs]
+    if len(abstract) != 1 or abstract[0]["status"] != "ok" \
+            or abstract[0]["storage"] != "u32":
+        raise SystemExit(
+            "prepare_foot: expected one ok AbstractClass 2-bit bitfield "
+            "entry, got %s" % [(e.get("struct_name"), e["status"])
+                               for e in abstract])
+    abs_widths = [(f["name"], f["width"], f["offset"])
+                  for f in abstract[0]["fields"]]
+    if abs_widths != [("IsActive", 1, 0), ("IsRecentlyCreated", 1, 1)]:
+        raise SystemExit(
+            "prepare_foot: AbstractClass flag widths moved: %s" % (abs_widths,))
+    # Distinct word name: flattened derived structs also carry FootClass's
+    # own `Bits` word, so AbstractClass's word must not collide with it
+    # (the patch base-field restore renames duplicates, which would
+    # silently rebind FootClass's accessors to the wrong word).
+    abstract[0]["word_name"] = "Bits_IsActive"
+    (root / "bitfields.json").write_text(
+        json.dumps(foot + abstract, indent=2) + "\n")
+
+
 def main() -> int:
     root = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT
     root.mkdir(parents=True, exist_ok=True)
@@ -806,6 +867,7 @@ def main() -> int:
     assert_shipped(root)
     compile_one(root, "foot.cpp")
     compile_one(root, "footstub.cpp")
+    write_bitfield_manifest(root)
     text = preprocess(root)
     for name in CLOSURE:
         if name not in text:

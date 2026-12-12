@@ -505,7 +505,7 @@ fn t_receive_message_need_to_move_reports_navcom() {
     setup_player(0);
     let mut f = Foot::new(HousesType_HOUSE_GOOD);
     f.set_navcom(77);
-    let mut param: i64 = -1;
+    let mut param: i32 = -1;
     let ret = f.receive_message(
         std::ptr::null_mut(),
         RadioMessageType_RADIO_NEED_TO_MOVE,

@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """Post-cpp2rust fixes for TIBERIANDAWN/MAPEDTM.CPP (cnc_mapedtm_td).
 
-  * flattens TechnoTypeClass over ObjectTypeClass and
-    ListClass/TextButtonClass/EditClass over GadgetClass
-    (cpp2rust drops base fields);
+  * base fields are hoisted by normalize --hierarchy (hoist_only pairs
+    written by prepare);
   * restores the TeamTypeClass default constructor (normalize
     strips it) and routes the one `new TeamTypeClass()` site
     through the stub's scripted operator new (so the
@@ -30,32 +29,9 @@ def replace_n(text, old, new, expected, what):
     return text.replace(old, new)
 
 
-def struct_fields(text, name):
-    m = re.search(r"pub struct %s \{\n(.*?)\n\}" % name, text, re.S)
-    if m is None:
-        raise SystemExit("patch_mapedtm_td_output: struct %s not found" % name)
-    return m.group(1)
-
-
 def main():
     src, dst = Path(sys.argv[1]), Path(sys.argv[2])
     text = src.read_text()
-
-    # Flatten TechnoTypeClass over ObjectTypeClass.
-    otype = struct_fields(text, "ObjectTypeClass")
-    text = replace_n(text,
-        "pub struct TechnoTypeClass {}\n",
-        "pub struct TechnoTypeClass {\n%s\n}\n" % otype,
-        1, "TechnoTypeClass flatten")
-
-    # Flatten ListClass / TextButtonClass / EditClass over GadgetClass.
-    gadget = struct_fields(text, "GadgetClass")
-    for name in ("ListClass", "TextButtonClass", "EditClass"):
-        fields = struct_fields(text, name)
-        text = replace_n(text,
-            "pub struct %s {\n%s\n}" % (name, fields),
-            "pub struct %s {\n%s\n%s\n}" % (name, gadget, fields),
-            1, "%s flatten" % name)
 
     # TeamTypeClass default constructor (normalize strips it):
     # shipped ctor body (TEAMTYPE.CPP).
@@ -119,7 +95,7 @@ def main():
         """                        (*this).CurTeam = {
                             let mut __p: *mut TeamTypeClass =
                                 Box::leak(Box::new(std::mem::zeroed()));
-                            
+
                             __p
                         };""",
         """                        (*this).CurTeam = {

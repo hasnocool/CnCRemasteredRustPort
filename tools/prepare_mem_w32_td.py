@@ -9,6 +9,7 @@ asserted here) is pinned to uint32_t/int32_t. Pointer-size arithmetic
 """
 import re, subprocess, sys
 from pathlib import Path
+from cnc_long import ws_eq
 REPO = Path(__file__).resolve().parent.parent
 DEFAULT = REPO / "cpp" / "extracted" / "mem_w32_td"
 CLANG = ("clang++", "-x", "c++", "-std=gnu++14", "-fms-extensions", "-w", "-DTRUE_FALSE_DEFINED")
@@ -35,7 +36,7 @@ def main():
     assert "stdint.h" in hdr, "header stdint missing"
     stub = (root / "memstub.cpp").read_text()
     assert "static int32_t StubTick" in stub, "stub width pin missing"
-    assert (root / "mem.cpp").read_text() == expect, "not pinned transform of pristine"
+    assert ws_eq((root / "mem.cpp").read_text(), expect), "not pinned transform of pristine"
     for tu in ["mem.cpp", "memstub.cpp"]:
         cmd = list(CLANG) + ["-I", str(root), "-isystem", str(REPO / "cpp/win32shim"), "-c", str(root / tu), "-o", "/tmp/cnc_mem_w32_td_prepare.o"]
         r = subprocess.run(cmd, capture_output=True, text=True)

@@ -672,7 +672,7 @@ pub unsafe fn construct(
         mut id: i32,
         mut name: *mut c_char,
     ) {
-        
+
         NonSequencedConnClass::construct(
             this as *mut NonSequencedConnClass, numsend, numreceive, maxlen,
             magicnum, 2, 4294967295, 60);
@@ -997,7 +997,7 @@ unsafe impl<T> Sync for Socket_18_SyncCell<T> {}
 unsafe impl<T> Send for Socket_18_SyncCell<T> {}
 
 unsafe fn __static_init_Socket_18() -> Socket_18_SyncCell<u16> {
-    Socket_18_SyncCell(unsafe {  0_u16 
+    Socket_18_SyncCell(unsafe {  0_u16
     })
 }
 
@@ -1030,7 +1030,7 @@ unsafe impl<T> Sync for ConnectionNum_19_SyncCell<T> {}
 unsafe impl<T> Send for ConnectionNum_19_SyncCell<T> {}
 
 unsafe fn __static_init_ConnectionNum_19() -> ConnectionNum_19_SyncCell<i32> {
-    ConnectionNum_19_SyncCell(unsafe {  0_i32 
+    ConnectionNum_19_SyncCell(unsafe {  0_i32
     })
 }
 
@@ -1063,7 +1063,7 @@ unsafe impl<T> Sync for ListenECB_21_SyncCell<T> {}
 unsafe impl<T> Send for ListenECB_21_SyncCell<T> {}
 
 unsafe fn __static_init_ListenECB_21() -> ListenECB_21_SyncCell<*mut ECB> {
-    ListenECB_21_SyncCell(unsafe {  std::ptr::null_mut() 
+    ListenECB_21_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -1096,7 +1096,7 @@ unsafe impl<T> Sync for ListenHeader_22_SyncCell<T> {}
 unsafe impl<T> Send for ListenHeader_22_SyncCell<T> {}
 
 unsafe fn __static_init_ListenHeader_22() -> ListenHeader_22_SyncCell<*mut IPXHEADER> {
-    ListenHeader_22_SyncCell(unsafe {  std::ptr::null_mut() 
+    ListenHeader_22_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -1129,7 +1129,7 @@ unsafe impl<T> Sync for ListenBuf_23_SyncCell<T> {}
 unsafe impl<T> Send for ListenBuf_23_SyncCell<T> {}
 
 unsafe fn __static_init_ListenBuf_23() -> ListenBuf_23_SyncCell<*mut c_char> {
-    ListenBuf_23_SyncCell(unsafe {  std::ptr::null_mut() 
+    ListenBuf_23_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -1162,7 +1162,7 @@ unsafe impl<T> Sync for SendECB_24_SyncCell<T> {}
 unsafe impl<T> Send for SendECB_24_SyncCell<T> {}
 
 unsafe fn __static_init_SendECB_24() -> SendECB_24_SyncCell<*mut ECB> {
-    SendECB_24_SyncCell(unsafe {  std::ptr::null_mut() 
+    SendECB_24_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -1195,7 +1195,7 @@ unsafe impl<T> Sync for SendHeader_25_SyncCell<T> {}
 unsafe impl<T> Send for SendHeader_25_SyncCell<T> {}
 
 unsafe fn __static_init_SendHeader_25() -> SendHeader_25_SyncCell<*mut IPXHEADER> {
-    SendHeader_25_SyncCell(unsafe {  std::ptr::null_mut() 
+    SendHeader_25_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -1228,7 +1228,7 @@ unsafe impl<T> Sync for SendBuf_26_SyncCell<T> {}
 unsafe impl<T> Send for SendBuf_26_SyncCell<T> {}
 
 unsafe fn __static_init_SendBuf_26() -> SendBuf_26_SyncCell<*mut c_char> {
-    SendBuf_26_SyncCell(unsafe {  std::ptr::null_mut() 
+    SendBuf_26_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -1261,7 +1261,7 @@ unsafe impl<T> Sync for Handler_27_SyncCell<T> {}
 unsafe impl<T> Send for Handler_27_SyncCell<T> {}
 
 unsafe fn __static_init_Handler_27() -> Handler_27_SyncCell<i32> {
-    Handler_27_SyncCell(unsafe {  0_i32 
+    Handler_27_SyncCell(unsafe {  0_i32
     })
 }
 
@@ -1294,7 +1294,7 @@ unsafe impl<T> Sync for Configured_28_SyncCell<T> {}
 unsafe impl<T> Send for Configured_28_SyncCell<T> {}
 
 unsafe fn __static_init_Configured_28() -> Configured_28_SyncCell<i32> {
-    Configured_28_SyncCell(unsafe {  0 
+    Configured_28_SyncCell(unsafe {  0
     })
 }
 
@@ -1327,7 +1327,7 @@ unsafe impl<T> Sync for SocketOpen_29_SyncCell<T> {}
 unsafe impl<T> Send for SocketOpen_29_SyncCell<T> {}
 
 unsafe fn __static_init_SocketOpen_29() -> SocketOpen_29_SyncCell<i32> {
-    SocketOpen_29_SyncCell(unsafe {  0 
+    SocketOpen_29_SyncCell(unsafe {  0
     })
 }
 
@@ -1360,7 +1360,7 @@ unsafe impl<T> Sync for Listening_30_SyncCell<T> {}
 unsafe impl<T> Send for Listening_30_SyncCell<T> {}
 
 unsafe fn __static_init_Listening_30() -> Listening_30_SyncCell<i32> {
-    Listening_30_SyncCell(unsafe {  0 
+    Listening_30_SyncCell(unsafe {  0
     })
 }
 
@@ -1393,7 +1393,7 @@ unsafe impl<T> Sync for PacketLen_20_SyncCell<T> {}
 unsafe impl<T> Send for PacketLen_20_SyncCell<T> {}
 
 unsafe fn __static_init_PacketLen_20() -> PacketLen_20_SyncCell<i32> {
-    PacketLen_20_SyncCell(unsafe {  0_i32 
+    PacketLen_20_SyncCell(unsafe {  0_i32
     })
 }
 
@@ -1731,43 +1731,4 @@ pub unsafe fn Set_Bridge(this: *mut Self, mut bridge: *mut u8) {
                 __tmp_7
             };
             if ((unsafe {
-                let _dest_network: *mut u8 = (*this).BridgeNet.as_mut_ptr();
-                let _dest_node: *mut u8 = (*this).BridgeNode.as_mut_ptr();
-                let _bridge_address: *mut u8 = (*this).BridgeNode.as_mut_ptr();
-                IPX_Get_Local_Target_5(
-                    _dest_network,
-                    _dest_node,
-                    (*Socket_18_get_mut()),
-                    _bridge_address,
-                )
-            }) == (0))
-            {
-                (*this).IsBridge = 1;
-            } else {
-                (*this).IsBridge = 0;
-            }
-        }
-    }
-}
-
-pub unsafe fn __cpp2rust_init_globals() {
-    *Socket_18_get();
-    *ConnectionNum_19_get();
-    *ListenECB_21_get();
-    *ListenHeader_22_get();
-    *ListenBuf_23_get();
-    *SendECB_24_get();
-    *SendHeader_25_get();
-    *SendBuf_26_get();
-    *Handler_27_get();
-    *Configured_28_get();
-    *SocketOpen_29_get();
-    *Listening_30_get();
-    *PacketLen_20_get();
-}
-
-/// `TCPIP.H:177`'s global connection manager. The module only calls its two
-/// members and the class carries no state, so the translation forms it here;
-/// the C++ extraction's `ipxgconnstub.cpp` supplies the same empty object.
-#[allow(non_upper_case_globals)]
-pub static mut WINSOCK: TcpipManagerClass = TcpipManagerClass {};
+                let _dest_network: *mut u8 = (*th

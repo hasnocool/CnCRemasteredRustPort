@@ -1,3 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 #include "timerini_w32_td.h"
 #include <string.h>
 
@@ -12,7 +17,7 @@ static unsigned SetEvent = 0;
 static int KillCalls = 0;
 static unsigned KillId = 0;
 static unsigned NextTimerId = 42;
-static unsigned long LastErrorValue = 0;
+static cnc_ulong LastErrorValue = 0;
 static int StartCalls = 0;
 static char DebugBuf[256];
 
@@ -66,13 +71,13 @@ TimerClass::TimerClass(BaseTimerEnum timer, BOOL start)
 	(void)start;
 }
 
-long TimerClass::Start(void)
+cnc_long TimerClass::Start(void)
 {
 	StartCalls++;
 	return(Time());
 }
 
-long TimerClass::Time(void) { return(Accumulated); }
+cnc_long TimerClass::Time(void) { return(Accumulated); }
 
 CountDownTimerClass::CountDownTimerClass(BaseTimerEnum timer, int on)
 	: Base(timer, FALSE)
@@ -111,7 +116,7 @@ unsigned CNC_TIMERINI_W32_TD_SetEvent(void) { return(SetEvent); }
 int CNC_TIMERINI_W32_TD_KillCalls(void) { return(KillCalls); }
 unsigned CNC_TIMERINI_W32_TD_KillId(void) { return(KillId); }
 void CNC_TIMERINI_W32_TD_SetNextTimerId(unsigned value) { NextTimerId = value; }
-void CNC_TIMERINI_W32_TD_SetLastError(unsigned long value) { LastErrorValue = value; }
+void CNC_TIMERINI_W32_TD_SetLastError(cnc_ulong value) { LastErrorValue = value; }
 int CNC_TIMERINI_W32_TD_StartCalls(void) { return(StartCalls); }
 void CNC_TIMERINI_W32_TD_DebugString(char *buf, int cap)
 {

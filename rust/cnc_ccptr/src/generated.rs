@@ -124,7 +124,7 @@ impl Default for CCPtr {
         unsafe {
             {
                 let mut __v: CCPtr = CCPtr { ID: -1 }; // the shipped `CCPtr(void) : ID(-1)`
-                
+
                 __v
             }
         }
@@ -142,7 +142,7 @@ unsafe impl<T> Sync for Heap_0_SyncCell<T> {}
 unsafe impl<T> Send for Heap_0_SyncCell<T> {}
 
 unsafe fn __static_init_Heap_0() -> Heap_0_SyncCell<*mut FixedIHeapClass> {
-    Heap_0_SyncCell(unsafe {  std::ptr::null_mut() 
+    Heap_0_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 

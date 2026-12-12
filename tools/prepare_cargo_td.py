@@ -24,10 +24,14 @@ What this pre-pass does, idempotently:
 
 Idempotent: every rewrite is guarded and the post state is asserted.
 """
+import json
 import re
 import subprocess
 import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from class_hierarchy import scan_hierarchy
 
 REPO = Path(__file__).resolve().parent.parent
 DEFAULT = REPO / "cpp" / "extracted" / "cargo_td"
@@ -147,12 +151,23 @@ def assert_post_state(root: Path) -> None:
             "prepare_cargo_td: the extraction still has %d compile errors"
             % errors)
 
+def write_hierarchy(root: Path) -> None:
+    """Write hierarchy.json from the module headers for normalize."""
+    texts = {
+        "cargo.h": (root / "cargo.h").read_text(),
+        "cargostub.h": (root / "cargostub.h").read_text(),
+    }
+    manifest = scan_hierarchy(texts)
+    (root / "hierarchy.json").write_text(
+        json.dumps(manifest, indent=2) + "\n")
+
 
 def main() -> int:
     root = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT
     route_umbrella(root)
     insert_stub(root)
     assert_post_state(root)
+    write_hierarchy(root)
     print("prepare_cargo_td: %s is prepared (0 compile errors)" % root)
     return 0
 

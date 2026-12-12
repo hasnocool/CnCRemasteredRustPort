@@ -128,7 +128,7 @@ OBJECT_EDIT_OLD = """        object_unsafe!(
 OBJECT_EDIT_NORMALIZED = (
     """        let mut editbtn: EditClass = std::mem::zeroed();
     EditClass::construct(&raw mut editbtn,"""
-    + " \n"
+    + "\n"
     + """                (anon_28_BUTTON_EDIT as i32),
                 game_descr.as_mut_ptr(),
                 (((::std::mem::size_of::<[c_char; 44]>() as usize).wrapping_sub(4_usize))
@@ -310,15 +310,6 @@ def fix_extract_gadget(text: str) -> str:
         return std::ptr::null_mut();
     }"""
     return replace_once(text, old, new, "the Extract_Gadget walk")
-
-
-def flatten_structs(text: str) -> str:
-    text = replace_struct(text, "ControlClass", CONTROL_FIELDS)
-    text = replace_struct(text, "ToggleClass", TOGGLE_FIELDS)
-    text = replace_struct(text, "TextButtonClass", TEXTBUTTON_FIELDS)
-    text = replace_struct(text, "EditClass", EDIT_FIELDS)
-    text = replace_struct(text, "ListClass", LIST_FIELDS)
-    return text
 
 
 def restore_base_constructors(text: str) -> str:
@@ -519,7 +510,6 @@ def main() -> int:
     assert_shape(text)
     text = fix_edit_object(text)
     text = fix_extract_gadget(text)
-    text = flatten_structs(text)
     text = restore_base_constructors(text)
     text = flatten_calls(text)
     text = route_helpers(text)

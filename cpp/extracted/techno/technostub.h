@@ -1,3 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // The closure `house.cpp` needs from the object model -- the Tiberian Dawn
 // copy.
 //
@@ -1733,7 +1738,7 @@ typedef enum VocType : char{
 #ifdef PETROGLYPH_EXAMPLE_MOD
 	VOC_NUKE_LOB,		// Modded unit firing sound
 #endif
-			
+
 	VOC_COUNT,
 	VOC_BUILD_SELECT=VOC_TARGET,
 	VOC_FIRST=0
@@ -2030,27 +2035,27 @@ extern int TargetScan;
 #define BENCH_EVAL_CELL 1
 #define BENCH_EVAL_WALL 2
 #define BENCH_GREATEST_THREAT 3
-extern long Frame;
+extern cnc_long Frame;
 
 /* `FTIMER.H:43-87`, verbatim bodies against the shipped frame clock. */
 class TCountDownTimerClass {
 	public:
-		TCountDownTimerClass(long set=0) { Set(set); };
+		TCountDownTimerClass(cnc_long set=0) { Set(set); };
 		~TCountDownTimerClass(void) {}
-		operator long(void) const {return Time();};
-		void Set(long set) { Started = Frame; DelayTime = set; };
+		operator cnc_long(void) const {return Time();};
+		void Set(cnc_long set) { Started = Frame; DelayTime = set; };
 		void Clear(void) { Started = -1; DelayTime = 0; };
-		long Get_Start(void) const { return(Started); };
-		long Get_Delay(void) const { return(DelayTime); };
+		cnc_long Get_Start(void) const { return(Started); };
+		cnc_long Get_Delay(void) const { return(DelayTime); };
 		bool Active(void) const { return(Started != -1); };
 		int Expired(void) const {return (Time() == 0);};
-		long Time(void) const {
-			long remain = DelayTime - (Frame-Started);
+		cnc_long Time(void) const {
+			cnc_long remain = DelayTime - (Frame-Started);
 			if (remain < 0) remain = 0;
 			return(remain);
 		};
-		long Started;
-		long DelayTime;
+		cnc_long Started;
+		cnc_long DelayTime;
 };
 
 
@@ -2059,32 +2064,32 @@ class TCountDownTimerClass {
 class FrameTimerClass {
 	public:
 		FrameTimerClass(void) {};
-		unsigned long operator()(void) const { return((unsigned long)Frame); };
-		operator unsigned long(void) const { return((unsigned long)Frame); };
+		cnc_ulong operator()(void) const { return((cnc_ulong)Frame); };
+		operator cnc_ulong(void) const { return((cnc_ulong)Frame); };
 };
 template<class T>
 class CDTimerClass {
 	public:
-		CDTimerClass(unsigned long set=0) : DelayTime(set), Started((unsigned long)Frame), WasStarted(false) {};
+		CDTimerClass(cnc_ulong set=0) : DelayTime(set), Started((cnc_ulong)Frame), WasStarted(false) {};
 		CDTimerClass(NoInitClass const &) : DelayTime(0), Started(0), WasStarted(false) {};
-		unsigned long Value(void) const {
-			unsigned long remain = DelayTime;
+		cnc_ulong Value(void) const {
+			cnc_ulong remain = DelayTime;
 			if (Started != 0xFFFFFFFFU) {
-				unsigned long value = (unsigned long)Frame - Started;
+				cnc_ulong value = (cnc_ulong)Frame - Started;
 				if (value < remain) return(remain - value);
 				return(0);
 			}
 			return(remain);
 		};
-		operator unsigned long(void) const { return(Value()); };
-		unsigned long operator()(void) const { return(Value()); };
-		CDTimerClass & operator=(unsigned long set) { DelayTime = set; Started = (unsigned long)Frame; WasStarted = true; return(*this); };
+		operator cnc_ulong(void) const { return(Value()); };
+		cnc_ulong operator()(void) const { return(Value()); };
+		CDTimerClass & operator=(cnc_ulong set) { DelayTime = set; Started = (cnc_ulong)Frame; WasStarted = true; return(*this); };
 		void Stop(void) { Started = 0xFFFFFFFFU; WasStarted = true; };
-		void Start(void) { Started = (unsigned long)Frame; WasStarted = true; };
+		void Start(void) { Started = (cnc_ulong)Frame; WasStarted = true; };
 		bool Is_Active(void) const { return(Started != 0xFFFFFFFFU); };
 		bool Was_Started(void) const { return(WasStarted); };
-		unsigned long DelayTime;
-		unsigned long Started;
+		cnc_ulong DelayTime;
+		cnc_ulong Started;
 		bool WasStarted;
 };
 
@@ -2106,8 +2111,8 @@ class CCPtr {
 		bool operator != (T * rvalue) const { return(Ptr != rvalue); };
 		CCPtr<T> & operator = (T * ptr) { Ptr = ptr; return(*this); };
 		CCPtr<T> & operator = (CCPtr<T> const & rvalue) { Ptr = rvalue.Ptr; return(*this); };
-		long Raw(void) const { return((long)Ptr); };
-		void Set_Raw(long value) { Ptr = (T *)value; };
+		cnc_long Raw(void) const { return((cnc_long)Ptr); };
+		void Set_Raw(cnc_long value) { Ptr = (T *)value; };
 		T * Ptr;
 };
 template<class T> bool operator == (T * lvalue, CCPtr<T> const & rvalue) { return(lvalue == (T *)rvalue); }
@@ -2153,8 +2158,8 @@ class CreditClass {
 		void Update(bool forced=false, bool redraw=false);
 		void Graphic_Logic(bool forced=false);
 		void AI(bool forced=false, HouseClass *player_ptr = 0, bool logic_only = false);
-		long Credits;
-		long Current;
+		cnc_long Credits;
+		cnc_long Current;
 		unsigned IsToRedraw:1;
 		unsigned IsUp:1;
 		unsigned IsAudible:1;
@@ -2166,7 +2171,7 @@ class CreditClass {
 class RegionClass {
 	public:
 		RegionClass(void) : Threat(0) {};
-		long Threat;
+		cnc_long Threat;
 		void Clear(void) { Threat = 0; };
 		void Adjust_Threat(int threat, bool negative);
 };
@@ -2211,8 +2216,8 @@ class CCINIClass {
 		int Get_Lepton(char const * section, char const * key, int def);
 		WeaponType Get_WeaponType(char const * section, char const * key, WeaponType def);
 		ArmorType Get_ArmorType(char const * section, char const * key, ArmorType def);
-		long Get_Buildings(char const * section, char const * key, long def);
-		long Get_Owners(char const * section, char const * key, long def);
+		cnc_long Get_Buildings(char const * section, char const * key, cnc_long def);
+		cnc_long Get_Owners(char const * section, char const * key, cnc_long def);
 		char const * Get_String(char const * section, char const * key, char const * def, char * buffer, int size);
 };
 
@@ -2363,14 +2368,14 @@ class StageClass : public ObjectClass {
 		int Fetch_Stage(void) const {return((int)Stage);};
 		int Fetch_Rate(void) const {return(Rate);};
 		void Set_Stage(int stage) {Stage = (unsigned)stage;};
-		void Set_Rate(int rate) {Timer = (unsigned long)rate; Rate = rate;};
+		void Set_Rate(int rate) {Timer = (cnc_ulong)rate; Rate = rate;};
 		void AI(void) {};
 		bool About_To_Change(void) const {return(Timer == 0 && Rate != 0);};
 		bool Graphic_Logic(void) {
-			if (About_To_Change()) { Stage++; Timer = (unsigned long)Rate; return(true); }
+			if (About_To_Change()) { Stage++; Timer = (cnc_ulong)Rate; return(true); }
 			return(false);
 		};
-		operator unsigned long(void) const {return((unsigned long)Stage);};
+		operator cnc_ulong(void) const {return((cnc_ulong)Stage);};
 		unsigned Stage;
 		CDTimerClass<FrameTimerClass> Timer;
 		int Rate;
@@ -2454,7 +2459,7 @@ class RadioClass : public DoorClass {
 		bool In_Radio_Contact(void) const {return(Radio != 0);};
 		void Radio_Off(void) {Radio = 0;};
 		TechnoClass * Contact_With_Whom(void) const {return((TechnoClass *)Radio);};
-		RadioMessageType Receive_Message(RadioClass * from, RadioMessageType message, long & param);
+		RadioMessageType Receive_Message(RadioClass * from, RadioMessageType message, cnc_long & param);
 		bool Revealed(HouseClass * house);
 		bool Mark(MarkType mark);
 		void Debug_Dump(MonoClass * mono) const;
@@ -2462,7 +2467,7 @@ class RadioClass : public DoorClass {
 		void Override_Mission(MissionType mission, TARGET tarcom, TARGET navcom);
 		bool Restore_Mission(void);
 		void Detach(TARGET target, bool all);
-		RadioMessageType Transmit_Message(RadioMessageType message, long & param, RadioClass * to);
+		RadioMessageType Transmit_Message(RadioMessageType message, cnc_long & param, RadioClass * to);
 		RadioMessageType Transmit_Message(RadioMessageType message, RadioClass * to);
 		RadioMessageType Transmit_Message(RadioMessageType message);
 		bool Limbo(void);
@@ -2689,13 +2694,13 @@ class TechnoTypeClass : public ObjectTypeClass {
 		int SightRange;
 		int Cost;
 		unsigned Level;
-		long Prerequisite;
+		cnc_long Prerequisite;
 		int Risk;
 		int Reward;
 		MPHType MaxSpeed;
 		SpeedType Speed;
 		int MaxAmmo;
-		long Ownable;
+		cnc_long Ownable;
 		void const * CameoData;
 		int Rotation;
 		int ROT;
@@ -2737,7 +2742,7 @@ class BuildingTypeClass : public TechnoTypeClass {
 		COORDINATE ExitPoint;
 		short const *ExitList;
 		StructType Type;
-		unsigned long CanEnter;
+		cnc_ulong CanEnter;
 		DirType StartFace;
 		unsigned Capacity;
 		int Power;
@@ -2884,7 +2889,7 @@ class HouseTypeClass {
 class TeamTypeClass : public AbstractTypeClass {
 	public:
 		static TeamTypeClass *As_Pointer(char *name);
-		static TeamTypeClass const * Suggested_New_Team(HouseClass * house, unsigned long uscan, unsigned long iscan, bool alertcheck);
+		static TeamTypeClass const * Suggested_New_Team(HouseClass * house, cnc_ulong uscan, cnc_ulong iscan, bool alertcheck);
 		TeamClass * Create_One_Of(void) const;
 		void Destroy_All_Of(void) const;
 		unsigned IsActive:1;
@@ -2918,7 +2923,7 @@ class UnitTrackerClass {
 		void Increment_Unit_Total(int id);
 		void Increment_Captured_Unit_Total(int id);
 		void Increment_Captured_Unit_Total(int id, int total);
-		long *UnitTotals;
+		cnc_long *UnitTotals;
 		int UnitCount;
 		int InNetworkFormat;
 };
@@ -3138,7 +3143,7 @@ class MapClass : public RadarClass {
 		int MapCellY;
 		int MapCellWidth;
 		int MapCellHeight;
-		long TotalValue;
+		cnc_long TotalValue;
 		int XSize;
 		int YSize;
 		int Size;
@@ -3228,7 +3233,7 @@ class HouseClass {
 		bool Is_Ally(TechnoClass const * techno) const;
 		bool Is_Ally(ObjectClass const * object) const;
 		bool Is_Ally(HousesType house) const;
-		long Available_Money(void) const;
+		cnc_long Available_Money(void) const;
 		void Spend_Money(unsigned money);
 		ZoneType Which_Zone(TechnoClass const * techno) const;
 		void Tracking_Remove(TechnoClass * techno);
@@ -3269,8 +3274,8 @@ class HouseClass {
 		TARGET UnitToTeleport;
 		HousesType WhoLastHurtMe;
 		int BScan;
-		long Power;
-		long Drain;
+		cnc_long Power;
+		cnc_long Drain;
 		struct HouseControl { int TechLevel; } Control;
 };
 
@@ -3343,7 +3348,7 @@ class SessionClass {
 class ScenarioClass {
 	public:
 		ScenarioClass(void) : Scenario(0) {};
-		long Scenario;
+		cnc_long Scenario;
 		int Waypoint[26];
 		int FadeTimer;
 		bool IsFadingColor;

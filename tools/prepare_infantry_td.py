@@ -61,7 +61,7 @@ MEMBERS = (
     "void InfantryClass::Response_Move(void)",
     "void InfantryClass::Response_Attack(void)",
     "COORDINATE InfantryClass::Fire_Coord(int) const",
-    "RadioMessageType InfantryClass::Receive_Message(RadioClass * from, RadioMessageType message, long & param)",
+    "RadioMessageType InfantryClass::Receive_Message(RadioClass * from, RadioMessageType message, cnc_long & param)",
     "int InfantryClass::Rearm_Delay(bool second) const",
     "void InfantryClass::Assign_Mission(MissionType order)",
     "ActionType InfantryClass::What_Action(ObjectClass * object) const",
@@ -271,6 +271,13 @@ def main() -> int:
         print("prepare_infantry_td: %s is not a directory" % root, file=sys.stderr)
         return 1
     route(root)
+    # Pin Win32 long widths (32-bit) before the shipped-body asserts:
+    # route() is in-place (no vendor re-extract), so a pinned extraction
+    # must stay pinned or the asserts and the compile disagree.
+    from cnc_long import pin_long_file
+    for f in sorted(root.rglob("*")):
+        if f.suffix in (".cpp", ".h", ".hpp") and f.is_file():
+            pin_long_file(f)
     assert_closure(root)
     compile_one(root, "infantry.cpp")
     compile_one(root, "infantrystub.cpp")

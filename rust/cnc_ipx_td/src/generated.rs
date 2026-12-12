@@ -1,4 +1,8 @@
 use std::ffi::{c_void};
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 #[repr(C)]
 #[derive(Copy, Clone, Default)]
 pub struct IPXHEADER {
@@ -37,14 +41,14 @@ pub struct ECB {
 #[repr(C)]
 #[derive(Copy, Clone, Default)]
 pub struct RMIType {
-    pub edi: i64,
-    pub esi: i64,
-    pub ebp: i64,
-    pub Reserved: i64,
-    pub ebx: i64,
-    pub edx: i64,
-    pub ecx: i64,
-    pub eax: i64,
+    pub edi: i32,
+    pub esi: i32,
+    pub ebp: i32,
+    pub Reserved: i32,
+    pub ebx: i32,
+    pub edx: i32,
+    pub ecx: i32,
+    pub eax: i32,
     pub Flags: i16,
     pub es: i16,
     pub ds: i16,
@@ -67,7 +71,7 @@ unsafe impl<T> Sync for initialise_result_1_SyncCell<T> {}
 unsafe impl<T> Send for initialise_result_1_SyncCell<T> {}
 
 unsafe fn __static_init_initialise_result_1() -> initialise_result_1_SyncCell<i32> {
-    initialise_result_1_SyncCell(unsafe {  0 
+    initialise_result_1_SyncCell(unsafe {  0
     })
 }
 
@@ -100,7 +104,7 @@ unsafe impl<T> Sync for initialise_calls_2_SyncCell<T> {}
 unsafe impl<T> Send for initialise_calls_2_SyncCell<T> {}
 
 unsafe fn __static_init_initialise_calls_2() -> initialise_calls_2_SyncCell<i32> {
-    initialise_calls_2_SyncCell(unsafe {  0 
+    initialise_calls_2_SyncCell(unsafe {  0
     })
 }
 
@@ -135,6 +139,14 @@ pub unsafe fn CNC_IPX_Initialise_Reset_6() {
     (*initialise_result_1_get_mut()) = 0;
     (*initialise_calls_2_get_mut()) = 0;
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub unsafe fn IPX_SPX_Installed_7() -> i32 {
     return (unsafe { IPX_Initialise_3() });
 }

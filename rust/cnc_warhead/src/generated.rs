@@ -31,7 +31,7 @@ unsafe impl<T> Sync for PRECISION_0_SyncCell<T> {}
 unsafe impl<T> Send for PRECISION_0_SyncCell<T> {}
 
 unsafe fn __static_init_PRECISION_0() -> PRECISION_0_SyncCell<u32> {
-    PRECISION_0_SyncCell(unsafe {  (((1) << (16)) as u32) 
+    PRECISION_0_SyncCell(unsafe {  (((1) << (16)) as u32)
     })
 }
 
@@ -127,7 +127,7 @@ impl Default for fixed {
         unsafe {
             {
                 let mut __v: fixed = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -183,7 +183,7 @@ unsafe impl<T> Sync for next_5_SyncCell<T> {}
 unsafe impl<T> Send for next_5_SyncCell<T> {}
 
 unsafe fn __static_init_next_5() -> next_5_SyncCell<*mut c_char> {
-    next_5_SyncCell(unsafe {  std::ptr::null_mut() 
+    next_5_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -444,7 +444,7 @@ impl Default for CCINIClass {
         unsafe {
             {
                 let mut __v: CCINIClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -575,7 +575,7 @@ impl Default for NoInitClass {
         unsafe {
             {
                 let mut __v: NoInitClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -613,7 +613,7 @@ pub unsafe fn construct_1(this: *mut Self, mut name: *const c_char) {
         (&raw mut (*this).IsOrganic).write(false);
         (&raw mut (*this).Modifier).write(std::array::from_fn::<_, 5, _>(|_| {
             let mut __v: fixed = std::mem::zeroed();
-            
+
             __v
         }));
         (&raw mut (*this).ExplosionSet).write(0);
@@ -642,7 +642,7 @@ pub unsafe fn construct_2(this: *mut Self, _a0: *const NoInitClass) {
         (&raw mut (*this).IsOrganic).write(false);
         (&raw mut (*this).Modifier).write(std::array::from_fn::<_, 5, _>(|_| {
             let mut __v: fixed = std::mem::zeroed();
-            
+
             __v
         }));
         (&raw mut (*this).ExplosionSet).write(0_i32);

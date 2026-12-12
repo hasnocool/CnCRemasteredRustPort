@@ -6,6 +6,10 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 #[repr(C)]
 #[derive(
     Clone,
@@ -23,6 +27,10 @@ impl DefaultConstructibleUnsafe for ComInit {
         &(unsafe { OleInitialize_3(std::ptr::null_mut()) });
     }
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 impl DestructibleUnsafe for ComInit {
     unsafe fn destroy(this: *mut Self) {
         (unsafe { OleUninitialize_5() });

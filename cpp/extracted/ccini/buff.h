@@ -1,16 +1,19 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 /* $Header: /CounterStrike/BUFF.H 1     3/03/97 10:24a Joe_bostic $ */
@@ -57,10 +60,10 @@ typedef int bool;
 */
 class Buffer {
 	public:
-		Buffer(char * ptr, long size=0);
-		Buffer(void * ptr=0, long size=0);
-		Buffer(void const * ptr, long size=0);
-		Buffer(long size);
+		Buffer(char * ptr, cnc_long size=0);
+		Buffer(void * ptr=0, cnc_long size=0);
+		Buffer(void const * ptr, cnc_long size=0);
+		Buffer(cnc_long size);
 		Buffer(Buffer const & buffer);
 		~Buffer(void);
 
@@ -70,7 +73,7 @@ class Buffer {
 
 		void Reset(void);
 		void * Get_Buffer(void) const {return(BufferPtr);}
-		long Get_Size(void) const {return(Size);}
+		cnc_long Get_Size(void) const {return(Size);}
 		bool Is_Valid(void) const {return(BufferPtr != 0);}
 
 	protected:
@@ -83,7 +86,7 @@ class Buffer {
 		/*
 		**	The size of the buffer memory.
 		*/
-		long Size;
+		cnc_long Size;
 
 		/*
 		**	Was the buffer allocated by this class? If so, then this class

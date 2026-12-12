@@ -179,7 +179,7 @@ def main():
         text = text.replace("    " + _f + ":", "    pub " + _f + ":", 1)
     text = text.rstrip() + '''
 // ---- globals, heaps, target registry, stub out-of-line methods (patch-restored) ----
-pub static mut Frame_18: std::cell::LazyCell<i64> = std::cell::LazyCell::new(|| 0);
+pub static mut Frame_18: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| 0);
 pub static mut ScenarioInit_20: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| 0);
 pub static mut Waypoint_21: std::cell::LazyCell<[i16; 28]> = std::cell::LazyCell::new(|| [0; 28]);
 pub static mut CNC_Rec_22: std::cell::LazyCell<[CNCRec; 512]> = std::cell::LazyCell::new(|| unsafe { std::mem::zeroed() });
@@ -246,7 +246,7 @@ pub unsafe fn Target_Legal_35(mut target: u16) -> bool {
     if !obj.is_null() { return (*obj).IsActive != 0; }
     true
 }
-pub unsafe fn As_Coord_43(mut target: u16) -> u64 {
+pub unsafe fn As_Coord_43(mut target: u16) -> u32 {
     if !Target_Legal_35(target) { return 0; }
     if Is_Target_Cell_5(target) { return Cell_Coord_13(Target_Value_3(target) as i16); }
     let obj = CNC_FindTarget_42(target);
@@ -255,7 +255,7 @@ pub unsafe fn As_Coord_43(mut target: u16) -> u64 {
 }
 pub unsafe fn As_Cell_39(mut target: u16) -> i16 { Coord_Cell_14(As_Coord_43(target)) }
 pub unsafe fn As_Target_36(mut cell: i16) -> u16 { Build_Target_2(KindType_KIND_CELL as i32, cell as i32) }
-pub unsafe fn As_Target_45(mut coord: u64) -> u16 { Build_Target_2(KindType_KIND_CELL as i32, Coord_Cell_14(coord) as i32) }
+pub unsafe fn As_Target_45(mut coord: u32) -> u16 { Build_Target_2(KindType_KIND_CELL as i32, Coord_Cell_14(coord) as i32) }
 pub unsafe fn Random_Pick_37(mut _low: i32, mut _high: i32) -> i32 { _low }
 pub unsafe fn sqrt_16(mut x: f64) -> f64 { x.sqrt() }
 impl HouseClass {
@@ -274,7 +274,7 @@ impl ObjectClass {
     pub unsafe fn Distance_5(this: *const Self, mut target: u16) -> i32 {
         Distance_15((*this).Coord, As_Coord_43(target))
     }
-    pub unsafe fn Distance_6(this: *const Self, mut coord: u64) -> i32 {
+    pub unsafe fn Distance_6(this: *const Self, mut coord: u32) -> i32 {
         Distance_15((*this).Coord, coord)
     }
     pub unsafe fn Distance_7(this: *const Self, mut cell: i16) -> i32 {
@@ -319,6 +319,40 @@ impl HouseTypeClass {
     pub unsafe fn construct_default(this: *mut Self) { (*this).House = HousesType_HOUSE_NONE; }
 }
 '''
+    # --- packed TEAM.H bitfield word guards --------------------------------
+    # The normalize --bitfields pass (manifest from prepare_team_td.py)
+    # lowered TEAM.H's ten `unsigned Is...:1` TeamClass flags
+    # (IsForcedActive..Suspended) into one `pub Bits: u32` word with
+    # get_/set_ accessors. The translator would otherwise give each flag
+    # its own u32, inflating TeamClass by 36 bytes and shifting every
+    # following field off its shipped offset. Assert the packed shape so
+    # a manifest or pass regression fails here rather than as a mis-sized
+    # team record.
+    team_fields = struct_fields(text, "TeamClass")
+    if "pub Bits: u32," not in team_fields:
+        fail("TeamClass does not carry the packed Bits word")
+    for decl in team_fields:
+        for flag in ("IsForcedActive", "IsHasBeen", "IsFullStrength",
+                     "IsUnderStrength", "IsReforming", "IsLagging",
+                     "IsAltered", "IsMoving", "IsNextMission", "Suspended"):
+            if re.match(r"(?:pub )?" + flag + r"\s*:", decl):
+                fail("TeamClass still declares %s unpacked" % flag)
+    for acc in ("get_IsForcedActive", "set_IsForcedActive",
+                "get_IsHasBeen", "set_IsHasBeen",
+                "get_IsFullStrength", "set_IsFullStrength",
+                "get_IsUnderStrength", "set_IsUnderStrength",
+                "get_IsReforming", "set_IsReforming",
+                "get_IsLagging", "set_IsLagging",
+                "get_IsAltered", "set_IsAltered",
+                "get_IsMoving", "set_IsMoving",
+                "get_IsNextMission", "set_IsNextMission",
+                "get_Suspended", "set_Suspended"):
+        if not re.search(r"pub fn %s\(&(?:mut )?self[,)]" % acc, text):
+            fail("the bitfield accessor %s is missing" % acc)
+    if re.search(r"\.(?:IsForcedActive|IsHasBeen|IsFullStrength|"
+                 r"IsUnderStrength|IsReforming|IsLagging|IsAltered|"
+                 r"IsMoving|IsNextMission|Suspended)\b", text):
+        fail("an unpacked TEAM.H bitfield access survived")
     Path(dst).write_text(text)
 
 

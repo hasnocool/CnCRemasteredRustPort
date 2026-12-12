@@ -39,6 +39,13 @@
 #define NULL 0
 #endif
 
+// `REDALERT/DEFINES.H:126` defines `FIXIT_VERSION_3` unconditionally in the
+// shipped build (the version-3 reunification changes). The options unit's
+// `MultiScoreVolume` field and its INI read/write are gated on it
+// (`OPTIONS.H:84`, `OPTIONS.CPP:93,582,738,744`), so the extraction must
+// define it or the shipped field is compiled out of both sides.
+#define FIXIT_VERSION_3
+
 // `DEFINES.H:503,3596` and `DEFINES.H:3220`'s enumerator (VOC_NONE = -1, so
 // the 64th enumerator is 62).
 #define CONFIG_FILE_NAME "REDALERT.INI"
@@ -256,6 +263,32 @@ class ThemeClass {
 		int Still_Playing(void) { return CNC_Theme_Still_Playing(); }
 };
 static ThemeClass Theme;
+
+// `SESSION.H:118-127,459,519`: the session-type word. `OPTIONS.CPP:739`'s
+// FIXIT_VERSION_3 save guard reads `Session.Type == GAME_NORMAL` to decide
+// whether `ScoreVolume` is saved (non-multiplayer only), while
+// `MultiplayerScoreVolume` is always saved. Reduced to the shipped member
+// and enumerator order. Unlike `Theme` above (whose state rides a recorder
+// call), `Session.Type` is read directly by member access, so it must be
+// one extern instance -- a header `static` would give every TU its own.
+typedef enum GameType {
+	GAME_NORMAL,
+	GAME_MODEM,
+	GAME_NULL_MODEM,
+	GAME_IPX,
+	GAME_INTERNET,
+	GAME_SKIRMISH,
+	GAME_TEN,
+	GAME_MPATH,
+	GAME_GLYPHX_MULTIPLAYER
+} GameType;
+
+class SessionClass {
+	public:
+		SessionClass(void) : Type(GAME_NORMAL) {}
+		GameType Type;
+};
+extern SessionClass Session;
 
 // `CCFILE.H`'s four calls, reduced to recorders.
 class CCFileClass {

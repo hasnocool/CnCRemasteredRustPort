@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // Storage for the debugtdstub.h closure: the game globals and recorder
 // statics the live lines of TIBERIANDAWN/DEBUG.CPP reach. This file is the
 // second translation unit of the extraction (the rulesstub.cpp shape): the
@@ -36,9 +39,9 @@ unsigned int StubExplosionStrength = 0;
 COORDINATE StubExplosionCoord = 0;
 WarheadType StubExplosionWarhead = WARHEAD_NONE;
 int StubGdiEndingCalls = 0;
-long StubHeapSize = 0;
-long StubRamFree = 0;
-long StubTotalRamFree = 0;
+cnc_long StubHeapSize = 0;
+cnc_long StubRamFree = 0;
+cnc_long StubTotalRamFree = 0;
 int StubSetLogicPageCalls = 0;
 int StubAircraftConstructCalls = 0;
 AircraftType StubLastAircraftType = AIRCRAFT_NONE;

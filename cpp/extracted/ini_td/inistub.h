@@ -1,3 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // The closure `TIBERIANDAWN/INI.CPP` needs from the umbrella `function.h`.
 //
 // Measured (`tools/measure_units.py --defines shipped
@@ -320,7 +325,7 @@ inline int Distance(CELL coord1, CELL coord2)
 }
 
 /* QUEUE.CPP:3402-3418, verbatim. */
-inline void Add_CRC(unsigned long *crc, unsigned long val)
+inline void Add_CRC(cnc_ulong *crc, cnc_ulong val)
 {
 	int hibit;
 	if ((*crc) & 0x80000000UL) {
@@ -347,7 +352,7 @@ inline unsigned Cardinal_To_Fixed(unsigned base, unsigned cardinal)
 }
 inline unsigned Fixed_To_Cardinal(unsigned base, unsigned fixed)
 {
-	unsigned long temp = (unsigned long)(base * fixed) + 0x80UL;
+	cnc_ulong temp = (cnc_ulong)(base * fixed) + 0x80UL;
 	if (((temp >> 24) & 0xFF) != 0) {
 		return (0xFFFF);
 	}
@@ -362,7 +367,7 @@ inline unsigned Fixed_To_Cardinal(unsigned base, unsigned fixed)
 inline PlayerColorType MPlayerID_To_ColorIndex(unsigned short id) { return ((PlayerColorType)(id >> 4)); }
 inline HousesType MPlayerID_To_HousesType(unsigned short id) { return ((HousesType)(id & 0x000F)); }
 
-inline char *Add_Long_To_Pointer(void *ptr, long off)
+inline char *Add_Long_To_Pointer(void *ptr, cnc_long off)
 {
 	return (((char *)ptr) + off);
 }
@@ -1095,14 +1100,14 @@ class MapClass
 			(void)buffer;
 			CNC_Ini_RecordWrite(CNC_INI_WRITE_MAP);
 		}
-		bool Read_Binary(char *root, unsigned long *crc)
+		bool Read_Binary(char *root, cnc_ulong *crc)
 		{
 			(void)root;
 			(void)crc;
 			CNC_Ini_MapReadBinaryCalls++;
 			return (CNC_Ini_MapReadBinaryResult);
 		}
-		bool Read_Binary_File(char *name, unsigned long *crc)
+		bool Read_Binary_File(char *name, cnc_ulong *crc)
 		{
 			(void)name;
 			(void)crc;
@@ -1196,10 +1201,10 @@ struct CNCIniInfantryHeap {
 
 /* Game globals (EXTERNS.H spellings and widths). */
 extern char *_ShapeBuffer;
-extern unsigned long _ShapeBufferSize;
+extern cnc_ulong _ShapeBufferSize;
 extern int ScenarioInit;
 extern unsigned Scenario;
-extern unsigned long ScenarioCRC;
+extern cnc_ulong ScenarioCRC;
 extern int RequiredCD;
 extern GameType GameToPlay;
 extern ScenarioPlayerType ScenPlayer;

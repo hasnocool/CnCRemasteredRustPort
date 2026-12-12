@@ -1,4 +1,20 @@
 use std::ffi::{c_char};
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub type FacingType = c_char;
 pub const FacingType_FACING_NONE: FacingType = -1;
 pub const FacingType_FACING_N: FacingType = 0;
@@ -25,13 +41,13 @@ pub const DirType_DIR_W: DirType = 192;
 pub const DirType_DIR_NW: DirType = 224;
 pub const DirType_DIR_MAX: DirType = 254;
 pub unsafe fn XY_Coord_0(mut x: i32, mut y: i32) -> u32 {
-    return (((((y) as i64) << (16)) | (((x) as i64) & (65535_i64))) as u32);
+    return (((((y) as i32) << (16)) | ((((x) as i64) & (65535_i64)) as i32)) as u32);
 }
 pub unsafe fn Coord_X_1(mut coord: u32) -> i32 {
-    return ((((((coord) as i64) & (65535_i64)) as u16) as i16) as i32);
+    return (((((((coord) as i32) as i64) & (65535_i64)) as u16) as i16) as i32);
 }
 pub unsafe fn Coord_Y_2(mut coord: u32) -> i32 {
-    return (((((coord) as u64) >> (16)) as i16) as i32);
+    return (((((coord) as u32) >> (16)) as i16) as i32);
 }
 pub unsafe fn Coord_XLepton_3(mut coord: u32) -> i16 {
     return ((*((&mut coord as *mut u32) as *mut u8)) as i16);
@@ -42,10 +58,10 @@ pub unsafe fn Coord_YLepton_4(mut coord: u32) -> i16 {
 pub unsafe fn Coord_Snap_5(mut coord: u32) -> u32 {
     return ((((((((*(((&mut coord as *mut u32) as *mut u16).offset((1) as isize))) as i32)
         & (65280))
-        | (128)) as i64)
+        | (128)) as i32)
         << (16))
-        | ((((((*((&mut coord as *mut u32) as *mut u16)) as i32) & (65280)) | (128)) as i64)
-            & (65535_i64))) as u32);
+        | (((((((*((&mut coord as *mut u32) as *mut u16)) as i32) & (65280)) | (128)) as i64)
+            & (65535_i64)) as i32)) as u32);
 }
 pub unsafe fn Fixed_To_Cardinal_6(mut base: u32, mut fixed: u32) -> u32 {
     let mut product: u32 = (base as u32).wrapping_mul((fixed as u32));
@@ -67,13 +83,13 @@ unsafe impl<T> Sync for Pixel2Lepton_7_SyncCell<T> {}
 unsafe impl<T> Send for Pixel2Lepton_7_SyncCell<T> {}
 
 unsafe fn __static_init_Pixel2Lepton_7() -> Pixel2Lepton_7_SyncCell<[u8; 24]> {
-    Pixel2Lepton_7_SyncCell(unsafe { 
+    Pixel2Lepton_7_SyncCell(unsafe {
         [
             0_u8, 11_u8, 21_u8, 32_u8, 43_u8, 53_u8, 64_u8, 75_u8, 85_u8, 96_u8, 107_u8, 117_u8,
             128_u8, 139_u8, 149_u8, 160_u8, 171_u8, 181_u8, 192_u8, 203_u8, 213_u8, 224_u8, 235_u8,
             245_u8,
         ]
-    
+
     })
 }
 
@@ -190,7 +206,7 @@ unsafe impl<T> Sync for _MoveSpillage_10_SyncCell<T> {}
 unsafe impl<T> Send for _MoveSpillage_10_SyncCell<T> {}
 
 unsafe fn __static_init__MoveSpillage_10() -> _MoveSpillage_10_SyncCell<[[i16; 5]; 9]> {
-    _MoveSpillage_10_SyncCell(unsafe { 
+    _MoveSpillage_10_SyncCell(unsafe {
         [
             [0_i16, (-((1) << (6)) as i16), 32767_i16, 0_i16, 0_i16],
             [
@@ -226,7 +242,7 @@ unsafe fn __static_init__MoveSpillage_10() -> _MoveSpillage_10_SyncCell<[[i16; 5
             ],
             [0_i16, 32767_i16, 0_i16, 0_i16, 0_i16],
         ]
-    
+
     })
 }
 
@@ -259,7 +275,7 @@ unsafe impl<T> Sync for _manual_11_SyncCell<T> {}
 unsafe impl<T> Send for _manual_11_SyncCell<T> {}
 
 unsafe fn __static_init__manual_11() -> _manual_11_SyncCell<[i16; 10]> {
-    _manual_11_SyncCell(unsafe {  [0_i16; 10] 
+    _manual_11_SyncCell(unsafe {  [0_i16; 10]
     })
 }
 
@@ -292,7 +308,7 @@ unsafe impl<T> Sync for _SpillTable_12_SyncCell<T> {}
 unsafe impl<T> Send for _SpillTable_12_SyncCell<T> {}
 
 unsafe fn __static_init__SpillTable_12() -> _SpillTable_12_SyncCell<[c_char; 16]> {
-    _SpillTable_12_SyncCell(unsafe { 
+    _SpillTable_12_SyncCell(unsafe {
         [
             (8 as c_char),
             (6 as c_char),
@@ -311,7 +327,7 @@ unsafe fn __static_init__SpillTable_12() -> _SpillTable_12_SyncCell<[c_char; 16]
             (-1_i32 as c_char),
             (-1_i32 as c_char),
         ]
-    
+
     })
 }
 
@@ -344,7 +360,7 @@ unsafe impl<T> Sync for _gigundo_13_SyncCell<T> {}
 unsafe impl<T> Send for _gigundo_13_SyncCell<T> {}
 
 unsafe fn __static_init__gigundo_13() -> _gigundo_13_SyncCell<[i16; 26]> {
-    _gigundo_13_SyncCell(unsafe { 
+    _gigundo_13_SyncCell(unsafe {
     [
         (-(((2) * ((1) << (6))) - (2)) as i16),
         (-(((2) * ((1) << (6))) - (1)) as i16),
@@ -477,7 +493,7 @@ unsafe impl<T> Sync for CosTable_19_SyncCell<T> {}
 unsafe impl<T> Send for CosTable_19_SyncCell<T> {}
 
 unsafe fn __static_init_CosTable_19() -> CosTable_19_SyncCell<[u8; 256]> {
-    CosTable_19_SyncCell(unsafe { 
+    CosTable_19_SyncCell(unsafe {
     [
         0_u8, 3_u8, 6_u8, 9_u8, 12_u8, 15_u8, 18_u8, 21_u8, 24_u8, 27_u8, 30_u8, 33_u8, 36_u8,
         39_u8, 42_u8, 45_u8, 48_u8, 51_u8, 54_u8, 57_u8, 59_u8, 62_u8, 65_u8, 67_u8, 70_u8, 73_u8,
@@ -536,7 +552,7 @@ unsafe impl<T> Sync for SinTable_20_SyncCell<T> {}
 unsafe impl<T> Send for SinTable_20_SyncCell<T> {}
 
 unsafe fn __static_init_SinTable_20() -> SinTable_20_SyncCell<[u8; 256]> {
-    SinTable_20_SyncCell(unsafe { 
+    SinTable_20_SyncCell(unsafe {
     [
         127_u8, 126_u8, 126_u8, 126_u8, 126_u8, 126_u8, 125_u8, 125_u8, 124_u8, 123_u8, 123_u8,
         122_u8, 121_u8, 120_u8, 119_u8, 118_u8, 117_u8, 116_u8, 114_u8, 113_u8, 112_u8, 110_u8,

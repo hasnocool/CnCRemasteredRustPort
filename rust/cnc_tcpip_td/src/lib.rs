@@ -346,13 +346,13 @@ pub fn planet_ip_set(value: *const c_char) {
 }
 
 /// `PlanetWestwoodPortNumber`.
-pub fn planet_port_get() -> i64 {
+pub fn planet_port_get() -> i32 {
     init();
     unsafe { *generated::PlanetWestwoodPortNumber_2_get() }
 }
 
 /// Set `PlanetWestwoodPortNumber`.
-pub fn planet_port_set(value: i64) {
+pub fn planet_port_set(value: i32) {
     init();
     unsafe { *generated::PlanetWestwoodPortNumber_2_get_mut() = value };
 }
@@ -669,12 +669,12 @@ pub unsafe extern "C" fn cnc_tcpip_td_planet_ip_set(value: *const c_char) {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_tcpip_td_planet_port_get() -> i64 {
+pub unsafe extern "C" fn cnc_tcpip_td_planet_port_get() -> i32 {
     planet_port_get()
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_tcpip_td_planet_port_set(value: i64) {
+pub unsafe extern "C" fn cnc_tcpip_td_planet_port_set(value: i32) {
     planet_port_set(value)
 }
 

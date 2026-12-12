@@ -1,34 +1,37 @@
+#include <stdint.h>
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 /*
-** 
-** 
+**
+**
 **  Misc asm functions from ww lib
 **  ST - 12/19/2018 1:20PM
-** 
-** 
-** 
-** 
-** 
-** 
-** 
-** 
-** 
-** 
-** 
+**
+**
+**
+**
+**
+**
+**
+**
+**
+**
+**
 */
 
 #include "drawmisc.h"
@@ -44,7 +47,7 @@ IconCacheClass::IconCacheClass (void)
 
 IconCacheClass::~IconCacheClass (void)
 {
-}		  
+}
 
 IconCacheClass	CachedIcons[MAX_CACHED_ICONS];
 
@@ -83,7 +86,7 @@ extern	int	UnCachedIconsDrawn;
 
 extern "C" void __cdecl Set_Font_Palette_Range(void const *palette, INT start_idx, INT end_idx)
 {
-}		  
+}
 
 
 /*
@@ -116,7 +119,7 @@ void __cdecl Buffer_Draw_Line(void *this_object, int sx, int sy, int dx, int dy,
 	unsigned int clip_var;
 	unsigned int accum;
 	unsigned int bpr;
-	
+
 	static int _one_time_init = 0;
 
 	//clip_tbl	DD	nada,a_up,a_dwn,nada
@@ -801,7 +804,7 @@ CODESEG
 ;* HISTORY:                                                                *
 ;*   06/07/1994 PWG : Created.                                             *
 ;*=========================================================================*
-*/ 
+*/
 
 /*
 ;******************************************************************************
@@ -809,7 +812,7 @@ CODESEG
 ; being copied does it speed the time it takes to do copies in this algorithm.
 ; For this reason and because 1 and 2 byte copies crash, is the special case
 ; used.  SKB 4/21/94.  Tested on 486 66mhz.  Copied by PWG 6/7/04.
-*/ 
+*/
 #define OPTIMAL_BYTE_COPY	14
 
 
@@ -826,13 +829,13 @@ void __cdecl Buffer_Fill_Rect(void *thisptr, int sx, int sy, int dx, int dy, uns
 	ARG	y2_pixel:WORD
 	ARG    	color:BYTE			; what color should we clear to
 */
-	
+
 	void *this_object = thisptr;
 	int x1_pixel = sx;
 	int y1_pixel = sy;
 	int x2_pixel = dx;
 	int y2_pixel = dy;
-	
+
 /*
 	;*===================================================================
 	; Define some locals so that we can handle things quickly
@@ -1000,7 +1003,7 @@ BOOL __cdecl Linear_Blit_To_Linear(	void *this_object, void * dest, int x_pixel,
         LOCAL	source_area :  dword
         LOCAL	dest_area :  dword
 */
-	
+
 	int	x1_pixel;
 	int	y1_pixel;
 	int	dest_x1;
@@ -1009,7 +1012,7 @@ BOOL __cdecl Linear_Blit_To_Linear(	void *this_object, void * dest, int x_pixel,
 	int	dest_adjust_width;
 	int	source_area;
 	int	dest_area;
-	
+
 		// CNC_RESPELL_BEGIN B4
 	{
 		GraphicViewPortClass *svp = (GraphicViewPortClass *)this_object;
@@ -1183,7 +1186,7 @@ BOOL __cdecl Linear_Blit_To_Linear(	void *this_object, void * dest, int x_pixel,
 
 BOOL __cdecl Linear_Scale_To_Linear(void *this_object, void *dest, int src_x, int src_y, int dst_x, int dst_y, int src_width, int src_height, int dst_width, int dst_height, BOOL trans, char *remap)
 {
-/*			  
+/*
 
 	;*===================================================================
 	;* Define the arguements that our function takes.
@@ -1226,7 +1229,7 @@ BOOL __cdecl Linear_Scale_To_Linear(void *this_object, void *dest, int src_x, in
 	local	remap_counter :dword
 	local	entry : dword
 */
-	
+
 	int src_x0;
 	int src_y0;
 	int src_x1;
@@ -1248,8 +1251,8 @@ BOOL __cdecl Linear_Scale_To_Linear(void *this_object, void *dest, int src_x, in
 	int counter_y;
 	int remap_counter;
 	int entry;
-	
-	
+
+
 		// CNC_RESPELL_BEGIN B5
 	{
 		if (dst_width == 0 || dst_height == 0 || src_width == 0 || src_height == 0) return 0;
@@ -1467,7 +1470,7 @@ GLOBAL C	Buffer_Draw_Stamp_Clip:near
 ; Bounds Checking: NONE
 ;
 ;*
-*/ 
+*/
 extern "C" void __cdecl Init_Stamps(unsigned int icondata)
 {
 
@@ -1525,7 +1528,7 @@ void __cdecl Buffer_Draw_Stamp(void const *this_object, void const *icondata, in
 		LOCAL	iwidth:DWORD		; Icon width (here for speedy access).
 		LOCAL	doremap:BYTE		; Should remapping occur?
 */
-		
+
 		// CNC_RESPELL_BEGIN B7
 	{
 		if (icondata == NULL) return;
@@ -1603,18 +1606,18 @@ void __cdecl Buffer_Draw_Stamp(void const *this_object, void const *icondata, in
 ; remap valid colors to be invisible (for special effect reasons).
 ; This routine is fastest when no remap table is passed in.
 ;*
-*/	
+*/
 void __cdecl Buffer_Draw_Stamp_Clip(void const *this_object, void const *icondata, int icon, int x_pixel, int y_pixel, void const *remap, int min_x, int min_y, int max_x, int max_y)
 {
-	
-	
+
+
 	unsigned int	modulo = 0;
 	unsigned int	iwidth = 0;
 	unsigned int	skip = 0;
 	unsigned char	doremap = 0;
-	
-		
-/*		
+
+
+/*
 	ARG	this_object:DWORD	; this is a member function
 	ARG	icondata:DWORD		; Pointer to icondata.
 	ARG	icon:DWORD		; Icon number to draw.
@@ -1737,7 +1740,7 @@ void __cdecl Buffer_Draw_Stamp_Clip(void const *this_object, void const *icondat
 	 VOID __cdecl Buffer_Fill_Rect(void *thisptr, int sx, int sy, int dx, int dy, unsigned char color);
 	 VOID __cdecl Buffer_Remap(void * thisptr, int sx, int sy, int width, int height, void *remap);
 	 VOID __cdecl Buffer_Fill_Quad(void * thisptr, VOID *span_buff, int x0, int y0, int x1, int y1,
-							 	int x2, int y2, int x3, int y3, int color);
+								int x2, int y2, int x3, int y3, int color);
 	 void __cdecl Buffer_Draw_Stamp(void const *thisptr, void const *icondata, int icon, int x_pixel, int y_pixel, void const *remap);
 	 void __cdecl Buffer_Draw_Stamp_Clip(void const *thisptr, void const *icondata, int icon, int x_pixel, int y_pixel, void const *remap, int ,int,int,int);
 	 void * __cdecl Get_Font_Palette_Ptr ( void );
@@ -1928,13 +1931,13 @@ void __cdecl Copy_Delta_Buffer(int nextrow);
 */
 unsigned int __cdecl Apply_XOR_Delta(char *target, char *delta)
 {
-/* 
+/*
 PROC	Apply_XOR_Delta C near
 	USES 	ebx,ecx,edx,edi,esi
 	ARG	target:DWORD 		; pointers.
 	ARG	delta:DWORD		; pointers.
 */
-	
+
 	{
 		unsigned char *edi = (unsigned char *)target;
 		unsigned char const *esi = (unsigned char const *)delta;
@@ -2086,7 +2089,7 @@ void __cdecl Apply_XOR_Delta_To_Page_Or_Viewport(void *target, void *delta, int 
 	ARG	nextrow:DWORD		; Page/Buffer width - anim width.
 	ARG	copy:DWORD		; should it be copied or xor'd?
 	*/
-	
+
 	{
 		CNC_DrawMisc_DeltaState.edi = (unsigned char *)target;
 		CNC_DrawMisc_DeltaState.esi = (unsigned char const *)delta;
@@ -2121,10 +2124,10 @@ void __cdecl Apply_XOR_Delta_To_Page_Or_Viewport(void *target, void *delta, int 
 */
 void __cdecl XOR_Delta_Buffer(int nextrow)
 {
-	/*		  
+	/*
 	ARG	nextrow:DWORD
 	*/
-	
+
 	{
 		CNC_DrawMisc_Delta_Buffer(nextrow, 1);
 	}
@@ -2155,10 +2158,10 @@ void __cdecl XOR_Delta_Buffer(int nextrow)
 */
 void __cdecl Copy_Delta_Buffer(int nextrow)
 {
-	/*		  
+	/*
 	ARG	nextrow:DWORD
 	*/
-	
+
 	{
 		CNC_DrawMisc_Delta_Buffer(nextrow, 0);
 	}
@@ -2246,16 +2249,16 @@ void * __cdecl Build_Fading_Table(void const *palette, void const *dest, cnc_lon
 	LOCAL	idealblue:BYTE
 	LOCAL	matchcolor:BYTE		; Tentative match color.
 	*/
-	
+
 	int matchvalue = 0;	//:DWORD	; Last recorded match value.
 	unsigned char targetred = 0;		//BYTE		; Target gun red.
 	unsigned char targetgreen = 0;	//BYTE		; Target gun green.
 	unsigned char targetblue = 0;		//BYTE		; Target gun blue.
-	unsigned char idealred = 0;		//BYTE	
-	unsigned char idealgreen = 0;		//BYTE	
-	unsigned char idealblue = 0;		//BYTE	
+	unsigned char idealred = 0;		//BYTE
+	unsigned char idealgreen = 0;		//BYTE
+	unsigned char idealblue = 0;		//BYTE
 	unsigned char matchcolor = 0;		//:BYTE		; Tentative match color.
-	
+
 	{
 		if (palette == 0 || dest == 0) return (void *)dest;
 		if ((uint32_t)frac >= 0x100) frac = 0xFF;
@@ -2410,7 +2413,7 @@ void __cdecl Set_Palette_Range(void *palette)
 
 	GLOBAL	Set_DD_Palette_:near
 	GLOBAL	Wait_Vert_Blank_:near
-	
+
 	pushad
 	mov	esi,[palette]
 	mov	ecx,768/4
@@ -2445,20 +2448,20 @@ void __cdecl Set_Palette_Range(void *palette)
 ;*   04/27/1994 BR : Converted to 32-bit.                                  *
 ;*=========================================================================*
 ; BOOL cdecl Bump_Color(VOID *palette, WORD changable, WORD target);
-*/ 
+*/
 BOOL __cdecl Bump_Color(void *pal, int color, int desired)
 {
-	/*		  
+	/*
 PROC Bump_Color C NEAR
 	USES ebx,ecx,edi,esi
 	ARG	pal:DWORD, color:WORD, desired:WORD
 	LOCAL	changed:WORD		; Has palette changed?
-	 */ 
-	
+	 */
+
 	short short_color = (short) color;
 	short short_desired = (short) desired;
 	bool changed = false;
-	
+
 	{
 		unsigned char *changeable = (unsigned char *)pal + 3 * (uint32_t)(unsigned short)short_color;
 		unsigned char *target = (unsigned char *)pal + 3 * (uint32_t)(unsigned short)short_desired;
@@ -2547,14 +2550,14 @@ CODESEG
 
 void __cdecl Buffer_Put_Pixel(void * this_object, int x_pixel, int y_pixel, unsigned char color)
 {
-			  
+
 	/*
 	ARG    	this_object:DWORD				; this is a member function
 	ARG	x_pixel:DWORD				; x position of pixel to set
 	ARG	y_pixel:DWORD				; y position of pixel to set
 	ARG    	color:BYTE				; what color should we clear to
 	*/
-	
+
 	{
 		GraphicViewPortClass *vp = (GraphicViewPortClass *)this_object;
 		uint32_t offset = (uint32_t)vp->Offset;
@@ -2629,7 +2632,7 @@ CODESEG
 */
 
 extern "C" int __cdecl Clip_Rect ( int * x , int * y , int * w , int * h , int width , int height )
-{		
+{
 
 /*
 	PROC	Clip_Rect C near
@@ -2685,7 +2688,7 @@ extern "C" int __cdecl Clip_Rect ( int * x , int * y , int * w , int * h , int w
 
 extern "C" int __cdecl Confine_Rect ( int * x , int * y , int w , int h , int width , int height )
 {
-	
+
 /*
 	PROC	Confine_Rect C near
 	uses	ebx, esi,edi
@@ -2766,7 +2769,7 @@ CODESEG
 ; ----------------------------------------------------------------
 */
 #if (0)//ST 5/10/2019
-extern "C" unsigned long __cdecl LCW_Uncompress(void *source, void *dest, unsigned long length_)
+extern "C" cnc_ulong __cdecl LCW_Uncompress(void *source, void *dest, cnc_ulong length_)
 {
 //PROC	LCW_Uncompress C near
 //
@@ -2781,10 +2784,10 @@ extern "C" unsigned long __cdecl LCW_Uncompress(void *source, void *dest, unsign
 //	LOCAL lastbyte:DWORD
 //	LOCAL lastcom:DWORD
 //	LOCAL lastcom1:DWORD
-		
-	unsigned long a1stdest;
-	unsigned long  maxlen;
-	unsigned long lastbyte;
+
+	cnc_ulong a1stdest;
+	cnc_ulong  maxlen;
+	cnc_ulong lastbyte;
 	//unsigned long lastcom;
 	//unsigned long lastcom1;
 
@@ -2861,7 +2864,7 @@ CODESEG
 ;* HISTORY:                                                                *
 ;*   06/15/1994 PWG : Created.                                             *
 ;*=========================================================================*
- */ 
+ */
 
 extern "C" cnc_long __cdecl Buffer_To_Page(int x_pixel, int y_pixel, int pixel_width, int pixel_height, void *src, void *dest)
 {
@@ -2894,12 +2897,12 @@ extern "C" cnc_long __cdecl Buffer_To_Page(int x_pixel, int y_pixel, int pixel_w
 	LOCAL	dest_area   :  dword
 */
 
-	unsigned long x1_pixel;
-	unsigned long y1_pixel;
-	unsigned long scr_x;
-	unsigned long scr_y;
-	unsigned long dest_ajust_width;
-	unsigned long scr_ajust_width;
+	cnc_ulong x1_pixel;
+	cnc_ulong y1_pixel;
+	cnc_ulong scr_x;
+	cnc_ulong scr_y;
+	cnc_ulong dest_ajust_width;
+	cnc_ulong scr_ajust_width;
 	//unsigned long dest_area;
 
 		// CNC_RESPELL_BEGIN B20

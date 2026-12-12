@@ -27,7 +27,7 @@ struct FileClassCallbacks {
     int (*is_open)(void *ctx);
     int (*is_available)(void *ctx, int forced);
     int (*open)(void *ctx, int rights);
-    long (*read)(void *ctx, void *buffer, long size);
+    int64_t (*read)(void *ctx, void *buffer, int64_t size);
     void (*close)(void *ctx);
 };
 
@@ -112,7 +112,7 @@ public:
         IsOpenFlag = true;
         return 1;
     }
-    long Read(void *buffer, long size) override {
+    cnc_long Read(void *buffer, cnc_long size) override {
         if (!IsOpenFlag || size <= 0) return 0;
         if (Pos >= StopAfter) return 0;
         size_t remaining = Data.size() - Pos;
@@ -121,11 +121,11 @@ public:
             std::memcpy(buffer, Data.data() + Pos, n);
             Pos += n;
         }
-        return (long)n;
+        return (cnc_long)n;
     }
-    long Seek(long, int = SEEK_CUR) override { return 0; }
-    long Size(void) override { return (long)Data.size(); }
-    long Write(void const *, long) override { return 0; }
+    cnc_long Seek(cnc_long, int = SEEK_CUR) override { return 0; }
+    cnc_long Size(void) override { return (cnc_long)Data.size(); }
+    cnc_long Write(void const *, cnc_long) override { return 0; }
     void Close(void) override {
         Closes++;
         IsOpenFlag = false;
@@ -147,8 +147,8 @@ int cb_is_available(void *ctx, int forced) {
     return ((MemoryFile *)ctx)->Is_Available(forced);
 }
 int cb_open(void *ctx, int rights) { return ((MemoryFile *)ctx)->Open(rights); }
-long cb_read(void *ctx, void *buffer, long size) {
-    return ((MemoryFile *)ctx)->Read(buffer, size);
+int64_t cb_read(void *ctx, void *buffer, int64_t size) {
+    return ((MemoryFile *)ctx)->Read(buffer, (cnc_long)size);
 }
 void cb_close(void *ctx) { ((MemoryFile *)ctx)->Close(); }
 

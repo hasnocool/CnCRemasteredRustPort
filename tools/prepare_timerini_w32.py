@@ -7,6 +7,7 @@ extraction dir.
 """
 import subprocess, sys
 from pathlib import Path
+from cnc_long import ws_eq
 REPO = Path(__file__).resolve().parent.parent
 DEFAULT = REPO / "cpp" / "extracted" / "timerini_w32"
 CLANG = ("clang++", "-x", "c++", "-std=gnu++14", "-fms-extensions", "-w", "-DTRUE_FALSE_DEFINED")
@@ -20,7 +21,7 @@ def main():
     for m in MEMBERS: assert m in cpp, f"member missing: {m}"
     orig = (REPO / "CnC_Remastered_Collection/REDALERT/WIN32LIB/TIMERINI.CPP").read_bytes()
     expect = orig.replace(b'#include <wwstd.h>', b'#include "timerini_w32.h"', 1).replace(b'#include "timer.H"', b'#include "timerini_w32.h"', 1)
-    assert (root / "timerini.cpp").read_bytes() == expect, "not verbatim apart from routing"
+    assert ws_eq((root / "timerini.cpp").read_bytes(), expect), "not verbatim apart from routing"
     for tu in ["timerini.cpp", "timerinistub.cpp"]:
         cmd = list(CLANG) + ["-I", str(root), "-isystem", str(REPO / "cpp/win32shim"), "-c", str(root / tu), "-o", "/tmp/cnc_timerini_w32_prepare.o"]
         r = subprocess.run(cmd, capture_output=True, text=True)

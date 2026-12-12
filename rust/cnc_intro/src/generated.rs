@@ -38,7 +38,7 @@ unsafe impl<T> Sync for Whom_0_SyncCell<T> {}
 unsafe impl<T> Send for Whom_0_SyncCell<T> {}
 
 unsafe fn __static_init_Whom_0() -> Whom_0_SyncCell<HousesType> {
-    Whom_0_SyncCell(unsafe {  HousesType_HOUSE_NONE 
+    Whom_0_SyncCell(unsafe {  HousesType_HOUSE_NONE
     })
 }
 

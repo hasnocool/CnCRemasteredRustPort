@@ -80,6 +80,10 @@ impl LCWStraw {
         }
     }
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 impl LCWStraw {}
 impl DestructibleUnsafe for LCWStraw {
     unsafe fn destroy(this: *mut Self) {
@@ -107,10 +111,14 @@ impl DestructibleUnsafe for LCWStraw {
         (*this).Buffer2 = std::ptr::null_mut();
     }
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub unsafe fn LCW_Uncomp_1(
     mut source: *const ::libc::c_void,
     mut dest: *mut ::libc::c_void,
-    mut _a2: u64,
+    mut _a2: u32,
 ) -> i32 {
     let mut source_ptr: *mut u8 = std::ptr::null_mut();
     let mut dest_ptr: *mut u8 = std::ptr::null_mut();
@@ -138,7 +146,7 @@ pub unsafe fn LCW_Uncomp_1(
             if !(((op_code as i32) & (64)) != 0) {
                 if ((op_code as i32) == (128)) {
                     return (((((dest_ptr as usize - (dest as *mut u8) as usize)
-                        / ::std::mem::size_of::<u8>()) as i64) as u64)
+                        / ::std::mem::size_of::<u8>()) as i64) as u32)
                         as i32);
                 } else {
                     count = (((op_code as i32) & (63)) as u32);
@@ -340,7 +348,7 @@ unsafe impl Straw for LCWStraw {
                     LCW_Uncomp_1(
                         (ptr).cast_const(),
                         (self.Buffer as *mut ::libc::c_void),
-                        0_u64,
+                        0_u32,
                     )
                 });
                 self.Counter = (self.BlockHeader.UncompCount as i32);
@@ -463,7 +471,7 @@ unsafe impl Straw for LCWStraw {
                     LCW_Uncomp_1(
                         (ptr).cast_const(),
                         (self.Buffer as *mut ::libc::c_void),
-                        0_u64,
+                        0_u32,
                     )
                 });
                 self.Counter = (self.BlockHeader.UncompCount as i32);

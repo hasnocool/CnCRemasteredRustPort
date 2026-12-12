@@ -15,7 +15,7 @@ impl Default for VectorClass_CellClass_ {
         unsafe {
             {
                 let mut __v: VectorClass_CellClass_ = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -83,7 +83,7 @@ impl Default for GraphicBufferClass {
         unsafe {
             {
                 let mut __v: GraphicBufferClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -280,7 +280,7 @@ impl Default for GadgetClass {
         unsafe {
             {
                 let mut __v: GadgetClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -342,7 +342,7 @@ impl Default for GScreenClass {
         unsafe {
             {
                 let mut __v: GScreenClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -360,7 +360,7 @@ unsafe impl<T> Sync for Buttons_16_SyncCell<T> {}
 unsafe impl<T> Send for Buttons_16_SyncCell<T> {}
 
 unsafe fn __static_init_Buttons_16() -> Buttons_16_SyncCell<*mut GadgetClass> {
-    Buttons_16_SyncCell(unsafe {  std::ptr::null_mut() 
+    Buttons_16_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -393,7 +393,7 @@ unsafe impl<T> Sync for ShadowPage_17_SyncCell<T> {}
 unsafe impl<T> Send for ShadowPage_17_SyncCell<T> {}
 
 unsafe fn __static_init_ShadowPage_17() -> ShadowPage_17_SyncCell<*mut GraphicBufferClass> {
-    ShadowPage_17_SyncCell(unsafe {  std::ptr::null_mut() 
+    ShadowPage_17_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -636,7 +636,7 @@ unsafe impl<T> Sync for RECORD_24_SyncCell<T> {}
 unsafe impl<T> Send for RECORD_24_SyncCell<T> {}
 
 unsafe fn __static_init_RECORD_24() -> RECORD_24_SyncCell<CNC_GScreen_Record> {
-    RECORD_24_SyncCell(unsafe {  <CNC_GScreen_Record>::default() 
+    RECORD_24_SyncCell(unsafe {  <CNC_GScreen_Record>::default()
     })
 }
 
@@ -669,7 +669,7 @@ unsafe impl<T> Sync for KEY_QUEUE_25_SyncCell<T> {}
 unsafe impl<T> Send for KEY_QUEUE_25_SyncCell<T> {}
 
 unsafe fn __static_init_KEY_QUEUE_25() -> KEY_QUEUE_25_SyncCell<[i32; 16]> {
-    KEY_QUEUE_25_SyncCell(unsafe {  [0_i32; 16] 
+    KEY_QUEUE_25_SyncCell(unsafe {  [0_i32; 16]
     })
 }
 
@@ -702,7 +702,7 @@ unsafe impl<T> Sync for KEY_HEAD_26_SyncCell<T> {}
 unsafe impl<T> Send for KEY_HEAD_26_SyncCell<T> {}
 
 unsafe fn __static_init_KEY_HEAD_26() -> KEY_HEAD_26_SyncCell<i32> {
-    KEY_HEAD_26_SyncCell(unsafe {  0_i32 
+    KEY_HEAD_26_SyncCell(unsafe {  0_i32
     })
 }
 
@@ -735,7 +735,7 @@ unsafe impl<T> Sync for KEY_TAIL_27_SyncCell<T> {}
 unsafe impl<T> Send for KEY_TAIL_27_SyncCell<T> {}
 
 unsafe fn __static_init_KEY_TAIL_27() -> KEY_TAIL_27_SyncCell<i32> {
-    KEY_TAIL_27_SyncCell(unsafe {  0_i32 
+    KEY_TAIL_27_SyncCell(unsafe {  0_i32
     })
 }
 
@@ -768,7 +768,7 @@ unsafe impl<T> Sync for INPUT_QUEUE_28_SyncCell<T> {}
 unsafe impl<T> Send for INPUT_QUEUE_28_SyncCell<T> {}
 
 unsafe fn __static_init_INPUT_QUEUE_28() -> INPUT_QUEUE_28_SyncCell<[i32; 16]> {
-    INPUT_QUEUE_28_SyncCell(unsafe {  [0_i32; 16] 
+    INPUT_QUEUE_28_SyncCell(unsafe {  [0_i32; 16]
     })
 }
 
@@ -801,7 +801,7 @@ unsafe impl<T> Sync for INPUT_HEAD_29_SyncCell<T> {}
 unsafe impl<T> Send for INPUT_HEAD_29_SyncCell<T> {}
 
 unsafe fn __static_init_INPUT_HEAD_29() -> INPUT_HEAD_29_SyncCell<i32> {
-    INPUT_HEAD_29_SyncCell(unsafe {  0_i32 
+    INPUT_HEAD_29_SyncCell(unsafe {  0_i32
     })
 }
 
@@ -834,7 +834,7 @@ unsafe impl<T> Sync for INPUT_TAIL_30_SyncCell<T> {}
 unsafe impl<T> Send for INPUT_TAIL_30_SyncCell<T> {}
 
 unsafe fn __static_init_INPUT_TAIL_30() -> INPUT_TAIL_30_SyncCell<i32> {
-    INPUT_TAIL_30_SyncCell(unsafe {  0_i32 
+    INPUT_TAIL_30_SyncCell(unsafe {  0_i32
     })
 }
 
@@ -867,7 +867,7 @@ unsafe impl<T> Sync for SeenBuff_1_SyncCell<T> {}
 unsafe impl<T> Send for SeenBuff_1_SyncCell<T> {}
 
 unsafe fn __static_init_SeenBuff_1() -> SeenBuff_1_SyncCell<GraphicViewPortClass> {
-    SeenBuff_1_SyncCell(unsafe {  <GraphicViewPortClass>::default() 
+    SeenBuff_1_SyncCell(unsafe {  <GraphicViewPortClass>::default()
     })
 }
 
@@ -900,13 +900,13 @@ unsafe impl<T> Sync for HidPage_2_SyncCell<T> {}
 unsafe impl<T> Send for HidPage_2_SyncCell<T> {}
 
 unsafe fn __static_init_HidPage_2() -> HidPage_2_SyncCell<GraphicBufferClass> {
-    HidPage_2_SyncCell(unsafe { 
+    HidPage_2_SyncCell(unsafe {
         {
             let mut __v: GraphicBufferClass = std::mem::zeroed();
-            
+
             __v
         }
-    
+
     })
 }
 
@@ -939,13 +939,13 @@ unsafe impl<T> Sync for HiddenPage_3_SyncCell<T> {}
 unsafe impl<T> Send for HiddenPage_3_SyncCell<T> {}
 
 unsafe fn __static_init_HiddenPage_3() -> HiddenPage_3_SyncCell<GraphicBufferClass> {
-    HiddenPage_3_SyncCell(unsafe { 
+    HiddenPage_3_SyncCell(unsafe {
         {
             let mut __v: GraphicBufferClass = std::mem::zeroed();
-            
+
             __v
         }
-    
+
     })
 }
 
@@ -978,7 +978,7 @@ unsafe impl<T> Sync for WWMouse_4_SyncCell<T> {}
 unsafe impl<T> Send for WWMouse_4_SyncCell<T> {}
 
 unsafe fn __static_init_WWMouse_4() -> WWMouse_4_SyncCell<*mut MouseClass> {
-    WWMouse_4_SyncCell(unsafe {  std::ptr::null_mut() 
+    WWMouse_4_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -1011,7 +1011,7 @@ unsafe impl<T> Sync for Map_5_SyncCell<T> {}
 unsafe impl<T> Send for Map_5_SyncCell<T> {}
 
 unsafe fn __static_init_Map_5() -> Map_5_SyncCell<MapClass> {
-    Map_5_SyncCell(unsafe {  <MapClass>::default() 
+    Map_5_SyncCell(unsafe {  <MapClass>::default()
     })
 }
 
@@ -1044,7 +1044,7 @@ unsafe impl<T> Sync for Messages_6_SyncCell<T> {}
 unsafe impl<T> Send for Messages_6_SyncCell<T> {}
 
 unsafe fn __static_init_Messages_6() -> Messages_6_SyncCell<MessageListClass> {
-    Messages_6_SyncCell(unsafe {  <MessageListClass>::default() 
+    Messages_6_SyncCell(unsafe {  <MessageListClass>::default()
     })
 }
 
@@ -1077,7 +1077,7 @@ unsafe impl<T> Sync for MOUSE_31_SyncCell<T> {}
 unsafe impl<T> Send for MOUSE_31_SyncCell<T> {}
 
 unsafe fn __static_init_MOUSE_31() -> MOUSE_31_SyncCell<MouseClass> {
-    MOUSE_31_SyncCell(unsafe {  <MouseClass>::default() 
+    MOUSE_31_SyncCell(unsafe {  <MouseClass>::default()
     })
 }
 
@@ -1110,7 +1110,7 @@ unsafe impl<T> Sync for LOGIC_PAGE_32_SyncCell<T> {}
 unsafe impl<T> Send for LOGIC_PAGE_32_SyncCell<T> {}
 
 unsafe fn __static_init_LOGIC_PAGE_32() -> LOGIC_PAGE_32_SyncCell<*mut GraphicViewPortClass> {
-    LOGIC_PAGE_32_SyncCell(unsafe {  std::ptr::null_mut() 
+    LOGIC_PAGE_32_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 

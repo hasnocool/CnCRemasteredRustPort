@@ -329,7 +329,7 @@ def main() -> int:
         "pub unsafe fn overlay_types_mut() -> &'static mut [OverlayTypeClass; 30] { " + types_get + "() }\n"
         "pub unsafe fn overlay_game_active_mut() -> &'static mut bool { " + gameactive_get + "() }\n"
         "pub unsafe fn overlay_scenario_init_mut() -> &'static mut i32 { " + scenario_get + "() }\n"
-        "pub unsafe fn overlay_shape_buffer_size_mut() -> &'static mut i64 { " + shapebuffer_get + "() }\n"
+        "pub unsafe fn overlay_shape_buffer_size_mut() -> &'static mut i32 { " + shapebuffer_get + "() }\n"
         "pub unsafe fn overlay_game_to_play_mut() -> &'static mut GameType { " + gameplay_get + "() }\n"
         "pub unsafe fn overlay_crate_count_mut() -> &'static mut i32 { " + cratecount_get + "() }\n"
         "pub unsafe fn overlay_special_mut() -> &'static mut SpecialClass { " + special_get + "() }\n"

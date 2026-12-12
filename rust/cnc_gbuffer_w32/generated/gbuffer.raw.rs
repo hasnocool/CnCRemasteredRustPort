@@ -6,6 +6,22 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 #[repr(C)]
 #[derive(
     Copy,
@@ -43,12 +59,12 @@ pub struct DDSURFACEDESC {
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
 pub struct DirectDrawSurfaceStub {
-    pub StubId: i64,
+    pub StubId: i32,
 }
 impl DefaultConstructibleUnsafe for DirectDrawSurfaceStub {
     unsafe fn default_constructor(this: *mut Self) {
-        (&raw mut (*this).StubId).write(0_i64);
-        (*this).StubId = 7_i64;
+        (&raw mut (*this).StubId).write(0_i32);
+        (*this).StubId = 7;
     }
 }
 impl Default for DirectDrawSurfaceStub {
@@ -123,16 +139,16 @@ pub const GBC_Enum_GBC_VISIBLE: GBC_Enum = 2;
     MoveAssignableUnsafe,
     SwappableUnsafe,
 )]
-#[cpp_from(i64, construct_1, value)]
+#[cpp_from(i32, construct_1, value)]
 pub struct BufferClass {
     pub Buffer: *mut ::libc::c_void,
-    pub Size: i64,
+    pub Size: i32,
     pub Allocated: i32,
 }
 impl BufferClass {
-    pub unsafe fn construct_2(this: *mut Self, mut buffer: *mut ::libc::c_void, mut size: i64) {
+    pub unsafe fn construct_2(this: *mut Self, mut buffer: *mut ::libc::c_void, mut size: i32) {
         (&raw mut (*this).Buffer).write(std::ptr::null_mut());
-        (&raw mut (*this).Size).write(0_i64);
+        (&raw mut (*this).Size).write(0_i32);
         (&raw mut (*this).Allocated).write(0_i32);
         (*this).Size = size;
         if !(buffer).is_null() {
@@ -147,9 +163,9 @@ impl BufferClass {
             (*this).Allocated = 1;
         }
     }
-    pub unsafe fn construct_1(this: *mut Self, mut size: i64) {
+    pub unsafe fn construct_1(this: *mut Self, mut size: i32) {
         (&raw mut (*this).Buffer).write(std::ptr::null_mut());
-        (&raw mut (*this).Size).write(0_i64);
+        (&raw mut (*this).Size).write(0_i32);
         (&raw mut (*this).Allocated).write(0_i32);
         (*this).Size = size;
         (*this).Buffer = (Box::leak(
@@ -162,17 +178,17 @@ impl BufferClass {
     pub unsafe fn Get_Buffer(this: *mut Self) -> *mut ::libc::c_void {
         return ((*this).Buffer);
     }
-    pub unsafe fn Get_Size(this: *mut Self) -> i64 {
+    pub unsafe fn Get_Size(this: *mut Self) -> i32 {
         return ((*this).Size);
     }
 }
 impl DefaultConstructibleUnsafe for BufferClass {
     unsafe fn default_constructor(this: *mut Self) {
         (&raw mut (*this).Buffer).write(std::ptr::null_mut());
-        (&raw mut (*this).Size).write(0_i64);
+        (&raw mut (*this).Size).write(0_i32);
         (&raw mut (*this).Allocated).write(0_i32);
         (*this).Buffer = std::ptr::null_mut();
-        (*this).Size = 0_i64;
+        (*this).Size = 0;
         (*this).Allocated = 0;
     }
 }
@@ -188,19 +204,19 @@ impl DefaultConstructibleUnsafe for BufferClass {
 )]
 #[memberwise(copy_assign)]
 pub struct GraphicViewPortClass {
-    pub Offset: i64,
+    pub Offset: i32,
     pub Width: i32,
     pub Height: i32,
     pub XAdd: i32,
     pub XPos: i32,
     pub YPos: i32,
-    pub Pitch: i64,
+    pub Pitch: i32,
     pub GraphicBuff: *mut GraphicBufferClass,
     pub IsDirectDraw: i32,
     pub LockCount: i32,
 }
 impl GraphicViewPortClass {
-    pub unsafe fn Get_Offset(this: *mut Self) -> i64 {
+    pub unsafe fn Get_Offset(this: *mut Self) -> i32 {
         return ((*this).Offset);
     }
     pub unsafe fn Get_Height(this: *mut Self) -> i32 {
@@ -218,7 +234,7 @@ impl GraphicViewPortClass {
     pub unsafe fn Get_YPos(this: *mut Self) -> i32 {
         return ((*this).YPos);
     }
-    pub unsafe fn Get_Pitch(this: *mut Self) -> i64 {
+    pub unsafe fn Get_Pitch(this: *mut Self) -> i32 {
         return ((*this).Pitch);
     }
     pub unsafe fn Get_IsDirectDraw(this: *mut Self) -> i32 {
@@ -271,7 +287,7 @@ impl GraphicViewPortClass {
         if (((this) != ((*this).GraphicBuff)) && ((*this).IsDirectDraw != 0))
             && (!((*(*this).GraphicBuff).LockCount != 0))
         {
-            (*this).Offset = 0_i64;
+            (*this).Offset = 0;
         }
         return (1);
     }
@@ -286,27 +302,27 @@ pub static mut StubSurface_6: std::cell::LazyCell<DirectDrawSurfaceStub> =
     });
 pub static mut StubDD_7: std::cell::LazyCell<DirectDrawStub> =
     std::cell::LazyCell::new(|| unsafe { <DirectDrawStub>::default() });
-pub static mut StubLockResult_8: std::cell::LazyCell<i64> =
-    std::cell::LazyCell::new(|| unsafe { 0_i64 });
-pub static mut StubUnlockResult_9: std::cell::LazyCell<i64> =
-    std::cell::LazyCell::new(|| unsafe { 0_i64 });
-pub static mut StubBltResult_10: std::cell::LazyCell<i64> =
-    std::cell::LazyCell::new(|| unsafe { 0_i64 });
+pub static mut StubLockResult_8: std::cell::LazyCell<i32> =
+    std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut StubUnlockResult_9: std::cell::LazyCell<i32> =
+    std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut StubBltResult_10: std::cell::LazyCell<i32> =
+    std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut StubSurfacePtr_11: std::cell::LazyCell<*mut ::libc::c_void> =
     std::cell::LazyCell::new(|| unsafe { std::ptr::null_mut() });
-pub static mut StubPitchValue_12: std::cell::LazyCell<i64> =
-    std::cell::LazyCell::new(|| unsafe { 0_i64 });
+pub static mut StubPitchValue_12: std::cell::LazyCell<i32> =
+    std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut CreateCalls_13: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
-pub static mut CreateDescFlags_14: std::cell::LazyCell<u64> =
-    std::cell::LazyCell::new(|| unsafe { 0_u64 });
-pub static mut CreateDescCaps_15: std::cell::LazyCell<u64> =
-    std::cell::LazyCell::new(|| unsafe { 0_u64 });
-pub static mut CreateDescHeight_16: std::cell::LazyCell<u64> =
-    std::cell::LazyCell::new(|| unsafe { 0_u64 });
-pub static mut CreateDescWidth_17: std::cell::LazyCell<u64> =
-    std::cell::LazyCell::new(|| unsafe { 0_u64 });
-pub static mut CreateDescSize_18: std::cell::LazyCell<u64> =
-    std::cell::LazyCell::new(|| unsafe { 0_u64 });
+pub static mut CreateDescFlags_14: std::cell::LazyCell<u32> =
+    std::cell::LazyCell::new(|| unsafe { 0_u32 });
+pub static mut CreateDescCaps_15: std::cell::LazyCell<u32> =
+    std::cell::LazyCell::new(|| unsafe { 0_u32 });
+pub static mut CreateDescHeight_16: std::cell::LazyCell<u32> =
+    std::cell::LazyCell::new(|| unsafe { 0_u32 });
+pub static mut CreateDescWidth_17: std::cell::LazyCell<u32> =
+    std::cell::LazyCell::new(|| unsafe { 0_u32 });
+pub static mut CreateDescSize_18: std::cell::LazyCell<u32> =
+    std::cell::LazyCell::new(|| unsafe { 0_u32 });
 pub static mut AddCalls_19: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut RemoveCalls_20: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut RestoreCalls_21: std::cell::LazyCell<i32> =
@@ -316,24 +332,19 @@ pub static mut SurfaceLockCalls_22: std::cell::LazyCell<i32> =
 pub static mut SurfaceUnlockCalls_23: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut BltCalls_24: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
-pub static mut BltFlags_25: std::cell::LazyCell<u64> =
-    std::cell::LazyCell::new(|| unsafe { 0_u64 });
-pub static mut BltDestLeft_26: std::cell::LazyCell<i64> =
-    std::cell::LazyCell::new(|| unsafe { 0_i64 });
-pub static mut BltDestTop_27: std::cell::LazyCell<i64> =
-    std::cell::LazyCell::new(|| unsafe { 0_i64 });
-pub static mut BltDestRight_28: std::cell::LazyCell<i64> =
-    std::cell::LazyCell::new(|| unsafe { 0_i64 });
-pub static mut BltDestBottom_29: std::cell::LazyCell<i64> =
-    std::cell::LazyCell::new(|| unsafe { 0_i64 });
-pub static mut BltSrcLeft_30: std::cell::LazyCell<i64> =
-    std::cell::LazyCell::new(|| unsafe { 0_i64 });
-pub static mut BltSrcTop_31: std::cell::LazyCell<i64> =
-    std::cell::LazyCell::new(|| unsafe { 0_i64 });
-pub static mut BltSrcRight_32: std::cell::LazyCell<i64> =
-    std::cell::LazyCell::new(|| unsafe { 0_i64 });
-pub static mut BltSrcBottom_33: std::cell::LazyCell<i64> =
-    std::cell::LazyCell::new(|| unsafe { 0_i64 });
+pub static mut BltFlags_25: std::cell::LazyCell<u32> =
+    std::cell::LazyCell::new(|| unsafe { 0_u32 });
+pub static mut BltDestLeft_26: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut BltDestTop_27: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut BltDestRight_28: std::cell::LazyCell<i32> =
+    std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut BltDestBottom_29: std::cell::LazyCell<i32> =
+    std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut BltSrcLeft_30: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut BltSrcTop_31: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut BltSrcRight_32: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut BltSrcBottom_33: std::cell::LazyCell<i32> =
+    std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut ReleaseCalls_34: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut AttachSurfaceCalls_35: std::cell::LazyCell<i32> =
@@ -368,21 +379,22 @@ impl DirectDrawSurfaceStub {
         mut desc: *mut DDSURFACEDESC,
         mut flags: u64,
         mut reserved2: *mut ::libc::c_void,
-    ) -> i64 {
+    ) -> i32 {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut SurfaceLockCalls_22)).postfix_inc();
-        if ((*std::cell::LazyCell::force_mut(&mut *&raw mut StubLockResult_8)) == (0_i64))
+        if ((*std::cell::LazyCell::force_mut(&mut *&raw mut StubLockResult_8)) == (0))
             && (!(desc).is_null())
         {
             (*desc).lpSurface = (*std::cell::LazyCell::force_mut(&mut *&raw mut StubSurfacePtr_11));
-            (*desc).lPitch = (*std::cell::LazyCell::force_mut(&mut *&raw mut StubPitchValue_12));
+            (*desc).lPitch =
+                ((*std::cell::LazyCell::force_mut(&mut *&raw mut StubPitchValue_12)) as i64);
         }
-        return ((*std::cell::LazyCell::force_mut(&mut *&raw mut StubLockResult_8)) as i64);
+        return ((*std::cell::LazyCell::force_mut(&mut *&raw mut StubLockResult_8)) as i32);
     }
 }
 impl DirectDrawSurfaceStub {
-    pub unsafe fn Unlock(this: *mut Self, mut reserved: *mut ::libc::c_void) -> i64 {
+    pub unsafe fn Unlock(this: *mut Self, mut reserved: *mut ::libc::c_void) -> i32 {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut SurfaceUnlockCalls_23)).postfix_inc();
-        return ((*std::cell::LazyCell::force_mut(&mut *&raw mut StubUnlockResult_9)) as i64);
+        return ((*std::cell::LazyCell::force_mut(&mut *&raw mut StubUnlockResult_9)) as i32);
     }
 }
 impl DirectDrawSurfaceStub {
@@ -393,32 +405,39 @@ impl DirectDrawSurfaceStub {
         mut src_rect: *mut tagRECT,
         mut flags: u64,
         mut reserved: *mut ::libc::c_void,
-    ) -> i64 {
+    ) -> i32 {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut BltCalls_24)).postfix_inc();
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut BltFlags_25)) = flags;
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut BltFlags_25)) = (flags as u32);
         if !(dest_rect).is_null() {
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut BltDestLeft_26)) = (*dest_rect).left;
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut BltDestTop_27)) = (*dest_rect).top;
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut BltDestRight_28)) = (*dest_rect).right;
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut BltDestLeft_26)) =
+                ((*dest_rect).left as i32);
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut BltDestTop_27)) =
+                ((*dest_rect).top as i32);
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut BltDestRight_28)) =
+                ((*dest_rect).right as i32);
             (*std::cell::LazyCell::force_mut(&mut *&raw mut BltDestBottom_29)) =
-                (*dest_rect).bottom;
+                ((*dest_rect).bottom as i32);
         }
         if !(src_rect).is_null() {
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut BltSrcLeft_30)) = (*src_rect).left;
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut BltSrcTop_31)) = (*src_rect).top;
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut BltSrcRight_32)) = (*src_rect).right;
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut BltSrcBottom_33)) = (*src_rect).bottom;
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut BltSrcLeft_30)) =
+                ((*src_rect).left as i32);
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut BltSrcTop_31)) =
+                ((*src_rect).top as i32);
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut BltSrcRight_32)) =
+                ((*src_rect).right as i32);
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut BltSrcBottom_33)) =
+                ((*src_rect).bottom as i32);
         }
-        return ((*std::cell::LazyCell::force_mut(&mut *&raw mut StubBltResult_10)) as i64);
+        return ((*std::cell::LazyCell::force_mut(&mut *&raw mut StubBltResult_10)) as i32);
     }
 }
 impl DirectDrawSurfaceStub {
     pub unsafe fn AddAttachedSurface(
         this: *mut Self,
         mut surface: *mut DirectDrawSurfaceStub,
-    ) -> i64 {
+    ) -> i32 {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut AttachSurfaceCalls_35)).postfix_inc();
-        return ((0) as i64);
+        return (0);
     }
 }
 impl DirectDrawSurfaceStub {
@@ -432,22 +451,25 @@ impl DirectDrawStub {
         mut desc: *mut DDSURFACEDESC,
         mut surface: *mut *mut DirectDrawSurfaceStub,
         mut outer: *mut ::libc::c_void,
-    ) -> i64 {
+    ) -> i32 {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut CreateCalls_13)).postfix_inc();
         if !(desc).is_null() {
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut CreateDescSize_18)) = (*desc).dwSize;
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut CreateDescFlags_14)) = (*desc).dwFlags;
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut CreateDescSize_18)) =
+                ((*desc).dwSize as u32);
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut CreateDescFlags_14)) =
+                ((*desc).dwFlags as u32);
             (*std::cell::LazyCell::force_mut(&mut *&raw mut CreateDescCaps_15)) =
-                (*desc).ddsCaps.dwCaps;
+                ((*desc).ddsCaps.dwCaps as u32);
             (*std::cell::LazyCell::force_mut(&mut *&raw mut CreateDescHeight_16)) =
-                (*desc).dwHeight;
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut CreateDescWidth_17)) = (*desc).dwWidth;
+                ((*desc).dwHeight as u32);
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut CreateDescWidth_17)) =
+                ((*desc).dwWidth as u32);
         }
         if !(surface).is_null() {
             (*surface) = (&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut StubSurface_6))
                 as *mut DirectDrawSurfaceStub);
         }
-        return ((0) as i64);
+        return (0);
     }
 }
 impl SurfaceMonitorClass {
@@ -540,28 +562,28 @@ pub unsafe fn Unblock_Mouse_39(mut buffer: *mut GraphicBufferClass) {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut UnblockCalls_37)).postfix_inc();
 }
 pub unsafe fn CNC_GBUFFER_W32_Reset_40() {
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut StubLockResult_8)) = 0_i64;
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut StubUnlockResult_9)) = 0_i64;
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut StubBltResult_10)) = 0_i64;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut StubLockResult_8)) = 0;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut StubUnlockResult_9)) = 0;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut StubBltResult_10)) = 0;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut StubSurfacePtr_11)) = std::ptr::null_mut();
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut StubPitchValue_12)) = 0_i64;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut StubPitchValue_12)) = 0;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut CreateCalls_13)) = 0;
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut CreateDescFlags_14)) = 0_u64;
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut CreateDescCaps_15)) = 0_u64;
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut CreateDescHeight_16)) = 0_u64;
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut CreateDescWidth_17)) = 0_u64;
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut CreateDescSize_18)) = 0_u64;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut CreateDescFlags_14)) = 0_u32;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut CreateDescCaps_15)) = 0_u32;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut CreateDescHeight_16)) = 0_u32;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut CreateDescWidth_17)) = 0_u32;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut CreateDescSize_18)) = 0_u32;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut AddCalls_19)) = 0;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut RemoveCalls_20)) = 0;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut RestoreCalls_21)) = 0;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut SurfaceLockCalls_22)) = 0;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut SurfaceUnlockCalls_23)) = 0;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut BltCalls_24)) = 0;
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut BltFlags_25)) = 0_u64;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut BltFlags_25)) = 0_u32;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut BltDestLeft_26)) = {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut BltDestTop_27)) = {
             (*std::cell::LazyCell::force_mut(&mut *&raw mut BltDestRight_28)) = {
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut BltDestBottom_29)) = 0_i64;
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut BltDestBottom_29)) = 0;
                 (*std::cell::LazyCell::force_mut(&mut *&raw mut BltDestBottom_29))
             };
             (*std::cell::LazyCell::force_mut(&mut *&raw mut BltDestRight_28))
@@ -571,7 +593,7 @@ pub unsafe fn CNC_GBUFFER_W32_Reset_40() {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut BltSrcLeft_30)) = {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut BltSrcTop_31)) = {
             (*std::cell::LazyCell::force_mut(&mut *&raw mut BltSrcRight_32)) = {
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut BltSrcBottom_33)) = 0_i64;
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut BltSrcBottom_33)) = 0;
                 (*std::cell::LazyCell::force_mut(&mut *&raw mut BltSrcBottom_33))
             };
             (*std::cell::LazyCell::force_mut(&mut *&raw mut BltSrcRight_32))
@@ -603,19 +625,19 @@ pub unsafe fn CNC_GBUFFER_W32_Reset_40() {
 pub unsafe fn CNC_GBUFFER_W32_SetGameInFocus_41(mut value: i32) {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut GameInFocus_4)) = ((value) != (0));
 }
-pub unsafe fn CNC_GBUFFER_W32_SetLockResult_42(mut value: i64) {
+pub unsafe fn CNC_GBUFFER_W32_SetLockResult_42(mut value: i32) {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut StubLockResult_8)) = value;
 }
-pub unsafe fn CNC_GBUFFER_W32_SetUnlockResult_43(mut value: i64) {
+pub unsafe fn CNC_GBUFFER_W32_SetUnlockResult_43(mut value: i32) {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut StubUnlockResult_9)) = value;
 }
-pub unsafe fn CNC_GBUFFER_W32_SetBltResult_44(mut value: i64) {
+pub unsafe fn CNC_GBUFFER_W32_SetBltResult_44(mut value: i32) {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut StubBltResult_10)) = value;
 }
 pub unsafe fn CNC_GBUFFER_W32_SetSurfacePtr_45(mut ptr: *mut ::libc::c_void) {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut StubSurfacePtr_11)) = ptr;
 }
-pub unsafe fn CNC_GBUFFER_W32_SetPitch_46(mut value: i64) {
+pub unsafe fn CNC_GBUFFER_W32_SetPitch_46(mut value: i32) {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut StubPitchValue_12)) = value;
 }
 pub unsafe fn CNC_GBUFFER_W32_CreateCalls_47() -> i32 {
@@ -639,31 +661,31 @@ pub unsafe fn CNC_GBUFFER_W32_SurfaceUnlockCalls_52() -> i32 {
 pub unsafe fn CNC_GBUFFER_W32_BltCalls_53() -> i32 {
     return (*std::cell::LazyCell::force_mut(&mut *&raw mut BltCalls_24));
 }
-pub unsafe fn CNC_GBUFFER_W32_BltFlags_54() -> u64 {
+pub unsafe fn CNC_GBUFFER_W32_BltFlags_54() -> u32 {
     return (*std::cell::LazyCell::force_mut(&mut *&raw mut BltFlags_25));
 }
-pub unsafe fn CNC_GBUFFER_W32_BltDestLeft_55() -> i64 {
+pub unsafe fn CNC_GBUFFER_W32_BltDestLeft_55() -> i32 {
     return (*std::cell::LazyCell::force_mut(&mut *&raw mut BltDestLeft_26));
 }
-pub unsafe fn CNC_GBUFFER_W32_BltDestTop_56() -> i64 {
+pub unsafe fn CNC_GBUFFER_W32_BltDestTop_56() -> i32 {
     return (*std::cell::LazyCell::force_mut(&mut *&raw mut BltDestTop_27));
 }
-pub unsafe fn CNC_GBUFFER_W32_BltDestRight_57() -> i64 {
+pub unsafe fn CNC_GBUFFER_W32_BltDestRight_57() -> i32 {
     return (*std::cell::LazyCell::force_mut(&mut *&raw mut BltDestRight_28));
 }
-pub unsafe fn CNC_GBUFFER_W32_BltDestBottom_58() -> i64 {
+pub unsafe fn CNC_GBUFFER_W32_BltDestBottom_58() -> i32 {
     return (*std::cell::LazyCell::force_mut(&mut *&raw mut BltDestBottom_29));
 }
-pub unsafe fn CNC_GBUFFER_W32_BltSrcLeft_59() -> i64 {
+pub unsafe fn CNC_GBUFFER_W32_BltSrcLeft_59() -> i32 {
     return (*std::cell::LazyCell::force_mut(&mut *&raw mut BltSrcLeft_30));
 }
-pub unsafe fn CNC_GBUFFER_W32_BltSrcTop_60() -> i64 {
+pub unsafe fn CNC_GBUFFER_W32_BltSrcTop_60() -> i32 {
     return (*std::cell::LazyCell::force_mut(&mut *&raw mut BltSrcTop_31));
 }
-pub unsafe fn CNC_GBUFFER_W32_BltSrcRight_61() -> i64 {
+pub unsafe fn CNC_GBUFFER_W32_BltSrcRight_61() -> i32 {
     return (*std::cell::LazyCell::force_mut(&mut *&raw mut BltSrcRight_32));
 }
-pub unsafe fn CNC_GBUFFER_W32_BltSrcBottom_62() -> i64 {
+pub unsafe fn CNC_GBUFFER_W32_BltSrcBottom_62() -> i32 {
     return (*std::cell::LazyCell::force_mut(&mut *&raw mut BltSrcBottom_33));
 }
 pub unsafe fn CNC_GBUFFER_W32_ReleaseCalls_63() -> i32 {
@@ -678,6 +700,22 @@ pub unsafe fn CNC_GBUFFER_W32_BlockCalls_65() -> i32 {
 pub unsafe fn CNC_GBUFFER_W32_UnblockCalls_66() -> i32 {
     return (*std::cell::LazyCell::force_mut(&mut *&raw mut UnblockCalls_37));
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 impl GraphicViewPortClass {
     pub unsafe fn construct_1(
         this: *mut Self,
@@ -687,13 +725,13 @@ impl GraphicViewPortClass {
         mut w: i32,
         mut h: i32,
     ) {
-        (&raw mut (*this).Offset).write(0_i64);
+        (&raw mut (*this).Offset).write(0_i32);
         (&raw mut (*this).Width).write(0_i32);
         (&raw mut (*this).Height).write(0_i32);
         (&raw mut (*this).XAdd).write(0_i32);
         (&raw mut (*this).XPos).write(0_i32);
         (&raw mut (*this).YPos).write(0_i32);
-        (&raw mut (*this).Pitch).write(0_i64);
+        (&raw mut (*this).Pitch).write(0_i32);
         (&raw mut (*this).GraphicBuff).write(std::ptr::null_mut());
         (&raw mut (*this).IsDirectDraw).write(0_i32);
         (&raw mut (*this).LockCount).write(0);
@@ -702,13 +740,13 @@ impl GraphicViewPortClass {
 }
 impl DefaultConstructibleUnsafe for GraphicViewPortClass {
     unsafe fn default_constructor(this: *mut Self) {
-        (&raw mut (*this).Offset).write(0_i64);
+        (&raw mut (*this).Offset).write(0_i32);
         (&raw mut (*this).Width).write(0_i32);
         (&raw mut (*this).Height).write(0_i32);
         (&raw mut (*this).XAdd).write(0_i32);
         (&raw mut (*this).XPos).write(0_i32);
         (&raw mut (*this).YPos).write(0_i32);
-        (&raw mut (*this).Pitch).write(0_i64);
+        (&raw mut (*this).Pitch).write(0_i32);
         (&raw mut (*this).GraphicBuff).write(std::ptr::null_mut());
         (&raw mut (*this).IsDirectDraw).write(0_i32);
         (&raw mut (*this).LockCount).write(0_i32);
@@ -721,7 +759,7 @@ impl GraphicBufferClass {
         (unsafe {
             let _w: i32 = w;
             let _h: i32 = h;
-            let _size: i64 = (((w) * (h)) as i64);
+            let _size: i32 = ((w) * (h));
             GraphicBufferClass::Init(this, _w, _h, std::ptr::null_mut(), _size, flags)
         });
     }
@@ -730,7 +768,7 @@ impl GraphicBufferClass {
         mut w: i32,
         mut h: i32,
         mut buffer: *mut ::libc::c_void,
-        mut size: i64,
+        mut size: i32,
     ) {
         (&raw mut (*this).VideoSurfacePtr).write(std::ptr::null_mut());
         (&raw mut (*this).VideoSurfaceDescription).write(<DDSURFACEDESC>::default());
@@ -747,7 +785,7 @@ impl GraphicBufferClass {
         (unsafe {
             let _w: i32 = w;
             let _h: i32 = h;
-            let _size: i64 = (((w) * (h)) as i64);
+            let _size: i32 = ((w) * (h));
             GraphicBufferClass::Init(this, _w, _h, buffer, _size, GBC_Enum_GBC_NONE)
         });
     }
@@ -778,13 +816,13 @@ pub static mut AllowHardwareBlitFills_68: std::cell::LazyCell<i32> =
 impl GraphicViewPortClass {}
 impl DestructibleUnsafe for GraphicViewPortClass {
     unsafe fn destroy(this: *mut Self) {
-        (*this).Offset = 0_i64;
+        (*this).Offset = 0;
         (*this).Width = 0;
         (*this).Height = 0;
         (*this).XAdd = 0;
         (*this).XPos = 0;
         (*this).YPos = 0;
-        (*this).Pitch = 0_i64;
+        (*this).Pitch = 0;
         (*this).IsDirectDraw = 0;
         (*this).LockCount = 0;
         (*this).GraphicBuff = std::ptr::null_mut();
@@ -821,10 +859,10 @@ impl GraphicViewPortClass {
             h = ((unsafe { GraphicViewPortClass::Get_Height(&raw mut (*gbuffer)) }) - (y));
         }
         (*this).Offset = (((unsafe { GraphicViewPortClass::Get_Offset(&raw mut (*gbuffer)) })
-            + ((((unsafe { GraphicViewPortClass::Get_Width(&raw mut (*gbuffer)) }) as i64)
+            + (((unsafe { GraphicViewPortClass::Get_Width(&raw mut (*gbuffer)) })
                 + (unsafe { GraphicViewPortClass::Get_Pitch(&raw mut (*gbuffer)) }))
-                * (y as i64)))
-            + (x as i64));
+                * (y)))
+            + (x));
         (*this).XPos = x;
         (*this).YPos = y;
         (*this).XAdd = ((unsafe { GraphicViewPortClass::Get_Width(&raw mut (*gbuffer)) }) - (w));
@@ -897,7 +935,7 @@ impl GraphicBufferClass {
         }
         (*this).Allocated = 0;
         (*this).IsDirectDraw = 1;
-        (*this).Offset = Default::default();
+        (*this).Offset = (Default::default() as i32);
         (*this).LockCount = 0;
     }
 }
@@ -917,7 +955,7 @@ impl GraphicBufferClass {
         mut w: i32,
         mut h: i32,
         mut buffer: *mut ::libc::c_void,
-        mut size: i64,
+        mut size: i32,
         mut flags: GBC_Enum,
     ) {
         (*this).Size = size;
@@ -933,7 +971,7 @@ impl GraphicBufferClass {
                 (*this).Allocated = 0;
             } else {
                 if !((*this).Size != 0) {
-                    (*this).Size = (((w) * (h)) as i64);
+                    (*this).Size = ((w) * (h));
                 }
                 (*this).Buffer = (Box::leak(
                     (0..((*this).Size as usize))
@@ -942,10 +980,10 @@ impl GraphicBufferClass {
                 ) as *mut ::libc::c_void);
                 (*this).Allocated = 1;
             }
-            (*this).Offset = ((*this).Buffer as i64).clone();
+            (*this).Offset = ((*this).Buffer as i32).clone();
             (*this).IsDirectDraw = 0;
         }
-        (*this).Pitch = 0_i64;
+        (*this).Pitch = 0;
         (*this).XAdd = 0;
         (*this).XPos = 0;
         (*this).YPos = 0;
@@ -962,8 +1000,8 @@ impl GraphicBufferClass {
                             &raw mut (*(*this).VideoSurfacePtr),
                             std::ptr::null_mut(),
                         )
-                    }) == (((((1_u64) << (31)) | ((2166_u64) << (16))) | ((450) as u64))
-                        as i64))
+                    }) == (((((1_u32) << (31)) | ((2166_u32) << (16))) | ((450) as u32))
+                        as i32))
                     {
                         if !(*std::cell::LazyCell::force_mut(
                             &mut *&raw mut Gbuffer_Focus_Loss_Function_3,
@@ -1020,7 +1058,7 @@ pub unsafe fn Set_Logic_Page_70(ptr: *mut GraphicViewPortClass) -> *mut GraphicV
 }
 impl GraphicBufferClass {
     pub unsafe fn Lock(this: *mut Self) -> i32 {
-        let mut result: i64 = 0_i64;
+        let mut result: i32 = 0_i32;
         let mut restore_attempts: i32 = 0;
         if !((*this).IsDirectDraw != 0) {
             return (1);
@@ -1052,11 +1090,11 @@ impl GraphicBufferClass {
                 });
                 'switch: {
                     match { result } {
-                        __v if __v == 0_i64 => {
+                        __v if __v == 0 => {
                             (*this).Offset =
-                                (((*this).VideoSurfaceDescription.lpSurface as u64) as i64);
-                            (*this).Pitch = (*this).VideoSurfaceDescription.lPitch;
-                            (*this).Pitch -= ((*this).Width as i64);
+                                (((*this).VideoSurfaceDescription.lpSurface as u32) as i32);
+                            (*this).Pitch = ((*this).VideoSurfaceDescription.lPitch as i32);
+                            (*this).Pitch -= (*this).Width;
                             (*this).LockCount.postfix_inc();
                             (*std::cell::LazyCell::force_mut(&mut *&raw mut TotalLocks_67))
                                 .postfix_inc();
@@ -1064,8 +1102,8 @@ impl GraphicBufferClass {
                             return (1);
                         }
                         __v if __v
-                            == (((((1_u64) << (31)) | ((2166_u64) << (16))) | ((450) as u64))
-                                as i64) =>
+                            == (((((1_u32) << (31)) | ((2166_u32) << (16))) | ((450) as u32))
+                                as i32) =>
                         {
                             if !(*std::cell::LazyCell::force_mut(
                                 &mut *&raw mut Gbuffer_Focus_Loss_Function_3,
@@ -1113,12 +1151,12 @@ impl GraphicBufferClass {
                     &raw mut (*(*this).VideoSurfacePtr),
                     std::ptr::null_mut(),
                 )
-            }) != (0_i64))
+            }) != (0))
             {
                 (unsafe { Unblock_Mouse_39(this) });
                 return (0);
             } else {
-                (*this).Offset = Default::default();
+                (*this).Offset = (Default::default() as i32);
                 (*this).LockCount.postfix_dec();
                 (unsafe { Unblock_Mouse_39(this) });
                 return (1);
@@ -1139,7 +1177,7 @@ impl GraphicViewPortClass {
         mut width: i32,
         mut height: i32,
         mut mask: i32,
-    ) -> i64 {
+    ) -> i32 {
         let mut source_rectangle: tagRECT = unsafe { std::mem::zeroed::<tagRECT>() };
         let mut dest_rectangle: tagRECT = unsafe { std::mem::zeroed::<tagRECT>() };
         let mut key_source: i32 = 0;

@@ -28,6 +28,7 @@ What the pre-pass does, idempotently:
 
 Usage: prepare_power.py [DIR]
 """
+import json
 import re
 import subprocess
 import sys
@@ -228,6 +229,23 @@ def main() -> int:
     compile_one(root, "power.cpp")
     compile_one(root, "powerstub.cpp")
     assert_bodies(root)
+    # Bitfield manifest for normalize_cpp2rust --bitfields: scan the headers
+    # this extraction compiles against. PowerClass's two 1-bit fields (in
+    # separate runs) are lowered from this manifest by the normalize pass.
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import scan_bitfields
+    manifest = []
+    for name in ("power.h", "powerstub.h"):
+        header = root / name
+        if header.exists():
+            manifest += scan_bitfields.scan(header)
+    ok = [e for e in manifest
+          if e["struct_name"] == "PowerClass" and e["status"] == "ok"]
+    if len(ok) != 1:
+        raise SystemExit(
+            "prepare_power: expected one ok PowerClass bitfield entry, "
+            "got %d" % len(ok))
+    (root / "bitfields.json").write_text(json.dumps(manifest, indent=2) + "\n")
 
     print("prepare_power: umbrella routed at powerstub.h; 0 errors, 2 TUs, "
           "%d bodies verified%s"

@@ -36,7 +36,7 @@ MEMBERS = (
     "bool HouseClass::Can_Build(TechnoTypeClass const * type, HousesType house) const",
     "void HouseClass::Init(void)",
     "void HouseClass::AI(void)",
-    "long HouseClass::Available_Money(void) const",
+    "cnc_long HouseClass::Available_Money(void) const",
     "void HouseClass::Spend_Money(unsigned money)",
     "int HouseClass::Adjust_Capacity(int adjust, bool inanger)",
     "bool HouseClass::Is_Ally(HousesType house) const",
@@ -240,7 +240,7 @@ def assert_closure(root: Path) -> None:
     for body in ("return(Class->House);",
                  "BuildChoice.Set_Heap(STRUCT_COUNT);",
                  "Sidebar_Glyphx_Add(RTTI_SPECIAL, SPC_ION_CANNON, this);",
-                 "long HouseClass::Available_Money(void) const",
+                 "cnc_long HouseClass::Available_Money(void) const",
                  "void HouseClass::Spend_Money(unsigned money)",
                  "int HouseClass::Adjust_Capacity(int adjust, bool inanger)",
                  "bool HouseClass::Is_Ally(HousesType house) const",
@@ -263,6 +263,10 @@ def main() -> int:
         print("prepare_house_td: %s is not a directory" % root, file=sys.stderr)
         return 1
     route(root)
+    from cnc_long import pin_long_file
+    for f in sorted(root.rglob("*")):
+        if f.suffix in (".cpp", ".h", ".hpp") and f.is_file():
+            pin_long_file(f)
     assert_closure(root)
     compile_one(root, "house.cpp")
     compile_one(root, "housestub.cpp")

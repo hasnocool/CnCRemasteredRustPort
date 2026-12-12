@@ -27,6 +27,7 @@ Idempotent: every rewrite is guarded and the *post* state is asserted.
 
 Usage: prepare_toggle_td.py [DIR]
 """
+import json
 import re
 import subprocess
 import sys
@@ -213,6 +214,23 @@ def main() -> int:
     compile_one(root, "toggle.cpp")
     compile_one(root, "togglestub.cpp")
     assert_closure(root)
+    # Bitfield manifest for normalize_cpp2rust --bitfields: scan the headers
+    # this extraction compiles against. ToggleClass's three 1-bit fields are
+    # lowered from this manifest by the normalize pass.
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import scan_bitfields
+    manifest = []
+    for name in ("toggle.h", "togglestub.h"):
+        header = root / name
+        if header.exists():
+            manifest += scan_bitfields.scan(header)
+    ok = [e for e in manifest
+          if e["struct_name"] == "ToggleClass" and e["status"] == "ok"]
+    if len(ok) != 1:
+        raise SystemExit(
+            "prepare_toggle_td: expected one ok ToggleClass bitfield entry, "
+            "got %d" % len(ok))
+    (root / "bitfields.json").write_text(json.dumps(manifest, indent=2) + "\n")
 
     print("prepare_toggle_td: umbrella routed at togglestub.h; "
           "0 errors, 2 TUs, %d closure names verified%s"

@@ -835,7 +835,7 @@ impl Anim {
     pub fn rate(&self) -> i32 {
         unsafe { (*self.ptr).Stage.Rate }
     }
-    pub fn stage_timer(&self) -> u64 {
+    pub fn stage_timer(&self) -> u32 {
         unsafe { CDTimerClass_FrameTimerClass_::Value(&raw const (*self.ptr).Stage.Timer) }
     }
     pub fn set_stage(&mut self, v: i32) {
@@ -1162,7 +1162,7 @@ pub unsafe extern "C" fn cnc_anim_set_rate(f: *mut AnimClass, v: i32) {
     unsafe { StageClass::Set_Rate(&raw mut (*f).Stage, v) }
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_stage_timer(f: *const AnimClass) -> u64 {
+pub unsafe extern "C" fn cnc_anim_stage_timer(f: *const AnimClass) -> u32 {
     unsafe { CDTimerClass_FrameTimerClass_::Value(&raw const (*f).Stage.Timer) }
 }
 #[no_mangle]
@@ -1982,8 +1982,8 @@ pub unsafe extern "C" fn cnc_anim_widearea_source_is(expected: *mut TechnoClass)
 #[no_mangle]
 pub unsafe extern "C" fn cnc_anim_filetime_set(lo: u32, hi: u32) {
     unsafe {
-        *generated::FileTimeLowFixture_183_get_mut() = lo as u64;
-        *generated::FileTimeHighFixture_184_get_mut() = hi as u64;
+        *generated::FileTimeLowFixture_183_get_mut() = lo as u32;
+        *generated::FileTimeHighFixture_184_get_mut() = hi as u32;
     }
 }
 #[no_mangle]

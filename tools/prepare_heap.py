@@ -37,6 +37,7 @@ Idempotent: it rewrites nothing and writes nothing.
 
 Usage: prepare_heap.py [DIR]
 """
+import json
 import re
 import subprocess
 import sys
@@ -135,6 +136,45 @@ def translate_body(source: str) -> str:
     body = re.sub(r"^template<class T>\n", "", body, flags=re.M)
     body = re.sub(r"\bT\b", "HeapRecord", body)
     return body.replace("TFixedIHeapClass<HeapRecord>", "TFixedIHeapClass")
+
+
+def write_bitfield_manifest(root):
+    """Write bitfields.json from the module header for normalize.
+
+    `HEAP.H:72` declares `FixedHeapClass`'s `IsAllocated` as a one-bit
+    `unsigned` member. MSVC x86 allocates it in a 32-bit `unsigned` unit,
+    so the shipped layout is one packed word holding bit 0. The translator
+    lowers the flag to a full `u32` field, which coincidentally keeps the
+    size but lets any stray upper bits read as "allocated"; the shared
+    `normalize_cpp2rust.py --bitfields` pass lowers it to one
+    `Bits: u32` word with get_/set_ accessors (the cell/target/coord
+    precedent), restoring the shipped one-bit semantics.
+
+    Only `FixedHeapClass`'s own declaration is manifested. The derived
+    `FixedIHeapClass`/`TFixedIHeapClass` flattened copies of the field are
+    reconstructed by patch_heap_output.py, which renames them to the same
+    packed word.
+
+    The manifest is scanned out of the module's own header (the same file
+    the harness compiles), so a change to the shipped width fails here.
+    """
+    sys.path.insert(0, str(REPO / "tools"))
+    import scan_bitfields
+    scanned = scan_bitfields.scan(root / "heap.h")
+    want = ["IsAllocated"]
+    heap = [e for e in scanned
+            if e.get("struct_name") == "FixedHeapClass"
+            and [f["name"] for f in e["fields"]] == want]
+    if (len(heap) != 1 or heap[0]["status"] != "ok"
+            or heap[0]["storage"] != "u32" or heap[0]["total_bits"] != 1):
+        raise SystemExit(
+            "prepare_heap: expected one ok FixedHeapClass 1-bit bitfield "
+            "entry, got %s" % [(e.get("struct_name"), e["status"]) for e in heap])
+    widths = [(f["name"], f["width"], f["offset"]) for f in heap[0]["fields"]]
+    if widths != [("IsAllocated", 1, 0)]:
+        raise SystemExit(
+            "prepare_heap: FixedHeapClass flag widths moved: %s" % (widths,))
+    (root / "bitfields.json").write_text(json.dumps(heap, indent=2) + "\n")
 
 
 def main() -> int:
@@ -290,6 +330,7 @@ def main() -> int:
     print("prepare_heap: 213 own live lines, class set [FixedHeapClass, "
           "FixedIHeapClass, TFixedIHeapClass, 31 game classes]; closure "
           "vectors, recorders and 31 pinned records carried; 0 errors")
+    write_bitfield_manifest(root)
     return 0
 
 

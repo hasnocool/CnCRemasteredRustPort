@@ -72,7 +72,7 @@ fn buffer_from(ptr: *mut c_void, len: usize) -> Buffer {
     let mut slot = std::mem::MaybeUninit::uninit();
     // SAFETY: `construct_1` writes every field of the `Buffer`.
     unsafe {
-        Buffer::construct_1(slot.as_mut_ptr(), ptr, len as i64);
+        Buffer::construct_1(slot.as_mut_ptr(), ptr, len as i32);
         slot.assume_init()
     }
 }

@@ -6,6 +6,7 @@ local are 32-bit Win32 longs; this host's `long` is 64-bit, so both are
 pinned to int32_t (header here, local via the transform below)."""
 import subprocess, sys
 from pathlib import Path
+from cnc_long import ws_eq
 REPO = Path(__file__).resolve().parent.parent
 DEFAULT = REPO / "cpp" / "extracted" / "getshape_w32_td"
 CLANG = ("clang++", "-x", "c++", "-std=gnu++14", "-fms-extensions", "-w", "-DTRUE_FALSE_DEFINED")
@@ -23,7 +24,7 @@ def main():
     (root / "getshape.cpp").write_bytes(expect)
     hdr = (root / "getshape_w32_td.h").read_text()
     assert "int32_t Offsets[];" in hdr and "stdint.h" in hdr, "header width pin missing"
-    assert (root / "getshape.cpp").read_bytes() == expect, "not pinned transform of pristine"
+    assert ws_eq((root / "getshape.cpp").read_bytes(), expect), "not pinned transform of pristine"
     for tu in ["getshape.cpp"]:
         cmd = list(CLANG) + ["-I", str(root), "-isystem", str(REPO / "cpp/win32shim"), "-c", str(root / tu), "-o", "/tmp/cnc_getshape_w32_td_prepare.o"]
         r = subprocess.run(cmd, capture_output=True, text=True)

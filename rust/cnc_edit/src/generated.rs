@@ -618,7 +618,7 @@ unsafe impl<T> Sync for Record_22_SyncCell<T> {}
 unsafe impl<T> Send for Record_22_SyncCell<T> {}
 
 unsafe fn __static_init_Record_22() -> Record_22_SyncCell<CNC_Edit_Record> {
-    Record_22_SyncCell(unsafe {  <CNC_Edit_Record>::default() 
+    Record_22_SyncCell(unsafe {  <CNC_Edit_Record>::default()
     })
 }
 
@@ -651,7 +651,7 @@ unsafe impl<T> Sync for SeenBuff_3_SyncCell<T> {}
 unsafe impl<T> Send for SeenBuff_3_SyncCell<T> {}
 
 unsafe fn __static_init_SeenBuff_3() -> SeenBuff_3_SyncCell<GraphicViewPortClass> {
-    SeenBuff_3_SyncCell(unsafe {  <GraphicViewPortClass>::default() 
+    SeenBuff_3_SyncCell(unsafe {  <GraphicViewPortClass>::default()
     })
 }
 
@@ -684,7 +684,7 @@ unsafe impl<T> Sync for OtherPage_23_SyncCell<T> {}
 unsafe impl<T> Send for OtherPage_23_SyncCell<T> {}
 
 unsafe fn __static_init_OtherPage_23() -> OtherPage_23_SyncCell<GraphicViewPortClass> {
-    OtherPage_23_SyncCell(unsafe {  <GraphicViewPortClass>::default() 
+    OtherPage_23_SyncCell(unsafe {  <GraphicViewPortClass>::default()
     })
 }
 
@@ -717,10 +717,10 @@ unsafe impl<T> Sync for LogicPage_2_SyncCell<T> {}
 unsafe impl<T> Send for LogicPage_2_SyncCell<T> {}
 
 unsafe fn __static_init_LogicPage_2() -> LogicPage_2_SyncCell<*mut GraphicViewPortClass> {
-    LogicPage_2_SyncCell(unsafe { 
+    LogicPage_2_SyncCell(unsafe {
         (&raw mut (*SeenBuff_3_get_mut())
             as *mut GraphicViewPortClass)
-    
+
     })
 }
 
@@ -753,7 +753,7 @@ unsafe impl<T> Sync for StuckOn_6_SyncCell<T> {}
 unsafe impl<T> Send for StuckOn_6_SyncCell<T> {}
 
 unsafe fn __static_init_StuckOn_6() -> StuckOn_6_SyncCell<*mut GadgetClass> {
-    StuckOn_6_SyncCell(unsafe {  std::ptr::null_mut() 
+    StuckOn_6_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -786,7 +786,7 @@ unsafe impl<T> Sync for Focused_7_SyncCell<T> {}
 unsafe impl<T> Send for Focused_7_SyncCell<T> {}
 
 unsafe fn __static_init_Focused_7() -> Focused_7_SyncCell<*mut GadgetClass> {
-    Focused_7_SyncCell(unsafe {  std::ptr::null_mut() 
+    Focused_7_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -819,7 +819,7 @@ unsafe impl<T> Sync for ColorScheme_8_SyncCell<T> {}
 unsafe impl<T> Send for ColorScheme_8_SyncCell<T> {}
 
 unsafe fn __static_init_ColorScheme_8() -> ColorScheme_8_SyncCell<*mut RemapControlType> {
-    ColorScheme_8_SyncCell(unsafe {  std::ptr::null_mut() 
+    ColorScheme_8_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -852,7 +852,7 @@ unsafe impl<T> Sync for FontXSpacing_4_SyncCell<T> {}
 unsafe impl<T> Send for FontXSpacing_4_SyncCell<T> {}
 
 unsafe fn __static_init_FontXSpacing_4() -> FontXSpacing_4_SyncCell<i32> {
-    FontXSpacing_4_SyncCell(unsafe {  1 
+    FontXSpacing_4_SyncCell(unsafe {  1
     })
 }
 
@@ -885,7 +885,7 @@ unsafe impl<T> Sync for FontHeight_5_SyncCell<T> {}
 unsafe impl<T> Send for FontHeight_5_SyncCell<T> {}
 
 unsafe fn __static_init_FontHeight_5() -> FontHeight_5_SyncCell<c_char> {
-    FontHeight_5_SyncCell(unsafe {  (12 as c_char) 
+    FontHeight_5_SyncCell(unsafe {  (12 as c_char)
     })
 }
 
@@ -918,7 +918,7 @@ unsafe impl<T> Sync for EditStubAscii_24_SyncCell<T> {}
 unsafe impl<T> Send for EditStubAscii_24_SyncCell<T> {}
 
 unsafe fn __static_init_EditStubAscii_24() -> EditStubAscii_24_SyncCell<i32> {
-    EditStubAscii_24_SyncCell(unsafe {  0 
+    EditStubAscii_24_SyncCell(unsafe {  0
     })
 }
 
@@ -951,7 +951,7 @@ unsafe impl<T> Sync for KeyboardStub_25_SyncCell<T> {}
 unsafe impl<T> Send for KeyboardStub_25_SyncCell<T> {}
 
 unsafe fn __static_init_KeyboardStub_25() -> KeyboardStub_25_SyncCell<KeyboardClass> {
-    KeyboardStub_25_SyncCell(unsafe {  <KeyboardClass>::default() 
+    KeyboardStub_25_SyncCell(unsafe {  <KeyboardClass>::default()
     })
 }
 
@@ -984,10 +984,10 @@ unsafe impl<T> Sync for Keyboard_1_SyncCell<T> {}
 unsafe impl<T> Send for Keyboard_1_SyncCell<T> {}
 
 unsafe fn __static_init_Keyboard_1() -> Keyboard_1_SyncCell<*mut KeyboardClass> {
-    Keyboard_1_SyncCell(unsafe { 
+    Keyboard_1_SyncCell(unsafe {
         (&raw mut (*KeyboardStub_25_get_mut())
             as *mut KeyboardClass)
-    
+
     })
 }
 

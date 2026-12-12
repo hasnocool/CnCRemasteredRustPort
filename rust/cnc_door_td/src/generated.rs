@@ -59,7 +59,7 @@ impl Default for StageClass {
         unsafe {
             {
                 let mut __v: StageClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -196,7 +196,7 @@ impl Default for DoorClass {
         unsafe {
             {
                 let mut __v: DoorClass = std::mem::zeroed();
-                
+
                 __v
             }
         }

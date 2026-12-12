@@ -1,4 +1,8 @@
 use std::ffi::{c_char, c_void};
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub type HousesType = c_char;
 pub const HousesType_HOUSE_NONE: HousesType = -1;
 pub const HousesType_HOUSE_GOOD: HousesType = 0;
@@ -521,7 +525,7 @@ impl Default for HouseClass {
         unsafe {
             {
                 let mut __v: HouseClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -566,7 +570,7 @@ impl Default for HouseHeap {
         unsafe {
             {
                 let mut __v: HouseHeap = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -594,7 +598,7 @@ impl Default for ObjectClass {
         unsafe {
             {
                 let mut __v: ObjectClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -615,7 +619,7 @@ impl Default for TeamClass {
         unsafe {
             {
                 let mut __v: TeamClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -693,7 +697,7 @@ impl Default for TechnoClass {
         unsafe {
             {
                 let mut __v: TechnoClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -727,7 +731,7 @@ impl Default for BuildingClass {
         unsafe {
             {
                 let mut __v: BuildingClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -749,7 +753,7 @@ impl Default for FootClass {
         unsafe {
             {
                 let mut __v: FootClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -820,7 +824,7 @@ impl Default for MessageList {
         unsafe {
             {
                 let mut __v: MessageList = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -843,7 +847,7 @@ impl Default for MapClass {
         unsafe {
             {
                 let mut __v: MapClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -866,7 +870,7 @@ impl Default for ThemeControl {
         unsafe {
             {
                 let mut __v: ThemeControl = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -887,7 +891,7 @@ impl Default for DDEServerClass {
         unsafe {
             {
                 let mut __v: DDEServerClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -903,7 +907,7 @@ impl Default for OptionsClass {
         unsafe {
             {
                 let mut __v: OptionsClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1038,7 +1042,7 @@ pub struct anon_59 {
 #[repr(C)]
 #[derive(Copy, Clone, Default)]
 pub struct anon_60 {
-    pub CRC: u64,
+    pub CRC: u32,
     pub CommandCount: u16,
     pub Delay: u8,
 }
@@ -2011,7 +2015,7 @@ impl Default for EventClass {
         unsafe {
             {
                 let mut __v: EventClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -2029,7 +2033,7 @@ unsafe impl<T> Sync for EventLength_46_SyncCell<T> {}
 unsafe impl<T> Send for EventLength_46_SyncCell<T> {}
 
 unsafe fn __static_init_EventLength_46() -> EventLength_46_SyncCell<[u8; 27]> {
-    EventLength_46_SyncCell(unsafe { 
+    EventLength_46_SyncCell(unsafe {
         [
             0_u8,
             (::std::mem::size_of::<anon_52>() as u8),
@@ -2059,7 +2063,7 @@ unsafe fn __static_init_EventLength_46() -> EventLength_46_SyncCell<[u8; 27]> {
             (::std::mem::size_of::<anon_61>() as u8),
             (::std::mem::size_of::<anon_62>() as u8),
         ]
-    
+
     })
 }
 
@@ -2092,7 +2096,7 @@ unsafe impl<T> Sync for EventNames_47_SyncCell<T> {}
 unsafe impl<T> Send for EventNames_47_SyncCell<T> {}
 
 unsafe fn __static_init_EventNames_47() -> EventNames_47_SyncCell<[*mut c_char; 27]> {
-    EventNames_47_SyncCell(unsafe { 
+    EventNames_47_SyncCell(unsafe {
         [
             (c"EMPTY".as_ptr()).cast_mut(),
             (c"ALLY".as_ptr()).cast_mut(),
@@ -2122,7 +2126,7 @@ unsafe fn __static_init_EventNames_47() -> EventNames_47_SyncCell<[*mut c_char; 
             (c"TIMING".as_ptr()).cast_mut(),
             (c"PROCESS_TIME".as_ptr()).cast_mut(),
         ]
-    
+
     })
 }
 

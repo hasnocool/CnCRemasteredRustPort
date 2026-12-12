@@ -6,9 +6,21 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub unsafe fn Cell_Coord_0(mut cell: i16) -> u32 {
-    return ((((((((cell as i32) & (4032)) << (2)) | (128)) as i64) << (16))
-        | (((((((cell as i32) & (63)) << (1)) + (1)) << (7)) as i64) & (65535_i64)))
+    return ((((((((cell as i32) & (4032)) << (2)) | (128)) as i32) << (16))
+        | ((((((((cell as i32) & (63)) << (1)) + (1)) << (7)) as i64) & (65535_i64)) as i32))
         as u32);
 }
 pub type RTTIType = u8;
@@ -727,7 +739,7 @@ impl TechnoTypeClass {
         mut name: i32,
         mut ininame: *const libc::c_char,
         mut level: u8,
-        mut pre: i64,
+        mut pre: i32,
         mut is_leader: bool,
         mut is_scanner: bool,
         mut is_nominal: bool,
@@ -782,7 +794,7 @@ impl TechnoTypeClass {
         (&raw mut (*this).Primary).write((0 as libc::c_char));
         (&raw mut (*this).Secondary).write((0 as libc::c_char));
         (*this).Level = level;
-        (*this).Pre = (pre as i32);
+        (*this).Pre = pre;
         (*this).MaxAmmo = ammo;
         (*this).MaxSpeed = maxspeed;
         (*this).CameoData = std::ptr::null();
@@ -885,7 +897,7 @@ impl UnitTypeClass {
         mut ininame: *const libc::c_char,
         mut exp: AnimType,
         mut level: u8,
-        mut pre: i64,
+        mut pre: i32,
         mut is_goodie: bool,
         mut is_leader: bool,
         mut is_eight: bool,
@@ -981,7 +993,7 @@ pub static mut UnitVisceroid_27: std::cell::LazyCell<UnitTypeClass> =
                 c"VICE".as_ptr(),
                 AnimType_ANIM_NAPALM2,
                 99_u8,
-                0_i64,
+                0_i32,
                 false,
                 true,
                 false,
@@ -1048,7 +1060,7 @@ pub static mut UnitFTank_28: std::cell::LazyCell<UnitTypeClass> =
                 c"FTNK".as_ptr(),
                 AnimType_ANIM_NAPALM3,
                 4_u8,
-                ((1_i64) << (StructType_STRUCT_RADAR as i32)),
+                (((1_i64) << (StructType_STRUCT_RADAR as i32)) as i32),
                 true,
                 true,
                 false,
@@ -1113,7 +1125,7 @@ pub static mut UnitSTank_29: std::cell::LazyCell<UnitTypeClass> =
                 c"STNK".as_ptr(),
                 AnimType_ANIM_FRAG2,
                 5_u8,
-                ((1_i64) << (StructType_STRUCT_RADAR as i32)),
+                (((1_i64) << (StructType_STRUCT_RADAR as i32)) as i32),
                 true,
                 true,
                 false,
@@ -1178,7 +1190,7 @@ pub static mut UnitLTank_30: std::cell::LazyCell<UnitTypeClass> =
                 c"LTNK".as_ptr(),
                 AnimType_ANIM_FRAG1,
                 3_u8,
-                0_i64,
+                0_i32,
                 true,
                 true,
                 false,
@@ -1243,7 +1255,7 @@ pub static mut UnitMTank_31: std::cell::LazyCell<UnitTypeClass> =
                 c"MTNK".as_ptr(),
                 AnimType_ANIM_FRAG2,
                 3_u8,
-                0_i64,
+                0_i32,
                 true,
                 true,
                 false,
@@ -1308,7 +1320,7 @@ pub static mut UnitHTank_32: std::cell::LazyCell<UnitTypeClass> =
                 c"HTNK".as_ptr(),
                 AnimType_ANIM_ART_EXP1,
                 5_u8,
-                ((1_i64) << (StructType_STRUCT_REPAIR as i32)),
+                (((1_i64) << (StructType_STRUCT_REPAIR as i32)) as i32),
                 true,
                 true,
                 false,
@@ -1373,7 +1385,7 @@ pub static mut UnitMHQ_33: std::cell::LazyCell<UnitTypeClass> =
                 c"MHQ".as_ptr(),
                 AnimType_ANIM_FRAG2,
                 99_u8,
-                0_i64,
+                0_i32,
                 false,
                 false,
                 false,
@@ -1439,7 +1451,7 @@ pub static mut UnitHover_34: std::cell::LazyCell<UnitTypeClass> =
                 c"LST".as_ptr(),
                 AnimType_ANIM_FBALL1,
                 99_u8,
-                0_i64,
+                0_i32,
                 false,
                 false,
                 false,
@@ -1505,7 +1517,7 @@ pub static mut UnitSAM_35: std::cell::LazyCell<UnitTypeClass> =
                 c"MLRS".as_ptr(),
                 AnimType_ANIM_FRAG2,
                 7_u8,
-                ((1_i64) << (StructType_STRUCT_ATOWER as i32)),
+                (((1_i64) << (StructType_STRUCT_ATOWER as i32)) as i32),
                 true,
                 true,
                 false,
@@ -1570,7 +1582,7 @@ pub static mut UnitArty_36: std::cell::LazyCell<UnitTypeClass> =
                 c"ARTY".as_ptr(),
                 AnimType_ANIM_ART_EXP1,
                 6_u8,
-                0_i64,
+                0_i32,
                 true,
                 true,
                 false,
@@ -1635,7 +1647,7 @@ pub static mut UnitHarvester_37: std::cell::LazyCell<UnitTypeClass> =
                 c"HARV".as_ptr(),
                 AnimType_ANIM_FBALL1,
                 2_u8,
-                ((1_i64) << (StructType_STRUCT_REFINERY as i32)),
+                (((1_i64) << (StructType_STRUCT_REFINERY as i32)) as i32),
                 true,
                 false,
                 false,
@@ -1701,7 +1713,7 @@ pub static mut UnitMCV_38: std::cell::LazyCell<UnitTypeClass> =
                 c"MCV".as_ptr(),
                 AnimType_ANIM_FBALL1,
                 7_u8,
-                ((1_i64) << (StructType_STRUCT_EYE as i32)),
+                (((1_i64) << (StructType_STRUCT_EYE as i32)) as i32),
                 true,
                 false,
                 false,
@@ -1767,7 +1779,7 @@ pub static mut UnitJeep_39: std::cell::LazyCell<UnitTypeClass> =
                 c"JEEP".as_ptr(),
                 AnimType_ANIM_FRAG1,
                 2_u8,
-                0_i64,
+                0_i32,
                 true,
                 true,
                 false,
@@ -1832,7 +1844,7 @@ pub static mut UnitBuggy_40: std::cell::LazyCell<UnitTypeClass> =
                 c"BGGY".as_ptr(),
                 AnimType_ANIM_FRAG1,
                 4_u8,
-                0_i64,
+                0_i32,
                 true,
                 true,
                 false,
@@ -1897,7 +1909,7 @@ pub static mut UnitBike_41: std::cell::LazyCell<UnitTypeClass> =
                 c"BIKE".as_ptr(),
                 AnimType_ANIM_FRAG1,
                 2_u8,
-                0_i64,
+                0_i32,
                 true,
                 true,
                 false,
@@ -1962,7 +1974,7 @@ pub static mut UnitMLRS_42: std::cell::LazyCell<UnitTypeClass> =
                 c"MSAM".as_ptr(),
                 AnimType_ANIM_ART_EXP1,
                 7_u8,
-                ((1_i64) << (StructType_STRUCT_EYE as i32)),
+                (((1_i64) << (StructType_STRUCT_EYE as i32)) as i32),
                 true,
                 true,
                 false,
@@ -2028,7 +2040,7 @@ pub static mut UnitAPC_43: std::cell::LazyCell<UnitTypeClass> =
                 c"APC".as_ptr(),
                 AnimType_ANIM_FRAG2,
                 4_u8,
-                ((1_i64) << (StructType_STRUCT_BARRACKS as i32)),
+                (((1_i64) << (StructType_STRUCT_BARRACKS as i32)) as i32),
                 true,
                 true,
                 false,
@@ -2094,7 +2106,7 @@ pub static mut UnitGunBoat_44: std::cell::LazyCell<UnitTypeClass> =
                 c"BOAT".as_ptr(),
                 AnimType_ANIM_FBALL1,
                 99_u8,
-                0_i64,
+                0_i32,
                 false,
                 true,
                 false,
@@ -2160,7 +2172,7 @@ pub static mut UnitTric_45: std::cell::LazyCell<UnitTypeClass> =
                 c"TRIC".as_ptr(),
                 AnimType_ANIM_TRIC_DIE,
                 99_u8,
-                0_i64,
+                0_i32,
                 false,
                 true,
                 true,
@@ -2218,7 +2230,7 @@ pub static mut UnitTrex_46: std::cell::LazyCell<UnitTypeClass> =
                 c"TREX".as_ptr(),
                 AnimType_ANIM_TREX_DIE,
                 99_u8,
-                0_i64,
+                0_i32,
                 false,
                 true,
                 true,
@@ -2276,7 +2288,7 @@ pub static mut UnitRapt_47: std::cell::LazyCell<UnitTypeClass> =
                 c"RAPT".as_ptr(),
                 AnimType_ANIM_RAPT_DIE,
                 99_u8,
-                0_i64,
+                0_i32,
                 false,
                 true,
                 true,
@@ -2334,7 +2346,7 @@ pub static mut UnitSteg_48: std::cell::LazyCell<UnitTypeClass> =
                 c"STEG".as_ptr(),
                 AnimType_ANIM_STEG_DIE,
                 99_u8,
-                0_i64,
+                0_i32,
                 false,
                 true,
                 true,
@@ -2763,6 +2775,14 @@ impl UnitTypeClass {
         return (0);
     }
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 impl UnitClass {
     pub unsafe fn construct(this: *mut Self, mut type_: UnitType, mut house: HousesType) {
         (&raw mut (*this).Type).write(type_);

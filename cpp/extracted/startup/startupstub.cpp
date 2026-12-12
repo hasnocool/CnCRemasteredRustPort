@@ -1,11 +1,14 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // The closure STARTUP.CPP reaches: recorders over scripted inputs.
 // Translated with the unit (see startupstub.h).
 #include "startupstub.h"
 
 StartupStubRecord StubRecord;
-long StubRamFreeValue;
+cnc_long StubRamFreeValue;
 bool StubParseResult;
-long StubDiskFreeValue;
+cnc_long StubDiskFreeValue;
 bool StubConfigAvailable;
 bool StubAudioResult;
 bool StubDDEGameInfo;
@@ -434,7 +437,7 @@ void OptionsClass::Adjust_Variables_For_Resolution(void)
 	StubRecord.OptionsAdjustCalls++;
 }
 
-long Ram_Free(int type)
+cnc_long Ram_Free(int type)
 {
 	(void)type;
 	StubRecord.RamFreeCalls++;
@@ -449,7 +452,7 @@ bool Parse_Command_Line(int argc, char ** argv)
 	return StubParseResult;
 }
 
-long Disk_Space_Available(void)
+cnc_long Disk_Space_Available(void)
 {
 	StubRecord.DiskCalls++;
 	return StubDiskFreeValue;

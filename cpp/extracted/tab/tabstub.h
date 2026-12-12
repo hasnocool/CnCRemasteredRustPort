@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // The closure `tab.cpp` needs from the Red Alert object model.
 //
 // `REDALERT/TAB.CPP` includes `function.h`, the umbrella that pulls in the
@@ -162,8 +165,8 @@ class SidebarClass {
 ** names the base explicitly. */
 class MouseClass : public SidebarClass {
 	public:
-		unsigned long MoneyFlashTimer;
-		unsigned long FlasherTimer;
+		cnc_ulong MoneyFlashTimer;
+		cnc_ulong FlasherTimer;
 };
 
 extern MouseClass Map;
@@ -175,7 +178,7 @@ extern MouseClass Map;
 class MissionTimerClass {
 	public:
 		bool Is_Active(void) const;
-		operator unsigned long(void) const;
+		operator cnc_ulong(void) const;
 };
 
 /* `SCENARIO.H`'s `Scen`, narrowed to the countdown timer. */

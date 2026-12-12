@@ -1,4 +1,8 @@
 use std::ffi::{c_char, c_void};
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub type HousesType = c_char;
 pub const HousesType_HOUSE_NONE: HousesType = -1;
 pub const HousesType_HOUSE_SPAIN: HousesType = 0;
@@ -129,7 +133,7 @@ impl Default for TeamTypeClass {
         unsafe {
             {
                 let mut __v: TeamTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -168,7 +172,7 @@ impl Default for TeamTypeListClass {
         unsafe {
             {
                 let mut __v: TeamTypeListClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -184,7 +188,7 @@ impl Default for CCPtr_TeamTypeClass_ {
         unsafe {
             {
                 let mut __v: CCPtr_TeamTypeClass_ = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -205,7 +209,7 @@ impl Default for ObjectClass {
         unsafe {
             {
                 let mut __v: ObjectClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -215,11 +219,11 @@ impl Default for ObjectClass {
 #[derive(Copy, Clone)]
 pub struct HouseClass {
     pub Money: i32,
-    pub BScan: u64,
-    pub ActiveBScan: u64,
-    pub ActiveUScan: u64,
-    pub ActiveIScan: u64,
-    pub ActiveVScan: u64,
+    pub BScan: u32,
+    pub ActiveBScan: u32,
+    pub ActiveUScan: u32,
+    pub ActiveIScan: u32,
+    pub ActiveVScan: u32,
     pub IsCivEvacuated: bool,
     pub IsThieved: bool,
     pub IsDiscovered: bool,
@@ -227,8 +231,8 @@ pub struct HouseClass {
     pub JustBuiltUnit: i32,
     pub JustBuiltInfantry: i32,
     pub JustBuiltAircraft: i32,
-    pub BuildingsLost: u64,
-    pub UnitsLost: u64,
+    pub BuildingsLost: u32,
+    pub UnitsLost: u32,
     pub PowerFractionValue: f64,
 }
 impl HouseClass {
@@ -252,7 +256,7 @@ impl Default for HouseClass {
         unsafe {
             {
                 let mut __v: HouseClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -275,7 +279,7 @@ impl Default for TeamClass {
         unsafe {
             {
                 let mut __v: TeamClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -304,7 +308,7 @@ impl Default for TeamListClass {
         unsafe {
             {
                 let mut __v: TeamListClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -322,7 +326,7 @@ impl Default for ScenarioClass {
         unsafe {
             {
                 let mut __v: ScenarioClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -338,7 +342,7 @@ impl Default for RemapControlType {
         unsafe {
             {
                 let mut __v: RemapControlType = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -384,7 +388,7 @@ unsafe impl<T> Sync for record_6_SyncCell<T> {}
 unsafe impl<T> Send for record_6_SyncCell<T> {}
 
 unsafe fn __static_init_record_6() -> record_6_SyncCell<TeventStubRecord> {
-    record_6_SyncCell(unsafe {  <TeventStubRecord>::default() 
+    record_6_SyncCell(unsafe {  <TeventStubRecord>::default()
     })
 }
 
@@ -417,13 +421,13 @@ unsafe impl<T> Sync for HouseTable_7_SyncCell<T> {}
 unsafe impl<T> Send for HouseTable_7_SyncCell<T> {}
 
 unsafe fn __static_init_HouseTable_7() -> HouseTable_7_SyncCell<[HouseClass; 32]> {
-    HouseTable_7_SyncCell(unsafe { 
+    HouseTable_7_SyncCell(unsafe {
         std::array::from_fn::<_, 32, _>(|_| {
             let mut __v: HouseClass = std::mem::zeroed();
-            
+
             __v
         })
-    
+
     })
 }
 
@@ -456,13 +460,13 @@ unsafe impl<T> Sync for SchemeInstance_8_SyncCell<T> {}
 unsafe impl<T> Send for SchemeInstance_8_SyncCell<T> {}
 
 unsafe fn __static_init_SchemeInstance_8() -> SchemeInstance_8_SyncCell<RemapControlType> {
-    SchemeInstance_8_SyncCell(unsafe { 
+    SchemeInstance_8_SyncCell(unsafe {
         {
             let mut __v: RemapControlType = std::mem::zeroed();
-            
+
             __v
         }
-    
+
     })
 }
 
@@ -495,13 +499,13 @@ unsafe impl<T> Sync for TeamTypes_0_SyncCell<T> {}
 unsafe impl<T> Send for TeamTypes_0_SyncCell<T> {}
 
 unsafe fn __static_init_TeamTypes_0() -> TeamTypes_0_SyncCell<TeamTypeListClass> {
-    TeamTypes_0_SyncCell(unsafe { 
+    TeamTypes_0_SyncCell(unsafe {
         {
             let mut __v: TeamTypeListClass = std::mem::zeroed();
-            
+
             __v
         }
-    
+
     })
 }
 
@@ -534,10 +538,10 @@ unsafe impl<T> Sync for Teams_1_SyncCell<T> {}
 unsafe impl<T> Send for Teams_1_SyncCell<T> {}
 
 unsafe fn __static_init_Teams_1() -> Teams_1_SyncCell<TeamListClass> {
-    Teams_1_SyncCell(unsafe { 
+    Teams_1_SyncCell(unsafe {
     {
         let mut __v: TeamListClass = std::mem::zeroed();
-        
+
         __v
     }
 
@@ -573,10 +577,10 @@ unsafe impl<T> Sync for Scen_2_SyncCell<T> {}
 unsafe impl<T> Send for Scen_2_SyncCell<T> {}
 
 unsafe fn __static_init_Scen_2() -> Scen_2_SyncCell<ScenarioClass> {
-    Scen_2_SyncCell(unsafe { 
+    Scen_2_SyncCell(unsafe {
     {
         let mut __v: ScenarioClass = std::mem::zeroed();
-        
+
         __v
     }
 
@@ -612,13 +616,13 @@ unsafe impl<T> Sync for ColorRemaps_3_SyncCell<T> {}
 unsafe impl<T> Send for ColorRemaps_3_SyncCell<T> {}
 
 unsafe fn __static_init_ColorRemaps_3() -> ColorRemaps_3_SyncCell<[RemapControlType; 11]> {
-    ColorRemaps_3_SyncCell(unsafe { 
+    ColorRemaps_3_SyncCell(unsafe {
         std::array::from_fn::<_, 11, _>(|_| {
             let mut __v: RemapControlType = std::mem::zeroed();
-            
+
             __v
         })
-    
+
     })
 }
 
@@ -651,7 +655,7 @@ unsafe impl<T> Sync for LogicPage_4_SyncCell<T> {}
 unsafe impl<T> Send for LogicPage_4_SyncCell<T> {}
 
 unsafe fn __static_init_LogicPage_4() -> LogicPage_4_SyncCell<*mut GraphicBufferClass> {
-    LogicPage_4_SyncCell(unsafe {  std::ptr::null_mut() 
+    LogicPage_4_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -684,7 +688,7 @@ unsafe impl<T> Sync for NewINIFormat_5_SyncCell<T> {}
 unsafe impl<T> Send for NewINIFormat_5_SyncCell<T> {}
 
 unsafe fn __static_init_NewINIFormat_5() -> NewINIFormat_5_SyncCell<i32> {
-    NewINIFormat_5_SyncCell(unsafe {  0 
+    NewINIFormat_5_SyncCell(unsafe {  0
     })
 }
 
@@ -883,6 +887,14 @@ pub unsafe fn stricmp_13(mut a: *const c_char, mut b: *const c_char) -> i32 {
     }
     return ((((*a) as u8) as i32) - (((*b) as u8) as i32));
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 
 impl CCPtr_TeamTypeClass_ {
     pub unsafe fn construct_1(this: *mut Self, x: *const NoInitClass) {
@@ -960,7 +972,7 @@ impl Default for TDEventClass {
         unsafe {
             {
                 let mut __v: TDEventClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -974,7 +986,7 @@ pub struct anon_14 {
     pub Infantry: i32,
     pub Aircraft: i32,
     pub House: HousesType,
-    pub Value: i64,
+    pub Value: i32,
 }
 impl Default for anon_14 {
     fn default() -> Self {
@@ -985,7 +997,7 @@ impl Default for anon_14 {
                 Infantry: 0,
                 Aircraft: 0,
                 House: HousesType_HOUSE_NONE,
-                Value: 0_i64,
+                Value: 0,
             }
         }
     }
@@ -1000,14 +1012,14 @@ pub struct TEventClass {
 impl TEventClass {
 pub unsafe fn construct_1(this: *mut Self, mut event: TEventType) {
         (&raw mut (*this).Event).write(event);
-        
-        
-        (*this).Data.Value = 0_i64;
+
+
+        (*this).Data.Value = 0;
     }
 pub unsafe fn construct_2(this: *mut Self, x: *const NoInitClass) {
         (&raw mut (*this).Event).write(0_u8);
         CCPtr_TeamTypeClass_::construct_1(&raw mut (*this).Team, x);
-        
+
     }
 pub unsafe fn Reset(this: *const Self, td: *mut TDEventClass) {
         (*td).IsTripped = (false as u32);
@@ -1015,7 +1027,7 @@ pub unsafe fn Reset(this: *const Self, td: *mut TDEventClass) {
             (unsafe {
                 CDTimerClass_FrameTimerClass_::operator_assign_4(
                     &raw mut (*td).Timer,
-                    ((((*this).Data.Value) * (((900) / (10)) as i64)) as i32),
+                    (((*this).Data.Value) * ((900) / (10))),
                 )
             });
         }
@@ -1165,23 +1177,21 @@ pub unsafe fn operator_call(
                         break 'switch;
                     }
                     __v if __v == (TEventType_TEVENT_CREDITS as i32) => {
-                        if (((unsafe {
+                        if ((unsafe {
                             HouseClass::Available_Money(&raw const (*(hptr).cast_const()))
-                        }) as i64)
-                            < ((*this).Data.Value))
+                        }) < ((*this).Data.Value))
                         {
                             return (false);
                         }
                         break 'switch;
                     }
                     __v if __v == (TEventType_TEVENT_NOFACTORIES as i32) => {
-                        if ((((*hptr).BScan)
-                            & (((((((1_i64) << (StructType_STRUCT_AIRSTRIP as i32))
+                        if ((((*hptr).BScan as i64)
+                            & ((((((1_i64) << (StructType_STRUCT_AIRSTRIP as i32))
                                 | ((1_i64) << (StructType_STRUCT_TENT as i32)))
                                 | ((1_i64) << (StructType_STRUCT_WEAP as i32)))
                                 | ((1_i64) << (StructType_STRUCT_BARRACKS as i32)))
-                                | ((1_i64) << (StructType_STRUCT_CONST as i32)))
-                                as u64))
+                                | ((1_i64) << (StructType_STRUCT_CONST as i32))))
                             != 0)
                         {
                             return (false);
@@ -1199,8 +1209,8 @@ pub unsafe fn operator_call(
                     }
                     __v if __v == (TEventType_TEVENT_BUILDING_EXISTS as i32) => {
                         if ((((*hptr).ActiveBScan)
-                            & (((1) << ((*this).Data.Structure as i32)) as u64))
-                            == (0_u64))
+                            & (((1) << ((*this).Data.Structure as i32)) as u32))
+                            == (0_u32))
                         {
                             return (false);
                         }
@@ -1236,13 +1246,13 @@ pub unsafe fn operator_call(
                         break 'switch;
                     }
                     __v if __v == (TEventType_TEVENT_NBUILDINGS_DESTROYED as i32) => {
-                        if ((((*hptr).BuildingsLost as i32) as i64) < ((*this).Data.Value)) {
+                        if (((*hptr).BuildingsLost as i32) < ((*this).Data.Value)) {
                             return (false);
                         }
                         break 'switch;
                     }
                     __v if __v == (TEventType_TEVENT_NUNITS_DESTROYED as i32) => {
-                        if ((((*hptr).UnitsLost as i32) as i64) < ((*this).Data.Value)) {
+                        if (((*hptr).UnitsLost as i32) < ((*this).Data.Value)) {
                             return (false);
                         }
                         break 'switch;
@@ -1348,7 +1358,7 @@ pub unsafe fn Read_INI(this: *mut Self) {
                             std::ptr::null_mut(),
                         )
                     });
-                    (*this).Data.Value = (-1_i32 as i64);
+                    (*this).Data.Value = -1_i32;
                     if !(token).is_null() {
                         if (((unsafe { Event_Needs_25((*this).Event) }) as i32)
                             == (NeedType_NEED_TEAM as i32))
@@ -1365,7 +1375,7 @@ pub unsafe fn Read_INI(this: *mut Self) {
                                 )
                             });
                         } else {
-                            (*this).Data.Value = ((unsafe { cnc_atoi(token) }) as i64);
+                            (*this).Data.Value = (unsafe { cnc_atoi(token) });
                         }
                     }
                     break 'switch;
@@ -1390,12 +1400,12 @@ pub unsafe fn Read_INI(this: *mut Self) {
                             }),
                         )
                     });
-                    (*this).Data.Value = ((unsafe {
+                    (*this).Data.Value = (unsafe {
                         cnc_atoi(
                             (unsafe { strtok_23(std::ptr::null_mut(), c",".as_ptr()) })
                                 .cast_const(),
                         )
-                    }) as i64);
+                    });
                     (unsafe { strtok_23(std::ptr::null_mut(), c",".as_ptr()) });
                     break 'switch;
                 }
@@ -1417,12 +1427,12 @@ pub unsafe fn Read_INI(this: *mut Self) {
                             }),
                         )
                     });
-                    (*this).Data.Value = ((unsafe {
+                    (*this).Data.Value = (unsafe {
                         cnc_atoi(
                             (unsafe { strtok_23(std::ptr::null_mut(), c",".as_ptr()) })
                                 .cast_const(),
                         )
-                    }) as i64);
+                    });
                     break 'switch;
                 }
             }
@@ -1434,7 +1444,7 @@ impl Default for TEventClass {
         unsafe {
             {
                 let mut __v: TEventClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1567,7 +1577,7 @@ unsafe impl<T> Sync for EventText_20_SyncCell<T> {}
 unsafe impl<T> Send for EventText_20_SyncCell<T> {}
 
 unsafe fn __static_init_EventText_20() -> EventText_20_SyncCell<[*const c_char; 33]> {
-    EventText_20_SyncCell(unsafe { 
+    EventText_20_SyncCell(unsafe {
         [
             c"-No Event-".as_ptr(),
             c"Entered by...".as_ptr(),
@@ -1603,7 +1613,7 @@ unsafe fn __static_init_EventText_20() -> EventText_20_SyncCell<[*const c_char; 
             c"All bridges destroyed".as_ptr(),
             c"Building exists...".as_ptr(),
         ]
-    
+
     })
 }
 
@@ -1636,7 +1646,7 @@ unsafe impl<T> Sync for EventChoices_16_SyncCell<T> {}
 unsafe impl<T> Send for EventChoices_16_SyncCell<T> {}
 
 unsafe fn __static_init_EventChoices_16() -> EventChoices_16_SyncCell<[EventChoiceClass; 33]> {
-    EventChoices_16_SyncCell(unsafe { 
+    EventChoices_16_SyncCell(unsafe {
         [
             {
                 let mut __v: EventChoiceClass = std::mem::zeroed();
@@ -1804,7 +1814,7 @@ unsafe fn __static_init_EventChoices_16() -> EventChoices_16_SyncCell<[EventChoi
                 __v
             },
         ]
-    
+
     })
 }
 
@@ -1838,7 +1848,7 @@ unsafe impl<T> Sync for _tabs_21_SyncCell<T> {}
 unsafe impl<T> Send for _tabs_21_SyncCell<T> {}
 
 unsafe fn __static_init__tabs_21() -> _tabs_21_SyncCell<[i32; 2]> {
-    _tabs_21_SyncCell(unsafe {  [13, 40] 
+    _tabs_21_SyncCell(unsafe {  [13, 40]
     })
 }
 

@@ -34,15 +34,15 @@ impl generated::CCFileClass {
 }
 
 impl generated::CountDownTimerClass {
-    pub unsafe fn Set(this: *mut Self, set: i64, start: i32) -> i64 {
-        add_event(7, std::ptr::null(), &[set, start as i64]);
-        (*this).DelayTime = crate::CLOCK_TICKS;
+    pub unsafe fn Set(this: *mut Self, set: i32, start: i32) -> i32 {
+        add_event(7, std::ptr::null(), &[set as i64, start as i64]);
+        (*this).DelayTime = crate::CLOCK_TICKS as i32;
         set
     }
 
-    pub unsafe fn Time(this: *mut Self) -> i64 {
+    pub unsafe fn Time(this: *mut Self) -> i32 {
         let value = (*this).DelayTime;
-        add_event(8, std::ptr::null(), &[value]);
+        add_event(8, std::ptr::null(), &[value as i64]);
         if (*this).DelayTime > 0 {
             (*this).DelayTime -= 1;
         }

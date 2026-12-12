@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // Stub closure for REDALERT/MCIMOVIE.CPP (cnc_mcimovie): the reached
 // slice of the Win32 MCI surface -- <windows.h> shim types plus the
 // MCI_* parameter structs, command constants and the scripted
@@ -142,7 +145,7 @@ struct McimovieStubRecord {
 	int SendCalls;
 	unsigned int LastDevice;
 	unsigned int LastCommand;
-	unsigned long LastFlags;
+	cnc_ulong LastFlags;
 	unsigned long long LastParam;
 	int OpenResult;
 	unsigned int OpenDeviceID;

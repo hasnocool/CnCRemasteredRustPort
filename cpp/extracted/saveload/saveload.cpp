@@ -1,3 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
@@ -397,7 +402,7 @@ bool Save_Game(const char *file_name, const char *descr)
 	/*
 	**	Save the save-game version, for loading verification
 	*/
-	unsigned long version = SAVEGAME_VERSION;
+	cnc_ulong version = SAVEGAME_VERSION;
 #ifdef FIXIT_CSII	//	checked - ajw 9/28/98
 	version++;
 #endif
@@ -554,7 +559,7 @@ bool Load_Game(const char *file_name)
 	/*
 	**	Read in & verify the save-game ID code
 	*/
-	unsigned long version;
+	cnc_ulong version;
 	if (fstraw.Get(&version, sizeof(version)) != sizeof(version)) {
 		return(false);
 	}
@@ -578,7 +583,7 @@ bool Load_Game(const char *file_name)
 	**	Remember the file position since we must seek back here to
 	**	perform the real saved game read.
 	*/
-	long pos = file.Seek(0, SEEK_CUR);
+	cnc_long pos = file.Seek(0, SEEK_CUR);
 
 	/*
 	**	Pass the rest of the file through the hash straw so that
@@ -1457,7 +1462,7 @@ void Decode_All_Pointers(void)
 bool Get_Savefile_Info(int id, char * buf, unsigned * scenp, HousesType * housep)
 {
 	char name[_MAX_FNAME+_MAX_EXT];
-	unsigned long version;
+	cnc_ulong version;
 	char descr_buf[DESCRIP_MAX];
 
 	/*

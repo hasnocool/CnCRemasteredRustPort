@@ -41,10 +41,13 @@ What the pre-pass does, idempotently:
 
 Usage: prepare_aadata.py [DIR]
 """
+import json
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
+
+from class_hierarchy import scan_hierarchy
 
 DEFAULT = (Path(__file__).resolve().parent.parent
            / "cpp" / "extracted" / "aadata")
@@ -118,7 +121,7 @@ int main()
 """
 
 EXPECTED = (
-    "size 36 320 440 448",
+    "size 36 320 432 440",
     "enum 0 1 6 7 -1 14 16 14",
     "enum2 1 0 0 3 2 0",
     "heap 7 7",
@@ -273,15 +276,41 @@ def probe(root: Path) -> None:
             fail("the probe emitted %d lines, expected %d"
                  % (len(lines), len(EXPECTED)))
 
+HOIST_ONLY_PAIRS = [
+    ("ObjectTypeClass", "AbstractTypeClass"),
+    ("TechnoTypeClass", "ObjectTypeClass"),
+    ("AircraftTypeClass", "TechnoTypeClass"),
+]
+
+
+def write_hierarchy(root: Path) -> None:
+    """Write hierarchy.json from the module headers for normalize."""
+    texts = {
+        "aadata.h": (root / "aadata.h").read_text(),
+        "aadatasub.h": (root / "aadatasub.h").read_text(),
+    }
+    manifest = scan_hierarchy(texts, hoist_only_pairs=HOIST_ONLY_PAIRS)
+    keep = set(HOIST_ONLY_PAIRS)
+    manifest["pairs"] = [
+        p for p in manifest["pairs"]
+        if (p["derived"], p["base"]) in keep]
+    (root / "hierarchy.json").write_text(
+        json.dumps(manifest, indent=2) + "\n")
+
 
 def main() -> int:
     root = (Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT).resolve()
     if not (root / "aadata.cpp").is_file():
         fail("%s does not hold the extraction" % root)
+    from cnc_long import pin_long_file
+    for f in sorted(root.rglob("*")):
+        if f.suffix in (".cpp", ".h", ".hpp") and f.is_file():
+            pin_long_file(f)
 
     assert_text(root)
     compile_extraction(root)
     probe(root)
+    write_hierarchy(root)
     print("prepare_aadata: function.h routed at aadata.h; 0 errors, "
           "%d closure names and %d probe lines verified"
           % (len(CLOSURE), len(EXPECTED)))

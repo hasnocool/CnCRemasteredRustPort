@@ -1,16 +1,19 @@
+#include <stdint.h>
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 //#include <string>
@@ -24,8 +27,8 @@ extern "C" __declspec(dllexport) int __cdecl CNC_Editor_Load_Map(char* cncdata_d
 extern "C" __declspec(dllexport) int __cdecl CNC_Editor_Load_Map_By_Scenario_Name(char* cncdata_directory, char* scenario_name);
 extern "C" __declspec(dllexport) int __cdecl CNC_Editor_Clear_Map();
 extern "C" __declspec(dllexport) int __cdecl CNC_Editor_Get_Map_Stats(int& map_width, int& map_height, int& theater);
-extern "C" __declspec(dllexport) int __cdecl CNC_Editor_Get_Cell_Data_By_Index(int cell_index, char* cell_name, unsigned long cell_name_size, int& template_type, int& template_icon_index);
-extern "C" __declspec(dllexport) int __cdecl CNC_Editor_Get_Cell_Data(int x, int y, char* cell_name, unsigned long cell_name_size, int& template_type, int& template_icon_index);
+extern "C" __declspec(dllexport) int __cdecl CNC_Editor_Get_Cell_Data_By_Index(int cell_index, char* cell_name, cnc_ulong cell_name_size, int& template_type, int& template_icon_index);
+extern "C" __declspec(dllexport) int __cdecl CNC_Editor_Get_Cell_Data(int x, int y, char* cell_name, cnc_ulong cell_name_size, int& template_type, int& template_icon_index);
 extern "C" __declspec(dllexport) int __cdecl CNC_Editor_Get_Cell_Texture_Buffer(int x, int y, int& out_width, int& out_height, SAFEARRAY*& out_texture_array);
 extern "C" __declspec(dllexport) int __cdecl CNC_Editor_Get_Scenario_Names(char* cncdata_directory);
 extern "C" __declspec(dllexport) int __cdecl CNC_Editor_Get_Template_Data(int template_type_index, SAFEARRAY*& template_points);
@@ -115,14 +118,14 @@ void CNC_Editor_Load_Mix_Files()
 		"EXPAND.MIX",
 		"HIRES1.MIX",
 		//"LORES1.MIX"
-		
-		"GENERAL.MIX",		
-		
+
+		"GENERAL.MIX",
+
 		"LOCAL.MIX",
 		"HIRES.MIX",
 		"NCHIRES.MIX",
 		"CONQUER.MIX",
-		
+
 		"RUSSIAN.MIX",
 		"ALLIES.MIX",
 
@@ -142,9 +145,9 @@ void CNC_Editor_Load_Mix_Files()
 	{
 		MFCD* file = new MFCD(MixFileNames[i], &FastKey);
 		file->Cache();
-		
+
 	}
-	
+
 }
 
 /**************************************************************************************************
@@ -352,7 +355,7 @@ extern "C" __declspec(dllexport) int __cdecl CNC_Editor_Load_Map_By_Scenario_Nam
 int LoadScenario()
 {
 	CCFileClass file(Scen.ScenarioName);
-	
+
 	if (!file.Is_Available())
 	{
 		return(EDITOR_COMMMAND_FAILURE);
@@ -366,7 +369,7 @@ int LoadScenario()
 		return(EDITOR_COMMMAND_FAILURE);
 	}
 
-	if (result == 2) 
+	if (result == 2)
 	{
 		//		if (Session.Type == GAME_NORMAL || Session.ScenarioIsOfficial) {
 					/*
@@ -374,7 +377,7 @@ int LoadScenario()
 					**	24 will not care if the message digest is in error. All other
 					**	maps will abort the scenario load.
 					*/
-		if (Scen.ScenarioName[2] != 'M' || Scen.Scenario >= 25) 
+		if (Scen.ScenarioName[2] != 'M' || Scen.Scenario >= 25)
 		{
 			return(EDITOR_COMMMAND_FAILURE);
 		}
@@ -387,7 +390,7 @@ int LoadScenario()
 	Map.Read_INI(ini);
 
 	EditorMapInitialized = true;
-	
+
 	return EDITOR_COMMMAND_SUCCESS;
 }
 
@@ -451,7 +454,7 @@ extern "C" __declspec(dllexport) int __cdecl CNC_Editor_Get_Map_Stats(int& map_w
 *
 * returns EDITOR_COMMMAND_SUCCESS on success, all other values are failure
 **************************************************************************************************/
-extern "C" __declspec(dllexport) int __cdecl CNC_Editor_Get_Cell_Data_By_Index(int cell_index, char* cell_name, unsigned long cell_name_size, int& template_type, int& template_icon_index)
+extern "C" __declspec(dllexport) int __cdecl CNC_Editor_Get_Cell_Data_By_Index(int cell_index, char* cell_name, cnc_ulong cell_name_size, int& template_type, int& template_icon_index)
 {
 	CELL index = (CELL)cell_index;
 
@@ -488,7 +491,7 @@ extern "C" __declspec(dllexport) int __cdecl CNC_Editor_Get_Cell_Data_By_Index(i
 * returns EDITOR_COMMMAND_SUCCESS on success, all other values are failure
 **************************************************************************************************/
 
-extern "C" __declspec(dllexport) int __cdecl CNC_Editor_Get_Cell_Data(int x, int y, char* cell_name, unsigned long cell_name_size, int& template_type, int& template_icon_index)
+extern "C" __declspec(dllexport) int __cdecl CNC_Editor_Get_Cell_Data(int x, int y, char* cell_name, cnc_ulong cell_name_size, int& template_type, int& template_icon_index)
 {
 	if (!EditorMapInitialized)
 	{

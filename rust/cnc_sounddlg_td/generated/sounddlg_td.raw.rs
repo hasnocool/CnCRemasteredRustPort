@@ -6,6 +6,10 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub type ThemeType = libc::c_char;
 pub const ThemeType_THEME_PICK_ANOTHER: ThemeType = -2;
 pub const ThemeType_THEME_NONE: ThemeType = -1;
@@ -46,7 +50,7 @@ pub unsafe fn Fixed_To_Cardinal_4(mut base: u32, mut fixed: u32) -> u32 {
 }
 pub unsafe fn Add_Long_To_Pointer_5(
     mut ptr: *const ::libc::c_void,
-    mut size: i64,
+    mut size: i32,
 ) -> *mut ::libc::c_void {
     return (((ptr as *const libc::c_char).offset((size) as isize)) as *mut ::libc::c_void);
 }
@@ -1846,7 +1850,7 @@ unsafe impl ListClass for MusicListClass {
                                 (index as u32),
                             )
                         })) as *const ::libc::c_void),
-                        1_i64,
+                        1,
                     )
                 }) as *mut libc::c_char)
                     .cast_const();
@@ -1872,7 +1876,7 @@ unsafe impl ListClass for MusicListClass {
                                 (index as u32),
                             )
                         })) as *const ::libc::c_void),
-                        1_i64,
+                        1,
                     )
                 }) as *mut libc::c_char)
                     .cast_const();
@@ -1924,7 +1928,7 @@ unsafe impl ListClass for MusicListClass {
                                 (index as u32),
                             )
                         })) as *const ::libc::c_void),
-                        1_i64,
+                        1,
                     )
                 }) as *mut libc::c_char)
                     .cast_const();
@@ -1950,7 +1954,7 @@ unsafe impl ListClass for MusicListClass {
                                 (index as u32),
                             )
                         })) as *const ::libc::c_void),
-                        1_i64,
+                        1,
                     )
                 }) as *mut libc::c_char)
                     .cast_const();

@@ -423,7 +423,7 @@ def main() -> int:
         );"""
     _bpipe_normalized = (
         "let mut bpipe: BufferPipe = std::mem::zeroed();\n"
-        "    BufferPipe::construct(&raw mut bpipe, \n"
+        "    BufferPipe::construct(&raw mut bpipe,\n"
         "                ((*std::cell::LazyCell::force_mut(&mut *&raw mut _staging_buffer_11)).as_mut_ptr()\n"
         "                    as *mut c_void),\n"
         "                (::std::mem::size_of::<[c_char; 32000]>() as i32)\n"

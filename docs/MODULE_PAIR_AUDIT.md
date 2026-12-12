@@ -1,6 +1,6 @@
 # CnC Remastered Rust Migration — Module Pair Audit
 
-**Date:** 2026-12-10  
+**Date:** 2026-12-11  
 **Method:** Script `tools/audit_pairs.py` ran against original C++ sources in `CnC_Remastered_Collection/REDALERT` (RA) and `CnC_Remastered_Collection/TIBERIANDAWN` (TD). Machine-readable output: `/tmp/pair_audit.json`. Summary: `/tmp/pair_audit_summary.txt`.
 
 ## Pair definitions
@@ -37,23 +37,22 @@ For each pair:
   - **Identical:** All paired original files hash-equal AND file sets equal (both sides have same .CPP/.H presence, and hashes match)
   - **Near-identical:** Similarity >= 95% but not identical (files differ but are very similar)
   - **Different:** Similarity < 95% OR file sets differ OR original files missing
-
-**Secondary data** (extracted dirs, generated Rust code) not included in primary verdict; audit focuses on original sources per contract.
+  - **Both-missing:** No original files on either side
 
 ## Results summary
 
 | Category | Total pairs | Identical | Near-identical | Different | Both-missing | File-set differ |
 |----------|-------------|-----------|----------------|-----------|--------------|-----------------|
-| **A: RA/TD** | 178 | 0 | 6 | 147 | 22 | 3 |
-| **B_RA: _w32 (RA)** | 1 | 0 | 0 | 0 | 1 | 0 |
-| **B_TD: _w32 (TD)** | 1 | 0 | 0 | 0 | 0 | 1 |
-| **Total (A+B)** | 180 | 0 | 6 | 147 | 23 | 4 |
+| **A: RA/TD** | 182 | 0 | 6 | 176 | 25 | 3 |
+| **B_RA: _w32 (RA)** | 1 | 0 | 0 | 1 | 1 | 0 |
+| **B_TD: _w32 (TD)** | 1 | 0 | 0 | 1 | 0 | 1 |
+| **Total (A+B)** | 184 | 0 | 6 | 178 | 26 | 4 |
 
-**RA/TD split for Category A:** All 178 pairs are RA/TD cross-game pairs by definition.
+**RA/TD split for Category A:** All 182 pairs are RA/TD cross-game pairs by definition.
 
-**Overlap:** 0 modules appear in both A and B categories. Totals reconcile: 178 + 1 + 1 = 180 pair instances, 180 unique mod-category combinations.
+**Overlap:** 0 modules appear in both A and B categories. Totals reconcile: 182 + 1 + 1 = 184 pair instances, 184 unique mod-category combinations.
 
-## Category A: RA/TD pairs (178 total)
+## Category A: RA/TD pairs (182 total)
 
 ### Near-identical pairs (6)
 
@@ -70,19 +69,19 @@ These 6 pairs have Jaccard similarity >= 95% but are not hash-identical (origina
 
 All 6 have hashes differ between RA and TD (C++ source differs but line overlap is very high).
 
-### Different pairs (172)
-Different umbrella =172
+### Different pairs (176)
 
-The 172 different pairs break down as follows (umbrella = 172):
-- Missing original files: 22
+The 176 different pairs break down as follows:
+
+- Both original file sets missing: 25
 - File-set differ: 3 — ini, internet, scenario
-- Similarity below 95% only (file sets equal, files present): 147
+- Similarity below 95% only (file sets equal, files present): 148
 
 **Reason breakdown:**
-- Missing original files: 22
+- Both original file sets missing: 25
 - File-set differ (RA CPP+H, TD CPP only; also similarity <95%): 3 — ini, internet, scenario
-- Similarity below 95% only (file sets equal, files present): 147
-- Both original file sets missing: 22
+- Similarity below 95% only (file sets equal, files present): 148
+- Both original file sets missing: 25
 
 ### Identical pairs (0)
 
@@ -94,11 +93,11 @@ Zero RA/TD pairs are fully hash-identical between REDALERT and TIBERIANDAWN orig
 
 | Mod | Primary crate | _w32 crate | Classification | Reason |
 |-----|---------------|------------|----------------|--------|
-| palette | cnc_palette | cnc_palette_w32 | Different | Both original file sets missing |
+| palette | cnc_palette | cnc_palette_w32 | Both-missing | Both original file sets missing |
 
 **Identical:** 0  
 **Near-identical:** 0  
-**Different:** 1
+**Both-missing:** 1
 
 Only `palette` has both base and _w32 crates in RA. Most RA _w32 crates (23 total) lack a corresponding base crate without _w32 suffix (e.g., `cnc_buffer_w32` exists but `cnc_buffer` does not).
 
@@ -106,11 +105,11 @@ Only `palette` has both base and _w32 crates in RA. Most RA _w32 crates (23 tota
 
 | Mod | Primary crate | _w32 crate | Classification | Reason |
 |-----|---------------|------------|----------------|--------|
-| alloc | cnc_alloc_td | cnc_alloc_w32_td | Different | Second original file set missing |
+| alloc | cnc_alloc_td | cnc_alloc_w32_td | File-set differ | Second original file set missing |
 
 **Identical:** 0  
 **Near-identical:** 0  
-**Different:** 1
+**File-set differ:** 1
 
 Only `alloc` has both base TD crate and _w32_td variant. Most TD _w32_td crates (29 total) lack a corresponding base TD crate without _w32 (e.g., `cnc_buffer_w32_td` exists but `cnc_buffer_td` does not).
 
@@ -121,7 +120,7 @@ Only `alloc` has both base TD crate and _w32_td variant. Most TD _w32_td crates 
 **`cnc__diptabl_w32` / `cnc__diptabl_w32_td`**
 - Double underscore prefix (`__diptabl` instead of `diptabl`)
 - Forms a Category A pair (mod = `_diptabl_w32`)
-- Classification: Different (both original file sets missing)
+- Classification: Both-missing (both original file sets missing)
 - No base `cnc_diptabl` or `cnc_diptabl_w32` (single underscore) exists
 
 **`cnc_ipx95_ra`**
@@ -154,28 +153,28 @@ Only `alloc` has both base TD crate and _w32_td variant. Most TD _w32_td crates 
 
 ## Diff reason breakdown
 
-### Category A (178 pairs)
+### Category A (182 pairs)
 - **Identical:** 0 (0.0%)
-- **Different — similarity below 95%:** 147 (82.6%)
-- **Near-identical (95-99.9%):** 6 (3.4%)
-- **Different — both originals missing:** 22 (12.4%)
+- **Different — similarity below 95%:** 148 (81.3%)
+- **Near-identical (95-99.9%):** 6 (3.3%)
+- **Both-missing originals:** 25 (13.7%)
 - **Different — file-set differ:** 3 (1.7%) — ini, internet, scenario
 
 ### Category B_RA (1 pair)
-- **Different — both originals missing:** 1 (100%)
+- **Both-missing — both originals missing:** 1 (100%)
 
 ### Category B_TD (1 pair)
-- **Different — file-set differ:** 1 (100%)
+- **File-set differ:** 1 (100%)
 
 **Top diff reasons overall:**
-Similarity below 95% (files present but different): 147 pairs (82.6% of A)
+Similarity below 95% (files present but different): 148 pairs (81.3% of A)
 File set mismatch: 3 pairs (1.7% of A) — ini, internet, scenario
-3. Both original file sets missing: 22 pairs (12.4% of A)
+25. Both original file sets missing: 25 pairs (13.7% of A)
 
 ## Method and reproducibility
 
 **Script:** `tools/audit_pairs.py`  
-**Command:** `python3 tools/audit_pairs.py`
+**Command:** `python3 tools/audit_pairs.py`  
 **Outputs:**
 - `/tmp/pair_audit.json` — machine-readable full results
 - `/tmp/pair_audit_summary.txt` — human-readable summary
@@ -198,6 +197,8 @@ File set mismatch: 3 pairs (1.7% of A) — ini, internet, scenario
 
 **Threshold:** >= 95% = Near-identical, < 95% = Different. Identical requires 100% hash equality.
 
+**Per-side lookup fix:** The script bug was in `get_original_files()` which searched both REDALERT and TIBERIANDAWN for any crate, returning the first hit for both RA and TD crates — causing RA vs TD = same path vs itself → false identical 153. Fixed: RA crate → REDALERT only, TD crate → TIBERIANDAWN only. This correctly produces 0 identical, 6 near-identical A pairs.
+
 ## Caveats
 
 **Audit only — no merges made.** This report documents pair similarities for Recommendation 2. No crates were merged, renamed, or deleted. No code or tooling was changed.
@@ -206,10 +207,8 @@ File set mismatch: 3 pairs (1.7% of A) — ini, internet, scenario
 
 **Primary vs secondary:** Verdicts based solely on original .CPP/.H files. Extracted directories (`cpp/extracted/`) and generated Rust code (`src/generated.rs`) were not compared in primary classification. Secondary comparison would require separate audit.
 
-**Missing originals:** 22 A pairs lack original files (the `_w32` modules where both originals are absent). The B_RA palette and B_TD alloc pairs also lack original files. These may use alternative naming, be Windows-only implementations, or have originals elsewhere in the collection. Absence of files does not imply crates are valid — only that original-source comparison is not possible under current naming rules.
+**Missing originals:** 25 A pairs lack original files (the `_w32` modules where both originals are absent). The B_RA palette and B_TD alloc pairs also lack original files. These may use alternative naming, be Windows-only implementations, or have originals elsewhere in the collection. Absence of files does not imply crates are valid — only that original-source comparison is not possible under current naming rules.
 
 **Near-identical pairs:** 6 pairs fall in 95-99.9% similarity range. These require manual review for potential consolidation opportunities, but crates remain separate per Rec1.
 
 **Double suffix handling:** `_w32_td` treated as single suffix (7 chars). Stripping `_w32_td` from `cnc_<mod>_w32_td` yields `cnc_<mod>`, then TD base is `cnc_<mod>_td`. Modules with `_td_td` (e.g., `tcpip_td_td`) are distinct crates, not stripped twice.
-
-**Per-side lookup fix:** The script bug was in `get_original_files()` which searched both REDALERT and TIBERIANDAWN for any crate, returning the first hit for both RA and TD crates — causing RA vs TD = same path vs itself → false identical 153. Fixed: RA crate → REDALERT only, TD crate → TIBERIANDAWN only. This correctly produces 0 identical, 6 near-identical A pairs.

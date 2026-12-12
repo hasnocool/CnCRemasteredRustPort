@@ -148,7 +148,7 @@ def assert_shipped_values(text: str) -> None:
             "Red Alert value -- expected exactly the read and create "
             "paths to clear it")
     # The initialiser of the flag is the shipped FALSE.
-    if not re.search(r"InterpolationPaletteChanged_\d+_SyncCell\(unsafe \{  0 \n    \}\)",
+    if not re.search(r"InterpolationPaletteChanged_\d+_SyncCell\(unsafe \{  0\n    \}\)",
                      text):
         raise SystemExit(
             "patch_interpal_output: the flag initialiser disagrees with the "

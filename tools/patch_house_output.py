@@ -49,7 +49,7 @@ RAFT = r'''
 
 pub static mut ChronalVortex_41: std::cell::LazyCell<ChronalVortexClass> =
     std::cell::LazyCell::new(|| unsafe { std::mem::zeroed() });
-pub static mut Frame_42: std::cell::LazyCell<i64> =
+pub static mut Frame_42: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { std::mem::zeroed() });
 pub static mut Keyboard_49: std::cell::LazyCell<*mut KeyboardClass> =
     std::cell::LazyCell::new(|| std::ptr::null_mut());

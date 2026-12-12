@@ -313,7 +313,7 @@ def main() -> int:
                                     let mut __p =
                                         (unsafe { As_Animation_122(self.VirtualAnimTarget, true) });
                                     if !__p.is_null() {
-                                        
+
                                         ::std::mem::drop(Box::from_raw(__p))
                                     }
                                 };""",
@@ -519,6 +519,9 @@ def main() -> int:
                 "unsafe fn Middle(this: *mut Self) {",
                 "unsafe fn Chain(this: *mut Self) {"):
         text = replace_once(text, sig, "pub " + sig, sig)
+    # StageClass default ctor: Timer construct_1 takes u32 (pinned long).
+    text = replace_once(text, "CDTimerClass_FrameTimerClass_::construct_1(&raw mut (*this).Timer, 0_u64)",
+                        "CDTimerClass_FrameTimerClass_::construct_1(&raw mut (*this).Timer, 0_u32)", "StageClass Timer 0_u32")
 
     if "Box::from_raw" in text:
         raise SystemExit("patch_anim_output: a Box::from_raw survived the patch")

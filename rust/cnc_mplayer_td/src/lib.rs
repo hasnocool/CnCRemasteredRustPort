@@ -335,12 +335,12 @@ pub fn set_last_message(text: &str) {
 }
 
 pub fn set_random(value: u64) {
-    unsafe { CNC_MPlayer_Random_Set_64(value) }
+    unsafe { CNC_MPlayer_Random_Set_64(value as u32) }
 }
 
 pub fn file_put(name: &str, data: &[u8]) {
     let n = CString::new(name.split('\0').next().unwrap_or("")).unwrap();
-    unsafe { CNC_File_Put_57(n.as_ptr(), data.as_ptr(), data.len() as i64) }
+    unsafe { CNC_File_Put_57(n.as_ptr(), data.as_ptr(), data.len() as i32) }
 }
 
 pub fn file_clear() {

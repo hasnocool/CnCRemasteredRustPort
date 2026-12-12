@@ -179,7 +179,7 @@ impl Default for FileClass {
         unsafe {
             {
                 let mut __v: FileClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -198,7 +198,7 @@ impl Default for FuseClass {
         unsafe {
             {
                 let mut __v: FuseClass = std::mem::zeroed();
-                
+
                 __v
             }
         }

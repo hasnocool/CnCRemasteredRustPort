@@ -1,3 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // Closure TIBERIANDAWN/QUEUE.CPP needs, narrowed to the reached slice with
 // shipped spellings/values (DEFINES.H, SESSION.H, EXTERNS.H, FTIMER.H,
 // WIN32LIB/TIMER.H). Stateful dependencies are recorders with identical
@@ -28,11 +33,11 @@
 
 template<class T> static T MAX(T a, T b) { return a > b ? a : b; }
 template<class T> static T MIN(T a, T b) { return a < b ? a : b; }
-static inline unsigned long max(unsigned long a, unsigned long b) { return a > b ? a : b; }
-static inline unsigned long max(unsigned long a, int b) { return a > (unsigned long)b ? a : (unsigned long)b; }
+static inline cnc_ulong max(cnc_ulong a, cnc_ulong b) { return a > b ? a : b; }
+static inline cnc_ulong max(cnc_ulong a, int b) { return a > (cnc_ulong)b ? a : (cnc_ulong)b; }
 static inline int max(int a, int b) { return a > b ? a : b; }
-static inline long max(long a, long b) { return a > b ? a : b; }
-static inline unsigned long min(unsigned long a, unsigned long b) { return a < b ? a : b; }
+static inline cnc_long cnc_queue_max_long(cnc_long a, cnc_long b) { return a > b ? a : b; }
+static inline cnc_ulong min(cnc_ulong a, cnc_ulong b) { return a < b ? a : b; }
 static inline int min(int a, int b) { return a < b ? a : b; }
 
 typedef int16_t CELL;
@@ -119,28 +124,28 @@ struct NoInitClass {};
 extern int32_t Frame;
 class CountDownTimerClass {
 	public:
-		long DelayTime;
+		cnc_long DelayTime;
 		bool Started;
 		CountDownTimerClass(void) : DelayTime(0), Started(false) {}
-		long Set(long set, int start);
-		long Time(void) const;
-		long Reset(int start);
-		long Stop(void);
-		long Start(void);
+		cnc_long Set(cnc_long set, int start);
+		cnc_long Time(void) const;
+		cnc_long Reset(int start);
+		cnc_long Stop(void);
+		cnc_long Start(void);
 };
 class TCountDownTimerClass {
 	public:
-		long Started;
-		long DelayTime;
-		TCountDownTimerClass(long set=0) { Set(set); }
-		operator long(void) const { return Time(); }
-		void Set(long set) { Started = Frame; DelayTime = set; }
+		cnc_long Started;
+		cnc_long DelayTime;
+		TCountDownTimerClass(cnc_long set=0) { Set(set); }
+		operator cnc_long(void) const { return Time(); }
+		void Set(cnc_long set) { Started = Frame; DelayTime = set; }
 		void Clear(void) { Started = -1; DelayTime = 0; }
-		long Get_Start(void) const { return Started; }
-		long Get_Delay(void) const { return DelayTime; }
+		cnc_long Get_Start(void) const { return Started; }
+		cnc_long Get_Delay(void) const { return DelayTime; }
 		bool Active(void) const { return Started != -1; }
 		int Expired(void) const { return Time() == 0; }
-		long Time(void) const { long remain = DelayTime - (Frame - Started); if (remain < 0) remain = 0; return remain; }
+		cnc_long Time(void) const { cnc_long remain = DelayTime - (Frame - Started); if (remain < 0) remain = 0; return remain; }
 };
 
 /* ---- houses ---- */
@@ -255,8 +260,8 @@ class ConnManClass {
 		int Get_Private_Message(char *buf, int *len, int *id);
 		void Send_Private_Message(void *buf, int len, int ack_req);
 		int Private_Num_Send(void) const;
-		unsigned long Response_Time(void) const;
-		void Set_Timing(unsigned long retry, int maxretries, unsigned long timeout);
+		cnc_ulong Response_Time(void) const;
+		void Set_Timing(cnc_ulong retry, int maxretries, cnc_ulong timeout);
 		void Reset_Response_Time(void);
 		void Configure_Debug(int a, int b, int c, char **names, int d);
 		void Mono_Debug_Print(int a, int b);
@@ -312,14 +317,14 @@ void Send_Statistics_Packet(void);
 
 /* ---- flat TD globals (EXTERNS.H) ---- */
 extern bool GameActive;
-extern unsigned long ScenarioCRC;
+extern cnc_ulong ScenarioCRC;
 extern GameType GameToPlay;
 extern int PlaybackGame;
 extern int RecordGame;
 extern int AllowAttract;
 extern CommProtocolType CommProtocol;
-extern unsigned long FrameSendRate;
-extern unsigned long MPlayerMaxAhead;
+extern cnc_ulong FrameSendRate;
+extern cnc_ulong MPlayerMaxAhead;
 extern int MPlayerMax;
 extern int MPlayerCount;
 extern unsigned char MPlayerLocalID;
@@ -359,8 +364,8 @@ void CNC_Queue_SetFrame(int v);
 int CNC_Queue_GetFrame(void);
 void CNC_Queue_SetGameActive(int v);
 int CNC_Queue_GetGameActive(void);
-void CNC_Queue_SetScenarioCRC(unsigned long v);
-unsigned long CNC_Queue_GetScenarioCRC(void);
+void CNC_Queue_SetScenarioCRC(cnc_ulong v);
+cnc_ulong CNC_Queue_GetScenarioCRC(void);
 void CNC_Queue_SetSpecialDialog(int v);
 void CNC_Queue_SetPlayerHouse(int idx);
 int CNC_Queue_GetPlayerHouseId(void);
@@ -384,9 +389,9 @@ int CNC_Queue_ConnSendCount(void);
 int CNC_Queue_ConnLastSendLen(void);
 int CNC_Queue_ConnLastAck(void);
 int CNC_Queue_ConnSentBytes(void *buf, int cap);
-void CNC_Queue_SetResponseTime(unsigned long v);
+void CNC_Queue_SetResponseTime(cnc_ulong v);
 void CNC_Queue_SetPrivateNumSend(int v);
-void CNC_Queue_ConnGetTiming(unsigned long *retry, int *maxretries, unsigned long *timeout);
+void CNC_Queue_ConnGetTiming(cnc_ulong *retry, int *maxretries, cnc_ulong *timeout);
 void CNC_Queue_KeyboardSet(int checkkeynum, int getkey, int checkkey, int getkeynum);
 void CNC_Queue_MouseSet(int x, int y);
 int CNC_Queue_CallBackCount(void);

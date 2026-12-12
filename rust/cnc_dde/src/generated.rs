@@ -1,12 +1,24 @@
 use std::ffi::{c_char, c_void};
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 #[repr(C)]
 #[derive(Copy, Clone)]
 pub struct CNC_DDE_Record {
     pub UninitCalls: i32,
-    pub UninitId: u64,
+    pub UninitId: u32,
     pub UninitResult: i32,
     pub ConnectCalls: i32,
-    pub ConnectId: u64,
+    pub ConnectId: u32,
     pub ConnectName: *mut c_void,
     pub ConnectTopic: *mut c_void,
     pub ConnectContext: *mut c_void,
@@ -15,12 +27,12 @@ pub struct CNC_DDE_Record {
     pub DisconnectHandle: *mut c_void,
     pub DisconnectResult: i32,
     pub TransactCalls: i32,
-    pub TransactLen: u64,
+    pub TransactLen: u32,
     pub TransactConv: *mut c_void,
     pub TransactTopic: *mut c_void,
     pub TransactFormat: u32,
     pub TransactType: u32,
-    pub TransactTimeout: u64,
+    pub TransactTimeout: u32,
     pub TransactResult: *mut c_void,
     pub TransactData: [u8; 64],
     pub TransactDataLen: i32,
@@ -30,10 +42,10 @@ impl Default for CNC_DDE_Record {
         unsafe {
             CNC_DDE_Record {
                 UninitCalls: 0_i32,
-                UninitId: 0_u64,
+                UninitId: 0_u32,
                 UninitResult: 0_i32,
                 ConnectCalls: 0_i32,
-                ConnectId: 0_u64,
+                ConnectId: 0_u32,
                 ConnectName: std::ptr::null_mut(),
                 ConnectTopic: std::ptr::null_mut(),
                 ConnectContext: std::ptr::null_mut(),
@@ -42,12 +54,12 @@ impl Default for CNC_DDE_Record {
                 DisconnectHandle: std::ptr::null_mut(),
                 DisconnectResult: 0_i32,
                 TransactCalls: 0_i32,
-                TransactLen: 0_u64,
+                TransactLen: 0_u32,
                 TransactConv: std::ptr::null_mut(),
                 TransactTopic: std::ptr::null_mut(),
                 TransactFormat: 0_u32,
                 TransactType: 0_u32,
-                TransactTimeout: 0_u64,
+                TransactTimeout: 0_u32,
                 TransactResult: std::ptr::null_mut(),
                 TransactData: [0_u8; 64],
                 TransactDataLen: 0_i32,
@@ -80,7 +92,7 @@ unsafe impl<T> Sync for Record_4_SyncCell<T> {}
 unsafe impl<T> Send for Record_4_SyncCell<T> {}
 
 unsafe fn __static_init_Record_4() -> Record_4_SyncCell<CNC_DDE_Record> {
-    Record_4_SyncCell(unsafe {  <CNC_DDE_Record>::default() 
+    Record_4_SyncCell(unsafe {  <CNC_DDE_Record>::default()
     })
 }
 
@@ -132,7 +144,7 @@ pub unsafe fn DdeUninitialize_11(mut idInst: u64) -> i32 {
     (*Record_4_get_mut())
         .UninitCalls
         .postfix_inc();
-    (*Record_4_get_mut()).UninitId = idInst;
+    (*Record_4_get_mut()).UninitId = (idInst as u32);
     return (*Record_4_get_mut()).UninitResult;
 }
 pub unsafe fn DdeConnect_12(
@@ -144,7 +156,7 @@ pub unsafe fn DdeConnect_12(
     (*Record_4_get_mut())
         .ConnectCalls
         .postfix_inc();
-    (*Record_4_get_mut()).ConnectId = idInst;
+    (*Record_4_get_mut()).ConnectId = (idInst as u32);
     (*Record_4_get_mut()).ConnectName = hszService;
     (*Record_4_get_mut()).ConnectTopic = hszTopic;
     (*Record_4_get_mut()).ConnectContext = pcc;
@@ -167,16 +179,16 @@ pub unsafe fn DdeClientTransaction_14(
     mut dwTimeout: u64,
     mut pdwResult: *mut u64,
 ) -> *mut c_void {
-    let mut n: u64 = cbDataSize;
+    let mut n: u32 = (cbDataSize as u32);
     (*Record_4_get_mut())
         .TransactCalls
         .postfix_inc();
-    (*Record_4_get_mut()).TransactLen = cbDataSize;
+    (*Record_4_get_mut()).TransactLen = (cbDataSize as u32);
     (*Record_4_get_mut()).TransactConv = hConv;
     (*Record_4_get_mut()).TransactTopic = hszItem;
     (*Record_4_get_mut()).TransactFormat = wFmt;
     (*Record_4_get_mut()).TransactType = wType;
-    (*Record_4_get_mut()).TransactTimeout = dwTimeout;
+    (*Record_4_get_mut()).TransactTimeout = (dwTimeout as u32);
     (*Record_4_get_mut()).TransactDataLen =
         if ((n as usize) > (::std::mem::size_of::<[u8; 64]>())) {
             (::std::mem::size_of::<[u8; 64]>() as i32)
@@ -208,6 +220,18 @@ pub unsafe fn DdeClientTransaction_14(
     };
     return (*Record_4_get_mut()).TransactResult;
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 impl Instance_Class {
 pub unsafe fn construct(
         this: *mut Self,
@@ -330,7 +354,7 @@ unsafe impl<T> Sync for id_inst_1_SyncCell<T> {}
 unsafe impl<T> Send for id_inst_1_SyncCell<T> {}
 
 unsafe fn __static_init_id_inst_1() -> id_inst_1_SyncCell<u64> {
-    id_inst_1_SyncCell(unsafe {  0_u64 
+    id_inst_1_SyncCell(unsafe {  0_u64
     })
 }
 
@@ -363,7 +387,7 @@ unsafe impl<T> Sync for process_pokes_2_SyncCell<T> {}
 unsafe impl<T> Send for process_pokes_2_SyncCell<T> {}
 
 unsafe fn __static_init_process_pokes_2() -> process_pokes_2_SyncCell<i32> {
-    process_pokes_2_SyncCell(unsafe {  0_i32 
+    process_pokes_2_SyncCell(unsafe {  0_i32
     })
 }
 
@@ -396,7 +420,7 @@ unsafe impl<T> Sync for ascii_name_3_SyncCell<T> {}
 unsafe impl<T> Send for ascii_name_3_SyncCell<T> {}
 
 unsafe fn __static_init_ascii_name_3() -> ascii_name_3_SyncCell<[c_char; 32]> {
-    ascii_name_3_SyncCell(unsafe {  [(0 as c_char); 32] 
+    ascii_name_3_SyncCell(unsafe {  [(0 as c_char); 32]
     })
 }
 

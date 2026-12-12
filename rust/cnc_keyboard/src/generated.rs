@@ -263,7 +263,7 @@ impl Default for WWKeyboardClass {
         unsafe {
             {
                 let mut __v: WWKeyboardClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -537,7 +537,7 @@ unsafe impl<T> Sync for _Kbd_0_SyncCell<T> {}
 unsafe impl<T> Send for _Kbd_0_SyncCell<T> {}
 
 unsafe fn __static_init__Kbd_0() -> _Kbd_0_SyncCell<*mut WWKeyboardClass> {
-    _Kbd_0_SyncCell(unsafe {  std::ptr::null_mut() 
+    _Kbd_0_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 

@@ -1,16 +1,19 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 /* $Header:   F:\projects\c&c\vcs\code\unit.cpv   2.17   16 Oct 1995 16:48:28   JOE_BOSTIC  $ */
@@ -220,38 +223,38 @@ void Turret_Adjust(DirType dir, int &x, int &y)
 	static struct {
 		signed char X,Y;
 	} _adjust[32] = {
-	  	{1,2},	// N
-	  	{-1,1},
-	  	{-2,0},
-	  	{-3,0},
-	  	{-3,1},	// NW
-	  	{-4,-1},
-	  	{-4,-1},
-	  	{-5,-2},
-	  	{-5,-3},	// W
-	  	{-5,-3},
-	  	{-3,-3},
-	  	{-3,-4},
-	  	{-3,-4},	// SW
-	  	{-3,-5},
-	  	{-2,-5},
-	  	{-1,-5},
-	  	{0,-5},	// S
-	  	{1,-6},
-	  	{2,-5},
-	  	{3,-5},
-	  	{4,-5},	// SE
-	  	{6,-4},
-	  	{6,-3},
-	  	{6,-3},
-	  	{6,-3},	// E
-	  	{5,-1},
-	  	{5,-1},
-	  	{4,0},
-	  	{3,0},	// NE
-	  	{2,0},
-	  	{2,1},
-	  	{1,2}
+		{1,2},	// N
+		{-1,1},
+		{-2,0},
+		{-3,0},
+		{-3,1},	// NW
+		{-4,-1},
+		{-4,-1},
+		{-5,-2},
+		{-5,-3},	// W
+		{-5,-3},
+		{-3,-3},
+		{-3,-4},
+		{-3,-4},	// SW
+		{-3,-5},
+		{-2,-5},
+		{-1,-5},
+		{0,-5},	// S
+		{1,-6},
+		{2,-5},
+		{3,-5},
+		{4,-5},	// SE
+		{6,-4},
+		{6,-3},
+		{6,-3},
+		{6,-3},	// E
+		{5,-1},
+		{5,-1},
+		{4,0},
+		{3,0},	// NE
+		{2,0},
+		{2,1},
+		{1,2}
 	};
 
 	int index = Facing_To_32(dir);
@@ -584,7 +587,7 @@ FireErrorType UnitClass::Can_Fire(TARGET target, int which) const
  * HISTORY:                                                                                    *
  *   05/22/1994 JLB : Created.                                                                 *
  *=============================================================================================*/
-RadioMessageType UnitClass::Receive_Message(RadioClass * from, RadioMessageType message, long & param)
+RadioMessageType UnitClass::Receive_Message(RadioClass * from, RadioMessageType message, cnc_long & param)
 {
 	Validate();
 	switch (message) {
@@ -704,7 +707,7 @@ RadioMessageType UnitClass::Receive_Message(RadioClass * from, RadioMessageType 
 						if (cell == 0) {
 							Transmit_Message(RADIO_OVER_OUT, from);
 						} else {
-							param = (long)::As_Target(cell);
+							param = (cnc_long)::As_Target(cell);
 
 							if (!is_busy && !IsDriving) {
 								Do_Turn(dir);
@@ -732,7 +735,7 @@ RadioMessageType UnitClass::Receive_Message(RadioClass * from, RadioMessageType 
 							*/
 							if (Transmit_Message(RADIO_MOVE_HERE, param, from) == RADIO_YEA_NOW_WHAT) {
 								if (Is_Door_Open() || Target_Legal(TarCom)) {
-									param = (long)As_Target();
+									param = (cnc_long)As_Target();
 									Transmit_Message(RADIO_TETHER);
 									if (Transmit_Message(RADIO_MOVE_HERE, param, from) != RADIO_ROGER) {
 										Transmit_Message(RADIO_OVER_OUT, from);
@@ -1174,7 +1177,7 @@ UnitClass::~UnitClass(void)
 		//
 		House->Tracking_Remove(this);
 #endif // USE_RA_AI
-		
+
 		/*
 		**	If there are any cargo members, delete them.
 		*/
@@ -1574,7 +1577,7 @@ bool UnitClass::Goto_Clear_Spot(void)
 	}
 
 	if (!Target_Legal(NavCom)) {
-		
+
 #ifndef USE_RA_AI
 		/*
 		**	This scan table is skewed to north scanning only. This should
@@ -2633,7 +2636,7 @@ int UnitClass::Mission_Unload(void)
 						} else {
 							/*
 							** Functionality from Red Alert for AI. ST - 7/25/2019 3:09PM
-							*/			  
+							*/
 #ifndef USE_RA_AI
 							Assign_Mission(MISSION_GUARD);
 #else //USE_RA_AI
@@ -2651,7 +2654,7 @@ int UnitClass::Mission_Unload(void)
 #ifdef USE_RA_AI
 					/*
 					** Functionality from Red Alert for AI. ST - 7/25/2019 3:09PM
-					*/			  
+					*/
 					if (GameToPlay != GAME_NORMAL) {
 						if (!IsDeploying) {
 							Assign_Mission(MISSION_GUARD);
@@ -2778,7 +2781,7 @@ int UnitClass::Mission_Harvest(void)
 					Status = FINDHOME;
 				} else {
 					if (!Goto_Tiberium() && !Target_Legal(NavCom))	{
-					  	ArchiveTarget = TARGET_NONE;
+						ArchiveTarget = TARGET_NONE;
 						Status = FINDHOME;
 					} else {
 						Status = HARVESTING;

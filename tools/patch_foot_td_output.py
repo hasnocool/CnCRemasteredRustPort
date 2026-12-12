@@ -71,7 +71,7 @@ macro_rules! switch {
     };
 }
 
-pub static mut Frame_17: std::cell::LazyCell<i64> =
+pub static mut Frame_17: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { std::mem::zeroed() });
 pub static mut SpecialFlag_30: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| false);
@@ -117,14 +117,14 @@ FOOT_DEFAULT = '''
     // writes; the normaliser drops the default constructor.
     pub unsafe fn construct(this: *mut Self) {
         TechnoClass::construct(this as *mut TechnoClass);
-        (&raw mut (*this).IsInitiated).write(0_u32);
-        (&raw mut (*this).IsNewNavCom).write(0_u32);
-        (&raw mut (*this).IsPlanningToLook).write(0_u32);
-        (&raw mut (*this).IsDeploying).write(0_u32);
-        (&raw mut (*this).IsFiring).write(0_u32);
-        (&raw mut (*this).IsRotating).write(0_u32);
-        (&raw mut (*this).IsDriving).write(0_u32);
-        (&raw mut (*this).IsUnloading).write(0_u32);
+        (*this).set_IsInitiated(0);
+        (*this).set_IsNewNavCom(0);
+        (*this).set_IsPlanningToLook(0);
+        (*this).set_IsDeploying(0);
+        (*this).set_IsFiring(0);
+        (*this).set_IsRotating(0);
+        (*this).set_IsDriving(0);
+        (*this).set_IsUnloading(0);
         (&raw mut (*this).Speed).write(0_u8);
         (&raw mut (*this).NavCom).write(0_u16);
         (&raw mut (*this).SuspendedNavCom).write(0_u16);
@@ -132,19 +132,19 @@ FOOT_DEFAULT = '''
         (&raw mut (*this).Group).write(0_u8);
         (&raw mut (*this).Member).write(std::ptr::null_mut());
         (&raw mut (*this).Path).write([(0 as c_char); 9]);
-        TCountDownTimerClass::construct(&raw mut (*this).PathDelay, 0_i64);
+        TCountDownTimerClass::construct(&raw mut (*this).PathDelay, 0_i32);
         (&raw mut (*this).TryTryAgain).write(0_i32);
-        TCountDownTimerClass::construct(&raw mut (*this).BaseAttackTimer, 0_i64);
+        TCountDownTimerClass::construct(&raw mut (*this).BaseAttackTimer, 0_i32);
         (&raw mut (*this).HeadToCoord).write(0_u32);
         (&raw mut (*this).SaveLoadPadding).write([0_u8; 16]);
-        (*this).IsDriving = (false as u32);
-        (*this).IsInitiated = (false as u32);
-        (*this).IsPlanningToLook = (false as u32);
-        (*this).IsDeploying = (false as u32);
-        (*this).IsNewNavCom = (false as u32);
-        (*this).IsFiring = (false as u32);
-        (*this).IsRotating = (false as u32);
-        (*this).IsUnloading = (false as u32);
+        (*this).set_IsDriving(0);
+        (*this).set_IsInitiated(0);
+        (*this).set_IsPlanningToLook(0);
+        (*this).set_IsDeploying(0);
+        (*this).set_IsNewNavCom(0);
+        (*this).set_IsFiring(0);
+        (*this).set_IsRotating(0);
+        (*this).set_IsUnloading(0);
         (*this).NavCom = (0_u16);
         (*this).SuspendedNavCom = (0_u16);
         (*this).Path[(0) as usize] = FacingType_FACING_NONE;
@@ -153,7 +153,7 @@ FOOT_DEFAULT = '''
         (*this).Team = std::ptr::null_mut();
         (unsafe {
             let mut _arg0: TCountDownTimerClass = std::mem::zeroed();
-            TCountDownTimerClass::construct(&raw mut _arg0, 0_i64);
+            TCountDownTimerClass::construct(&raw mut _arg0, 0_i32);
             (*this).PathDelay = _arg0;
         });
         (*this).TryTryAgain = (anon_34_PATH_RETRY as i32);
@@ -174,6 +174,13 @@ FOOT_DEFAULT = '''
 
 def fail(msg):
     raise SystemExit("patch_foot_td_output: " + msg)
+
+
+def struct_block(text, name):
+    m = re.search(r"pub struct " + re.escape(name) + r" \{([^}]*)\}", text, re.S)
+    if not m:
+        fail("struct %s not found" % name)
+    return m.group(0)
 
 
 def struct_fields(text, name):
@@ -342,17 +349,22 @@ def main():
         r"crate::\1(")
 
     # --- publish FootClass methods ---
-    start = text.index("impl FootClass {")
-    end = text.index("\nimpl ", start + 1)
-    block = text[start:end]
-    block2 = re.sub(r"\n(    |)unsafe fn ", r"\npub unsafe fn ", block)
-    block2 = block2.replace("\nunsafe fn ", "\npub unsafe fn ")
-    block2 = block2.replace("(&raw mut (*this).SaveLoadPadding).write([0_u8; 16]);",
-                            "(&raw mut (*this).SaveLoadPadding_FootClass).write([0_u8; 16]);")
-    block2 = re.sub(r"\n(    |)unsafe fn construct_1", r"\npub unsafe fn construct_1", block2)
-    if "pub unsafe fn Mission_Move" not in block2 and "pub unsafe fn Mission_Move" not in text[start:end]:
-        pass
-    text = text[:start] + block2 + text[end:]
+    # Every `impl FootClass` block (the methods impl the bitfields pass's
+    # accessor impl precedes it, so publish all of them, not just the
+    # first).
+    _spans = [(m.start(), m.end()) for m in
+              re.finditer(r"impl FootClass \{", text)]
+    for _s, _se in reversed(_spans):
+        _end = text.find("\nimpl ", _se)
+        if _end < 0:
+            _end = len(text)
+        _block = text[_s:_end]
+        _block2 = re.sub(r"\n(    |)unsafe fn ", r"\npub unsafe fn ", _block)
+        _block2 = _block2.replace("\nunsafe fn ", "\npub unsafe fn ")
+        _block2 = _block2.replace("(&raw mut (*this).SaveLoadPadding).write([0_u8; 16]);",
+                                "(&raw mut (*this).SaveLoadPadding_FootClass).write([0_u8; 16]);")
+        _block2 = re.sub(r"\n(    |)unsafe fn construct_1", r"\npub unsafe fn construct_1", _block2)
+        text = text[:_s] + _block2 + text[_end:]
 
     sub(r"#\[derive\(Clone\)\]\npub struct TCountDownTimerClass",
         "#[derive(Copy, Clone, Default)]\npub struct TCountDownTimerClass")
@@ -376,6 +388,33 @@ def main():
             fail("stray %s route remains" % bad)
     if text.count("{") != text.count("}"):
         fail("braces do not balance")
+
+    # --- packed FOOT.H/ABSTRACT.H bitfield word guards -----------------------
+    # The normalize --bitfields pass (manifest from prepare_foot_td.py)
+    # lowered FootClass's eight `unsigned Is...:1` members into one
+    # `pub Bits: u32` word and AbstractClass's two flags into
+    # `Bits_IsActive`, with get_/set_ accessors on each. The base-field
+    # restore above copies both words into every flattened derived struct.
+    for _cls in ("FootClass", "DriveClass", "TurretClass", "UnitClass",
+                 "InfantryClass", "AircraftClass"):
+        _body = struct_block(text, _cls)
+        if _body.count("pub Bits: u32,") != 1:
+            fail("packed Bits word missing for %s" % _cls)
+        if _body.count("pub Bits_IsActive: u32,") != 1:
+            fail("packed Bits_IsActive word missing for %s" % _cls)
+    if struct_block(text, "AbstractClass").count("pub Bits_IsActive: u32,") != 1:
+        fail("packed Bits_IsActive word missing for AbstractClass")
+    for _acc in ("get_IsInitiated", "set_IsInitiated",
+                 "get_IsUnloading", "set_IsUnloading",
+                 "get_IsActive", "set_IsActive",
+                 "get_IsRecentlyCreated", "set_IsRecentlyCreated"):
+        if not re.search(r"pub fn %s\(&(?:mut )?self[,)]" % _acc, text):
+            fail("bitfield accessor %s is missing" % _acc)
+    if re.search(r"\.(?:%s)\b" % "|".join((
+            "IsInitiated", "IsNewNavCom", "IsPlanningToLook", "IsDeploying",
+            "IsFiring", "IsRotating", "IsDriving", "IsUnloading",
+            "IsActive", "IsRecentlyCreated")), text):
+        fail("an unpacked FOOT.H/ABSTRACT.H bitfield access survived the pass")
 
     Path(sys.argv[2]).write_text(text)
     print("patch_foot_td_output: wrote %s" % sys.argv[2])

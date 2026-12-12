@@ -1,12 +1,15 @@
+#include <stdint.h>
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 #include "loadpal_w32_td.h"
 #include <cstring>
 
 static int CallCount = 0;
-static unsigned long LastSize = 0;
+static cnc_ulong LastSize = 0;
 static void *LastPtr = NULL;
 static char LastName[128];
 
-unsigned long __cdecl Load_Data(char const *name, void *ptr, unsigned long size)
+cnc_ulong __cdecl Load_Data(char const *name, void *ptr, cnc_ulong size)
 {
 	CallCount++;
 	LastSize = size;
@@ -29,6 +32,6 @@ void CNC_LOADPAL_W32_TD_Reset(void)
 }
 
 int CNC_LOADPAL_W32_TD_CallCount(void) { return(CallCount); }
-unsigned long CNC_LOADPAL_W32_TD_LastSize(void) { return(LastSize); }
+cnc_ulong CNC_LOADPAL_W32_TD_LastSize(void) { return(LastSize); }
 void *CNC_LOADPAL_W32_TD_LastPtr(void) { return(LastPtr); }
 char const *CNC_LOADPAL_W32_TD_LastName(void) { return(LastName); }

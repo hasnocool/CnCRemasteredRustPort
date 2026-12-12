@@ -122,7 +122,7 @@ impl Default for FacingClass {
         unsafe {
             {
                 let mut __v: FacingClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -141,7 +141,7 @@ unsafe impl<T> Sync for Facing32_5_SyncCell<T> {}
 unsafe impl<T> Send for Facing32_5_SyncCell<T> {}
 
 unsafe fn __static_init_Facing32_5() -> Facing32_5_SyncCell<[u8; 256]> {
-    Facing32_5_SyncCell(unsafe { 
+    Facing32_5_SyncCell(unsafe {
     [
         0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 2_u8,
         2_u8, 2_u8, 2_u8, 2_u8, 2_u8, 2_u8, 2_u8, 3_u8, 3_u8, 3_u8, 3_u8, 3_u8, 3_u8, 3_u8, 3_u8,

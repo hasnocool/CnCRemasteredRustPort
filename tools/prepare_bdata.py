@@ -107,7 +107,7 @@ int main()
 """
 
 EXPECTED = (
-    'size 36 320 440 584',
+    'size 36 320 432 576',
     'enum -1 84 0 6 9 6 5 10 3',
     'heap 84 84',
     'ref 0 6 0 425 0 0 1 1 0 0 1 1 0 0 0 0 0 2 0 0 0 0 0 0 0 1 0 1 0 0 0 0 0 0 0 0 4294967295 0 0 0 0 -1 -1 0 0 1 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0 1 0 0 -1 1 0 0 0 0 0 0 0 0 3 0 1 0 0 1 0 0 1 0 0 0 0 0 1 0 0 1 0 4254250419 0 0',
@@ -208,6 +208,13 @@ def main() -> int:
     if not (root / "bdata.cpp").is_file():
         fail("%s does not hold the extraction" % root)
     assert_text(root)
+    # Pin-aware: regen pins after prepare, so pin here too (idempotent)
+    # or the probe sizes above would flip between first/second regen.
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from cnc_long import pin_long_file
+    for f in sorted(root.rglob("*")):
+        if f.suffix in (".cpp", ".h", ".hpp") and f.is_file():
+            pin_long_file(f)
     compile_extraction(root)
     probe(root)
     print("prepare_bdata: function.h routed at bdata.h; 0 errors, "

@@ -6,6 +6,18 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub unsafe fn min_0(mut a: i32, mut b: i32) -> i32 {
     return if ((a) < (b)) { a } else { b };
 }
@@ -229,13 +241,13 @@ pub const MissionType_MISSION_MISSILE: MissionType = 21;
 pub const MissionType_MISSION_HARMLESS: MissionType = 22;
 pub const MissionType_MISSION_COUNT: MissionType = 23;
 pub const MissionType_MISSION_FIRST: MissionType = 0;
-pub unsafe fn Build_Target_3(mut kind: RTTIType, mut value: i32) -> i64 {
-    return ((((kind as u32) << (24)) | (value as u32)) as i64);
+pub unsafe fn Build_Target_3(mut kind: RTTIType, mut value: i32) -> i32 {
+    return ((((kind as u32) << (24)) | (value as u32)) as i32);
 }
-pub unsafe fn Target_Kind_4(mut a: i64) -> RTTIType {
-    return ((((a) >> (24)) & (255_i64)) as RTTIType);
+pub unsafe fn Target_Kind_4(mut a: i32) -> RTTIType {
+    return ((((a) >> (24)) & (255)) as RTTIType);
 }
-pub unsafe fn Target_Value_5(mut a: i64) -> u32 {
+pub unsafe fn Target_Value_5(mut a: i32) -> u32 {
     return ((a as u32) & (16777215_u32));
 }
 #[repr(C)]
@@ -432,7 +444,7 @@ impl Default for TriggerTypeClass {
         }
     }
 }
-pub unsafe fn Is_Target_TriggerType_8(mut a: i64) -> bool {
+pub unsafe fn Is_Target_TriggerType_8(mut a: i32) -> bool {
     return (((unsafe { Target_Kind_4(a) }) as i32) == (RTTIType_RTTI_TRIGGERTYPE as i32));
 }
 #[repr(C)]
@@ -454,10 +466,10 @@ impl TriggerCCPtr {
     pub unsafe fn Is_Valid(this: *const Self) -> bool {
         return (((*this).ID) != (-1_i32));
     }
-    pub unsafe fn Raw(this: *const Self) -> i64 {
-        return ((*this).ID as i64);
+    pub unsafe fn Raw(this: *const Self) -> i32 {
+        return (*this).ID;
     }
-    pub unsafe fn Set_Raw(this: *mut Self, mut value: i64) {
+    pub unsafe fn Set_Raw(this: *mut Self, mut value: i32) {
         (*this).ID = (value as i32);
     }
     pub unsafe fn operator_assign_6(
@@ -1117,10 +1129,10 @@ impl TeamTypeClass {
 impl TeamTypeClass {
     pub unsafe fn Suggested_New_Team(
         mut house: *mut HouseClass,
-        mut _a1: i64,
-        mut _a2: i64,
-        mut _a3: i64,
-        mut _a4: i64,
+        mut _a1: i32,
+        mut _a2: i32,
+        mut _a3: i32,
+        mut _a4: i32,
         mut alerted: bool,
     ) -> *const TeamTypeClass {
         let mut choices: [*const TeamTypeClass; 20] = [std::ptr::null(); 20];
@@ -1260,7 +1272,7 @@ pub unsafe fn TeamMission_Needs_24(mut tmtype: TeamMissionType) -> NeedType {
     return (NeedType_NEED_NONE);
 }
 impl TeamTypeClass {
-    pub unsafe fn Detach(this: *mut Self, mut target: i64, mut _a1: bool) {
+    pub unsafe fn Detach(this: *mut Self, mut target: i32, mut _a1: bool) {
         if ((unsafe { Is_Target_TriggerType_8(target) })
             && (unsafe { TriggerCCPtr::Is_Valid(&raw const (*this).Trigger) }))
             && (unsafe {
@@ -1422,12 +1434,12 @@ impl TeamTypeClass {
                     (unsafe {
                         TriggerCCPtr::Set_Raw(
                             &raw mut (*this).Trigger,
-                            ((unsafe {
+                            (unsafe {
                                 atoi_26(
                                     (unsafe { strtok_27(std::ptr::null_mut(), c",".as_ptr()) })
                                         .cast_const(),
                                 )
-                            }) as i64),
+                            }),
                         )
                     });
                     break 'switch;
@@ -1521,12 +1533,12 @@ impl TeamTypeClass {
             (unsafe {
                 TriggerCCPtr::Set_Raw(
                     &raw mut (*this).Trigger,
-                    ((unsafe {
+                    (unsafe {
                         atoi_26(
                             (unsafe { strtok_27(std::ptr::null_mut(), c",".as_ptr()) })
                                 .cast_const(),
                         )
-                    }) as i64),
+                    }),
                 )
             });
         }

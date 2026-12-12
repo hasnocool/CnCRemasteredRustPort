@@ -33,14 +33,26 @@ def constructor() -> str:
              "        (*this).ScrollRate = 3;",
              "        (*this).Volume = crate::fixed_from_raw(26214);",
              "        (*this).ScoreVolume = crate::fixed_from_raw(16384);",
+             # `OPTIONS.CPP:93`'s `MultiScoreVolume("0")` sits in the
+             # `#ifdef WIN32` ctor branch (the shipped build); the
+             # extraction compiles the non-WIN32 branch, whose ctor never
+             # names the field, so the shipped default is restored here.
+             "        (*this).MultiScoreVolume = crate::fixed_from_raw(0);",
              "        (*this).Brightness = *crate::fixed_1_2();",
              "        (*this).Tint = *crate::fixed_1_2();",
              "        (*this).Saturation = *crate::fixed_1_2();",
              "        (*this).Contrast = *crate::fixed_1_2();",
-             "        (*this).AutoScroll = (true as u32);",
-             "        (*this).IsScoreRepeat = (false as u32);",
-             "        (*this).IsScoreShuffle = (false as u32);",
-             "        (*this).IsPaletteScroll = (true as u32);"]
+             # `OPTIONS.H:91-94`'s four flags live in one packed `Bits`
+             # word (see the --bitfields manifest in prepare_options.py),
+             # so the constructor writes them through the generated
+             # setters. `Options::new` in lib.rs zeroes the struct before
+             # calling this, and the constructor sets all four flags, so
+             # the packed word ends up with exactly the same bits the
+             # original four separate `unsigned` members carried.
+             "        (*this).set_AutoScroll(true as u32);",
+             "        (*this).set_IsScoreRepeat(false as u32);",
+             "        (*this).set_IsScoreShuffle(false as u32);",
+             "        (*this).set_IsPaletteScroll(true as u32);"]
     for name, value in HOTKEYS:
         lines.append("        (*this).%s = %d_u32;" % (name, value))
     lines += ["    }", "}", ""]
@@ -53,12 +65,61 @@ STATICS = (
      "(*crate::fixed_1_4())"),
     (r"\(\*std::cell::LazyCell::force_mut\(&mut \*&raw mut SlowPalette_45\)\)",
      "(*crate::slow_palette_mut())"),
+    (r"\(\*std::cell::LazyCell::force_mut\(&mut \*&raw mut Session_49\)\)",
+     "(*Session_49_get_mut())"),
 )
+
+# `SESSION.H`'s session object. The stub declares it `extern` (one instance
+# across TUs, like the shipped global), so cpp2rust emits the reference but
+# no storage; restore the storage here in the shape the translator uses for
+# a static definition. The initializer is the stub constructor's
+# `Type(GAME_NORMAL)`; zero-initialisation would give the same value.
+SESSION_STORAGE = '''
+// ---- session object storage (patch-restored extern) ----
+#[allow(non_camel_case_types)]
+struct Session_49_SyncCell<T>(T);
+impl<T> std::ops::Deref for Session_49_SyncCell<T> {
+    type Target = T;
+    fn deref(&self) -> &T {
+        &self.0
+    }
+}
+unsafe impl<T> Sync for Session_49_SyncCell<T> {}
+unsafe impl<T> Send for Session_49_SyncCell<T> {}
+
+pub unsafe fn __static_init_Session_49() -> Session_49_SyncCell<SessionClass> {
+    Session_49_SyncCell(unsafe {
+        {
+            let mut __v: SessionClass = std::mem::zeroed();
+            __v.Type = GameType_GAME_NORMAL;
+            __v
+        }
+    })
+}
+
+pub static Session_49: std::sync::OnceLock<Session_49_SyncCell<SessionClass>> =
+    std::sync::OnceLock::new();
+
+#[allow(non_snake_case)]
+pub unsafe fn Session_49_get() -> &'static SessionClass {
+    &Session_49.get_or_init(|| unsafe { __static_init_Session_49() }).0
+}
+
+#[allow(non_snake_case)]
+pub unsafe fn Session_49_get_mut() -> &'static mut SessionClass {
+    let cell = Session_49.get_or_init(|| unsafe { __static_init_Session_49() });
+    &mut (*(cell as *const Session_49_SyncCell<SessionClass>
+        as *mut Session_49_SyncCell<SessionClass>))
+        .0
+}
+'''
 
 RECORDERS = (
     (r"Set_Score_Vol_(\d+)", "crate::set_score_vol"),
-    (r"Sound_Effect_68", "crate::sound_effect"),
-    (r"Sound_Effect_67", "crate::sound_effect_volume"),
+    # cpp2rust numbers these by TU item order; the FIXIT_VERSION_3 stub
+    # additions shifted them by one (2-arg is now _68, 1-arg now _69).
+    (r"Sound_Effect_69", "crate::sound_effect"),
+    (r"Sound_Effect_68", "crate::sound_effect_volume"),
     (r"CNC_Record_SetPalette_(\d+)", "crate::rec_set_palette"),
     (r"CNC_Theme_Still_Playing_(\d+)", "crate::theme_still_playing"),
     (r"CNC_File_Is_Available_(\d+)", "crate::file_is_available"),
@@ -98,6 +159,40 @@ def main() -> int:
     require(text, "c\"GameSpeed\"", "the GameSpeed key")
     require(text, "c\"KeyForceMove1\"", "the hotkey keys")
     require(text, "c\"DOSHotkeys\"", "the DOS hotkey section")
+    # `FIXIT_VERSION_3` (defined in the stub, `DEFINES.H:126` shipped):
+    # the field and its INI key must both survive translation.
+    require(text, "pub MultiScoreVolume: fixed,", "the MultiScoreVolume field")
+    require(text, "c\"MultiplayerScoreVolume\"", "the MultiplayerScoreVolume key")
+
+    # --- packed OPTIONS.H bitfield word guards -----------------------------
+    # The normalize --bitfields pass (manifest from prepare_options.py)
+    # lowered OPTIONS.H:91-94's four `unsigned Is...:1` members
+    # (AutoScroll, IsScoreRepeat, IsScoreShuffle, IsPaletteScroll) into one
+    # `pub Bits: u32` word with get_/set_ accessors on OptionsClass. The
+    # translator would otherwise give each flag its own u32, inflating the
+    # struct by 12 bytes and shifting every `Key*` hotkey field off its
+    # shipped offset. Assert the packed shape so a manifest or pass
+    # regression fails here rather than as a mis-sized options block.
+    require(text, "pub Bits: u32,", "the packed OptionsClass bitfield word")
+    for acc in ("get_AutoScroll", "set_AutoScroll",
+                "get_IsScoreRepeat", "set_IsScoreRepeat",
+                "get_IsScoreShuffle", "set_IsScoreShuffle",
+                "get_IsPaletteScroll", "set_IsPaletteScroll"):
+        if not re.search(r"pub fn %s\(&(?:mut )?self[,)]" % acc, text):
+            raise SystemExit(
+                "patch_options: the bitfield accessor %s is missing" % acc)
+    if re.search(r"\.(?:AutoScroll|IsScoreRepeat|IsScoreShuffle|"
+                 r"IsPaletteScroll)\b", text):
+        raise SystemExit(
+            "patch_options: an unpacked OPTIONS.H bitfield access survived")
+    # The constructor below is injected by this script, i.e. after the
+    # normaliser ran, so the normaliser cannot lower its own writes.
+    # Assert they went through the packed accessors.
+    for setter in ("set_AutoScroll", "set_IsScoreRepeat",
+                   "set_IsScoreShuffle", "set_IsPaletteScroll"):
+        if "(*this).%s(" % setter not in text:
+            raise SystemExit(
+                "patch_options: the constructor does not use %s" % setter)
     require(text, "fn __cpp2rust_init_globals", "the init hook")
 
     if "fn default_constructor(" in text:
@@ -125,6 +220,12 @@ def main() -> int:
         r"(std::ptr::write\(&raw mut _\w+, )&\(\*this\)\.",
         r"\1(*this).", text)
     text = re.sub(r"(?m)^unsafe fn ", "pub unsafe fn ", text)
+    # Restore the extern Session object's storage (see SESSION_STORAGE).
+    if text.count("pub static Session_49:") != 0:
+        raise SystemExit("patch_options: a Session_49 storage survived normalisation")
+    if "LazyCell::force_mut(&mut *&raw mut Session_49" in text:
+        raise SystemExit("patch_options: the Session_49 force_mut site survived")
+    text = text.rstrip() + "\n" + SESSION_STORAGE
     Path(sys.argv[2]).write_text(text)
     return 0
 

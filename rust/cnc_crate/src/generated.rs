@@ -1,3 +1,7 @@
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub type SpeedType = i8;
 pub const SpeedType_SPEED_NONE: SpeedType = -1;
 pub const SpeedType_SPEED_FOOT: SpeedType = 0;
@@ -54,7 +58,7 @@ unsafe impl<T> Sync for PRECISION_0_SyncCell<T> {}
 unsafe impl<T> Send for PRECISION_0_SyncCell<T> {}
 
 unsafe fn __static_init_PRECISION_0() -> PRECISION_0_SyncCell<u32> {
-    PRECISION_0_SyncCell(unsafe {  (((1) << (16)) as u32) 
+    PRECISION_0_SyncCell(unsafe {  (((1) << (16)) as u32)
     })
 }
 
@@ -138,7 +142,7 @@ impl Default for fixed {
         unsafe {
             {
                 let mut __v: fixed = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -155,7 +159,7 @@ impl Default for RulesClass {
         unsafe {
             {
                 let mut __v: RulesClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -181,7 +185,7 @@ pub struct CDTimerClass_FrameTimerClass_ {
     pub WasStarted: bool,
 }
 impl CDTimerClass_FrameTimerClass_ {
-    pub unsafe fn construct_1(this: *mut Self, mut set: u64) {
+    pub unsafe fn construct_1(this: *mut Self, mut set: u32) {
         (&raw mut (*this).Timer).write(<FrameTimerClass>::default());
         (&raw mut (*this).DelayTime).write((set as u32));
         (&raw mut (*this).Started)
@@ -208,8 +212,8 @@ impl CDTimerClass_FrameTimerClass_ {
         }
         return (remain);
     }
-    pub unsafe fn to_u64(this: *const Self) -> u64 {
-        return ((unsafe { CDTimerClass_FrameTimerClass_::Value(this) }) as u64);
+    pub unsafe fn to_u32(this: *const Self) -> u32 {
+        return (unsafe { CDTimerClass_FrameTimerClass_::Value(this) });
     }
     pub unsafe fn Stop(this: *mut Self) {
         if (((*this).Started) != (4294967295_u32)) {
@@ -305,7 +309,7 @@ impl Default for CellClass {
         unsafe {
             {
                 let mut __v: CellClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -532,7 +536,7 @@ impl Default for MapClass {
         unsafe {
             {
                 let mut __v: MapClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -620,8 +624,8 @@ pub unsafe fn Is_Here(this: *const Self, mut cell: i16) -> bool {
     }
 pub unsafe fn Is_Expired(this: *const Self) -> bool {
         return ((unsafe { CrateClass::Is_Valid(this) })
-            && ((unsafe { CDTimerClass_FrameTimerClass_::to_u64(&raw const (*this).Timer) })
-                == (0_u64)));
+            && ((unsafe { CDTimerClass_FrameTimerClass_::to_u32(&raw const (*this).Timer) })
+                == (0_u32)));
     }
 pub unsafe fn Is_Valid(this: *const Self) -> bool {
         return (((*this).Cell as i32) != (-1_i32));
@@ -663,7 +667,7 @@ pub unsafe fn Create_Crate(this: *mut Self, mut cell: i16) -> bool {
                             )
                         });
                         Random_Pick_7(_a, _b)
-                    }) as u64),
+                    }) as u32),
                 );
                 __v
             };
@@ -803,7 +807,7 @@ impl Default for CrateClass {
         unsafe {
             {
                 let mut __v: CrateClass = std::mem::zeroed();
-                
+
                 __v
             }
         }

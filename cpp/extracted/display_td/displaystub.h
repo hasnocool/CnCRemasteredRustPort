@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 /* displaystub.h -- closure for REDALERT/DISPLAY.CPP (cnc_display).
 **
 ** `function.h`/`vortex.h` pull in the whole object model; this stub
@@ -44,7 +47,7 @@
 #define MAGIC_COL_COUNT 12
 #define SHADOW_COL_COUNT 4
 #define USHADOW_COL_COUNT 1
-inline void *Mem_Copy(void *dst, void const *src, long size) { memcpy(dst, src, (size_t)size); return(dst); }
+inline void *Mem_Copy(void *dst, void const *src, cnc_long size) { memcpy(dst, src, (size_t)size); return(dst); }
 #endif
 #ifndef ENGLISH
 #define ENGLISH 1
@@ -86,7 +89,7 @@ inline void *Mem_Copy(void *dst, void const *src, long size) { memcpy(dst, src, 
 typedef unsigned short LEPTON;
 typedef unsigned int COORDINATE;
 typedef signed short CELL;
-typedef long TARGET;
+typedef cnc_long TARGET;
 typedef int WAYPOINT;
 
 /* WWSTD.H ColorType (WIN32LIB/wwstd.h:321-341); COMPAT.H aliases. */
@@ -407,7 +410,7 @@ void GlyphX_Debug_Print(char const * text);
 bool DLL_Export_Get_Input_Key_State(KeyNumType key);
 TARGET As_Target(CELL cell);
 bool Target_Legal(TARGET target);
-const long TARGET_NONE = 0;
+const cnc_long TARGET_NONE = 0;
 void CC_Draw_Shape(void const * shapes, int shapenum, int x, int y, WindowNumberType window, ShapeFlags_Type flags, void const * fading = 0, void const * ghost = 0);
 
 class NoInitClass {};
@@ -1156,13 +1159,13 @@ class EventClass {
 			PLACE = 0, REPAIR, SELL, SELLCELL, SPECIAL_PLACE, OTHER
 		} EventType;
 		int Type;
-		long Param1;
-		long Param2;
+		cnc_long Param1;
+		cnc_long Param2;
 		EventClass(void) : Type(OTHER), Param1(0), Param2(0) {}
-		EventClass(EventType type, RTTIType id, CELL cell) : Type(type), Param1((long)id), Param2((long)cell) {}
-		EventClass(EventType type, TARGET target) : Type(type), Param1((long)target), Param2(0) {}
-		EventClass(EventType type, CELL cell) : Type(type), Param1((long)cell), Param2(0) {}
-		EventClass(EventType type, SpecialWeaponType special, CELL cell) : Type(type), Param1((long)special), Param2((long)cell) {}
+		EventClass(EventType type, RTTIType id, CELL cell) : Type(type), Param1((cnc_long)id), Param2((cnc_long)cell) {}
+		EventClass(EventType type, TARGET target) : Type(type), Param1((cnc_long)target), Param2(0) {}
+		EventClass(EventType type, CELL cell) : Type(type), Param1((cnc_long)cell), Param2(0) {}
+		EventClass(EventType type, SpecialWeaponType special, CELL cell) : Type(type), Param1((cnc_long)special), Param2((cnc_long)cell) {}
 };
 class EventListClass {
 	public:
@@ -1198,7 +1201,7 @@ class MapClass {
 		int MapCellY;
 		int MapCellWidth;
 		int MapCellHeight;
-		long TotalValue;
+		cnc_long TotalValue;
 		bool IsSmall;
 		VectorClass<CellClass> Array;
 		int XSize;
@@ -1301,8 +1304,8 @@ typedef enum SourceType : char {
 class CCFileClass {
 	public:
 		unsigned char Data[8192];
-		long DataLen;
-		long Pos;
+		cnc_long DataLen;
+		cnc_long Pos;
 		char NameBuf[260];
 		CCFileClass(char const * filename) : DataLen(0), Pos(0) {
 			memset(Data, 0, sizeof(Data));
@@ -1313,24 +1316,24 @@ class CCFileClass {
 		int Is_Available(void) { return(1); }
 		int Open(int rights = READ) { (void)rights; Pos = 0; return(1); }
 		void Close(void) {}
-		long Read(void * buffer, long size) {
-			long n = size;
+		cnc_long Read(void * buffer, cnc_long size) {
+			cnc_long n = size;
 			if (Pos + n > DataLen) n = DataLen - Pos;
 			if (n < 0) n = 0;
 			memcpy(buffer, Data + Pos, (size_t)n);
 			Pos += n;
 			return(n);
 		}
-		long Write(void const * buffer, long size) {
-			long n = size;
-			if (Pos + n > (long)sizeof(Data)) n = (long)sizeof(Data) - Pos;
+		cnc_long Write(void const * buffer, cnc_long size) {
+			cnc_long n = size;
+			if (Pos + n > (cnc_long)sizeof(Data)) n = (cnc_long)sizeof(Data) - Pos;
 			if (n < 0) n = 0;
 			memcpy(Data + Pos, buffer, (size_t)n);
 			Pos += n;
 			if (Pos > DataLen) DataLen = Pos;
 			return(n);
 		}
-		long Size(void) { return(DataLen); }
+		cnc_long Size(void) { return(DataLen); }
 };
 class MixFileClass : public MFCD {
 	public:

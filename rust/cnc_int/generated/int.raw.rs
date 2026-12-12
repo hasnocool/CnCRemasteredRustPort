@@ -31,6 +31,10 @@ pub unsafe fn XMP_Test_Bit_8(mut r: *const u32, mut bit: u32) -> bool {
     return (((*r.offset(((bit) >> (5)) as isize)) & ((1_u32) << ((bit) & (((32) - (1)) as u32))))
         != 0);
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub static mut Error_9: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut Carry_10: std::cell::LazyCell<bool> = std::cell::LazyCell::new(|| unsafe { false });
 pub static mut Borrow_11: std::cell::LazyCell<bool> = std::cell::LazyCell::new(|| unsafe { false });

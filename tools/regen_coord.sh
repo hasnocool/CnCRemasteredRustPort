@@ -23,18 +23,20 @@
 #
 # `tools/patch_coord_output.py` is the second post-step, and its assertions are
 # the unit's shape: the packed widths (a coordinate is four bytes and a cell
-# two, both asserted in the translation itself), the base's fields flattened
-# where the flattening dropped a read, and the 7-bit cell bitfields packed by
-# hand.
+# two, both asserted in the translation itself), and the base's fields flattened
+# where the flattening dropped a read. The cell's 7-bit bitfields are lowered
+# by the normalize pass from the manifest `prepare_coord.py` scans out of the
+# stub headers (`--bitfields`, `cpp/extracted/coord/bitfields.json`).
 set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$root"
 export PATH="$HOME/.cargo/bin:$PATH"
 
-cpp2rust="${CPP2RUST:-/tmp/opencode/cpp2rust/build/cpp2rust/cpp2rust}"
+cpp2rust="${CPP2RUST:-$root/tools/run_cpp2rust.sh}"
 [[ -x "$cpp2rust" ]] || { echo "cpp2rust not found (set CPP2RUST=...)" >&2; exit 1; }
 
 python3 "$root/tools/prepare_coord.py" cpp/extracted/coord
+find "$root/cpp/extracted/coord" \( -name '*.cpp' -o -name '*.h' -o -name '*.hpp' \) -print0 | xargs -0 -r python3 "$root/tools/cnc_long.py"
 
 cd cpp/extracted/coord
 cat > compile_commands.json <<JSON2
@@ -43,7 +45,7 @@ JSON2
 rm -f coord.raw.rs
 "$cpp2rust" --model=unsafe --dir=. -o coord.raw.rs
 cd "$root"
-python3 tools/normalize_cpp2rust.py cpp/extracted/coord/coord.raw.rs /tmp/cnc_coord.1.rs
+python3 tools/normalize_cpp2rust.py cpp/extracted/coord/coord.raw.rs /tmp/cnc_coord.1.rs --bitfields cpp/extracted/coord/bitfields.json
 python3 tools/patch_coord_output.py /tmp/cnc_coord.1.rs /tmp/cnc_coord.2.rs
 cp /tmp/cnc_coord.2.rs rust/cnc_coord/src/generated.rs
 cp cpp/extracted/coord/coord.raw.rs rust/cnc_coord/generated/coord.raw.rs

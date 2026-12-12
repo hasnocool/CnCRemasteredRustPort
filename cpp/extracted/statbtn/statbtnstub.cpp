@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // The behaviour the static button's drawing closure carries -- recorders, not
 // paint, and the shipped `Buffer` bodies.
 //
@@ -67,8 +70,8 @@ RemapControlType *GadgetClass::ColorScheme = 0;
 int FontYSpacing = 3;
 char FontHeight = 12;
 
-long GraphicViewPortClass::To_Buffer(int x, int y, int w, int h, void *buff,
-	long size)
+cnc_long GraphicViewPortClass::To_Buffer(int x, int y, int w, int h, void *buff,
+	cnc_long size)
 {
 	if (Record.ToBufferCalls < 1) {
 		Record.ToBufferX = x;
@@ -137,7 +140,7 @@ void Fancy_Text_Print(char const *text, unsigned x, unsigned y,
 	Record.FancyCalls++;
 }
 
-long Buffer_To_Page(int x, int y, int w, int h, void *Buffer,
+cnc_long Buffer_To_Page(int x, int y, int w, int h, void *Buffer,
 	GraphicViewPortClass &view)
 {
 	(void)view;

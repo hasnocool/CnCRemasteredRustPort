@@ -475,7 +475,7 @@ class CCPtr
 	public:
 		CCPtr(void) : Stored(-1) {}
 		CCPtr(NoInitClass const &) : Stored(-1) {}
-		CCPtr(T * ptr) : Stored(ptr != 0 ? (long)Heap_For(ptr).ID(ptr) : -1) {}
+		CCPtr(T * ptr) : Stored(ptr != 0 ? (cnc_long)Heap_For(ptr).ID(ptr) : -1) {}
 
 		operator T * (void) const {
 			if (Stored < 0) return(0);
@@ -488,11 +488,11 @@ class CCPtr
 		bool operator != (CCPtr<T> const & rvalue) const {return(Stored != rvalue.Stored);}
 		bool operator == (T * rvalue) const {return((T *)(*this) == rvalue);}
 
-		long Raw(void) const {return(Stored);}
-		void Set_Raw(long value) {Stored = value;}
+		cnc_long Raw(void) const {return(Stored);}
+		void Set_Raw(cnc_long value) {Stored = value;}
 
 	private:
-		long Stored;
+		cnc_long Stored;
 };
 
 /* `TEVENT.H:114-150`, narrowed to the reached surface: the shipped
@@ -501,7 +501,7 @@ struct TEventClass {
 	TEventType Event;
 	CCPtr<TeamTypeClass> Team;
 	union {
-		long Value;
+		cnc_long Value;
 	} Data;
 
 	TEventClass(void) : Event(TEVENT_NONE), Team() {Data.Value = 0;};
@@ -649,7 +649,7 @@ struct TActionClass {
 	CCPtr<TeamTypeClass> Team;
 	CCPtr<TriggerTypeClass> Trigger;
 	union {
-		long Value;
+		cnc_long Value;
 	} Data;
 
 	TActionClass(void) : Action(TACTION_NONE), Team(), Trigger() {Data.Value = -1;};
@@ -682,7 +682,7 @@ struct TActionClass {
 				char const * ptr = strtok(NULL, ",");
 				Team = TeamTypeClass::From_Name(ptr);
 
-				Trigger.Set_Raw((long)strdup(strtok(NULL, ",")));
+				Trigger.Set_Raw((cnc_long)strdup(strtok(NULL, ",")));
 
 				Data.Value = atoi(strtok(NULL, ","));
 				break;

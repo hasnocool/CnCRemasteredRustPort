@@ -29,15 +29,17 @@
 # `tools/patch_target_output.py` is the second post-step. It asserts the
 # shipped shape -- the RTTI numbering, the packed target word, the
 # conversions, the object-switch arms and the recorders -- before it
-# restores the packed composites, flattens the base prefixes into the
-# derived runtime structs, restores the base upcasts, and defines the
-# pools, map and reference tables.
+# flattens the base prefixes into the derived runtime structs, restores
+# the base upcasts, and defines the pools, map and reference tables.
+# The TARGET/CELL composite bitfields are lowered by the normalize pass
+# from the manifest `prepare_target.py` scans out of the stub headers
+# (`--bitfields`, `cpp/extracted/target/bitfields.json`).
 set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$root"
 export PATH="$HOME/.cargo/bin:$PATH"
 
-cpp2rust="${CPP2RUST:-/tmp/opencode/cpp2rust/build/cpp2rust/cpp2rust}"
+cpp2rust="${CPP2RUST:-$root/tools/run_cpp2rust.sh}"
 [[ -x "$cpp2rust" ]] || { echo "cpp2rust not found (set CPP2RUST=...)" >&2; exit 1; }
 
 python3 "$root/tools/prepare_target.py" cpp/extracted/target
@@ -49,7 +51,7 @@ JSON2
 rm -f target.raw.rs
 "$cpp2rust" --model=unsafe --dir=. -o target.raw.rs
 cd "$root"
-python3 tools/normalize_cpp2rust.py cpp/extracted/target/target.raw.rs /tmp/cnc_target.1.rs
+python3 tools/normalize_cpp2rust.py cpp/extracted/target/target.raw.rs /tmp/cnc_target.1.rs --bitfields cpp/extracted/target/bitfields.json
 python3 tools/patch_target_output.py /tmp/cnc_target.1.rs /tmp/cnc_target.2.rs
 cp /tmp/cnc_target.2.rs rust/cnc_target/src/generated.rs
 cp cpp/extracted/target/target.raw.rs rust/cnc_target/generated/target.raw.rs

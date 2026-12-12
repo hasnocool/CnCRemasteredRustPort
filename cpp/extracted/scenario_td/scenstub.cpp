@@ -1,3 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // Recorder/config TU for the scenario closure (Tiberian Dawn). Mirrors
 // `rust/cnc_scenario_td/src/lib.rs` record for record.
 #include "scenstub.h"
@@ -34,11 +39,11 @@ bool AreThingiesEnabled = false;
 GameType GameToPlay = GAME_NORMAL;
 bool GameActive = false;
 int RequiredCD = -2;
-long EndCountDown = 0;
+cnc_long EndCountDown = 0;
 int CrateCount = 0;
-long CrateTimer = 0;
+cnc_long CrateTimer = 0;
 bool CrateMaker = false;
-long TutorFlags[2] = {};
+cnc_long TutorFlags[2] = {};
 StructType SabotagedType = STRUCT_NONE;
 int CarryOverMoney = 0;
 bool InMainLoop = false;
@@ -591,7 +596,7 @@ void CNC_Scenario_SetAreThingiesEnabled(int value) { AreThingiesEnabled = value 
 void CNC_Scenario_SetGameToPlay(int value) { GameToPlay = (GameType)value; }
 void CNC_Scenario_SetGameActive(int value) { GameActive = value != 0; }
 void CNC_Scenario_SetRequiredCD(int value) { RequiredCD = value; }
-void CNC_Scenario_SetTutorFlags(long a, long b) { TutorFlags[0] = a; TutorFlags[1] = b; }
+void CNC_Scenario_SetTutorFlags(cnc_long a, cnc_long b) { TutorFlags[0] = a; TutorFlags[1] = b; }
 void CNC_Scenario_SetSabotagedType(int value) { SabotagedType = (StructType)value; }
 void CNC_Scenario_SetInMainLoop(int value) { InMainLoop = value != 0; }
 void CNC_Scenario_SetPlaybackGame(int value) { PlaybackGame = value != 0; }
@@ -644,8 +649,8 @@ void CNC_Scenario_SetAircraftPrimary(int index, int primary) { AircraftTypeTable
 int CNC_Scenario_GetAircraftPrimary(int index) { return (int)AircraftTypeTable[index].Primary; }
 void CNC_Scenario_SetBuildingMaxStrength(int index, int value) { BuildingTypeTable[index].MaxStrength = value; }
 int CNC_Scenario_GetBuildingMaxStrength(int index) { return BuildingTypeTable[index].MaxStrength; }
-void CNC_Scenario_SetUnitPre(int index, unsigned long value) { UnitTypeTable[index].Pre = value; }
-unsigned long CNC_Scenario_GetUnitPre(int index) { return UnitTypeTable[index].Pre; }
+void CNC_Scenario_SetUnitPre(int index, cnc_ulong value) { UnitTypeTable[index].Pre = value; }
+cnc_ulong CNC_Scenario_GetUnitPre(int index) { return UnitTypeTable[index].Pre; }
 
 unsigned int CNC_Scenario_GetScenario(void) { return Scenario; }
 int CNC_Scenario_GetRequiredCD(void) { return RequiredCD; }
@@ -654,7 +659,7 @@ int CNC_Scenario_GetMPlayerGamesPlayed(void) { return MPlayerGamesPlayed; }
 int CNC_Scenario_GetMPlayerCurGame(void) { return MPlayerCurGame; }
 int CNC_Scenario_GetGameActive(void) { return GameActive ? 1 : 0; }
 int CNC_Scenario_GetSabotagedType(void) { return (int)SabotagedType; }
-long CNC_Scenario_GetTutorFlag(int index) { return TutorFlags[index]; }
+cnc_long CNC_Scenario_GetTutorFlag(int index) { return TutorFlags[index]; }
 int CNC_Scenario_GetPlayerCredits(void) { return PlayerHouse.Credits; }
 int CNC_Scenario_GetPlayerNukePieces(void) { return PlayerHouse.NukePieces; }
 const char *CNC_Scenario_GetScenarioName(void) { return ScenarioName; }

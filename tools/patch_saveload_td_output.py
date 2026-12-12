@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Post-cpp2rust fixes for TIBERIANDAWN/SAVELOAD.CPP.
-RawFileClass alias, Techno field hoisting (for sizeof parity), unaligned
+RawFileClass alias, Techno fields hoisted by normalize --hierarchy
+(hoist_only pairs in prepare_saveload_td.py; sizeof parity), unaligned
 VTable access, and definitions of all globals/collaborators (in-memory
 files, recorder heaps) mirroring cpp/extracted/saveload_td/saveloadstub.cpp.
 Usage: patch_saveload_td_output.py IN.rs OUT.rs
@@ -8,22 +9,6 @@ Usage: patch_saveload_td_output.py IN.rs OUT.rs
 import re, sys
 from pathlib import Path
 def fail(m): print(f"patch_saveload_td: {m}", file=sys.stderr); raise SystemExit(1)
-def struct_body(text, name):
-    m=re.search(rf"pub struct {name} \{{", text)
-    if not m: fail(f"struct {name} missing")
-    b=m.end()-1; d=0
-    for i in range(b,len(text)):
-        if text[i]=='{': d+=1
-        elif text[i]=='}':
-            d-=1
-            if d==0: return text[b+1:i]
-    fail("unterminated")
-def field_lines(body):
-    out=[]
-    for line in body.splitlines():
-        mm=re.match(r"\s*(pub\s+)?(\w+)\s*:", line)
-        if mm: out.append((mm.group(2), line.strip().rstrip(",")))
-    return out
 def main():
     src,dst=sys.argv[1],sys.argv[2]
     text=Path(src).read_text()
@@ -32,15 +17,8 @@ def main():
     if "pub struct RawFileClass {}" not in text: fail("RawFileClass shape")
     text=text.replace("#[repr(C)]\n#[derive(Copy, Clone, Default)]\npub struct RawFileClass {}","pub type RawFileClass = FileClass;")
     text=text.replace("::libc::SEEK_CUR","1")
-    # hoist Techno fields into subclasses (sizeof parity: 108)
-    tbody=struct_body(text,"TechnoTypeClass")
-    tfields=field_lines(tbody)
-    for derived in ["InfantryTypeClass","UnitTypeClass","AircraftTypeClass","BuildingTypeClass"]:
-        have={n for n,_ in field_lines(struct_body(text,derived))}
-        adds=[l for n,l in tfields if n not in have]
-        marker=f"pub struct {derived} {{"
-        at=text.index(marker)+len(marker)
-        text=text[:at]+"\n    "+",\n    ".join(adds)+",\n"+text[at:]
+    # Techno fields hoisted into subclasses by normalize --hierarchy
+    # (hoist_only pairs in prepare_saveload_td.py; sizeof parity: 108).
     text=text.replace("Box::new([(descr).into()])","Box::new([CrtArg::Str(descr)])")
     # VTable unaligned
     gv="""    return (*(((ptr as *mut c_char)
@@ -137,31 +115,31 @@ impl FileClass {
     pub unsafe fn Open_1(this: *mut Self, rights: i32) -> i32 {
         Self::Open_2(this, c"SAVEGAME.000".as_ptr(), rights)
     }
-    pub unsafe fn Seek(this: *mut Self, pos: i64, dir: i32) -> i64 {
+    pub unsafe fn Seek(this: *mut Self, pos: i32, dir: i32) -> i32 {
         if dir == 1 { (*this).Pos += pos; } else { (*this).Pos = pos; }
         (*this).Pos
     }
-    pub unsafe fn Size(this: *mut Self) -> i64 {
+    pub unsafe fn Size(this: *mut Self) -> i32 {
         let f = cnc_mem_find((*this).Name.as_ptr(), false);
-        if f.is_null() { 0 } else { (*f).Len }
+        if f.is_null() { 0 } else { (*f).Len as i32 }
     }
     pub unsafe fn Read(this: *mut Self, buf: *mut c_void, size: i32) -> i32 {
         let f = cnc_mem_find((*this).Name.as_ptr(), false);
         if f.is_null() || !(*this).IsOpen { return 0; }
-        let avail = ((*f).Len - (*this).Pos).max(0);
+        let avail = ((*f).Len - (*this).Pos as i64).max(0);
         let n = (size as i64).min(avail) as usize;
-        std::ptr::copy_nonoverlapping((*f).Data.as_ptr().cast::<u8>().add((*this).Pos as usize), buf as *mut u8, n);
-        (*this).Pos += n as i64;
+        std::ptr::copy_nonoverlapping(((*f).Data.as_ptr() as *const u8).add((*this).Pos as usize), buf as *mut u8, n);
+        (*this).Pos += n as i32;
         n as i32
     }
     pub unsafe fn Write(this: *mut Self, buf: *const c_void, size: i32) -> i32 {
         if CNC_FAIL_WRITE != 0 { return 0; }
         let f = cnc_mem_find((*this).Name.as_ptr(), false);
         if f.is_null() || !(*this).IsOpen { return 0; }
-        if (*this).Pos + (size as i64) > 65536 { return 0; }
-        std::ptr::copy_nonoverlapping(buf as *const u8, (*f).Data.as_mut_ptr().cast::<u8>().add((*this).Pos as usize), size as usize);
-        (*this).Pos += size as i64;
-        if (*this).Pos > (*f).Len { (*f).Len = (*this).Pos; }
+        if (*this).Pos + size > 65536 { return 0; }
+        std::ptr::copy_nonoverlapping(buf as *const u8, ((*f).Data.as_mut_ptr() as *mut u8).add((*this).Pos as usize), size as usize);
+        (*this).Pos += size;
+        if (*this).Pos as i64 > (*f).Len { (*f).Len = (*this).Pos as i64; }
         size
     }
     pub unsafe fn Close(this: *mut Self) { (*this).IsOpen = false; }

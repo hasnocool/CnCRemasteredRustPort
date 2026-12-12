@@ -1,4 +1,8 @@
 use std::ffi::{c_char, c_void};
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub type ThemeType = c_char;
 pub const ThemeType_THEME_PICK_ANOTHER: ThemeType = -2;
 pub const ThemeType_THEME_NONE: ThemeType = -1;
@@ -13,7 +17,7 @@ pub struct CCFileClass {
 #[repr(C)]
 #[derive(Clone)]
 pub struct CountDownTimerClass {
-    pub DelayTime: i64,
+    pub DelayTime: i32,
 }
 #[repr(C)]
 #[derive(Clone)]
@@ -115,7 +119,7 @@ pub unsafe fn GDI_Ending_17() {
             )
         });
         (unsafe { Clear_KeyBuffer_22() });
-        (unsafe { CountDownTimerClass::Set(&raw mut count, (((60) * (3)) as i64), 1) });
+        (unsafe { CountDownTimerClass::Set(&raw mut count, ((60) * (3)), 1) });
         'loop_: while ((unsafe { CountDownTimerClass::Time(&raw mut count) }) != 0) {
             (unsafe { Call_Back_20() });
         }
@@ -176,7 +180,7 @@ pub unsafe fn GDI_Ending_17() {
         )
     });
     (unsafe { Clear_KeyBuffer_22() });
-    (unsafe { CountDownTimerClass::Set(&raw mut count, (((60) * (3)) as i64), 1) });
+    (unsafe { CountDownTimerClass::Set(&raw mut count, ((60) * (3)), 1) });
     'loop_: while ((unsafe { CountDownTimerClass::Time(&raw mut count) }) != 0) {
         (unsafe { Call_Back_20() });
     }
@@ -370,7 +374,7 @@ pub unsafe fn Nod_Ending_23() {
     {
         let mut __p = crate::PSEUDO_SEEN_BUFF;
         if !__p.is_null() {
-            
+
             ::std::mem::drop(Box::from_raw(__p))
         }
     };
@@ -385,7 +389,7 @@ pub unsafe fn Nod_Ending_23() {
                         let mut __p = crate::SCORE_OBJS
                             [(i) as usize];
                         if !__p.is_null() {
-                            
+
                             ::std::mem::drop(Box::from_raw(__p))
                         }
                     };
@@ -498,7 +502,7 @@ pub unsafe fn Nod_Ending_23() {
             )
         });
         (unsafe { Clear_KeyBuffer_22() });
-        (unsafe { CountDownTimerClass::Set(&raw mut count, (((60) * (3)) as i64), 1) });
+        (unsafe { CountDownTimerClass::Set(&raw mut count, ((60) * (3)), 1) });
         'loop_: while ((unsafe { CountDownTimerClass::Time(&raw mut count) }) != 0) {
             (unsafe { Call_Back_20() });
         }
@@ -559,7 +563,7 @@ pub unsafe fn Nod_Ending_23() {
         )
     });
     (unsafe { Clear_KeyBuffer_22() });
-    (unsafe { CountDownTimerClass::Set(&raw mut count, (((60) * (3)) as i64), 1) });
+    (unsafe { CountDownTimerClass::Set(&raw mut count, ((60) * (3)), 1) });
     'loop_: while ((unsafe { CountDownTimerClass::Time(&raw mut count) }) != 0) {
         (unsafe { Call_Back_20() });
     }
@@ -579,7 +583,7 @@ pub unsafe fn Nod_Ending_23() {
     {
         let mut __p = crate::TEXT_PRINT_BUFFER;
         if !__p.is_null() {
-            
+
             ::std::mem::drop(Box::from_raw(__p))
         }
     };
@@ -599,7 +603,7 @@ unsafe impl<T> Sync for _tanpal_24_SyncCell<T> {}
 unsafe impl<T> Send for _tanpal_24_SyncCell<T> {}
 
 unsafe fn __static_init__tanpal_24() -> _tanpal_24_SyncCell<[u8; 16]> {
-    _tanpal_24_SyncCell(unsafe { 
+    _tanpal_24_SyncCell(unsafe {
     [
         0_u8, 237_u8, 237_u8, 44_u8, 44_u8, 251_u8, 251_u8, 253_u8, 253_u8, 0_u8, 0_u8, 0_u8, 0_u8,
         0_u8, 82_u8, 0_u8,

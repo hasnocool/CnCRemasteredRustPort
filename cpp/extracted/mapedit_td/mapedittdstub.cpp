@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // mapedittdstub.cpp -- recorder definitions for TIBERIANDAWN/MAPEDIT.CPP
 // closure. Translated with the unit; lib.rs mirrors the record
 // accessors.
@@ -99,7 +102,7 @@ void ObjectClass::Unselect(void)
 
 TechnoTypeClass &ObjectClass::Class_Of(void) { return *TypePtr; }
 
-long ObjectClass::As_Target(void) { return 1000 + Idx; }
+cnc_long ObjectClass::As_Target(void) { return 1000 + Idx; }
 
 int ObjectClass::Mark(int mark)
 {
@@ -161,7 +164,7 @@ void HouseClass::Flag_Attach(UnitClass *unit, bool attach)
 	record.FlagAttachUnit = unit ? unit->Idx : -1;
 }
 
-void HouseClass::Flag_Remove(long target, bool all)
+void HouseClass::Flag_Remove(cnc_long target, bool all)
 {
 	(void)target; (void)all;
 	record.FlagRemoveCalls++;
@@ -311,7 +314,7 @@ bool KeyboardClass::Down(int key)
 	return record.KeyboardDownResult != 0;
 }
 
-long TickCountClass::Time(void) { return (long)record.TickValue; }
+cnc_long TickCountClass::Time(void) { return (cnc_long)record.TickValue; }
 
 void MouseClass::One_Time(void) { record.MouseOneTimeCalls++; }
 void MouseClass::Init_IO(void) { record.MouseInitIOCalls++; }
@@ -462,7 +465,7 @@ char const *Text_String(int text)
 	return TextStringBuf;
 }
 
-long As_Target(CELL cell) { return (long)cell; }
+cnc_long As_Target(CELL cell) { return (cnc_long)cell; }
 
 void Hide_Mouse(void) { record.HideMouseCalls++; }
 void Show_Mouse(void) { record.ShowMouseCalls++; }
@@ -485,7 +488,7 @@ void Fancy_Text_Print(char const *text, int x, int y, RemapControlType *fore, in
 	fancy_record(hash_cstr(text), x, y, back, flags, 0);
 }
 
-void Fancy_Text_Print(char const *text, int x, int y, RemapControlType *fore, int back, int flags, long quant)
+void Fancy_Text_Print(char const *text, int x, int y, RemapControlType *fore, int back, int flags, cnc_long quant)
 {
 	(void)fore;
 	fancy_record(hash_cstr(text), x, y, back, flags, (long long)quant);

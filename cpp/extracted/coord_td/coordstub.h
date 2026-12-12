@@ -1,3 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // The closure `COORD.CPP` needs from the object model -- the Tiberian Dawn copy.
 //
 // `TIBERIANDAWN/COORD.CPP` includes `function.h`, the umbrella that pulls in the
@@ -100,9 +105,9 @@ typedef enum DirType : unsigned char {
 /* `WWSTD.H`'s word spellings, verbatim. `MAKE_LONG` returns a `long`, which is
 ** wider than the Win32 one on this host; every use site casts it back to
 ** `COORDINATE`, which is the pinned 32-bit type above. */
-#define LOW_WORD(a) ((unsigned short)((long)(a) & 0x0000FFFFL))
-#define HIGH_WORD(a) ((unsigned long)(a) >> 16)
-#define MAKE_LONG(a,b) (((long)(a) << 16) | (long)((b)&0x0000FFFFL))
+#define LOW_WORD(a) ((unsigned short)((cnc_long)(a) & 0x0000FFFFL))
+#define HIGH_WORD(a) ((cnc_ulong)(a) >> 16)
+#define MAKE_LONG(a,b) (((cnc_long)(a) << 16) | (cnc_long)((b)&0x0000FFFFL))
 
 /* `FUNCTION.H`'s coordinate accessors, verbatim. The Tiberian Dawn spelling
 ** reads the packed bytes directly -- X lepton at bytes 0..1, Y at bytes 2..3. */

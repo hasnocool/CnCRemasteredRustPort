@@ -6,6 +6,18 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub type GameEnum = u8;
 pub const GameEnum_GAME_NORMAL: GameEnum = 0;
 pub const GameEnum_GAME_MODEM: GameEnum = 1;
@@ -196,44 +208,44 @@ impl DefaultConstructibleUnsafe for MapClass {
 pub struct HouseClass {
     pub IsActive: u32,
     pub IsHuman: u32,
-    pub NewUScan: u64,
-    pub NewActiveUScan: u64,
-    pub NewIScan: u64,
-    pub NewActiveIScan: u64,
-    pub NewAScan: u64,
-    pub NewActiveAScan: u64,
-    pub NewBScan: u64,
-    pub NewActiveBScan: u64,
+    pub NewUScan: u32,
+    pub NewActiveUScan: u32,
+    pub NewIScan: u32,
+    pub NewActiveIScan: u32,
+    pub NewAScan: u32,
+    pub NewActiveAScan: u32,
+    pub NewBScan: u32,
+    pub NewActiveBScan: u32,
     pub FixtureId: i32,
 }
 #[repr(C)]
 #[derive(
     Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, TriviallyCopyableUnsafe,
 )]
-#[cpp_from(i64, construct, value)]
+#[cpp_from(i32, construct, value)]
 pub struct TCountDownTimerClass {
-    pub Started: i64,
-    pub DelayTime: i64,
+    pub Started: i32,
+    pub DelayTime: i32,
 }
 impl TCountDownTimerClass {
-    pub unsafe fn construct(this: *mut Self, mut set: i64) {
-        (&raw mut (*this).Started).write(0_i64);
-        (&raw mut (*this).DelayTime).write(0_i64);
+    pub unsafe fn construct(this: *mut Self, mut set: i32) {
+        (&raw mut (*this).Started).write(0_i32);
+        (&raw mut (*this).DelayTime).write(0_i32);
         (*this).Started = (*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_0));
         (*this).DelayTime = set;
     }
     pub unsafe fn Expired(this: *const Self) -> i32 {
-        return (((unsafe { TCountDownTimerClass::Time(this) }) == (0_i64)) as i32);
+        return (((unsafe { TCountDownTimerClass::Time(this) }) == (0)) as i32);
     }
-    pub unsafe fn Time(this: *const Self) -> i64 {
-        let mut remain: i64 = (((*this).DelayTime)
+    pub unsafe fn Time(this: *const Self) -> i32 {
+        let mut remain: i32 = (((*this).DelayTime)
             - ((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_0)) - ((*this).Started)));
-        if ((remain) < (0_i64)) {
-            remain = 0_i64;
+        if ((remain) < (0)) {
+            remain = 0;
         }
         return (remain);
     }
-    pub unsafe fn operator_assign_4(this: *mut Self, mut set: i64) -> *mut TCountDownTimerClass {
+    pub unsafe fn operator_assign_4(this: *mut Self, mut set: i32) -> *mut TCountDownTimerClass {
         (*this).Started = (*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_0));
         (*this).DelayTime = set;
         return &mut (*this);
@@ -242,7 +254,7 @@ impl TCountDownTimerClass {
 impl DefaultConstructibleUnsafe for TCountDownTimerClass {
     unsafe fn default_constructor(this: *mut Self) {
         unsafe {
-            TCountDownTimerClass::construct(this, 0_i64);
+            TCountDownTimerClass::construct(this, 0);
         }
     }
 }
@@ -251,7 +263,7 @@ impl Default for TCountDownTimerClass {
         unsafe {
             {
                 let mut __v: TCountDownTimerClass = <TCountDownTimerClass>::zero_init();
-                TCountDownTimerClass::construct(&raw mut __v, 0_i64);
+                TCountDownTimerClass::construct(&raw mut __v, 0);
                 __v
             }
         }
@@ -523,7 +535,7 @@ impl LogicClass {
             (unsafe {
                 TCountDownTimerClass::operator_assign_4(
                     &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut CrateTimer_6)),
-                    ((((15) * (60)) * (unsafe { Random_Pick_1(7, 15) })) as i64),
+                    (((15) * (60)) * (unsafe { Random_Pick_1(7, 15) })),
                 )
             });
         }
@@ -589,10 +601,13 @@ impl LogicClass {
                         || (!((*(*unit).House).IsHuman != 0)))
                         || ((*unit).IsDiscoveredByPlayer != 0))
                 {
-                    (*(*unit).House).NewUScan |= (((1_i64) << ((*(*unit).Class).Type)) as u64);
+                    (*(*unit).House).NewUScan = (((*(*unit).House).NewUScan as i64)
+                        | ((1_i64) << ((*(*unit).Class).Type)))
+                        as u32;
                     if !((*unit).IsInLimbo != 0) {
-                        (*(*unit).House).NewActiveUScan |=
-                            (((1_i64) << ((*(*unit).Class).Type)) as u64);
+                        (*(*unit).House).NewActiveUScan = (((*(*unit).House).NewActiveUScan as i64)
+                            | ((1_i64) << ((*(*unit).Class).Type)))
+                            as u32;
                     }
                 }
             }
@@ -620,11 +635,14 @@ impl LogicClass {
                         || (!((*(*infantry).House).IsHuman != 0)))
                         || ((*infantry).IsDiscoveredByPlayer != 0))
                 {
-                    (*(*infantry).House).NewIScan |=
-                        (((1_i64) << ((*(*infantry).Class).Type)) as u64);
+                    (*(*infantry).House).NewIScan = (((*(*infantry).House).NewIScan as i64)
+                        | ((1_i64) << ((*(*infantry).Class).Type)))
+                        as u32;
                     if !((*infantry).IsInLimbo != 0) {
-                        (*(*infantry).House).NewActiveIScan |=
-                            (((1_i64) << ((*(*infantry).Class).Type)) as u64);
+                        (*(*infantry).House).NewActiveIScan = (((*(*infantry).House).NewActiveIScan
+                            as i64)
+                            | ((1_i64) << ((*(*infantry).Class).Type)))
+                            as u32;
                     }
                 }
             }
@@ -652,11 +670,14 @@ impl LogicClass {
                         || (!((*(*aircraft).House).IsHuman != 0)))
                         || ((*aircraft).IsDiscoveredByPlayer != 0))
                 {
-                    (*(*aircraft).House).NewAScan |=
-                        (((1_i64) << ((*(*aircraft).Class).Type)) as u64);
+                    (*(*aircraft).House).NewAScan = (((*(*aircraft).House).NewAScan as i64)
+                        | ((1_i64) << ((*(*aircraft).Class).Type)))
+                        as u32;
                     if !((*aircraft).IsInLimbo != 0) {
-                        (*(*aircraft).House).NewActiveAScan |=
-                            (((1_i64) << ((*(*aircraft).Class).Type)) as u64);
+                        (*(*aircraft).House).NewActiveAScan = (((*(*aircraft).House).NewActiveAScan
+                            as i64)
+                            | ((1_i64) << ((*(*aircraft).Class).Type)))
+                            as u32;
                     }
                 }
             }
@@ -684,11 +705,14 @@ impl LogicClass {
                         || (!((*(*building).House).IsHuman != 0)))
                         || ((*building).IsDiscoveredByPlayer != 0))
                 {
-                    (*(*building).House).NewBScan |=
-                        (((1_i64) << ((*(*building).Class).Type)) as u64);
+                    (*(*building).House).NewBScan = (((*(*building).House).NewBScan as i64)
+                        | ((1_i64) << ((*(*building).Class).Type)))
+                        as u32;
                     if !((*building).IsInLimbo != 0) {
-                        (*(*building).House).NewActiveBScan |=
-                            (((1_i64) << ((*(*building).Class).Type)) as u64);
+                        (*(*building).House).NewActiveBScan = (((*(*building).House).NewActiveBScan
+                            as i64)
+                            | ((1_i64) << ((*(*building).Class).Type)))
+                            as u32;
                     }
                 }
             }

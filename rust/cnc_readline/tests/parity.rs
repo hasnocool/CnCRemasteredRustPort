@@ -71,7 +71,7 @@ unsafe impl FileClass for MemoryFile {
             0
         }
     }
-    unsafe fn Read(&mut self, buffer: *mut c_void, size: i64) -> i64 {
+    unsafe fn Read(&mut self, buffer: *mut c_void, size: i32) -> i32 {
         if !self.open || size <= 0 {
             return 0;
         }
@@ -92,15 +92,15 @@ unsafe impl FileClass for MemoryFile {
             };
             self.pos += n;
         }
-        n as i64
+        n as i32
     }
-    unsafe fn Seek(&mut self, _pos: i64, _dir: i32) -> i64 {
+    unsafe fn Seek(&mut self, _pos: i32, _dir: i32) -> i32 {
         0
     }
-    unsafe fn Size(&mut self) -> i64 {
-        self.data.len() as i64
+    unsafe fn Size(&mut self) -> i32 {
+        self.data.len() as i32
     }
-    unsafe fn Write(&mut self, _buffer: *const c_void, _size: i64) -> i64 {
+    unsafe fn Write(&mut self, _buffer: *const c_void, _size: i32) -> i32 {
         0
     }
     unsafe fn Close(&mut self) {

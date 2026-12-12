@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // The two globals the radio closure names, defined exactly once.
 //
 // `FUNCTION.H:275-276` declares `GameActive` and `LParam`; the module's default
@@ -7,7 +10,7 @@
 #include "radio.h"
 
 bool GameActive = false;
-long LParam = 0;
+cnc_long LParam = 0;
 
 /*
 **	`RADIO.H` declares the save/load pointer fixups; their shipped bodies live
@@ -30,12 +33,12 @@ extern "C" void CNC_Radio_Set_Game_Active(int active)
 	GameActive = (active != 0);
 }
 
-extern "C" long CNC_Radio_Get_LParam(void)
+extern "C" cnc_long CNC_Radio_Get_LParam(void)
 {
 	return(LParam);
 }
 
-extern "C" void CNC_Radio_Set_LParam(long value)
+extern "C" void CNC_Radio_Set_LParam(cnc_long value)
 {
 	LParam = value;
 }

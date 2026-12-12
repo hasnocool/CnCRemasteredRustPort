@@ -6,6 +6,10 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub type HousesType = libc::c_char;
 pub const HousesType_HOUSE_NONE: HousesType = -1;
 pub const HousesType_HOUSE_GOOD: HousesType = 0;
@@ -1344,7 +1348,7 @@ pub struct anon_59 {
     Default,
 )]
 pub struct anon_60 {
-    pub CRC: u64,
+    pub CRC: u32,
     pub CommandCount: u16,
     pub Delay: u8,
 }

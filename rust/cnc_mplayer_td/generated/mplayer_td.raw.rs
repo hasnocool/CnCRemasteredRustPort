@@ -6,6 +6,22 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub type GameEnum = u32;
 pub const GameEnum_GAME_NORMAL: GameEnum = 0;
 pub const GameEnum_GAME_MODEM: GameEnum = 1;
@@ -554,12 +570,12 @@ impl Default for MplayerStubRecord {
 #[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
 pub struct CCFileClass {
     pub Name: [libc::c_char; 64],
-    pub Pos: i64,
+    pub Pos: i32,
 }
 impl DefaultConstructibleUnsafe for CCFileClass {
     unsafe fn default_constructor(this: *mut Self) {
         (&raw mut (*this).Name).write([(0 as libc::c_char); 64]);
-        (&raw mut (*this).Pos).write(0_i64);
+        (&raw mut (*this).Pos).write(0);
         (*this).Name[(0) as usize] = (0 as libc::c_char);
     }
 }
@@ -775,10 +791,10 @@ pub static mut StubHouses_32: std::cell::LazyCell<[HouseClass; 10]> =
             __v
         })
     });
-pub static mut StubRandomState_33: std::cell::LazyCell<u64> =
-    std::cell::LazyCell::new(|| unsafe { 12345_u64 });
-pub static mut StubSimRandomState_34: std::cell::LazyCell<u64> =
-    std::cell::LazyCell::new(|| unsafe { 12345_u64 });
+pub static mut StubRandomState_33: std::cell::LazyCell<u32> =
+    std::cell::LazyCell::new(|| unsafe { 12345_u32 });
+pub static mut StubSimRandomState_34: std::cell::LazyCell<u32> =
+    std::cell::LazyCell::new(|| unsafe { 12345_u32 });
 pub unsafe fn Stub_Reset_35() {
     {
         let byte_0 = ((&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut StubRecord_1))
@@ -818,8 +834,8 @@ pub unsafe fn Stub_Reset_35() {
         (0 as libc::c_char);
     (*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerScenarios_26)).ItemCount = 0;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerFilenum_27)).ItemCount = 0;
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut StubRandomState_33)) = 12345_u64;
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut StubSimRandomState_34)) = 12345_u64;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut StubRandomState_33)) = 12345_u32;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut StubSimRandomState_34)) = 12345_u32;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut HiddenPage_3)).Width = 320;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut HiddenPage_3)).Height = 200;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut HiddenPage_3)).ClearCalls = 0;
@@ -1238,7 +1254,7 @@ impl CCFileClass {
             let _size: u32 = (::std::mem::size_of::<[libc::c_char; 64]>() as u32);
             stub_copy_31(_dst, name, _size)
         });
-        (*this).Pos = 0_i64;
+        (*this).Pos = 0;
     }
 }
 impl HouseClass {
@@ -1317,8 +1333,8 @@ pub static mut _ShapeBuffer_29: std::cell::LazyCell<*mut libc::c_char> =
     std::cell::LazyCell::new(|| unsafe {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut StubShapeBufferData_54)).as_mut_ptr()
     });
-pub static mut _ShapeBufferSize_30: std::cell::LazyCell<i64> =
-    std::cell::LazyCell::new(|| unsafe { 32768_i64 });
+pub static mut _ShapeBufferSize_30: std::cell::LazyCell<i32> =
+    std::cell::LazyCell::new(|| unsafe { 32768 });
 #[repr(C)]
 #[derive(
     Copy,
@@ -1332,7 +1348,7 @@ pub static mut _ShapeBufferSize_30: std::cell::LazyCell<i64> =
 pub struct StubMemFile {
     pub Name: [libc::c_char; 64],
     pub Data: [u8; 32768],
-    pub Len: i64,
+    pub Len: i32,
     pub Used: bool,
 }
 impl Default for StubMemFile {
@@ -1341,7 +1357,7 @@ impl Default for StubMemFile {
             StubMemFile {
                 Name: [(0 as libc::c_char); 64],
                 Data: [0_u8; 32768],
-                Len: 0_i64,
+                Len: 0_i32,
                 Used: false,
             }
         }
@@ -1398,7 +1414,7 @@ pub unsafe fn StubFindFile_56(mut name: *const libc::c_char, mut create: bool) -
                 .Used = true;
                 (*(*std::cell::LazyCell::force_mut(&mut *&raw mut StubMemFiles_55))
                     .offset((i) as isize))
-                .Len = 0_i64;
+                .Len = 0;
                 (unsafe {
                     let _dst: *mut libc::c_char =
                         (*(*std::cell::LazyCell::force_mut(&mut *&raw mut StubMemFiles_55))
@@ -1416,13 +1432,13 @@ pub unsafe fn StubFindFile_56(mut name: *const libc::c_char, mut create: bool) -
     }
     return std::ptr::null_mut();
 }
-pub unsafe fn CNC_File_Put_57(mut name: *const libc::c_char, mut data: *const u8, mut len: i64) {
+pub unsafe fn CNC_File_Put_57(mut name: *const libc::c_char, mut data: *const u8, mut len: i32) {
     let mut f: *mut StubMemFile = (unsafe { StubFindFile_56(name, true) });
     if !(!(f).is_null()) {
         return;
     }
-    if ((len) > (32768_i64)) {
-        len = 32768_i64;
+    if ((len) > (32768)) {
+        len = 32768;
     }
     {
         let mut __tmp_0 = { ((*f).Data.as_mut_ptr() as *mut ::libc::c_void) };
@@ -1438,13 +1454,13 @@ pub unsafe fn CNC_File_Put_57(mut name: *const libc::c_char, mut data: *const u8
 pub unsafe fn CNC_File_Get_58(
     mut name: *const libc::c_char,
     mut buf: *mut u8,
-    mut cap: i64,
-) -> i64 {
+    mut cap: i32,
+) -> i32 {
     let mut f: *mut StubMemFile = (unsafe { StubFindFile_56(name, false) });
     if !(!(f).is_null()) {
-        return (-1_i32 as i64);
+        return -1_i32;
     }
-    let mut n: i64 = if (((*f).Len) < (cap)) { (*f).Len } else { cap };
+    let mut n: i32 = if (((*f).Len) < (cap)) { (*f).Len } else { cap };
     {
         let mut __tmp_3 = { (buf as *mut ::libc::c_void) };
         let mut __tmp_4 = { ((*f).Data.as_mut_ptr() as *const ::libc::c_void) };
@@ -1490,15 +1506,11 @@ impl CCFileClass {
         if ((!(!(f).is_null())) || (!(!(buffer).is_null()))) || ((size) <= (0)) {
             return 0;
         }
-        let mut avail: i64 = (((*f).Len) - ((*this).Pos));
-        if ((avail) < (0_i64)) {
-            avail = 0_i64;
+        let mut avail: i32 = (((*f).Len) - ((*this).Pos));
+        if ((avail) < (0)) {
+            avail = 0;
         }
-        let mut n: i64 = if ((size as i64) < (avail)) {
-            (size as i64)
-        } else {
-            avail
-        };
+        let mut n: i32 = if ((size) < (avail)) { size } else { avail };
         {
             let mut __tmp_6 = {
                 ((*f).Data.as_mut_ptr().offset(((*this).Pos) as isize) as *const ::libc::c_void)
@@ -1515,7 +1527,7 @@ impl CCFileClass {
 }
 impl CCFileClass {
     pub unsafe fn Close(this: *mut Self) {
-        (*this).Pos = 0_i64;
+        (*this).Pos = 0;
     }
 }
 pub unsafe fn WWGetPrivateProfileString_61(
@@ -1681,7 +1693,7 @@ pub unsafe fn Set_Scenario_Name_63(
         });
     }
 }
-pub unsafe fn CNC_MPlayer_Random_Set_64(mut value: u64) {
+pub unsafe fn CNC_MPlayer_Random_Set_64(mut value: u32) {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut StubRandomState_33)) = value;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut StubSimRandomState_34)) = value;
 }
@@ -1690,33 +1702,41 @@ pub unsafe fn IRandom_65(mut low: i32, mut high: i32) -> i32 {
         .IRandomCalls
         .postfix_inc();
     (*std::cell::LazyCell::force_mut(&mut *&raw mut StubRandomState_33)) =
-        ((*std::cell::LazyCell::force_mut(&mut *&raw mut StubRandomState_33))
+        (((((*std::cell::LazyCell::force_mut(&mut *&raw mut StubRandomState_33)) as u64)
             .wrapping_mul((1103515245_u64 as u64)))
-        .wrapping_add((12345_u64 as u64));
+        .wrapping_add((12345_u64 as u64))) as u32);
     if ((high) < (low)) {
         return low;
     }
     return ((low)
         + (((((*std::cell::LazyCell::force_mut(&mut *&raw mut StubRandomState_33)) >> (16))
-            & (32767_u64))
-            .wrapping_rem(((((high) - (low)) + (1)) as u64))) as i32));
+            & (32767_u32))
+            .wrapping_rem(((((high) - (low)) + (1)) as u32))) as i32));
 }
 pub unsafe fn Sim_IRandom_66(mut low: i32, mut high: i32) -> i32 {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut StubRecord_1))
         .SimIRandomCalls
         .postfix_inc();
     (*std::cell::LazyCell::force_mut(&mut *&raw mut StubSimRandomState_34)) =
-        ((*std::cell::LazyCell::force_mut(&mut *&raw mut StubSimRandomState_34))
+        (((((*std::cell::LazyCell::force_mut(&mut *&raw mut StubSimRandomState_34)) as u64)
             .wrapping_mul((1103515245_u64 as u64)))
-        .wrapping_add((12345_u64 as u64));
+        .wrapping_add((12345_u64 as u64))) as u32);
     if ((high) < (low)) {
         return low;
     }
     return ((low)
         + (((((*std::cell::LazyCell::force_mut(&mut *&raw mut StubSimRandomState_34)) >> (16))
-            & (32767_u64))
-            .wrapping_rem(((((high) - (low)) + (1)) as u64))) as i32));
+            & (32767_u32))
+            .wrapping_rem(((((high) - (low)) + (1)) as u32))) as i32));
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 impl DynamicVectorClass_char_ptr_ {
     pub unsafe fn Clear(this: *mut Self) {
         (*this).ItemCount = 0;
@@ -1855,8 +1875,7 @@ pub unsafe fn Read_Scenario_Descriptions_70() {
                 CCFileClass::Read(
                     &raw mut file,
                     (buffer as *mut ::libc::c_void),
-                    (((*std::cell::LazyCell::force_mut(&mut *&raw mut _ShapeBufferSize_30))
-                        - (1_i64)) as i32),
+                    ((*std::cell::LazyCell::force_mut(&mut *&raw mut _ShapeBufferSize_30)) - (1)),
                 )
             });
             (unsafe { CCFileClass::Close(&raw mut file) });

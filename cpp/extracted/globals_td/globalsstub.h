@@ -1,3 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // The closure `TIBERIANDAWN/GLOBALS.CPP` needs from the object model.
 //
 // `GLOBALS.CPP` includes `function.h`, the umbrella that pulls in the whole
@@ -212,7 +217,7 @@ typedef enum BaseTimerEnum {
 } BaseTimerEnum;
 
 /* `DEFINES.H` custom types. */
-typedef unsigned long COORDINATE;
+typedef cnc_ulong COORDINATE;
 typedef signed short CELL;
 
 /* `DEFINES.H:2778-2790` NewConfigType. */
@@ -323,10 +328,10 @@ class TimerClass {
 /* `WIN32LIB/TIMER.H:97-105`, narrowed to the recorded arguments. */
 class CountDownTimerClass {
 	public:
-		CountDownTimerClass(BaseTimerEnum timer, long set, int on = false) :
+		CountDownTimerClass(BaseTimerEnum timer, cnc_long set, int on = false) :
 			TimerType(timer), SetValue(set), On(on) {}
 		BaseTimerEnum TimerType;
-		long SetValue;
+		cnc_long SetValue;
 		int On;
 };
 
@@ -336,9 +341,9 @@ class CountDownTimerClass {
 ** (GLOBALS.CPP:174), so `Started` records 0. */
 class TCountDownTimerClass {
 	public:
-		TCountDownTimerClass(long set = 0) : Started(0), DelayTime(set) {}
-		long Started;
-		long DelayTime;
+		TCountDownTimerClass(cnc_long set = 0) : Started(0), DelayTime(set) {}
+		cnc_long Started;
+		cnc_long DelayTime;
 };
 
 /* `GBUFFER.H:367-371`, narrowed to the recorded geometry. */

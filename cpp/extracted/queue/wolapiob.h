@@ -1,16 +1,19 @@
+#include <stdint.h>
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 #ifdef WOLAPI_INTEGRATION
@@ -50,7 +53,7 @@ class ToolTipClass;
 #define CHAT_USER_SQUELCHED		0x0004		//	Will theoretically be added to the api and implemented.
 
 
-#define LOBBYPASSWORD "not_a_valid_password"  // password removed per Security requirements - 8/27/2018      
+#define LOBBYPASSWORD "not_a_valid_password"  // password removed per Security requirements - 8/27/2018
 
 #define USERCANCELLED	1
 #define PATCHDOWNLOADED	2
@@ -210,7 +213,7 @@ public:
 	char		szChannelReturnOnGameEnterFail[WOL_CHANNAME_LEN_MAX];
 
 	int			iLobbyReturnAfterGame;			//	When in game channel, part of the value of the channel's 'reserved' field.
-	
+
 	bool		bReturningAfterGame;
 
 	int			iLobbyLast;						//	Number of last lobby we personally were in.
@@ -231,8 +234,8 @@ public:
 	bool		bInGame;				//	True while playing a game.
 	bool		bConnectionDown;		//	Flag used while in a game, set to true if connection goes down.
 	bool		bGameServer;			//	Flag used while in a game, true if game server (host).
-	
-	unsigned long	TournamentOpponentIP;	//	Valid while playing a tournament game. IP address of opponent.
+
+	cnc_ulong	TournamentOpponentIP;	//	Valid while playing a tournament game. IP address of opponent.
 
 	bool		bPump_In_Call_Back;		//	Used to enable PumpMessages during Call_Back(), for when we're in a modal dialog.
 
@@ -325,9 +328,9 @@ public:
 	void		WritePlayerListItem( char* szDest, const char* szName, HousesType House );
 
 	void		RequestPlayerPings();
-	
+
 	void		SendMessage( const char* szMessage, IconListClass& ILUsers, bool bAction );
-	bool		ChannelCreate( const char* szChannelName, const char* szKey, bool bGame = false, int iMaxPlayers = 0, 
+	bool		ChannelCreate( const char* szChannelName, const char* szKey, bool bGame = false, int iMaxPlayers = 0,
 								bool bTournament = false, int iLobby = 0, CREATEGAMEINFO::GAMEKIND GameKind = CREATEGAMEINFO::RAGAME );
 	void		DoFindPage();
 	HRESULT		Locate( const char* szUser );
@@ -343,7 +346,7 @@ public:
 	bool		DoWebRegistration();
 	bool		DoGameAdvertising( const Channel* pChannel );
 	bool		SpawnBrowser( const char* szURL );
-	
+
 	void		ChannelListTitle( const char* szTitle );
 	bool		EnterLevel_Top();
 	bool		EnterLevel_OfficialChat();
@@ -359,7 +362,7 @@ public:
 	void		OnFailedToEnterGameChannel();
 	void		OnExitingGameChannel();
 	void		RejoinLobbyAfterGame();
-	
+
 	bool		RequestLadders( const char* szName );
 	bool		RequestIPs( const char* szName );
 

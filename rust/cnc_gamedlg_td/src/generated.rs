@@ -705,7 +705,7 @@ impl Default for GameControlsClass {
         unsafe {
             {
                 let mut __v: GameControlsClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -776,7 +776,7 @@ impl GameControlsClass {
         let mut style: u16 = 0_u16;
         let mut commands: *mut GadgetClass = std::ptr::null_mut();
         let mut gspeed_btn: SliderClass = std::mem::zeroed();
-    SliderClass::construct(&raw mut gspeed_btn, 
+    SliderClass::construct(&raw mut gspeed_btn,
                 (anon_27_BUTTON_SPEED as u32),
                 d_speed_x,
                 d_speed_y,
@@ -785,7 +785,7 @@ impl GameControlsClass {
                 (false as i32)
             );
         let mut scrate_btn: SliderClass = std::mem::zeroed();
-    SliderClass::construct(&raw mut scrate_btn, 
+    SliderClass::construct(&raw mut scrate_btn,
                 (anon_27_BUTTON_SCROLLRATE as u32),
                 d_scroll_x,
                 d_scroll_y,
@@ -794,7 +794,7 @@ impl GameControlsClass {
                 (false as i32)
             );
         let mut visual_btn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct(&raw mut visual_btn, 
+    TextButtonClass::construct(&raw mut visual_btn,
                 (anon_27_BUTTON_VISUAL as u32),
                 62,
                 (((((256) | (6)) | (16384)) | (16)) as u16),
@@ -805,7 +805,7 @@ impl GameControlsClass {
                 (false as i32)
             );
         let mut sound_btn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct(&raw mut sound_btn, 
+    TextButtonClass::construct(&raw mut sound_btn,
                 (anon_27_BUTTON_SOUND as u32),
                 60,
                 (((((256) | (6)) | (16384)) | (16)) as u16),
@@ -816,7 +816,7 @@ impl GameControlsClass {
                 (false as i32)
             );
         let mut okbtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct(&raw mut okbtn, 
+    TextButtonClass::construct(&raw mut okbtn,
                 (anon_27_BUTTON_OK as u32),
                 182,
                 (((((256) | (6)) | (16384)) | (16)) as u16),

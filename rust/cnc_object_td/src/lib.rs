@@ -653,7 +653,12 @@ impl GameObject {
         param: *mut i64,
     ) -> RadioMessageType {
         unsafe {
-            ObjectClass::Receive_Message(&raw mut self.raw, std::ptr::null_mut(), message, param)
+            ObjectClass::Receive_Message(
+                &raw mut self.raw,
+                std::ptr::null_mut(),
+                message,
+                param as *mut i32,
+            )
         }
     }
     pub fn take_damage(

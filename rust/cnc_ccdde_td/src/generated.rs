@@ -505,7 +505,7 @@ unsafe impl<T> Sync for Record_8_SyncCell<T> {}
 unsafe impl<T> Send for Record_8_SyncCell<T> {}
 
 unsafe fn __static_init_Record_8() -> Record_8_SyncCell<CNC_CCDDE_TD_Record> {
-    Record_8_SyncCell(unsafe {  <CNC_CCDDE_TD_Record>::default() 
+    Record_8_SyncCell(unsafe {  <CNC_CCDDE_TD_Record>::default()
     })
 }
 
@@ -538,7 +538,7 @@ unsafe impl<T> Sync for MainWindow_1_SyncCell<T> {}
 unsafe impl<T> Send for MainWindow_1_SyncCell<T> {}
 
 unsafe fn __static_init_MainWindow_1() -> MainWindow_1_SyncCell<*mut c_void> {
-    MainWindow_1_SyncCell(unsafe {  std::ptr::null_mut() 
+    MainWindow_1_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -571,7 +571,7 @@ unsafe impl<T> Sync for GameTimer_2_SyncCell<T> {}
 unsafe impl<T> Send for GameTimer_2_SyncCell<T> {}
 
 unsafe fn __static_init_GameTimer_2() -> GameTimer_2_SyncCell<TimerClass> {
-    GameTimer_2_SyncCell(unsafe { 
+    GameTimer_2_SyncCell(unsafe {
     {
         let mut __static = {
             let mut __v: TimerClass = std::mem::zeroed();
@@ -613,7 +613,7 @@ unsafe impl<T> Sync for GameTimerInUse_3_SyncCell<T> {}
 unsafe impl<T> Send for GameTimerInUse_3_SyncCell<T> {}
 
 unsafe fn __static_init_GameTimerInUse_3() -> GameTimerInUse_3_SyncCell<bool> {
-    GameTimerInUse_3_SyncCell(unsafe {  false 
+    GameTimerInUse_3_SyncCell(unsafe {  false
     })
 }
 
@@ -646,7 +646,7 @@ unsafe impl<T> Sync for TimerSystemOn_0_SyncCell<T> {}
 unsafe impl<T> Send for TimerSystemOn_0_SyncCell<T> {}
 
 unsafe fn __static_init_TimerSystemOn_0() -> TimerSystemOn_0_SyncCell<i32> {
-    TimerSystemOn_0_SyncCell(unsafe {  0 
+    TimerSystemOn_0_SyncCell(unsafe {  0
     })
 }
 
@@ -818,7 +818,7 @@ unsafe impl<T> Sync for id_inst_5_SyncCell<T> {}
 unsafe impl<T> Send for id_inst_5_SyncCell<T> {}
 
 unsafe fn __static_init_id_inst_5() -> id_inst_5_SyncCell<u32> {
-    id_inst_5_SyncCell(unsafe {  0_u32 
+    id_inst_5_SyncCell(unsafe {  0_u32
     })
 }
 
@@ -851,7 +851,7 @@ unsafe impl<T> Sync for process_pokes_6_SyncCell<T> {}
 unsafe impl<T> Send for process_pokes_6_SyncCell<T> {}
 
 unsafe fn __static_init_process_pokes_6() -> process_pokes_6_SyncCell<i32> {
-    process_pokes_6_SyncCell(unsafe {  0_i32 
+    process_pokes_6_SyncCell(unsafe {  0_i32
     })
 }
 
@@ -884,7 +884,7 @@ unsafe impl<T> Sync for ascii_name_7_SyncCell<T> {}
 unsafe impl<T> Send for ascii_name_7_SyncCell<T> {}
 
 unsafe fn __static_init_ascii_name_7() -> ascii_name_7_SyncCell<[c_char; 32]> {
-    ascii_name_7_SyncCell(unsafe {  [(0 as c_char); 32] 
+    ascii_name_7_SyncCell(unsafe {  [(0 as c_char); 32]
     })
 }
 
@@ -918,16 +918,16 @@ unsafe impl<T> Sync for DDEServer_10_SyncCell<T> {}
 unsafe impl<T> Send for DDEServer_10_SyncCell<T> {}
 
 unsafe fn __static_init_DDEServer_10() -> DDEServer_10_SyncCell<DDEServerClass> {
-    DDEServer_10_SyncCell(unsafe { 
+    DDEServer_10_SyncCell(unsafe {
         {
             let mut __static = {
                 let mut __v: DDEServerClass = std::mem::zeroed();
-                
+
                 __v
             };
                         __static
         }
-    
+
     })
 }
 
@@ -960,7 +960,7 @@ unsafe impl<T> Sync for DDE_Class_27_SyncCell<T> {}
 unsafe impl<T> Send for DDE_Class_27_SyncCell<T> {}
 
 unsafe fn __static_init_DDE_Class_27() -> DDE_Class_27_SyncCell<*mut Instance_Class> {
-    DDE_Class_27_SyncCell(unsafe {  std::ptr::null_mut() 
+    DDE_Class_27_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -993,7 +993,7 @@ unsafe impl<T> Sync for CC95AlreadyRunning_28_SyncCell<T> {}
 unsafe impl<T> Send for CC95AlreadyRunning_28_SyncCell<T> {}
 
 unsafe fn __static_init_CC95AlreadyRunning_28() -> CC95AlreadyRunning_28_SyncCell<i32> {
-    CC95AlreadyRunning_28_SyncCell(unsafe {  0 
+    CC95AlreadyRunning_28_SyncCell(unsafe {  0
     })
 }
 

@@ -156,7 +156,7 @@ impl Default for TabClass {
                 // `TabClass::TabClass` (`TAB.CPP:59-62`) clears the
                 // redraw flag; `Eva_Width`/`Tab_Height` come from One_Time.
                 __v.IsToRedraw = (false as u32);
-                
+
                 __v
             }
         }
@@ -174,7 +174,7 @@ unsafe impl<T> Sync for TabShape_6_SyncCell<T> {}
 unsafe impl<T> Send for TabShape_6_SyncCell<T> {}
 
 unsafe fn __static_init_TabShape_6() -> TabShape_6_SyncCell<*const c_void> {
-    TabShape_6_SyncCell(unsafe {  std::ptr::null() 
+    TabShape_6_SyncCell(unsafe {  std::ptr::null()
     })
 }
 

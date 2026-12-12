@@ -1,3 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 #include "internetstub.h"
 #include <cstdio>
 
@@ -62,9 +67,9 @@ int RawFileClass::Is_Available(int forced)
 	return (record.RawAvailable);
 }
 
-long RawFileClass::Read(void *buffer, long size)
+cnc_long RawFileClass::Read(void *buffer, cnc_long size)
 {
-	long n = size;
+	cnc_long n = size;
 	record.RawReadCalls++;
 	if (n > record.RawFillLen) {
 		n = record.RawFillLen;
@@ -75,7 +80,7 @@ long RawFileClass::Read(void *buffer, long size)
 	return (n);
 }
 
-long RawFileClass::Size(void)
+cnc_long RawFileClass::Size(void)
 {
 	record.RawSizeCalls++;
 	return (record.RawSizeVal);
@@ -102,9 +107,9 @@ int CCFileClass::Is_Available(int forced)
 	return (record.CCFileAvailable);
 }
 
-long CCFileClass::Read(void *buffer, long size)
+cnc_long CCFileClass::Read(void *buffer, cnc_long size)
 {
-	long n = size;
+	cnc_long n = size;
 	record.CCFileReadCalls++;
 	if (n > record.CCFileFillLen) {
 		n = record.CCFileFillLen;
@@ -420,8 +425,8 @@ int MPlayerTiberium;
 int MPlayerGoodies;
 int MPlayerGhosts;
 int MPlayerUnitCount;
-unsigned long MPlayerMaxAhead;
-unsigned long FrameSendRate;
+cnc_ulong MPlayerMaxAhead;
+cnc_ulong FrameSendRate;
 int ScenarioIdx;
 unsigned Scenario;
 bool GameStatisticsPacketSent = false;

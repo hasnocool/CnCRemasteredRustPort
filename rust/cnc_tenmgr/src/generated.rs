@@ -1,4 +1,12 @@
 use std::ffi::{c_char, c_void};
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 #[repr(C)]
 #[derive(Copy, Clone)]
 pub struct GlobalPacketType {
@@ -147,7 +155,7 @@ impl Default for SessionClass {
         unsafe {
             {
                 let mut __v: SessionClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -237,7 +245,7 @@ pub struct TenmgrStubRecord {
             *mut c_char,
             *mut c_char,
             *mut c_char,
-            i64,
+            i32,
             *mut c_char,
         ),
     >,
@@ -338,7 +346,7 @@ unsafe impl<T> Sync for record_1_SyncCell<T> {}
 unsafe impl<T> Send for record_1_SyncCell<T> {}
 
 unsafe fn __static_init_record_1() -> record_1_SyncCell<TenmgrStubRecord> {
-    record_1_SyncCell(unsafe {  <TenmgrStubRecord>::default() 
+    record_1_SyncCell(unsafe {  <TenmgrStubRecord>::default()
     })
 }
 
@@ -371,7 +379,7 @@ unsafe impl<T> Sync for messageBox_5_SyncCell<T> {}
 unsafe impl<T> Send for messageBox_5_SyncCell<T> {}
 
 unsafe fn __static_init_messageBox_5() -> messageBox_5_SyncCell<WWMessageBoxClass> {
-    messageBox_5_SyncCell(unsafe {  <WWMessageBoxClass>::default() 
+    messageBox_5_SyncCell(unsafe {  <WWMessageBoxClass>::default()
     })
 }
 
@@ -404,7 +412,7 @@ unsafe impl<T> Sync for nextQueueId_0_SyncCell<T> {}
 unsafe impl<T> Send for nextQueueId_0_SyncCell<T> {}
 
 unsafe fn __static_init_nextQueueId_0() -> nextQueueId_0_SyncCell<i32> {
-    nextQueueId_0_SyncCell(unsafe {  0 
+    nextQueueId_0_SyncCell(unsafe {  0
     })
 }
 
@@ -437,10 +445,10 @@ unsafe impl<T> Sync for Session_2_SyncCell<T> {}
 unsafe impl<T> Send for Session_2_SyncCell<T> {}
 
 unsafe fn __static_init_Session_2() -> Session_2_SyncCell<SessionClass> {
-    Session_2_SyncCell(unsafe { 
+    Session_2_SyncCell(unsafe {
     {
         let mut __v: SessionClass = std::mem::zeroed();
-        
+
         __v
     }
 
@@ -476,7 +484,7 @@ unsafe impl<T> Sync for Ten_3_SyncCell<T> {}
 unsafe impl<T> Send for Ten_3_SyncCell<T> {}
 
 unsafe fn __static_init_Ten_3() -> Ten_3_SyncCell<*mut TenConnManClass> {
-    Ten_3_SyncCell(unsafe {  std::ptr::null_mut() 
+    Ten_3_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -509,7 +517,7 @@ unsafe impl<T> Sync for GameActive_4_SyncCell<T> {}
 unsafe impl<T> Send for GameActive_4_SyncCell<T> {}
 
 unsafe fn __static_init_GameActive_4() -> GameActive_4_SyncCell<i32> {
-    GameActive_4_SyncCell(unsafe {  0 
+    GameActive_4_SyncCell(unsafe {  0
     })
 }
 
@@ -655,7 +663,7 @@ pub unsafe fn tenArSetPlayerEnteredRoutine(
             *mut c_char,
             *mut c_char,
             *mut c_char,
-            i64,
+            i32,
             *mut c_char,
         ),
     >,
@@ -873,6 +881,26 @@ pub unsafe fn CNC_TENMGR_TenSize_Set(mut value: i32) {
 pub unsafe fn CNC_TENMGR_NetResponse_Set(mut value: i32) {
     (*Session_2_get_mut()).NetResponseTime = value;
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 #[repr(C)]
 #[derive(Clone)]
 pub struct TenConnManClass {
@@ -884,6 +912,14 @@ pub struct TenConnManClass {
     pub Names: [[c_char; 128]; 8],
     pub NumConnections: i32,
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
@@ -896,7 +932,7 @@ unsafe impl<T> Sync for kGlobalChannelFlag_40_SyncCell<T> {}
 unsafe impl<T> Send for kGlobalChannelFlag_40_SyncCell<T> {}
 
 unsafe fn __static_init_kGlobalChannelFlag_40() -> kGlobalChannelFlag_40_SyncCell<u8> {
-    kGlobalChannelFlag_40_SyncCell(unsafe {  128_u8 
+    kGlobalChannelFlag_40_SyncCell(unsafe {  128_u8
     })
 }
 
@@ -929,7 +965,7 @@ unsafe impl<T> Sync for kMaxPlayers_41_SyncCell<T> {}
 unsafe impl<T> Send for kMaxPlayers_41_SyncCell<T> {}
 
 unsafe fn __static_init_kMaxPlayers_41() -> kMaxPlayers_41_SyncCell<i32> {
-    kMaxPlayers_41_SyncCell(unsafe {  8 
+    kMaxPlayers_41_SyncCell(unsafe {  8
     })
 }
 
@@ -962,7 +998,7 @@ unsafe impl<T> Sync for IgnoreIncoming_42_SyncCell<T> {}
 unsafe impl<T> Send for IgnoreIncoming_42_SyncCell<T> {}
 
 unsafe fn __static_init_IgnoreIncoming_42() -> IgnoreIncoming_42_SyncCell<i32> {
-    IgnoreIncoming_42_SyncCell(unsafe {  0 
+    IgnoreIncoming_42_SyncCell(unsafe {  0
     })
 }
 
@@ -1307,12 +1343,12 @@ pub unsafe fn Private_Num_Receive(&mut self, _a0: i32) -> i32 {
         return (unsafe { CommBufferClass::Num_Receive(&raw mut (*self.PrivateQueue)) });
     }
 pub unsafe fn Reset_Response_Time(&mut self) {}
-pub unsafe fn Response_Time(&mut self) -> u64 {
+pub unsafe fn Response_Time(&mut self) -> u32 {
         return (((((*Session_2_get_mut()).NetResponseTime)
             * (60))
-            / (1000)) as u64);
+            / (1000)) as u32);
     }
-pub unsafe fn Set_Timing(&mut self, _a0: u64, _a1: u64, _a2: u64) {}
+pub unsafe fn Set_Timing(&mut self, _a0: u32, _a1: u32, _a2: u32) {}
 pub unsafe fn Configure_Debug(&mut self,
         _a0: i32,
         _a1: i32,
@@ -1373,7 +1409,7 @@ unsafe impl<T> Sync for recurse_50_SyncCell<T> {}
 unsafe impl<T> Send for recurse_50_SyncCell<T> {}
 
 unsafe fn __static_init_recurse_50() -> recurse_50_SyncCell<i32> {
-    recurse_50_SyncCell(unsafe {  0 
+    recurse_50_SyncCell(unsafe {  0
     })
 }
 
@@ -1437,7 +1473,7 @@ unsafe impl<T> Sync for recurse_51_SyncCell<T> {}
 unsafe impl<T> Send for recurse_51_SyncCell<T> {}
 
 unsafe fn __static_init_recurse_51() -> recurse_51_SyncCell<i32> {
-    recurse_51_SyncCell(unsafe {  0 
+    recurse_51_SyncCell(unsafe {  0
     })
 }
 
@@ -1526,7 +1562,7 @@ pub unsafe fn doPlayerEntered(
     mut _a2: *mut c_char,
     mut _a3: *mut c_char,
     mut _a4: *mut c_char,
-    mut _a5: i64,
+    mut _a5: i32,
     mut _a6: *mut c_char,
 ) {
     if (isYou != 0) {

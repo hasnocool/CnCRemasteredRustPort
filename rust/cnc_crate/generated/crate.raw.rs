@@ -6,6 +6,10 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub type SpeedType = i8;
 pub const SpeedType_SPEED_NONE: SpeedType = -1;
 pub const SpeedType_SPEED_FOOT: SpeedType = 0;
@@ -196,9 +200,9 @@ impl FrameTimerClass {
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[cpp_from(u64, construct_1, value)]
+#[cpp_from(u32, construct_1, value)]
 #[cpp_from(NoInitClass, construct_2, ptr)]
-#[cpp_into(u64, to_u64)]
+#[cpp_into(u32, to_u32)]
 pub struct CDTimerClass_FrameTimerClass_ {
     Timer: FrameTimerClass,
     DelayTime: u32,
@@ -206,7 +210,7 @@ pub struct CDTimerClass_FrameTimerClass_ {
     WasStarted: bool,
 }
 impl CDTimerClass_FrameTimerClass_ {
-    pub unsafe fn construct_1(this: *mut Self, mut set: u64) {
+    pub unsafe fn construct_1(this: *mut Self, mut set: u32) {
         (&raw mut (*this).Timer).write(<FrameTimerClass>::default());
         (&raw mut (*this).DelayTime).write((set as u32));
         (&raw mut (*this).Started)
@@ -233,8 +237,8 @@ impl CDTimerClass_FrameTimerClass_ {
         }
         return (remain);
     }
-    pub unsafe fn to_u64(this: *const Self) -> u64 {
-        return ((unsafe { CDTimerClass_FrameTimerClass_::Value(this) }) as u64);
+    pub unsafe fn to_u32(this: *const Self) -> u32 {
+        return (unsafe { CDTimerClass_FrameTimerClass_::Value(this) });
     }
     pub unsafe fn Stop(this: *mut Self) {
         if (((*this).Started) != (4294967295_u32)) {
@@ -680,8 +684,8 @@ impl CrateClass {
     }
     pub unsafe fn Is_Expired(this: *const Self) -> bool {
         return ((unsafe { CrateClass::Is_Valid(this) })
-            && ((unsafe { CDTimerClass_FrameTimerClass_::to_u64(&raw const (*this).Timer) })
-                == (0_u64)));
+            && ((unsafe { CDTimerClass_FrameTimerClass_::to_u32(&raw const (*this).Timer) })
+                == (0_u32)));
     }
     pub unsafe fn Is_Valid(this: *const Self) -> bool {
         return (((*this).Cell as i32) != (-1_i32));
@@ -747,7 +751,7 @@ impl CrateClass {
                             )
                         });
                         Random_Pick_7(_a, _b)
-                    }) as u64),
+                    }) as u32),
                 );
                 __v
             };

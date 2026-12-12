@@ -361,7 +361,7 @@ impl MapEditDlgTd {
                 3 => (*self.raw).ScenVar = value as ScenarioVarType,
                 4 => (*self.raw).Waypoint[26] = value as i32,
                 5 => (*self.raw).Waypoint[27] = value as i32,
-                6 => (*self.raw).TacticalCoord = value,
+                6 => (*self.raw).TacticalCoord = value as i32,
                 _ => {}
             }
         }
@@ -583,7 +583,7 @@ pub fn snapshot_values(m: *const MapEditClass) -> [i64; SNAPSHOT_LEN] {
             out[1] = this.CurTrigger.is_null() as i64;
             out[2] = trigger_table_index(this.CurTrigger);
             out[3] = this.LastHouse as i64;
-            out[4] = this.TacticalCoord;
+            out[4] = this.TacticalCoord as i64;
             out[5] = team_table_index(this.CurTeam);
             out[6] = this.Scenario as i64;
             out[7] = this.ScenPlayer as i64;
@@ -615,7 +615,7 @@ pub fn snapshot_values(m: *const MapEditClass) -> [i64; SNAPSHOT_LEN] {
         out[32] = (*generated::Base_37_get()).House as i64;
         {
             let h0 = &generated::HouseTable_39_get()[0];
-            out[33] = h0.Credits;
+            out[33] = h0.Credits as i64;
             out[34] = h0.Edge as i64;
             out[35] = h0.IsHuman as i64;
             out[36] = if h0.Class.is_null() {
@@ -624,7 +624,7 @@ pub fn snapshot_values(m: *const MapEditClass) -> [i64; SNAPSHOT_LEN] {
                 (*h0.Class).House as i64
             };
             let h1 = &generated::HouseTable_39_get()[1];
-            out[37] = h1.Credits;
+            out[37] = h1.Credits as i64;
             out[38] = h1.Edge as i64;
             out[39] = h1.IsHuman as i64;
         }
@@ -635,7 +635,7 @@ pub fn snapshot_values(m: *const MapEditClass) -> [i64; SNAPSHOT_LEN] {
             let t0 = &generated::TriggerTable_40_get()[0];
             out[43] = t0.Event as i64;
             out[44] = t0.Action as i64;
-            out[45] = t0.Data;
+            out[45] = t0.Data as i64;
             out[46] = t0.House as i64;
             out[47] = team_table_index(t0.Team);
             out[48] = t0.IsPersistant as i64;

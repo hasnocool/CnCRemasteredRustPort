@@ -30,7 +30,7 @@ unsigned int cnc_timerini_w32_set_event(void);
 int cnc_timerini_w32_kill_calls(void);
 unsigned int cnc_timerini_w32_kill_id(void);
 void cnc_timerini_w32_set_next_timer_id(unsigned int);
-void cnc_timerini_w32_set_last_error(unsigned long);
+void cnc_timerini_w32_set_last_error(unsigned int);
 int cnc_timerini_w32_start_calls(void);
 void cnc_timerini_w32_debug_string(char *, int);
 }

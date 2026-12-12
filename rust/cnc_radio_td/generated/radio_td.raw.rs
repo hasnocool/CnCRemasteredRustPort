@@ -6,6 +6,18 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub type RadioMessageType = u8;
 pub const RadioMessageType_RADIO_STATIC: RadioMessageType = 0;
 pub const RadioMessageType_RADIO_ROGER: RadioMessageType = 1;
@@ -85,7 +97,7 @@ impl MissionClass {
         this: *mut Self,
         mut _a0: *mut RadioClass,
         mut message: RadioMessageType,
-        _a2: *mut i64,
+        _a2: *mut i32,
     ) -> RadioMessageType {
         'switch: {
             match { (message as i32) } {
@@ -205,7 +217,7 @@ impl RadioClass {
         &mut self,
         from: *mut RadioClass,
         message: RadioMessageType,
-        param: *mut i64,
+        param: *mut i32,
     ) -> RadioMessageType {
         self.LastMessage = message;
         if ((from) == (self.Radio))
@@ -233,7 +245,7 @@ impl RadioClass {
     unsafe fn Transmit_Message_7(
         &mut self,
         message: RadioMessageType,
-        param: *mut i64,
+        param: *mut i32,
         to: *mut RadioClass,
     ) -> RadioMessageType {
         if !(!(to).is_null()) {
@@ -300,7 +312,7 @@ unsafe impl MissionClass for RadioClass {
         &mut self,
         from: *mut RadioClass,
         message: RadioMessageType,
-        param: *mut i64,
+        param: *mut i32,
     ) -> RadioMessageType {
         self.LastMessage = message;
         if ((from) == (self.Radio))
@@ -326,7 +338,7 @@ unsafe impl MissionClass for RadioClass {
     unsafe fn Transmit_Message_7(
         &mut self,
         message: RadioMessageType,
-        param: *mut i64,
+        param: *mut i32,
         to: *mut RadioClass,
     ) -> RadioMessageType {
         if !(!(to).is_null()) {

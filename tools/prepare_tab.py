@@ -105,7 +105,7 @@ STUB_NAMES = (
     "bool Activate(int control);",
     "void Flag_To_Redraw(bool complete=false);",
     "bool Is_Active(void) const;",
-    "operator unsigned long(void) const;",
+    "operator cnc_ulong(void) const;",  # cnc_long pin: unsigned long -> cnc_ulong
     "KN_NONE = 0",
     "KN_LMOUSE = 0x1001",
     "MOUSE_NORMAL = 0",
@@ -132,7 +132,7 @@ STUB_DEFINES = (
     "void SidebarClass::Flag_To_Redraw(bool complete)",
     "void CreditClass::AI(void)",
     "bool MissionTimerClass::Is_Active(void) const",
-    "MissionTimerClass::operator unsigned long(void) const",
+    "MissionTimerClass::operator cnc_ulong(void) const",
     "bool Override_Mouse_Shape(MouseType mouse, bool wsmall)",
     "bool Queue_Options(void)",
     "void const * MFCD::Retrieve(char const * filename)",
@@ -198,11 +198,11 @@ def route(root: Path) -> bool:
     if "CDTimerClass<FrameTimerClass> FlasherTimer;" in new:
         new = new.replace(
             "\t\tCDTimerClass<FrameTimerClass> FlasherTimer;",
-            TIMER_COMMENT + "\t\tunsigned long FlasherTimer;", 1)
+            TIMER_COMMENT + "\t\tcnc_ulong FlasherTimer;", 1)
     if "CDTimerClass<FrameTimerClass> MoneyFlashTimer;" in new:
         new = new.replace(
             "\t\tCDTimerClass<FrameTimerClass> MoneyFlashTimer;",
-            "\t\tunsigned long MoneyFlashTimer;", 1)
+            "\t\tcnc_ulong MoneyFlashTimer;", 1)
     new = re.sub(
         r"\t\tTabClass\(NoInitClass const & x\)[^\n]*\n",
         NOINIT_COMMENT, new, count=1)
@@ -261,8 +261,8 @@ def assert_closure(root: Path) -> None:
     for member, where in (
             ("class TabClass: public SidebarClass", header),
             ("unsigned IsToRedraw:1;", header),
-            ("unsigned long FlasherTimer;", header),
-            ("unsigned long MoneyFlashTimer;", header),
+            ("cnc_ulong FlasherTimer;", header),
+            ("cnc_ulong MoneyFlashTimer;", header),
             ("CreditClass Credits;", header)):
         if member not in where:
             raise SystemExit("prepare_tab: `%s` is missing" % member)
@@ -306,6 +306,12 @@ def main() -> int:
     if not root.is_dir():
         print("prepare_tab: %s is not a directory" % root, file=sys.stderr)
         return 1
+    # cnc_long pin: rewrite bare long to 32-bit typedefs before asserts
+    # (regen re-pins idempotently after prepare).
+    from cnc_long import pin_long_file
+    for f in sorted(root.rglob("*")):
+        if f.suffix in (".cpp", ".h", ".hpp") and f.is_file():
+            pin_long_file(f)
 
     changed = route(root)
     compile_one(root, "tab.cpp")

@@ -1,4 +1,20 @@
 use std::ffi::{c_char, c_void};
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub const READ: i32 = 1;
 pub const WRITE: i32 = 2;
 pub type MemoryFlagType = u32;
@@ -20,7 +36,7 @@ unsafe impl<T> Sync for Files_6_SyncCell<T> {}
 unsafe impl<T> Send for Files_6_SyncCell<T> {}
 
 unsafe fn __static_init_Files_6() -> Files_6_SyncCell<[*mut c_void; 16]> {
-    Files_6_SyncCell(unsafe {  [std::ptr::null_mut(); 16] 
+    Files_6_SyncCell(unsafe {  [std::ptr::null_mut(); 16]
     })
 }
 
@@ -53,7 +69,7 @@ unsafe impl<T> Sync for OpenCalls_7_SyncCell<T> {}
 unsafe impl<T> Send for OpenCalls_7_SyncCell<T> {}
 
 unsafe fn __static_init_OpenCalls_7() -> OpenCalls_7_SyncCell<i32> {
-    OpenCalls_7_SyncCell(unsafe {  0 
+    OpenCalls_7_SyncCell(unsafe {  0
     })
 }
 
@@ -86,7 +102,7 @@ unsafe impl<T> Sync for CloseCalls_8_SyncCell<T> {}
 unsafe impl<T> Send for CloseCalls_8_SyncCell<T> {}
 
 unsafe fn __static_init_CloseCalls_8() -> CloseCalls_8_SyncCell<i32> {
-    CloseCalls_8_SyncCell(unsafe {  0 
+    CloseCalls_8_SyncCell(unsafe {  0
     })
 }
 
@@ -119,7 +135,7 @@ unsafe impl<T> Sync for AllocCalls_9_SyncCell<T> {}
 unsafe impl<T> Send for AllocCalls_9_SyncCell<T> {}
 
 unsafe fn __static_init_AllocCalls_9() -> AllocCalls_9_SyncCell<i32> {
-    AllocCalls_9_SyncCell(unsafe {  0 
+    AllocCalls_9_SyncCell(unsafe {  0
     })
 }
 
@@ -151,17 +167,17 @@ impl<T> std::ops::Deref for LastAllocSize_10_SyncCell<T> {
 unsafe impl<T> Sync for LastAllocSize_10_SyncCell<T> {}
 unsafe impl<T> Send for LastAllocSize_10_SyncCell<T> {}
 
-unsafe fn __static_init_LastAllocSize_10() -> LastAllocSize_10_SyncCell<u64> {
-    LastAllocSize_10_SyncCell(unsafe {  0_u64 
+unsafe fn __static_init_LastAllocSize_10() -> LastAllocSize_10_SyncCell<u32> {
+    LastAllocSize_10_SyncCell(unsafe {  0_u32
     })
 }
 
 /// The static, initialised exactly once.
-pub static LastAllocSize_10: std::sync::OnceLock<LastAllocSize_10_SyncCell<u64>> = std::sync::OnceLock::new();
+pub static LastAllocSize_10: std::sync::OnceLock<LastAllocSize_10_SyncCell<u32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn LastAllocSize_10_get() -> &'static u64 {
+pub unsafe fn LastAllocSize_10_get() -> &'static u32 {
     &LastAllocSize_10.get_or_init(|| unsafe { __static_init_LastAllocSize_10() }).0
 }
 
@@ -169,9 +185,9 @@ pub unsafe fn LastAllocSize_10_get() -> &'static u64 {
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn LastAllocSize_10_get_mut() -> &'static mut u64 {
+pub unsafe fn LastAllocSize_10_get_mut() -> &'static mut u32 {
     let cell = LastAllocSize_10.get_or_init(|| unsafe { __static_init_LastAllocSize_10() });
-    &mut (*(cell as *const LastAllocSize_10_SyncCell<u64> as *mut LastAllocSize_10_SyncCell<u64>)).0
+    &mut (*(cell as *const LastAllocSize_10_SyncCell<u32> as *mut LastAllocSize_10_SyncCell<u32>)).0
 }
 pub unsafe fn Open_File(mut file_name: *const c_char, mut mode: i32) -> i32 {
     let mut f: *mut c_void = std::ptr::null_mut();
@@ -214,21 +230,21 @@ pub unsafe fn Close_File(mut handle: i32) {
             std::ptr::null_mut();
     }
 }
-pub unsafe fn Read_File(mut handle: i32, mut buf: *mut c_void, mut bytes: u64) -> i64 {
+pub unsafe fn Read_File(mut handle: i32, mut buf: *mut c_void, mut bytes: u32) -> i32 {
     if (((handle) < (0)) || ((handle) >= (16)))
         || (!(!((*Files_6_get_mut())[(handle) as usize])
             .is_null()))
     {
-        return ((0) as i64);
+        return (0);
     }
     return ((cnc_fread(
         buf,
         1_usize,
         (bytes as usize),
         (*Files_6_get_mut())[(handle) as usize],
-    )) as i64);
+    )) as i32);
 }
-pub unsafe fn Alloc(mut bytes_to_alloc: u64, mut flags: MemoryFlagType) -> *mut c_void {
+pub unsafe fn Alloc(mut bytes_to_alloc: u32, mut flags: MemoryFlagType) -> *mut c_void {
     (*AllocCalls_9_get_mut()).postfix_inc();
     (*LastAllocSize_10_get_mut()) = bytes_to_alloc;
     return (cnc_malloc((bytes_to_alloc as usize)));
@@ -252,7 +268,7 @@ pub unsafe fn CNC_LOADFONT_W32_Reset() {
     (*OpenCalls_7_get_mut()) = 0;
     (*CloseCalls_8_get_mut()) = 0;
     (*AllocCalls_9_get_mut()) = 0;
-    (*LastAllocSize_10_get_mut()) = 0_u64;
+    (*LastAllocSize_10_get_mut()) = 0_u32;
     (*FontXSpacing_0_get_mut()) = 0;
     (*FontYSpacing_1_get_mut()) = 0;
     (*FontPtr_2_get_mut()) = std::ptr::null();
@@ -306,9 +322,17 @@ pub unsafe fn CNC_LOADFONT_W32_CloseCalls() -> i32 {
 pub unsafe fn CNC_LOADFONT_W32_AllocCalls() -> i32 {
     return (*AllocCalls_9_get_mut());
 }
-pub unsafe fn CNC_LOADFONT_W32_LastAllocSize() -> u64 {
+pub unsafe fn CNC_LOADFONT_W32_LastAllocSize() -> u32 {
     return (*LastAllocSize_10_get_mut());
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
@@ -321,7 +345,7 @@ unsafe impl<T> Sync for FontXSpacing_0_SyncCell<T> {}
 unsafe impl<T> Send for FontXSpacing_0_SyncCell<T> {}
 
 unsafe fn __static_init_FontXSpacing_0() -> FontXSpacing_0_SyncCell<i32> {
-    FontXSpacing_0_SyncCell(unsafe {  0 
+    FontXSpacing_0_SyncCell(unsafe {  0
     })
 }
 
@@ -354,7 +378,7 @@ unsafe impl<T> Sync for FontYSpacing_1_SyncCell<T> {}
 unsafe impl<T> Send for FontYSpacing_1_SyncCell<T> {}
 
 unsafe fn __static_init_FontYSpacing_1() -> FontYSpacing_1_SyncCell<i32> {
-    FontYSpacing_1_SyncCell(unsafe {  0 
+    FontYSpacing_1_SyncCell(unsafe {  0
     })
 }
 
@@ -387,7 +411,7 @@ unsafe impl<T> Sync for FontPtr_2_SyncCell<T> {}
 unsafe impl<T> Send for FontPtr_2_SyncCell<T> {}
 
 unsafe fn __static_init_FontPtr_2() -> FontPtr_2_SyncCell<*const c_void> {
-    FontPtr_2_SyncCell(unsafe {  std::ptr::null() 
+    FontPtr_2_SyncCell(unsafe {  std::ptr::null()
     })
 }
 
@@ -420,7 +444,7 @@ unsafe impl<T> Sync for FontWidth_3_SyncCell<T> {}
 unsafe impl<T> Send for FontWidth_3_SyncCell<T> {}
 
 unsafe fn __static_init_FontWidth_3() -> FontWidth_3_SyncCell<c_char> {
-    FontWidth_3_SyncCell(unsafe {  (8 as c_char) 
+    FontWidth_3_SyncCell(unsafe {  (8 as c_char)
     })
 }
 
@@ -453,7 +477,7 @@ unsafe impl<T> Sync for FontHeight_4_SyncCell<T> {}
 unsafe impl<T> Send for FontHeight_4_SyncCell<T> {}
 
 unsafe fn __static_init_FontHeight_4() -> FontHeight_4_SyncCell<c_char> {
-    FontHeight_4_SyncCell(unsafe {  (8 as c_char) 
+    FontHeight_4_SyncCell(unsafe {  (8 as c_char)
     })
 }
 
@@ -486,7 +510,7 @@ unsafe impl<T> Sync for FontWidthBlockPtr_5_SyncCell<T> {}
 unsafe impl<T> Send for FontWidthBlockPtr_5_SyncCell<T> {}
 
 unsafe fn __static_init_FontWidthBlockPtr_5() -> FontWidthBlockPtr_5_SyncCell<*mut c_char> {
-    FontWidthBlockPtr_5_SyncCell(unsafe {  std::ptr::null_mut() 
+    FontWidthBlockPtr_5_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -518,14 +542,14 @@ pub unsafe fn Load_Font(mut name: *const c_char) -> *mut c_void {
             Read_File(
                 fh,
                 (((&mut size as *mut u16) as *mut c_char) as *mut c_void),
-                2_u64,
+                2_u32,
             )
-        }) != (2_i64))
+        }) != (2))
         {
             return std::ptr::null_mut();
         }
         ptr =
-            ((unsafe { Alloc((size as u64), MEM_NORMAL) }) as *mut c_char);
+            ((unsafe { Alloc((size as u32), MEM_NORMAL) }) as *mut c_char);
         // Original dereferences ptr unchecked (UB when Alloc fails);
         // the guard only covers that UB case.
         if (ptr).is_null() {
@@ -536,7 +560,7 @@ pub unsafe fn Load_Font(mut name: *const c_char) -> *mut c_void {
             Read_File(
                 fh,
                 (ptr.offset((2) as isize) as *mut c_void),
-                (((size as i32) - (2)) as u64),
+                (((size as i32) - (2)) as u32),
             )
         });
         (unsafe { Close_File(fh) });

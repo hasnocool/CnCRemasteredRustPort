@@ -1,3 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // The behaviour the CCDDE closure carries -- recorders, not Windows.
 //
 // `CCDDE.CPP`'s `Instance_Class` calls reach DDEML, its heartbeat
@@ -54,7 +59,7 @@ extern "C" void CNC_CCDDE_Uninit_Result_Set(int result)
 	Record.UninitResult = result;
 }
 
-extern "C" void CNC_CCDDE_Timer_Ticks_Set(long ticks)
+extern "C" void CNC_CCDDE_Timer_Ticks_Set(cnc_long ticks)
 {
 	Record.TimerTicks = ticks;
 }
@@ -69,7 +74,7 @@ void WWDebugString(char *string)
 	int slot = Record.DebugCalls;
 	Record.DebugCalls++;
 	if (slot < 8 && string) {
-		unsigned long i = 0;
+		cnc_ulong i = 0;
 		while (string[i] && i < sizeof(Record.DebugMsgs[slot]) - 1) {
 			Record.DebugMsgs[slot][i] = string[i];
 			i++;
@@ -115,7 +120,7 @@ BOOL DdeDisconnect(HCONV hConv)
 HDDEDATA DdeClientTransaction(LPBYTE pData, DWORD cbDataSize, HCONV hConv,
 	HSZ hszItem, UINT wFmt, UINT wType, DWORD dwTimeout, LPDWORD pdwResult)
 {
-	unsigned long n = cbDataSize;
+	cnc_ulong n = cbDataSize;
 	Record.TransactCalls++;
 	Record.TransactLen = cbDataSize;
 	Record.TransactConv = hConv;
@@ -143,29 +148,29 @@ TimerClass::TimerClass(BaseTimerEnum timer, BOOL on)
 	if (on && TimerSystemOn) Start();
 }
 
-long TimerClass::Get_Ticks(void)
+cnc_long TimerClass::Get_Ticks(void)
 {
 	return Record.TimerTicks;
 }
 
-long TimerClass::Time(void)
+cnc_long TimerClass::Time(void)
 {
 	if (Started) {
-		long ticks = Get_Ticks();
+		cnc_long ticks = Get_Ticks();
 		Accumulated += ticks - (Started - 1);
 		Started = ticks + 1;
 	}
 	return Accumulated;
 }
 
-long TimerClass::Stop(void)
+cnc_long TimerClass::Stop(void)
 {
-	long time = Time();
+	cnc_long time = Time();
 	Started = 0;
 	return time;
 }
 
-long TimerClass::Start(void)
+cnc_long TimerClass::Start(void)
 {
 	if (!Started) {
 		Started = Get_Ticks() + 1;
@@ -173,7 +178,7 @@ long TimerClass::Start(void)
 	return Time();
 }
 
-long TimerClass::Set(long value, BOOL start)
+cnc_long TimerClass::Set(cnc_long value, BOOL start)
 {
 	Started = 0;
 	Accumulated = value;
@@ -192,7 +197,7 @@ Instance_Class::Instance_Class(LPSTR name1, LPSTR name2)
 {
 	Record.InstCtorCalls++;
 	if (name1) {
-		unsigned long i = 0;
+		cnc_ulong i = 0;
 		while (name1[i] && i < sizeof(Record.InstCtorName1) - 1) {
 			Record.InstCtorName1[i] = name1[i];
 			i++;
@@ -200,7 +205,7 @@ Instance_Class::Instance_Class(LPSTR name1, LPSTR name2)
 		Record.InstCtorName1[i] = 0;
 	}
 	if (name2) {
-		unsigned long i = 0;
+		cnc_ulong i = 0;
 		while (name2[i] && i < sizeof(Record.InstCtorName2) - 1) {
 			Record.InstCtorName2[i] = name2[i];
 			i++;

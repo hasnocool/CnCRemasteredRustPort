@@ -1,4 +1,16 @@
 use std::ffi::{c_char, c_void};
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub type FacingType = c_char;
 pub const FacingType_FACING_NONE: FacingType = -1;
 pub const FacingType_FACING_N: FacingType = 0;
@@ -233,16 +245,16 @@ pub unsafe fn Distance_11(mut coord1: i16, mut coord2: i16) -> i32 {
     }
     return ((diff2) + ((diff1) >> (1)));
 }
-pub unsafe fn Add_CRC_12(mut crc: *mut u64, mut val: u64) {
+pub unsafe fn Add_CRC_12(mut crc: *mut u32, mut val: u32) {
     let mut hibit: i32 = 0_i32;
-    if (((*crc) & (2147483648_u64)) != 0) {
+    if ((((*crc) as u64) & (2147483648_u64)) != 0) {
         hibit = 1;
     } else {
         hibit = 0;
     }
     (*crc) <<= 1;
     (*crc) = (*crc).wrapping_add(val);
-    (*crc) = (*crc).wrapping_add((hibit as u64));
+    (*crc) = (*crc).wrapping_add((hibit as u32));
 }
 pub unsafe fn Cardinal_To_Fixed_13(mut base: u32, mut cardinal: u32) -> u32 {
     if (base != 0) {
@@ -251,11 +263,12 @@ pub unsafe fn Cardinal_To_Fixed_13(mut base: u32, mut cardinal: u32) -> u32 {
     return ((65535) as u32);
 }
 pub unsafe fn Fixed_To_Cardinal_14(mut base: u32, mut fixed: u32) -> u32 {
-    let mut temp: u64 = (((base).wrapping_mul(fixed)) as u64).wrapping_add((128_u64 as u64));
-    if ((((temp) >> (24)) & (255_u64)) != (0_u64)) {
+    let mut temp: u32 =
+        ((((((base).wrapping_mul(fixed)) as u32) as u64).wrapping_add((128_u64 as u64))) as u32);
+    if ((((temp) >> (24)) & (255_u32)) != (0_u32)) {
         return ((65535) as u32);
     }
-    return ((((temp) >> (8)) & (65535_u64)) as u32);
+    return ((((temp) >> (8)) & (65535_u32)) as u32);
 }
 pub unsafe fn MPlayerID_To_ColorIndex_15(mut id: u16) -> PlayerColorType {
     return (((id as i32) >> (4)) as PlayerColorType);
@@ -265,7 +278,7 @@ pub unsafe fn MPlayerID_To_HousesType_16(mut id: u16) -> HousesType {
 }
 pub unsafe fn Add_Long_To_Pointer_17(
     mut ptr: *mut c_void,
-    mut off: i64,
+    mut off: i32,
 ) -> *mut c_char {
     return ((ptr as *mut c_char).offset((off) as isize));
 }
@@ -834,7 +847,7 @@ impl Default for CCFileClass {
         unsafe {
             {
                 let mut __v: CCFileClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -864,7 +877,7 @@ impl Default for ObjectClass {
         unsafe {
             {
                 let mut __v: ObjectClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -891,7 +904,7 @@ impl Default for TechnoClass {
         unsafe {
             {
                 let mut __v: TechnoClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -938,7 +951,7 @@ impl Default for UnitClass {
         unsafe {
             {
                 let mut __v: UnitClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -987,7 +1000,7 @@ impl Default for InfantryClass {
         unsafe {
             {
                 let mut __v: InfantryClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1004,7 +1017,7 @@ impl Default for HouseTypeClass {
         unsafe {
             {
                 let mut __v: HouseTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1084,7 +1097,7 @@ impl Default for HouseClass {
         unsafe {
             {
                 let mut __v: HouseClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1165,7 +1178,7 @@ impl Default for TriggerClass {
         unsafe {
             {
                 let mut __v: TriggerClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1210,7 +1223,7 @@ impl Default for BuildingClass {
         unsafe {
             {
                 let mut __v: BuildingClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1297,7 +1310,7 @@ impl Default for CellClass {
         unsafe {
             {
                 let mut __v: CellClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1328,7 +1341,7 @@ impl MapClass {
     pub unsafe fn Read_Binary(
         this: *mut Self,
         mut root: *mut c_char,
-        mut crc: *mut u64,
+        mut crc: *mut u32,
     ) -> bool {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut CNC_Ini_MapReadBinaryCalls_50))
             .postfix_inc();
@@ -1337,7 +1350,7 @@ impl MapClass {
     pub unsafe fn Read_Binary_File(
         this: *mut Self,
         mut name: *mut c_char,
-        mut crc: *mut u64,
+        mut crc: *mut u32,
     ) -> bool {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut CNC_Ini_MapReadBinaryFileCalls_51))
             .postfix_inc();
@@ -1365,7 +1378,7 @@ impl Default for MapClass {
         unsafe {
             {
                 let mut __v: MapClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1429,7 +1442,7 @@ impl Default for SpecialClass {
         unsafe {
             {
                 let mut __v: SpecialClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1458,7 +1471,7 @@ impl Default for CNCIniBuildingHeap {
         unsafe {
             {
                 let mut __v: CNCIniBuildingHeap = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1487,7 +1500,7 @@ impl Default for CNCIniUnitHeap {
         unsafe {
             {
                 let mut __v: CNCIniUnitHeap = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1516,7 +1529,7 @@ impl Default for CNCIniInfantryHeap {
         unsafe {
             {
                 let mut __v: CNCIniInfantryHeap = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1783,12 +1796,12 @@ pub unsafe fn Read_Scenario_Ini_141(mut root: *mut c_char, mut fresh: bool) -> b
             CCFileClass::Read(
                 &raw mut file,
                 (buffer as *mut c_void),
-                (((*std::cell::LazyCell::force_mut(&mut *&raw mut _ShapeBufferSize_89))
-                    .wrapping_sub(1_u64)) as u32),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut _ShapeBufferSize_89))
+                    .wrapping_sub(1_u32),
             )
         });
     }
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut ScenarioCRC_92)) = 0_u64;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut ScenarioCRC_92)) = 0_u32;
     len = ((cnc_strlen((buffer).cast_const())) as i32);
     {
         let mut i: i32 = 0;
@@ -1798,8 +1811,8 @@ pub unsafe fn Read_Scenario_Ini_141(mut root: *mut c_char, mut fresh: bool) -> b
                 (unsafe {
                     Add_CRC_12(
                         (&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut ScenarioCRC_92))
-                            as *mut u64),
-                        (val as u64),
+                            as *mut u32),
+                        (val as u32),
                     )
                 });
             }
@@ -2092,7 +2105,7 @@ pub unsafe fn Read_Scenario_Ini_141(mut root: *mut c_char, mut fresh: bool) -> b
                 &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Map_131)),
                 root,
                 (&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut ScenarioCRC_92))
-                    as *mut u64),
+                    as *mut u32),
             )
         }) {
             (unsafe { TemplateClass::Read_INI(buffer) });
@@ -2187,7 +2200,7 @@ pub unsafe fn Read_Scenario_Ini_141(mut root: *mut c_char, mut fresh: bool) -> b
                     }),
                     ((*std::cell::LazyCell::force_mut(&mut *&raw mut _ShapeBuffer_88))
                         as *mut c_void),
-                    ((*std::cell::LazyCell::force_mut(&mut *&raw mut _ShapeBufferSize_89)) as u32),
+                    (*std::cell::LazyCell::force_mut(&mut *&raw mut _ShapeBufferSize_89)),
                 )
             })
         };
@@ -2195,9 +2208,9 @@ pub unsafe fn Read_Scenario_Ini_141(mut root: *mut c_char, mut fresh: bool) -> b
             let _ptr: *mut c_void =
                 ((*std::cell::LazyCell::force_mut(&mut *&raw mut _ShapeBuffer_88))
                     as *mut c_void);
-            let _off: i64 = ((cnc_strlen(
+            let _off: i32 = ((cnc_strlen(
                 (*std::cell::LazyCell::force_mut(&mut *&raw mut _ShapeBuffer_88)).cast_const(),
-            )) as i64);
+            )) as i32);
             Add_Long_To_Pointer_17(_ptr, _off)
         });
         let mut work: *mut c_char =
@@ -2342,7 +2355,7 @@ pub unsafe fn Read_Scenario_Ini_141(mut root: *mut c_char, mut fresh: bool) -> b
     {
         let mut prod: *mut TriggerClass = {
             let mut __p: *mut TriggerClass = Box::leak(Box::new(std::mem::zeroed()));
-            
+
             __p
         };
         (unsafe { TriggerClass::Set_Name(&raw mut (*prod), c"prod".as_ptr()) });
@@ -2490,12 +2503,12 @@ pub unsafe fn Read_Scenario_Ini_File_144(
             CCFileClass::Read(
                 &raw mut file,
                 (buffer as *mut c_void),
-                (((*std::cell::LazyCell::force_mut(&mut *&raw mut _ShapeBufferSize_89))
-                    .wrapping_sub(1_u64)) as u32),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut _ShapeBufferSize_89))
+                    .wrapping_sub(1_u32),
             )
         });
     }
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut ScenarioCRC_92)) = 0_u64;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut ScenarioCRC_92)) = 0_u32;
     len = ((cnc_strlen((buffer).cast_const())) as i32);
     {
         let mut i: i32 = 0;
@@ -2505,8 +2518,8 @@ pub unsafe fn Read_Scenario_Ini_File_144(
                 (unsafe {
                     Add_CRC_12(
                         (&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut ScenarioCRC_92))
-                            as *mut u64),
-                        (val as u64),
+                            as *mut u32),
+                        (val as u32),
                     )
                 });
             }
@@ -2768,7 +2781,7 @@ pub unsafe fn Read_Scenario_Ini_File_144(
                 &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Map_131)),
                 bin_file_name,
                 (&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut ScenarioCRC_92))
-                    as *mut u64),
+                    as *mut u32),
             )
         }) {
             (unsafe { TemplateClass::Read_INI(buffer) });
@@ -2863,7 +2876,7 @@ pub unsafe fn Read_Scenario_Ini_File_144(
                     }),
                     ((*std::cell::LazyCell::force_mut(&mut *&raw mut _ShapeBuffer_88))
                         as *mut c_void),
-                    ((*std::cell::LazyCell::force_mut(&mut *&raw mut _ShapeBufferSize_89)) as u32),
+                    (*std::cell::LazyCell::force_mut(&mut *&raw mut _ShapeBufferSize_89)),
                 )
             })
         };
@@ -2871,9 +2884,9 @@ pub unsafe fn Read_Scenario_Ini_File_144(
             let _ptr: *mut c_void =
                 ((*std::cell::LazyCell::force_mut(&mut *&raw mut _ShapeBuffer_88))
                     as *mut c_void);
-            let _off: i64 = ((cnc_strlen(
+            let _off: i32 = ((cnc_strlen(
                 (*std::cell::LazyCell::force_mut(&mut *&raw mut _ShapeBuffer_88)).cast_const(),
-            )) as i64);
+            )) as i32);
             Add_Long_To_Pointer_17(_ptr, _off)
         });
         let mut work: *mut c_char =
@@ -3049,12 +3062,12 @@ pub unsafe fn Read_Movies_From_Scenario_Ini_145(
             CCFileClass::Read(
                 &raw mut file,
                 (buffer as *mut c_void),
-                (((*std::cell::LazyCell::force_mut(&mut *&raw mut _ShapeBufferSize_89))
-                    .wrapping_sub(1_u64)) as u32),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut _ShapeBufferSize_89))
+                    .wrapping_sub(1_u32),
             )
         });
     }
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut ScenarioCRC_92)) = 0_u64;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut ScenarioCRC_92)) = 0_u32;
     len = ((cnc_strlen((buffer).cast_const())) as i32);
     {
         let mut i: i32 = 0;
@@ -3064,8 +3077,8 @@ pub unsafe fn Read_Movies_From_Scenario_Ini_145(
                 (unsafe {
                     Add_CRC_12(
                         (&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut ScenarioCRC_92))
-                            as *mut u64),
-                        (val as u64),
+                            as *mut u32),
+                        (val as u32),
                     )
                 });
             }
@@ -3242,8 +3255,8 @@ pub unsafe fn Write_Scenario_Ini_146(mut root: *mut c_char) {
             CCFileClass::Read(
                 &raw mut file,
                 (buffer as *mut c_void),
-                (((*std::cell::LazyCell::force_mut(&mut *&raw mut _ShapeBufferSize_89))
-                    .wrapping_sub(1_u64)) as u32),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut _ShapeBufferSize_89))
+                    .wrapping_sub(1_u32),
             )
         });
     } else {
@@ -3431,8 +3444,8 @@ pub unsafe fn Write_Scenario_Ini_146(mut root: *mut c_char) {
             CCFileClass::Read(
                 &raw mut file,
                 (buffer as *mut c_void),
-                (((*std::cell::LazyCell::force_mut(&mut *&raw mut _ShapeBufferSize_89))
-                    .wrapping_sub(1_u64)) as u32),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut _ShapeBufferSize_89))
+                    .wrapping_sub(1_u32),
             )
         });
     } else {
@@ -3637,7 +3650,7 @@ unsafe impl<T> Sync for ReserveInfantryIndex_149_SyncCell<T> {}
 unsafe impl<T> Send for ReserveInfantryIndex_149_SyncCell<T> {}
 
 unsafe fn __static_init_ReserveInfantryIndex_149() -> ReserveInfantryIndex_149_SyncCell<i32> {
-    ReserveInfantryIndex_149_SyncCell(unsafe {  0 
+    ReserveInfantryIndex_149_SyncCell(unsafe {  0
     })
 }
 
@@ -3700,7 +3713,7 @@ unsafe impl<T> Sync for ReserveUnitIndex_151_SyncCell<T> {}
 unsafe impl<T> Send for ReserveUnitIndex_151_SyncCell<T> {}
 
 unsafe fn __static_init_ReserveUnitIndex_151() -> ReserveUnitIndex_151_SyncCell<i32> {
-    ReserveUnitIndex_151_SyncCell(unsafe {  0 
+    ReserveUnitIndex_151_SyncCell(unsafe {  0
     })
 }
 
@@ -4160,7 +4173,7 @@ unsafe impl<T> Sync for utable_155_SyncCell<T> {}
 unsafe impl<T> Send for utable_155_SyncCell<T> {}
 
 unsafe fn __static_init_utable_155() -> utable_155_SyncCell<[anon_154; 8]> {
-    utable_155_SyncCell(unsafe { 
+    utable_155_SyncCell(unsafe {
     [
         anon_154 {
             MinLevel: 0,
@@ -4252,7 +4265,7 @@ unsafe impl<T> Sync for num_units_156_SyncCell<T> {}
 unsafe impl<T> Send for num_units_156_SyncCell<T> {}
 
 unsafe fn __static_init_num_units_156() -> num_units_156_SyncCell<[i32; 8]> {
-    num_units_156_SyncCell(unsafe {  [0_i32; 8] 
+    num_units_156_SyncCell(unsafe {  [0_i32; 8]
     })
 }
 
@@ -4294,7 +4307,7 @@ unsafe impl<T> Sync for itable_158_SyncCell<T> {}
 unsafe impl<T> Send for itable_158_SyncCell<T> {}
 
 unsafe fn __static_init_itable_158() -> itable_158_SyncCell<[anon_157; 5]> {
-    itable_158_SyncCell(unsafe { 
+    itable_158_SyncCell(unsafe {
     [
         anon_157 {
             MinLevel: 0,
@@ -4365,7 +4378,7 @@ unsafe impl<T> Sync for num_infantry_159_SyncCell<T> {}
 unsafe impl<T> Send for num_infantry_159_SyncCell<T> {}
 
 unsafe fn __static_init_num_infantry_159() -> num_infantry_159_SyncCell<[i32; 5]> {
-    num_infantry_159_SyncCell(unsafe {  [0_i32; 5] 
+    num_infantry_159_SyncCell(unsafe {  [0_i32; 5]
     })
 }
 
@@ -4744,10 +4757,10 @@ pub static mut CNC_Ini_CreatedInfantryCount_83: std::cell::LazyCell<i32> = std::
 pub static mut CNC_Ini_Triggers_86: std::cell::LazyCell<[CNCIniTriggerEntry; 16]> = std::cell::LazyCell::new(|| unsafe { std::mem::zeroed() });
 pub static mut CNC_Ini_TriggersCount_87: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| 0);
 pub static mut _ShapeBuffer_88: std::cell::LazyCell<*mut c_char> = std::cell::LazyCell::new(|| std::ptr::addr_of_mut!(CNC_Ini_ShapeStorage) as *mut c_char);
-pub static mut _ShapeBufferSize_89: std::cell::LazyCell<u64> = std::cell::LazyCell::new(|| 16384);
+pub static mut _ShapeBufferSize_89: std::cell::LazyCell<u32> = std::cell::LazyCell::new(|| 16384);
 pub static mut ScenarioInit_90: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| 0);
 pub static mut Scenario_91: std::cell::LazyCell<u32> = std::cell::LazyCell::new(|| 0);
-pub static mut ScenarioCRC_92: std::cell::LazyCell<u64> = std::cell::LazyCell::new(|| 0);
+pub static mut ScenarioCRC_92: std::cell::LazyCell<u32> = std::cell::LazyCell::new(|| 0);
 pub static mut RequiredCD_93: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| 0);
 pub static mut GameToPlay_94: std::cell::LazyCell<GameType> = std::cell::LazyCell::new(|| 0);
 pub static mut ScenPlayer_95: std::cell::LazyCell<ScenarioPlayerType> = std::cell::LazyCell::new(|| -1);

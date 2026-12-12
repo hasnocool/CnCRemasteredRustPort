@@ -6,7 +6,7 @@ impl Default for GraphicViewPortClass {
         unsafe {
             {
                 let mut __v: GraphicViewPortClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -24,7 +24,7 @@ unsafe impl<T> Sync for LockCount_0_SyncCell<T> {}
 unsafe impl<T> Send for LockCount_0_SyncCell<T> {}
 
 unsafe fn __static_init_LockCount_0() -> LockCount_0_SyncCell<i32> {
-    LockCount_0_SyncCell(unsafe {  0 
+    LockCount_0_SyncCell(unsafe {  0
     })
 }
 
@@ -57,7 +57,7 @@ unsafe impl<T> Sync for UnlockCount_1_SyncCell<T> {}
 unsafe impl<T> Send for UnlockCount_1_SyncCell<T> {}
 
 unsafe fn __static_init_UnlockCount_1() -> UnlockCount_1_SyncCell<i32> {
-    UnlockCount_1_SyncCell(unsafe {  0 
+    UnlockCount_1_SyncCell(unsafe {  0
     })
 }
 
@@ -90,7 +90,7 @@ unsafe impl<T> Sync for LineCount_2_SyncCell<T> {}
 unsafe impl<T> Send for LineCount_2_SyncCell<T> {}
 
 unsafe fn __static_init_LineCount_2() -> LineCount_2_SyncCell<i32> {
-    LineCount_2_SyncCell(unsafe {  0 
+    LineCount_2_SyncCell(unsafe {  0
     })
 }
 
@@ -123,7 +123,7 @@ unsafe impl<T> Sync for LineSX_3_SyncCell<T> {}
 unsafe impl<T> Send for LineSX_3_SyncCell<T> {}
 
 unsafe fn __static_init_LineSX_3() -> LineSX_3_SyncCell<[i32; 16]> {
-    LineSX_3_SyncCell(unsafe {  [0_i32; 16] 
+    LineSX_3_SyncCell(unsafe {  [0_i32; 16]
     })
 }
 
@@ -156,7 +156,7 @@ unsafe impl<T> Sync for LineSY_4_SyncCell<T> {}
 unsafe impl<T> Send for LineSY_4_SyncCell<T> {}
 
 unsafe fn __static_init_LineSY_4() -> LineSY_4_SyncCell<[i32; 16]> {
-    LineSY_4_SyncCell(unsafe {  [0_i32; 16] 
+    LineSY_4_SyncCell(unsafe {  [0_i32; 16]
     })
 }
 
@@ -189,7 +189,7 @@ unsafe impl<T> Sync for LineDX_5_SyncCell<T> {}
 unsafe impl<T> Send for LineDX_5_SyncCell<T> {}
 
 unsafe fn __static_init_LineDX_5() -> LineDX_5_SyncCell<[i32; 16]> {
-    LineDX_5_SyncCell(unsafe {  [0_i32; 16] 
+    LineDX_5_SyncCell(unsafe {  [0_i32; 16]
     })
 }
 
@@ -222,7 +222,7 @@ unsafe impl<T> Sync for LineDY_6_SyncCell<T> {}
 unsafe impl<T> Send for LineDY_6_SyncCell<T> {}
 
 unsafe fn __static_init_LineDY_6() -> LineDY_6_SyncCell<[i32; 16]> {
-    LineDY_6_SyncCell(unsafe {  [0_i32; 16] 
+    LineDY_6_SyncCell(unsafe {  [0_i32; 16]
     })
 }
 
@@ -255,7 +255,7 @@ unsafe impl<T> Sync for LineColor_7_SyncCell<T> {}
 unsafe impl<T> Send for LineColor_7_SyncCell<T> {}
 
 unsafe fn __static_init_LineColor_7() -> LineColor_7_SyncCell<[i32; 16]> {
-    LineColor_7_SyncCell(unsafe {  [0_i32; 16] 
+    LineColor_7_SyncCell(unsafe {  [0_i32; 16]
     })
 }
 

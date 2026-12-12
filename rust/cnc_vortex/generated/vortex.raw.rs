@@ -6,14 +6,22 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub unsafe fn XY_Coord_0(mut x: i16, mut y: i16) -> i64 {
-    return (((((y as u16) as i64) << (16)) | ((x as u16) as i64)) as i64);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+pub unsafe fn XY_Coord_0(mut x: i16, mut y: i16) -> i32 {
+    return (((((y as u16) as i32) << (16)) | ((x as u16) as i32)) as i32);
 }
-pub unsafe fn Coord_X_1(mut coord: i64) -> i16 {
-    return ((((coord) & (65535_i64)) as i16) as i16);
+pub unsafe fn Coord_X_1(mut coord: i32) -> i16 {
+    return ((((coord) & (65535)) as i16) as i16);
 }
-pub unsafe fn Coord_Y_2(mut coord: i64) -> i16 {
-    return (((((coord) >> (16)) & (65535_i64)) as i16) as i16);
+pub unsafe fn Coord_Y_2(mut coord: i32) -> i16 {
+    return (((((coord) >> (16)) & (65535)) as i16) as i16);
 }
 pub unsafe fn Lepton_To_Pixel_3(mut lepton: i16) -> i32 {
     return ((((((lepton as i16) as i32) * (24)) + ((256) / (2)))
@@ -29,13 +37,13 @@ pub unsafe fn Pixel_To_Lepton_4(mut pixel: i32) -> i16 {
         - (if ((pixel) < (0)) { ((24) - (1)) } else { 0 }))
         / (24)) as i16);
 }
-pub unsafe fn Coord_XCell_5(mut coord: i64) -> i16 {
+pub unsafe fn Coord_XCell_5(mut coord: i32) -> i16 {
     return ((((unsafe { Coord_X_1(coord) }) as i32) / (256)) as i16);
 }
-pub unsafe fn Coord_YCell_6(mut coord: i64) -> i16 {
+pub unsafe fn Coord_YCell_6(mut coord: i32) -> i16 {
     return ((((unsafe { Coord_Y_2(coord) }) as i32) / (256)) as i16);
 }
-pub unsafe fn Coord_Fraction_7(mut coord: i64) -> i64 {
+pub unsafe fn Coord_Fraction_7(mut coord: i32) -> i32 {
     return (unsafe {
         let _x: i16 = ((((unsafe { Coord_X_1(coord) }) as i32) & (255)) as i16);
         let _y: i16 = ((((unsafe { Coord_Y_2(coord) }) as i32) & (255)) as i16);
@@ -635,17 +643,17 @@ pub struct ObjectClass {
     pub IsActive: bool,
     pub IsTechnoFlag: bool,
     pub Strength: i32,
-    pub CenterCoord: i64,
-    pub TargetValue: i64,
+    pub CenterCoord: i32,
+    pub TargetValue: i32,
 }
 impl ObjectClass {
     pub unsafe fn Is_Techno(this: *const Self) -> bool {
         return (*this).IsTechnoFlag;
     }
-    pub unsafe fn Center_Coord(this: *const Self) -> i64 {
+    pub unsafe fn Center_Coord(this: *const Self) -> i32 {
         return (*this).CenterCoord;
     }
-    pub unsafe fn As_Target(this: *const Self) -> i64 {
+    pub unsafe fn As_Target(this: *const Self) -> i32 {
         return (*this).TargetValue;
     }
 }
@@ -654,8 +662,8 @@ impl DefaultConstructibleUnsafe for ObjectClass {
         (&raw mut (*this).IsActive).write(true);
         (&raw mut (*this).IsTechnoFlag).write(false);
         (&raw mut (*this).Strength).write(0);
-        (&raw mut (*this).CenterCoord).write(0_i64);
-        (&raw mut (*this).TargetValue).write(0_i64);
+        (&raw mut (*this).CenterCoord).write(0);
+        (&raw mut (*this).TargetValue).write(0);
     }
 }
 impl Default for ObjectClass {
@@ -672,11 +680,11 @@ impl Default for ObjectClass {
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
 pub struct TechnoClass {
-    pub Coord: i64,
+    pub Coord: i32,
 }
 impl DefaultConstructibleUnsafe for TechnoClass {
     unsafe fn default_constructor(this: *mut Self) {
-        (&raw mut (*this).Coord).write(0_i64);
+        (&raw mut (*this).Coord).write(0);
     }
 }
 impl Default for TechnoClass {
@@ -817,7 +825,7 @@ pub struct VortexStubRecord {
     pub SoundCalls: i32,
     pub LastSound: i32,
     pub LastSoundCoord: i32,
-    pub LutFill: [i64; 64],
+    pub LutFill: [i32; 64],
     pub LutFillLen: i32,
     pub FileReadCalls: i32,
     pub FileWriteCalls: i32,
@@ -861,7 +869,7 @@ impl Default for VortexStubRecord {
                 SoundCalls: 0_i32,
                 LastSound: 0_i32,
                 LastSoundCoord: 0_i32,
-                LutFill: [0_i64; 64],
+                LutFill: [0_i32; 64],
                 LutFillLen: 0_i32,
                 FileReadCalls: 0_i32,
                 FileWriteCalls: 0_i32,
@@ -957,7 +965,7 @@ pub static mut IsTheaterShape_12: std::cell::LazyCell<bool> =
 pub static mut PlayerPtr_14: std::cell::LazyCell<*mut HouseClass> =
     std::cell::LazyCell::new(|| unsafe { std::ptr::null_mut() });
 pub static mut UnitShadow_13: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
-pub unsafe fn Distance_28(mut coord1: i64, mut coord2: i64) -> i32 {
+pub unsafe fn Distance_28(mut coord1: i32, mut coord2: i32) -> i32 {
     let mut dx: i32 =
         (((unsafe { Coord_X_1(coord1) }) as i32) - ((unsafe { Coord_X_1(coord2) }) as i32));
     let mut dy: i32 =
@@ -1174,18 +1182,18 @@ impl CCFileClass {
     }
 }
 impl CCFileClass {
-    pub unsafe fn Read(this: *mut Self, mut buffer: *mut ::libc::c_void, mut size: i64) -> i64 {
+    pub unsafe fn Read(this: *mut Self, mut buffer: *mut ::libc::c_void, mut size: i32) -> i32 {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut record_18))
             .FileReadCalls
             .postfix_inc();
-        let mut n: i64 = if ((size)
-            < ((*std::cell::LazyCell::force_mut(&mut *&raw mut record_18)).FileFillLen as i64))
+        let mut n: i32 = if ((size)
+            < ((*std::cell::LazyCell::force_mut(&mut *&raw mut record_18)).FileFillLen))
         {
             size
         } else {
-            ((*std::cell::LazyCell::force_mut(&mut *&raw mut record_18)).FileFillLen as i64)
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut record_18)).FileFillLen
         };
-        if (!(buffer).is_null()) && ((n) > (0_i64)) {
+        if (!(buffer).is_null()) && ((n) > (0)) {
             {
                 let mut __tmp_8 = { (n as usize) };
                 if __tmp_8 != 0 {
@@ -1204,7 +1212,7 @@ impl CCFileClass {
     }
 }
 impl CCFileClass {
-    pub unsafe fn Write(this: *mut Self, mut buffer: *const ::libc::c_void, mut size: i64) -> i64 {
+    pub unsafe fn Write(this: *mut Self, mut buffer: *const ::libc::c_void, mut size: i32) -> i32 {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut record_18))
             .FileWriteCalls
             .postfix_inc();
@@ -1235,14 +1243,14 @@ impl MFCD {
                 && ((i) < (64))
             {
                 'for_body: {
-                    let mut v: i64 = (*std::cell::LazyCell::force_mut(&mut *&raw mut record_18))
+                    let mut v: i32 = (*std::cell::LazyCell::force_mut(&mut *&raw mut record_18))
                         .LutFill[(i) as usize];
                     (*std::cell::LazyCell::force_mut(&mut *&raw mut LutData_21))
-                        [((i) * (3)) as usize] = (((v) & (255_i64)) as u8);
+                        [((i) * (3)) as usize] = (((v) & (255)) as u8);
                     (*std::cell::LazyCell::force_mut(&mut *&raw mut LutData_21))
-                        [(((i) * (3)) + (1)) as usize] = ((((v) >> (8)) & (255_i64)) as u8);
+                        [(((i) * (3)) + (1)) as usize] = ((((v) >> (8)) & (255)) as u8);
                     (*std::cell::LazyCell::force_mut(&mut *&raw mut LutData_21))
-                        [(((i) * (3)) + (2)) as usize] = ((((v) >> (16)) & (255_i64)) as u8);
+                        [(((i) * (3)) + (2)) as usize] = ((((v) >> (16)) & (255)) as u8);
                 }
                 i.postfix_inc();
             }
@@ -1346,10 +1354,10 @@ impl ObjectClass {
 impl TechnoClass {
     pub unsafe fn Electric_Zap(
         this: *mut Self,
-        mut target: i64,
+        mut target: i32,
         mut distance: i32,
         mut window: i32,
-        mut from: i64,
+        mut from: i32,
         mut remap: *mut u8,
     ) {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut record_18))
@@ -1358,27 +1366,26 @@ impl TechnoClass {
     }
 }
 impl BuildingClass {}
-pub unsafe fn As_Target_33(mut coord: i64) -> i64 {
-    return (coord as i64);
+pub unsafe fn As_Target_33(mut coord: i32) -> i32 {
+    return (coord as i32);
 }
-pub unsafe fn As_Object_34(mut target: i64) -> *mut ObjectClass {
-    let mut idx: i64 = (((target as usize) as i64) % (64_i64));
-    if ((idx) < (0_i64)) {
-        idx += 64_i64;
+pub unsafe fn As_Object_34(mut target: i32) -> *mut ObjectClass {
+    let mut idx: i32 = (((target as usize) as i32) % (64));
+    if ((idx) < (0)) {
+        idx += 64;
     }
     return (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut ObjectTable_25))[(idx) as usize]
         as *mut ObjectClass);
 }
-pub unsafe fn Target_Legal_35(mut target: i64) -> bool {
-    return ((target) != (0_i64));
+pub unsafe fn Target_Legal_35(mut target: i32) -> bool {
+    return ((target) != (0));
 }
-pub unsafe fn Sound_Effect_36(mut sound: i32, mut coord: i64) {
+pub unsafe fn Sound_Effect_36(mut sound: i32, mut coord: i32) {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut record_18))
         .SoundCalls
         .postfix_inc();
     (*std::cell::LazyCell::force_mut(&mut *&raw mut record_18)).LastSound = sound;
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut record_18)).LastSoundCoord =
-        ((coord as i64) as i32);
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut record_18)).LastSoundCoord = (coord as i32);
 }
 impl HouseClass {
     pub unsafe fn Remap_Table(
@@ -1401,7 +1408,7 @@ impl HouseClass {
     }
 }
 impl MapClass {
-    pub unsafe fn Coord_To_Pixel(this: *mut Self, mut coord: i64, x: *mut i32, y: *mut i32) {
+    pub unsafe fn Coord_To_Pixel(this: *mut Self, mut coord: i32, x: *mut i32, y: *mut i32) {
         (*x) = (unsafe { Lepton_To_Pixel_3((unsafe { Coord_X_1(coord) })) });
         (*y) = (unsafe { Lepton_To_Pixel_3((unsafe { Coord_Y_2(coord) })) });
     }
@@ -1540,6 +1547,10 @@ pub unsafe fn CNC_VORTEX_File_Set_43(mut available: i32, mut fill: *const u8, mu
 pub unsafe fn CNC_VORTEX_ClearIcon_Set_44(mut value: i32) {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut record_18)).ClearIconValue = value;
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 impl DynamicVectorClass_ObjectClass_ptr_ {
     pub unsafe fn Count(this: *const Self) -> i32 {
         return (*this).Count_;
@@ -1564,7 +1575,7 @@ pub const ChronalVortexClass_AnimStateType_STATE_SHRINK: ChronalVortexClass_Anim
 )]
 #[memberwise(copy_assign)]
 pub struct ChronalVortexClass {
-    Position: i64,
+    Position: i32,
     AnimateDir: i32,
     AnimateFrame: i32,
     Animate: i32,
@@ -1578,7 +1589,7 @@ pub struct ChronalVortexClass {
     Theater: TheaterType,
     LastAttackFrame: i32,
     ZapFrame: i32,
-    TargetObject: i64,
+    TargetObject: i32,
     TargetDistance: i32,
     HiddenFrame: i32,
     XDir: i32,
@@ -1594,7 +1605,7 @@ impl ChronalVortexClass {
     pub unsafe fn Is_Active(this: *mut Self) -> bool {
         return (((*this).Active) != 0);
     }
-    pub unsafe fn Get_Position(this: *mut Self) -> i64 {
+    pub unsafe fn Get_Position(this: *mut Self) -> i32 {
         return ((*this).Position);
     }
     pub unsafe fn Get_Range(this: *mut Self) -> i32 {
@@ -1618,7 +1629,7 @@ impl ChronalVortexClass {
 }
 impl DefaultConstructibleUnsafe for ChronalVortexClass {
     unsafe fn default_constructor(this: *mut Self) {
-        (&raw mut (*this).Position).write(0_i64);
+        (&raw mut (*this).Position).write(0_i32);
         (&raw mut (*this).AnimateDir).write(0_i32);
         (&raw mut (*this).AnimateFrame).write(0_i32);
         (&raw mut (*this).Animate).write(0_i32);
@@ -1632,7 +1643,7 @@ impl DefaultConstructibleUnsafe for ChronalVortexClass {
         (&raw mut (*this).Theater).write((0 as libc::c_char));
         (&raw mut (*this).LastAttackFrame).write(0_i32);
         (&raw mut (*this).ZapFrame).write(0_i32);
-        (&raw mut (*this).TargetObject).write(0_i64);
+        (&raw mut (*this).TargetObject).write(0_i32);
         (&raw mut (*this).TargetDistance).write(0_i32);
         (&raw mut (*this).HiddenFrame).write(0_i32);
         (&raw mut (*this).XDir).write(0_i32);
@@ -1681,7 +1692,7 @@ impl DestructibleUnsafe for ChronalVortexClass {
     }
 }
 impl ChronalVortexClass {
-    pub unsafe fn Appear(this: *mut Self, mut coordinate: i64) {
+    pub unsafe fn Appear(this: *mut Self, mut coordinate: i32) {
         if ((*this).Active != 0) {
             return;
         }
@@ -1699,7 +1710,7 @@ impl ChronalVortexClass {
         (*this).Animate = 0;
         (*this).StartShutdown = (false as i32);
         (*this).LastAttackFrame = (*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_17));
-        (*this).TargetObject = 0_i64;
+        (*this).TargetObject = 0;
         (*this).ZapFrame = 0;
         (*this).Hidden = (false as i32);
         (*this).StartHiding = (false as i32);
@@ -1968,7 +1979,7 @@ impl ChronalVortexClass {
     pub unsafe fn Set_Target(this: *mut Self, mut target: *mut ObjectClass) {
         if ((*this).Active != 0) {
             (*this).ZapFrame = 0;
-            (*this).TargetObject = 0_i64;
+            (*this).TargetObject = 0;
             if !((target).is_null()) {
                 (*this).TargetObject =
                     (unsafe { ObjectClass::As_Target(&raw const (*(target).cast_const())) });
@@ -1996,7 +2007,7 @@ impl ChronalVortexClass {
         y += 12;
         let mut lx: i16 = (unsafe { Pixel_To_Lepton_4(x) });
         let mut ly: i16 = (unsafe { Pixel_To_Lepton_4(y) });
-        let mut here: i64 = (unsafe { XY_Coord_0(lx, ly) });
+        let mut here: i32 = (unsafe { XY_Coord_0(lx, ly) });
         {
             let mut i: i32 = 0;
             'loop_: while ((i)
@@ -2101,7 +2112,7 @@ impl ChronalVortexClass {
             y += 12;
             let mut lx: i16 = (unsafe { Pixel_To_Lepton_4(x) });
             let mut ly: i16 = (unsafe { Pixel_To_Lepton_4(y) });
-            let mut here: i64 = (unsafe { XY_Coord_0(lx, ly) });
+            let mut here: i32 = (unsafe { XY_Coord_0(lx, ly) });
             let mut temptech: *mut TechnoClass = {
                 let __p: *mut BuildingClass = Box::leak(Box::new(<BuildingClass>::zero_init()));
                 BuildingClass::construct(
@@ -2114,7 +2125,7 @@ impl ChronalVortexClass {
             if !((temptech).is_null()) {
                 (*temptech).Coord = here;
                 let mut obj: *mut ObjectClass = (unsafe { As_Object_34((*this).TargetObject) });
-                let mut target: i64 = (unsafe {
+                let mut target: i32 = (unsafe {
                     As_Target_33(
                         (unsafe { ObjectClass::Center_Coord(&raw const (*(obj).cast_const())) }),
                     )
@@ -2161,7 +2172,7 @@ impl ChronalVortexClass {
                             1,
                         )
                     });
-                    (*this).TargetObject = 0_i64;
+                    (*this).TargetObject = 0;
                 }
             }
             if ((unsafe { Random_Pick_29(0, 2) }) == (2)) {
@@ -2518,7 +2529,7 @@ impl ChronalVortexClass {
                         (lut_ptr as *mut u8),
                     )
                 });
-                let mut render_pos: i64 = (unsafe {
+                let mut render_pos: i32 = (unsafe {
                     XY_Coord_0(
                         (((xc as i32) * (256)) as i16),
                         (((yc as i32) * (256)) as i16),
@@ -2690,7 +2701,7 @@ impl ChronalVortexClass {
                     CCFileClass::Read(
                         &raw mut file,
                         ((*this).VortexRemapTables.as_mut_ptr() as *mut ::libc::c_void),
-                        (((16) * (256)) as i64),
+                        ((16) * (256)),
                     )
                 });
             } else {
@@ -2718,7 +2729,7 @@ impl ChronalVortexClass {
                     CCFileClass::Write(
                         &raw mut file,
                         ((*this).VortexRemapTables.as_mut_ptr() as *const ::libc::c_void),
-                        (((16) * (256)) as i64),
+                        ((16) * (256)),
                     )
                 });
             }
@@ -2823,7 +2834,7 @@ impl ChronalVortexClass {
     }
 }
 impl ChronalVortexClass {
-    pub unsafe fn Detach(this: *mut Self, mut target: i64) {
+    pub unsafe fn Detach(this: *mut Self, mut target: i32) {
         if (unsafe { Target_Legal_35(target) }) && ((target) == ((*this).TargetObject)) {
             (unsafe { ChronalVortexClass::Set_Target(this, std::ptr::null_mut()) });
         }

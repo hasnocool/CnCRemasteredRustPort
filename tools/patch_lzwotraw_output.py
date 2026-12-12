@@ -91,7 +91,7 @@ def restore_base_impl(text: str) -> str:
     if n != 1:
         raise SystemExit("patch_lzwotraw_output: base impl open brace not restored")
     text, n = re.subn(
-        r"(return\s*\(\s*0\s*\)\s*;\s*\n\s*\})\}(\s*\n)pub type LZWStraw_CompControl",
+        r"(return\s*\(\s*0\s*\)\s*;\s*\n\s*\})\}(\s*\n(?:const _: \(\) = assert!\([\s\S]*?\);\n)*)pub type LZWStraw_CompControl",
         r"\1\n}\2pub type LZWStraw_CompControl", text, count=1)
     if n != 1:
         raise SystemExit("patch_lzwotraw_output: base impl close brace not restored")

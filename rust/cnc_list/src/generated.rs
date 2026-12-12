@@ -217,7 +217,7 @@ impl Default for DynamicVectorClass_const_char_ptr_ {
             {
                 let mut __v: DynamicVectorClass_const_char_ptr_ =
                     std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -234,7 +234,7 @@ impl Default for LinkClass {
         unsafe {
             {
                 let mut __v: LinkClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -881,7 +881,7 @@ pub unsafe fn construct(
         (unsafe { ControlClass::construct(this as *mut ControlClass, id as u32, x, y, w, h, (((anon_1_LEFTPRESS as i32) | (anon_1_LEFTRELEASE as i32)) | (anon_1_KEYBOARD as i32)) as u32, (false as i32)) });
         (&raw mut (*this).TextFlags).write(0_u16);
         (&raw mut (*this).Tabs).write(std::ptr::null());
-        
+
         (&raw mut (*this).LineHeight).write(0_i32);
         (&raw mut (*this).LineCount).write(0_i32);
         (&raw mut (*this).IsScrollActive).write(0_u32);
@@ -1448,7 +1448,7 @@ unsafe impl<T> Sync for Record_23_SyncCell<T> {}
 unsafe impl<T> Send for Record_23_SyncCell<T> {}
 
 unsafe fn __static_init_Record_23() -> Record_23_SyncCell<CNC_List_Record> {
-    Record_23_SyncCell(unsafe {  <CNC_List_Record>::default() 
+    Record_23_SyncCell(unsafe {  <CNC_List_Record>::default()
     })
 }
 
@@ -1481,7 +1481,7 @@ unsafe impl<T> Sync for ThePage_24_SyncCell<T> {}
 unsafe impl<T> Send for ThePage_24_SyncCell<T> {}
 
 unsafe fn __static_init_ThePage_24() -> ThePage_24_SyncCell<GraphicViewPortClass> {
-    ThePage_24_SyncCell(unsafe {  <GraphicViewPortClass>::default() 
+    ThePage_24_SyncCell(unsafe {  <GraphicViewPortClass>::default()
     })
 }
 
@@ -1514,7 +1514,7 @@ unsafe impl<T> Sync for TheScheme_25_SyncCell<T> {}
 unsafe impl<T> Send for TheScheme_25_SyncCell<T> {}
 
 unsafe fn __static_init_TheScheme_25() -> TheScheme_25_SyncCell<RemapControlType> {
-    TheScheme_25_SyncCell(unsafe {  <RemapControlType>::default() 
+    TheScheme_25_SyncCell(unsafe {  <RemapControlType>::default()
     })
 }
 
@@ -1547,7 +1547,7 @@ unsafe impl<T> Sync for TheMouseY_26_SyncCell<T> {}
 unsafe impl<T> Send for TheMouseY_26_SyncCell<T> {}
 
 unsafe fn __static_init_TheMouseY_26() -> TheMouseY_26_SyncCell<i32> {
-    TheMouseY_26_SyncCell(unsafe {  0_i32 
+    TheMouseY_26_SyncCell(unsafe {  0_i32
     })
 }
 
@@ -1580,7 +1580,7 @@ unsafe impl<T> Sync for TheFrameWidth_27_SyncCell<T> {}
 unsafe impl<T> Send for TheFrameWidth_27_SyncCell<T> {}
 
 unsafe fn __static_init_TheFrameWidth_27() -> TheFrameWidth_27_SyncCell<u16> {
-    TheFrameWidth_27_SyncCell(unsafe {  12_u16 
+    TheFrameWidth_27_SyncCell(unsafe {  12_u16
     })
 }
 
@@ -1613,7 +1613,7 @@ unsafe impl<T> Sync for TheFrameHeight_28_SyncCell<T> {}
 unsafe impl<T> Send for TheFrameHeight_28_SyncCell<T> {}
 
 unsafe fn __static_init_TheFrameHeight_28() -> TheFrameHeight_28_SyncCell<u16> {
-    TheFrameHeight_28_SyncCell(unsafe {  9_u16 
+    TheFrameHeight_28_SyncCell(unsafe {  9_u16
     })
 }
 
@@ -1646,7 +1646,7 @@ unsafe impl<T> Sync for TheTextStringBuf_29_SyncCell<T> {}
 unsafe impl<T> Send for TheTextStringBuf_29_SyncCell<T> {}
 
 unsafe fn __static_init_TheTextStringBuf_29() -> TheTextStringBuf_29_SyncCell<[c_char; 128]> {
-    TheTextStringBuf_29_SyncCell(unsafe {  [(0 as c_char); 128] 
+    TheTextStringBuf_29_SyncCell(unsafe {  [(0 as c_char); 128]
     })
 }
 
@@ -1679,7 +1679,7 @@ unsafe impl<T> Sync for FontHeight_4_SyncCell<T> {}
 unsafe impl<T> Send for FontHeight_4_SyncCell<T> {}
 
 unsafe fn __static_init_FontHeight_4() -> FontHeight_4_SyncCell<c_char> {
-    FontHeight_4_SyncCell(unsafe {  (10 as c_char) 
+    FontHeight_4_SyncCell(unsafe {  (10 as c_char)
     })
 }
 
@@ -1712,7 +1712,7 @@ unsafe impl<T> Sync for FontYSpacing_5_SyncCell<T> {}
 unsafe impl<T> Send for FontYSpacing_5_SyncCell<T> {}
 
 unsafe fn __static_init_FontYSpacing_5() -> FontYSpacing_5_SyncCell<i32> {
-    FontYSpacing_5_SyncCell(unsafe {  1 
+    FontYSpacing_5_SyncCell(unsafe {  1
     })
 }
 
@@ -1745,7 +1745,7 @@ unsafe impl<T> Sync for SeenBuff_3_SyncCell<T> {}
 unsafe impl<T> Send for SeenBuff_3_SyncCell<T> {}
 
 unsafe fn __static_init_SeenBuff_3() -> SeenBuff_3_SyncCell<GraphicViewPortClass> {
-    SeenBuff_3_SyncCell(unsafe {  <GraphicViewPortClass>::default() 
+    SeenBuff_3_SyncCell(unsafe {  <GraphicViewPortClass>::default()
     })
 }
 
@@ -1778,10 +1778,10 @@ unsafe impl<T> Sync for LogicPage_2_SyncCell<T> {}
 unsafe impl<T> Send for LogicPage_2_SyncCell<T> {}
 
 unsafe fn __static_init_LogicPage_2() -> LogicPage_2_SyncCell<*mut GraphicViewPortClass> {
-    LogicPage_2_SyncCell(unsafe { 
+    LogicPage_2_SyncCell(unsafe {
         (&raw mut (*ThePage_24_get_mut())
             as *mut GraphicViewPortClass)
-    
+
     })
 }
 
@@ -1814,7 +1814,7 @@ unsafe impl<T> Sync for ColorScheme_8_SyncCell<T> {}
 unsafe impl<T> Send for ColorScheme_8_SyncCell<T> {}
 
 unsafe fn __static_init_ColorScheme_8() -> ColorScheme_8_SyncCell<*mut RemapControlType> {
-    ColorScheme_8_SyncCell(unsafe {  std::ptr::null_mut() 
+    ColorScheme_8_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -1847,7 +1847,7 @@ unsafe impl<T> Sync for LastList_9_SyncCell<T> {}
 unsafe impl<T> Send for LastList_9_SyncCell<T> {}
 
 unsafe fn __static_init_LastList_9() -> LastList_9_SyncCell<*mut GadgetClass> {
-    LastList_9_SyncCell(unsafe {  std::ptr::null_mut() 
+    LastList_9_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -1880,7 +1880,7 @@ unsafe impl<T> Sync for Focused_10_SyncCell<T> {}
 unsafe impl<T> Send for Focused_10_SyncCell<T> {}
 
 unsafe fn __static_init_Focused_10() -> Focused_10_SyncCell<*mut GadgetClass> {
-    Focused_10_SyncCell(unsafe {  std::ptr::null_mut() 
+    Focused_10_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -1913,7 +1913,7 @@ unsafe impl<T> Sync for StuckOn_11_SyncCell<T> {}
 unsafe impl<T> Send for StuckOn_11_SyncCell<T> {}
 
 unsafe fn __static_init_StuckOn_11() -> StuckOn_11_SyncCell<*mut GadgetClass> {
-    StuckOn_11_SyncCell(unsafe {  std::ptr::null_mut() 
+    StuckOn_11_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 

@@ -136,7 +136,7 @@ impl RadioClass {
         _this: *mut Self,
         _from: *mut RadioClass,
         _message: RadioMessageType,
-        _param: *mut i64,
+        _param: *mut i32,
     ) -> RadioMessageType {
         0
     }
@@ -218,7 +218,7 @@ impl TechnoClass {
     pub unsafe fn Transmit_Message_21(_this: *mut Self, _m: RadioMessageType) -> i32 {
         0
     }
-    pub unsafe fn Transmit_Message_22(_this: *mut Self, _m: RadioMessageType, _p: i64) -> i32 {
+    pub unsafe fn Transmit_Message_22(_this: *mut Self, _m: RadioMessageType, _p: i32) -> i32 {
         0
     }
     pub unsafe fn Scatter_45(_this: *mut Self, _force: bool) {}
@@ -475,14 +475,14 @@ impl TriggerClass {
 }
 
 impl HouseClass {
-    pub unsafe fn Available_Money(this: *const Self) -> i64 {
+    pub unsafe fn Available_Money(this: *const Self) -> i32 {
         (*this).Credits
     }
     pub unsafe fn Spend_Money(this: *mut Self, money: u32) {
-        (*this).Credits -= money as i64;
+        (*this).Credits -= money as i32;
     }
     pub unsafe fn Refund_Money(this: *mut Self, money: u32) {
-        (*this).Credits += money as i64;
+        (*this).Credits += money as i32;
     }
     pub unsafe fn Power_Fraction(_this: *const Self) -> i32 {
         0
@@ -497,7 +497,7 @@ impl HouseClass {
         (*this).Drain += adjust;
     }
     pub unsafe fn Adjust_Capacity(this: *mut Self, adjust: i32, _inanger: bool) -> i32 {
-        (*this).Capacity += adjust as i64;
+        (*this).Capacity += adjust;
         (*this).Capacity as i32
     }
     pub unsafe fn Is_Ally_11(_this: *const Self, _h: *const ObjectClass) -> bool {
@@ -713,7 +713,7 @@ pub unsafe fn Cardinal_To_Fixed_111(base: u32, cardinal: u32) -> u32 {
         (base << 8) / cardinal
     }
 }
-pub unsafe fn Coord_Add_113(coord: u32, add: i64) -> u32 {
+pub unsafe fn Coord_Add_113(coord: u32, add: i32) -> u32 {
     coord.wrapping_add(add as u32)
 }
 pub unsafe fn Coord_Snap_170(coord: u32) -> u32 {

@@ -6,6 +6,10 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub type TheaterType = libc::c_char;
 pub const TheaterType_THEATER_NONE: TheaterType = -1;
 pub const TheaterType_THEATER_TEMPERATE: TheaterType = 0;
@@ -84,13 +88,13 @@ impl Default for AnimClass {
 #[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
 pub struct ObjectClass {
     pub IsActive: bool,
-    pub TargetValue: i64,
+    pub TargetValue: i32,
     pub Id: i32,
 }
 impl DefaultConstructibleUnsafe for ObjectClass {
     unsafe fn default_constructor(this: *mut Self) {
         (&raw mut (*this).IsActive).write(false);
-        (&raw mut (*this).TargetValue).write(0_i64);
+        (&raw mut (*this).TargetValue).write(0);
         (&raw mut (*this).Id).write(0);
     }
 }
@@ -190,7 +194,7 @@ pub struct MapClass {
     pub MapCellY: i32,
     pub MapCellWidth: i32,
     pub MapCellHeight: i32,
-    pub TotalValue: i64,
+    pub TotalValue: i32,
     pub Array: VectorClass_CellClass_,
     pub XSize: i32,
     pub YSize: i32,
@@ -203,7 +207,7 @@ impl MapClass {
         (&raw mut (*this).MapCellY).write(0_i32);
         (&raw mut (*this).MapCellWidth).write(0_i32);
         (&raw mut (*this).MapCellHeight).write(0_i32);
-        (&raw mut (*this).TotalValue).write(0_i64);
+        (&raw mut (*this).TotalValue).write(0_i32);
         VectorClass_CellClass_::construct_1(&raw mut (*this).Array, x);
         (&raw mut (*this).XSize).write(0_i32);
         (&raw mut (*this).YSize).write(0_i32);
@@ -227,7 +231,7 @@ impl DefaultConstructibleUnsafe for MapClass {
         (&raw mut (*this).MapCellY).write(0);
         (&raw mut (*this).MapCellWidth).write(0);
         (&raw mut (*this).MapCellHeight).write(0);
-        (&raw mut (*this).TotalValue).write(0_i64);
+        (&raw mut (*this).TotalValue).write(0);
         DefaultConstructibleUnsafe::default_constructor(&raw mut (*this).Array);
         (&raw mut (*this).XSize).write(0);
         (&raw mut (*this).YSize).write(0);
@@ -552,7 +556,7 @@ impl CellClass {
 impl CellClass {
     pub unsafe fn Decode_Pointers(this: *mut Self) {
         if !(((*this).OccupierPtr).is_null()) {
-            (*this).OccupierPtr = (unsafe { As_Object_4(((*this).OccupierPtr as i64), false) });
+            (*this).OccupierPtr = (unsafe { As_Object_4(((*this).OccupierPtr as i32), false) });
             ();
         }
         {
@@ -564,7 +568,7 @@ impl CellClass {
                 'for_body: {
                     if !(((*this).Overlapper[(index) as usize]).is_null()) {
                         (*this).Overlapper[(index) as usize] = (unsafe {
-                            As_Object_4(((*this).Overlapper[(index) as usize] as i64), false)
+                            As_Object_4(((*this).Overlapper[(index) as usize] as i32), false)
                         });
                         ();
                     }
@@ -795,7 +799,7 @@ impl DisplayClass {
     pub unsafe fn Decode_Pointers(this: *mut Self) {
         if !((*this).PendingObjectPtr).is_null() {
             (*this).PendingObjectPtr =
-                (unsafe { As_Object_4(((*this).PendingObjectPtr as i64), false) });
+                (unsafe { As_Object_4(((*this).PendingObjectPtr as i32), false) });
             ();
         }
         if !((*this).CursorSize).is_null() {

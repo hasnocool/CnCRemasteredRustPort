@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // The closure `mouse.cpp` needs from the object model -- the Tiberian Dawn copy.
 //
 // `TIBERIANDAWN/MOUSE.CPP` includes `function.h`, the umbrella that pulls in the
@@ -93,7 +96,7 @@ typedef enum KeyNumType {
 
 /* `WIN32LIB/TIMER.CPP`'s tick source. The harness owns the counter; the
 ** countdown arithmetic below is the shipped one. */
-long Get_Ticks(void);
+cnc_long Get_Ticks(void);
 
 /* `WIN32LIB/TIMER.H:97-160` + `TIMER.CPP` / `TIMERDWN.CPP`, flattened to the
 ** reached surface. `Started`/`Accumulated` are `TimerClass`'s, `DelayTime` is
@@ -109,7 +112,7 @@ class CountDownTimerClass {
 		/* `CountDownTimerClass::Set` -> `DelayTime = value;
 		** TimerClass::Reset(start)` -> `Started = 0; Accumulated = 0;` and, when
 		** asked, `Start()`. */
-		long Set(long set, bool start=true) {
+		cnc_long Set(cnc_long set, bool start=true) {
 			DelayTime = set;
 			Started = 0;
 			Accumulated = 0;
@@ -120,7 +123,7 @@ class CountDownTimerClass {
 		}
 
 		/* `TimerClass::Start`: only an unstarted timer re-arms. */
-		long Start(void) {
+		cnc_long Start(void) {
 			if (!Started) {
 				Started = Get_Ticks()+1;
 			}
@@ -129,13 +132,13 @@ class CountDownTimerClass {
 
 		/* `CountDownTimerClass::Time` over `TimerClass::Time`: accumulate the
 		** elapsed ticks, then subtract from the delay and clamp at zero. */
-		long Time(void) {
+		cnc_long Time(void) {
 			if (Started) {
-				long ticks = Get_Ticks();
+				cnc_long ticks = Get_Ticks();
 				Accumulated += ticks - (Started-1);
 				Started = ticks+1;
 			}
-			long remain = DelayTime - Accumulated;
+			cnc_long remain = DelayTime - Accumulated;
 			if (remain < 0) {
 				remain = 0;
 			}
@@ -143,9 +146,9 @@ class CountDownTimerClass {
 		}
 
 	protected:
-		long Started;
-		long Accumulated;
-		long DelayTime;
+		cnc_long Started;
+		cnc_long Accumulated;
+		cnc_long DelayTime;
 };
 
 /* `VECTOR.H:83`'s `VectorClass<T>`, kept so the shipped `sizeof` expression is

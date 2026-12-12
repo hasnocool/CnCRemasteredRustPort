@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // The behaviour the DDE closure carries -- recorders, not DDEML.
 //
 // `DDE.CPP`'s live bodies call four DDEML entry points. Those are Windows
@@ -69,7 +72,7 @@ BOOL DdeDisconnect(HCONV hConv)
 HDDEDATA DdeClientTransaction(LPBYTE pData, DWORD cbDataSize, HCONV hConv,
 	HSZ hszItem, UINT wFmt, UINT wType, DWORD dwTimeout, LPDWORD pdwResult)
 {
-	unsigned long n = cbDataSize;
+	cnc_ulong n = cbDataSize;
 	Record.TransactCalls++;
 	Record.TransactLen = cbDataSize;
 	Record.TransactConv = hConv;

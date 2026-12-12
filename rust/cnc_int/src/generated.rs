@@ -1,3 +1,7 @@
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
@@ -10,7 +14,7 @@ unsafe impl<T> Sync for Error_9_SyncCell<T> {}
 unsafe impl<T> Send for Error_9_SyncCell<T> {}
 
 unsafe fn __static_init_Error_9() -> Error_9_SyncCell<i32> {
-    Error_9_SyncCell(unsafe {  0 
+    Error_9_SyncCell(unsafe {  0
     })
 }
 
@@ -43,7 +47,7 @@ unsafe impl<T> Sync for Carry_10_SyncCell<T> {}
 unsafe impl<T> Send for Carry_10_SyncCell<T> {}
 
 unsafe fn __static_init_Carry_10() -> Carry_10_SyncCell<bool> {
-    Carry_10_SyncCell(unsafe {  false 
+    Carry_10_SyncCell(unsafe {  false
     })
 }
 
@@ -76,7 +80,7 @@ unsafe impl<T> Sync for Borrow_11_SyncCell<T> {}
 unsafe impl<T> Send for Borrow_11_SyncCell<T> {}
 
 unsafe fn __static_init_Borrow_11() -> Borrow_11_SyncCell<bool> {
-    Borrow_11_SyncCell(unsafe {  false 
+    Borrow_11_SyncCell(unsafe {  false
     })
 }
 
@@ -109,10 +113,10 @@ unsafe impl<T> Sync for Remainder_12_SyncCell<T> {}
 unsafe impl<T> Send for Remainder_12_SyncCell<T> {}
 
 unsafe fn __static_init_Remainder_12() -> Remainder_12_SyncCell<Int_64_> {
-    Remainder_12_SyncCell(unsafe { 
+    Remainder_12_SyncCell(unsafe {
     {
         let mut __v: Int_64_ = std::mem::zeroed();
-        
+
         __v
     }
 
@@ -146,7 +150,7 @@ impl Default for Int_64_ {
         unsafe {
             {
                 let mut __v: Int_64_ = std::mem::zeroed();
-                
+
                 __v
             }
         }

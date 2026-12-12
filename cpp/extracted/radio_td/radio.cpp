@@ -1,21 +1,24 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 /* $Header:   F:\projects\c&c\vcs\code\radio.cpv   2.19   16 Oct 1995 16:50:12   JOE_BOSTIC  $ */
 /***********************************************************************************************
- ***             C O N F I D E N T I A L  ---  W E S T W O O D   S T U D I O S               *** 
+ ***             C O N F I D E N T I A L  ---  W E S T W O O D   S T U D I O S               ***
  ***********************************************************************************************
  *                                                                                             *
  *                 Project Name : Command & Conquer                                            *
@@ -32,8 +35,8 @@
  * Functions:                                                                                  *
  *   RadioClass::Debug_Dump -- Displays the current status of the radio to the mono monitor.   *
  *   RadioClass::Receive_Message -- Handles receipt of a radio message.                        *
- *   RadioClass::Transmit_Message -- Transmit message from one object to another.              * 
- *   RadioClass::Limbo -- When limboing a unit will always break radio contact.                * 
+ *   RadioClass::Transmit_Message -- Transmit message from one object to another.              *
+ *   RadioClass::Limbo -- When limboing a unit will always break radio contact.                *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
 
 #include	"radio.h"
@@ -127,9 +130,9 @@ void RadioClass::Debug_Dump(MonoClass *mono) const
  * HISTORY:                                                                                    *
  *   05/28/1994 JLB : Created.                                                                 *
  *   09/24/1994 JLB : Streamlined to be only a communications carrier.                         *
- *   05/22/1995 JLB : Recognized who is sending the message                                    * 
+ *   05/22/1995 JLB : Recognized who is sending the message                                    *
  *=============================================================================================*/
-RadioMessageType RadioClass::Receive_Message(RadioClass * from, RadioMessageType message, long & param)
+RadioMessageType RadioClass::Receive_Message(RadioClass * from, RadioMessageType message, cnc_long & param)
 {
 	/*
 	**	Keep a record of the last message received by this radio.
@@ -150,7 +153,7 @@ RadioMessageType RadioClass::Receive_Message(RadioClass * from, RadioMessageType
 
 	/*
 	**	The "hello" message is an attempt to establish contact. If this radio
-	**	is already in an established conversation with another object, then 
+	**	is already in an established conversation with another object, then
 	**	return with "negative". If all is well, return with "roger".
 	*/
 	if (message == RADIO_HELLO && Strength) {
@@ -165,27 +168,27 @@ RadioMessageType RadioClass::Receive_Message(RadioClass * from, RadioMessageType
 }
 
 
-/*********************************************************************************************** 
- * RadioClass::Transmit_Message -- Transmit message from one object to another.                * 
- *                                                                                             * 
- *    This routine is used to transmit a radio message from this object to another. Most       * 
- *    inter object coordination is handled through this mechanism.                             * 
- *                                                                                             * 
- * INPUT:   to       -- Pointer to the object that will receive the radio message.             * 
- *                                                                                             * 
- *          message  -- The message itself (see RadioType).                                    * 
- *                                                                                             * 
- *          param    -- Optional reference to parameter that might be used to pass or          * 
- *                      receive additional information.                                        * 
- *                                                                                             * 
- * OUTPUT:  Returns with the response radio message from the receiving object.                 * 
- *                                                                                             * 
- * WARNINGS:   none                                                                            * 
- *                                                                                             * 
- * HISTORY:                                                                                    * 
- *   05/22/1995 JLB : Created.                                                                 * 
+/***********************************************************************************************
+ * RadioClass::Transmit_Message -- Transmit message from one object to another.                *
+ *                                                                                             *
+ *    This routine is used to transmit a radio message from this object to another. Most       *
+ *    inter object coordination is handled through this mechanism.                             *
+ *                                                                                             *
+ * INPUT:   to       -- Pointer to the object that will receive the radio message.             *
+ *                                                                                             *
+ *          message  -- The message itself (see RadioType).                                    *
+ *                                                                                             *
+ *          param    -- Optional reference to parameter that might be used to pass or          *
+ *                      receive additional information.                                        *
+ *                                                                                             *
+ * OUTPUT:  Returns with the response radio message from the receiving object.                 *
+ *                                                                                             *
+ * WARNINGS:   none                                                                            *
+ *                                                                                             *
+ * HISTORY:                                                                                    *
+ *   05/22/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
-RadioMessageType RadioClass::Transmit_Message(RadioMessageType message, long & param, RadioClass * to)
+RadioMessageType RadioClass::Transmit_Message(RadioMessageType message, cnc_long & param, RadioClass * to)
 {
 	if (!to) {
 		to = Contact_With_Whom();
@@ -223,19 +226,19 @@ RadioMessageType RadioClass::Transmit_Message(RadioMessageType message, long & p
 }
 
 
-/*********************************************************************************************** 
- * RadioClass::Limbo -- When limboing a unit will always break radio contact.                  * 
- *                                                                                             * 
- *    This routine will break radio contact as the object is entering limbo state.             * 
- *                                                                                             * 
- * INPUT:   none                                                                               * 
- *                                                                                             * 
- * OUTPUT:  Was the object successfully limboed?                                               * 
- *                                                                                             * 
- * WARNINGS:   none                                                                            * 
- *                                                                                             * 
- * HISTORY:                                                                                    * 
- *   06/25/1995 JLB : Created.                                                                 * 
+/***********************************************************************************************
+ * RadioClass::Limbo -- When limboing a unit will always break radio contact.                  *
+ *                                                                                             *
+ *    This routine will break radio contact as the object is entering limbo state.             *
+ *                                                                                             *
+ * INPUT:   none                                                                               *
+ *                                                                                             *
+ * OUTPUT:  Was the object successfully limboed?                                               *
+ *                                                                                             *
+ * WARNINGS:   none                                                                            *
+ *                                                                                             *
+ * HISTORY:                                                                                    *
+ *   06/25/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
 bool RadioClass::Limbo(void)
 {

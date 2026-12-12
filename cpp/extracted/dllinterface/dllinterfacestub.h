@@ -3710,12 +3710,9 @@ public:
 	bool Get_Jammed(HouseClass *house) const { (void)house; return false; }
 	void Compute_Start_Pos() {}
 	void Compute_Start_Pos(cnc_long &x, cnc_long &y) { x = 0; y = 0; }
-	// The pristine TU declares `long x, y` locals (32-bit on Win32,
-	// where they bind to the cnc_long overload above; 64-bit on
-	// Linux). This forwarding overload keeps the TU compiling
-	// under the shipped defines on this host. Internal recorder
-	// only -- not a wire field.
-	void Compute_Start_Pos(long &x, long &y) { cnc_long cx = 0, cy = 0; Compute_Start_Pos(cx, cy); x = cx; y = cy; }
+	// Pinned: the pristine TU's `long x, y` locals are now cnc_long and
+	// bind directly to the overload above; the pre-pin forwarding
+	// `long&` overload would duplicate it, so it is dropped.
 	ObjectClass *Next_Object(ObjectClass *object) { (void)object; return 0; }
 	ObjectClass *Prev_Object(ObjectClass *object) { (void)object; return 0; }
 	void Destroy_Bridge_At(CELL cell) { (void)cell; }

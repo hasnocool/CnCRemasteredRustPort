@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
@@ -841,8 +844,8 @@ int IPX_Listen_For_Packet(struct ECB *ecb_ptr)
 	//	Fill in registers for the interrupt call
 	//........................................................................
 	rmi.ebx = IPX_LISTEN_FOR_PACKET;
-	rmi.es = (short)((long)ecb_ptr >> 4);
-	rmi.esi = (long)((long)ecb_ptr & 0x000f);
+	rmi.es = (short)((cnc_long)ecb_ptr >> 4);
+	rmi.esi = (cnc_long)((cnc_long)ecb_ptr & 0x000f);
 
 	//........................................................................
 	//	call DPMI
@@ -920,8 +923,8 @@ void IPX_Send_Packet(struct ECB *ecb_ptr)
 	//	Fill in registers for the interrupt call
 	//........................................................................
 	rmi.ebx = IPX_SEND_PACKET;
-	rmi.es = (short)((long)ecb_ptr >> 4);
-	rmi.esi = (long)((long)ecb_ptr & 0x000f);
+	rmi.es = (short)((cnc_long)ecb_ptr >> 4);
+	rmi.esi = (cnc_long)((cnc_long)ecb_ptr & 0x000f);
 
 	//........................................................................
 	//	call DPMI
@@ -1095,8 +1098,8 @@ int IPX_Cancel_Event(struct ECB *ecb_ptr)
 	//	Fill in registers for the interrupt call
 	//------------------------------------------------------------------------
 	rmi.ebx = IPX_CANCEL_EVENT;
-	rmi.es = (short)((long)ecb_ptr >> 4);
-	rmi.esi = (long)((long)ecb_ptr & 0x000f);
+	rmi.es = (short)((cnc_long)ecb_ptr >> 4);
+	rmi.esi = (cnc_long)((cnc_long)ecb_ptr & 0x000f);
 
 	//------------------------------------------------------------------------
 	//	call DPMI

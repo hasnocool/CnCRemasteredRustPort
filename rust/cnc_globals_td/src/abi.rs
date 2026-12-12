@@ -57,7 +57,7 @@ fn push_viewport(values: &mut Vec<i64>, viewport: &GraphicViewPortClass) {
 
 fn push_countdown(values: &mut Vec<i64>, timer: &CountDownTimerClass) {
     values.push(timer.TimerType as i64);
-    values.push(timer.SetValue);
+    values.push(timer.SetValue as i64);
     values.push(timer.On as i64);
 }
 
@@ -133,18 +133,18 @@ pub fn snapshot_values() -> Vec<i64> {
         push_bool(&mut v, *AllowVoice_59_get());
 
         v.push(*CrateCount_60_get() as i64);
-        v.push(CrateTimer_61_get().Started);
-        v.push(CrateTimer_61_get().DelayTime);
+        v.push(CrateTimer_61_get().Started as i64);
+        v.push(CrateTimer_61_get().DelayTime as i64);
         push_bool(&mut v, *CrateMaker_62_get());
 
-        v.push(*Frame_63_get());
+        v.push(*Frame_63_get() as i64);
         push_bool(&mut v, *PlayerWins_64_get());
         push_bool(&mut v, *PlayerLoses_65_get());
         push_bool(&mut v, *PlayerRestarts_66_get());
         push_bool(&mut v, *PlayerAborts_67_get());
 
         push_ptr(&mut v, *SpeechBuffer_68_get());
-        v.push(*SpareTicks_69_get());
+        v.push(*SpareTicks_69_get() as i64);
         v.push(*EndCountDown_70_get() as i64);
         v.push(*SabotagedType_71_get() as i64);
         push_bool(&mut v, *TempleIoned_72_get());
@@ -169,7 +169,7 @@ pub fn snapshot_values() -> Vec<i64> {
         v.push(Score_86_get()._stub as i64);
         v.push(CreditDisplay_87_get()._stub as i64);
         for flag in TutorFlags_88_get().iter() {
-            v.push(*flag);
+            v.push(*flag as i64);
         }
         v.push(Special_89_get()._stub as i64);
         v.push(Rule_90_get()._stub as i64);
@@ -190,7 +190,7 @@ pub fn snapshot_values() -> Vec<i64> {
         v.push(*ScenarioCRC_103_get() as i64);
         push_ptr(&mut v, *SystemStrings_104_get());
         push_bool(&mut v, *GameActive_105_get());
-        v.push(*LParam_106_get());
+        v.push(*LParam_106_get() as i64);
 
         push_ptr(&mut v, *Green12FontPtr_107_get());
         push_ptr(&mut v, *Green12GradFontPtr_108_get());
@@ -324,7 +324,7 @@ pub fn snapshot_values() -> Vec<i64> {
             push_ptr(&mut v, *ptr);
         }
 
-        v.push(*TrapFrame_179_get());
+        v.push(*TrapFrame_179_get() as i64);
         v.push(*TrapObjType_180_get() as i64);
         push_ptr(&mut v, TrapObject_181_get().Ptr.All);
         v.push(*TrapCoord_182_get() as i64);
@@ -456,7 +456,7 @@ pub unsafe extern "C" fn cnc_globals_td_snapshot(out: *mut i64, len: i32) -> i32
 /// Set `Frame`.
 #[no_mangle]
 pub unsafe extern "C" fn cnc_globals_td_set_frame(value: i64) {
-    unsafe { *Frame_63_get_mut() = value }
+    unsafe { *Frame_63_get_mut() = value as i32 }
 }
 
 /// Set `Seed`.

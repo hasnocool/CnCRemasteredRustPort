@@ -101,14 +101,14 @@ fn delay_statistics_running_mean() {
     assert_eq!(q.max_response_time(), 5000);
 }
 
-fn packet(id: u64, code: u8, fill: u8) -> Vec<u8> {
+fn packet(id: u32, code: u8, fill: u8) -> Vec<u8> {
     // CommHdr on this host: MagicNumber u16 @0, Code u8 @2, PacketID
-    // unsigned long @8. Debug int at offset 16.
+    // cnc_ulong (u32) @4. Debug int at offset 16.
     let mut p = vec![fill; 24];
     p[0] = 0x34;
     p[1] = 0x12;
     p[2] = code;
-    p[8..16].copy_from_slice(&id.to_ne_bytes());
+    p[4..8].copy_from_slice(&id.to_ne_bytes());
     p[16..20].copy_from_slice(&2i32.to_ne_bytes());
     p
 }

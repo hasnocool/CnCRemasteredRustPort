@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // The closure `TIBERIANDAWN/MSGBOX.CPP` needs from the object model -- the
 // Tiberian Dawn copy.
 //
@@ -150,16 +153,16 @@ class Keyboard {
 ** The clock is the harness's tick counter, not the unit's arithmetic. */
 class CountDownTimerClass {
 	public:
-		CountDownTimerClass(BaseTimerEnum timer, long set, int on = FALSE);
+		CountDownTimerClass(BaseTimerEnum timer, long long set, int on = FALSE);
 		CountDownTimerClass(BaseTimerEnum timer = BT_SYSTEM, int on = FALSE);
 
-		long Set(long set, BOOL start = TRUE);
-		long Start(void);
-		long Time(void);
+		cnc_long Set(cnc_long set, BOOL start = TRUE);
+		cnc_long Start(void);
+		cnc_long Time(void);
 
 	protected:
-		long DelayTime;
-		long Accumulated;
+		cnc_long DelayTime;
+		cnc_long Accumulated;
 };
 
 /* `FUNCTION.H`'s font measurements, read off `WWSTD.CPP`'s fixed shim. */

@@ -334,7 +334,7 @@ unsafe impl<T> Sync for P_Init_2_SyncCell<T> {}
 unsafe impl<T> Send for P_Init_2_SyncCell<T> {}
 
 unsafe fn __static_init_P_Init_2() -> P_Init_2_SyncCell<[u32; 18]> {
-    P_Init_2_SyncCell(unsafe { 
+    P_Init_2_SyncCell(unsafe {
     [
         608135816_u32,
         2242054355_u32,
@@ -388,7 +388,7 @@ unsafe impl<T> Sync for S_Init_3_SyncCell<T> {}
 unsafe impl<T> Send for S_Init_3_SyncCell<T> {}
 
 unsafe fn __static_init_S_Init_3() -> S_Init_3_SyncCell<[[u32; 256]; 4]> {
-    S_Init_3_SyncCell(unsafe { 
+    S_Init_3_SyncCell(unsafe {
     [
         [
             3509652390_u32,

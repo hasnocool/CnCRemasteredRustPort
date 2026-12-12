@@ -1,16 +1,19 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 /***************************************************************************
@@ -57,7 +60,7 @@ char 	Instance_Class::ascii_name[32];	// name of server
 #if (0)
 static BOOL CALLBACK	(*Instance_Class::callback) (
 			LPBYTE pointer,		// pointer to received data
-			long	length			// length of received data or advisory flag
+			cnc_long	length			// length of received data or advisory flag
 			) = NULL;
 #endif
 
@@ -83,7 +86,7 @@ Instance_Class::Instance_Class( LPSTR name1, LPSTR name2 )
 	name1;
 	name2;
 	return;
-			
+
 #if (0)	//ST - 1/2/2019 5:35PM
 	dde_error = FALSE;		// no errors
 	process_pokes = FALSE;	// disable pokes in callback
@@ -104,13 +107,13 @@ Instance_Class::Instance_Class( LPSTR name1, LPSTR name2 )
 
 	local_name = DdeCreateStringHandle(
 		id_inst,         		// instance identifier
-    	name1,     				// string to register
-    	CP_WINANSI);    		// Windows ANSI code page
+	name1,     				// string to register
+	CP_WINANSI);    		// Windows ANSI code page
 
 	remote_name = DdeCreateStringHandle(
 		id_inst,         		// instance identifier
-    	name2,     				// string to register
-    	CP_WINANSI);    		// Windows ANSI code page
+	name2,     				// string to register
+	CP_WINANSI);    		// Windows ANSI code page
 
 	poke_topic = DdeCreateStringHandle(
 		id_inst,         		// instance identifier
@@ -190,7 +193,7 @@ BOOL	Instance_Class::Enable_Callback( BOOL flag )		// enable or disable callback
  *   6/1/1996 SW : Created.                                                *
  *=========================================================================*/
 #if (0)
-BOOL	Instance_Class::Register_Server( BOOL (CALLBACK *)(LPBYTE, long));
+BOOL	Instance_Class::Register_Server( BOOL (CALLBACK *)(LPBYTE, cnc_long));
 
 //BOOL	Instance_Class::Register_Server( BOOL CALLBACK ( *callback_fnc) (LPBYTE, long) )
 {
@@ -320,7 +323,7 @@ BOOL	Instance_Class::Poke_Server( LPBYTE poke_data, DWORD poke_length )
 	if( DdeClientTransaction(
 
 		poke_data,					// address of data to pass to server
-	  	poke_length,				// length of data
+		poke_length,				// length of data
 		conv_handle,				// handle of conversation
 		poke_topic,					// handle of item name string
 		CF_TEXT,						// no special clipboard data format
@@ -378,7 +381,7 @@ HDDEDATA CALLBACK Instance_Class::dde_callback(
 	hdata;
 		return (HDDEDATA) NULL;
 
-	
+
 #if (0)	//ST - 1/2/2019 5:38PM
 	if (!Instance_Class::callback){
 		return (HDDEDATA) NULL;
@@ -459,7 +462,7 @@ HDDEDATA CALLBACK Instance_Class::dde_callback(
 			}
 
 		default:
-      	return (HDDEDATA) NULL;
+	return (HDDEDATA) NULL;
    }
 #endif
 }

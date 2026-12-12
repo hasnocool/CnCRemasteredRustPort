@@ -106,7 +106,7 @@ impl Vortex {
         self.raw
     }
 
-    pub fn appear(&mut self, coord: i64) {
+    pub fn appear(&mut self, coord: i32) {
         unsafe { ChronalVortexClass::Appear(self.raw, coord) }
     }
 
@@ -146,7 +146,7 @@ impl Vortex {
         unsafe { ChronalVortexClass::Set_Target(self.raw, target) }
     }
 
-    pub fn detach(&mut self, target: i64) {
+    pub fn detach(&mut self, target: i32) {
         unsafe { ChronalVortexClass::Detach(self.raw, target) }
     }
 
@@ -228,7 +228,7 @@ pub fn snapshot_values(v: *const ChronalVortexClass) -> [i64; SNAPSHOT_LEN] {
         let mut out = [0i64; SNAPSHOT_LEN];
         if !v.is_null() {
             let this = &*v;
-            out[0] = this.Position;
+            out[0] = this.Position as i64;
             out[1] = this.AnimateDir as i64;
             out[2] = this.AnimateFrame as i64;
             out[3] = this.Animate as i64;
@@ -240,7 +240,7 @@ pub fn snapshot_values(v: *const ChronalVortexClass) -> [i64; SNAPSHOT_LEN] {
             out[9] = this.Theater as i64;
             out[10] = this.LastAttackFrame as i64;
             out[11] = this.ZapFrame as i64;
-            out[12] = this.TargetObject;
+            out[12] = this.TargetObject as i64;
             out[13] = this.TargetDistance as i64;
             out[14] = this.HiddenFrame as i64;
             out[15] = this.XDir as i64;
@@ -306,7 +306,7 @@ pub unsafe extern "C" fn cnc_vortex_destroy(ptr: *mut c_void) {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_vortex_appear(ptr: *mut c_void, coord: i64) {
+pub unsafe extern "C" fn cnc_vortex_appear(ptr: *mut c_void, coord: i32) {
     if !ptr.is_null() {
         ChronalVortexClass::Appear(ptr as *mut ChronalVortexClass, coord);
     }
@@ -379,7 +379,7 @@ pub unsafe extern "C" fn cnc_vortex_set_target(ptr: *mut c_void, target: *mut c_
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_vortex_detach(ptr: *mut c_void, target: i64) {
+pub unsafe extern "C" fn cnc_vortex_detach(ptr: *mut c_void, target: i32) {
     if !ptr.is_null() {
         ChronalVortexClass::Detach(ptr as *mut ChronalVortexClass, target);
     }
@@ -456,7 +456,7 @@ pub unsafe extern "C" fn cnc_vortex_set_field(ptr: *mut c_void, field: i32, valu
     }
     let v = ptr as *mut ChronalVortexClass;
     match field {
-        0 => (*v).Position = value,
+        0 => (*v).Position = value as i32,
         1 => (*v).AnimateDir = value as i32,
         2 => (*v).AnimateFrame = value as i32,
         3 => (*v).Animate = value as i32,
@@ -468,7 +468,7 @@ pub unsafe extern "C" fn cnc_vortex_set_field(ptr: *mut c_void, field: i32, valu
         9 => (*v).Theater = value as TheaterType,
         10 => (*v).LastAttackFrame = value as i32,
         11 => (*v).ZapFrame = value as i32,
-        12 => (*v).TargetObject = value,
+        12 => (*v).TargetObject = value as i32,
         13 => (*v).TargetDistance = value as i32,
         14 => (*v).HiddenFrame = value as i32,
         15 => (*v).XDir = value as i32,
@@ -561,8 +561,8 @@ pub unsafe extern "C" fn cnc_vortex_object_set(obj: *mut c_void, field: i32, val
         0 => (*o).IsActive = value != 0,
         1 => (*o).IsTechnoFlag = value != 0,
         2 => (*o).Strength = value as i32,
-        3 => (*o).CenterCoord = value,
-        4 => (*o).TargetValue = value,
+        3 => (*o).CenterCoord = value as i32,
+        4 => (*o).TargetValue = value as i32,
         _ => {}
     }
 }

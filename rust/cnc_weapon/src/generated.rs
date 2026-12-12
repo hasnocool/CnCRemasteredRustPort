@@ -135,7 +135,7 @@ unsafe impl<T> Sync for PRECISION_1_SyncCell<T> {}
 unsafe impl<T> Send for PRECISION_1_SyncCell<T> {}
 
 unsafe fn __static_init_PRECISION_1() -> PRECISION_1_SyncCell<u32> {
-    PRECISION_1_SyncCell(unsafe {  (((1) << (16)) as u32) 
+    PRECISION_1_SyncCell(unsafe {  (((1) << (16)) as u32)
     })
 }
 
@@ -258,7 +258,7 @@ impl Default for fixed {
         unsafe {
             {
                 let mut __v: fixed = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -384,7 +384,7 @@ impl Default for WarheadHeap {
         unsafe {
             {
                 let mut __v: WarheadHeap = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -432,7 +432,7 @@ impl Default for BulletHeap {
         unsafe {
             {
                 let mut __v: BulletHeap = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -453,10 +453,10 @@ unsafe impl<T> Sync for table_9_SyncCell<T> {}
 unsafe impl<T> Send for table_9_SyncCell<T> {}
 
 unsafe fn __static_init_table_9() -> table_9_SyncCell<WarheadHeap> {
-    table_9_SyncCell(unsafe { 
+    table_9_SyncCell(unsafe {
     {
         let mut __v: WarheadHeap = std::mem::zeroed();
-        
+
         __v
     }
 
@@ -495,10 +495,10 @@ unsafe impl<T> Sync for table_11_SyncCell<T> {}
 unsafe impl<T> Send for table_11_SyncCell<T> {}
 
 unsafe fn __static_init_table_11() -> table_11_SyncCell<BulletHeap> {
-    table_11_SyncCell(unsafe { 
+    table_11_SyncCell(unsafe {
     {
         let mut __v: BulletHeap = std::mem::zeroed();
-        
+
         __v
     }
 
@@ -651,7 +651,7 @@ unsafe impl<T> Sync for ArmorName_13_SyncCell<T> {}
 unsafe impl<T> Send for ArmorName_13_SyncCell<T> {}
 
 unsafe fn __static_init_ArmorName_13() -> ArmorName_13_SyncCell<[*const c_char; 5]> {
-    ArmorName_13_SyncCell(unsafe { 
+    ArmorName_13_SyncCell(unsafe {
         [
             c"none".as_ptr(),
             c"wood".as_ptr(),
@@ -659,7 +659,7 @@ unsafe fn __static_init_ArmorName_13() -> ArmorName_13_SyncCell<[*const c_char; 
             c"heavy".as_ptr(),
             c"concrete".as_ptr(),
         ]
-    
+
     })
 }
 
@@ -1140,7 +1140,7 @@ impl Default for CCINIClass {
         unsafe {
             {
                 let mut __v: CCINIClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1158,7 +1158,7 @@ unsafe impl<T> Sync for Names_16_SyncCell<T> {}
 unsafe impl<T> Send for Names_16_SyncCell<T> {}
 
 unsafe fn __static_init_Names_16() -> Names_16_SyncCell<[*const c_char; 6]> {
-    Names_16_SyncCell(unsafe { 
+    Names_16_SyncCell(unsafe {
         [
             c"GIRLOKAY".as_ptr(),
             c"GIRLYEAH".as_ptr(),
@@ -1167,7 +1167,7 @@ unsafe fn __static_init_Names_16() -> Names_16_SyncCell<[*const c_char; 6]> {
             c"MINELAY1".as_ptr(),
             c"ACKNO".as_ptr(),
         ]
-    
+
     })
 }
 
@@ -1200,7 +1200,7 @@ unsafe impl<T> Sync for Names_17_SyncCell<T> {}
 unsafe impl<T> Send for Names_17_SyncCell<T> {}
 
 unsafe fn __static_init_Names_17() -> Names_17_SyncCell<[*const c_char; 6]> {
-    Names_17_SyncCell(unsafe { 
+    Names_17_SyncCell(unsafe {
         [
             c"GIRLOKAY".as_ptr(),
             c"GIRLYEAH".as_ptr(),
@@ -1209,7 +1209,7 @@ unsafe fn __static_init_Names_17() -> Names_17_SyncCell<[*const c_char; 6]> {
             c"MINELAY1".as_ptr(),
             c"ACKNO".as_ptr(),
         ]
-    
+
     })
 }
 
@@ -1239,7 +1239,7 @@ impl Default for NoInitClass {
         unsafe {
             {
                 let mut __v: NoInitClass = std::mem::zeroed();
-                
+
                 __v
             }
         }

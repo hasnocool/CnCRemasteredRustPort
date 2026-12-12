@@ -59,7 +59,7 @@ pub fn new_graphic_buffer_user(
 ) -> *mut GraphicBufferClass {
     let p = alloc_gb();
     unsafe {
-        GraphicBufferClass::construct_2(p, w, h, buffer, size);
+        GraphicBufferClass::construct_2(p, w, h, buffer, size as i32);
     }
     p
 }
@@ -166,7 +166,9 @@ pub fn dd_linear_blit(
     h: i32,
     mask: i32,
 ) -> i64 {
-    unsafe { GraphicViewPortClass::DD_Linear_Blit_To_Linear(src, dest, sx, sy, dx, dy, w, h, mask) }
+    unsafe {
+        GraphicViewPortClass::DD_Linear_Blit_To_Linear(src, dest, sx, sy, dx, dy, w, h, mask) as i64
+    }
 }
 pub fn set_logic_page_ptr(ptr: *mut GraphicViewPortClass) -> *mut GraphicViewPortClass {
     unsafe { generated::Set_Logic_Page_Ptr(ptr) }
@@ -206,17 +208,17 @@ pub fn recorder_set_game_in_focus(v: i32) {
 }
 pub fn recorder_set_lock_result(v: i64) {
     unsafe {
-        generated::CNC_GBUFFER_W32_TD_SetLockResult(v);
+        generated::CNC_GBUFFER_W32_TD_SetLockResult(v as i32);
     }
 }
 pub fn recorder_set_unlock_result(v: i64) {
     unsafe {
-        generated::CNC_GBUFFER_W32_TD_SetUnlockResult(v);
+        generated::CNC_GBUFFER_W32_TD_SetUnlockResult(v as i32);
     }
 }
 pub fn recorder_set_blt_result(v: i64) {
     unsafe {
-        generated::CNC_GBUFFER_W32_TD_SetBltResult(v);
+        generated::CNC_GBUFFER_W32_TD_SetBltResult(v as i32);
     }
 }
 pub fn recorder_set_surface_ptr(p: *mut c_void) {
@@ -226,7 +228,7 @@ pub fn recorder_set_surface_ptr(p: *mut c_void) {
 }
 pub fn recorder_set_pitch(v: i64) {
     unsafe {
-        generated::CNC_GBUFFER_W32_TD_SetPitch(v);
+        generated::CNC_GBUFFER_W32_TD_SetPitch(v as i32);
     }
 }
 pub fn recorder_create_calls() -> i32 {
@@ -251,22 +253,22 @@ pub fn recorder_blt_calls() -> i32 {
     unsafe { generated::CNC_GBUFFER_W32_TD_BltCalls() }
 }
 pub fn recorder_blt_flags() -> u64 {
-    unsafe { generated::CNC_GBUFFER_W32_TD_BltFlags() }
+    unsafe { generated::CNC_GBUFFER_W32_TD_BltFlags() as u64 }
 }
 pub fn recorder_blt_dest_rect() -> (i64, i64, i64, i64) {
     (
-        unsafe { generated::CNC_GBUFFER_W32_TD_BltDestLeft() },
-        unsafe { generated::CNC_GBUFFER_W32_TD_BltDestTop() },
-        unsafe { generated::CNC_GBUFFER_W32_TD_BltDestRight() },
-        unsafe { generated::CNC_GBUFFER_W32_TD_BltDestBottom() },
+        unsafe { generated::CNC_GBUFFER_W32_TD_BltDestLeft() as i64 },
+        unsafe { generated::CNC_GBUFFER_W32_TD_BltDestTop() as i64 },
+        unsafe { generated::CNC_GBUFFER_W32_TD_BltDestRight() as i64 },
+        unsafe { generated::CNC_GBUFFER_W32_TD_BltDestBottom() as i64 },
     )
 }
 pub fn recorder_blt_src_rect() -> (i64, i64, i64, i64) {
     (
-        unsafe { generated::CNC_GBUFFER_W32_TD_BltSrcLeft() },
-        unsafe { generated::CNC_GBUFFER_W32_TD_BltSrcTop() },
-        unsafe { generated::CNC_GBUFFER_W32_TD_BltSrcRight() },
-        unsafe { generated::CNC_GBUFFER_W32_TD_BltSrcBottom() },
+        unsafe { generated::CNC_GBUFFER_W32_TD_BltSrcLeft() as i64 },
+        unsafe { generated::CNC_GBUFFER_W32_TD_BltSrcTop() as i64 },
+        unsafe { generated::CNC_GBUFFER_W32_TD_BltSrcRight() as i64 },
+        unsafe { generated::CNC_GBUFFER_W32_TD_BltSrcBottom() as i64 },
     )
 }
 pub fn recorder_release_calls() -> i32 {

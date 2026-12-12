@@ -6,6 +6,22 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub type WSAType = u32;
 pub const WSAType_WSA_NORMAL: WSAType = 0;
 pub const WSAType_WSA_GHOST: WSAType = 4096;
@@ -22,7 +38,7 @@ pub const WSAOpenType_WSA_OPEN_TO_BUFFER: WSAOpenType = 0;
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
 pub struct GraphicViewPortClass {
-    pub Offset: i64,
+    pub Offset: i32,
     pub Width: i32,
     pub Height: i32,
     pub XAdd: i32,
@@ -41,18 +57,18 @@ impl GraphicViewPortClass {
     pub unsafe fn Get_Pitch(this: *mut Self) -> i32 {
         return ((*this).Pitch);
     }
-    pub unsafe fn Get_Offset(this: *mut Self) -> i64 {
+    pub unsafe fn Get_Offset(this: *mut Self) -> i32 {
         return ((*this).Offset);
     }
 }
 impl DefaultConstructibleUnsafe for GraphicViewPortClass {
     unsafe fn default_constructor(this: *mut Self) {
-        (&raw mut (*this).Offset).write(0_i64);
+        (&raw mut (*this).Offset).write(0_i32);
         (&raw mut (*this).Width).write(0_i32);
         (&raw mut (*this).Height).write(0_i32);
         (&raw mut (*this).XAdd).write(0_i32);
         (&raw mut (*this).Pitch).write(0_i32);
-        (*this).Offset = 0_i64;
+        (*this).Offset = 0;
         (*this).Width = 0;
         (*this).Height = 0;
         (*this).XAdd = 0;
@@ -77,8 +93,8 @@ pub unsafe fn Buffer_To_Page_0(
     mut h: i32,
     mut Buffer: *mut ::libc::c_void,
     view: *mut GraphicViewPortClass,
-) -> i64 {
-    let mut return_code: i64 = 0_i64;
+) -> i32 {
+    let mut return_code: i32 = 0;
     if ((unsafe { GraphicViewPortClass::Lock(&raw mut (*view)) }) != 0) {
         return_code =
             (unsafe { Buffer_To_Page_1(x, y, w, h, Buffer, ((view) as *mut ::libc::c_void)) });
@@ -95,7 +111,7 @@ pub const MemoryFlagType_MEM_TEMP: MemoryFlagType = 8;
 pub const MemoryFlagType_MEM_LOCK: MemoryFlagType = 16;
 pub unsafe fn Add_Long_To_Pointer_2(
     mut ptr: *const ::libc::c_void,
-    mut size: i64,
+    mut size: i32,
 ) -> *mut ::libc::c_void {
     return (((ptr as *const libc::c_char).offset((size) as isize)) as *mut ::libc::c_void);
 }
@@ -122,7 +138,7 @@ pub unsafe fn Buffer_To_Page_1(
     mut h: i32,
     mut Buffer: *mut ::libc::c_void,
     mut view: *mut ::libc::c_void,
-) -> i64 {
+) -> i32 {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut BufferToPageCalls_5)).postfix_inc();
     let mut v: *mut GraphicViewPortClass = (view as *mut GraphicViewPortClass);
     let mut dest: *mut libc::c_char =
@@ -153,7 +169,7 @@ pub unsafe fn Buffer_To_Page_1(
             row.postfix_inc();
         }
     }
-    return ((0) as i64);
+    return (0);
 }
 #[repr(C)]
 #[derive(
@@ -168,8 +184,8 @@ pub unsafe fn Buffer_To_Page_1(
 pub struct VFile {
     pub name: [libc::c_char; 64],
     pub data: *mut u8,
-    pub length: i64,
-    pub pos: i64,
+    pub length: i32,
+    pub pos: i32,
     pub is_open: i32,
 }
 impl Default for VFile {
@@ -178,8 +194,8 @@ impl Default for VFile {
             VFile {
                 name: [(0 as libc::c_char); 64],
                 data: std::ptr::null_mut(),
-                length: 0_i64,
-                pos: 0_i64,
+                length: 0_i32,
+                pos: 0_i32,
                 is_open: 0_i32,
             }
         }
@@ -187,14 +203,13 @@ impl Default for VFile {
 }
 pub static mut Files_6: std::cell::LazyCell<[VFile; 8]> =
     std::cell::LazyCell::new(|| unsafe { [<VFile>::default(); 8] });
-pub static mut RamFreeValue_7: std::cell::LazyCell<i64> =
-    std::cell::LazyCell::new(|| unsafe { (((1) << (28)) as i64) });
-pub static mut FramePixels_8: std::cell::LazyCell<i64> =
-    std::cell::LazyCell::new(|| unsafe { 0_i64 });
+pub static mut RamFreeValue_7: std::cell::LazyCell<i32> =
+    std::cell::LazyCell::new(|| unsafe { ((1) << (28)) });
+pub static mut FramePixels_8: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut AllocCalls_9: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut FreeCalls_10: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
-pub static mut LastAllocSizeValue_11: std::cell::LazyCell<u64> =
-    std::cell::LazyCell::new(|| unsafe { 0_u64 });
+pub static mut LastAllocSizeValue_11: std::cell::LazyCell<u32> =
+    std::cell::LazyCell::new(|| unsafe { 0_u32 });
 pub static mut OpenCalls_12: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut CloseCalls_13: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut LCWCalls_14: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
@@ -222,8 +237,7 @@ pub unsafe fn Open_File_18(mut file_name: *const libc::c_char, mut mode: i32) ->
                         .is_open
                         != 0))
                 {
-                    (*std::cell::LazyCell::force_mut(&mut *&raw mut Files_6))[(i) as usize].pos =
-                        0_i64;
+                    (*std::cell::LazyCell::force_mut(&mut *&raw mut Files_6))[(i) as usize].pos = 0;
                     (*std::cell::LazyCell::force_mut(&mut *&raw mut Files_6))[(i) as usize]
                         .is_open = 1;
                     (*std::cell::LazyCell::force_mut(&mut *&raw mut OpenCalls_12)).postfix_inc();
@@ -242,27 +256,27 @@ pub unsafe fn Close_File_19(mut handle: i32) {
             .is_open = 0;
     }
 }
-pub unsafe fn Read_File_20(mut handle: i32, mut buf: *mut ::libc::c_void, mut bytes: u64) -> i64 {
+pub unsafe fn Read_File_20(mut handle: i32, mut buf: *mut ::libc::c_void, mut bytes: u32) -> i32 {
     if (((handle) < (1)) || ((handle) > (8)))
         || (!(!((*std::cell::LazyCell::force_mut(&mut *&raw mut Files_6))
             [((handle) - (1)) as usize]
             .data)
             .is_null()))
     {
-        return ((0) as i64);
+        return (0);
     }
     let mut f: *mut VFile = (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Files_6))
         [((handle) - (1)) as usize] as *mut VFile);
-    let mut avail: i64 = (((*f).length) - ((*f).pos));
-    if ((avail) <= (0_i64)) {
-        return ((0) as i64);
+    let mut avail: i32 = (((*f).length) - ((*f).pos));
+    if ((avail) <= (0)) {
+        return (0);
     }
-    let mut n: i64 = if ((bytes as i64) < (avail)) {
-        (bytes as i64)
+    let mut n: i32 = if ((bytes as i32) < (avail)) {
+        (bytes as i32)
     } else {
         avail
     };
-    if ((n) > (0_i64)) {
+    if ((n) > (0)) {
         {
             let mut __tmp_3 = { ((*f).data.offset(((*f).pos) as isize) as *const ::libc::c_void) };
             let mut __tmp_4 = { (n as usize) };
@@ -275,14 +289,14 @@ pub unsafe fn Read_File_20(mut handle: i32, mut buf: *mut ::libc::c_void, mut by
     }
     return (n);
 }
-pub unsafe fn Seek_File_21(mut handle: i32, mut offset: i64, mut starting: i32) -> u64 {
+pub unsafe fn Seek_File_21(mut handle: i32, mut offset: i32, mut starting: i32) -> u32 {
     if (((handle) < (1)) || ((handle) > (8)))
         || (!(!((*std::cell::LazyCell::force_mut(&mut *&raw mut Files_6))
             [((handle) - (1)) as usize]
             .data)
             .is_null()))
     {
-        return ((0) as u64);
+        return ((0) as u32);
     }
     let mut f: *mut VFile = (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Files_6))
         [((handle) - (1)) as usize] as *mut VFile);
@@ -293,19 +307,19 @@ pub unsafe fn Seek_File_21(mut handle: i32, mut offset: i64, mut starting: i32) 
     } else if ((starting) == (::libc::SEEK_END)) {
         (*f).pos = (((*f).length) + (offset));
     }
-    if (((*f).pos) < (0_i64)) {
-        (*f).pos = 0_i64;
+    if (((*f).pos) < (0)) {
+        (*f).pos = 0;
     }
-    return ((*f).pos as u64);
+    return ((*f).pos as u32);
 }
-pub unsafe fn Alloc_22(mut bytes_to_alloc: u64, mut flags: MemoryFlagType) -> *mut ::libc::c_void {
+pub unsafe fn Alloc_22(mut bytes_to_alloc: u32, mut flags: MemoryFlagType) -> *mut ::libc::c_void {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut AllocCalls_9)).postfix_inc();
     (*std::cell::LazyCell::force_mut(&mut *&raw mut LastAllocSizeValue_11)) = bytes_to_alloc;
     let mut p: *mut ::libc::c_void = libcc2rs::malloc_unsafe(
         (if (bytes_to_alloc != 0) {
             bytes_to_alloc
         } else {
-            1_u64
+            1_u32
         } as usize),
     );
     if (!(p).is_null()) && (((flags as i32) & (MemoryFlagType_MEM_CLEAR as i32)) != 0) {
@@ -323,18 +337,18 @@ pub unsafe fn Free_23(mut pointer: *const ::libc::c_void) {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut FreeCalls_10)).postfix_inc();
     libcc2rs::free_unsafe((pointer as *mut ::libc::c_void));
 }
-pub unsafe fn Ram_Free_24(mut flag: MemoryFlagType) -> i64 {
+pub unsafe fn Ram_Free_24(mut flag: MemoryFlagType) -> i32 {
     return (*std::cell::LazyCell::force_mut(&mut *&raw mut RamFreeValue_7));
 }
 pub unsafe fn Mem_Copy_25(
     mut source: *const ::libc::c_void,
     mut dest: *mut ::libc::c_void,
-    mut bytes_to_copy: u64,
+    mut bytes_to_copy: u32,
 ) {
     let mut d: *mut u8 = (dest as *mut u8);
     let mut s: *const u8 = (source as *const u8);
     {
-        let mut i: u64 = 0_u64;
+        let mut i: u32 = 0_u32;
         'loop_: while ((i) < (bytes_to_copy)) {
             'for_body: {
                 (*d.offset((i) as isize)) = (*s.offset((i) as isize));
@@ -346,13 +360,13 @@ pub unsafe fn Mem_Copy_25(
 pub unsafe fn LCW_Uncompress_26(
     mut source: *mut ::libc::c_void,
     mut dest: *mut ::libc::c_void,
-    mut length: u64,
-) -> u64 {
+    mut length: u32,
+) -> u32 {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut LCWCalls_14)).postfix_inc();
     let mut d: *mut u8 = (dest as *mut u8);
     let mut s: *const u8 = (source as *const u8);
     {
-        let mut i: u64 = 0_u64;
+        let mut i: u32 = 0_u32;
         'loop_: while ((i) < (length)) {
             'for_body: {
                 (*d.offset((i) as isize)) = (*s.offset((i) as isize));
@@ -368,7 +382,7 @@ pub unsafe fn Apply_XOR_Delta_27(
 ) -> u32 {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut XorCalls_15)).postfix_inc();
     {
-        let mut i: i64 = 0_i64;
+        let mut i: i32 = 0;
         'loop_: while ((i) < (*std::cell::LazyCell::force_mut(&mut *&raw mut FramePixels_8))) {
             'for_body: {
                 (*source_ptr.offset((i) as isize)) = (((*source_ptr.offset((i) as isize)) as i32)
@@ -404,7 +418,7 @@ pub unsafe fn Apply_XOR_Delta_To_Page_Or_Viewport_28(
         };
     } else {
         {
-            let mut i: i64 = 0_i64;
+            let mut i: i32 = 0;
             'loop_: while ((i) < (*std::cell::LazyCell::force_mut(&mut *&raw mut FramePixels_8))) {
                 'for_body: {
                     (*t.offset((i) as isize)) = (((*t.offset((i) as isize)) as i32)
@@ -441,11 +455,11 @@ pub unsafe fn CNC_WSA_W32_TD_Reset_29() {
             i.postfix_inc();
         }
     }
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut RamFreeValue_7)) = (((1) << (28)) as i64);
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut FramePixels_8)) = 0_i64;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut RamFreeValue_7)) = ((1) << (28));
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut FramePixels_8)) = 0;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut AllocCalls_9)) = 0;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut FreeCalls_10)) = 0;
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut LastAllocSizeValue_11)) = 0_u64;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut LastAllocSizeValue_11)) = 0_u32;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut OpenCalls_12)) = 0;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut CloseCalls_13)) = 0;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut LCWCalls_14)) = 0;
@@ -459,7 +473,7 @@ pub unsafe fn CNC_WSA_W32_TD_Reset_29() {
 pub unsafe fn CNC_WSA_W32_TD_SetFile_30(
     mut name: *const libc::c_char,
     mut data: *const ::libc::c_void,
-    mut length: i64,
+    mut length: i32,
 ) {
     {
         let mut i: i32 = 0;
@@ -480,7 +494,7 @@ pub unsafe fn CNC_WSA_W32_TD_SetFile_30(
                     });
                     (*std::cell::LazyCell::force_mut(&mut *&raw mut Files_6))[(i) as usize].data =
                         ((libcc2rs::malloc_unsafe(
-                            (if (length != 0) { length } else { 1_i64 } as usize),
+                            (if (length != 0) { length } else { 1 } as usize),
                         )) as *mut u8);
                     {
                         let mut __tmp_9 = {
@@ -495,8 +509,7 @@ pub unsafe fn CNC_WSA_W32_TD_SetFile_30(
                     };
                     (*std::cell::LazyCell::force_mut(&mut *&raw mut Files_6))[(i) as usize]
                         .length = length;
-                    (*std::cell::LazyCell::force_mut(&mut *&raw mut Files_6))[(i) as usize].pos =
-                        0_i64;
+                    (*std::cell::LazyCell::force_mut(&mut *&raw mut Files_6))[(i) as usize].pos = 0;
                     (*std::cell::LazyCell::force_mut(&mut *&raw mut Files_6))[(i) as usize]
                         .is_open = 0;
                     return;
@@ -506,10 +519,10 @@ pub unsafe fn CNC_WSA_W32_TD_SetFile_30(
         }
     }
 }
-pub unsafe fn CNC_WSA_W32_TD_SetRamFree_32(mut value: i64) {
+pub unsafe fn CNC_WSA_W32_TD_SetRamFree_32(mut value: i32) {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut RamFreeValue_7)) = value;
 }
-pub unsafe fn CNC_WSA_W32_TD_SetFramePixels_33(mut value: i64) {
+pub unsafe fn CNC_WSA_W32_TD_SetFramePixels_33(mut value: i32) {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut FramePixels_8)) = value;
 }
 pub unsafe fn CNC_WSA_W32_TD_AllocCount_34() -> i32 {
@@ -518,7 +531,7 @@ pub unsafe fn CNC_WSA_W32_TD_AllocCount_34() -> i32 {
 pub unsafe fn CNC_WSA_W32_TD_FreeCount_35() -> i32 {
     return (*std::cell::LazyCell::force_mut(&mut *&raw mut FreeCalls_10));
 }
-pub unsafe fn CNC_WSA_W32_TD_LastAllocSize_36() -> u64 {
+pub unsafe fn CNC_WSA_W32_TD_LastAllocSize_36() -> u32 {
     return (*std::cell::LazyCell::force_mut(&mut *&raw mut LastAllocSizeValue_11));
 }
 pub unsafe fn CNC_WSA_W32_TD_OpenCount_37() -> i32 {
@@ -548,6 +561,22 @@ pub unsafe fn CNC_WSA_W32_TD_LockCount_44() -> i32 {
 pub unsafe fn CNC_WSA_W32_TD_UnlockCount_45() -> i32 {
     return (*std::cell::LazyCell::force_mut(&mut *&raw mut UnlockCalls_4));
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub unsafe fn ABS_46(mut a: i32) -> i32 {
     return if ((a) < (0)) { -a } else { a };
 }
@@ -575,7 +604,7 @@ pub struct SysAnimHeaderType {
     pub file_name: [libc::c_char; 13],
     pub flags: i16,
     pub file_handle: i16,
-    pub anim_mem_size: u64,
+    pub anim_mem_size: u32,
 }
 #[repr(C)]
 #[derive(
@@ -596,13 +625,13 @@ pub struct WSA_FileHeaderType {
     pub pixel_height: u16,
     pub largest_frame_size: u16,
     pub flags: i16,
-    pub frame0_offset: u64,
-    pub frame0_end: u64,
+    pub frame0_offset: u32,
+    pub frame0_end: u32,
 }
 pub unsafe fn Open_Animation_47(
     mut file_name: *const libc::c_char,
     mut user_buffer: *mut libc::c_char,
-    mut user_buffer_size: i64,
+    mut user_buffer_size: i32,
     mut user_flags: WSAOpenType,
     mut palette: *mut u8,
 ) -> *mut ::libc::c_void {
@@ -611,11 +640,11 @@ pub unsafe fn Open_Animation_47(
     let mut palette_adjust: i32 = 0_i32;
     let mut offsets_size: u32 = 0_u32;
     let mut frame0_size: u32 = 0_u32;
-    let mut target_buffer_size: i64 = 0_i64;
-    let mut delta_buffer_size: i64 = 0_i64;
-    let mut file_buffer_size: i64 = 0_i64;
-    let mut max_buffer_size: i64 = 0_i64;
-    let mut min_buffer_size: i64 = 0_i64;
+    let mut target_buffer_size: i32 = 0_i32;
+    let mut delta_buffer_size: i32 = 0_i32;
+    let mut file_buffer_size: i32 = 0_i32;
+    let mut max_buffer_size: i32 = 0_i32;
+    let mut min_buffer_size: i32 = 0_i32;
     let mut sys_anim_header_buffer: *mut libc::c_char = std::ptr::null_mut();
     let mut target_buffer: *mut libc::c_char = std::ptr::null_mut();
     let mut delta_buffer: *mut libc::c_char = std::ptr::null_mut();
@@ -629,7 +658,7 @@ pub unsafe fn Open_Animation_47(
             fh,
             (((&mut file_header as *mut WSA_FileHeaderType) as *mut libc::c_char)
                 as *mut ::libc::c_void),
-            (::std::mem::size_of::<WSA_FileHeaderType>() as u64),
+            (::std::mem::size_of::<WSA_FileHeaderType>() as u32),
         )
     });
     if (((file_header.flags as i32) & (1)) != 0) {
@@ -639,13 +668,13 @@ pub unsafe fn Open_Animation_47(
             (unsafe {
                 Seek_File_21(
                     fh,
-                    (((::std::mem::size_of::<u64>() as usize)
+                    (((::std::mem::size_of::<u32>() as usize)
                         .wrapping_mul(((file_header.total_frames) as usize)))
-                        as i64),
+                        as i32),
                     ::libc::SEEK_CUR,
                 )
             });
-            (unsafe { Read_File_20(fh, (palette as *mut ::libc::c_void), 768_u64) });
+            (unsafe { Read_File_20(fh, (palette as *mut ::libc::c_void), 768_u32) });
         }
     } else {
         palette_adjust = 0;
@@ -653,10 +682,10 @@ pub unsafe fn Open_Animation_47(
     if (((file_header.flags as i32) & (2)) != 0) {
         anim_flags |= 512;
     }
-    file_buffer_size = ((unsafe { Seek_File_21(fh, 0_i64, ::libc::SEEK_END) }) as i64);
+    file_buffer_size = ((unsafe { Seek_File_21(fh, 0_i32, ::libc::SEEK_END) }) as i32);
     if (file_header.frame0_offset != 0) {
-        let mut tlong: i64 = 0_i64;
-        tlong = (((file_header.frame0_end).wrapping_sub(file_header.frame0_offset)) as i64);
+        let mut tlong: i32 = 0_i32;
+        tlong = (((file_header.frame0_end).wrapping_sub(file_header.frame0_offset)) as i32);
         frame0_size = ((tlong as u16) as u32);
     } else {
         anim_flags |= 64;
@@ -665,21 +694,21 @@ pub unsafe fn Open_Animation_47(
     file_buffer_size = ((file_buffer_size as usize).wrapping_sub(
         (((palette_adjust as u32).wrapping_add(frame0_size)) as usize).wrapping_add(
             (((::std::mem::size_of::<WSA_FileHeaderType>() as usize).wrapping_sub(
-                (((2_usize).wrapping_mul((::std::mem::size_of::<u64>() as usize))) as usize),
+                (((2_usize).wrapping_mul((::std::mem::size_of::<u32>() as usize))) as usize),
             )) as usize),
         ),
-    )) as i64;
+    )) as i32;
     if (((user_flags as i32) & (WSAOpenType_WSA_OPEN_DIRECT as i32)) != 0) {
-        target_buffer_size = 0_i64;
+        target_buffer_size = 0_i32;
     } else {
         anim_flags |= 16;
-        target_buffer_size = (((file_header.pixel_width as u64)
-            .wrapping_mul((file_header.pixel_height as u64))) as i64);
+        target_buffer_size = (((file_header.pixel_width as u32)
+            .wrapping_mul((file_header.pixel_height as u32))) as i32);
     }
-    delta_buffer_size = (((file_header.largest_frame_size as u64).wrapping_add(
+    delta_buffer_size = ((((file_header.largest_frame_size as u32) as usize).wrapping_add(
         (((::std::mem::size_of::<i16>() as usize)
-            .wrapping_add((::std::mem::size_of::<u64>() as usize))) as u64),
-    )) as i64);
+            .wrapping_add((::std::mem::size_of::<u32>() as usize))) as usize),
+    )) as i32);
     min_buffer_size = ((target_buffer_size) + (delta_buffer_size));
     max_buffer_size = ((min_buffer_size) + (file_buffer_size));
     if (!(user_buffer).is_null()) && ((user_buffer_size) < (min_buffer_size)) {
@@ -703,7 +732,7 @@ pub unsafe fn Open_Animation_47(
             }
             user_buffer_size = min_buffer_size;
         }
-        user_buffer = ((unsafe { Alloc_22((user_buffer_size as u64), MemoryFlagType_MEM_CLEAR) })
+        user_buffer = ((unsafe { Alloc_22((user_buffer_size as u32), MemoryFlagType_MEM_CLEAR) })
             as *mut libc::c_char);
         anim_flags |= 2;
     } else {
@@ -720,7 +749,7 @@ pub unsafe fn Open_Animation_47(
     target_buffer = ((unsafe {
         Add_Long_To_Pointer_2(
             (sys_anim_header_buffer as *const ::libc::c_void),
-            (::std::mem::size_of::<SysAnimHeaderType>() as i64),
+            (::std::mem::size_of::<SysAnimHeaderType>() as i32),
         )
     }) as *mut libc::c_char);
     delta_buffer = ((unsafe {
@@ -745,7 +774,7 @@ pub unsafe fn Open_Animation_47(
     (*sys_header).pixel_y = file_header.pixel_y;
     (*sys_header).pixel_width = file_header.pixel_width;
     (*sys_header).pixel_height = file_header.pixel_height;
-    (*sys_header).anim_mem_size = (user_buffer_size as u64);
+    (*sys_header).anim_mem_size = (user_buffer_size as u32);
     (*sys_header).delta_buffer = delta_buffer;
     (*sys_header).largest_frame_size = (((delta_buffer_size as usize)
         .wrapping_sub((::std::mem::size_of::<SysAnimHeaderType>() as usize)))
@@ -756,15 +785,15 @@ pub unsafe fn Open_Animation_47(
         (*sys_header).file_buffer = ((unsafe {
             Add_Long_To_Pointer_2(
                 (delta_buffer as *const ::libc::c_void),
-                ((*sys_header).largest_frame_size as i64),
+                ((*sys_header).largest_frame_size as i32),
             )
         }) as *mut libc::c_char);
         (unsafe {
             Seek_File_21(
                 fh,
                 (((::std::mem::size_of::<WSA_FileHeaderType>() as usize).wrapping_sub(
-                    (((2_usize).wrapping_mul((::std::mem::size_of::<u64>() as usize))) as usize),
-                )) as i64),
+                    (((2_usize).wrapping_mul((::std::mem::size_of::<u32>() as usize))) as usize),
+                )) as i32),
                 ::libc::SEEK_SET,
             )
         });
@@ -772,20 +801,20 @@ pub unsafe fn Open_Animation_47(
             Read_File_20(
                 fh,
                 ((*sys_header).file_buffer as *mut ::libc::c_void),
-                (offsets_size as u64),
+                offsets_size,
             )
         });
         (unsafe {
             Seek_File_21(
                 fh,
-                (((frame0_size).wrapping_add((palette_adjust as u32))) as i64),
+                (((frame0_size).wrapping_add((palette_adjust as u32))) as i32),
                 ::libc::SEEK_CUR,
             )
         });
         (unsafe {
             let _buf: *mut ::libc::c_void =
                 ((*sys_header).file_buffer.offset((offsets_size) as isize) as *mut ::libc::c_void);
-            let _bytes: u64 = (((file_buffer_size) - (offsets_size as i64)) as u64);
+            let _bytes: u32 = (file_buffer_size as u32).wrapping_sub(offsets_size);
             Read_File_20(fh, _buf, _bytes)
         });
         if ((unsafe {
@@ -816,27 +845,21 @@ pub unsafe fn Open_Animation_47(
     delta_back = ((unsafe {
         Add_Long_To_Pointer_2(
             (delta_buffer as *const ::libc::c_void),
-            ((((*sys_header).largest_frame_size as u32).wrapping_sub(frame0_size)) as i64),
+            ((((*sys_header).largest_frame_size as u32).wrapping_sub(frame0_size)) as i32),
         )
     }) as *mut libc::c_char);
     (unsafe {
         Seek_File_21(
             fh,
             ((((((::std::mem::size_of::<WSA_FileHeaderType>() as usize).wrapping_sub(
-                (((2_usize).wrapping_mul((::std::mem::size_of::<u64>() as usize))) as usize),
+                (((2_usize).wrapping_mul((::std::mem::size_of::<u32>() as usize))) as usize),
             )) as usize)
                 .wrapping_add((offsets_size as usize)))
-            .wrapping_add((palette_adjust as usize))) as i64),
+            .wrapping_add((palette_adjust as usize))) as i32),
             ::libc::SEEK_SET,
         )
     });
-    (unsafe {
-        Read_File_20(
-            fh,
-            (delta_back as *mut ::libc::c_void),
-            (frame0_size as u64),
-        )
-    });
+    (unsafe { Read_File_20(fh, (delta_back as *mut ::libc::c_void), frame0_size) });
     if (((anim_flags) & (8)) != 0) {
         (*sys_header).file_handle = (-1_i32 as i16);
         (unsafe { Close_File_19(fh) });
@@ -847,7 +870,7 @@ pub unsafe fn Open_Animation_47(
         LCW_Uncompress_26(
             (delta_back as *mut ::libc::c_void),
             (delta_buffer as *mut ::libc::c_void),
-            ((*sys_header).largest_frame_size as u64),
+            ((*sys_header).largest_frame_size as u32),
         )
     });
     (*sys_header).flags = (anim_flags as i16);
@@ -900,7 +923,7 @@ pub unsafe fn Animate_Frame_52(
         frame_buffer = ((unsafe {
             Add_Long_To_Pointer_2(
                 (sys_header as *const ::libc::c_void),
-                (::std::mem::size_of::<SysAnimHeaderType>() as i64),
+                (::std::mem::size_of::<SysAnimHeaderType>() as i32),
             )
         }) as *mut libc::c_char);
         direct_to_dest = 0;
@@ -1045,10 +1068,10 @@ pub unsafe fn Get_Animation_Palette_59(mut handle: *const ::libc::c_void) -> i32
     sys_header = (handle as *mut SysAnimHeaderType).cast_const();
     return (((*sys_header).flags as i32) & (256));
 }
-pub unsafe fn Get_Animation_Size_60(mut handle: *const ::libc::c_void) -> u64 {
+pub unsafe fn Get_Animation_Size_60(mut handle: *const ::libc::c_void) -> u32 {
     let mut sys_header: *const SysAnimHeaderType = std::ptr::null();
     if !(!(handle).is_null()) {
-        return 0_u64;
+        return 0_u32;
     }
     sys_header = (handle as *mut SysAnimHeaderType).cast_const();
     return ((*sys_header).anim_mem_size);
@@ -1056,26 +1079,26 @@ pub unsafe fn Get_Animation_Size_60(mut handle: *const ::libc::c_void) -> u64 {
 pub unsafe fn Get_Resident_Frame_Offset_49(
     mut file_buffer: *mut libc::c_char,
     mut frame: i32,
-) -> u64 {
-    let mut frame0_size: u64 = 0_u64;
-    let mut lptr: *mut u64 = std::ptr::null_mut();
-    lptr = (file_buffer as *mut u64);
+) -> u32 {
+    let mut frame0_size: u32 = 0_u32;
+    let mut lptr: *mut u32 = std::ptr::null_mut();
+    lptr = (file_buffer as *mut u32);
     if ((*lptr) != 0) {
         frame0_size = (*lptr.offset((1) as isize)).wrapping_sub((*lptr));
     } else {
-        frame0_size = 0_u64;
+        frame0_size = 0_u32;
     }
     lptr = (lptr).wrapping_add(frame as usize);
     if ((*lptr) != 0) {
-        return ((*lptr).wrapping_sub(
-            ((frame0_size).wrapping_add(
+        return ((((*lptr) as usize).wrapping_sub(
+            ((frame0_size as usize).wrapping_add(
                 (((::std::mem::size_of::<WSA_FileHeaderType>() as usize).wrapping_sub(
-                    (((2_usize).wrapping_mul((::std::mem::size_of::<u64>() as usize))) as usize),
-                )) as u64),
+                    (((2_usize).wrapping_mul((::std::mem::size_of::<u32>() as usize))) as usize),
+                )) as usize),
             )),
-        ));
+        )) as u32);
     } else {
-        return ((0_i64) as u64);
+        return ((0_i64) as u32);
     }
     panic!("ub: non-void function does not return a value")
 }
@@ -1083,31 +1106,31 @@ pub unsafe fn Get_File_Frame_Offset_50(
     mut file_handle: i32,
     mut frame: i32,
     mut palette_adjust: i32,
-) -> u64 {
-    let mut offset: u64 = 0_u64;
+) -> u32 {
+    let mut offset: u32 = 0_u32;
     (unsafe {
         Seek_File_21(
             file_handle,
             (((((frame) << (2)) as usize).wrapping_add(
                 (((::std::mem::size_of::<WSA_FileHeaderType>() as usize).wrapping_sub(
-                    (((2_usize).wrapping_mul((::std::mem::size_of::<u64>() as usize))) as usize),
+                    (((2_usize).wrapping_mul((::std::mem::size_of::<u32>() as usize))) as usize),
                 )) as usize),
-            )) as i64),
+            )) as i32),
             ::libc::SEEK_SET,
         )
     });
     if (((unsafe {
         Read_File_20(
             file_handle,
-            (((&mut offset as *mut u64) as *mut libc::c_char) as *mut ::libc::c_void),
-            (::std::mem::size_of::<u64>() as u64),
+            (((&mut offset as *mut u32) as *mut libc::c_char) as *mut ::libc::c_void),
+            (::std::mem::size_of::<u32>() as u32),
         )
     }) as usize)
-        != (::std::mem::size_of::<u64>()))
+        != (::std::mem::size_of::<u32>()))
     {
-        offset = 0_u64;
+        offset = 0_u32;
     }
-    offset = (offset).wrapping_add((palette_adjust as u64));
+    offset = (offset).wrapping_add((palette_adjust as u32));
     return (offset);
 }
 pub unsafe fn Apply_Delta_53(
@@ -1120,8 +1143,8 @@ pub unsafe fn Apply_Delta_53(
     let mut delta_back: *mut libc::c_char = std::ptr::null_mut();
     let mut file_handle: i32 = 0_i32;
     let mut palette_adjust: i32 = 0_i32;
-    let mut frame_data_size: u64 = 0_u64;
-    let mut frame_offset: u64 = 0_u64;
+    let mut frame_data_size: u32 = 0_u32;
+    let mut frame_offset: u32 = 0_u32;
     palette_adjust = (if ((((*sys_header).flags as i32) & (256)) != 0) {
         768
     } else {
@@ -1138,13 +1161,13 @@ pub unsafe fn Apply_Delta_53(
         data_ptr = ((unsafe {
             Add_Long_To_Pointer_2(
                 ((*sys_header).file_buffer as *const ::libc::c_void),
-                (frame_offset as i64),
+                (frame_offset as i32),
             )
         }) as *mut libc::c_char);
         delta_back = ((unsafe {
             Add_Long_To_Pointer_2(
                 (delta_back as *const ::libc::c_void),
-                ((((*sys_header).largest_frame_size as u64).wrapping_sub(frame_data_size)) as i64),
+                ((((*sys_header).largest_frame_size as u32).wrapping_sub(frame_data_size)) as i32),
             )
         }) as *mut libc::c_char);
         (unsafe {
@@ -1156,7 +1179,7 @@ pub unsafe fn Apply_Delta_53(
         });
     } else if ((((*sys_header).flags as i32) & (4)) != 0) {
         file_handle = ((*sys_header).file_handle as i32);
-        (unsafe { Seek_File_21(file_handle, 0_i64, ::libc::SEEK_SET) });
+        (unsafe { Seek_File_21(file_handle, 0_i32, ::libc::SEEK_SET) });
         frame_offset =
             (unsafe { Get_File_Frame_Offset_50(file_handle, curr_frame, palette_adjust) });
         frame_data_size = (unsafe {
@@ -1166,11 +1189,11 @@ pub unsafe fn Apply_Delta_53(
         if (!(frame_offset != 0)) || (!(frame_data_size != 0)) {
             return (0);
         }
-        (unsafe { Seek_File_21(file_handle, (frame_offset as i64), ::libc::SEEK_SET) });
+        (unsafe { Seek_File_21(file_handle, (frame_offset as i32), ::libc::SEEK_SET) });
         delta_back = ((unsafe {
             Add_Long_To_Pointer_2(
                 (delta_back as *const ::libc::c_void),
-                ((((*sys_header).largest_frame_size as u64).wrapping_sub(frame_data_size)) as i64),
+                ((((*sys_header).largest_frame_size as u32).wrapping_sub(frame_data_size)) as i32),
             )
         }) as *mut libc::c_char);
         if (((unsafe {
@@ -1179,7 +1202,7 @@ pub unsafe fn Apply_Delta_53(
                 (delta_back as *mut ::libc::c_void),
                 frame_data_size,
             )
-        }) as u64)
+        }) as u32)
             != (frame_data_size))
         {
             return (0);
@@ -1187,7 +1210,7 @@ pub unsafe fn Apply_Delta_53(
     }
     (unsafe {
         let _dest: *mut ::libc::c_void = ((*sys_header).delta_buffer as *mut ::libc::c_void);
-        let _length: u64 = ((*sys_header).largest_frame_size as u64);
+        let _length: u32 = ((*sys_header).largest_frame_size as u32);
         LCW_Uncompress_26((delta_back as *mut ::libc::c_void), _dest, _length)
     });
     if ((((*sys_header).flags as i32) & (16)) != 0) {

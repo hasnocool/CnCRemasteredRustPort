@@ -245,10 +245,10 @@ pub unsafe fn file_is_available(name: *const c_char) -> i32 {
     found
 }
 
-pub unsafe fn file_read(name: *const c_char, buffer: *mut c_void, size: i64) -> i64 {
+pub unsafe fn file_read(name: *const c_char, buffer: *mut c_void, size: i32) -> i32 {
     if !buffer.is_null() && size > 0 {
         let dest = buffer as *mut c_char;
-        let mut length = c_string_len((*std::ptr::addr_of_mut!(FILE_TEXT)).as_ptr()) as i64;
+        let mut length = c_string_len((*std::ptr::addr_of_mut!(FILE_TEXT)).as_ptr()) as i32;
         if length > size {
             length = size;
         }

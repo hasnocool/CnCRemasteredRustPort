@@ -5,23 +5,21 @@
 //! from the compiled C++ reference itself (same build the differential harness
 //! uses) where it is not, and marked as such.
 //!
-//! The width caveat in one paragraph: the original targets 32-bit `digit`s, and
-//! the modular family (`XMP_Prepare_Modulus` and everything above it) walks its
-//! operands in 16-bit sub-units, assuming one digit is two of them. This
-//! translation (and the Linux-compiled reference) use 64-bit digits, so in that
-//! family both sides see half the bytes per digit that the algorithm was
-//! written for. Both sides therefore agree with each other and disagree with
-//! schoolbook arithmetic -- those cases are pinned at the *reference* value,
-//! which is what a translation must reproduce. Values below 2^64 (significance 1)
-//! additionally make `XMP_Prepare_Modulus` read one digit before its scratch
-//! array: defined garbage in C++, a panic here, so they are out of the
-//! testable domain and the harness says so too.
+//! The width caveat in one paragraph: the original targets 32-bit `digit`s,
+//! and the modular family (`XMP_Prepare_Modulus` and everything above it) walks
+//! its operands in 16-bit sub-units, assuming one digit is two of them. With
+//! Win32 `long` pinned to 32 bits, both the translation and the compiled
+//! reference use 32-bit digits, so the sub-unit walk matches the digit width
+//! and the modular family agrees with schoolbook arithmetic. Values below
+//! 2^32 (significance 1) additionally make `XMP_Prepare_Modulus` read one
+//! digit before its scratch array: defined garbage in C++, a panic here, so
+//! they are out of the testable domain and the harness says so too.
 
 // `XMP_Prepare_Modulus` writes five process-wide globals (`_modulus_shift`,
 // `_reciprical_high_digit`, ... and the rest) that the whole modular family
 // above it -- `xmp_exponent_mod`, `XMP_Inverse_A_Mod_B`, `XMP_Mod_Mult` --
 // reads. So the tests that drive those functions cannot run concurrently: one
-// preparing (2^64+3) while another expects (2^64+13) reads the wrong modulus.
+// preparing (2^32+3) while another expects (2^32+13) reads the wrong modulus.
 // They serialise on this lock, which is the same discipline the `OnceLock`
 // statics inside the generated code use.
 use std::sync::Mutex;
@@ -66,14 +64,13 @@ fn bits_to_digits_rounds_up() {
 
 #[test]
 fn bits_to_mask_sign_extends_through_32_bit_int() {
-    // `bits == 0 ? 0 : 1 << ((bits-1) % 32)` -- but the literal `1` is a
-    // 32-bit `int`, so bit 31 sets the sign bit and the conversion to the
-    // 64-bit digit sign-extends. Verified against the compiled reference;
-    // a "clean" 0x80000000 would be the wrong answer here.
+    // `bits == 0 ? 0 : 1 << ((bits-1) % 32)` -- the literal `1` is a 32-bit
+    // `int` and the digit is now 32-bit too, so bit 31 is simply 0x80000000
+    // with no sign extension beyond the digit.
     assert_eq!(Mp::bits_to_mask(0), 0);
     assert_eq!(Mp::bits_to_mask(1), 1);
     assert_eq!(Mp::bits_to_mask(5), 1 << 4);
-    assert_eq!(Mp::bits_to_mask(32), 0xFFFF_FFFF_8000_0000);
+    assert_eq!(Mp::bits_to_mask(32), 0x8000_0000);
     assert_eq!(Mp::bits_to_mask(33), 1);
 }
 
@@ -105,7 +102,7 @@ fn der_encode_then_decode_round_trips() {
     assert_eq!(&bytes[..len as usize], &[0x02, 0x02, 0x01, 0x00]);
 
     // Decoding the 0x0100 encoding back at precision 2 reproduces the digits.
-    let mut out = vec![0u64; 2];
+    let mut out = vec![0u32; 2];
     Mp::der_decode_into(&bytes[..len as usize], &mut out);
     assert_eq!(out, vec![0x100, 0]);
 }
@@ -123,7 +120,7 @@ fn encode_is_big_endian_and_sign_fills() {
     assert_eq!(bytes, vec![0x00, 0x00, 0x00, 0x01]);
 
     // -1 (every digit 0xFF), 2 bytes: all filler.
-    let minus_one = Mp::from_digits(vec![0xFFFF_FFFF_FFFF_FFFF; 2]);
+    let minus_one = Mp::from_digits(vec![0xFFFF_FFFF; 2]);
     let (bytes, written) = minus_one.encode_to(2);
     assert_eq!(written, 2);
     assert_eq!(bytes, vec![0xFF, 0xFF]);
@@ -136,13 +133,13 @@ fn encode_is_big_endian_and_sign_fills() {
 
 #[test]
 fn add_sub_mul_div_match_hand_computed_values() {
-    // 2^64 + 1, precision 2: digits [1, 1].
+    // 2^32 + 1, precision 2: digits [1, 1].
     let big = Mp::from_digits(vec![1, 1]);
     let two = Mp::from_digits(vec![2, 0]);
     let four = Mp::from_digits(vec![4, 0]);
 
-    assert_eq!(big.add(&big).digits(), &vec![2, 2]); // 2^65 + 2
-    assert_eq!(big.sub(&two).digits(), &vec![0xFFFF_FFFF_FFFF_FFFF, 0]); // 2^64 - 1
+    assert_eq!(big.add(&big).digits(), &vec![2, 2]); // 2^33 + 2
+    assert_eq!(big.sub(&two).digits(), &vec![0xFFFF_FFFF, 0]); // 2^32 - 1
     assert_eq!(two.mul(&two).digits(), &vec![4, 0]);
 
     let (quotient, remainder) = four.div(&two);
@@ -161,7 +158,7 @@ fn add_sub_mul_div_match_hand_computed_values() {
 fn compare_orders_magnitudes() {
     let zero = Mp::from_digits(vec![0, 0]);
     let one = Mp::from_digits(vec![1, 0]);
-    let big = Mp::from_digits(vec![0, 1]); // 2^64
+    let big = Mp::from_digits(vec![0, 1]); // 2^32
     assert_eq!(zero.compare(&zero), 0);
     assert_eq!(one.compare(&zero), 1);
     assert_eq!(zero.compare(&big), -1);
@@ -171,12 +168,12 @@ fn compare_orders_magnitudes() {
 #[test]
 fn inc_dec_neg_follow_the_digit_encoding() {
     // 0xFFFF...F + 1 at precision 2 carries into the next digit.
-    let max_low = Mp::from_digits(vec![0xFFFF_FFFF_FFFF_FFFF, 0]);
+    let max_low = Mp::from_digits(vec![0xFFFF_FFFF, 0]);
     let inc = Mp::inc(&max_low);
     assert_eq!(inc.digits(), &vec![0, 1]);
 
     let dec = Mp::dec(&inc);
-    assert_eq!(dec.digits(), &vec![0xFFFF_FFFF_FFFF_FFFF, 0]);
+    assert_eq!(dec.digits(), &vec![0xFFFF_FFFF, 0]);
 
     // Negate 1 at precision 2: two's complement across all digits.
     let one = Mp::from_digits(vec![1, 0]);
@@ -187,37 +184,32 @@ fn inc_dec_neg_follow_the_digit_encoding() {
 }
 
 // ---------------------------------------------------------------------------
-// The modular family. All values below are pinned from the compiled C++
-// reference (the same build the differential harness links), not from
-// schoolbook arithmetic -- see the width caveat at the top. Moduli need
+// The modular family. Values below agree with schoolbook arithmetic at
+// 32-bit digits (see the width caveat at the top). Moduli need
 // significance >= 2 (top digit non-zero) to stay out of the reference's
 // out-of-bounds read in `XMP_Prepare_Modulus`.
 // ---------------------------------------------------------------------------
 
-/// `2^64 + 3`: significance 2, odd, the smallest modulus in the testable domain.
-const MOD_2P64_3: u64 = 3; // low digit; high digit is 1
+/// `2^32 + 3`: significance 2, odd, the smallest modulus in the testable domain.
+const MOD_2P32_3: u32 = 3; // low digit; high digit is 1
 
 #[test]
 fn exponent_mod_matches_the_compiled_reference() {
     with_modulus(|| {
-        // 7^20 mod (2^64+13), precision 2 -- reference value.
+        // 7^20 mod (2^32+13), precision 2.
         let seven = Mp::from_digits(vec![7, 0]);
         let twenty = Mp::from_digits(vec![20, 0]);
         let modulus = Mp::from_digits(vec![13, 1]);
         assert_eq!(
             seven.exponent_mod(&twenty, &modulus).digits(),
-            &vec![0x011B_7AA4_B87E_16E1, 0]
+            &vec![0xAA18_DC8D, 0]
         );
 
-        // (2^64-1)^2 mod (2^64+3) -- reference value (schoolbook says 16; the
-        // 16-bit sub-unit walking on 64-bit digits is what both sides run).
-        let base = Mp::from_digits(vec![0xFFFF_FFFF_FFFF_FFFF, 0]);
+        // (2^32-1)^2 mod (2^32+3): 2^32-1 == -4 (mod m), so the square is 16.
+        let base = Mp::from_digits(vec![0xFFFF_FFFF, 0]);
         let two = Mp::from_digits(vec![2, 0]);
-        let modulus = Mp::from_digits(vec![MOD_2P64_3, 1]);
-        assert_eq!(
-            base.exponent_mod(&two, &modulus).digits(),
-            &vec![0xFFFF_FFFD_0003_0007, 0xFFFF_FFFF_FFFF_FFFD]
-        );
+        let modulus = Mp::from_digits(vec![MOD_2P32_3, 1]);
+        assert_eq!(base.exponent_mod(&two, &modulus).digits(), &vec![16, 0]);
 
         // x^0 mod m == 1: the early return runs before Prepare_Modulus, so this is
         // exact at any precision.
@@ -231,10 +223,9 @@ fn exponent_mod_matches_the_compiled_reference() {
 #[test]
 fn inverse_mod_matches_the_compiled_reference() {
     with_modulus(|| {
-        // inv(5) mod (2^64+3) -- reference value 0x33333334 (schoolbook says
-        // 3689348814741910324; same sub-unit artifact as above).
+        // inv(5) mod (2^32+3) == 0x33333334 (5 * 0x33333334 == 1 mod m).
         let five = Mp::from_digits(vec![5, 0]);
-        let modulus = Mp::from_digits(vec![MOD_2P64_3, 1]);
+        let modulus = Mp::from_digits(vec![MOD_2P32_3, 1]);
         assert_eq!(five.inverse_mod(&modulus).digits(), &vec![0x3333_3334, 0]);
     });
 }
@@ -242,28 +233,28 @@ fn inverse_mod_matches_the_compiled_reference() {
 #[test]
 fn mod_mult_matches_the_compiled_reference() {
     with_modulus(|| {
-        // (2^64-1)*(2^64-2) mod (2^64+3) after Prepare_Modulus -- reference value.
+        // (2^32-1)*(2^32-2) mod (2^32+3) after Prepare_Modulus.
         // Driven through the C ABI, which is the crate's public surface.
         extern "C" {
-            fn cnc_mp_xmp_prepare_modulus_57(n: *const u64, precision: i32) -> i32;
+            fn cnc_mp_xmp_prepare_modulus_57(n: *const u32, precision: i32) -> i32;
             fn cnc_mp_xmp_mod_mult_58(
-                prod: *mut u64,
-                a: *const u64,
-                b: *const u64,
+                prod: *mut u32,
+                a: *const u32,
+                b: *const u32,
                 precision: i32,
             ) -> i32;
             fn cnc_mp_xmp_mod_mult_clear_60(precision: i32);
         }
-        let a = Mp::from_digits(vec![0xFFFF_FFFF_FFFF_FFFF, 0]);
-        let b = Mp::from_digits(vec![0xFFFF_FFFF_FFFF_FFFE, 0]);
-        let modulus = Mp::from_digits(vec![MOD_2P64_3, 1]);
+        let a = Mp::from_digits(vec![0xFFFF_FFFF, 0]);
+        let b = Mp::from_digits(vec![0xFFFF_FFFE, 0]);
+        let modulus = Mp::from_digits(vec![MOD_2P32_3, 1]);
         unsafe {
             let precision = 2i32;
             assert_eq!(
                 cnc_mp_xmp_prepare_modulus_57(modulus.digits().as_ptr(), precision),
                 0
             );
-            let mut prod = vec![0u64; 2];
+            let mut prod = vec![0u32; 2];
             cnc_mp_xmp_mod_mult_58(
                 prod.as_mut_ptr(),
                 a.digits().as_ptr(),
@@ -271,31 +262,29 @@ fn mod_mult_matches_the_compiled_reference() {
                 precision,
             );
             cnc_mp_xmp_mod_mult_clear_60(precision);
-            assert_eq!(prod, vec![0xFFFF_FFFD_0003_0008, 0xFFFF_FFFF_FFFF_FFFC]);
+            assert_eq!(prod, vec![20, 0]); // (-4)*(-5) mod (2^32+3)
         }
     });
 }
 
 // ---------------------------------------------------------------------------
-// Primality. Two documented behaviours of the original on a 64-bit-digit
+// Primality. Two documented behaviours of the original on a 32-bit-digit
 // build: the small-prime bsearch dereferences the *pointer* as the key
 // (`bsearch(&candidate, ...)` against a comparator that reads
 // `*(unsigned short *)pkey`), so the fast path never fires; and candidates
-// below 2^64 (significance 1) are out of the testable domain. Both sides
+// below 2^32 (significance 1) are out of the testable domain. Both sides
 // therefore report every candidate in this table as composite, and the
 // differential harness pins the same values against the compiled reference.
 // ---------------------------------------------------------------------------
 
 #[test]
 fn is_prime_matches_the_compiled_reference() {
-    let prime = |hi: u64, lo: u64| Mp::from_digits(vec![lo, hi]);
+    let prime = |hi: u32, lo: u32| Mp::from_digits(vec![lo, hi]);
 
     assert!(!prime(0, 2).is_prime(), "the even check runs first");
     assert!(!prime(0, 9).is_prime(), "small divisor 3");
-    assert!(!prime(2, 13).is_prime(), "2^65+13, small divisor 3");
-    // 2^65 + 0x83 -- a real prime, and both sides still report composite
-    // (Fermat never confirms anything on a 64-bit-digit build). Pinned from
-    // the reference.
+    assert!(!prime(2, 13).is_prime(), "2^33+13, small divisor 3");
+    // 2^33 + 0x83 is composite (small factor), so both sides report composite.
     assert!(!prime(2, 0x83).is_prime());
 }
 
@@ -307,7 +296,7 @@ fn bare_straw_randomize_produces_zero() {
         fn cnc_mp_straw_create() -> *mut std::ffi::c_void;
         fn cnc_mp_straw_destroy(handle: *mut std::ffi::c_void);
         fn cnc_mp_xmp_randomize_69(
-            result: *mut u64,
+            result: *mut u32,
             rng: *mut std::ffi::c_void,
             total_bits: i32,
             precision: i32,
@@ -315,7 +304,7 @@ fn bare_straw_randomize_produces_zero() {
     }
     unsafe {
         let straw = cnc_mp_straw_create();
-        let mut result = vec![0xAAAA_AAAA_AAAA_AAAAu64; 2];
+        let mut result = vec![0xAAAA_AAAAu32; 2];
         cnc_mp_xmp_randomize_69(result.as_mut_ptr(), straw, 64, 2);
         cnc_mp_straw_destroy(straw);
         assert_eq!(result, vec![0, 0]);

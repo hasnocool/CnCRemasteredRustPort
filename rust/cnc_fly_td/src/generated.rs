@@ -86,7 +86,7 @@ impl Default for FlyClass {
         unsafe {
             {
                 let mut __v: FlyClass = std::mem::zeroed();
-                
+
                 __v
             }
         }

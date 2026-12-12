@@ -44,80 +44,12 @@ import re
 import sys
 from pathlib import Path
 
-GADGET_FIELDS = (
-    "    pub X: i32,\n"
-    "    pub Y: i32,\n"
-    "    pub Width: i32,\n"
-    "    pub Height: i32,\n"
-    "    pub Flags: u32,\n"
-    "    pub IsToRepaint: u32,\n"
-    "    pub IsSticky: u32,\n"
-    "    pub IsDisabled: u32,\n"
-    "    pub Next: *mut GadgetClass,\n"
-    "    pub Prev: *mut GadgetClass,\n"
-    "    pub CNC_Kind: i32,\n"
-    "    pub CNC_DrawAllCalls: i32,\n"
-    "    pub CNC_FlagRedrawCalls: i32,\n"
-)
-CONTROL_FIELDS = GADGET_FIELDS + (
-    "    pub ID: u32,\n"
-    "    pub Peer: *mut GadgetClass,\n"
-)
-TOGGLE_FIELDS = CONTROL_FIELDS + (
-    "    pub IsPressed: u32,\n"
-    "    pub IsOn: u32,\n"
-)
-TEXTBUTTON_FIELDS = TOGGLE_FIELDS + (
-    "    pub TextID: i32,\n"
-    "    pub String: *const c_char,\n"
-    "    pub PrintFlags: u16,\n"
-    "    pub IsBlackBorder: u32,\n"
-)
-EDIT_FIELDS = CONTROL_FIELDS + (
-    "    pub String: *mut c_char,\n"
-    "    pub MaxLength: i32,\n"
-    "    pub Length: i32,\n"
-    "    pub Color: i32,\n"
-    "    pub TextFlags: u16,\n"
-    "    pub EditFlags: EditClass_EditStyle,\n"
-    "    pub IsReadOnly: i32,\n"
-)
-LIST_FIELDS = CONTROL_FIELDS + (
-    "    pub Items: [*const c_char; 64],\n"
-    "    pub ItemCount: i32,\n"
-    "    pub SelectedIndex: i32,\n"
-    "    pub Tabs: *const i32,\n"
-    "    pub TextFlags: u16,\n"
-    "    pub UpShape: *const c_void,\n"
-    "    pub DownShape: *const c_void,\n"
-)
-COLORLIST_FIELDS = LIST_FIELDS + (
-    "    pub Colors: DynamicVectorClass_char_,\n"
-    "    pub Style: ColorListClass_SelectEnum,\n"
-    "    pub SelectColor: i32,\n"
-)
-GAUGE_FIELDS = CONTROL_FIELDS + (
-    "    pub MaxValue: i32,\n"
-    "    pub CurValue: i32,\n"
-    "    pub IsColorized: u32,\n"
-)
-
-
 def replace_once(text, old, new, what):
     count = text.count(old)
     if count != 1:
         raise SystemExit("patch_netdlg_td: %s occurs %d times, expected once (%s)"
                          % (what, count, old[:70]))
     return text.replace(old, new, 1)
-
-
-def replace_struct(text, name, fields):
-    pattern = re.compile(r"pub struct %s \{\n(?:    (?:pub )?[^\n]*\n)*\}" % name)
-    matches = pattern.findall(text)
-    if len(matches) != 1:
-        raise SystemExit("patch_netdlg_td: the %s struct occurs %d times, expected once"
-                         % (name, len(matches)))
-    return pattern.sub("pub struct %s {\n%s}" % (name, fields), text, count=1)
 
 
 def dedup_redraw_types(text):
@@ -181,13 +113,7 @@ def dedup_redraw_types(text):
 
 
 def flatten_gadgets(text):
-    text = replace_struct(text, "ControlClass", CONTROL_FIELDS)
-    text = replace_struct(text, "ToggleClass", TOGGLE_FIELDS)
-    text = replace_struct(text, "TextButtonClass", TEXTBUTTON_FIELDS)
-    text = replace_struct(text, "EditClass", EDIT_FIELDS)
-    text = replace_struct(text, "ListClass", LIST_FIELDS)
-    text = replace_struct(text, "ColorListClass", COLORLIST_FIELDS)
-    text = replace_struct(text, "GaugeClass", GAUGE_FIELDS)
+    # Base fields hoisted by normalize --hierarchy (hoist_only).
 
     # Base constructors, inserted at each derived construct's first write.
     text = replace_once(
@@ -426,40 +352,39 @@ def fix_crc_and_union(text):
         return span_text.replace(old, new, 1)
 
     def fix_add_crc(span_text):
+        # Pinned forms: signature already u32 (cnc_ulong); the hibit test
+        # still widens to u64 for the 2147483648 mask, and the final
+        # assignment double-casts `as u32) as u32`. Normalise both to the
+        # plain u32 arithmetic the pre-pin patch produced.
         span_text = sub_once(span_text,
-                             "(mut crc: *mut u64, mut val: u64)",
-                             "(mut crc: *mut u32, mut val: u32)",
-                             "Add_CRC signature")
-        span_text = sub_once(span_text, "(2147483648_u64)", "(2147483648_u32)",
+                             "(((*crc) as u64) & (2147483648_u64))",
+                             "((*crc) & (2147483648_u32))",
                              "Add_CRC hibit mask")
         span_text = sub_once(span_text,
-                             "    (*crc) = ((((((*crc).wrapping_mul(2_u64)).wrapping_add(val)).wrapping_add((hibit as u64)))\n        as u32) as u64);",
+                             "    (*crc) = ((((((*crc).wrapping_mul(2_u32)).wrapping_add(val)).wrapping_add((hibit as u32)))\n        as u32) as u32);",
                              "    (*crc) = (*crc).wrapping_mul(2_u32);\n    (*crc) = (*crc).wrapping_add(val);\n    (*crc) = (*crc).wrapping_add((hibit as u32));",
                              "Add_CRC shift/add body")
         return span_text
 
-    text = span(r"pub unsafe fn Add_CRC_\d+\(mut crc: \*mut u64, mut val: u64\) \{.*?\n\}\n",
+    text = span(r"pub unsafe fn Add_CRC_\d+\(mut crc: \*mut u32, mut val: u32\) \{.*?\n\}\n",
                 fix_add_crc, "Add_CRC")
 
-    def fix_compute(span_text):
-        span_text = sub_once(span_text, ") -> u64 {", ") -> u32 {",
-                             "Compute_Name_CRC return")
-        span_text = sub_once(span_text, "let mut crc: u64 = 0_u64;",
-                             "let mut crc: u32 = 0_u32;",
-                             "Compute_Name_CRC accumulator")
-        span_text = sub_once(span_text, "(&mut crc as *mut u64)",
-                             "(&mut crc as *mut u32)",
-                             "Compute_Name_CRC crc pointer")
-        span_text = sub_once(span_text, "(buf[(i) as usize] as u64)",
-                             "(buf[(i) as usize] as u32)",
-                             "Compute_Name_CRC byte conversion")
-        return span_text
-
-    text = span(r"pub unsafe fn Compute_Name_CRC_\d+\(mut name: \*mut c_char\) -> u64 \{.*?\n\}\n",
-                fix_compute, "Compute_Name_CRC")
-    # NameCRC (u32) compared against the u32 return.
-    text = replace_once(text, ".NameCRC as u64)", ".NameCRC)",
-                        "the NameCRC comparison cast")
+    # Compute_Name_CRC: the pin already yields the u32 forms this patch
+    # used to rewrite from u64, so verify them in place (no rewrite).
+    m = re.search(r"pub unsafe fn Compute_Name_CRC_\d+\(mut name: \*mut c_char\) -> u32 \{.*?\n\}\n", text, re.S)
+    if not m:
+        raise SystemExit("patch_netdlg_td: Compute_Name_CRC span missing")
+    for needle in ("let mut crc: u32 = 0_u32;",
+                   "(&mut crc as *mut u32)",
+                   "(buf[(i) as usize] as u32)"):
+        if needle not in m.group(0):
+            raise SystemExit("patch_netdlg_td: Compute_Name_CRC lost `%s`" % needle)
+    # NameCRC (u32) compared against the u32 return: no cast survives.
+    if ".NameCRC as u64)" in text:
+        text = replace_once(text, ".NameCRC as u64)", ".NameCRC)",
+                            "the NameCRC comparison cast")
+    elif ".NameCRC)" not in text:
+        raise SystemExit("patch_netdlg_td: the NameCRC comparison is missing")
     return text
 
 

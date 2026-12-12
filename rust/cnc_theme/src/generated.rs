@@ -195,7 +195,7 @@ unsafe impl<T> Sync for buffer_14_SyncCell<T> {}
 unsafe impl<T> Send for buffer_14_SyncCell<T> {}
 
 unsafe fn __static_init_buffer_14() -> buffer_14_SyncCell<[c_char; 32]> {
-    buffer_14_SyncCell(unsafe {  [(0 as c_char); 32] 
+    buffer_14_SyncCell(unsafe {  [(0 as c_char); 32]
     })
 }
 
@@ -238,7 +238,7 @@ unsafe impl<T> Sync for seed_16_SyncCell<T> {}
 unsafe impl<T> Send for seed_16_SyncCell<T> {}
 
 unsafe fn __static_init_seed_16() -> seed_16_SyncCell<u32> {
-    seed_16_SyncCell(unsafe {  12345_u32 
+    seed_16_SyncCell(unsafe {  12345_u32
     })
 }
 
@@ -631,7 +631,7 @@ impl Default for ThemeClass {
         unsafe {
             {
                 let mut __v: ThemeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -649,7 +649,7 @@ unsafe impl<T> Sync for _themes_18_SyncCell<T> {}
 unsafe impl<T> Send for _themes_18_SyncCell<T> {}
 
 unsafe fn __static_init__themes_18() -> _themes_18_SyncCell<[ThemeClass_ThemeControl; 31]> {
-    _themes_18_SyncCell(unsafe { 
+    _themes_18_SyncCell(unsafe {
         [
             ThemeClass_ThemeControl {
                 Name: c"BIGF226M".as_ptr(),
@@ -1100,7 +1100,7 @@ unsafe fn __static_init__themes_18() -> _themes_18_SyncCell<[ThemeClass_ThemeCon
                     | ((1_i64) << (HousesType_HOUSE_SPAIN as i32))) as i32),
             },
         ]
-    
+
     })
 }
 
@@ -1134,7 +1134,7 @@ unsafe impl<T> Sync for name_23_SyncCell<T> {}
 unsafe impl<T> Send for name_23_SyncCell<T> {}
 
 unsafe fn __static_init_name_23() -> name_23_SyncCell<[c_char; 512]> {
-    name_23_SyncCell(unsafe {  [(0 as c_char); 512] 
+    name_23_SyncCell(unsafe {  [(0 as c_char); 512]
     })
 }
 

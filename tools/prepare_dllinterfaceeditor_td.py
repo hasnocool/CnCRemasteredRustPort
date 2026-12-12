@@ -55,8 +55,8 @@ MEMBERS = (
     "CNC_Editor_Load_Map_By_Scenario_Name(char* cncdata_directory, char* scenario_name)",
     "CNC_Editor_Clear_Map()",
     "CNC_Editor_Get_Map_Stats(int& map_width, int& map_height, int& theater)",
-    "CNC_Editor_Get_Cell_Data_By_Index(int cell_index, char* cell_name, unsigned long cell_name_size, int& template_type, int& template_icon_index)",
-    "CNC_Editor_Get_Cell_Data(int x, int y, char* cell_name, unsigned long cell_name_size, int& template_type, int& template_icon_index)",
+    "CNC_Editor_Get_Cell_Data_By_Index(int cell_index, char* cell_name, cnc_ulong cell_name_size, int& template_type, int& template_icon_index)",
+    "CNC_Editor_Get_Cell_Data(int x, int y, char* cell_name, cnc_ulong cell_name_size, int& template_type, int& template_icon_index)",
     "CNC_Editor_Get_Cell_Texture_Buffer(int x, int y, int& out_width, int& out_height, SAFEARRAY*& out_texture_array)",
     "CNC_Editor_Get_Template_Data(int template_type_index, SAFEARRAY*& template_points)",
     "CNC_Editor_Get_Scenario_Names(char* cncdata_directory, int CD)",
@@ -119,6 +119,10 @@ def compile_all(root):
 
 def main():
     root = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT
+    from cnc_long import pin_long, pin_long_file
+    for f in sorted(root.rglob("*")):
+        if f.suffix in (".cpp", ".h", ".hpp") and f.is_file():
+            pin_long_file(f)
     pristine = PRISTINE.read_bytes().decode("latin-1")
     defines = (TD / "DEFINES.H").read_text(errors="replace")
     dllh = (TD / "DLLInterface.h").read_text(errors="replace")
@@ -172,6 +176,7 @@ def main():
             print("MISSING: dropped include %r (pristine)" % old, file=sys.stderr)
             raise SystemExit(1)
         derived = derived.replace(old, "", 1)
+    derived = pin_long(derived)
 
     extracted = (root / "dllinterfaceeditor_td.cpp").read_bytes().decode("latin-1")
     if extracted != derived:

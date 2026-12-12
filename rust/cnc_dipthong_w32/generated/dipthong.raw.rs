@@ -192,6 +192,10 @@ pub static mut Dipthong_1: std::cell::LazyCell<[[libc::c_char; 8]; 16]> =
             ],
         ]
     });
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub unsafe fn Fixup_Text_2(mut source: *const libc::c_char, mut dest: *mut libc::c_char) {
     if (!(source).is_null()) && (!(dest).is_null()) {
         let mut src: *const libc::c_char = std::ptr::null();
@@ -215,7 +219,7 @@ pub unsafe fn Dip_Text_3(mut source: *const libc::c_char, mut dest: *mut libc::c
     let mut next: u8 = 0_u8;
     let mut common: i32 = 0_i32;
     let mut dipthong: i32 = 0_i32;
-    let mut length: u64 = 0_u64;
+    let mut length: u32 = 0_u32;
     first = ((*source.postfix_inc()) as u8);
     next = ((*source) as u8);
     'loop_: while (first != 0) {

@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // The engine closure the options unit's differential harness drives -- the
 // C++ half.
 //
@@ -146,13 +149,13 @@ void WWWritePrivateProfileInt(char const *section, char const *entry, int value,
 
 // --- `INIT.CPP:2896` ----------------------------------------------------
 
-long Obfuscate(char const *string)
+cnc_long Obfuscate(char const *string)
 {
 	Record.ObfuscateCalls++;
 	std::string key = string ? string : "";
 	std::map<std::string, long long>::iterator found = ObfuscateMap.find(key);
-	long result = 0;
-	if (found != ObfuscateMap.end()) result = (long)found->second;
+	cnc_long result = 0;
+	if (found != ObfuscateMap.end()) result = (cnc_long)found->second;
 	Record.LastObfuscate = result;
 	return(result);
 }

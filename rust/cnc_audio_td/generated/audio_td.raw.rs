@@ -6,6 +6,10 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub unsafe fn ABS_0(mut a: i32) -> i32 {
     return if ((a) < (0)) { -a } else { a };
 }
@@ -1125,6 +1129,10 @@ pub unsafe fn Is_Speaking_47() -> bool {
     }
     return (false);
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub static mut Record_48: std::cell::LazyCell<CNC_Audio_Record> =
     std::cell::LazyCell::new(|| unsafe { <CNC_Audio_Record>::default() });
 pub static mut CNC_Audio_Sample_49: std::cell::LazyCell<[u8; 16]> =

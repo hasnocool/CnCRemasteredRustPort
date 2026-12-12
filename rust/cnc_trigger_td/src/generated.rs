@@ -1,4 +1,12 @@
 use std::ffi::{c_char, c_void};
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub type HousesType = c_char;
 pub const HousesType_HOUSE_NONE: HousesType = -1;
 pub const HousesType_HOUSE_GOOD: HousesType = 0;
@@ -76,7 +84,7 @@ impl Default for SuperClass {
         unsafe {
             {
                 let mut __v: SuperClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -98,7 +106,7 @@ impl Default for HouseTypeClass {
         unsafe {
             {
                 let mut __v: HouseTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -114,7 +122,7 @@ impl Default for TeamTypeClass {
         unsafe {
             {
                 let mut __v: TeamTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -130,7 +138,7 @@ impl Default for TeamClass {
         unsafe {
             {
                 let mut __v: TeamClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -156,7 +164,7 @@ impl Default for HouseClass {
         unsafe {
             {
                 let mut __v: HouseClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -177,7 +185,7 @@ impl Default for ObjectClass {
         unsafe {
             {
                 let mut __v: ObjectClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -198,7 +206,7 @@ impl Default for TechnoClass {
         unsafe {
             {
                 let mut __v: TechnoClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -221,7 +229,7 @@ impl Default for UnitClass {
         unsafe {
             {
                 let mut __v: UnitClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -244,7 +252,7 @@ impl Default for InfantryClass {
         unsafe {
             {
                 let mut __v: InfantryClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -260,7 +268,7 @@ impl Default for BuildingClass {
         unsafe {
             {
                 let mut __v: BuildingClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -276,7 +284,7 @@ impl Default for TerrainClass {
         unsafe {
             {
                 let mut __v: TerrainClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -426,7 +434,7 @@ impl Default for HouseHeap {
         unsafe {
             {
                 let mut __v: HouseHeap = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -444,7 +452,7 @@ unsafe impl<T> Sync for CAPACITY_8_SyncCell<T> {}
 unsafe impl<T> Send for CAPACITY_8_SyncCell<T> {}
 
 unsafe fn __static_init_CAPACITY_8() -> CAPACITY_8_SyncCell<i32> {
-    CAPACITY_8_SyncCell(unsafe {  64 
+    CAPACITY_8_SyncCell(unsafe {  64
     })
 }
 
@@ -568,7 +576,7 @@ impl Default for TriggerHeap {
         unsafe {
             {
                 let mut __v: TriggerHeap = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -584,7 +592,7 @@ impl Default for CellClass {
         unsafe {
             {
                 let mut __v: CellClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -605,7 +613,7 @@ impl Default for MapColumnClass {
         unsafe {
             {
                 let mut __v: MapColumnClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -631,7 +639,7 @@ impl Default for MapClass {
         unsafe {
             {
                 let mut __v: MapClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -657,7 +665,7 @@ unsafe impl<T> Sync for CAPACITY_14_SyncCell<T> {}
 unsafe impl<T> Send for CAPACITY_14_SyncCell<T> {}
 
 unsafe fn __static_init_CAPACITY_14() -> CAPACITY_14_SyncCell<i32> {
-    CAPACITY_14_SyncCell(unsafe {  64 
+    CAPACITY_14_SyncCell(unsafe {  64
     })
 }
 
@@ -730,7 +738,7 @@ impl Default for TriggerList {
         unsafe {
             {
                 let mut __v: TriggerList = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -818,8 +826,8 @@ pub struct TriggerClass {
     pub Event: EventType,
     pub Action: TriggerClass_ActionType,
     pub House: HousesType,
-    pub Data: i64,
-    pub DataCopy: i64,
+    pub Data: i32,
+    pub DataCopy: i32,
     Name: [c_char; 5],
     SaveLoadPadding: [u8; 32],
 }
@@ -928,7 +936,7 @@ pub unsafe fn Spring_4(
         }
         if (((*this).Event as i32) == (EventType_EVENT_TIME as i32)) {
             (*this).Data.postfix_dec();
-            if (((*this).Data) > (0_i64)) {
+            if (((*this).Data) > (0)) {
                 return (false);
             }
             (*this).Data = (*this).DataCopy;
@@ -1172,7 +1180,7 @@ pub unsafe fn Spring_4(
             }
         };
         if (!(success)) && (((*this).Event as i32) == (EventType_EVENT_TIME as i32)) {
-            (*this).Data = 1_i64;
+            (*this).Data = 1;
         }
         if (success)
             && (((*this).IsPersistant as i32) == (TriggerClass_PersistantType_VOLATILE as i32))
@@ -1187,7 +1195,7 @@ pub unsafe fn Spring_5(this: *mut Self, mut event: EventType, mut cell: i16) -> 
         }
         if (((*this).Event as i32) == (EventType_EVENT_TIME as i32)) {
             (*this).Data.postfix_dec();
-            if (((*this).Data) > (0_i64)) {
+            if (((*this).Data) > (0)) {
                 return (false);
             }
             (*this).Data = (*this).DataCopy;
@@ -1454,7 +1462,7 @@ pub unsafe fn Spring_5(this: *mut Self, mut event: EventType, mut cell: i16) -> 
             }
         };
         if (!(success)) && (((*this).Event as i32) == (EventType_EVENT_TIME as i32)) {
-            (*this).Data = 1_i64;
+            (*this).Data = 1;
         }
         if (success)
             && (((*this).IsPersistant as i32) == (TriggerClass_PersistantType_VOLATILE as i32))
@@ -1467,7 +1475,7 @@ pub unsafe fn Spring_6(
         this: *mut Self,
         mut event: EventType,
         mut house: HousesType,
-        mut data: i64,
+        mut data: i32,
     ) -> bool {
         if ((event as i32) != ((*this).Event as i32)) || ((house as i32) != ((*this).House as i32))
         {
@@ -1490,7 +1498,7 @@ pub unsafe fn Spring_6(
         }
         if (((*this).Event as i32) == (EventType_EVENT_TIME as i32)) {
             (*this).Data.postfix_dec();
-            if (((*this).Data) > (0_i64)) {
+            if (((*this).Data) > (0)) {
                 return (false);
             }
             (*this).Data = (*this).DataCopy;
@@ -1709,7 +1717,7 @@ pub unsafe fn Spring_6(
             }
         };
         if (!(success)) && (((*this).Event as i32) == (EventType_EVENT_TIME as i32)) {
-            (*this).Data = 1_i64;
+            (*this).Data = 1;
         }
         if (success)
             && (((*this).IsPersistant as i32) == (TriggerClass_PersistantType_VOLATILE as i32))
@@ -1965,9 +1973,9 @@ pub unsafe fn Fill_In(
             )
         });
         (*this).DataCopy = {
-            (*this).Data = (unsafe {
+            (*this).Data = ((unsafe {
                 atol_31((unsafe { strtok_30(std::ptr::null_mut(), c",".as_ptr()) }).cast_const())
-            });
+            }) as i32);
             (*this).Data
         };
         (*this).House = (unsafe {
@@ -2197,7 +2205,7 @@ unsafe impl<T> Sync for EventText_24_SyncCell<T> {}
 unsafe impl<T> Send for EventText_24_SyncCell<T> {}
 
 unsafe fn __static_init_EventText_24() -> EventText_24_SyncCell<[*const c_char; 17]> {
-    EventText_24_SyncCell(unsafe { 
+    EventText_24_SyncCell(unsafe {
         [
             c"None".as_ptr(),
             c"Player Enters".as_ptr(),
@@ -2217,7 +2225,7 @@ unsafe fn __static_init_EventText_24() -> EventText_24_SyncCell<[*const c_char; 
             c"Civ. Evac.".as_ptr(),
             c"Built It".as_ptr(),
         ]
-    
+
     })
 }
 
@@ -2250,7 +2258,7 @@ unsafe impl<T> Sync for ActionText_25_SyncCell<T> {}
 unsafe impl<T> Send for ActionText_25_SyncCell<T> {}
 
 unsafe fn __static_init_ActionText_25() -> ActionText_25_SyncCell<[*const c_char; 18]> {
-    ActionText_25_SyncCell(unsafe { 
+    ActionText_25_SyncCell(unsafe {
         [
             c"None".as_ptr(),
             c"Win".as_ptr(),
@@ -2271,7 +2279,7 @@ unsafe fn __static_init_ActionText_25() -> ActionText_25_SyncCell<[*const c_char
             c"Cap=Win/Des=Lose".as_ptr(),
             c"Allow Win".as_ptr(),
         ]
-    
+
     })
 }
 
@@ -2368,7 +2376,7 @@ impl TriggerClass {
         (*this).Action = TriggerClass_ActionType_ACTION_NONE;
         (*this).House = HousesType_HOUSE_NONE;
         (*this).DataCopy = {
-            (*this).Data = 0_i64;
+            (*this).Data = 0_i32;  // cnc_long pin: long -> i32
             (*this).Data
         };
         (*this).Name[0] = ('\0' as c_char);

@@ -6,6 +6,26 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub type WaypointType = u8;
 pub const WaypointType_WAYPT_HOME: WaypointType = 98;
 pub const WaypointType_WAYPT_REINF: WaypointType = 99;
@@ -2118,8 +2138,8 @@ impl CopyAssignableUnsafe for CCPtr_HouseTypeClass_ {
 pub struct FrameTimerClass {}
 impl FrameTimerClass {
     pub unsafe fn construct_1(this: *mut Self, _a0: *const NoInitClass) {}
-    pub unsafe fn Get_Frame() -> u64 {
-        return ((0) as u64);
+    pub unsafe fn Get_Frame() -> u32 {
+        return ((0) as u32);
     }
 }
 impl DefaultConstructibleUnsafe for FrameTimerClass {
@@ -2148,34 +2168,34 @@ impl Default for FrameTimerClass {
     CopyConstructibleUnsafe,
     MovableUnsafe,
 )]
-#[cpp_from(u64, construct_1, value)]
+#[cpp_from(u32, construct_1, value)]
 #[cpp_from(NoInitClass, construct_2, ptr)]
-#[cpp_into(u64, to_u64)]
+#[cpp_into(u32, to_u32)]
 pub struct CDTimerClass_FrameTimerClass_ {
-    pub DelayTime: u64,
+    pub DelayTime: u32,
     pub WasStarted: bool,
 }
 impl CDTimerClass_FrameTimerClass_ {
-    pub unsafe fn construct_1(this: *mut Self, mut set: u64) {
+    pub unsafe fn construct_1(this: *mut Self, mut set: u32) {
         (&raw mut (*this).DelayTime).write(set);
         (&raw mut (*this).WasStarted).write(false);
     }
     pub unsafe fn construct_2(this: *mut Self, _a0: *const NoInitClass) {
-        (&raw mut (*this).DelayTime).write(0_u64);
+        (&raw mut (*this).DelayTime).write(0_u32);
         (&raw mut (*this).WasStarted).write(false);
     }
-    pub unsafe fn to_u64(this: *const Self) -> u64 {
+    pub unsafe fn to_u32(this: *const Self) -> u32 {
         return ((*this).DelayTime);
     }
     pub unsafe fn operator_assign_4(
         this: *mut Self,
-        mut set: u64,
+        mut set: u32,
     ) -> *mut CDTimerClass_FrameTimerClass_ {
         (*this).DelayTime = set;
         return &mut (*this);
     }
     pub unsafe fn operator_eq_8(this: *const Self, mut value: i32) -> bool {
-        return (((*this).DelayTime) == (value as u64));
+        return (((*this).DelayTime) == (value as u32));
     }
 }
 impl CopyAssignableUnsafe for CDTimerClass_FrameTimerClass_ {
@@ -2191,7 +2211,7 @@ impl CopyAssignableUnsafe for CDTimerClass_FrameTimerClass_ {
 impl DefaultConstructibleUnsafe for CDTimerClass_FrameTimerClass_ {
     unsafe fn default_constructor(this: *mut Self) {
         unsafe {
-            CDTimerClass_FrameTimerClass_::construct_1(this, 0_u64);
+            CDTimerClass_FrameTimerClass_::construct_1(this, 0_u32);
         }
     }
 }
@@ -2201,7 +2221,7 @@ impl Default for CDTimerClass_FrameTimerClass_ {
             {
                 let mut __v: CDTimerClass_FrameTimerClass_ =
                     <CDTimerClass_FrameTimerClass_>::zero_init();
-                CDTimerClass_FrameTimerClass_::construct_1(&raw mut __v, 0_u64);
+                CDTimerClass_FrameTimerClass_::construct_1(&raw mut __v, 0_u32);
                 __v
             }
         }
@@ -2261,46 +2281,46 @@ impl Default for ChronalVortexClass {
     MovableUnsafe,
 )]
 #[memberwise(copy_assign)]
-#[cpp_from(i64, construct, value)]
-#[cpp_into(i64, to_i64)]
+#[cpp_from(i32, construct, value)]
+#[cpp_into(i32, to_i32)]
 pub struct TCountDownTimerClass {
-    pub Started: i64,
-    pub DelayTime: i64,
+    pub Started: i32,
+    pub DelayTime: i32,
 }
 impl TCountDownTimerClass {
-    pub unsafe fn construct(this: *mut Self, mut set: i64) {
-        (&raw mut (*this).Started).write(0_i64);
-        (&raw mut (*this).DelayTime).write(0_i64);
+    pub unsafe fn construct(this: *mut Self, mut set: i32) {
+        (&raw mut (*this).Started).write(0_i32);
+        (&raw mut (*this).DelayTime).write(0_i32);
         (unsafe { TCountDownTimerClass::Set(this, set) });
     }
-    pub unsafe fn to_i64(this: *const Self) -> i64 {
+    pub unsafe fn to_i32(this: *const Self) -> i32 {
         return (unsafe { TCountDownTimerClass::Time(this) });
     }
-    pub unsafe fn Set(this: *mut Self, mut set: i64) {
+    pub unsafe fn Set(this: *mut Self, mut set: i32) {
         (*this).Started = (*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_42));
         (*this).DelayTime = set;
     }
     pub unsafe fn Clear(this: *mut Self) {
-        (*this).Started = (-1_i32 as i64);
-        (*this).DelayTime = 0_i64;
+        (*this).Started = -1_i32;
+        (*this).DelayTime = 0;
     }
-    pub unsafe fn Get_Start(this: *const Self) -> i64 {
+    pub unsafe fn Get_Start(this: *const Self) -> i32 {
         return ((*this).Started);
     }
-    pub unsafe fn Get_Delay(this: *const Self) -> i64 {
+    pub unsafe fn Get_Delay(this: *const Self) -> i32 {
         return ((*this).DelayTime);
     }
     pub unsafe fn Active(this: *const Self) -> bool {
-        return (((*this).Started) != (-1_i32 as i64));
+        return (((*this).Started) != (-1_i32));
     }
     pub unsafe fn Expired(this: *const Self) -> i32 {
-        return (((unsafe { TCountDownTimerClass::Time(this) }) == (0_i64)) as i32);
+        return (((unsafe { TCountDownTimerClass::Time(this) }) == (0)) as i32);
     }
-    pub unsafe fn Time(this: *const Self) -> i64 {
-        let mut remain: i64 = (((*this).DelayTime)
+    pub unsafe fn Time(this: *const Self) -> i32 {
+        let mut remain: i32 = (((*this).DelayTime)
             - ((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_42)) - ((*this).Started)));
-        if ((remain) < (0_i64)) {
-            remain = 0_i64;
+        if ((remain) < (0)) {
+            remain = 0;
         }
         return (remain);
     }
@@ -2311,7 +2331,7 @@ impl DestructibleUnsafe for TCountDownTimerClass {
 impl DefaultConstructibleUnsafe for TCountDownTimerClass {
     unsafe fn default_constructor(this: *mut Self) {
         unsafe {
-            TCountDownTimerClass::construct(this, 0_i64);
+            TCountDownTimerClass::construct(this, 0);
         }
     }
 }
@@ -2416,8 +2436,8 @@ impl Default for SuperClass {
     Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe, Default,
 )]
 pub struct CreditClass {
-    pub Credits: i64,
-    pub Current: i64,
+    pub Credits: i32,
+    pub Current: i32,
     pub IsToRedraw: u32,
     pub IsUp: u32,
     pub IsAudible: u32,
@@ -2426,16 +2446,16 @@ pub struct CreditClass {
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
 pub struct RegionClass {
-    pub Threat: i64,
+    pub Threat: i32,
 }
 impl RegionClass {
     pub unsafe fn Clear(this: *mut Self) {
-        (*this).Threat = 0_i64;
+        (*this).Threat = 0;
     }
 }
 impl DefaultConstructibleUnsafe for RegionClass {
     unsafe fn default_constructor(this: *mut Self) {
-        (&raw mut (*this).Threat).write(0_i64);
+        (&raw mut (*this).Threat).write(0);
     }
 }
 impl Default for RegionClass {
@@ -2877,7 +2897,7 @@ impl DefaultConstructibleUnsafe for MissionClass {
         (&raw mut (*this).SuspendedMission).write(MissionType_MISSION_NONE);
         (&raw mut (*this).MissionQueue).write(MissionType_MISSION_NONE);
         (&raw mut (*this).Status).write((0 as libc::c_char));
-        TCountDownTimerClass::construct(&raw mut (*this).Timer, 0_i64);
+        TCountDownTimerClass::construct(&raw mut (*this).Timer, 0);
     }
 }
 #[repr(C)]
@@ -3054,9 +3074,9 @@ impl DefaultConstructibleUnsafe for FootClass {
         (&raw mut (*this).Group).write(0_u8);
         (&raw mut (*this).Member).write(std::ptr::null_mut());
         (&raw mut (*this).Path).write([(0 as libc::c_char); 9]);
-        TCountDownTimerClass::construct(&raw mut (*this).PathDelay, 0_i64);
+        TCountDownTimerClass::construct(&raw mut (*this).PathDelay, 0);
         (&raw mut (*this).TryTryAgain).write(0);
-        TCountDownTimerClass::construct(&raw mut (*this).BaseAttackTimer, 0_i64);
+        TCountDownTimerClass::construct(&raw mut (*this).BaseAttackTimer, 0);
         (&raw mut (*this).HeadToCoord).write(0_u32);
         (&raw mut (*this).SaveLoadPadding).write([0_u8; 16]);
     }
@@ -3149,7 +3169,7 @@ impl UnitClass {
 impl DefaultConstructibleUnsafe for UnitClass {
     unsafe fn default_constructor(this: *mut Self) {
         (&raw mut (*this).Flagged).write(HousesType_HOUSE_NONE);
-        TCountDownTimerClass::construct(&raw mut (*this).HarvestTimer, 0_i64);
+        TCountDownTimerClass::construct(&raw mut (*this).HarvestTimer, 0);
         (&raw mut (*this).TiberiumUnloadRefinery).write(std::ptr::null_mut());
         (&raw mut (*this).SaveLoadPadding).write([0_u8; 28]);
         (*this).RTTI = RTTIType_RTTI_UNIT;
@@ -3166,7 +3186,7 @@ pub struct InfantryClass {
     pub IsStoked: u32,
     pub IsProne: u32,
     pub IsBoxing: u32,
-    pub StopDriverFrame: i64,
+    pub StopDriverFrame: i32,
     pub Fear: u8,
     pub SaveLoadPadding: [u8; 32],
 }
@@ -3180,12 +3200,12 @@ impl DefaultConstructibleUnsafe for InfantryClass {
     unsafe fn default_constructor(this: *mut Self) {
         (&raw mut (*this).Class).write(std::ptr::null());
         (&raw mut (*this).Doing).write(((0) as DoType));
-        TCountDownTimerClass::construct(&raw mut (*this).Comment, 0_i64);
+        TCountDownTimerClass::construct(&raw mut (*this).Comment, 0);
         (&raw mut (*this).IsTechnician).write(0_u32);
         (&raw mut (*this).IsStoked).write(0_u32);
         (&raw mut (*this).IsProne).write(0_u32);
         (&raw mut (*this).IsBoxing).write(0_u32);
-        (&raw mut (*this).StopDriverFrame).write(0_i64);
+        (&raw mut (*this).StopDriverFrame).write(0);
         (&raw mut (*this).Fear).write(0_u8);
         (&raw mut (*this).SaveLoadPadding).write([0_u8; 32]);
         (*this).RTTI = RTTIType_RTTI_INFANTRY;
@@ -3205,7 +3225,7 @@ pub struct AircraftClass {
     #[destroy]
     pub SightTimer: TCountDownTimerClass,
     pub AttacksRemaining: libc::c_char,
-    pub ReinforcementStart: i64,
+    pub ReinforcementStart: i32,
     pub SpeedAccum: u32,
     pub SpeedAdd: MPHType,
     pub SaveLoadPadding: [u8; 28],
@@ -3226,9 +3246,9 @@ impl DefaultConstructibleUnsafe for AircraftClass {
         (&raw mut (*this).IsHovering).write(0_u32);
         (&raw mut (*this).Jitter).write(0_u8);
         (&raw mut (*this).Altitude).write(0);
-        TCountDownTimerClass::construct(&raw mut (*this).SightTimer, 0_i64);
+        TCountDownTimerClass::construct(&raw mut (*this).SightTimer, 0);
         (&raw mut (*this).AttacksRemaining).write((0 as libc::c_char));
-        (&raw mut (*this).ReinforcementStart).write(0_i64);
+        (&raw mut (*this).ReinforcementStart).write(0);
         (&raw mut (*this).SpeedAccum).write(0_u32);
         (&raw mut (*this).SpeedAdd).write(((0) as MPHType));
         (&raw mut (*this).SaveLoadPadding).write([0_u8; 28]);
@@ -3316,13 +3336,13 @@ impl DefaultConstructibleUnsafe for BuildingClass {
         (&raw mut (*this).IsCaptured).write(0_u32);
         (&raw mut (*this).HasFired).write(0_u32);
         (&raw mut (*this).IsJammed).write(0_u32);
-        TCountDownTimerClass::construct(&raw mut (*this).CountDown, 0_i64);
+        TCountDownTimerClass::construct(&raw mut (*this).CountDown, 0);
         (&raw mut (*this).BState).write(((0) as BStateType));
         (&raw mut (*this).QueueBState).write(((0) as BStateType));
         (&raw mut (*this).WhoLastHurtMe).write(HousesType_HOUSE_NONE);
         (&raw mut (*this).WhomToRepay).write(0_u16);
         (&raw mut (*this).LastStrength).write(0);
-        TCountDownTimerClass::construct(&raw mut (*this).PlacementDelay, 0_i64);
+        TCountDownTimerClass::construct(&raw mut (*this).PlacementDelay, 0);
         (&raw mut (*this).SaveLoadPadding).write([0_u8; 32]);
         (*this).RTTI = RTTIType_RTTI_BUILDING;
     }
@@ -3532,9 +3552,9 @@ impl DefaultConstructibleUnsafe for TeamClass {
         (&raw mut (*this).Target).write(0_u16);
         (&raw mut (*this).Total).write(0);
         (&raw mut (*this).Risk).write(0);
-        TCountDownTimerClass::construct(&raw mut (*this).SuspendTimer, 0_i64);
+        TCountDownTimerClass::construct(&raw mut (*this).SuspendTimer, 0);
         (&raw mut (*this).CurrentMission).write(0);
-        TCountDownTimerClass::construct(&raw mut (*this).TimeOut, 0_i64);
+        TCountDownTimerClass::construct(&raw mut (*this).TimeOut, 0);
         (&raw mut (*this).Member).write(std::ptr::null_mut());
         (&raw mut (*this).SaveLoadPadding).write([0_u8; 32]);
         (*this).RTTI = RTTIType_RTTI_TEAM;
@@ -3679,7 +3699,7 @@ pub struct TechnoTypeClass {
     pub Cost: i32,
     pub Scenario: u8,
     pub Level: u8,
-    pub Pre: i64,
+    pub Pre: i32,
     pub Risk: i32,
     pub Reward: i32,
     pub MaxSpeed: MPHType,
@@ -3723,7 +3743,7 @@ pub struct BuildingTypeClass {
     pub ExitPoint: u32,
     pub ExitList: *const i16,
     pub Type: StructType,
-    pub CanEnter: u64,
+    pub CanEnter: u32,
     pub StartFace: DirType,
     pub Capacity: u32,
     pub Power: i32,
@@ -3979,7 +3999,7 @@ pub struct TeamTypeClass {
 )]
 #[cpp_from(i32, construct_1, value)]
 pub struct UnitTrackerClass {
-    pub UnitTotals: *mut i64,
+    pub UnitTotals: *mut i32,
     pub UnitCount: i32,
     pub InNetworkFormat: i32,
 }
@@ -4685,7 +4705,7 @@ pub struct MapClass {
     pub MapCellY: i32,
     pub MapCellWidth: i32,
     pub MapCellHeight: i32,
-    pub TotalValue: i64,
+    pub TotalValue: i32,
     pub XSize: i32,
     pub YSize: i32,
     pub Size: i32,
@@ -4726,7 +4746,7 @@ impl DefaultConstructibleUnsafe for MapClass {
         (&raw mut (*this).MapCellY).write(0);
         (&raw mut (*this).MapCellWidth).write(0);
         (&raw mut (*this).MapCellHeight).write(0);
-        (&raw mut (*this).TotalValue).write(0_i64);
+        (&raw mut (*this).TotalValue).write(0);
         (&raw mut (*this).XSize).write(0);
         (&raw mut (*this).YSize).write(0);
         (&raw mut (*this).Size).write(0);
@@ -5099,7 +5119,7 @@ impl Default for SessionClass {
 )]
 #[memberwise(copy_assign)]
 pub struct ScenarioClass {
-    pub Scenario: i64,
+    pub Scenario: i32,
     pub CDifficulty: DiffType,
     pub IsNoSpyPlane: u32,
     pub GlobalFlags: [bool; 30],
@@ -5108,11 +5128,11 @@ pub struct ScenarioClass {
 }
 impl DefaultConstructibleUnsafe for ScenarioClass {
     unsafe fn default_constructor(this: *mut Self) {
-        (&raw mut (*this).Scenario).write(0_i64);
+        (&raw mut (*this).Scenario).write(0);
         (&raw mut (*this).CDifficulty).write(DiffType_DIFF_NORMAL);
         (&raw mut (*this).IsNoSpyPlane).write(0_u32);
         (&raw mut (*this).GlobalFlags).write([false; 30]);
-        CDTimerClass_FrameTimerClass_::construct_1(&raw mut (*this).AutoSonarTimer, 0_u64);
+        CDTimerClass_FrameTimerClass_::construct_1(&raw mut (*this).AutoSonarTimer, 0_u32);
         (&raw mut (*this).Waypoint).write([0_i16; 101]);
     }
 }
@@ -5408,7 +5428,7 @@ pub struct HouseStaticClass {
     pub MaxInfantry: u32,
     pub MaxVessel: u32,
     pub MaxAircraft: u32,
-    pub InitialCredits: i64,
+    pub InitialCredits: i32,
     pub Edge: SourceType,
 }
 impl HouseStaticClass {
@@ -5421,7 +5441,7 @@ impl HouseStaticClass {
         (&raw mut (*this).MaxInfantry).write(0_u32);
         (&raw mut (*this).MaxVessel).write(0_u32);
         (&raw mut (*this).MaxAircraft).write(0_u32);
-        (&raw mut (*this).InitialCredits).write(0_i64);
+        (&raw mut (*this).InitialCredits).write(0_i32);
         (&raw mut (*this).Edge).write((0 as libc::c_char));
     }
 }
@@ -5447,7 +5467,7 @@ impl DefaultConstructibleUnsafe for HouseStaticClass {
         (&raw mut (*this).MaxAircraft).write(
             ((((*std::cell::LazyCell::force_mut(&mut *&raw mut Rule_63)).UnitMax) / (6)) as u32),
         );
-        (&raw mut (*this).InitialCredits).write(0_i64);
+        (&raw mut (*this).InitialCredits).write(0);
         (&raw mut (*this).Edge).write(SourceType_SOURCE_NORTH);
     }
 }
@@ -5589,21 +5609,21 @@ pub struct HouseClass {
     pub RepairTimer: CDTimerClass_FrameTimerClass_,
     pub AlertTime: CDTimerClass_FrameTimerClass_,
     pub BorrowedTime: CDTimerClass_FrameTimerClass_,
-    pub BScan: u64,
-    pub ActiveBScan: u64,
-    pub OldBScan: u64,
-    pub UScan: u64,
-    pub ActiveUScan: u64,
-    pub OldUScan: u64,
-    pub IScan: u64,
-    pub ActiveIScan: u64,
-    pub OldIScan: u64,
-    pub AScan: u64,
-    pub ActiveAScan: u64,
-    pub OldAScan: u64,
-    pub VScan: u64,
-    pub ActiveVScan: u64,
-    pub OldVScan: u64,
+    pub BScan: u32,
+    pub ActiveBScan: u32,
+    pub OldBScan: u32,
+    pub UScan: u32,
+    pub ActiveUScan: u32,
+    pub OldUScan: u32,
+    pub IScan: u32,
+    pub ActiveIScan: u32,
+    pub OldIScan: u32,
+    pub AScan: u32,
+    pub ActiveAScan: u32,
+    pub OldAScan: u32,
+    pub VScan: u32,
+    pub ActiveVScan: u32,
+    pub OldVScan: u32,
     pub CreditsSpent: u32,
     pub HarvestedCredits: u32,
     pub StolenBuildingsCredits: i32,
@@ -5612,9 +5632,9 @@ pub struct HouseClass {
     pub CurInfantry: u32,
     pub CurVessels: u32,
     pub CurAircraft: u32,
-    pub Tiberium: i64,
-    pub Credits: i64,
-    pub Capacity: i64,
+    pub Tiberium: i32,
+    pub Credits: i32,
+    pub Capacity: i32,
     pub AircraftTotals: *mut UnitTrackerClass,
     pub InfantryTotals: *mut UnitTrackerClass,
     pub UnitTotals: *mut UnitTrackerClass,
@@ -5771,24 +5791,24 @@ impl HouseClass {
         (&raw mut (*this).JustBuiltAircraft).write(AircraftType_AIRCRAFT_NONE);
         (&raw mut (*this).JustBuiltVessel).write(VesselType_VESSEL_NONE);
         (&raw mut (*this).Blockage).write(0);
-        CDTimerClass_FrameTimerClass_::construct_1(&raw mut (*this).RepairTimer, 0_u64);
-        CDTimerClass_FrameTimerClass_::construct_1(&raw mut (*this).AlertTime, 0_u64);
-        CDTimerClass_FrameTimerClass_::construct_1(&raw mut (*this).BorrowedTime, 0_u64);
-        (&raw mut (*this).BScan).write(0_u64);
-        (&raw mut (*this).ActiveBScan).write(0_u64);
-        (&raw mut (*this).OldBScan).write(0_u64);
-        (&raw mut (*this).UScan).write(0_u64);
-        (&raw mut (*this).ActiveUScan).write(0_u64);
-        (&raw mut (*this).OldUScan).write(0_u64);
-        (&raw mut (*this).IScan).write(0_u64);
-        (&raw mut (*this).ActiveIScan).write(0_u64);
-        (&raw mut (*this).OldIScan).write(0_u64);
-        (&raw mut (*this).AScan).write(0_u64);
-        (&raw mut (*this).ActiveAScan).write(0_u64);
-        (&raw mut (*this).OldAScan).write(0_u64);
-        (&raw mut (*this).VScan).write(0_u64);
-        (&raw mut (*this).ActiveVScan).write(0_u64);
-        (&raw mut (*this).OldVScan).write(0_u64);
+        CDTimerClass_FrameTimerClass_::construct_1(&raw mut (*this).RepairTimer, 0_u32);
+        CDTimerClass_FrameTimerClass_::construct_1(&raw mut (*this).AlertTime, 0_u32);
+        CDTimerClass_FrameTimerClass_::construct_1(&raw mut (*this).BorrowedTime, 0_u32);
+        (&raw mut (*this).BScan).write(0_u32);
+        (&raw mut (*this).ActiveBScan).write(0_u32);
+        (&raw mut (*this).OldBScan).write(0_u32);
+        (&raw mut (*this).UScan).write(0_u32);
+        (&raw mut (*this).ActiveUScan).write(0_u32);
+        (&raw mut (*this).OldUScan).write(0_u32);
+        (&raw mut (*this).IScan).write(0_u32);
+        (&raw mut (*this).ActiveIScan).write(0_u32);
+        (&raw mut (*this).OldIScan).write(0_u32);
+        (&raw mut (*this).AScan).write(0_u32);
+        (&raw mut (*this).ActiveAScan).write(0_u32);
+        (&raw mut (*this).OldAScan).write(0_u32);
+        (&raw mut (*this).VScan).write(0_u32);
+        (&raw mut (*this).ActiveVScan).write(0_u32);
+        (&raw mut (*this).OldVScan).write(0_u32);
         (&raw mut (*this).CreditsSpent).write(0_u32);
         (&raw mut (*this).HarvestedCredits).write(0_u32);
         (&raw mut (*this).StolenBuildingsCredits).write(0);
@@ -5797,9 +5817,9 @@ impl HouseClass {
         (&raw mut (*this).CurInfantry).write(0_u32);
         (&raw mut (*this).CurVessels).write(0_u32);
         (&raw mut (*this).CurAircraft).write(0_u32);
-        (&raw mut (*this).Tiberium).write(0_i64);
-        (&raw mut (*this).Credits).write(0_i64);
-        (&raw mut (*this).Capacity).write(0_i64);
+        (&raw mut (*this).Tiberium).write(0);
+        (&raw mut (*this).Credits).write(0);
+        (&raw mut (*this).Capacity).write(0);
         (&raw mut (*this).AircraftTotals).write(std::ptr::null_mut());
         (&raw mut (*this).InfantryTotals).write(std::ptr::null_mut());
         (&raw mut (*this).UnitTotals).write(std::ptr::null_mut());
@@ -5844,15 +5864,15 @@ impl HouseClass {
         (&raw mut (*this).RadarSpied).write(0);
         (&raw mut (*this).PointTotal).write(0);
         (&raw mut (*this).PreferredTarget).write(QuarryType_QUARRY_ANYTHING);
-        CDTimerClass_FrameTimerClass_::construct_1(&raw mut (*this).ScreenShakeTime, 0_u64);
+        CDTimerClass_FrameTimerClass_::construct_1(&raw mut (*this).ScreenShakeTime, 0_u32);
         (&raw mut (*this).BQuantity).write([0_i32; 84]);
         (&raw mut (*this).UQuantity).write([0_i32; 14]);
         (&raw mut (*this).IQuantity).write([0_i32; 24]);
         (&raw mut (*this).AQuantity).write([0_i32; 7]);
         (&raw mut (*this).VQuantity).write([0_i32; 5]);
-        CDTimerClass_FrameTimerClass_::construct_1(&raw mut (*this).Attack, 0_u64);
+        CDTimerClass_FrameTimerClass_::construct_1(&raw mut (*this).Attack, 0_u32);
         (&raw mut (*this).Enemy).write(HousesType_HOUSE_NONE);
-        CDTimerClass_FrameTimerClass_::construct_1(&raw mut (*this).AITimer, 0_u64);
+        CDTimerClass_FrameTimerClass_::construct_1(&raw mut (*this).AITimer, 0_u32);
         (&raw mut (*this).UnitToTeleport).write(0_u16);
         (&raw mut (*this).BuildStructure).write(StructType_STRUCT_NONE);
         (&raw mut (*this).BuildUnit).write(UnitType_UNIT_NONE);
@@ -5872,18 +5892,18 @@ impl HouseClass {
             &raw mut (*this).DamageTime,
             ((((15) * (60))
                 * ((*std::cell::LazyCell::force_mut(&mut *&raw mut Rule_63)).DamageDelay))
-                as u64),
+                as u32),
         );
         CDTimerClass_FrameTimerClass_::construct_1(
             &raw mut (*this).TeamTime,
             ((((15) * (60)) * ((*std::cell::LazyCell::force_mut(&mut *&raw mut Rule_63)).TeamDelay))
-                as u64),
+                as u32),
         );
-        CDTimerClass_FrameTimerClass_::construct_1(&raw mut (*this).TriggerTime, 0_u64);
-        CDTimerClass_FrameTimerClass_::construct_1(&raw mut (*this).SpeakAttackDelay, 1_u64);
-        CDTimerClass_FrameTimerClass_::construct_1(&raw mut (*this).SpeakPowerDelay, 1_u64);
-        CDTimerClass_FrameTimerClass_::construct_1(&raw mut (*this).SpeakMoneyDelay, 1_u64);
-        CDTimerClass_FrameTimerClass_::construct_1(&raw mut (*this).SpeakMaxedDelay, 1_u64);
+        CDTimerClass_FrameTimerClass_::construct_1(&raw mut (*this).TriggerTime, 0_u32);
+        CDTimerClass_FrameTimerClass_::construct_1(&raw mut (*this).SpeakAttackDelay, 1_u32);
+        CDTimerClass_FrameTimerClass_::construct_1(&raw mut (*this).SpeakPowerDelay, 1_u32);
+        CDTimerClass_FrameTimerClass_::construct_1(&raw mut (*this).SpeakMoneyDelay, 1_u32);
+        CDTimerClass_FrameTimerClass_::construct_1(&raw mut (*this).SpeakMaxedDelay, 1_u32);
         (&raw mut (*this).RemapColor).write(
             (*(unsafe { CCPtr_HouseTypeClass_::operator_arrow_6(&raw mut (*this).Class) }))
                 .RemapColor,
@@ -6128,7 +6148,7 @@ impl HouseClass {
                             .AttackDelay,
                         (unsafe { Random_Pick_134((((15) * (60)) / (2)), (((15) * (60)) * (2))) }),
                     )
-                }) as u64),
+                }) as u32),
             )
         });
         (unsafe { HouseClass::Init_Unit_Trackers(this) });
@@ -6189,24 +6209,24 @@ impl HouseClass {
         (&raw mut (*this).JustBuiltAircraft).write((0 as libc::c_char));
         (&raw mut (*this).JustBuiltVessel).write((0 as libc::c_char));
         (&raw mut (*this).Blockage).write(0_i32);
-        CDTimerClass_FrameTimerClass_::construct_1(&raw mut (*this).RepairTimer, 0_u64);
+        CDTimerClass_FrameTimerClass_::construct_1(&raw mut (*this).RepairTimer, 0_u32);
         CDTimerClass_FrameTimerClass_::construct_2(&raw mut (*this).AlertTime, x);
         CDTimerClass_FrameTimerClass_::construct_2(&raw mut (*this).BorrowedTime, x);
-        (&raw mut (*this).BScan).write(0_u64);
-        (&raw mut (*this).ActiveBScan).write(0_u64);
-        (&raw mut (*this).OldBScan).write(0_u64);
-        (&raw mut (*this).UScan).write(0_u64);
-        (&raw mut (*this).ActiveUScan).write(0_u64);
-        (&raw mut (*this).OldUScan).write(0_u64);
-        (&raw mut (*this).IScan).write(0_u64);
-        (&raw mut (*this).ActiveIScan).write(0_u64);
-        (&raw mut (*this).OldIScan).write(0_u64);
-        (&raw mut (*this).AScan).write(0_u64);
-        (&raw mut (*this).ActiveAScan).write(0_u64);
-        (&raw mut (*this).OldAScan).write(0_u64);
-        (&raw mut (*this).VScan).write(0_u64);
-        (&raw mut (*this).ActiveVScan).write(0_u64);
-        (&raw mut (*this).OldVScan).write(0_u64);
+        (&raw mut (*this).BScan).write(0_u32);
+        (&raw mut (*this).ActiveBScan).write(0_u32);
+        (&raw mut (*this).OldBScan).write(0_u32);
+        (&raw mut (*this).UScan).write(0_u32);
+        (&raw mut (*this).ActiveUScan).write(0_u32);
+        (&raw mut (*this).OldUScan).write(0_u32);
+        (&raw mut (*this).IScan).write(0_u32);
+        (&raw mut (*this).ActiveIScan).write(0_u32);
+        (&raw mut (*this).OldIScan).write(0_u32);
+        (&raw mut (*this).AScan).write(0_u32);
+        (&raw mut (*this).ActiveAScan).write(0_u32);
+        (&raw mut (*this).OldAScan).write(0_u32);
+        (&raw mut (*this).VScan).write(0_u32);
+        (&raw mut (*this).ActiveVScan).write(0_u32);
+        (&raw mut (*this).OldVScan).write(0_u32);
         (&raw mut (*this).CreditsSpent).write(0_u32);
         (&raw mut (*this).HarvestedCredits).write(0_u32);
         (&raw mut (*this).StolenBuildingsCredits).write(0_i32);
@@ -6215,9 +6235,9 @@ impl HouseClass {
         (&raw mut (*this).CurInfantry).write(0_u32);
         (&raw mut (*this).CurVessels).write(0_u32);
         (&raw mut (*this).CurAircraft).write(0_u32);
-        (&raw mut (*this).Tiberium).write(0_i64);
-        (&raw mut (*this).Credits).write(0_i64);
-        (&raw mut (*this).Capacity).write(0_i64);
+        (&raw mut (*this).Tiberium).write(0_i32);
+        (&raw mut (*this).Credits).write(0_i32);
+        (&raw mut (*this).Capacity).write(0_i32);
         (&raw mut (*this).AircraftTotals).write(std::ptr::null_mut());
         (&raw mut (*this).InfantryTotals).write(std::ptr::null_mut());
         (&raw mut (*this).UnitTotals).write(std::ptr::null_mut());
@@ -6262,7 +6282,7 @@ impl HouseClass {
         (&raw mut (*this).RadarSpied).write(0_i32);
         (&raw mut (*this).PointTotal).write(0_i32);
         (&raw mut (*this).PreferredTarget).write(0_u8);
-        CDTimerClass_FrameTimerClass_::construct_1(&raw mut (*this).ScreenShakeTime, 0_u64);
+        CDTimerClass_FrameTimerClass_::construct_1(&raw mut (*this).ScreenShakeTime, 0_u32);
         (&raw mut (*this).BQuantity).write([0_i32; 84]);
         (&raw mut (*this).UQuantity).write([0_i32; 14]);
         (&raw mut (*this).IQuantity).write([0_i32; 24]);
@@ -6323,9 +6343,8 @@ impl HouseClass {
         (*this).IsStarted = (true as u32);
     }
     pub unsafe fn Can_Make_Money(this: *const Self) -> bool {
-        return (((unsafe { HouseClass::Available_Money(this) }) > (300_i64))
-            || ((((*this).BScan) & (((1_i64) << (StructType_STRUCT_REFINERY as i32)) as u64))
-                != 0));
+        return (((unsafe { HouseClass::Available_Money(this) }) > (300))
+            || ((((*this).BScan as i64) & ((1_i64) << (StructType_STRUCT_REFINERY as i32))) != 0));
     }
     pub unsafe fn QuantityB(this: *mut Self, mut index: i32) -> i32 {
         return ((*this).BQuantity[(index) as usize]);
@@ -6393,7 +6412,7 @@ impl HouseClass {
 }
 impl HouseClass {
     pub unsafe fn Tiberium_Fraction(this: *const Self, __return: *mut fixed) {
-        if (((*this).Tiberium) == (0_i64)) {
+        if (((*this).Tiberium) == (0)) {
             __return.write({
                 let mut __v: fixed = <fixed>::zero_init();
                 fixed::construct_1(&raw mut __v, (0));
@@ -6404,11 +6423,7 @@ impl HouseClass {
         __return.write(
             ({
                 let mut __v: fixed = <fixed>::zero_init();
-                fixed::construct_5(
-                    &raw mut __v,
-                    ((*this).Tiberium as i32),
-                    ((*this).Capacity as i32),
-                );
+                fixed::construct_5(&raw mut __v, (*this).Tiberium, (*this).Capacity);
                 __v
             }),
         );
@@ -6817,8 +6832,8 @@ impl HouseClass {
                 &raw mut (*mono),
                 c"%5d".as_ptr(),
                 Box::new([((unsafe {
-                    CDTimerClass_FrameTimerClass_::to_u64(&raw const (*this).RepairTimer)
-                }) as i64)
+                    CDTimerClass_FrameTimerClass_::to_u32(&raw const (*this).RepairTimer)
+                }) as i32)
                     .into()]),
             )
         });
@@ -6897,8 +6912,8 @@ impl HouseClass {
                 &raw mut (*mono),
                 c"%5d".as_ptr(),
                 Box::new([((unsafe {
-                    CDTimerClass_FrameTimerClass_::to_u64(&raw const (*this).TeamTime)
-                }) as i64)
+                    CDTimerClass_FrameTimerClass_::to_u32(&raw const (*this).TeamTime)
+                }) as i32)
                     .into()]),
             )
         });
@@ -6908,8 +6923,8 @@ impl HouseClass {
                 &raw mut (*mono),
                 c"%5d".as_ptr(),
                 Box::new([((unsafe {
-                    CDTimerClass_FrameTimerClass_::to_u64(&raw const (*this).AlertTime)
-                }) as i64)
+                    CDTimerClass_FrameTimerClass_::to_u32(&raw const (*this).AlertTime)
+                }) as i32)
                     .into()]),
             )
         });
@@ -6984,8 +6999,8 @@ impl HouseClass {
                 &raw mut (*mono),
                 c"%5d".as_ptr(),
                 Box::new([((unsafe {
-                    CDTimerClass_FrameTimerClass_::to_u64(&raw const (*this).TriggerTime)
-                }) as i64)
+                    CDTimerClass_FrameTimerClass_::to_u32(&raw const (*this).TriggerTime)
+                }) as i32)
                     .into()]),
             )
         });
@@ -6995,8 +7010,8 @@ impl HouseClass {
                 &raw mut (*mono),
                 c"%5d".as_ptr(),
                 Box::new([((unsafe {
-                    CDTimerClass_FrameTimerClass_::to_u64(&raw const (*this).BorrowedTime)
-                }) as i64)
+                    CDTimerClass_FrameTimerClass_::to_u32(&raw const (*this).BorrowedTime)
+                }) as i32)
                     .into()]),
             )
         });
@@ -7067,8 +7082,8 @@ impl HouseClass {
                 &raw mut (*mono),
                 c"%5d".as_ptr(),
                 Box::new([((unsafe {
-                    CDTimerClass_FrameTimerClass_::to_u64(&raw const (*this).Attack)
-                }) as i64)
+                    CDTimerClass_FrameTimerClass_::to_u32(&raw const (*this).Attack)
+                }) as i32)
                     .into()]),
             )
         });
@@ -7139,8 +7154,8 @@ impl HouseClass {
                 &raw mut (*mono),
                 c"%5d".as_ptr(),
                 Box::new([((unsafe {
-                    CDTimerClass_FrameTimerClass_::to_u64(&raw const (*this).AITimer)
-                }) as i64)
+                    CDTimerClass_FrameTimerClass_::to_u32(&raw const (*this).AITimer)
+                }) as i32)
                     .into()]),
             )
         });
@@ -7195,8 +7210,8 @@ impl HouseClass {
                 &raw mut (*mono),
                 c"%5d".as_ptr(),
                 Box::new([((unsafe {
-                    CDTimerClass_FrameTimerClass_::to_u64(&raw const (*this).DamageTime)
-                }) as i64)
+                    CDTimerClass_FrameTimerClass_::to_u32(&raw const (*this).DamageTime)
+                }) as i32)
                     .into()]),
             )
         });
@@ -7664,24 +7679,26 @@ impl HouseClass {
         if ((((1_i64) << (house as i32)) & (own as i64)) == (0_i64)) {
             return (false);
         }
-        let mut flags: i64 = ((*this).ActiveBScan as i64);
+        let mut flags: i32 = ((*this).ActiveBScan as i32);
         if !((*this).IsHuman != 0) {
-            flags = ((*this).OldBScan as i64);
+            flags = ((*this).OldBScan as i32);
         }
         let mut pre: i32 = ((*(type_ as *const TechnoTypeClass)).Prerequisite as i32);
-        if (((flags) & ((1_i64) << (StructType_STRUCT_ADVANCED_POWER as i32))) != 0) {
-            flags |= ((1_i64) << (StructType_STRUCT_POWER as i32));
+        if (((flags as i64) & ((1_i64) << (StructType_STRUCT_ADVANCED_POWER as i32))) != 0) {
+            flags = ((flags as i64) | ((1_i64) << (StructType_STRUCT_POWER as i32))) as i32;
         }
         if (((*std::cell::LazyCell::force_mut(&mut *&raw mut Session_64)).Type as i32)
             != (GameEnum_GAME_NORMAL as i32))
         {
-            if (((flags)
+            if (((flags as i64)
                 & (((1_i64) << (StructType_STRUCT_SOVIET_TECH as i32))
                     | ((1_i64) << (StructType_STRUCT_ADVANCED_POWER as i32))))
                 != (0_i64))
             {
-                flags |= (((1_i64) << (StructType_STRUCT_SOVIET_TECH as i32))
-                    | ((1_i64) << (StructType_STRUCT_ADVANCED_POWER as i32)));
+                flags = ((flags as i64)
+                    | (((1_i64) << (StructType_STRUCT_SOVIET_TECH as i32))
+                        | ((1_i64) << (StructType_STRUCT_ADVANCED_POWER as i32))))
+                    as i32;
             }
         }
         let mut level: i32 = (*this).Control.TechLevel;
@@ -7693,7 +7710,7 @@ impl HouseClass {
             level = 98;
             pre = 0;
         }
-        return ((((pre as i64) & (flags)) == (pre as i64))
+        return ((((pre) & (flags)) == (pre))
             && (((*(type_ as *const TechnoTypeClass)).Level as u32) <= (level as u32)));
     }
 }
@@ -7832,12 +7849,12 @@ impl HouseClass {
                                 Random_Pick_134((((15) * (60)) / (2)), (((15) * (60)) * (2)))
                             }),
                         )
-                    }) as u64),
+                    }) as u32),
                 )
             });
         }
         if (((*this).FlagHome as i32) != (0))
-            && (((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_42)) % (15_i64)) == (0_i64))
+            && (((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_42)) % (15)) == (0))
         {
             let mut techno: *mut TechnoClass = (unsafe {
                 CellClass::Cell_Techno_8(
@@ -7862,7 +7879,7 @@ impl HouseClass {
             }
         }
         if (!((*this).IsAlerted != 0))
-            && (!((unsafe { CDTimerClass_FrameTimerClass_::to_u64(&raw const (*this).TeamTime) })
+            && (!((unsafe { CDTimerClass_FrameTimerClass_::to_u32(&raw const (*this).TeamTime) })
                 != 0))
         {
             let mut ttype: *const TeamTypeClass =
@@ -7874,7 +7891,7 @@ impl HouseClass {
                 CDTimerClass_FrameTimerClass_::operator_assign_4(
                     &raw mut (*this).TeamTime,
                     ((((*std::cell::LazyCell::force_mut(&mut *&raw mut Rule_63)).TeamDelay)
-                        * ((15) * (60))) as u64),
+                        * ((15) * (60))) as u32),
                 )
             });
         }
@@ -7944,7 +7961,7 @@ impl HouseClass {
                     &raw mut (*this).DamageTime,
                     ((((15) * (60))
                         * ((*std::cell::LazyCell::force_mut(&mut *&raw mut Rule_63)).DamageDelay))
-                        as u64),
+                        as u32),
                 )
             });
         }
@@ -7962,7 +7979,7 @@ impl HouseClass {
         if ((*std::cell::LazyCell::force_mut(&mut *&raw mut PlayerPtr_60)) == (this)) {
             if ((unsafe {
                 CDTimerClass_FrameTimerClass_::operator_eq_8(&raw const (*this).SpeakMaxedDelay, 0)
-            }) && ((unsafe { HouseClass::Available_Money((this).cast_const()) }) < (100_i64)))
+            }) && ((unsafe { HouseClass::Available_Money((this).cast_const()) }) < (100)))
                 && (((((*this).UnitFactories) + ((*this).BuildingFactories))
                     + ((*this).InfantryFactories))
                     > (0))
@@ -7985,7 +8002,7 @@ impl HouseClass {
                                     * ((*std::cell::LazyCell::force_mut(&mut *&raw mut Rule_63))
                                         .SpeakDelay)),
                             )
-                        }) as u64),
+                        }) as u32),
                     )
                 });
                 let mut text_id: i32 = 756;
@@ -8014,12 +8031,11 @@ impl HouseClass {
             }) && ((*this).IsMaxedOut != 0)
             {
                 (*this).IsMaxedOut = (false as u32);
-                if (((((*this).Capacity) - ((*this).Tiberium)) < (300_i64))
-                    && (((*this).Capacity) > (500_i64)))
-                    && ((((*this).ActiveBScan)
-                        & ((((1_i64) << (StructType_STRUCT_REFINERY as i32))
-                            | ((1_i64) << (StructType_STRUCT_CONST as i32)))
-                            as u64))
+                if (((((*this).Capacity) - ((*this).Tiberium)) < (300))
+                    && (((*this).Capacity) > (500)))
+                    && ((((*this).ActiveBScan as i64)
+                        & (((1_i64) << (StructType_STRUCT_REFINERY as i32))
+                            | ((1_i64) << (StructType_STRUCT_CONST as i32))))
                         != 0)
                 {
                     (unsafe { Speak_143(VoxType_VOX_NEED_MO_CAPACITY) });
@@ -8037,7 +8053,7 @@ impl HouseClass {
                                         ))
                                         .SpeakDelay)),
                                 )
-                            }) as u64),
+                            }) as u32),
                         )
                     });
                 }
@@ -8058,8 +8074,7 @@ impl HouseClass {
                     )
                 })
             }) {
-                if ((((*this).ActiveBScan)
-                    & (((1_i64) << (StructType_STRUCT_CONST as i32)) as u64))
+                if ((((*this).ActiveBScan as i64) & ((1_i64) << (StructType_STRUCT_CONST as i32)))
                     != 0)
                 {
                     (unsafe { Speak_143(VoxType_VOX_LOW_POWER) });
@@ -8077,7 +8092,7 @@ impl HouseClass {
                                         ))
                                         .SpeakDelay)),
                                 )
-                            }) as u64),
+                            }) as u32),
                         )
                     });
                     (unsafe {
@@ -8159,7 +8174,7 @@ impl HouseClass {
             (unsafe {
                 CDTimerClass_FrameTimerClass_::operator_assign_4(
                     &raw mut (*this).TriggerTime,
-                    ((((15) * (60)) / (10)) as u64),
+                    ((((15) * (60)) / (10)) as u32),
                 )
             });
             (*this).IsBuiltSomething = (false as u32);
@@ -8183,7 +8198,7 @@ impl HouseClass {
             && (!((*this).UScan != 0)))
             && (!((*this).ActiveIScan != 0)))
             && (!((*this).ActiveVScan != 0)))
-            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_42)) > (0_i64))
+            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_42)) > (0))
         {
             (unsafe { HouseClass::MPlayer_Defeated(this) });
         }
@@ -8291,8 +8306,7 @@ impl HouseClass {
                     &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut Map_58)),
                 )
             }) {
-                if ((((*this).ActiveBScan)
-                    & (((1_i64) << (StructType_STRUCT_RADAR as i32)) as u64))
+                if ((((*this).ActiveBScan as i64) & ((1_i64) << (StructType_STRUCT_RADAR as i32)))
                     != 0)
                 {
                     if ({
@@ -8332,8 +8346,8 @@ impl HouseClass {
                 }
             } else {
                 if ((*this).IsGPSActive != 0)
-                    || ((((*this).ActiveBScan)
-                        & (((1_i64) << (StructType_STRUCT_RADAR as i32)) as u64))
+                    || ((((*this).ActiveBScan as i64)
+                        & ((1_i64) << (StructType_STRUCT_RADAR as i32)))
                         != 0)
                 {
                     if ({
@@ -8377,8 +8391,8 @@ impl HouseClass {
                 }
             }
             if (!((*this).IsGPSActive != 0))
-                && (!((((*this).ActiveBScan)
-                    & (((1_i64) << (StructType_STRUCT_RADAR as i32)) as u64))
+                && (!((((*this).ActiveBScan as i64)
+                    & ((1_i64) << (StructType_STRUCT_RADAR as i32)))
                     != 0))
             {
                 (*this).Radar = RadarEnum_RADAR_NONE;
@@ -8408,7 +8422,7 @@ impl HouseClass {
             })
         {
             (unsafe {
-                let _set: u64 = ((unsafe { HouseClass::Expert_AI(this) }) as u64);
+                let _set: u32 = ((unsafe { HouseClass::Expert_AI(this) }) as u32);
                 CDTimerClass_FrameTimerClass_::operator_assign_4(&raw mut (*this).AITimer, _set)
             });
         }
@@ -8564,8 +8578,8 @@ impl HouseClass {
             }
         }
         if ((*this).IsGPSActive != 0)
-            && (!((((*this).ActiveBScan)
-                & (((1_i64) << (StructType_STRUCT_ADVANCED_POWER as i32)) as u64))
+            && (!((((*this).ActiveBScan as i64)
+                & ((1_i64) << (StructType_STRUCT_ADVANCED_POWER as i32)))
                 != 0))
         {
             (*this).IsGPSActive = (false as u32);
@@ -8596,8 +8610,8 @@ impl HouseClass {
                 &raw const (*this).SuperWeapon[(SpecialWeaponType_SPC_GPS) as usize],
             )
         }) {
-            if ((!((((*this).ActiveBScan)
-                & (((1_i64) << (StructType_STRUCT_ADVANCED_POWER as i32)) as u64))
+            if ((!((((*this).ActiveBScan as i64)
+                & ((1_i64) << (StructType_STRUCT_ADVANCED_POWER as i32)))
                 != 0))
                 || ((*this).IsGPSActive != 0))
                 || ((*this).IsDefeated != 0)
@@ -8695,9 +8709,9 @@ impl HouseClass {
                 }
             }
         } else {
-            if ((((((*this).ActiveBScan)
-                & (((1_i64) << (StructType_STRUCT_ADVANCED_POWER as i32)) as u64))
-                != (0_u64))
+            if ((((((*this).ActiveBScan as i64)
+                & ((1_i64) << (StructType_STRUCT_ADVANCED_POWER as i32)))
+                != (0_i64))
                 && (!((*this).IsGPSActive != 0)))
                 && (((*this).Control.TechLevel)
                     >= ((*std::cell::LazyCell::force_mut(&mut *&raw mut Rule_63)).GPSTechLevel)))
@@ -8815,8 +8829,8 @@ impl HouseClass {
                 &raw const (*this).SuperWeapon[(SpecialWeaponType_SPC_CHRONOSPHERE) as usize],
             )
         }) {
-            if ((!((((*this).ActiveBScan)
-                & (((1_i64) << (StructType_STRUCT_CHRONOSPHERE as i32)) as u64))
+            if ((!((((*this).ActiveBScan as i64)
+                & ((1_i64) << (StructType_STRUCT_CHRONOSPHERE as i32)))
                 != 0))
                 && (!(unsafe {
                     SuperClass::Is_One_Time(
@@ -8878,8 +8892,8 @@ impl HouseClass {
                 }
             }
         } else {
-            if (((((*this).ActiveBScan)
-                & (((1_i64) << (StructType_STRUCT_CHRONOSPHERE as i32)) as u64))
+            if (((((*this).ActiveBScan as i64)
+                & ((1_i64) << (StructType_STRUCT_CHRONOSPHERE as i32)))
                 != 0)
                 && (((*this).Control.TechLevel as u32)
                     >= ((*(unsafe {
@@ -8955,8 +8969,8 @@ impl HouseClass {
                 &raw const (*this).SuperWeapon[(SpecialWeaponType_SPC_IRON_CURTAIN) as usize],
             )
         }) {
-            if ((!((((*this).ActiveBScan)
-                & (((1_i64) << (StructType_STRUCT_IRON_CURTAIN as i32)) as u64))
+            if ((!((((*this).ActiveBScan as i64)
+                & ((1_i64) << (StructType_STRUCT_IRON_CURTAIN as i32)))
                 != 0))
                 && (!(unsafe {
                     SuperClass::Is_One_Time(
@@ -8991,8 +9005,8 @@ impl HouseClass {
                 }
             }
         } else {
-            if (((((*this).ActiveBScan)
-                & (((1_i64) << (StructType_STRUCT_IRON_CURTAIN as i32)) as u64))
+            if (((((*this).ActiveBScan as i64)
+                & ((1_i64) << (StructType_STRUCT_IRON_CURTAIN as i32)))
                 != 0)
                 && (((((*this).ActLike as i32) == (HousesType_HOUSE_USSR as i32))
                     || (((*this).ActLike as i32) == (HousesType_HOUSE_UKRAINE as i32)))
@@ -9169,8 +9183,7 @@ impl HouseClass {
                 &raw const (*this).SuperWeapon[(SpecialWeaponType_SPC_NUCLEAR_BOMB) as usize],
             )
         }) {
-            if ((!((((*this).ActiveBScan)
-                & (((1_i64) << (StructType_STRUCT_MSLO as i32)) as u64))
+            if ((!((((*this).ActiveBScan as i64) & ((1_i64) << (StructType_STRUCT_MSLO as i32)))
                 != 0))
                 && (!(unsafe {
                     SuperClass::Is_One_Time(
@@ -9217,7 +9230,7 @@ impl HouseClass {
                 }
             }
         } else {
-            if (((((*this).ActiveBScan) & (((1_i64) << (StructType_STRUCT_MSLO as i32)) as u64))
+            if (((((*this).ActiveBScan as i64) & ((1_i64) << (StructType_STRUCT_MSLO as i32)))
                 != 0)
                 && (((((*this).ActLike as i32) != (HousesType_HOUSE_USSR as i32))
                     && (((*this).ActLike as i32) != (HousesType_HOUSE_UKRAINE as i32)))
@@ -9293,8 +9306,8 @@ impl HouseClass {
                 &raw const (*this).SuperWeapon[(SpecialWeaponType_SPC_SPY_MISSION) as usize],
             )
         }) {
-            if ((((*this).ActiveBScan) & (((1_i64) << (StructType_STRUCT_AIRSTRIP as i32)) as u64))
-                == (0_u64))
+            if ((((*this).ActiveBScan as i64) & ((1_i64) << (StructType_STRUCT_AIRSTRIP as i32)))
+                == (0_i64))
             {
                 if (unsafe {
                     SuperClass::Remove(
@@ -9341,9 +9354,8 @@ impl HouseClass {
                 }
             }
         } else {
-            if (((((*this).ActiveBScan)
-                & (((1_i64) << (StructType_STRUCT_AIRSTRIP as i32)) as u64))
-                != (0_u64))
+            if (((((*this).ActiveBScan as i64) & ((1_i64) << (StructType_STRUCT_AIRSTRIP as i32)))
+                != (0_i64))
                 && (!((*std::cell::LazyCell::force_mut(&mut *&raw mut Scen_65)).IsNoSpyPlane != 0)))
                 && (((*this).Control.TechLevel)
                     >= ((*std::cell::LazyCell::force_mut(&mut *&raw mut Rule_63))
@@ -9395,8 +9407,8 @@ impl HouseClass {
                 &raw const (*this).SuperWeapon[(SpecialWeaponType_SPC_PARA_BOMB) as usize],
             )
         }) {
-            if ((((*this).ActiveBScan) & (((1_i64) << (StructType_STRUCT_AIRSTRIP as i32)) as u64))
-                == (0_u64))
+            if ((((*this).ActiveBScan as i64) & ((1_i64) << (StructType_STRUCT_AIRSTRIP as i32)))
+                == (0_i64))
             {
                 if (unsafe {
                     SuperClass::Remove(
@@ -9427,9 +9439,8 @@ impl HouseClass {
                 }
             }
         } else {
-            if (((((*this).ActiveBScan)
-                & (((1_i64) << (StructType_STRUCT_AIRSTRIP as i32)) as u64))
-                != (0_u64))
+            if (((((*this).ActiveBScan as i64) & ((1_i64) << (StructType_STRUCT_AIRSTRIP as i32)))
+                != (0_i64))
                 && (((*this).Control.TechLevel)
                     >= ((*std::cell::LazyCell::force_mut(&mut *&raw mut Rule_63))
                         .ParaBombTechLevel)))
@@ -9482,8 +9493,8 @@ impl HouseClass {
                 &raw const (*this).SuperWeapon[(SpecialWeaponType_SPC_PARA_INFANTRY) as usize],
             )
         }) {
-            if ((((*this).ActiveBScan) & (((1_i64) << (StructType_STRUCT_AIRSTRIP as i32)) as u64))
-                == (0_u64))
+            if ((((*this).ActiveBScan as i64) & ((1_i64) << (StructType_STRUCT_AIRSTRIP as i32)))
+                == (0_i64))
             {
                 if (unsafe {
                     SuperClass::Remove(
@@ -9516,8 +9527,8 @@ impl HouseClass {
                 }
             }
         } else {
-            if ((((*this).ActiveBScan) & (((1_i64) << (StructType_STRUCT_AIRSTRIP as i32)) as u64))
-                != (0_u64))
+            if ((((*this).ActiveBScan as i64) & ((1_i64) << (StructType_STRUCT_AIRSTRIP as i32)))
+                != (0_i64))
                 && (((*this).Control.TechLevel)
                     >= ((*std::cell::LazyCell::force_mut(&mut *&raw mut Rule_63))
                         .ParaInfantryTechLevel))
@@ -9612,7 +9623,7 @@ impl HouseClass {
                             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Options_97)),
                             ((((15) * (60)) / (2)) + ((15) * (5))),
                         )
-                    }) as u64),
+                    }) as u32),
                 )
             });
             {
@@ -9669,15 +9680,15 @@ impl HouseClass {
                 )
             }) == ((*this).ID))
         );
-        let mut oldtib: i64 = (*this).Tiberium;
-        (*this).Tiberium += (tiberium as i64);
+        let mut oldtib: i32 = (*this).Tiberium;
+        (*this).Tiberium = (((*this).Tiberium as u32).wrapping_add(tiberium)) as i32;
         if (((*this).Tiberium) > ((*this).Capacity)) {
             (*this).Tiberium = (*this).Capacity;
             (*this).IsMaxedOut = (true as u32);
         }
         (*this).HarvestedCredits = ((*this).HarvestedCredits).wrapping_add(tiberium);
         (unsafe {
-            let _oldcap: i64 = (*this).Capacity;
+            let _oldcap: i32 = (*this).Capacity;
             HouseClass::Silo_Redraw_Check(this, oldtib, _oldcap)
         });
     }
@@ -9697,7 +9708,7 @@ impl HouseClass {
     }
 }
 impl HouseClass {
-    pub unsafe fn Available_Money(this: *const Self) -> i64 {
+    pub unsafe fn Available_Money(this: *const Self) -> i32 {
         assert!(
             ((unsafe {
                 DynamicVectorClass_HouseClass_ptr_::ID(
@@ -9719,16 +9730,16 @@ impl HouseClass {
                 )
             }) == ((*this).ID))
         );
-        let mut oldtib: i64 = (*this).Tiberium;
+        let mut oldtib: i32 = (*this).Tiberium;
         if ((money) > ((*this).Tiberium as u32)) {
             money = (money).wrapping_sub(((*this).Tiberium as u32));
-            (*this).Tiberium = 0_i64;
-            (*this).Credits -= (money as i64);
+            (*this).Tiberium = 0;
+            (*this).Credits = (((*this).Credits as u32).wrapping_sub(money)) as i32;
         } else {
-            (*this).Tiberium -= (money as i64);
+            (*this).Tiberium = (((*this).Tiberium as u32).wrapping_sub(money)) as i32;
         }
         (unsafe {
-            let _oldcap: i64 = (*this).Capacity;
+            let _oldcap: i32 = (*this).Capacity;
             HouseClass::Silo_Redraw_Check(this, oldtib, _oldcap)
         });
         (*this).CreditsSpent = ((*this).CreditsSpent).wrapping_add(money);
@@ -9744,7 +9755,7 @@ impl HouseClass {
                 )
             }) == ((*this).ID))
         );
-        (*this).Credits += (money as i64);
+        (*this).Credits = (((*this).Credits as u32).wrapping_add(money)) as i32;
     }
 }
 impl HouseClass {
@@ -9757,16 +9768,16 @@ impl HouseClass {
                 )
             }) == ((*this).ID))
         );
-        let mut oldcap: i64 = (*this).Capacity;
+        let mut oldcap: i32 = (*this).Capacity;
         let mut retval: i32 = 0;
-        (*this).Capacity += (adjust as i64);
-        (*this).Capacity = (if (((*this).Capacity) > (0_i64)) {
-            ((*this).Capacity)
+        (*this).Capacity += adjust;
+        (*this).Capacity = ((if ((((*this).Capacity) as i64) > (0_i64)) {
+            (((*this).Capacity) as i64)
         } else {
             (0_i64)
-        });
+        }) as i32);
         if (((*this).Tiberium) > ((*this).Capacity)) {
-            retval = ((((*this).Tiberium) - ((*this).Capacity)) as i32);
+            retval = (((*this).Tiberium) - ((*this).Capacity));
             (*this).Tiberium = (*this).Capacity;
             if !(inanger) {
                 (unsafe { HouseClass::Refund_Money(this, (retval as u32)) });
@@ -9776,14 +9787,14 @@ impl HouseClass {
             }
         }
         (unsafe {
-            let _oldtib: i64 = (*this).Tiberium;
+            let _oldtib: i32 = (*this).Tiberium;
             HouseClass::Silo_Redraw_Check(this, _oldtib, oldcap)
         });
         return (retval);
     }
 }
 impl HouseClass {
-    unsafe fn Silo_Redraw_Check(this: *mut Self, mut oldtib: i64, mut oldcap: i64) {
+    unsafe fn Silo_Redraw_Check(this: *mut Self, mut oldtib: i32, mut oldcap: i32) {
         assert!(
             ((unsafe {
                 DynamicVectorClass_HouseClass_ptr_::ID(
@@ -9794,11 +9805,11 @@ impl HouseClass {
         );
         let mut oldratio: i32 = 0;
         if (oldcap != 0) {
-            oldratio = ((((oldtib) * (5_i64)) / (oldcap)) as i32);
+            oldratio = (((oldtib) * (5)) / (oldcap));
         }
         let mut newratio: i32 = 0;
         if ((*this).Capacity != 0) {
-            newratio = (((((*this).Tiberium) * (5_i64)) / ((*this).Capacity)) as i32);
+            newratio = ((((*this).Tiberium) * (5)) / ((*this).Capacity));
         }
         if ((oldratio) != (newratio)) {
             {
@@ -10216,10 +10227,10 @@ impl HouseClass {
         );
         return (unsafe {
             let _house: *mut HouseClass = this;
-            let _ascan: u64 = (*this).AScan;
-            let _uscan: u64 = (*this).UScan;
-            let _iscan: u64 = (*this).IScan;
-            let _vscan: u64 = (*this).VScan;
+            let _ascan: u32 = (*this).AScan;
+            let _uscan: u32 = (*this).UScan;
+            let _iscan: u32 = (*this).IScan;
+            let _vscan: u32 = (*this).VScan;
             TeamTypeClass::Suggested_New_Team(_house, _ascan, _uscan, _iscan, _vscan, alertcheck)
         });
     }
@@ -11986,7 +11997,7 @@ impl HouseClass {
                     let mut house: *mut HouseClass = (unsafe { HouseClass::As_Pointer(index) });
                     if ((!(house).is_null())
                         && (!(unsafe { HouseClass::Is_Ally_53(this, (house).cast_const()) })))
-                        && ((((*house).ActiveBScan) & (bflag as u64)) != (0_u64))
+                        && ((((*house).ActiveBScan) & (bflag as u32)) != (0_u32))
                     {
                         return (true);
                     }
@@ -13055,7 +13066,7 @@ impl HouseClass {
                             ((15) * (60)),
                             &(*std::cell::LazyCell::force_mut(&mut *&raw mut Rule_63)).SavourDelay,
                         )
-                    }) as u64),
+                    }) as u32),
                 )
             });
         }
@@ -13082,7 +13093,7 @@ impl HouseClass {
                             ((15) * (60)),
                             &(*std::cell::LazyCell::force_mut(&mut *&raw mut Rule_63)).SavourDelay,
                         )
-                    }) as u64),
+                    }) as u32),
                 )
             });
         }
@@ -13110,7 +13121,7 @@ impl HouseClass {
                             ((15) * (60)),
                             &(*std::cell::LazyCell::force_mut(&mut *&raw mut Rule_63)).SavourDelay,
                         )
-                    }) as u64),
+                    }) as u32),
                 )
             });
         }
@@ -13133,7 +13144,7 @@ impl HouseClass {
             }) == ((*this).ID))
         );
         (*this).Credits = {
-            (*this).Control.InitialCredits = (credits as i64);
+            (*this).Control.InitialCredits = credits;
             (*this).Control.InitialCredits
         };
         (*this).VisibleCredits.Current = (*this).Credits;
@@ -13860,7 +13871,7 @@ impl HouseClass {
             let mut h: *mut HouseClass = (unsafe { HouseClass::As_Pointer((*this).Enemy) });
             if (((((h).is_null()) || (!((*h).IsActive != 0))) || ((*h).IsDefeated != 0))
                 || (unsafe { HouseClass::Is_Ally_53((this).cast_const(), (h).cast_const()) }))
-                || (((*h).BScan) == (0_u64))
+                || (((*h).BScan) == (0_u32))
             {
                 (*this).Enemy = HousesType_HOUSE_NONE;
             }
@@ -13977,23 +13988,23 @@ impl HouseClass {
             (unsafe { HouseClass::Do_All_To_Hunt((this).cast_const()) });
         } else {
             if (((*this).State as i32) == (StateType_STATE_BUILDUP as i32)) {
-                if ((unsafe { HouseClass::Available_Money((this).cast_const()) }) < (25_i64)) {
+                if ((unsafe { HouseClass::Available_Money((this).cast_const()) }) < (25)) {
                     (*this).State = StateType_STATE_BROKE;
                 }
             }
             if (((*this).State as i32) == (StateType_STATE_BROKE as i32)) {
-                if ((unsafe { HouseClass::Available_Money((this).cast_const()) }) >= (25_i64)) {
+                if ((unsafe { HouseClass::Available_Money((this).cast_const()) }) >= (25)) {
                     (*this).State = StateType_STATE_BUILDUP;
                 }
             }
             if (((*this).State as i32) == (StateType_STATE_ATTACKED as i32))
-                && (((((*this).LATime) + ((15) * (60))) as i64)
+                && ((((*this).LATime) + ((15) * (60)))
                     < (*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_42)))
             {
                 (*this).State = StateType_STATE_BUILDUP;
             }
             if (((*this).State as i32) != (StateType_STATE_ATTACKED as i32))
-                && (((((*this).LATime) + ((15) * (60))) as i64)
+                && ((((*this).LATime) + ((15) * (60)))
                     > (*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_42)))
             {
                 (*this).State = StateType_STATE_ATTACKED;
@@ -14259,8 +14270,7 @@ impl HouseClass {
             if (((*this).State as i32) == (StateType_STATE_THREATENED as i32))
                 || (((*this).State as i32) == (StateType_STATE_ATTACKED as i32))
             {
-                if ((((*this).BScan)
-                    | (((1_i64) << (StructType_STRUCT_CHRONOSPHERE as i32)) as u64))
+                if ((((*this).BScan as i64) | ((1_i64) << (StructType_STRUCT_CHRONOSPHERE as i32)))
                     != 0)
                 {
                     urgency = UrgencyType_URGENCY_HIGH;
@@ -14306,7 +14316,7 @@ impl HouseClass {
                 )
             }) == ((*this).ID))
         );
-        if ((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_42)) > (((15) * (60)) as i64))
+        if ((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_42)) > ((15) * (60)))
             && (unsafe {
                 CDTimerClass_FrameTimerClass_::operator_eq_8(&raw const (*this).Attack, 0)
             })
@@ -14344,13 +14354,13 @@ impl HouseClass {
         );
         if ((((*this).State as i32) != (StateType_STATE_ATTACKED as i32))
             && ((*this).CurBuildings != 0))
-            && (!((((*this).ActiveBScan)
-                & ((((((((1_i64) << (StructType_STRUCT_TENT as i32))
+            && (!((((*this).ActiveBScan as i64)
+                & (((((((1_i64) << (StructType_STRUCT_TENT as i32))
                     | ((1_i64) << (StructType_STRUCT_BARRACKS as i32)))
                     | ((1_i64) << (StructType_STRUCT_CONST as i32)))
                     | ((1_i64) << (StructType_STRUCT_AIRSTRIP as i32)))
                     | ((1_i64) << (StructType_STRUCT_WEAP as i32)))
-                    | ((1_i64) << (StructType_STRUCT_HELIPAD as i32))) as u64))
+                    | ((1_i64) << (StructType_STRUCT_HELIPAD as i32))))
                 != 0))
         {
             return (UrgencyType_URGENCY_CRITICAL);
@@ -14382,10 +14392,10 @@ impl HouseClass {
             }) == ((*this).ID))
         );
         let mut urgency: UrgencyType = UrgencyType_URGENCY_NONE;
-        if ((unsafe { HouseClass::Available_Money(this) }) < (100_i64)) {
+        if ((unsafe { HouseClass::Available_Money(this) }) < (100)) {
             urgency = UrgencyType_URGENCY_LOW;
         }
-        if ((unsafe { HouseClass::Available_Money(this) }) < (2000_i64))
+        if ((unsafe { HouseClass::Available_Money(this) }) < (2000))
             && (!(unsafe { HouseClass::Can_Make_Money(this) }))
         {
             (unsafe {
@@ -14459,7 +14469,7 @@ impl HouseClass {
             }) == ((*this).ID))
         );
         let mut shuffle: bool = !((((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_42))
-            > (((15) * (60)) as i64))
+            > ((15) * (60)))
             && (!((*this).CurBuildings != 0)))
             || (unsafe { Percent_Chance_38(33) }));
         let mut forced: bool = (((*this).CurBuildings) == (0_u32));
@@ -14595,7 +14605,7 @@ impl HouseClass {
                             .AttackInterval,
                         (unsafe { Random_Pick_134((((15) * (60)) / (2)), (((15) * (60)) * (2))) }),
                     )
-                }) as u64),
+                }) as u32),
             )
         });
         return (true);
@@ -14989,8 +14999,7 @@ impl HouseClass {
             });
             let mut choiceptr: *mut HouseClass_BuildChoiceClass = std::ptr::null_mut();
             let mut stype: StructType = StructType_STRUCT_NONE;
-            let mut money: i32 =
-                ((unsafe { HouseClass::Available_Money((this).cast_const()) }) as i32);
+            let mut money: i32 = (unsafe { HouseClass::Available_Money((this).cast_const()) });
             let mut level: i32 = (*this).Control.TechLevel;
             let mut hasincome: bool =
                 (((((*this).BQuantity[(StructType_STRUCT_REFINERY) as usize]) > (0))
@@ -15495,7 +15504,7 @@ impl HouseClass {
             {
                 let mut airthreat: bool = false;
                 let mut threat_quantity: i32 = 0;
-                if (!((enemy).is_null())) && (((*enemy).AScan) != (0_u64)) {
+                if (!((enemy).is_null())) && (((*enemy).AScan) != (0_u32)) {
                     airthreat = true;
                     threat_quantity = ((*enemy).CurAircraft as i32);
                 }
@@ -15510,7 +15519,7 @@ impl HouseClass {
                                     && (!(unsafe {
                                         HouseClass::Is_Ally_52((this).cast_const(), house)
                                     })))
-                                    && (((*h).AScan) != (0_u64))
+                                    && (((*h).AScan) != (0_u32))
                                 {
                                     airthreat = true;
                                     break 'loop_;
@@ -16150,12 +16159,11 @@ impl HouseClass {
                                     _house,
                                 )
                             }))
-                            && (((unsafe {
+                            && ((unsafe {
                                 TechnoTypeClass::Cost_Of(
                                     &raw const (*(unsafe { UnitTypeClass::As_Reference(utype) })),
                                 )
-                            }) as i64)
-                                <= (unsafe { HouseClass::Available_Money((this).cast_const()) }))
+                            }) <= (unsafe { HouseClass::Available_Money((this).cast_const()) }))
                         {
                             if ((bestval) == (-1_i32)) || ((bestval) < (counter[(utype) as usize]))
                             {
@@ -16456,12 +16464,11 @@ impl HouseClass {
                                     _house,
                                 )
                             }))
-                            && (((unsafe {
+                            && ((unsafe {
                                 TechnoTypeClass::Cost_Of(
                                     &raw const (*(unsafe { VesselTypeClass::As_Reference(utype) })),
                                 )
-                            }) as i64)
-                                <= (unsafe { HouseClass::Available_Money((this).cast_const()) }))
+                            }) <= (unsafe { HouseClass::Available_Money((this).cast_const()) }))
                         {
                             if ((bestval) == (-1_i32)) || ((bestval) < (counter[(utype) as usize]))
                             {
@@ -16688,8 +16695,8 @@ impl HouseClass {
                 'loop_: while ((utype as i32) < (InfantryType_INFANTRY_COUNT as i32)) {
                     'for_body: {
                         if ((utype as i32) != (InfantryType_INFANTRY_DOG as i32))
-                            || (!((((*this).IScan)
-                                & (((1_i64) << (InfantryType_INFANTRY_DOG as i32)) as u64))
+                            || (!((((*this).IScan as i64)
+                                & ((1_i64) << (InfantryType_INFANTRY_DOG as i32)))
                                 != 0))
                         {
                             if (((counter[(utype) as usize]) > (0))
@@ -16706,16 +16713,15 @@ impl HouseClass {
                                         _house,
                                     )
                                 }))
-                                && (((unsafe {
+                                && ((unsafe {
                                     TechnoTypeClass::Cost_Of(
                                         &raw const (*(unsafe {
                                             InfantryTypeClass::As_Reference(utype)
                                         })),
                                     )
-                                }) as i64)
-                                    <= (unsafe {
-                                        HouseClass::Available_Money((this).cast_const())
-                                    }))
+                                }) <= (unsafe {
+                                    HouseClass::Available_Money((this).cast_const())
+                                }))
                             {
                                 if ((bestval) == (-1_i32))
                                     || ((bestval) < (counter[(utype) as usize]))
@@ -16771,8 +16777,7 @@ impl HouseClass {
                                     > ((*this).IQuantity[(clipindex) as usize])))
                                 || ((unsafe { HouseClass::Available_Money((this).cast_const()) })
                                     > ((*std::cell::LazyCell::force_mut(&mut *&raw mut Rule_63))
-                                        .InfantryReserve
-                                        as i64)))
+                                        .InfantryReserve)))
                                 || (((*this).CurInfantry)
                                     < (((*this).CurBuildings).wrapping_mul(
                                         ((*std::cell::LazyCell::force_mut(&mut *&raw mut Rule_63))
@@ -17134,7 +17139,8 @@ impl HouseClass {
                     (*this).CurBuildings.postfix_inc();
                     building = (*(unsafe { TechnoClass::Class_Of(&raw const (*techno)) })).Type;
                     (*this).BQuantity[(building) as usize].postfix_inc();
-                    (*this).BScan |= (((1_i64) << (building as i32)) as u64);
+                    (*this).BScan =
+                        (((*this).BScan as i64) | ((1_i64) << (building as i32))) as u32;
                     if (((*std::cell::LazyCell::force_mut(&mut *&raw mut Session_64)).Type as i32)
                         == (GameEnum_GAME_INTERNET as i32))
                     {
@@ -17151,7 +17157,8 @@ impl HouseClass {
                     (*this).CurAircraft.postfix_inc();
                     aircraft = (*(unsafe { TechnoClass::Class_Of(&raw const (*techno)) })).Type;
                     (*this).AQuantity[(aircraft) as usize].postfix_inc();
-                    (*this).AScan |= (((1_i64) << (aircraft as i32)) as u64);
+                    (*this).AScan =
+                        (((*this).AScan as i64) | ((1_i64) << (aircraft as i32))) as u32;
                     if (((*std::cell::LazyCell::force_mut(&mut *&raw mut Session_64)).Type as i32)
                         == (GameEnum_GAME_INTERNET as i32))
                     {
@@ -17187,7 +17194,8 @@ impl HouseClass {
                                 )
                             });
                         }
-                        (*this).IScan |= (((1_i64) << (infantry as i32)) as u64);
+                        (*this).IScan =
+                            (((*this).IScan as i64) | ((1_i64) << (infantry as i32))) as u32;
                     }
                     break 'switch;
                 }
@@ -17199,7 +17207,7 @@ impl HouseClass {
                         quant -= (UnitType_UNIT_RA_COUNT as i32);
                     }
                     (*this).UQuantity[(quant) as usize].postfix_inc();
-                    (*this).UScan |= (((1_i64) << (unit as i32)) as u64);
+                    (*this).UScan = (((*this).UScan as i64) | ((1_i64) << (unit as i32))) as u32;
                     if (((*std::cell::LazyCell::force_mut(&mut *&raw mut Session_64)).Type as i32)
                         == (GameEnum_GAME_INTERNET as i32))
                     {
@@ -17220,7 +17228,7 @@ impl HouseClass {
                         quant -= (VesselType_VESSEL_RA_COUNT as i32);
                     }
                     (*this).VQuantity[(quant) as usize].postfix_inc();
-                    (*this).VScan |= (((1_i64) << (vessel as i32)) as u64);
+                    (*this).VScan = (((*this).VScan as i64) | ((1_i64) << (vessel as i32))) as u32;
                     if (((*std::cell::LazyCell::force_mut(&mut *&raw mut Session_64)).Type as i32)
                         == (GameEnum_GAME_INTERNET as i32))
                     {
@@ -17409,16 +17417,16 @@ impl HouseClass {
                     )
                 }));
                 if !((house).is_null()) {
-                    (*house).BScan = 0_u64;
-                    (*house).ActiveBScan = 0_u64;
-                    (*house).IScan = 0_u64;
-                    (*house).ActiveIScan = 0_u64;
-                    (*house).UScan = 0_u64;
-                    (*house).ActiveUScan = 0_u64;
-                    (*house).AScan = 0_u64;
-                    (*house).ActiveAScan = 0_u64;
-                    (*house).VScan = 0_u64;
-                    (*house).ActiveVScan = 0_u64;
+                    (*house).BScan = 0_u32;
+                    (*house).ActiveBScan = 0_u32;
+                    (*house).IScan = 0_u32;
+                    (*house).ActiveIScan = 0_u32;
+                    (*house).UScan = 0_u32;
+                    (*house).ActiveUScan = 0_u32;
+                    (*house).AScan = 0_u32;
+                    (*house).ActiveAScan = 0_u32;
+                    (*house).VScan = 0_u32;
+                    (*house).ActiveVScan = 0_u32;
                 }
             }
             index.postfix_inc();
@@ -17439,7 +17447,9 @@ impl HouseClass {
                     )
                 }))
                 .cast_const();
-                (*(*unit).House).UScan |= (((1_i64) << ((*(*unit).Class).Type as i32)) as u64);
+                (*(*unit).House).UScan = (((*(*unit).House).UScan as i64)
+                    | ((1_i64) << ((*(*unit).Class).Type as i32)))
+                    as u32;
                 if ((*unit).IsLocked != 0)
                     && (((((*std::cell::LazyCell::force_mut(&mut *&raw mut Session_64)).Type
                         as i32)
@@ -17448,8 +17458,9 @@ impl HouseClass {
                         || ((*unit).IsDiscoveredByPlayer != 0))
                 {
                     if !((*unit).IsInLimbo != 0) {
-                        (*(*unit).House).ActiveUScan |=
-                            (((1_i64) << ((*(*unit).Class).Type as i32)) as u64);
+                        (*(*unit).House).ActiveUScan = (((*(*unit).House).ActiveUScan as i64)
+                            | ((1_i64) << ((*(*unit).Class).Type as i32)))
+                            as u32;
                     }
                 }
             }
@@ -17471,8 +17482,9 @@ impl HouseClass {
                     )
                 }))
                 .cast_const();
-                (*(*infantry).House).IScan |=
-                    (((1_i64) << ((*(*infantry).Class).Type as i32)) as u64);
+                (*(*infantry).House).IScan = (((*(*infantry).House).IScan as i64)
+                    | ((1_i64) << ((*(*infantry).Class).Type as i32)))
+                    as u32;
                 if ((*infantry).IsLocked != 0)
                     && (((((*std::cell::LazyCell::force_mut(&mut *&raw mut Session_64)).Type
                         as i32)
@@ -17481,10 +17493,13 @@ impl HouseClass {
                         || ((*infantry).IsDiscoveredByPlayer != 0))
                 {
                     if !((*infantry).IsInLimbo != 0) {
-                        (*(*infantry).House).ActiveIScan |=
-                            (((1_i64) << ((*(*infantry).Class).Type as i32)) as u64);
-                        (*(*infantry).House).OldIScan |=
-                            (((1_i64) << ((*(*infantry).Class).Type as i32)) as u64);
+                        (*(*infantry).House).ActiveIScan = (((*(*infantry).House).ActiveIScan
+                            as i64)
+                            | ((1_i64) << ((*(*infantry).Class).Type as i32)))
+                            as u32;
+                        (*(*infantry).House).OldIScan = (((*(*infantry).House).OldIScan as i64)
+                            | ((1_i64) << ((*(*infantry).Class).Type as i32)))
+                            as u32;
                     }
                 }
             }
@@ -17506,8 +17521,9 @@ impl HouseClass {
                     )
                 }))
                 .cast_const();
-                (*(*aircraft).House).AScan |=
-                    (((1_i64) << ((*(*aircraft).Class).Type as i32)) as u64);
+                (*(*aircraft).House).AScan = (((*(*aircraft).House).AScan as i64)
+                    | ((1_i64) << ((*(*aircraft).Class).Type as i32)))
+                    as u32;
                 if ((*aircraft).IsLocked != 0)
                     && (((((*std::cell::LazyCell::force_mut(&mut *&raw mut Session_64)).Type
                         as i32)
@@ -17516,10 +17532,13 @@ impl HouseClass {
                         || ((*aircraft).IsDiscoveredByPlayer != 0))
                 {
                     if !((*aircraft).IsInLimbo != 0) {
-                        (*(*aircraft).House).ActiveAScan |=
-                            (((1_i64) << ((*(*aircraft).Class).Type as i32)) as u64);
-                        (*(*aircraft).House).OldAScan |=
-                            (((1_i64) << ((*(*aircraft).Class).Type as i32)) as u64);
+                        (*(*aircraft).House).ActiveAScan = (((*(*aircraft).House).ActiveAScan
+                            as i64)
+                            | ((1_i64) << ((*(*aircraft).Class).Type as i32)))
+                            as u32;
+                        (*(*aircraft).House).OldAScan = (((*(*aircraft).House).OldAScan as i64)
+                            | ((1_i64) << ((*(*aircraft).Class).Type as i32)))
+                            as u32;
                     }
                 }
             }
@@ -17542,8 +17561,9 @@ impl HouseClass {
                 }))
                 .cast_const();
                 if (((*(*building).Class).Type as i32) < (32)) {
-                    (*(*building).House).BScan |=
-                        (((1_i64) << ((*(*building).Class).Type as i32)) as u64);
+                    (*(*building).House).BScan = (((*(*building).House).BScan as i64)
+                        | ((1_i64) << ((*(*building).Class).Type as i32)))
+                        as u32;
                     if ((*building).IsLocked != 0)
                         && (((((*std::cell::LazyCell::force_mut(&mut *&raw mut Session_64)).Type
                             as i32)
@@ -17552,10 +17572,13 @@ impl HouseClass {
                             || ((*building).IsDiscoveredByPlayer != 0))
                     {
                         if !((*building).IsInLimbo != 0) {
-                            (*(*building).House).ActiveBScan |=
-                                (((1_i64) << ((*(*building).Class).Type as i32)) as u64);
-                            (*(*building).House).OldBScan |=
-                                (((1_i64) << ((*(*building).Class).Type as i32)) as u64);
+                            (*(*building).House).ActiveBScan = (((*(*building).House).ActiveBScan
+                                as i64)
+                                | ((1_i64) << ((*(*building).Class).Type as i32)))
+                                as u32;
+                            (*(*building).House).OldBScan = (((*(*building).House).OldBScan as i64)
+                                | ((1_i64) << ((*(*building).Class).Type as i32)))
+                                as u32;
                         }
                     }
                 }
@@ -17578,7 +17601,9 @@ impl HouseClass {
                     )
                 }))
                 .cast_const();
-                (*(*vessel).House).VScan |= (((1_i64) << ((*(*vessel).Class).Type as i32)) as u64);
+                (*(*vessel).House).VScan = (((*(*vessel).House).VScan as i64)
+                    | ((1_i64) << ((*(*vessel).Class).Type as i32)))
+                    as u32;
                 if ((*vessel).IsLocked != 0)
                     && (((((*std::cell::LazyCell::force_mut(&mut *&raw mut Session_64)).Type
                         as i32)
@@ -17587,10 +17612,12 @@ impl HouseClass {
                         || ((*vessel).IsDiscoveredByPlayer != 0))
                 {
                     if !((*vessel).IsInLimbo != 0) {
-                        (*(*vessel).House).ActiveVScan |=
-                            (((1_i64) << ((*(*vessel).Class).Type as i32)) as u64);
-                        (*(*vessel).House).OldVScan |=
-                            (((1_i64) << ((*(*vessel).Class).Type as i32)) as u64);
+                        (*(*vessel).House).ActiveVScan = (((*(*vessel).House).ActiveVScan as i64)
+                            | ((1_i64) << ((*(*vessel).Class).Type as i32)))
+                            as u32;
+                        (*(*vessel).House).OldVScan = (((*(*vessel).House).OldVScan as i64)
+                            | ((1_i64) << ((*(*vessel).Class).Type as i32)))
+                            as u32;
                     }
                 }
             }
@@ -17914,8 +17941,7 @@ impl HouseClass {
                             &raw mut (*ini),
                             hname,
                             c"TechLevel".as_ptr(),
-                            ((*std::cell::LazyCell::force_mut(&mut *&raw mut Scen_65)).Scenario
-                                as i32),
+                            (*std::cell::LazyCell::force_mut(&mut *&raw mut Scen_65)).Scenario,
                         )
                     });
                     (*p).Control.MaxBuilding = ((unsafe {
@@ -17953,9 +17979,9 @@ impl HouseClass {
                     if (((*p).Control.MaxVessel) == (0_u32)) {
                         (*p).Control.MaxVessel = (*p).Control.MaxUnit;
                     }
-                    (*p).Control.InitialCredits = (((unsafe {
+                    (*p).Control.InitialCredits = ((unsafe {
                         CCINIClass::Get_Int(&raw mut (*ini), hname, c"Credits".as_ptr(), 0)
-                    }) * (100)) as i64);
+                    }) * (100));
                     (*p).Credits = (*p).Control.InitialCredits;
                     let mut iq: i32 =
                         (unsafe { CCINIClass::Get_Int(&raw mut (*ini), hname, c"IQ".as_ptr(), 0) });
@@ -18038,7 +18064,7 @@ impl HouseClass {
                                     &raw mut (*ini),
                                     name,
                                     c"Credits".as_ptr(),
-                                    ((((*p).Control.InitialCredits) / (100_i64)) as i32),
+                                    (((*p).Control.InitialCredits) / (100)),
                                 )
                             });
                         }

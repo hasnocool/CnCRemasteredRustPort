@@ -1,3 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // mapeditstub.cpp -- recorder definitions for REDALERT/MAPEDPLC.CPP
 // closure. Translated with the unit; lib.rs mirrors the record
 // accessors.
@@ -437,7 +442,7 @@ void MouseClass::Set_Cursor_Shape(short const *shape)
 	record.LastCursorShapeFirst = shape ? (int)shape[0] : -99;
 }
 
-long MouseClass::Overpass(void)
+cnc_long MouseClass::Overpass(void)
 {
 	record.OverpassCalls++;
 	return (record.OverpassValue);
@@ -798,8 +803,8 @@ int MapEditClass::Team_Members(HousesType house)
 
 
 TickCountClass TickCount;
-unsigned long TickCountClass::operator()(void) const { return (record.TickCountValue); }
-TickCountClass::operator unsigned long(void) const { return (record.TickCountValue); }
+cnc_ulong TickCountClass::operator()(void) const { return (record.TickCountValue); }
+TickCountClass::operator cnc_ulong(void) const { return (record.TickCountValue); }
 
 DirType KN_To_Facing(KeyNumType input) { return ((DirType)(input & 0xFF)); }
 
@@ -842,7 +847,7 @@ void MouseClass::Set_Cursor_Pos(CELL cell)
 }
 
 void Fancy_Text_Print(char const *text, int x, int y, RemapControlType *scheme,
-	int color, TextPrintType flags, long value)
+	int color, TextPrintType flags, cnc_long value)
 {
 	(void)x; (void)y; (void)scheme; (void)color; (void)value;
 	record.FancyTextCalls++;
@@ -976,7 +981,7 @@ void CNC_MAPEDIT_Pooled_Set(int idx, int field, long long value)
 	case 5: o->RTTI_ = (int)value; break;
 	case 6: ((TechnoClass *)o)->PrimaryFacing.Set((DirType)value); break;
 	case 7: o->Strength = (int)value; break;
-	case 8: o->TargetVal = (long)value; break;
+	case 8: o->TargetVal = (cnc_long)value; break;
 	case 9: o->Mission = (int)value; break;
 	case 10: o->HealthRatio = (int)value; break;
 	case 13: ((BuildingClass *)o)->IsAllowedToSell = value != 0; break;
@@ -1049,7 +1054,7 @@ void CNC_MAPEDIT_SelectTriggerResult_Set(int result) { record.SelectTriggerResul
 void CNC_MAPEDIT_SelectTeamResult_Set(int result) { record.SelectTeamResult = result; }
 void CNC_MAPEDIT_TeamMembersResult_Set(int result) { record.TeamMembersResult = result; }
 void CNC_MAPEDIT_ScrollMapResult_Set(int result) { record.MouseScrollMapResult = result; }
-void CNC_MAPEDIT_TickCount_Set(int value) { record.TickCountValue = (unsigned long)value; }
+void CNC_MAPEDIT_TickCount_Set(int value) { record.TickCountValue = (cnc_ulong)value; }
 void CNC_MAPEDIT_Down_Set(int value) { record.DownResult = value; }
 void CNC_MAPEDIT_DebugMap_Set(int value) { Debug_Map = value != 0; }
 void CNC_MAPEDIT_SessionType_Set(int value) { Session.Type = value; }

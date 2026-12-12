@@ -138,7 +138,7 @@ unsafe impl<T> Sync for PRECISION_3_SyncCell<T> {}
 unsafe impl<T> Send for PRECISION_3_SyncCell<T> {}
 
 unsafe fn __static_init_PRECISION_3() -> PRECISION_3_SyncCell<u32> {
-    PRECISION_3_SyncCell(unsafe {  (((1) << (16)) as u32) 
+    PRECISION_3_SyncCell(unsafe {  (((1) << (16)) as u32)
     })
 }
 
@@ -212,7 +212,7 @@ impl Default for fixed {
         unsafe {
             {
                 let mut __v: fixed = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -289,7 +289,7 @@ impl Default for StageClass {
         unsafe {
             {
                 let mut __v: StageClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -310,7 +310,7 @@ impl Default for HouseTypeClass {
         unsafe {
             {
                 let mut __v: HouseTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -349,7 +349,7 @@ impl Default for HouseClass {
         unsafe {
             {
                 let mut __v: HouseClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -391,7 +391,7 @@ impl Default for TechnoTypeClass {
         unsafe {
             {
                 let mut __v: TechnoTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -433,7 +433,7 @@ impl Default for FactoryPoolClass {
         unsafe {
             {
                 let mut __v: FactoryPoolClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -835,7 +835,7 @@ unsafe impl<T> Sync for Frame_0_SyncCell<T> {}
 unsafe impl<T> Send for Frame_0_SyncCell<T> {}
 
 unsafe fn __static_init_Frame_0() -> Frame_0_SyncCell<i32> {
-    Frame_0_SyncCell(unsafe {  0 
+    Frame_0_SyncCell(unsafe {  0
     })
 }
 
@@ -868,7 +868,7 @@ unsafe impl<T> Sync for GameActive_1_SyncCell<T> {}
 unsafe impl<T> Send for GameActive_1_SyncCell<T> {}
 
 unsafe fn __static_init_GameActive_1() -> GameActive_1_SyncCell<bool> {
-    GameActive_1_SyncCell(unsafe {  false 
+    GameActive_1_SyncCell(unsafe {  false
     })
 }
 
@@ -901,7 +901,7 @@ unsafe impl<T> Sync for ScenarioInit_2_SyncCell<T> {}
 unsafe impl<T> Send for ScenarioInit_2_SyncCell<T> {}
 
 unsafe fn __static_init_ScenarioInit_2() -> ScenarioInit_2_SyncCell<i32> {
-    ScenarioInit_2_SyncCell(unsafe {  0 
+    ScenarioInit_2_SyncCell(unsafe {  0
     })
 }
 
@@ -934,13 +934,13 @@ unsafe impl<T> Sync for Factories_7_SyncCell<T> {}
 unsafe impl<T> Send for Factories_7_SyncCell<T> {}
 
 unsafe fn __static_init_Factories_7() -> Factories_7_SyncCell<FactoryPoolClass> {
-    Factories_7_SyncCell(unsafe { 
+    Factories_7_SyncCell(unsafe {
         {
             let mut __v: FactoryPoolClass = std::mem::zeroed();
-            
+
             __v
         }
-    
+
     })
 }
 
@@ -973,7 +973,7 @@ unsafe impl<T> Sync for FACTORY_POOL_SLOTS_8_SyncCell<T> {}
 unsafe impl<T> Send for FACTORY_POOL_SLOTS_8_SyncCell<T> {}
 
 unsafe fn __static_init_FACTORY_POOL_SLOTS_8() -> FACTORY_POOL_SLOTS_8_SyncCell<i32> {
-    FACTORY_POOL_SLOTS_8_SyncCell(unsafe {  16 
+    FACTORY_POOL_SLOTS_8_SyncCell(unsafe {  16
     })
 }
 
@@ -1006,7 +1006,7 @@ unsafe impl<T> Sync for FactoryStorage_9_SyncCell<T> {}
 unsafe impl<T> Send for FactoryStorage_9_SyncCell<T> {}
 
 unsafe fn __static_init_FactoryStorage_9() -> FactoryStorage_9_SyncCell<[[u8; 256]; 16]> {
-    FactoryStorage_9_SyncCell(unsafe {  [[0_u8; 256]; 16] 
+    FactoryStorage_9_SyncCell(unsafe {  [[0_u8; 256]; 16]
     })
 }
 
@@ -1039,7 +1039,7 @@ unsafe impl<T> Sync for FactorySlotUsed_10_SyncCell<T> {}
 unsafe impl<T> Send for FactorySlotUsed_10_SyncCell<T> {}
 
 unsafe fn __static_init_FactorySlotUsed_10() -> FactorySlotUsed_10_SyncCell<[bool; 16]> {
-    FactorySlotUsed_10_SyncCell(unsafe {  [false; 16] 
+    FactorySlotUsed_10_SyncCell(unsafe {  [false; 16]
     })
 }
 

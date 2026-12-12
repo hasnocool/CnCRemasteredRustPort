@@ -72,10 +72,10 @@ def assert_shape(text: str) -> None:
             "Next pointer" % (object_class,))
 
     foot = fields(struct_body(text, "FootClass"))
-    if foot != list(RECORDER):
+    if foot != [("Next", "*mut ObjectClass")] + list(RECORDER):
         raise SystemExit(
-            "patch_cargo_td_output: FootClass is %r, the raw translation "
-            "dropped the base's Next and kept the recorder" % (foot,))
+            "patch_cargo_td_output: FootClass is %r, expected the base's "
+            "Next (hoisted by normalize --hierarchy) then the recorder" % (foot,))
 
     cargo = fields(struct_body(text, "CargoClass"))
     if cargo != list(FIELDS):
@@ -128,16 +128,16 @@ def assert_shape(text: str) -> None:
                 "patch_cargo_td_output: the upcast site %r is missing"
                 % needle)
 
+def tidy_footclass(text: str) -> str:
+    """Drop the blank line the normaliser's hoist leaves after `Next`."""
+    old = "    pub Next: *mut ObjectClass,\n\n    pub Id: i32,"
+    if old not in text:
+        raise SystemExit(
+            "patch_cargo_td_output: the hoisted Next/Id shape changed")
+    return text.replace(
+        old, "    pub Next: *mut ObjectClass,\n    pub Id: i32,", 1)
 
-def hoist_next(text: str) -> str:
-    """Put the base's `Next` first in the derived `FootClass`."""
-    body = struct_body(text, "FootClass")
-    if "pub Next:" in body:
-        return text
-    fixed = body.replace("pub struct FootClass {",
-                         "pub struct FootClass {\n    pub Next: *mut ObjectClass,",
-                         1)
-    return text.replace(body, fixed, 1)
+
 
 
 def restore_upcasts(text: str) -> str:
@@ -171,7 +171,7 @@ def restore_constructor(text: str) -> str:
            "        unsafe {\n"
            "            {\n"
            "                let mut __v: CargoClass = std::mem::zeroed();\n"
-           "                \n"
+           "\n"
            "                __v\n"
            "            }\n"
            "        }\n"
@@ -211,7 +211,7 @@ def main() -> int:
         return 2
     text = Path(sys.argv[1]).read_text()
     assert_shape(text)
-    text = hoist_next(text)
+    text = tidy_footclass(text)
     text = restore_upcasts(text)
     text = publish_fields(text)
     text = restore_constructor(text)

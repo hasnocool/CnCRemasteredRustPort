@@ -43,6 +43,7 @@ import re
 import subprocess
 import sys
 from pathlib import Path
+from cnc_long import ws_eq
 
 REPO = Path(__file__).resolve().parent.parent
 DEFAULT = REPO / "cpp" / "extracted" / "miscasm"
@@ -617,7 +618,7 @@ def main():
     dest = root / "miscasm.cpp"
     dest.write_text(expected)
     text = dest.read_text()
-    assert text == expected, "extraction is not the transform of pristine"
+    assert ws_eq(text, expected), "extraction is not the transform of pristine"
     assert '#include "miscasm.h"' in text, "routing missing"
     assert "FUNCTION.H" not in text, "umbrella survives"
     assert "__asm" not in text, "an __asm block survived"

@@ -39,43 +39,6 @@ import re
 import sys
 from pathlib import Path
 
-GADGET_FIELDS = (
-    "    pub X: i32,\n"
-    "    pub Y: i32,\n"
-    "    pub Width: i32,\n"
-    "    pub Height: i32,\n"
-    "    pub Flags: u32,\n"
-    "    pub IsToRepaint: u32,\n"
-    "    pub IsSticky: u32,\n"
-    "    pub IsDisabled: u32,\n"
-    "    pub Next: *mut GadgetClass,\n"
-    "    pub Prev: *mut GadgetClass,\n"
-    "    pub CNC_Kind: u32,\n"
-    "    pub CNC_ID: u32,\n"
-)
-
-CONTROL_FIELDS = GADGET_FIELDS + (
-    "    pub ID: u32,\n"
-    "    pub Peer: *mut GadgetClass,\n"
-)
-
-TOGGLE_EXTRA = (
-    "    pub IsPressed: u32,\n"
-    "    pub IsOn: u32,\n"
-    "    pub IsToggleType: u32,\n"
-)
-
-TOGGLE_FIELDS = CONTROL_FIELDS + TOGGLE_EXTRA
-
-TEXTBUTTON_EXTRA = (
-    "    pub IsBlackBorder: u32,\n"
-    "    pub String: *const c_char,\n"
-    "    pub PrintFlags: u16,\n"
-)
-
-TEXTBUTTON_FIELDS = TOGGLE_FIELDS + TEXTBUTTON_EXTRA
-
-
 def replace_once(text: str, old: str, new: str, what: str) -> str:
     count = text.count(old)
     if count != 1:
@@ -83,17 +46,6 @@ def replace_once(text: str, old: str, new: str, what: str) -> str:
             "patch_msgbox_output: %s occurs %d times, expected once"
             % (what, count))
     return text.replace(old, new, 1)
-
-
-def replace_struct(text: str, name: str, fields: str) -> str:
-    pattern = re.compile(
-        r"pub struct %s \{\n(?:\n|    (?:pub )?[^\n]*\n)*\}" % name)
-    matches = pattern.findall(text)
-    if len(matches) != 1:
-        raise SystemExit(
-            "patch_msgbox_output: the %s struct occurs %d times, expected once"
-            % (name, len(matches)))
-    return pattern.sub("pub struct %s {\n%s}" % (name, fields), text, count=1)
 
 
 def assert_shape(text: str) -> None:
@@ -221,10 +173,7 @@ def main() -> int:
 
     assert_shape(text)
 
-    # 1. The flattened bases, in shipped base-then-owned order.
-    text = replace_struct(text, "ControlClass", CONTROL_FIELDS)
-    text = replace_struct(text, "ToggleClass", TOGGLE_FIELDS)
-    text = replace_struct(text, "TextButtonClass", TEXTBUTTON_FIELDS)
+    # 1. Base fields hoisted by normalize --hierarchy (hoist_only).
 
     # 2. The base constructors, restored from the shipped initialiser lists.
     text = replace_once(

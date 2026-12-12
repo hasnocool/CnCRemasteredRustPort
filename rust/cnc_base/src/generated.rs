@@ -248,7 +248,7 @@ impl Default for DynamicVectorClass_BaseNodeClass_ {
             {
                 let mut __v: DynamicVectorClass_BaseNodeClass_ =
                     std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -371,7 +371,7 @@ impl Default for BaseNodeClass {
         unsafe {
             {
                 let mut __v: BaseNodeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }

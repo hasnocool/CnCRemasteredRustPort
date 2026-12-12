@@ -16,17 +16,17 @@ def main():
     src, dst = Path(sys.argv[1]), Path(sys.argv[2])
     text = src.read_text()
     assert "CountDownTimerClass" in text, "CountDownTimerClass missing"
-    old_struct = "pub struct CountDownTimerClass {\n    DelayTime: i64,\n}"
+    old_struct = "pub struct CountDownTimerClass {\n    DelayTime: i32,\n}"  # cnc_long pin: long -> i32
     assert text.count(old_struct) == 1, "CountDownTimerClass struct shape"
     text = text.replace(old_struct,
-        "pub struct CountDownTimerClass {\n    Started: i64,\n    Accumulated: i64,\n    TickType: BaseTimerEnum,\n    DelayTime: i64,\n}")
+        "pub struct CountDownTimerClass {\n    Started: i32,\n    Accumulated: i32,\n    TickType: BaseTimerEnum,\n    DelayTime: i32,\n}")
     text = re.sub(r"(?<![A-Za-z0-9_])TimerClass::(Reset|Stop|Start|Time|Set)\(this(?=[,)])", r"TimerClass::\1(this as *mut TimerClass", text)
-    old_c1 = "        (&raw mut (*this).DelayTime).write(0_i64);\n        (unsafe { CountDownTimerClass::Set(this, set, on) });"
+    old_c1 = "        (&raw mut (*this).DelayTime).write(0_i32);\n        (unsafe { CountDownTimerClass::Set(this, set, on) });"
     assert text.count(old_c1) == 1, "construct_1 body"
-    text = text.replace(old_c1, "        (&raw mut (*this).DelayTime).write(0_i64);\n        (unsafe { TimerClass::construct(this as *mut TimerClass, timer, on) });\n        (unsafe { CountDownTimerClass::Set(this, set, on) });")
-    old_c2 = "        (&raw mut (*this).DelayTime).write(0_i64);\n        (*this).DelayTime = 0_i64;"
+    text = text.replace(old_c1, "        (&raw mut (*this).DelayTime).write(0_i32);\n        (unsafe { TimerClass::construct(this as *mut TimerClass, timer, on) });\n        (unsafe { CountDownTimerClass::Set(this, set, on) });")
+    old_c2 = "        (&raw mut (*this).DelayTime).write(0_i32);\n        (*this).DelayTime = 0;"
     assert text.count(old_c2) == 1, "construct_2 body"
-    text = text.replace(old_c2, "        (&raw mut (*this).DelayTime).write(0_i64);\n        (unsafe { TimerClass::construct(this as *mut TimerClass, timer, 0) });\n        (*this).DelayTime = 0_i64;")
+    text = text.replace(old_c2, "        (&raw mut (*this).DelayTime).write(0_i32);\n        (unsafe { TimerClass::construct(this as *mut TimerClass, timer, 0) });\n        (*this).DelayTime = 0;")
     text = re.sub(r"\b(CNC_TIMERDWN_W32_[A-Za-z]+?)_\d+\b", r"\1", text)
     dst.write_text(text)
     return 0

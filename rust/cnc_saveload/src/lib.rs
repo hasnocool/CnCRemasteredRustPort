@@ -524,7 +524,7 @@ pub extern "C" fn cnc_saveload_object_new() -> *mut ObjectClass {
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_saveload_object_set_target(p: *mut ObjectClass, t: i64) {
-    (*p).ITarget = t;
+    (*p).ITarget = t as i32;
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_saveload_object_set_type(

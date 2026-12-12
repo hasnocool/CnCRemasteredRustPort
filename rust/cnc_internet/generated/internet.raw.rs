@@ -6,6 +6,14 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub type HousesType = libc::c_char;
 pub const HousesType_HOUSE_NONE: HousesType = -1;
 pub const HousesType_HOUSE_SPAIN: HousesType = 0;
@@ -517,15 +525,15 @@ impl RawFileClass {
     }
 }
 impl RawFileClass {
-    pub unsafe fn Read(this: *mut Self, mut buffer: *mut ::libc::c_void, mut size: i64) -> i64 {
-        let mut n: i64 = size;
+    pub unsafe fn Read(this: *mut Self, mut buffer: *mut ::libc::c_void, mut size: i32) -> i32 {
+        let mut n: i32 = size;
         (*std::cell::LazyCell::force_mut(&mut *&raw mut record_8))
             .RawReadCalls
             .postfix_inc();
-        if ((n) > ((*std::cell::LazyCell::force_mut(&mut *&raw mut record_8)).RawFillLen as i64)) {
-            n = ((*std::cell::LazyCell::force_mut(&mut *&raw mut record_8)).RawFillLen as i64);
+        if ((n) > ((*std::cell::LazyCell::force_mut(&mut *&raw mut record_8)).RawFillLen)) {
+            n = (*std::cell::LazyCell::force_mut(&mut *&raw mut record_8)).RawFillLen;
         }
-        if (!(buffer).is_null()) && ((n) > (0_i64)) {
+        if (!(buffer).is_null()) && ((n) > (0)) {
             {
                 let mut __tmp_0 = { (n as usize) };
                 if __tmp_0 != 0 {
@@ -544,11 +552,11 @@ impl RawFileClass {
     }
 }
 impl RawFileClass {
-    pub unsafe fn Size(this: *mut Self) -> i64 {
+    pub unsafe fn Size(this: *mut Self) -> i32 {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut record_8))
             .RawSizeCalls
             .postfix_inc();
-        return (((*std::cell::LazyCell::force_mut(&mut *&raw mut record_8)).RawSizeVal) as i64);
+        return ((*std::cell::LazyCell::force_mut(&mut *&raw mut record_8)).RawSizeVal);
     }
 }
 impl CCFileClass {}
@@ -561,16 +569,15 @@ impl CCFileClass {
     }
 }
 impl CCFileClass {
-    pub unsafe fn Read(this: *mut Self, mut buffer: *mut ::libc::c_void, mut size: i64) -> i64 {
-        let mut n: i64 = size;
+    pub unsafe fn Read(this: *mut Self, mut buffer: *mut ::libc::c_void, mut size: i32) -> i32 {
+        let mut n: i32 = size;
         (*std::cell::LazyCell::force_mut(&mut *&raw mut record_8))
             .CCFileReadCalls
             .postfix_inc();
-        if ((n) > ((*std::cell::LazyCell::force_mut(&mut *&raw mut record_8)).CCFileFillLen as i64))
-        {
-            n = ((*std::cell::LazyCell::force_mut(&mut *&raw mut record_8)).CCFileFillLen as i64);
+        if ((n) > ((*std::cell::LazyCell::force_mut(&mut *&raw mut record_8)).CCFileFillLen)) {
+            n = (*std::cell::LazyCell::force_mut(&mut *&raw mut record_8)).CCFileFillLen;
         }
-        if (!(buffer).is_null()) && ((n) > (0_i64)) {
+        if (!(buffer).is_null()) && ((n) > (0)) {
             {
                 let mut __tmp_1 = { (n as usize) };
                 if __tmp_1 != 0 {
@@ -1028,6 +1035,22 @@ pub unsafe fn CNC_INTERNET_Scenario_Count_Set_36(mut count: i32) {
         .Scenarios
         .ItemCount = count;
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub static mut PlanetWestwoodHandle_38: std::cell::LazyCell<[libc::c_char; 7]> =
     std::cell::LazyCell::new(|| unsafe { std::mem::transmute(*b"Handle\0") });
 pub static mut PlanetWestwoodPassword_39: std::cell::LazyCell<[libc::c_char; 9]> =
@@ -1036,14 +1059,14 @@ pub static mut PlanetWestwoodIPAddress_11: std::cell::LazyCell<[libc::c_char; 40
     std::cell::LazyCell::new(|| unsafe {
         std::mem::transmute(*b"206.154.108.87\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0")
     });
-pub static mut PlanetWestwoodPortNumber_12: std::cell::LazyCell<i64> =
-    std::cell::LazyCell::new(|| unsafe { 1234_i64 });
+pub static mut PlanetWestwoodPortNumber_12: std::cell::LazyCell<i32> =
+    std::cell::LazyCell::new(|| unsafe { 1234 });
 pub static mut PlanetWestwoodIsHost_13: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { false });
-pub static mut PlanetWestwoodGameID_40: std::cell::LazyCell<u64> =
-    std::cell::LazyCell::new(|| unsafe { 0_u64 });
-pub static mut PlanetWestwoodStartTime_41: std::cell::LazyCell<u64> =
-    std::cell::LazyCell::new(|| unsafe { 0_u64 });
+pub static mut PlanetWestwoodGameID_40: std::cell::LazyCell<u32> =
+    std::cell::LazyCell::new(|| unsafe { 0_u32 });
+pub static mut PlanetWestwoodStartTime_41: std::cell::LazyCell<u32> =
+    std::cell::LazyCell::new(|| unsafe { 0_u32 });
 pub static mut WChatHWND_42: std::cell::LazyCell<*mut ::libc::c_void> =
     std::cell::LazyCell::new(|| unsafe { std::ptr::null_mut() });
 pub static mut GameStatisticsPacketSent_43: std::cell::LazyCell<bool> =
@@ -1084,7 +1107,7 @@ pub unsafe fn Check_From_WChat_48(mut wchat_name: *mut libc::c_char) {
     {
         if !(wchat_name).is_null() {
             (unsafe {
-                let _size: i64 = (unsafe { RawFileClass::Size(&raw mut wchat_file) });
+                let _size: i32 = (unsafe { RawFileClass::Size(&raw mut wchat_file) });
                 RawFileClass::Read(
                     &raw mut wchat_file,
                     (ini_file as *mut ::libc::c_void),
@@ -1156,7 +1179,7 @@ pub unsafe fn Check_From_WChat_48(mut wchat_name: *mut libc::c_char) {
             return;
         }
         (*std::cell::LazyCell::force_mut(&mut *&raw mut PlanetWestwoodPortNumber_12)) =
-            (unsafe { atol_50((key_string.as_mut_ptr()).cast_const()) });
+            ((unsafe { atol_50((key_string.as_mut_ptr()).cast_const()) }) as i32);
         key_string[(0) as usize] = (0 as libc::c_char);
         (unsafe {
             let _retbuffer: *mut libc::c_char = key_string.as_mut_ptr();
@@ -1236,7 +1259,7 @@ pub unsafe fn Read_Game_Options_52(mut name: *mut libc::c_char) -> i32 {
                 CCFileClass::Read(
                     &raw mut file,
                     (buffer as *mut ::libc::c_void),
-                    (((8192) - (1)) as i64),
+                    ((8192) - (1)),
                 )
             });
             (unsafe { CCFileClass::Close(&raw mut file) });
@@ -1393,7 +1416,7 @@ pub unsafe fn Read_Game_Options_52(mut name: *mut libc::c_char) -> i32 {
             0,
             (buffer).cast_const(),
         )
-    }) as u64);
+    }) as u32);
     (*std::cell::LazyCell::force_mut(&mut *&raw mut PlanetWestwoodStartTime_41)) = ((unsafe {
         WWGetPrivateProfileInt_18(
             c"Internet".as_ptr(),
@@ -1401,7 +1424,7 @@ pub unsafe fn Read_Game_Options_52(mut name: *mut libc::c_char) -> i32 {
             0,
             (buffer).cast_const(),
         )
-    }) as u64);
+    }) as u32);
     (*std::cell::LazyCell::force_mut(&mut *&raw mut WChatHWND_42)) = ((unsafe {
         WWGetPrivateProfileInt_18(
             c"Internet".as_ptr(),

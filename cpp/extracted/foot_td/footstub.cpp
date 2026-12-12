@@ -1,3 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // Recorder/config TU for the foot_td closure (based on technostub.cpp).
 // The recorder definitions and global state for `house.cpp` -- the Tiberian
 // Dawn copy. This translation unit is the harness's second TU and is not
@@ -5,7 +10,7 @@
 #include "footstub.h"
 #include "foot.h"
 
-long Frame = 0;
+cnc_long Frame = 0;
 MapClass Map;
 DynamicVectorClass<HouseClass *> Houses;
 HouseClass * PlayerPtr = 0;
@@ -244,7 +249,7 @@ COORDINATE MapClass::Nearby_Location(CELL cell) { return(Cell_Coord(cell)); }
 bool MapClass::Passes_Proximity_Check(TechnoTypeClass const * type, HousesType house, short const * list, CELL cell) { (void)type; (void)house; (void)list; (void)cell; return(false); }
 
 
-TeamTypeClass const * TeamTypeClass::Suggested_New_Team(HouseClass * house, unsigned long uscan, unsigned long iscan, bool alertcheck) { (void)house; (void)uscan; (void)iscan; (void)alertcheck; return(0); }
+TeamTypeClass const * TeamTypeClass::Suggested_New_Team(HouseClass * house, cnc_ulong uscan, cnc_ulong iscan, bool alertcheck) { (void)house; (void)uscan; (void)iscan; (void)alertcheck; return(0); }
 
 int GameOptionsClass::Normalize_Delay(int delay) { return(delay); }
 int IPXManagerClass::Num_Connections(void) { return(0); }
@@ -335,7 +340,7 @@ bool HouseClass::Is_Ally(HousesType house) const { (void)house; return(false); }
 bool HouseClass::Is_Ally(HouseClass const * house) const { (void)house; return(false); }
 bool HouseClass::Is_Ally(ObjectClass const * object) const { (void)object; return(false); }
 unsigned char const * HouseClass::Remap_Table(bool blushing, bool unit) const { (void)blushing; (void)unit; static unsigned char const table[256] = {0}; return(table); }
-long HouseClass::Available_Money(void) const { return(0); }
+cnc_long HouseClass::Available_Money(void) const { return(0); }
 void HouseClass::Spend_Money(unsigned money) { (void)money; }
 int HouseClass::Power_Fraction(void) const { return(0); }
 void HouseClass::Tracking_Remove(TechnoClass const * techno) { (void)techno; }
@@ -369,8 +374,8 @@ void MissionClass::AI(void) {}
 void MissionClass::Override_Mission(MissionType mission, TARGET tarcom, TARGET navcom) { Mission = mission; SuspendedMission = mission; (void)tarcom; (void)navcom; }
 bool MissionClass::Restore_Mission(void) { return(false); }
 
-RadioMessageType RadioClass::Receive_Message(RadioClass * from, RadioMessageType message, long & param) { (void)from; (void)message; (void)param; return(RADIO_STATIC); }
-RadioMessageType RadioClass::Transmit_Message(RadioMessageType message, long & param, RadioClass * to) { (void)message; (void)param; (void)to; return(RADIO_STATIC); }
+RadioMessageType RadioClass::Receive_Message(RadioClass * from, RadioMessageType message, cnc_long & param) { (void)from; (void)message; (void)param; return(RADIO_STATIC); }
+RadioMessageType RadioClass::Transmit_Message(RadioMessageType message, cnc_long & param, RadioClass * to) { (void)message; (void)param; (void)to; return(RADIO_STATIC); }
 RadioMessageType RadioClass::Transmit_Message(RadioMessageType message, RadioClass * to) { (void)message; (void)to; return(RADIO_STATIC); }
 RadioMessageType RadioClass::Transmit_Message(RadioMessageType message) { (void)message; return(RADIO_STATIC); }
 void RadioClass::Debug_Dump(MonoClass *mono) const { (void)mono; }
@@ -473,7 +478,7 @@ struct CNC_FootTd_Record {
 	int OutListAdd_LastType;
 	int OutListAdd_LastHouse;
 	unsigned OutListAdd_LastCoord;
-	long OutListAdd_LastData;
+	cnc_long OutListAdd_LastData;
 	int OverlapList_Calls;
 	int TargetLegal_Calls;
 	int TargetLegal_Last;
@@ -502,7 +507,7 @@ void CNC_FootTd_Record_Reset(void) {
 	CNC_FootTd_Record fresh = { 0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0,0, 0,0,0,1, 0,0, 0,0,0,1, 0,0,-1, 0,0,0,0, 0,1, 0,1, 0, 0,0, 0,0,0,0, 0,0, 0,0, 0,0,0,0,0,0, 0,0,0, 0,0,0,0, 0,0, 0,0, 0,0, 0,0, 0,0 };
 	Record = fresh;
 }
-void CNC_FootTd_Set_Frame(long v) { Frame = v; }
+void CNC_FootTd_Set_Frame(cnc_long v) { Frame = v; }
 void CNC_FootTd_Set_GameActive(int v) { GameActive = v != 0; }
 void CNC_FootTd_Set_SpecialFlag(int v) { SpecialFlag = v != 0; }
 void CNC_FootTd_Set_MPlayerBlitz(int v) { MPlayerBlitz = v; }
@@ -731,7 +736,7 @@ bool TechnoClass::Mark(MarkType mark) { (void)mark; return(false); }
 void TechnoClass::Per_Cell_Process(bool center) { (void)center; }
 void TechnoClass::Override_Mission(MissionType mission, TARGET tarcom, TARGET navcom) { (void)tarcom; (void)navcom; Mission = mission; SuspendedMission = mission; }
 bool TechnoClass::Restore_Mission(void) { return(false); }
-RadioMessageType TechnoClass::Receive_Message(RadioClass * from, RadioMessageType message, long & param) { (void)from; (void)message; (void)param; return(RADIO_STATIC); }
+RadioMessageType TechnoClass::Receive_Message(RadioClass * from, RadioMessageType message, cnc_long & param) { (void)from; (void)message; (void)param; return(RADIO_STATIC); }
 void TechnoClass::Debug_Dump(MonoClass *mono) const { (void)mono; }
 bool TechnoClass::Unlimbo(COORDINATE coord, DirType dir) { (void)dir; Coord = coord; IsInLimbo = 0; return(true); }
 int TechnoClass::Weapon_Range(int which) const { (void)which; return(0); }
@@ -747,7 +752,7 @@ short const * TechnoClass::Occupy_List(bool standing) const { (void)standing; st
 void FootClass::Code_Pointers(void) {}
 void FootClass::Decode_Pointers(void) {}
 TechnoTypeClass::TechnoTypeClass(
-		int name_, char const *ininame_, unsigned char level_, long pre_,
+		int name_, char const *ininame_, unsigned char level_, cnc_long pre_,
 		bool is_leader_, bool is_scanner_, bool is_nominal_, bool is_transporter_,
 		bool is_flammable_, bool is_crushable_, bool is_stealthy_, bool is_selectable_,
 		bool is_legal_target_, bool is_insignificant_, bool is_immune_, bool is_theater_,

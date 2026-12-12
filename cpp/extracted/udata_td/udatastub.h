@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // The closure `TIBERIANDAWN/UDATA.CPP` needs from the object model.
 //
 // UDATA.CPP includes `function.h`, the umbrella that pulls in the whole object
@@ -87,7 +90,7 @@ typedef int16_t CELL;
 typedef uint16_t LEPTON;
 
 /* `WWSTD.H`'s word spelling, verbatim. */
-#define MAKE_LONG(a,b) (((long)(a) << 16) | (long)((b)&0x0000FFFFL))
+#define MAKE_LONG(a,b) (((cnc_long)(a) << 16) | (cnc_long)((b)&0x0000FFFFL))
 
 /* `FUNCTION.H:757`: the shipped cell-to-coordinate composition. */
 inline COORDINATE Cell_Coord(CELL cell)

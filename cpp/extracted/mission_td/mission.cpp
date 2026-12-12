@@ -1,21 +1,24 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 /* $Header:   F:\projects\c&c\vcs\code\mission.cpv   2.18   16 Oct 1995 16:49:12   JOE_BOSTIC  $ */
 /***********************************************************************************************
- ***             C O N F I D E N T I A L  ---  W E S T W O O D   S T U D I O S               *** 
+ ***             C O N F I D E N T I A L  ---  W E S T W O O D   S T U D I O S               ***
  ***********************************************************************************************
  *                                                                                             *
  *                 Project Name : Command & Conquer                                            *
@@ -34,32 +37,32 @@
  *   MissionClass::Assign_Mission -- Give an order to a unit.                                  *
  *   MissionClass::Commence -- Start script with new order.                                    *
  *   MissionClass::Debug_Dump -- Dumps status values to mono screen.                           *
- *   MissionClass::Get_Mission -- Fetches the mission that this object is acting under.        * 
- *   MissionClass::MissionClass -- Default constructor for the mission object type.            * 
+ *   MissionClass::Get_Mission -- Fetches the mission that this object is acting under.        *
+ *   MissionClass::MissionClass -- Default constructor for the mission object type.            *
  *   MissionClass::Mission_From_Name -- Fetch order pointer from its name.                     *
- *   MissionClass::Mission_Name -- Converts a mission number into an ASCII string.             * 
+ *   MissionClass::Mission_Name -- Converts a mission number into an ASCII string.             *
  *   MissionClass::Overide_Mission -- temporarily overides the units mission                   *
  *   MissionClass::Restore_Mission -- Restores overidden mission                               *
- *   MissionClass::Set_Mission -- Sets the mission to the specified value.                     * 
+ *   MissionClass::Set_Mission -- Sets the mission to the specified value.                     *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
 
 #include	"mission.h"
-/*********************************************************************************************** 
- * MissionClass::MissionClass -- Default constructor for the mission object type.              * 
- *                                                                                             * 
- *    This is the default constructor for the mission class object. It sets the mission        * 
- *    handler into a default -- do nothing -- state.                                           * 
- *                                                                                             * 
- * INPUT:   none                                                                               * 
- *                                                                                             * 
- * OUTPUT:  none                                                                               * 
- *                                                                                             * 
- * WARNINGS:   none                                                                            * 
- *                                                                                             * 
- * HISTORY:                                                                                    * 
- *   01/23/1995 JLB : Created.                                                                 * 
+/***********************************************************************************************
+ * MissionClass::MissionClass -- Default constructor for the mission object type.              *
+ *                                                                                             *
+ *    This is the default constructor for the mission class object. It sets the mission        *
+ *    handler into a default -- do nothing -- state.                                           *
+ *                                                                                             *
+ * INPUT:   none                                                                               *
+ *                                                                                             *
+ * OUTPUT:  none                                                                               *
+ *                                                                                             *
+ * WARNINGS:   none                                                                            *
+ *                                                                                             *
+ * HISTORY:                                                                                    *
+ *   01/23/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
-MissionClass::MissionClass(void) 
+MissionClass::MissionClass(void)
 {
 	Status = 0;
 	Timer = 0;
@@ -90,44 +93,44 @@ int MissionClass::Mission_Repair(void) {return TICKS_PER_SECOND*30;};
 int MissionClass::Mission_Missile(void) {return TICKS_PER_SECOND*30;};
 
 
-/*********************************************************************************************** 
- * MissionClass::Set_Mission -- Sets the mission to the specified value.                       * 
- *                                                                                             * 
- *    Use this routine to set the current mission for this object. This routine will blast     * 
- *    over the current mission, bypassing the queue method. Call it when the mission needs     * 
- *    to be changed immediately.                                                               * 
- *                                                                                             * 
- * INPUT:   mission  -- The mission to set to.                                                 * 
- *                                                                                             * 
- * OUTPUT:  none                                                                               * 
- *                                                                                             * 
- * WARNINGS:   none                                                                            * 
- *                                                                                             * 
- * HISTORY:                                                                                    * 
- *   01/23/1995 JLB : Created.                                                                 * 
+/***********************************************************************************************
+ * MissionClass::Set_Mission -- Sets the mission to the specified value.                       *
+ *                                                                                             *
+ *    Use this routine to set the current mission for this object. This routine will blast     *
+ *    over the current mission, bypassing the queue method. Call it when the mission needs     *
+ *    to be changed immediately.                                                               *
+ *                                                                                             *
+ * INPUT:   mission  -- The mission to set to.                                                 *
+ *                                                                                             *
+ * OUTPUT:  none                                                                               *
+ *                                                                                             *
+ * WARNINGS:   none                                                                            *
+ *                                                                                             *
+ * HISTORY:                                                                                    *
+ *   01/23/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
 void MissionClass::Set_Mission(MissionType mission)
 {
-	Mission = mission; 
+	Mission = mission;
 	MissionQueue = MISSION_NONE;
 }
 
 
-/*********************************************************************************************** 
- * MissionClass::Get_Mission -- Fetches the mission that this object is acting under.          * 
- *                                                                                             * 
- *    Use this routine to fetch the mission that this object is CURRENTLY acting under. The    * 
- *    mission queue may be filled with a immanent mission change, but this routine does not    * 
- *    consider that. It only returns the CURRENT mission.                                      * 
- *                                                                                             * 
- * INPUT:   none                                                                               * 
- *                                                                                             * 
- * OUTPUT:  Returns with the mission that this unit is currently following.                    * 
- *                                                                                             * 
- * WARNINGS:   none                                                                            * 
- *                                                                                             * 
- * HISTORY:                                                                                    * 
- *   01/23/1995 JLB : Created.                                                                 * 
+/***********************************************************************************************
+ * MissionClass::Get_Mission -- Fetches the mission that this object is acting under.          *
+ *                                                                                             *
+ *    Use this routine to fetch the mission that this object is CURRENTLY acting under. The    *
+ *    mission queue may be filled with a immanent mission change, but this routine does not    *
+ *    consider that. It only returns the CURRENT mission.                                      *
+ *                                                                                             *
+ * INPUT:   none                                                                               *
+ *                                                                                             *
+ * OUTPUT:  Returns with the mission that this unit is currently following.                    *
+ *                                                                                             *
+ * WARNINGS:   none                                                                            *
+ *                                                                                             *
+ * HISTORY:                                                                                    *
+ *   01/23/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
 MissionType MissionClass::Get_Mission(void) const
 {
@@ -155,7 +158,7 @@ void MissionClass::Debug_Dump(MonoClass *mono) const
 {
 	mono->Set_Cursor(21, 1);mono->Printf("%5.5s[%4.4s]", MissionClass::Mission_Name(Mission), MissionClass::Mission_Name(MissionQueue));
 //	mono->Text_Print(MissionClass::Mission_Name(Mission), 21, 1);
-	mono->Set_Cursor(20, 7);mono->Printf("%2d", (long)Timer);
+	mono->Set_Cursor(20, 7);mono->Printf("%2d", (cnc_long)Timer);
 	mono->Set_Cursor(74, 1);mono->Printf("%2d", Status);
 
 	ObjectClass::Debug_Dump(mono);
@@ -178,7 +181,7 @@ void MissionClass::Debug_Dump(MonoClass *mono) const
  *                                                                                             *
  * HISTORY:                                                                                    *
  *   04/23/1994 JLB : Created.                                                                 *
- *   06/25/1995 JLB : Added new missions.                                                      * 
+ *   06/25/1995 JLB : Added new missions.                                                      *
  *=============================================================================================*/
 void MissionClass::AI(void)
 {
@@ -223,19 +226,19 @@ void MissionClass::AI(void)
 			case MISSION_ATTACK:
 				Timer = Mission_Attack();
 				break;
-			
+
 			case MISSION_RETREAT:
 				Timer = Mission_Retreat();
 				break;
-			
+
 			case MISSION_HARVEST:
 				Timer = Mission_Harvest();
 				break;
-			
+
 			case MISSION_GUARD_AREA:
 				Timer = Mission_Guard_Area();
 				break;
-			
+
 			case MISSION_RETURN:
 				Timer = Mission_Return();
 				break;
@@ -243,11 +246,11 @@ void MissionClass::AI(void)
 			case MISSION_STOP:
 				Timer = Mission_Stop();
 				break;
-			
+
 			case MISSION_AMBUSH:
 				Timer = Mission_Ambush();
 				break;
-			
+
 			case MISSION_HUNT:
 			case MISSION_RESCUE:
 				Timer = Mission_Hunt();
@@ -290,7 +293,7 @@ void MissionClass::AI(void)
  * HISTORY:                                                                                    *
  *   04/23/1994 JLB : Created.                                                                 *
  *   07/14/1994 JLB : Simplified.                                                              *
- *   06/17/1995 JLB : Returns success flag.                                                    * 
+ *   06/17/1995 JLB : Returns success flag.                                                    *
  *=============================================================================================*/
 bool MissionClass::Commence(void)
 {
@@ -334,7 +337,7 @@ void MissionClass::Assign_Mission(MissionType order)
 	MissionQueue = order;
 }
 
-  
+
 /***********************************************************************************************
  * MissionClass::Mission_From_Name -- Fetch order pointer from its name.                       *
  *                                                                                             *
@@ -368,20 +371,20 @@ MissionType MissionClass::Mission_From_Name(char const *name)
 }
 
 
-/*********************************************************************************************** 
- * MissionClass::Mission_Name -- Converts a mission number into an ASCII string.               * 
- *                                                                                             * 
- *    Use this routine to convert a mission number into the ASCII string that represents       * 
- *    it. Typical use of this is when generating an INI file.                                  * 
- *                                                                                             * 
- * INPUT:   mission  -- The mission number to convert.                                         * 
- *                                                                                             * 
- * OUTPUT:  Returns with a pointer to the ASCII string that represents the mission type.       * 
- *                                                                                             * 
- * WARNINGS:   none                                                                            * 
- *                                                                                             * 
- * HISTORY:                                                                                    * 
- *   01/23/1995 JLB : Created.                                                                 * 
+/***********************************************************************************************
+ * MissionClass::Mission_Name -- Converts a mission number into an ASCII string.               *
+ *                                                                                             *
+ *    Use this routine to convert a mission number into the ASCII string that represents       *
+ *    it. Typical use of this is when generating an INI file.                                  *
+ *                                                                                             *
+ * INPUT:   mission  -- The mission number to convert.                                         *
+ *                                                                                             *
+ * OUTPUT:  Returns with a pointer to the ASCII string that represents the mission type.       *
+ *                                                                                             *
+ * WARNINGS:   none                                                                            *
+ *                                                                                             *
+ * HISTORY:                                                                                    *
+ *   01/23/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
 char const * MissionClass::Mission_Name(MissionType mission)
 {
@@ -434,7 +437,7 @@ bool MissionClass::Restore_Mission(void)
 {
 	if (SuspendedMission != MISSION_NONE) {
 		Assign_Mission(SuspendedMission);
-	 	SuspendedMission= MISSION_NONE;
+		SuspendedMission= MISSION_NONE;
 		return(true);
 	}
 	return(false);

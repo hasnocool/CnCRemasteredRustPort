@@ -1,16 +1,16 @@
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 #include "mcimovie.h"
@@ -98,7 +98,7 @@ bool MCIMovie::Open(const char* name, const char* device)
 
 	if (device == NULL)
 		device = "mpegvideo";
-		
+
 	// Setup open parameters
 	memset((void*)&mOpenParm, 0, sizeof(mOpenParm));
 	mOpenParm.dwCallback = NULL;
@@ -107,7 +107,7 @@ bool MCIMovie::Open(const char* name, const char* device)
 
 	rc = mciSendCommand(0, MCI_OPEN, MCI_WAIT | MCI_OPEN_TYPE |
 		MCI_OPEN_ELEMENT, (DWORD)&mOpenParm);
-			
+
 	if (rc)
 		{
 		char buffer[512];
@@ -135,10 +135,10 @@ bool MCIMovie::Open(const char* name, const char* device)
 	mHeight = rectParm.rc.bottom - rectParm.rc.top;
 
 	// Set break key to escape
- 	breakParm.dwCallback = NULL;
+	breakParm.dwCallback = NULL;
 	breakParm.nVirtKey = VK_ESCAPE;
 	breakParm.hwndBreak = mMainWindow;
-	
+
 	rc = mciSendCommand(mDeviceID, MCI_BREAK, MCI_WAIT | MCI_BREAK_HWND |
 		MCI_BREAK_KEY, (DWORD)&breakParm);
 
@@ -147,7 +147,7 @@ bool MCIMovie::Open(const char* name, const char* device)
 		char buffer[512];
 		mciGetErrorString(rc, buffer, 512);
 		}
-	
+
 	return true;
 	}
 
@@ -169,10 +169,10 @@ bool MCIMovie::Open(const char* name, const char* device)
 bool MCIMovie::Play(HWND window)
 	{
 	MCIERROR rc;
-	
+
 	if (mDeviceID == 0)
 		return false;
-		
+
 	// Provide window for playback
 	if (AttachWindow(window))
 		{
@@ -191,7 +191,7 @@ bool MCIMovie::Play(HWND window)
 				mciGetErrorString(rc, buffer, 512);
 				return false;
 				}
-				
+
 			Close();
 			}
 		}
@@ -243,7 +243,7 @@ bool MCIMovie::Pause(void)
 bool MCIMovie::Close(void)
 	{
 	MCIERROR rc;
-	
+
 	if (mDeviceID == 0)
 		return false;
 

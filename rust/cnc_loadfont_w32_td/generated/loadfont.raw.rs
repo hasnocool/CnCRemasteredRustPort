@@ -6,6 +6,22 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub type MemoryFlagType = u32;
 pub const MemoryFlagType_MEM_NORMAL: MemoryFlagType = 0;
 pub const MemoryFlagType_MEM_NEW: MemoryFlagType = 1;
@@ -18,8 +34,8 @@ pub static mut Files_6: std::cell::LazyCell<[*mut ::libc::FILE; 16]> =
 pub static mut OpenCalls_7: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut CloseCalls_8: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut AllocCalls_9: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
-pub static mut LastAllocSize_10: std::cell::LazyCell<u64> =
-    std::cell::LazyCell::new(|| unsafe { 0_u64 });
+pub static mut LastAllocSize_10: std::cell::LazyCell<u32> =
+    std::cell::LazyCell::new(|| unsafe { 0_u32 });
 pub unsafe fn Open_File_11(mut file_name: *const libc::c_char, mut mode: i32) -> i32 {
     let mut f: *mut ::libc::FILE = std::ptr::null_mut();
     let mut i: i32 = 0_i32;
@@ -61,21 +77,21 @@ pub unsafe fn Close_File_12(mut handle: i32) {
             std::ptr::null_mut();
     }
 }
-pub unsafe fn Read_File_13(mut handle: i32, mut buf: *mut ::libc::c_void, mut bytes: u64) -> i64 {
+pub unsafe fn Read_File_13(mut handle: i32, mut buf: *mut ::libc::c_void, mut bytes: u32) -> i32 {
     if (((handle) < (0)) || ((handle) >= (16)))
         || (!(!((*std::cell::LazyCell::force_mut(&mut *&raw mut Files_6))[(handle) as usize])
             .is_null()))
     {
-        return ((0) as i64);
+        return (0);
     }
     return ((libcc2rs::fread_unsafe(
         buf,
         1_usize,
         (bytes as usize),
         (*std::cell::LazyCell::force_mut(&mut *&raw mut Files_6))[(handle) as usize],
-    )) as i64);
+    )) as i32);
 }
-pub unsafe fn Alloc_14(mut bytes_to_alloc: u64, mut flags: MemoryFlagType) -> *mut ::libc::c_void {
+pub unsafe fn Alloc_14(mut bytes_to_alloc: u32, mut flags: MemoryFlagType) -> *mut ::libc::c_void {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut AllocCalls_9)).postfix_inc();
     (*std::cell::LazyCell::force_mut(&mut *&raw mut LastAllocSize_10)) = bytes_to_alloc;
     return (libcc2rs::malloc_unsafe((bytes_to_alloc as usize)));
@@ -99,7 +115,7 @@ pub unsafe fn CNC_LOADFONT_W32_TD_Reset_15() {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut OpenCalls_7)) = 0;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut CloseCalls_8)) = 0;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut AllocCalls_9)) = 0;
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut LastAllocSize_10)) = 0_u64;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut LastAllocSize_10)) = 0_u32;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut FontXSpacing_0)) = 0;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut FontYSpacing_1)) = 0;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut FontPtr_2)) = std::ptr::null();
@@ -153,9 +169,17 @@ pub unsafe fn CNC_LOADFONT_W32_TD_CloseCalls_29() -> i32 {
 pub unsafe fn CNC_LOADFONT_W32_TD_AllocCalls_30() -> i32 {
     return (*std::cell::LazyCell::force_mut(&mut *&raw mut AllocCalls_9));
 }
-pub unsafe fn CNC_LOADFONT_W32_TD_LastAllocSize_31() -> u64 {
+pub unsafe fn CNC_LOADFONT_W32_TD_LastAllocSize_31() -> u32 {
     return (*std::cell::LazyCell::force_mut(&mut *&raw mut LastAllocSize_10));
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub static mut FontXSpacing_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut FontYSpacing_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut FontPtr_2: std::cell::LazyCell<*const ::libc::c_void> =
@@ -177,20 +201,20 @@ pub unsafe fn Load_Font_32(mut name: *const libc::c_char) -> *mut ::libc::c_void
             Read_File_13(
                 fh,
                 (((&mut size as *mut u16) as *mut libc::c_char) as *mut ::libc::c_void),
-                2_u64,
+                2_u32,
             )
-        }) != (2_i64))
+        }) != (2))
         {
             return std::ptr::null_mut();
         }
         ptr =
-            ((unsafe { Alloc_14((size as u64), MemoryFlagType_MEM_NORMAL) }) as *mut libc::c_char);
+            ((unsafe { Alloc_14((size as u32), MemoryFlagType_MEM_NORMAL) }) as *mut libc::c_char);
         (*(ptr as *mut i16)) = (size as i16);
         (unsafe {
             Read_File_13(
                 fh,
                 (ptr.offset((2) as isize) as *mut ::libc::c_void),
-                (((size as i32) - (2)) as u64),
+                (((size as i32) - (2)) as u32),
             )
         });
         (unsafe { Close_File_12(fh) });

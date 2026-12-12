@@ -1,16 +1,21 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 /* $Header: /CounterStrike/IPXMGR.CPP 3     10/13/97 2:20p Steve_t $ */
@@ -174,8 +179,8 @@ IPXManagerClass::IPXManagerClass (int glb_maxlen, int pvt_maxlen,
 	//........................................................................
 	//	Save our socket ID number
 	//........................................................................
-	Socket = (unsigned short)( (((unsigned long)socket & 0x00ff) << 8) |
-		(((unsigned long)socket & 0xff00) >> 8));
+	Socket = (unsigned short)( (((cnc_ulong)socket & 0x00ff) << 8) |
+		(((cnc_ulong)socket & 0xff00) >> 8));
 
 	//------------------------------------------------------------------------
 	//	Get the user's IPX local connection number
@@ -417,8 +422,8 @@ int IPXManagerClass::Is_IPX(void)
  * HISTORY:                                                                *
  *   07/02/1995 BR : Created.                                              *
  *=========================================================================*/
-void IPXManagerClass::Set_Timing (unsigned long retrydelta,
-	unsigned long maxretries, unsigned long timeout)
+void IPXManagerClass::Set_Timing (cnc_ulong retrydelta,
+	cnc_ulong maxretries, cnc_ulong timeout)
 {
 	int i;
 
@@ -1501,8 +1506,8 @@ int IPXManagerClass::Private_Num_Receive(int id)
  *=========================================================================*/
 void IPXManagerClass::Set_Socket(unsigned short socket)
 {
-	Socket = (unsigned short)( (((unsigned long)socket & 0x00ff) << 8) |
-		(((unsigned long)socket & 0xff00) >> 8));
+	Socket = (unsigned short)( (((cnc_ulong)socket & 0x00ff) << 8) |
+		(((cnc_ulong)socket & 0xff00) >> 8));
 
 }	/* end of Set_Socket */
 
@@ -1522,10 +1527,10 @@ void IPXManagerClass::Set_Socket(unsigned short socket)
  * HISTORY:                                                                *
  *   05/04/1995 BRR : Created.                                             *
  *=========================================================================*/
-unsigned long IPXManagerClass::Response_Time(void)
+cnc_ulong IPXManagerClass::Response_Time(void)
 {
-	unsigned long resp;
-	unsigned long maxresp = 0;
+	cnc_ulong resp;
+	cnc_ulong maxresp = 0;
 	int i;
 
 	for (i = 0; i < NumConnections; i++) {
@@ -1555,7 +1560,7 @@ unsigned long IPXManagerClass::Response_Time(void)
  * HISTORY:                                                                *
  *   05/04/1995 BRR : Created.                                             *
  *=========================================================================*/
-unsigned long IPXManagerClass::Global_Response_Time(void)
+cnc_ulong IPXManagerClass::Global_Response_Time(void)
 {
 	if (GlobalChannel) {
 		return (GlobalChannel->Queue->Avg_Response_Time());
@@ -1614,8 +1619,8 @@ void IPXManagerClass::Reset_Response_Time(void)
 void * IPXManagerClass::Oldest_Send(void)
 {
 	int i,j;
-	unsigned long time;
-	unsigned long mintime = 0xffffffff;
+	cnc_ulong time;
+	cnc_ulong mintime = 0xffffffff;
 	SendQueueType *send_entry;				// ptr to send entry header
 	CommHeaderType *packet;
 	void *buf = NULL;
@@ -1830,7 +1835,7 @@ int IPXManagerClass::Alloc_RealMode_Mem(void)
 	int size;									// required size of allocation
 	unsigned char *realmode;				// start addresses of real-mode data
 	int realmodelen;							// length of real-mode data
-	unsigned long func_val;
+	cnc_ulong func_val;
 	char *p;										// for parsing buffer
 	int i;
 
@@ -1893,7 +1898,7 @@ int IPXManagerClass::Alloc_RealMode_Mem(void)
 	Selector = regs.w.dx;
 	Segment = regs.w.ax;
 	RealMemSize = size;
-	RealModeData = (RealModeDataType *)(((long)Segment) << 4);
+	RealModeData = (RealModeDataType *)(((cnc_long)Segment) << 4);
 
 	//------------------------------------------------------------------------
 	//	Lock the memory (since we're servicing interrupts with it)
@@ -1905,10 +1910,10 @@ int IPXManagerClass::Alloc_RealMode_Mem(void)
 	memset (&regs, 0 ,sizeof(regs));
 	segread (&sregs);
 	regs.x.eax = DPMI_LOCK_MEM;							// DPMI function to call
-	regs.x.ebx = ((long)RealModeData & 0xffff0000) >> 16;
-	regs.x.ecx = ((long)RealModeData & 0x0000ffff);
-	regs.x.esi = ((long)RealMemSize & 0xffff0000) >> 16;
-	regs.x.edi = ((long)RealMemSize & 0x0000ffff);
+	regs.x.ebx = ((cnc_long)RealModeData & 0xffff0000) >> 16;
+	regs.x.ecx = ((cnc_long)RealModeData & 0x0000ffff);
+	regs.x.esi = ((cnc_long)RealMemSize & 0xffff0000) >> 16;
+	regs.x.edi = ((cnc_long)RealMemSize & 0x0000ffff);
 	int386x (DPMI_INT, &regs, &regs, &sregs);			// call DPMI
 
 	//------------------------------------------------------------------------
@@ -1926,14 +1931,14 @@ int IPXManagerClass::Alloc_RealMode_Mem(void)
 	//------------------------------------------------------------------------
 	//	Copy the Real-mode code into our memory buffer
 	//------------------------------------------------------------------------
-	p = (char *)(((long)Segment) << 4);
+	p = (char *)(((cnc_long)Segment) << 4);
 	memcpy (p,realmode,realmodelen);
 	p += realmodelen;
 
 	//------------------------------------------------------------------------
 	//	Compute & save the entry point for the real-mode packet handler
 	//------------------------------------------------------------------------
-	func_val = (unsigned long)RealModeData;
+	func_val = (cnc_ulong)RealModeData;
 	Handler = (((func_val & 0xffff0) << 12) |
 		((func_val & 0x000f) + RealModeData->FuncOffset));
 
@@ -1966,12 +1971,12 @@ int IPXManagerClass::Alloc_RealMode_Mem(void)
 	//------------------------------------------------------------------------
 	RealModeData->NumBufs = (short)NumBufs;
 	RealModeData->BufferFlags = (char *)
-		((((long)BufferFlags & 0xffff0) << 12) |
-		((long)BufferFlags & 0x0000f));
+		((((cnc_long)BufferFlags & 0xffff0) << 12) |
+		((cnc_long)BufferFlags & 0x0000f));
 	RealModeData->PacketSize = (short)FullPacketLen;
 	RealModeData->FirstPacketBuf = (IPXHeaderType *)
-		((((long)FirstHeaderBuf & 0xffff0) << 12) |
-		((long)FirstHeaderBuf & 0x0000f));
+		((((cnc_long)FirstHeaderBuf & 0xffff0) << 12) |
+		((cnc_long)FirstHeaderBuf & 0x0000f));
 	RealModeData->CurIndex = 0;
 	RealModeData->CurPacketBuf = RealModeData->FirstPacketBuf;
 	RealModeData->Semaphore = 0;
@@ -2033,10 +2038,10 @@ int IPXManagerClass::Free_RealMode_Mem(void)
 	memset (&regs, 0 ,sizeof(regs));
 	segread (&sregs);
 	regs.x.eax = DPMI_UNLOCK_MEM;							// DPMI function to call
-	regs.x.ebx = ((long)RealModeData & 0xffff0000) >> 16;
-	regs.x.ecx = ((long)RealModeData & 0x0000ffff);
-	regs.x.esi = ((long)RealMemSize & 0xffff0000) >> 16;
-	regs.x.edi = ((long)RealMemSize & 0x0000ffff);
+	regs.x.ebx = ((cnc_long)RealModeData & 0xffff0000) >> 16;
+	regs.x.ecx = ((cnc_long)RealModeData & 0x0000ffff);
+	regs.x.esi = ((cnc_long)RealMemSize & 0xffff0000) >> 16;
+	regs.x.edi = ((cnc_long)RealMemSize & 0x0000ffff);
 	int386x (DPMI_INT, &regs, &regs, &sregs);			// call DPMI
 
 	//------------------------------------------------------------------------

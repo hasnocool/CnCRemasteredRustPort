@@ -157,13 +157,13 @@ pub fn global_server() -> *mut DDEServerClass {
 
 /// `DDEServerClass::Callback` (`CCDDE.CPP:219-309`).
 pub fn callback(server: *mut DDEServerClass, data: *mut u8, length: i64) -> i32 {
-    unsafe { DDEServerClass::Callback(server, data, length) }
+    unsafe { DDEServerClass::Callback(server, data, length as i32) }
 }
 
 /// `DDE_Callback` (`CCDDE.CPP:90-93`): the wrapper over the global.
 pub fn dde_callback(data: *mut u8, length: i64) -> i32 {
     init();
-    unsafe { generated::DDE_Callback_29(data, length) }
+    unsafe { generated::DDE_Callback_29(data, length as i32) }
 }
 
 /// `DDEServerClass::Enable` (`CCDDE.CPP:145-151`).
@@ -342,7 +342,7 @@ pub fn uninit_result_set(result: i32) {
 
 pub fn timer_ticks_set(ticks: i64) {
     init();
-    unsafe { generated::CNC_CCDDE_Timer_Ticks_Set_17(ticks) }
+    unsafe { generated::CNC_CCDDE_Timer_Ticks_Set_17(ticks as i32) }
 }
 
 // --- C ABI for the differential harness ------------------------------------
@@ -479,22 +479,22 @@ pub unsafe extern "C" fn cnc_ccdde_game_timer_in_use_set(value: i32) {
 
 #[no_mangle]
 pub unsafe extern "C" fn cnc_ccdde_game_timer_started_get() -> i64 {
-    unsafe { (*game_timer_get()).Started }
+    unsafe { (*game_timer_get()).Started as i64 }
 }
 
 #[no_mangle]
 pub unsafe extern "C" fn cnc_ccdde_game_timer_started_set(value: i64) {
-    unsafe { (*game_timer_get()).Started = value };
+    unsafe { (*game_timer_get()).Started = value as i32 };
 }
 
 #[no_mangle]
 pub unsafe extern "C" fn cnc_ccdde_game_timer_accumulated_get() -> i64 {
-    unsafe { (*game_timer_get()).Accumulated }
+    unsafe { (*game_timer_get()).Accumulated as i64 }
 }
 
 #[no_mangle]
 pub unsafe extern "C" fn cnc_ccdde_game_timer_accumulated_set(value: i64) {
-    unsafe { (*game_timer_get()).Accumulated = value };
+    unsafe { (*game_timer_get()).Accumulated = value as i32 };
 }
 
 #[no_mangle]

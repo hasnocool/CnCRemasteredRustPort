@@ -1,3 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // The closure `abstract.cpp` needs from the object model -- the Tiberian Dawn
 // copy.
 //
@@ -154,9 +159,9 @@ typedef enum DirType : unsigned char {
 } DirType;
 
 /* `WWSTD.H`'s word spellings; the shipped accessors below use them. */
-#define LOW_WORD(a) ((unsigned short)((long)(a) & 0x0000FFFFL))
-#define HIGH_WORD(a) ((unsigned long)(a) >> 16)
-#define MAKE_LONG(a,b) (((long)(a) << 16) | (long)((b)&0x0000FFFFL))
+#define LOW_WORD(a) ((unsigned short)((cnc_long)(a) & 0x0000FFFFL))
+#define HIGH_WORD(a) ((cnc_ulong)(a) >> 16)
+#define MAKE_LONG(a,b) (((cnc_long)(a) << 16) | (cnc_long)((b)&0x0000FFFFL))
 
 /* `FUNCTION.H:745-748`, body verbatim. */
 inline int Coord_X(COORDINATE coord) {return (short)(LOW_WORD(coord));}

@@ -1,4 +1,12 @@
 use std::ffi::{c_char, c_void};
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
@@ -11,7 +19,7 @@ unsafe impl<T> Sync for CallCount_0_SyncCell<T> {}
 unsafe impl<T> Send for CallCount_0_SyncCell<T> {}
 
 unsafe fn __static_init_CallCount_0() -> CallCount_0_SyncCell<i32> {
-    CallCount_0_SyncCell(unsafe {  0 
+    CallCount_0_SyncCell(unsafe {  0
     })
 }
 
@@ -43,17 +51,17 @@ impl<T> std::ops::Deref for LastSize_1_SyncCell<T> {
 unsafe impl<T> Sync for LastSize_1_SyncCell<T> {}
 unsafe impl<T> Send for LastSize_1_SyncCell<T> {}
 
-unsafe fn __static_init_LastSize_1() -> LastSize_1_SyncCell<u64> {
-    LastSize_1_SyncCell(unsafe {  0_u64 
+unsafe fn __static_init_LastSize_1() -> LastSize_1_SyncCell<u32> {
+    LastSize_1_SyncCell(unsafe {  0_u32
     })
 }
 
 /// The static, initialised exactly once.
-pub static LastSize_1: std::sync::OnceLock<LastSize_1_SyncCell<u64>> = std::sync::OnceLock::new();
+pub static LastSize_1: std::sync::OnceLock<LastSize_1_SyncCell<u32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn LastSize_1_get() -> &'static u64 {
+pub unsafe fn LastSize_1_get() -> &'static u32 {
     &LastSize_1.get_or_init(|| unsafe { __static_init_LastSize_1() }).0
 }
 
@@ -61,9 +69,9 @@ pub unsafe fn LastSize_1_get() -> &'static u64 {
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn LastSize_1_get_mut() -> &'static mut u64 {
+pub unsafe fn LastSize_1_get_mut() -> &'static mut u32 {
     let cell = LastSize_1.get_or_init(|| unsafe { __static_init_LastSize_1() });
-    &mut (*(cell as *const LastSize_1_SyncCell<u64> as *mut LastSize_1_SyncCell<u64>)).0
+    &mut (*(cell as *const LastSize_1_SyncCell<u32> as *mut LastSize_1_SyncCell<u32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
@@ -77,7 +85,7 @@ unsafe impl<T> Sync for LastPtr_2_SyncCell<T> {}
 unsafe impl<T> Send for LastPtr_2_SyncCell<T> {}
 
 unsafe fn __static_init_LastPtr_2() -> LastPtr_2_SyncCell<*mut c_void> {
-    LastPtr_2_SyncCell(unsafe {  std::ptr::null_mut() 
+    LastPtr_2_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -110,7 +118,7 @@ unsafe impl<T> Sync for LastName_3_SyncCell<T> {}
 unsafe impl<T> Send for LastName_3_SyncCell<T> {}
 
 unsafe fn __static_init_LastName_3() -> LastName_3_SyncCell<[c_char; 128]> {
-    LastName_3_SyncCell(unsafe {  [(0 as c_char); 128] 
+    LastName_3_SyncCell(unsafe {  [(0 as c_char); 128]
     })
 }
 
@@ -134,8 +142,8 @@ pub unsafe fn LastName_3_get_mut() -> &'static mut [c_char; 128] {
 pub unsafe fn Load_Data(
     mut name: *const c_char,
     mut ptr: *mut c_void,
-    mut size: u64,
-) -> u64 {
+    mut size: u32,
+) -> u32 {
     (*CallCount_0_get_mut()).postfix_inc();
     (*LastSize_1_get_mut()) = size;
     (*LastPtr_2_get_mut()) = ptr;
@@ -158,7 +166,7 @@ pub unsafe fn Load_Data(
 }
 pub unsafe fn CNC_LOADPAL_W32_TD_Reset() {
     (*CallCount_0_get_mut()) = 0;
-    (*LastSize_1_get_mut()) = 0_u64;
+    (*LastSize_1_get_mut()) = 0_u32;
     (*LastPtr_2_get_mut()) = std::ptr::null_mut();
     (*LastName_3_get_mut())[(0) as usize] =
         ('\0' as c_char);
@@ -166,7 +174,7 @@ pub unsafe fn CNC_LOADPAL_W32_TD_Reset() {
 pub unsafe fn CNC_LOADPAL_W32_TD_CallCount() -> i32 {
     return (*CallCount_0_get_mut());
 }
-pub unsafe fn CNC_LOADPAL_W32_TD_LastSize() -> u64 {
+pub unsafe fn CNC_LOADPAL_W32_TD_LastSize() -> u32 {
     return (*LastSize_1_get_mut());
 }
 pub unsafe fn CNC_LOADPAL_W32_TD_LastPtr() -> *mut c_void {
@@ -176,11 +184,15 @@ pub unsafe fn CNC_LOADPAL_W32_TD_LastName() -> *const c_char {
     return ((*LastName_3_get_mut()).as_mut_ptr())
         .cast_const();
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub unsafe fn Load_Palette(
     mut palette_file_name: *mut c_char,
     mut palette_pointer: *mut c_void,
 ) {
-    (unsafe { Load_Data((palette_file_name).cast_const(), palette_pointer, 768_u64) });
+    (unsafe { Load_Data((palette_file_name).cast_const(), palette_pointer, 768_u32) });
 }
 pub unsafe fn __cpp2rust_init_globals() {
     *CallCount_0_get();

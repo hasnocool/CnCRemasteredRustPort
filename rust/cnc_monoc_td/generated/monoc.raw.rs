@@ -6,6 +6,14 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub type MonoClass_MonoClassPortEnums = u32;
 pub const MonoClass_MonoClassPortEnums_CONTROL_PORT: MonoClass_MonoClassPortEnums = 948;
 pub const MonoClass_MonoClassPortEnums_DATA_PORT: MonoClass_MonoClassPortEnums = 949;
@@ -104,8 +112,8 @@ impl MonoClass {
             )) as i32);
     }
     unsafe fn Store_Cell(this: *mut Self, cell: *mut MonoClass_CellType, mut x: i32, mut y: i32) {
-        (*((((*std::cell::LazyCell::force_mut(&mut *&raw mut MonoSegment_0)) as i64)
-            + ((unsafe { MonoClass::Offset((this).cast_const(), x, y) }) as i64))
+        (*((((*std::cell::LazyCell::force_mut(&mut *&raw mut MonoSegment_0)) as i32)
+            + (unsafe { MonoClass::Offset((this).cast_const(), x, y) }))
             as *mut MonoClass_CellType)) = (*cell);
     }
 }
@@ -352,13 +360,13 @@ impl MonoClass {
         }
         {
             let mut __tmp_0 = {
-                ((((*std::cell::LazyCell::force_mut(&mut *&raw mut MonoSegment_0)) as i64)
-                    + ((unsafe { MonoClass::Offset((this).cast_const(), 0, 0) }) as i64))
+                ((((*std::cell::LazyCell::force_mut(&mut *&raw mut MonoSegment_0)) as i32)
+                    + (unsafe { MonoClass::Offset((this).cast_const(), 0, 0) }))
                     as *mut ::libc::c_void)
             };
             let mut __tmp_1 = {
-                ((((*std::cell::LazyCell::force_mut(&mut *&raw mut MonoSegment_0)) as i64)
-                    + ((unsafe { MonoClass::Offset((this).cast_const(), 0, lines) }) as i64))
+                ((((*std::cell::LazyCell::force_mut(&mut *&raw mut MonoSegment_0)) as i32)
+                    + (unsafe { MonoClass::Offset((this).cast_const(), 0, lines) }))
                     as *mut ::libc::c_void)
                     .cast_const()
             };
@@ -500,13 +508,13 @@ impl CopyAssignableUnsafe for MonoClass {
     unsafe fn copy_assign(this: *mut Self, src: *const MonoClass) -> *mut MonoClass {
         {
             let mut __tmp_3 = {
-                ((((*std::cell::LazyCell::force_mut(&mut *&raw mut MonoSegment_0)) as i64)
-                    + ((unsafe { MonoClass::Offset(&raw const (*src), 0, 0) }) as i64))
+                ((((*std::cell::LazyCell::force_mut(&mut *&raw mut MonoSegment_0)) as i32)
+                    + (unsafe { MonoClass::Offset(&raw const (*src), 0, 0) }))
                     as *mut ::libc::c_void)
             };
             let mut __tmp_4 = {
-                ((((*std::cell::LazyCell::force_mut(&mut *&raw mut MonoSegment_0)) as i64)
-                    + ((unsafe { MonoClass::Offset((this).cast_const(), 0, 0) }) as i64))
+                ((((*std::cell::LazyCell::force_mut(&mut *&raw mut MonoSegment_0)) as i32)
+                    + (unsafe { MonoClass::Offset((this).cast_const(), 0, 0) }))
                     as *mut ::libc::c_void)
                     .cast_const()
             };
@@ -553,8 +561,8 @@ impl MonoClass {
             };
             {
                 let mut __tmp_7 = {
-                    ((((*std::cell::LazyCell::force_mut(&mut *&raw mut MonoSegment_0)) as i64)
-                        + ((unsafe { MonoClass::Offset((this).cast_const(), 0, 0) }) as i64))
+                    ((((*std::cell::LazyCell::force_mut(&mut *&raw mut MonoSegment_0)) as i32)
+                        + (unsafe { MonoClass::Offset((this).cast_const(), 0, 0) }))
                         as *mut ::libc::c_void)
                         .cast_const()
                 };
@@ -569,8 +577,8 @@ impl MonoClass {
             };
             {
                 let mut __tmp_8 = {
-                    ((((*std::cell::LazyCell::force_mut(&mut *&raw mut MonoSegment_0)) as i64)
-                        + ((unsafe { MonoClass::Offset((this).cast_const(), 0, 0) }) as i64))
+                    ((((*std::cell::LazyCell::force_mut(&mut *&raw mut MonoSegment_0)) as i32)
+                        + (unsafe { MonoClass::Offset((this).cast_const(), 0, 0) }))
                         as *mut ::libc::c_void)
                 };
                 let mut __tmp_9 =
@@ -588,8 +596,8 @@ impl MonoClass {
         } else {
             {
                 let mut __tmp_10 = {
-                    ((((*std::cell::LazyCell::force_mut(&mut *&raw mut MonoSegment_0)) as i64)
-                        + ((unsafe { MonoClass::Offset((this).cast_const(), 0, 0) }) as i64))
+                    ((((*std::cell::LazyCell::force_mut(&mut *&raw mut MonoSegment_0)) as i32)
+                        + (unsafe { MonoClass::Offset((this).cast_const(), 0, 0) }))
                         as *mut ::libc::c_void)
                         .cast_const()
                 };

@@ -122,8 +122,8 @@ mod generated {
         /// `PowerClass::PowerClass` (`POWER.CPP:70-85`): the initialiser
         /// list, which cpp2rust drops because it has no body.
         pub unsafe fn construct_public(&mut self) {
-            self.IsToRedraw = 0;
-            self.IsActive = 0;
+            self.set_IsToRedraw(0);
+            self.set_IsActive(0);
             self.FlashTimer = 0;
             self.RecordedDrain = -1;
             self.RecordedPower = -1;
@@ -141,8 +141,8 @@ mod generated {
         /// the parity tests read it back in shipped field order.
         pub fn state(&self) -> [i32; 13] {
             [
-                self.IsToRedraw as i32,
-                self.IsActive as i32,
+                self.get_IsToRedraw() as i32,
+                self.get_IsActive() as i32,
                 self.FlashTimer as i32,
                 self.RecordedDrain,
                 self.RecordedPower,

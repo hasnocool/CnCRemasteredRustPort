@@ -142,7 +142,7 @@ unsafe impl<T> Sync for COLOR_GOOD_9_SyncCell<T> {}
 unsafe impl<T> Send for COLOR_GOOD_9_SyncCell<T> {}
 
 unsafe fn __static_init_COLOR_GOOD_9() -> COLOR_GOOD_9_SyncCell<i32> {
-    COLOR_GOOD_9_SyncCell(unsafe {  180 
+    COLOR_GOOD_9_SyncCell(unsafe {  180
     })
 }
 
@@ -175,7 +175,7 @@ unsafe impl<T> Sync for COLOR_BRIGHT_GOOD_10_SyncCell<T> {}
 unsafe impl<T> Send for COLOR_BRIGHT_GOOD_10_SyncCell<T> {}
 
 unsafe fn __static_init_COLOR_BRIGHT_GOOD_10() -> COLOR_BRIGHT_GOOD_10_SyncCell<i32> {
-    COLOR_BRIGHT_GOOD_10_SyncCell(unsafe {  176 
+    COLOR_BRIGHT_GOOD_10_SyncCell(unsafe {  176
     })
 }
 
@@ -208,7 +208,7 @@ unsafe impl<T> Sync for COLOR_BAD_11_SyncCell<T> {}
 unsafe impl<T> Send for COLOR_BAD_11_SyncCell<T> {}
 
 unsafe fn __static_init_COLOR_BAD_11() -> COLOR_BAD_11_SyncCell<i32> {
-    COLOR_BAD_11_SyncCell(unsafe {  123 
+    COLOR_BAD_11_SyncCell(unsafe {  123
     })
 }
 
@@ -241,7 +241,7 @@ unsafe impl<T> Sync for COLOR_BRIGHT_BAD_12_SyncCell<T> {}
 unsafe impl<T> Send for COLOR_BRIGHT_BAD_12_SyncCell<T> {}
 
 unsafe fn __static_init_COLOR_BRIGHT_BAD_12() -> COLOR_BRIGHT_BAD_12_SyncCell<i32> {
-    COLOR_BRIGHT_BAD_12_SyncCell(unsafe {  127 
+    COLOR_BRIGHT_BAD_12_SyncCell(unsafe {  127
     })
 }
 
@@ -274,7 +274,7 @@ unsafe impl<T> Sync for COLOR_NEUTRAL_13_SyncCell<T> {}
 unsafe impl<T> Send for COLOR_NEUTRAL_13_SyncCell<T> {}
 
 unsafe fn __static_init_COLOR_NEUTRAL_13() -> COLOR_NEUTRAL_13_SyncCell<i32> {
-    COLOR_NEUTRAL_13_SyncCell(unsafe {  205 
+    COLOR_NEUTRAL_13_SyncCell(unsafe {  205
     })
 }
 
@@ -307,7 +307,7 @@ unsafe impl<T> Sync for COLOR_BRIGHT_NEUTRAL_14_SyncCell<T> {}
 unsafe impl<T> Send for COLOR_BRIGHT_NEUTRAL_14_SyncCell<T> {}
 
 unsafe fn __static_init_COLOR_BRIGHT_NEUTRAL_14() -> COLOR_BRIGHT_NEUTRAL_14_SyncCell<i32> {
-    COLOR_BRIGHT_NEUTRAL_14_SyncCell(unsafe {  202 
+    COLOR_BRIGHT_NEUTRAL_14_SyncCell(unsafe {  202
     })
 }
 
@@ -340,7 +340,7 @@ unsafe impl<T> Sync for HouseGood_15_SyncCell<T> {}
 unsafe impl<T> Send for HouseGood_15_SyncCell<T> {}
 
 unsafe fn __static_init_HouseGood_15() -> HouseGood_15_SyncCell<HouseTypeClass> {
-    HouseGood_15_SyncCell(unsafe { 
+    HouseGood_15_SyncCell(unsafe {
         {
             let mut __v: HouseTypeClass = std::mem::zeroed();
             HouseTypeClass::construct(
@@ -358,7 +358,7 @@ unsafe fn __static_init_HouseGood_15() -> HouseGood_15_SyncCell<HouseTypeClass> 
             );
             __v
         }
-    
+
     })
 }
 
@@ -391,7 +391,7 @@ unsafe impl<T> Sync for HouseBad_16_SyncCell<T> {}
 unsafe impl<T> Send for HouseBad_16_SyncCell<T> {}
 
 unsafe fn __static_init_HouseBad_16() -> HouseBad_16_SyncCell<HouseTypeClass> {
-    HouseBad_16_SyncCell(unsafe { 
+    HouseBad_16_SyncCell(unsafe {
         {
             let mut __v: HouseTypeClass = std::mem::zeroed();
             HouseTypeClass::construct(
@@ -409,7 +409,7 @@ unsafe fn __static_init_HouseBad_16() -> HouseBad_16_SyncCell<HouseTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -442,7 +442,7 @@ unsafe impl<T> Sync for HouseCivilian_17_SyncCell<T> {}
 unsafe impl<T> Send for HouseCivilian_17_SyncCell<T> {}
 
 unsafe fn __static_init_HouseCivilian_17() -> HouseCivilian_17_SyncCell<HouseTypeClass> {
-    HouseCivilian_17_SyncCell(unsafe { 
+    HouseCivilian_17_SyncCell(unsafe {
         {
             let mut __v: HouseTypeClass = std::mem::zeroed();
             HouseTypeClass::construct(
@@ -460,7 +460,7 @@ unsafe fn __static_init_HouseCivilian_17() -> HouseCivilian_17_SyncCell<HouseTyp
             );
             __v
         }
-    
+
     })
 }
 
@@ -493,7 +493,7 @@ unsafe impl<T> Sync for HouseJP_18_SyncCell<T> {}
 unsafe impl<T> Send for HouseJP_18_SyncCell<T> {}
 
 unsafe fn __static_init_HouseJP_18() -> HouseJP_18_SyncCell<HouseTypeClass> {
-    HouseJP_18_SyncCell(unsafe { 
+    HouseJP_18_SyncCell(unsafe {
         {
             let mut __v: HouseTypeClass = std::mem::zeroed();
             HouseTypeClass::construct(
@@ -511,7 +511,7 @@ unsafe fn __static_init_HouseJP_18() -> HouseJP_18_SyncCell<HouseTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -544,7 +544,7 @@ unsafe impl<T> Sync for HouseMulti1_19_SyncCell<T> {}
 unsafe impl<T> Send for HouseMulti1_19_SyncCell<T> {}
 
 unsafe fn __static_init_HouseMulti1_19() -> HouseMulti1_19_SyncCell<HouseTypeClass> {
-    HouseMulti1_19_SyncCell(unsafe { 
+    HouseMulti1_19_SyncCell(unsafe {
         {
             let mut __v: HouseTypeClass = std::mem::zeroed();
             HouseTypeClass::construct(
@@ -562,7 +562,7 @@ unsafe fn __static_init_HouseMulti1_19() -> HouseMulti1_19_SyncCell<HouseTypeCla
             );
             __v
         }
-    
+
     })
 }
 
@@ -595,7 +595,7 @@ unsafe impl<T> Sync for HouseMulti2_20_SyncCell<T> {}
 unsafe impl<T> Send for HouseMulti2_20_SyncCell<T> {}
 
 unsafe fn __static_init_HouseMulti2_20() -> HouseMulti2_20_SyncCell<HouseTypeClass> {
-    HouseMulti2_20_SyncCell(unsafe { 
+    HouseMulti2_20_SyncCell(unsafe {
         {
             let mut __v: HouseTypeClass = std::mem::zeroed();
             HouseTypeClass::construct(
@@ -613,7 +613,7 @@ unsafe fn __static_init_HouseMulti2_20() -> HouseMulti2_20_SyncCell<HouseTypeCla
             );
             __v
         }
-    
+
     })
 }
 
@@ -646,7 +646,7 @@ unsafe impl<T> Sync for HouseMulti3_21_SyncCell<T> {}
 unsafe impl<T> Send for HouseMulti3_21_SyncCell<T> {}
 
 unsafe fn __static_init_HouseMulti3_21() -> HouseMulti3_21_SyncCell<HouseTypeClass> {
-    HouseMulti3_21_SyncCell(unsafe { 
+    HouseMulti3_21_SyncCell(unsafe {
         {
             let mut __v: HouseTypeClass = std::mem::zeroed();
             HouseTypeClass::construct(
@@ -664,7 +664,7 @@ unsafe fn __static_init_HouseMulti3_21() -> HouseMulti3_21_SyncCell<HouseTypeCla
             );
             __v
         }
-    
+
     })
 }
 
@@ -697,7 +697,7 @@ unsafe impl<T> Sync for HouseMulti4_22_SyncCell<T> {}
 unsafe impl<T> Send for HouseMulti4_22_SyncCell<T> {}
 
 unsafe fn __static_init_HouseMulti4_22() -> HouseMulti4_22_SyncCell<HouseTypeClass> {
-    HouseMulti4_22_SyncCell(unsafe { 
+    HouseMulti4_22_SyncCell(unsafe {
         {
             let mut __v: HouseTypeClass = std::mem::zeroed();
             HouseTypeClass::construct(
@@ -715,7 +715,7 @@ unsafe fn __static_init_HouseMulti4_22() -> HouseMulti4_22_SyncCell<HouseTypeCla
             );
             __v
         }
-    
+
     })
 }
 
@@ -748,7 +748,7 @@ unsafe impl<T> Sync for HouseMulti5_23_SyncCell<T> {}
 unsafe impl<T> Send for HouseMulti5_23_SyncCell<T> {}
 
 unsafe fn __static_init_HouseMulti5_23() -> HouseMulti5_23_SyncCell<HouseTypeClass> {
-    HouseMulti5_23_SyncCell(unsafe { 
+    HouseMulti5_23_SyncCell(unsafe {
         {
             let mut __v: HouseTypeClass = std::mem::zeroed();
             HouseTypeClass::construct(
@@ -766,7 +766,7 @@ unsafe fn __static_init_HouseMulti5_23() -> HouseMulti5_23_SyncCell<HouseTypeCla
             );
             __v
         }
-    
+
     })
 }
 
@@ -799,7 +799,7 @@ unsafe impl<T> Sync for HouseMulti6_24_SyncCell<T> {}
 unsafe impl<T> Send for HouseMulti6_24_SyncCell<T> {}
 
 unsafe fn __static_init_HouseMulti6_24() -> HouseMulti6_24_SyncCell<HouseTypeClass> {
-    HouseMulti6_24_SyncCell(unsafe { 
+    HouseMulti6_24_SyncCell(unsafe {
         {
             let mut __v: HouseTypeClass = std::mem::zeroed();
             HouseTypeClass::construct(
@@ -817,7 +817,7 @@ unsafe fn __static_init_HouseMulti6_24() -> HouseMulti6_24_SyncCell<HouseTypeCla
             );
             __v
         }
-    
+
     })
 }
 
@@ -850,7 +850,7 @@ unsafe impl<T> Sync for Pointers_7_SyncCell<T> {}
 unsafe impl<T> Send for Pointers_7_SyncCell<T> {}
 
 unsafe fn __static_init_Pointers_7() -> Pointers_7_SyncCell<[*const HouseTypeClass; 10]> {
-    Pointers_7_SyncCell(unsafe { 
+    Pointers_7_SyncCell(unsafe {
         [
             (&raw const (*HouseGood_15_get_mut())
                 as *const HouseTypeClass),
@@ -873,7 +873,7 @@ unsafe fn __static_init_Pointers_7() -> Pointers_7_SyncCell<[*const HouseTypeCla
             (&raw const (*HouseMulti6_24_get_mut())
                 as *const HouseTypeClass),
         ]
-    
+
     })
 }
 

@@ -74,7 +74,7 @@ MEMBERS = (
     "bool ObjectClass::Unlimbo(COORDINATE coord, DirType )",
     "void ObjectClass::Detach(TARGET target, bool )",
     "void ObjectClass::Detach_All(bool all)",
-    "RadioMessageType ObjectClass::Receive_Message(RadioClass *, RadioMessageType message, long & )",
+    "RadioMessageType ObjectClass::Receive_Message(RadioClass *, RadioMessageType message, cnc_long & )",
     "ResultType ObjectClass::Take_Damage(int & damage, int distance, WarheadType warhead, TechnoClass * source, bool forced)",
     "bool ObjectClass::Mark(MarkType mark)",
     "void ObjectClass::Init(void)",
@@ -245,6 +245,13 @@ def main():
         print("prepare_object: %s is not a directory" % root, file=sys.stderr)
         return 1
     route(root)
+    # Pin Win32 long widths (32-bit) before the shipped-body asserts:
+    # route() is in-place (no vendor re-extract), so a pinned extraction
+    # must stay pinned or the asserts and the compile disagree.
+    from cnc_long import pin_long_file
+    for f in sorted(root.rglob("*")):
+        if f.suffix in (".cpp", ".h", ".hpp") and f.is_file():
+            pin_long_file(f)
     assert_closure(root)
     compile_one(root, "object.cpp")
     compile_one(root, "objectstub.cpp")

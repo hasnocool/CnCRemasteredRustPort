@@ -114,7 +114,7 @@ pub fn snapshot_values() -> Vec<i64> {
         v.push(*NewINIFormat_104_get() as i64);
         push_bool(&mut v, *TimeQuake_105_get());
         push_bool(&mut v, *PendingTimeQuake_106_get());
-        v.push(*TimeQuakeCenter_107_get());
+        v.push(*TimeQuakeCenter_107_get() as i64);
         v.push(fixed_raw(*QuakeUnitDamage_108_get()) as i64);
         v.push(fixed_raw(*QuakeBuildingDamage_109_get()) as i64);
         v.push(*QuakeInfantryDamage_110_get() as i64);
@@ -184,7 +184,7 @@ pub fn snapshot_values() -> Vec<i64> {
         v.push(*SpeakQueue_146_get() as i64);
         push_bool(&mut v, *ScoresPresent_147_get());
         push_bool(&mut v, *AllowVoice_148_get());
-        v.push(*Frame_149_get());
+        v.push(*Frame_149_get() as i64);
 
         push_bool(&mut v, *PlayerWins_150_get());
         push_bool(&mut v, *PlayerLoses_151_get());
@@ -199,11 +199,11 @@ pub fn snapshot_values() -> Vec<i64> {
         }
 
         push_ptr(&mut v, *TheaterBuffer_156_get());
-        v.push(*SpareTicks_157_get());
-        v.push(*PathCount_158_get());
-        v.push(*CellCount_159_get());
-        v.push(*TargetScan_160_get());
-        v.push(*SidebarRedraws_161_get());
+        v.push(*SpareTicks_157_get() as i64);
+        v.push(*PathCount_158_get() as i64);
+        v.push(*CellCount_159_get() as i64);
+        v.push(*TargetScan_160_get() as i64);
+        v.push(*SidebarRedraws_161_get() as i64);
 
         for mono in MonoArray_162_get().iter() {
             v.push(mono._stub as i64);
@@ -234,7 +234,7 @@ pub fn snapshot_values() -> Vec<i64> {
         push_ptr(&mut v, *SystemStrings_182_get());
         push_ptr(&mut v, *DebugStrings_183_get());
         push_bool(&mut v, *GameActive_184_get());
-        v.push(*LParam_185_get());
+        v.push(*LParam_185_get() as i64);
 
         push_ptr(&mut v, *Metal12FontPtr_186_get());
         push_ptr(&mut v, *MapFontPtr_187_get());
@@ -407,7 +407,7 @@ pub unsafe extern "C" fn cnc_globals_snapshot(out: *mut i64, len: i32) -> i32 {
 /// Set `Frame`.
 #[no_mangle]
 pub unsafe extern "C" fn cnc_globals_set_frame(value: i64) {
-    unsafe { *Frame_149_get_mut() = value }
+    unsafe { *Frame_149_get_mut() = value as i32 }
 }
 
 /// Set `Seed`.

@@ -30,7 +30,7 @@ void cnc_teamtype_td_remove(void *);
 void *cnc_teamtype_td_create_one_of(const void *);
 int cnc_teamtype_td_as_target(const void *);
 void cnc_teamtype_td_destroy_all_of(const void *);
-const void *cnc_teamtype_td_suggested_new_team(void *, int64_t, int64_t, int);
+const void *cnc_teamtype_td_suggested_new_team(void *, int32_t, int32_t, int);
 void cnc_teamtype_td_scenario_init_set(int);
 void cnc_teamtype_td_number_set(int, int);
 void cnc_teamtype_td_ini_set(const char *, const char *, const char *);

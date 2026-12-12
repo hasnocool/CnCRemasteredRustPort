@@ -218,6 +218,48 @@ translation. Details: `docs/hybrid-migration.md`.
 When `rustfmt` fails, cpp2rust leaves the previous output in place, which is
 confusing. A no-op `rustfmt` on `PATH` lets you inspect the raw translation.
 
+#### Implementation status (2026-12-10)
+
+Shared-pipeline fixes for the blockers above have landed. Per-module
+workarounds that remain necessary are noted explicitly; nothing below
+rewrites the analysis in §4.1–§4.5.
+
+- **§4.1 (`-isystem`): already shared, no change needed.** The
+  `-isystem` include handling is shared across `tools/prepare_*.py`,
+  `tools/regen_*.sh`, `cpp/harness/run.sh`, and `cpp/win32shim`.
+- **§4.2 (class model): multi-level fixpoint hoist in
+  `tools/normalize_cpp2rust.py`.** Hoisting now iterates to a fixpoint
+  over ordered pairs, fails loud on diamond conflicts and missing bases,
+  and caps cycles. Dropped virtuals emit a non-failing stderr warning.
+  Inline virtual body recovery remains out of scope for the shared
+  pipeline (per-module `APPENDIX` stays), and cpp2rust PR#348 was not
+  ported. Per-module patch re-hoists are retained.
+- **§4.3 (integer widths): `tools/cnc_long.py` `pin_long` helper.**
+  `pin_long` preserves `long long`, is comment/string-safe, injects a
+  `typedef` plus `static_assert`, and fails loud on bare `long`.
+  Adoption: new prepares use it; the existing 20 `cnc_long` prepares are
+  unchanged. No blanket normalize conversion was applied, as that would
+  corrupt genuine `__int64`.
+- **§4.4 (unsupported constructs): `tools/check_constructs.py` guard.**
+  The guard uses the bitfield regex from `tools/categorize_modules.py:92`,
+  scans for `volatile`, supports an allowlist with a stated reason, and
+  fails loud on unlisted constructs. Generic bitfield lowering remains
+  out of scope for the shared pipeline (per-module patch packing stays).
+  Unions: normalize ensures `#[repr(C)]`. Goto was already shared
+  (`strip_goto_block` plus the `cnc_support` `goto!` macro).
+- **§4.5 (operational): `tools/run_cpp2rust.sh` wrapper.** The wrapper is
+  argv-transparent, removes stale output and asserts mtime/non-empty
+  output, runs a rustfmt-on-copy check, and probes candidates for the
+  real binary. It is adopted as the default in all 457
+  `tools/regen_*.sh` scripts. `CPP2RUST=<path>` remains the documented
+  user-path bypass.
+
+**Verification:** a regen-diff sweep over 50 hoist modules found 44
+unaffected, `building`/`foot` gained fields, `gauge` showed whitespace-only
+changes across three modules, and a pre-existing `loaddlg` patch bug was
+fixed. Regenerated outputs were kept for `building`, `foot`, `gauge`,
+`gauge_td`, and `slider_td`; tests and harnesses pass.
+
 ---
 
 ## 5. Recommendation

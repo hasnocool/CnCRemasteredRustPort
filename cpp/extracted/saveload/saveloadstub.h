@@ -1,3 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // Closure REDALERT/SAVELOAD.CPP needs. Measured (shipped): 630 own live
 // lines. All macro classes padded to 64 bytes so SAVEGAME_VERSION matches
 // between the C++ and Rust translations.
@@ -74,7 +79,7 @@ typedef enum StructType : char {
 	STRUCT_BARBWIRE_WALL, STRUCT_WOOD_WALL,
 	STRUCT_COUNT, STRUCT_FIRST=0
 } StructType;
-typedef long TARGET;
+typedef cnc_long TARGET;
 inline TARGET Build_Target(RTTIType kind, int value) { return (TARGET)(((unsigned)kind << 24) | (unsigned)value); }
 inline RTTIType Target_Kind(TARGET a) { return (RTTIType)(((unsigned)a >> 24) & 0xFF); }
 inline unsigned Target_Value(TARGET a) { return ((unsigned)a & 0xFFFFFF); }
@@ -98,11 +103,11 @@ class NoInitClass {};
 class MemFileClass {
 	public:
 		char Name[64];
-		long Pos;
+		cnc_long Pos;
 		MemFileClass(void) : Pos(0) { Name[0] = '\0'; }
 		MemFileClass(char const *name) : Pos(0) { strncpy(Name, name ? name : "", 63); Name[63] = '\0'; }
-		long Seek(long pos, int dir=SEEK_CUR);
-		long Size(void);
+		cnc_long Seek(cnc_long pos, int dir=SEEK_CUR);
+		cnc_long Size(void);
 		bool Is_Available(void);
 		void Close(void);
 };
@@ -185,8 +190,8 @@ class LZOStraw : public Straw {
 };
 extern char FastKey[64];
 extern char _staging_buffer[4096];
-void CNC_File_Put(const char *name, const unsigned char *data, long len);
-long CNC_File_Get(const char *name, unsigned char *buf, long cap);
+void CNC_File_Put(const char *name, const unsigned char *data, cnc_long len);
+cnc_long CNC_File_Get(const char *name, unsigned char *buf, cnc_long cap);
 void CNC_File_ClearAll(void);
 int CNC_File_Exists(const char *name);
 void CNC_File_FailOpen_Set(int v);
@@ -385,7 +390,7 @@ extern BaseClass Base;
 extern HeapStub Houses, TeamTypes, Teams, TriggerTypes, Triggers, Aircraft, Anims, Buildings, Bullets, Infantry, Overlays, Smudges, Templates, Terrains, Units, Factories, Vessels;
 extern SelectedObjectsType CurrentObject;
 extern HouseClass *PlayerPtr;
-extern long Frame;
+extern cnc_long Frame;
 extern unsigned BuildLevel;
 extern bool RunningAsDLL;
 extern int RequiredCD;
@@ -428,7 +433,7 @@ class SessionClass {
 		bool LoadGame;
 		GameOptionsType Options;
 		char ScenarioFileName[_MAX_FNAME+_MAX_EXT];
-		long ScenarioFileLength;
+		cnc_long ScenarioFileLength;
 		char ScenarioDigest[20];
 		bool ScenarioIsOfficial;
 		DynamicVectorClass<PlayerClass *> Players;
@@ -490,7 +495,7 @@ extern bool IsTanyaDead;
 extern bool SaveTanya;
 extern bool Debug_Unshroud;
 extern int Seed;
-extern unsigned long GameVersion;
+extern cnc_ulong GameVersion;
 #define TXT_COMPUTER 0
 char const * Text_String(int id);
 bool Is_Mission_Counterstrike(char *file_name);
@@ -508,6 +513,6 @@ bool DLLLoad(Straw &file);
 int Get_CD_Index(int drive, int minimum);
 void DLL_Code_Pointers(void);
 void DLL_Decode_Pointers(void);
-unsigned long CNC_SaveVersion(void);
+cnc_ulong CNC_SaveVersion(void);
 inline HousesType operator++(HousesType &e, int) { return e = (HousesType)((int)e + 1); }
 #endif

@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // The closure `crate.cpp` needs from the object model.
 //
 // `REDALERT/CRATE.CPP` is `CrateClass`: four out-of-line members that place a
@@ -216,7 +219,7 @@ class FrameTimerClass
 template<class T>
 class CDTimerClass {
 	public:
-		CDTimerClass(unsigned long set=0)
+		CDTimerClass(cnc_ulong set=0)
 			: DelayTime((uint32_t)set)
 			, Started((uint32_t)(int)Timer())
 			, WasStarted(false)
@@ -244,7 +247,7 @@ class CDTimerClass {
 			return (remain);
 		}
 
-		operator unsigned long(void) const {return (Value());}
+		operator cnc_ulong(void) const {return (Value());}
 
 		void Stop(void)
 		{

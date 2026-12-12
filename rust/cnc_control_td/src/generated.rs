@@ -161,7 +161,7 @@ unsafe impl<T> Sync for StuckOn_0_SyncCell<T> {}
 unsafe impl<T> Send for StuckOn_0_SyncCell<T> {}
 
 unsafe fn __static_init_StuckOn_0() -> StuckOn_0_SyncCell<*mut GadgetClass> {
-    StuckOn_0_SyncCell(unsafe {  std::ptr::null_mut() 
+    StuckOn_0_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -202,7 +202,7 @@ unsafe impl<T> Sync for PeerRecord_2_SyncCell<T> {}
 unsafe impl<T> Send for PeerRecord_2_SyncCell<T> {}
 
 unsafe fn __static_init_PeerRecord_2() -> PeerRecord_2_SyncCell<CNC_Control_PeerRecord> {
-    PeerRecord_2_SyncCell(unsafe {  <CNC_Control_PeerRecord>::default() 
+    PeerRecord_2_SyncCell(unsafe {  <CNC_Control_PeerRecord>::default()
     })
 }
 

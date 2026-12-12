@@ -194,7 +194,7 @@ impl Default for FacingClass {
         unsafe {
             {
                 let mut __v: FacingClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -267,7 +267,7 @@ pub unsafe fn construct_1(this: *mut Self, mut classid: UnitType, mut house: Hou
         (&raw mut (*this).IsDriving).write(0_u32);
         (&raw mut (*this).NavCom).write(0_u16);
         (&raw mut (*this).TarCom).write(0_u16);
-        
+
         (&raw mut (*this).Coord).write(0_u32);
         (*this).Class = (&raw mut (*crate::unit_type_ptr())
             as *mut UnitTypeClass)

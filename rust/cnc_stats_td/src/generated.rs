@@ -1,4 +1,12 @@
 use std::ffi::{c_void};
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub type BaseTimerEnum = u32;
 pub const BaseTimerEnum_BT_SYSTEM: BaseTimerEnum = 0;
 pub const BaseTimerEnum_BT_USER: BaseTimerEnum = 1;
@@ -29,7 +37,7 @@ unsafe impl<T> Sync for GameTimerInUse_8_SyncCell<T> {}
 unsafe impl<T> Send for GameTimerInUse_8_SyncCell<T> {}
 
 unsafe fn __static_init_GameTimerInUse_8() -> GameTimerInUse_8_SyncCell<bool> {
-    GameTimerInUse_8_SyncCell(unsafe {  false 
+    GameTimerInUse_8_SyncCell(unsafe {  false
     })
 }
 
@@ -62,7 +70,7 @@ unsafe impl<T> Sync for GameTimer_9_SyncCell<T> {}
 unsafe impl<T> Send for GameTimer_9_SyncCell<T> {}
 
 unsafe fn __static_init_GameTimer_9() -> GameTimer_9_SyncCell<TimerClass> {
-    GameTimer_9_SyncCell(unsafe { 
+    GameTimer_9_SyncCell(unsafe {
     {
         let mut __static = {
             let mut __v: TimerClass = std::mem::zeroed();
@@ -104,7 +112,7 @@ unsafe impl<T> Sync for GameEndTime_10_SyncCell<T> {}
 unsafe impl<T> Send for GameEndTime_10_SyncCell<T> {}
 
 unsafe fn __static_init_GameEndTime_10() -> GameEndTime_10_SyncCell<i32> {
-    GameEndTime_10_SyncCell(unsafe {  0_i32 
+    GameEndTime_10_SyncCell(unsafe {  0_i32
     })
 }
 
@@ -137,7 +145,7 @@ unsafe impl<T> Sync for PacketLater_11_SyncCell<T> {}
 unsafe impl<T> Send for PacketLater_11_SyncCell<T> {}
 
 unsafe fn __static_init_PacketLater_11() -> PacketLater_11_SyncCell<*mut c_void> {
-    PacketLater_11_SyncCell(unsafe {  std::ptr::null_mut() 
+    PacketLater_11_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -237,7 +245,7 @@ unsafe impl<T> Sync for TimerSystemOn_0_SyncCell<T> {}
 unsafe impl<T> Send for TimerSystemOn_0_SyncCell<T> {}
 
 unsafe fn __static_init_TimerSystemOn_0() -> TimerSystemOn_0_SyncCell<i32> {
-    TimerSystemOn_0_SyncCell(unsafe {  0 
+    TimerSystemOn_0_SyncCell(unsafe {  0
     })
 }
 
@@ -270,7 +278,7 @@ unsafe impl<T> Sync for StatsStubSystemTicks_1_SyncCell<T> {}
 unsafe impl<T> Send for StatsStubSystemTicks_1_SyncCell<T> {}
 
 unsafe fn __static_init_StatsStubSystemTicks_1() -> StatsStubSystemTicks_1_SyncCell<i32> {
-    StatsStubSystemTicks_1_SyncCell(unsafe {  0 
+    StatsStubSystemTicks_1_SyncCell(unsafe {  0
     })
 }
 
@@ -303,7 +311,7 @@ unsafe impl<T> Sync for StatsStubUserTicks_2_SyncCell<T> {}
 unsafe impl<T> Send for StatsStubUserTicks_2_SyncCell<T> {}
 
 unsafe fn __static_init_StatsStubUserTicks_2() -> StatsStubUserTicks_2_SyncCell<i32> {
-    StatsStubUserTicks_2_SyncCell(unsafe {  0 
+    StatsStubUserTicks_2_SyncCell(unsafe {  0
     })
 }
 

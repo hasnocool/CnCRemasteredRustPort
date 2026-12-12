@@ -6,6 +6,10 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub type RTTIType = u8;
 pub const RTTIType_RTTI_NONE: RTTIType = 0;
 pub const RTTIType_RTTI_INFANTRY: RTTIType = 1;
@@ -1032,8 +1036,7 @@ impl TemplateClass {
                 std::ptr::null(),
                 std::ptr::null(),
                 tbuffer,
-                (((*std::cell::LazyCell::force_mut(&mut *&raw mut ShapeBufferSize_19))
-                    - (len as i64)) as i32),
+                ((*std::cell::LazyCell::force_mut(&mut *&raw mut ShapeBufferSize_19)) - (len)),
                 buffer,
             )
         });
@@ -1226,6 +1229,14 @@ impl TemplateClass {
     }
 }
 impl TemplateClass {}
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub unsafe fn stub_strupr_30(mut s: *mut libc::c_char) -> *mut libc::c_char {
     {
         let mut p: *mut libc::c_char = s;
@@ -1853,8 +1864,8 @@ pub static mut GameActive_17: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { false });
 pub static mut ScenarioInit_18: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0 });
-pub static mut ShapeBufferSize_19: std::cell::LazyCell<i64> =
-    std::cell::LazyCell::new(|| unsafe { 65536_i64 });
+pub static mut ShapeBufferSize_19: std::cell::LazyCell<i32> =
+    std::cell::LazyCell::new(|| unsafe { 65536 });
 pub static mut Templates_22: std::cell::LazyCell<TemplateHeapClass> =
     std::cell::LazyCell::new(|| unsafe {
         {

@@ -254,7 +254,7 @@ impl Default for TEventClass {
         unsafe {
             {
                 let mut __v: TEventClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -301,7 +301,7 @@ impl Default for TActionClass {
         unsafe {
             {
                 let mut __v: TActionClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -339,7 +339,7 @@ impl Default for TriggerTypeClass {
         unsafe {
             {
                 let mut __v: TriggerTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -377,7 +377,7 @@ impl Default for ObjectClass {
         unsafe {
             {
                 let mut __v: ObjectClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -394,7 +394,7 @@ impl Default for HouseClass {
         unsafe {
             {
                 let mut __v: HouseClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -425,7 +425,7 @@ unsafe impl<T> Sync for CAPACITY_1_SyncCell<T> {}
 unsafe impl<T> Send for CAPACITY_1_SyncCell<T> {}
 
 unsafe fn __static_init_CAPACITY_1() -> CAPACITY_1_SyncCell<i32> {
-    CAPACITY_1_SyncCell(unsafe {  64 
+    CAPACITY_1_SyncCell(unsafe {  64
     })
 }
 
@@ -549,7 +549,7 @@ impl Default for TriggerHeap {
         unsafe {
             {
                 let mut __v: TriggerHeap = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -567,7 +567,7 @@ unsafe impl<T> Sync for CAPACITY_2_SyncCell<T> {}
 unsafe impl<T> Send for CAPACITY_2_SyncCell<T> {}
 
 unsafe fn __static_init_CAPACITY_2() -> CAPACITY_2_SyncCell<i32> {
-    CAPACITY_2_SyncCell(unsafe {  64 
+    CAPACITY_2_SyncCell(unsafe {  64
     })
 }
 
@@ -647,7 +647,7 @@ impl Default for TriggerVector {
         unsafe {
             {
                 let mut __v: TriggerVector = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -663,7 +663,7 @@ impl Default for CellClass {
         unsafe {
             {
                 let mut __v: CellClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -684,7 +684,7 @@ impl Default for MapClass {
         unsafe {
             {
                 let mut __v: MapClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -724,8 +724,8 @@ pub unsafe fn construct_1(this: *mut Self, mut trigtype: *mut TriggerTypeClass) 
             }),
         );
         CCPtr_TriggerTypeClass_::construct_2(&raw mut (*this).Class, trigtype);
-        
-        
+
+
         /* `IsActive` is set by the pool's `operator new` before construction. */
         (&raw mut (*this).AttachCount).write(0);
         (&raw mut (*this).Cell).write(0_i16);

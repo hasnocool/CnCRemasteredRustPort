@@ -1,16 +1,21 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 /* $Header: /CounterStrike/HOUSE.H 1     3/03/97 10:24a Joe_bostic $ */
@@ -90,7 +95,7 @@ class HouseStaticClass {
 		**	This records the initial credits assigned to this house when the scenario
 		**	was loaded.
 		*/
-		long InitialCredits;
+		cnc_long InitialCredits;
 
 		/*
 		**	For generic (unspecified) reinforcements, they arrive by a common method. This
@@ -363,9 +368,9 @@ class HouseClass {
 		**	accumulated over time, the "New" element contains the under-construction
 		**	version.
 		*/
-		unsigned long BScan;
-		unsigned long ActiveBScan;
-		unsigned long OldBScan;
+		cnc_ulong BScan;
+		cnc_ulong ActiveBScan;
+		cnc_ulong OldBScan;
 
 		/*
 		**	This is the last working scan bits for units. For every existing unit
@@ -373,30 +378,30 @@ class HouseClass {
 		**	the scan bits are being constructed, they are built into the "New" element
 		**	and then duplicated into the regular element at the end of every logic cycle.
 		*/
-		unsigned long UScan;
-		unsigned long ActiveUScan;
-		unsigned long OldUScan;
+		cnc_ulong UScan;
+		cnc_ulong ActiveUScan;
+		cnc_ulong OldUScan;
 
 		/*
 		**	Infantry type existence bits. Similar to unit and building bits.
 		*/
-		unsigned long IScan;
-		unsigned long ActiveIScan;
-		unsigned long OldIScan;
+		cnc_ulong IScan;
+		cnc_ulong ActiveIScan;
+		cnc_ulong OldIScan;
 
 		/*
 		**	Aircraft type existence bits. Similar to unit and building bits.
 		*/
-		unsigned long AScan;
-		unsigned long ActiveAScan;
-		unsigned long OldAScan;
+		cnc_ulong AScan;
+		cnc_ulong ActiveAScan;
+		cnc_ulong OldAScan;
 
 		/*
 		**	Vessel type existence bits. Similar to unit and building bits.
 		*/
-		unsigned long VScan;
-		unsigned long ActiveVScan;
-		unsigned long OldVScan;
+		cnc_ulong VScan;
+		cnc_ulong ActiveVScan;
+		cnc_ulong OldVScan;
 
 		/*
 		**	Record of gains and losses for this house during the course of the
@@ -419,9 +424,9 @@ class HouseClass {
 		/*
 		**	This is the running total of the number of credits this house has accumulated.
 		*/
-		long Tiberium;
-		long Credits;
-		long Capacity;
+		cnc_long Tiberium;
+		cnc_long Credits;
+		cnc_long Capacity;
 
 		/*
 		** Stuff to keep track of the total number of units built by this house.
@@ -724,7 +729,7 @@ class HouseClass {
 		bool Does_Enemy_Building_Exist(StructType) const;
 		void Harvested(unsigned tiberium);
 		void Stole(unsigned worth);
-		long Available_Money(void) const;
+		cnc_long Available_Money(void) const;
 		void Spend_Money(unsigned money);
 		void Refund_Money(unsigned money);
 		void Attacked(BuildingClass* source);
@@ -818,7 +823,7 @@ class HouseClass {
 		** to preserve the exact credits count behavior in the GlyphX client. ST - 10/16/2019 2:31PM
 		*/
 		CreditClass VisibleCredits;
-		
+
 		bool DebugUnlockBuildables;
 
 		/*
@@ -845,7 +850,7 @@ class HouseClass {
 		friend class MapEditClass;
 
 	private:
-		void Silo_Redraw_Check(long oldtib, long oldcap);
+		void Silo_Redraw_Check(cnc_long oldtib, cnc_long oldcap);
 		int AI_Building(void);
 		int AI_Unit(void);
 		int AI_Vessel(void);

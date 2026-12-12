@@ -6,6 +6,10 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub type MouseType = libc::c_char;
 pub const MouseType_MOUSE_NORMAL: MouseType = 0;
 pub const MouseType_MOUSE_N: MouseType = 1;
@@ -48,47 +52,47 @@ pub const KeyNumType_KN_BUTTON: KeyNumType = 32768;
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
 pub struct CountDownTimerClass {
-    Started: i64,
-    Accumulated: i64,
-    DelayTime: i64,
+    Started: i32,
+    Accumulated: i32,
+    DelayTime: i32,
 }
 impl CountDownTimerClass {
-    pub unsafe fn Set(this: *mut Self, mut set: i64, mut start: bool) -> i64 {
+    pub unsafe fn Set(this: *mut Self, mut set: i32, mut start: bool) -> i32 {
         (*this).DelayTime = set;
-        (*this).Started = 0_i64;
-        (*this).Accumulated = 0_i64;
+        (*this).Started = 0;
+        (*this).Accumulated = 0;
         if start {
             (unsafe { CountDownTimerClass::Start(this) });
         }
         return (unsafe { CountDownTimerClass::Time(this) });
     }
-    pub unsafe fn Start(this: *mut Self) -> i64 {
+    pub unsafe fn Start(this: *mut Self) -> i32 {
         if !((*this).Started != 0) {
-            (*this).Started = ((unsafe { Get_Ticks_0() }) + (1_i64));
+            (*this).Started = ((unsafe { Get_Ticks_0() }) + (1));
         }
         return (unsafe { CountDownTimerClass::Time(this) });
     }
-    pub unsafe fn Time(this: *mut Self) -> i64 {
+    pub unsafe fn Time(this: *mut Self) -> i32 {
         if ((*this).Started != 0) {
-            let mut ticks: i64 = (unsafe { Get_Ticks_0() });
-            (*this).Accumulated += ((ticks) - (((*this).Started) - (1_i64)));
-            (*this).Started = ((ticks) + (1_i64));
+            let mut ticks: i32 = (unsafe { Get_Ticks_0() });
+            (*this).Accumulated += ((ticks) - (((*this).Started) - (1)));
+            (*this).Started = ((ticks) + (1));
         }
-        let mut remain: i64 = (((*this).DelayTime) - ((*this).Accumulated));
-        if ((remain) < (0_i64)) {
-            remain = 0_i64;
+        let mut remain: i32 = (((*this).DelayTime) - ((*this).Accumulated));
+        if ((remain) < (0)) {
+            remain = 0;
         }
         return (remain);
     }
 }
 impl DefaultConstructibleUnsafe for CountDownTimerClass {
     unsafe fn default_constructor(this: *mut Self) {
-        (&raw mut (*this).Started).write(0_i64);
-        (&raw mut (*this).Accumulated).write(0_i64);
-        (&raw mut (*this).DelayTime).write(0_i64);
-        (*this).Started = 0_i64;
-        (*this).Accumulated = 0_i64;
-        (*this).DelayTime = 0_i64;
+        (&raw mut (*this).Started).write(0_i32);
+        (&raw mut (*this).Accumulated).write(0_i32);
+        (&raw mut (*this).DelayTime).write(0_i32);
+        (*this).Started = 0;
+        (*this).Accumulated = 0;
+        (*this).DelayTime = 0;
     }
 }
 impl Default for CountDownTimerClass {
@@ -188,6 +192,10 @@ impl RawFileClass {}
     Default,
 )]
 pub struct MixFileClass {}
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 #[repr(C)]
 #[derive(
     Copy,
@@ -350,7 +358,7 @@ impl MouseClass {
             (unsafe {
                 CountDownTimerClass::Set(
                     &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Timer_3)),
-                    ((*control).FrameRate as i64),
+                    (*control).FrameRate,
                     true,
                 )
             });
@@ -690,14 +698,14 @@ unsafe impl ScrollClass for MouseClass {
                 CountDownTimerClass::Time(
                     &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Timer_3)),
                 )
-            }) == (0_i64))
+            }) == (0))
         {
             self.Frame.postfix_inc();
             self.Frame %= (*control).FrameCount;
             (unsafe {
                 CountDownTimerClass::Set(
                     &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Timer_3)),
-                    ((*control).FrameRate as i64),
+                    (*control).FrameRate,
                     true,
                 )
             });
@@ -743,7 +751,7 @@ unsafe impl ScrollClass for MouseClass {
             (unsafe {
                 CountDownTimerClass::Set(
                     &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Timer_3)),
-                    ((*control).FrameRate as i64),
+                    (*control).FrameRate,
                     true,
                 )
             });
@@ -855,14 +863,14 @@ unsafe impl ScrollClass for MouseClass {
                 CountDownTimerClass::Time(
                     &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Timer_3)),
                 )
-            }) == (0_i64))
+            }) == (0))
         {
             self.Frame.postfix_inc();
             self.Frame %= (*control).FrameCount;
             (unsafe {
                 CountDownTimerClass::Set(
                     &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Timer_3)),
-                    ((*control).FrameRate as i64),
+                    (*control).FrameRate,
                     true,
                 )
             });

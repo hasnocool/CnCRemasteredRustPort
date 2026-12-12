@@ -269,13 +269,13 @@ pub unsafe fn rec_show_mouse() {
     STATBTN_RECORD.show_calls += 1;
 }
 
-pub unsafe fn rec_to_buffer(x: i32, y: i32, w: i32, h: i32, buffer: *mut c_void, size: i64) {
+pub unsafe fn rec_to_buffer(x: i32, y: i32, w: i32, h: i32, buffer: *mut c_void, size: i32) {
     if STATBTN_RECORD.to_buffer_calls < 1 {
         STATBTN_RECORD.to_buffer_x = x;
         STATBTN_RECORD.to_buffer_y = y;
         STATBTN_RECORD.to_buffer_w = w;
         STATBTN_RECORD.to_buffer_h = h;
-        STATBTN_RECORD.to_buffer_size = size;
+        STATBTN_RECORD.to_buffer_size = size as i64;
         STATBTN_RECORD.to_buffer_null = (buffer.is_null()) as i32;
     }
     STATBTN_RECORD.to_buffer_calls += 1;

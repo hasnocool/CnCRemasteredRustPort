@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // The closure `bullet_td.cpp` needs from the object model.
 //
 // `TIBERIANDAWN/BULLET.CPP` is `BulletClass` (TD): pool allocation,
@@ -915,7 +918,7 @@ inline int __cdecl calcx(signed short param1, short distance)
 	dx = ((dx << 1) | cf) & 0xFFFFu;
 	ax = (((dx & 0xFFu) << 8) | ((ax >> 8) & 0xFFu)) & 0xFFFFu;
 	int result = (int)ax;
-	
+
 	return(result);
 }
 
@@ -2063,7 +2066,7 @@ class FuseClass {
 
 /* Free-function recorders the unit calls. */
 void CC_Draw_Shape(void const * shapefile, int shapenum, int x, int y, WindowNumberType window, ShapeFlags_Type flags, void const * fadingdata = 0, void const * ghostdata = 0);
-void CC_Draw_Shape(ObjectClass const * object, void const * shapefile, int shapenum, int x, int y, WindowNumberType window, ShapeFlags_Type flags, void const * fadingdata = 0, void const * ghostdata = 0, DirType rotation = DIR_N, long virtualscale = 0x0100, int width = 0, int height = 0);
+void CC_Draw_Shape(ObjectClass const * object, void const * shapefile, int shapenum, int x, int y, WindowNumberType window, ShapeFlags_Type flags, void const * fadingdata = 0, void const * ghostdata = 0, DirType rotation = DIR_N, cnc_long virtualscale = 0x0100, int width = 0, int height = 0);
 void Explosion_Damage(COORDINATE coord, int strength, TechnoClass * source, WarheadType warhead);
 void GlyphX_Debug_Print(char const * message);
 void BulletStub_SetExplosionVictim(void * victim);

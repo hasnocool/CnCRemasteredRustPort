@@ -131,7 +131,7 @@ NAME_METHODS = """    /// `TYPE.H:86`: the type's INI name, restored with the fl
 NEW_OLD = """                    trigger = {
                         let __p: *mut TriggerTypeClass =
                             Box::leak(Box::new(std::mem::zeroed()));
-                        
+
                         __p
                     };"""
 
@@ -290,16 +290,17 @@ def fix_new(text: str) -> str:
             "patch_trigtype_output: Read_INI's new lowering moved")
     return text.replace(NEW_OLD, NEW_NEW, 1)
 
+# cnc_long pin: Stored/Set_Raw/Raw long -> i32.
 
-TEAM_RAW_OLD = """    pub unsafe fn Set_Raw(this: *mut Self, mut value: i64) {
+TEAM_RAW_OLD = """    pub unsafe fn Set_Raw(this: *mut Self, mut value: i32) {
         (*this).Stored = value;
     }
 """
 
-TEAM_RAW_NEW = """    pub unsafe fn Set_Raw(this: *mut Self, mut value: i64) {
+TEAM_RAW_NEW = """    pub unsafe fn Set_Raw(this: *mut Self, mut value: i32) {
         (*this).Stored = value;
     }
-    pub unsafe fn Raw(this: *const Self) -> i64 {
+    pub unsafe fn Raw(this: *const Self) -> i32 {
         return ((*this).Stored);
     }
 """
@@ -316,6 +317,65 @@ def fix_team_raw(text: str) -> str:
         raise SystemExit(
             "patch_trigtype_output: the team Set_Raw surface moved")
     return text.replace(TEAM_RAW_OLD, TEAM_RAW_NEW, 1)
+
+def fix_trigger_stored(text: str) -> str:
+    # cnc_long pin fallout (monoc pattern): the trigger CCPtr Stored
+    # holds either a heap ID or a strdup'd name pointer (old-format
+    # Fill_In). Pinned to i32 it truncates the pointer on LP64 and the
+    # parity test segfaults reading it back; widen Stored to usize.
+    old_struct = "pub struct CCPtr_TriggerTypeClass_ {\n    Stored: i32,\n}"
+    if text.count(old_struct) != 1:
+        raise SystemExit(
+            "patch_trigtype_output: trigger CCPtr struct shape moved")
+    text = text.replace(old_struct,
+        "pub struct CCPtr_TriggerTypeClass_ {\n    Stored: usize,\n}", 1)
+    start = text.index("impl CCPtr_TriggerTypeClass_ {")
+    end = text.index("impl Default for CCPtr_TriggerTypeClass_ {", start)
+    seg = text[start:end]
+    for old, new in (
+            ("write(-1_i32)", "write(usize::MAX)"),
+            ("}) as i32)", "}) as usize)"),
+            ("-1_i32", "usize::MAX"),
+            ("if (((*this).Stored) < (0))",
+             "if (((*this).Stored) == (usize::MAX))"),
+            ("pub unsafe fn Raw(this: *const Self) -> i32 {",
+             "pub unsafe fn Raw(this: *const Self) -> usize {"),
+            ("pub unsafe fn Set_Raw(this: *mut Self, mut value: i32) {",
+             "pub unsafe fn Set_Raw(this: *mut Self, mut value: usize) {")):
+        if seg.count(old) != 1:
+            raise SystemExit(
+                "patch_trigtype_output: trigger CCPtr shape moved: %s" % old)
+        seg = seg.replace(old, new, 1)
+    text = text[:start] + seg + text[end:]
+    old_strdup = "((cnc_strdup(\n                                (unsafe { strtok_16(std::ptr::null_mut(), c\",\".as_ptr()) })\n                                    .cast_const(),\n                            )) as i32),"
+    if text.count(old_strdup) != 1:
+        raise SystemExit(
+            "patch_trigtype_output: the strdup Set_Raw site moved")
+    text = text.replace(old_strdup, old_strdup.replace("as i32", "as usize"), 1)
+    old_atoi = """                        CCPtr_TriggerTypeClass_::Set_Raw(
+                            &raw mut (*this).Trigger,
+                            (unsafe {
+                                cnc_atoi(
+                                    (unsafe { strtok_16(std::ptr::null_mut(), c",".as_ptr()) })
+                                        .cast_const(),
+                                )
+                            }),
+                        )"""
+    if text.count(old_atoi) != 1:
+        raise SystemExit(
+            "patch_trigtype_output: the atoi Set_Raw site moved")
+    new_atoi = """                        CCPtr_TriggerTypeClass_::Set_Raw(
+                            &raw mut (*this).Trigger,
+                            ((unsafe {
+                                cnc_atoi(
+                                    (unsafe { strtok_16(std::ptr::null_mut(), c",".as_ptr()) })
+                                        .cast_const(),
+                                )
+                            }) as usize),
+                        )"""
+    text = text.replace(old_atoi, new_atoi, 1)
+    return text
+
 
 
 def fix_libc(text: str) -> str:
@@ -371,6 +431,7 @@ def main() -> int:
     text = fix_base(text)
     text = fix_new(text)
     text = fix_team_raw(text)
+    text = fix_trigger_stored(text)
     text = fix_libc(text)
     text = append_raft(text)
     check_shape(text)

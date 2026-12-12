@@ -156,12 +156,12 @@ fn ctor_defaults() {
         assert_eq!((*tm).RTTI, RTTIType_RTTI_NONE);
         assert_eq!((*tm).ID, 0);
         assert_eq!((*tm).IsActive, 1);
-        assert_eq!((*tm).IsAltered, 1);
-        assert_eq!((*tm).IsUnderStrength, 1);
-        assert_eq!((*tm).IsForcedActive, 0);
-        assert_eq!((*tm).IsFullStrength, 0);
-        assert_eq!((*tm).IsMoving, 0);
-        assert_eq!((*tm).IsNextMission, 1);
+        assert_eq!((*tm).get_IsAltered(), 1);
+        assert_eq!((*tm).get_IsUnderStrength(), 1);
+        assert_eq!((*tm).get_IsForcedActive(), 0);
+        assert_eq!((*tm).get_IsFullStrength(), 0);
+        assert_eq!((*tm).get_IsMoving(), 0);
+        assert_eq!((*tm).get_IsNextMission(), 1);
         assert_eq!((*tm).Center, 0);
         assert_eq!((*tm).Target, 0);
         assert_eq!((*tm).CurrentMission, -1);
@@ -305,10 +305,10 @@ fn ai_recruit_and_guard() {
     unsafe {
         (*(f1 as *mut InfantryClass)).Class = it;
         (*(f2 as *mut InfantryClass)).Class = it;
-        (*tm).Suspended = 1;
-        (*tm).IsNextMission = 1;
-        (*tm).IsAltered = 1;
-        (*tm).IsUnderStrength = 1;
+        (*tm).set_Suspended(1);
+        (*tm).set_IsNextMission(1);
+        (*tm).set_IsAltered(1);
+        (*tm).set_IsUnderStrength(1);
         TCountDownTimerClass::Set(&raw mut (*tm).SuspendTimer, 1000);
         rec_reset();
         TeamClass::AI(tm);
@@ -319,14 +319,14 @@ fn ai_recruit_and_guard() {
         TeamClass::AI(tm);
         TeamClass::AI(tm);
         assert_eq!((*tm).Total, 2);
-        assert_eq!((*tm).IsMoving, 1);
-        assert_eq!((*tm).IsFullStrength, 1);
-        assert_eq!((*tm).Suspended, 0);
+        assert_eq!((*tm).get_IsMoving(), 1);
+        assert_eq!((*tm).get_IsFullStrength(), 1);
+        assert_eq!((*tm).get_Suspended(), 0);
         assert_eq!((*f1).Mission, MissionType_MISSION_GUARD);
         // gesture record: DO_GESTURE1 (Random_Pick low = 1)
         let mut saw_gesture = false;
         for i in 0..rec_count() {
-            if rec_kind(i as usize) == 7 && rec_a(i as usize) == DoType_DO_GESTURE1 as i64 {
+            if rec_kind(i as usize) == 7 && rec_a(i as usize) == DoType_DO_GESTURE1 as i32 {
                 saw_gesture = true;
             }
         }
@@ -359,7 +359,7 @@ fn detach_and_took_damage() {
     let cell_t = as_target_cell(xy_cell(9, 9));
     unsafe {
         assert!(TeamClass::Add(tm, f, -1));
-        (*tm).IsMoving = 1;
+        (*tm).set_IsMoving(1);
         (*tm).Target = cell_t;
         (*tm).MissionTarget = cell_t;
         TeamClass::Detach(tm, cell_t, true);
@@ -407,12 +407,12 @@ fn suspend_teams_priority() {
     unsafe {
         // low priority (3 < 5): members removed, suspended 2 ticks/min = 1800
         assert_eq!((*teams[0]).Total, 0);
-        assert_eq!((*teams[0]).Suspended, 1);
+        assert_eq!((*teams[0]).get_Suspended(), 1);
         assert_eq!((*teams[0]).SuspendTimer.DelayTime, 1800);
-        assert_eq!((*teams[0]).IsAltered, 1);
+        assert_eq!((*teams[0]).get_IsAltered(), 1);
         // high priority untouched
         assert_eq!((*teams[1]).Total, 1);
-        assert_eq!((*teams[1]).Suspended, 0);
+        assert_eq!((*teams[1]).get_Suspended(), 0);
     }
     for tm in teams {
         team_destroy(tm);

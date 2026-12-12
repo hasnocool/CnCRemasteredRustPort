@@ -13,7 +13,7 @@ impl Default for FieldClass {
         unsafe {
             {
                 let mut __v: FieldClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -54,7 +54,7 @@ pub unsafe fn construct_2(this: *mut Self, mut curbuf: *mut c_char) {
         'loop_: while ((remaining_size) > (0)) {
             let mut field: *mut FieldClass = {
                 let __p: *mut FieldClass = Box::leak(Box::new(std::mem::zeroed()));
-                
+
                 __p
             };
             {

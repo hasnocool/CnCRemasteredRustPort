@@ -359,7 +359,7 @@ pub unsafe extern "C" fn cnc_template_write_ini(buffer: *mut c_char) {
 #[no_mangle]
 /// # Safety
 /// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
-pub unsafe extern "C" fn cnc_template_shape_buffer_size() -> i64 {
+pub unsafe extern "C" fn cnc_template_shape_buffer_size() -> i32 {
     *generated::template_shape_buffer_size_mut()
 }
 

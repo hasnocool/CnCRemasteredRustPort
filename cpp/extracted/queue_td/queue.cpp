@@ -1,16 +1,21 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 /* $Header:   F:\projects\c&c0\vcs\code\queue.cpv   2.24   11 Oct 1995 13:47:40   JOE_BOSTIC  $ */
@@ -87,8 +92,8 @@ int tmp_flag = 0;
 // ColorNames is for debug output in Print_CRCs
 //---------------------------------------------------------------------------
 #ifndef DEMO
-static unsigned long GameCRC;
-static unsigned long CRC[32] =
+static cnc_ulong GameCRC;
+static cnc_ulong CRC[32] =
 	{0,0,0,0,0,0,0,0,0,0,
 	 0,0,0,0,0,0,0,0,0,0,
 	 0,0,0,0,0,0,0,0,0,0,
@@ -141,7 +146,7 @@ static void Queue_AI_Normal(void);
 static void Queue_AI_Multiplayer(void);
 static RetcodeType Wait_For_Players(int first_time, ConnManClass *net,
 	int resend_delta, int dialog_time, int timeout, char *multi_packet_buf,
-	int my_sent, long *their_frame,  unsigned short *their_sent,
+	int my_sent, cnc_long *their_frame,  unsigned short *their_sent,
 	unsigned short *their_recv);
 static void Generate_Timing_Event(ConnManClass *net, int my_sent);
 static void Generate_Real_Timing_Event(ConnManClass *net, int my_sent);
@@ -151,15 +156,15 @@ static int Send_Packets(ConnManClass *net, char *multi_packet_buf,
 	int multi_packet_max, int max_ahead, int my_sent);
 static void Send_FrameSync(ConnManClass *net, int cmd_count);
 static RetcodeType Process_Receive_Packet(ConnManClass *net,
-	char *multi_packet_buf, int id, int packetlen, long *their_frame,
+	char *multi_packet_buf, int id, int packetlen, cnc_long *their_frame,
 	unsigned short *their_sent, unsigned short *their_recv);
 static RetcodeType Process_Serial_Packet(char *multi_packet_buf,
 	int first_time);
-static int Can_Advance(ConnManClass *net, int max_ahead, long *their_frame,
+static int Can_Advance(ConnManClass *net, int max_ahead, cnc_long *their_frame,
 	unsigned short *their_sent, unsigned short *their_recv);
 static int Process_Reconnect_Dialog(CountDownTimerClass *timeout_timer,
-	long *their_frame, int num_conn, int reconn, int fresh);
-static int Handle_Timeout(ConnManClass *net, long *their_frame,
+	cnc_long *their_frame, int num_conn, int reconn, int fresh);
+static int Handle_Timeout(ConnManClass *net, cnc_long *their_frame,
 	unsigned short *their_sent, unsigned short *their_recv);
 static void Stop_Game(void);
 #endif	//DEMO
@@ -184,7 +189,7 @@ int Extract_Compressed_Events(void *buf, int bufsize);
 //...........................................................................
 static int Execute_DoList(int max_houses, HousesType base_house,
 	ConnManClass *net, TCountDownTimerClass *skip_crc,
-	long *their_frame, unsigned short *their_sent, unsigned short *their_recv);
+	cnc_long *their_frame, unsigned short *their_sent, unsigned short *their_recv);
 static void Clean_DoList(ConnManClass *net);
 #ifndef DEMO
 static void Queue_Record(void);
@@ -198,11 +203,11 @@ static void Queue_Playback(void);
 static void Compute_Game_CRC(void);
 static void Init_Queue_Mono(ConnManClass *net);
 static void Update_Queue_Mono(ConnManClass *net, int flow_index);
-static void Print_Framesync_Values(long curframe, unsigned long max_ahead,
+static void Print_Framesync_Values(cnc_long curframe, cnc_ulong max_ahead,
 	int num_connections, unsigned short *their_recv,
 	unsigned short *their_sent, unsigned short my_sent);
 #endif	//DEMO
-void Add_CRC(unsigned long *crc, unsigned long val);
+void Add_CRC(cnc_ulong *crc, cnc_ulong val);
 void Print_CRCs(EventClass *);
 
 extern void Keyboard_Process(KeyNumType &input);
@@ -538,7 +543,7 @@ static void Queue_AI_Multiplayer(void)
 	// order in which the connections are created.
 	// (ie net->Connection_Index(id))
 	//........................................................................
-	static long
+	static cnc_long
 		their_frame[MAX_PLAYERS - 1];	// other players' frame #'s
 	static unsigned short
 		their_sent[MAX_PLAYERS - 1];	// # cmds other player claims to have sent
@@ -719,7 +724,7 @@ static void Queue_AI_Multiplayer(void)
 	//------------------------------------------------------------------------
 	rc = Wait_For_Players (0, net,
 		(MPlayerMaxAhead << 3),
-		MAX ( net->Response_Time() * 3, (unsigned long)FRAMESYNC_DLG_TIME*timeout_factor ),
+		MAX ( net->Response_Time() * 3, (cnc_ulong)FRAMESYNC_DLG_TIME*timeout_factor ),
 		FRAMESYNC_TIMEOUT * (timeout_factor*2),
 		multi_packet_buf, my_sent, their_frame,
 		their_sent, their_recv);
@@ -799,7 +804,7 @@ static void Queue_AI_Multiplayer(void)
  *=========================================================================*/
 static RetcodeType Wait_For_Players(int first_time, ConnManClass *net,
 	int resend_delta, int dialog_time, int timeout, char *multi_packet_buf,
-	int my_sent, long *their_frame, unsigned short *their_sent,
+	int my_sent, cnc_long *their_frame, unsigned short *their_sent,
 	unsigned short *their_recv)
 {
 	//........................................................................
@@ -1077,7 +1082,7 @@ static RetcodeType Wait_For_Players(int first_time, ConnManClass *net,
  *=========================================================================*/
 static void Generate_Timing_Event(ConnManClass *net, int my_sent)
 {
-	unsigned long resp_time;			// connection response time, in ticks
+	cnc_ulong resp_time;			// connection response time, in ticks
 	EventClass ev;
 
 	//------------------------------------------------------------------------
@@ -1124,11 +1129,11 @@ CCDebugString (flip);
 					|| GameToPlay == GAME_NULL_MODEM){
 					//|| GameToPlay == GAME_INTERNET) {
 					ev.Data.FrameInfo.Delay = MAX( (resp_time / 8),
-						 (unsigned long)MODEM_MIN_MAX_AHEAD );
+						 (cnc_ulong)MODEM_MIN_MAX_AHEAD );
 				}
 				else if (GameToPlay == GAME_IPX || GameToPlay == GAME_INTERNET) {
 					ev.Data.FrameInfo.Delay = MAX( (resp_time / 8),
-						 (unsigned long)NETWORK_MIN_MAX_AHEAD );
+						 (cnc_ulong)NETWORK_MIN_MAX_AHEAD );
 				}
 			}
 			OutList.Add(ev);
@@ -1156,7 +1161,7 @@ CCDebugString (flip);
  *=========================================================================*/
 static void Generate_Real_Timing_Event(ConnManClass *net, int my_sent)
 {
-	unsigned long resp_time;			// connection response time, in ticks
+	cnc_ulong resp_time;			// connection response time, in ticks
 	EventClass ev;
 	int highest_ticks;
 	int i;
@@ -1269,7 +1274,7 @@ static void Generate_Process_Time_Event(ConnManClass *net)
 {
 	EventClass ev;
 	int avgticks;
-	unsigned long resp_time;			// connection response time, in ticks
+	cnc_ulong resp_time;			// connection response time, in ticks
 
 	//
 	// Measure the current connection response time.  This time will be in
@@ -1573,7 +1578,7 @@ static void Send_FrameSync(ConnManClass *net, int cmd_count)
  *   11/21/1995 BRR : Created.                                             *
  *=========================================================================*/
 static RetcodeType Process_Receive_Packet(ConnManClass *net,
-	char *multi_packet_buf, int id, int packetlen, long *their_frame,
+	char *multi_packet_buf, int id, int packetlen, cnc_long *their_frame,
 	unsigned short *their_sent, unsigned short *their_recv)
 {
 	EventClass *event;
@@ -1817,10 +1822,10 @@ static RetcodeType Process_Serial_Packet(char *multi_packet_buf,
  * HISTORY:                                                                *
  *   11/21/1995 BRR : Created.                                             *
  *=========================================================================*/
-static int Can_Advance(ConnManClass *net, int max_ahead, long *their_frame,
+static int Can_Advance(ConnManClass *net, int max_ahead, cnc_long *their_frame,
 	unsigned short *their_sent, unsigned short *their_recv)
 {
-	long their_oldest_frame;			// other players' oldest frame #
+	cnc_long their_oldest_frame;			// other players' oldest frame #
 	int count_ok;							// true = my cmd count matches theirs
 	int i;
 
@@ -1886,7 +1891,7 @@ static int Can_Advance(ConnManClass *net, int max_ahead, long *their_frame,
  *   11/21/1995 BRR : Created.                                             *
  *=========================================================================*/
 static int Process_Reconnect_Dialog(CountDownTimerClass *timeout_timer,
-	long *their_frame, int num_conn, int reconn, int fresh)
+	cnc_long *their_frame, int num_conn, int reconn, int fresh)
 {
 	static int displayed_time = 0;	// time value currently displayed
 	int new_time;
@@ -1973,7 +1978,7 @@ static int Process_Reconnect_Dialog(CountDownTimerClass *timeout_timer,
  * HISTORY:                                                                *
  *   11/21/1995 BRR : Created.                                             *
  *=========================================================================*/
-static int Handle_Timeout(ConnManClass *net, long *their_frame,
+static int Handle_Timeout(ConnManClass *net, cnc_long *their_frame,
 	unsigned short *their_sent, unsigned short *their_recv)
 {
 	int oldest_index;						// index of person requiring a reconnect
@@ -2838,7 +2843,7 @@ CCDebugString (flip);
  *=========================================================================*/
 static int Execute_DoList(int , HousesType ,
 	ConnManClass *net, TCountDownTimerClass *,
-	long *their_frame, unsigned short *their_sent, unsigned short *their_recv)
+	cnc_long *their_frame, unsigned short *their_sent, unsigned short *their_recv)
 {
 	int i,j,k,wibble;
 	int index;
@@ -2986,7 +2991,7 @@ CCDebugString ("C&C95 -  Received EXIT packet\n");
 						if (GameToPlay == GAME_MODEM
 							|| GameToPlay == GAME_NULL_MODEM){
 							//|| GameToPlay == GAME_INTERNET) {
-							
+
 							//ST - 1/2/2019 5:29PM
 							//Destroy_Null_Connection( DoList[j].MPlayerID, 0 );
 						}
@@ -3027,7 +3032,7 @@ CCDebugString ("C&C95 -  Received EXIT packet\n");
 								TXT_CONTINUE, TXT_STOP) == 0) {
 								if (GameToPlay == GAME_MODEM ||
 									GameToPlay == GAME_NULL_MODEM){
-#if (0)//ST - 1/2/2019 5:29PM										
+#if (0)//ST - 1/2/2019 5:29PM
 									Destroy_Null_Connection( DoList[j].MPlayerID, -1 );
 									Shutdown_Modem();
 #endif
@@ -3193,7 +3198,7 @@ static void Queue_Playback(void)
 	EventClass event;
 	int i;
 	int ok;
-  	static int mx,my;
+	static int mx,my;
 	int max_houses;
 	HousesType base_house;
 	int key;
@@ -3399,7 +3404,7 @@ static void Compute_Game_CRC(void)
  * HISTORY:                                                                *
  *   05/09/1995 BRR : Created.                                             *
  *=========================================================================*/
-void Add_CRC(unsigned long *crc, unsigned long val)
+void Add_CRC(cnc_ulong *crc, cnc_ulong val)
 {
 	int hibit;
 
@@ -4125,7 +4130,7 @@ static void Update_Queue_Mono(ConnManClass *net, int flow_index)
  * HISTORY:                                                                *
  *   11/21/1995 BRR : Created.                                             *
  *=========================================================================*/
-static void Print_Framesync_Values(long curframe, unsigned long max_ahead,
+static void Print_Framesync_Values(cnc_long curframe, cnc_ulong max_ahead,
 	int num_connections, unsigned short *their_recv,
 	unsigned short *their_sent, unsigned short my_sent)
 {

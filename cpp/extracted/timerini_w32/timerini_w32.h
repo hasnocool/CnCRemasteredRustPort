@@ -1,3 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // Closure REDALERT/WIN32LIB/TIMERINI.CPP needs, narrowed to the reached slice
 // with shipped spellings (TIMER.H TimerClass/CountDownTimerClass/
 // WinTimerClass, WWSTD.H WW_ERROR). TimerClass/CountDownTimerClass are
@@ -29,10 +34,10 @@ class TimerClass {
 	public:
 		TimerClass(BaseTimerEnum timer = BT_SYSTEM, BOOL start = FALSE);
 		~TimerClass(void) {}
-		long Start(void);
-		long Time(void);
-		long Started;
-		long Accumulated;
+		cnc_long Start(void);
+		cnc_long Time(void);
+		cnc_long Started;
+		cnc_long Accumulated;
 		BaseTimerEnum TickType;
 };
 
@@ -40,7 +45,7 @@ class CountDownTimerClass {
 	public:
 		CountDownTimerClass(BaseTimerEnum timer = BT_SYSTEM, int on = FALSE);
 		~CountDownTimerClass(void) {}
-		long DelayTime;
+		cnc_long DelayTime;
 		TimerClass Base;
 };
 
@@ -77,7 +82,7 @@ unsigned CNC_TIMERINI_W32_SetEvent(void);
 int CNC_TIMERINI_W32_KillCalls(void);
 unsigned CNC_TIMERINI_W32_KillId(void);
 void CNC_TIMERINI_W32_SetNextTimerId(unsigned value);
-void CNC_TIMERINI_W32_SetLastError(unsigned long value);
+void CNC_TIMERINI_W32_SetLastError(cnc_ulong value);
 int CNC_TIMERINI_W32_StartCalls(void);
 void CNC_TIMERINI_W32_DebugString(char *buf, int cap);
 

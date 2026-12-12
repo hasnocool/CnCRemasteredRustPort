@@ -6,6 +6,10 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 #[repr(C)]
 #[derive(
     Copy,
@@ -18,6 +22,10 @@ use std::rc::Rc;
     Default,
 )]
 pub struct ConnectionClass {}
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 #[repr(C)]
 #[derive(
     Copy,
@@ -32,9 +40,9 @@ pub struct ConnectionClass {}
 pub struct SendQueueType {
     pub IsActive: u32,
     pub IsACK: u32,
-    pub FirstTime: u64,
-    pub LastTime: u64,
-    pub SendCount: u64,
+    pub FirstTime: u32,
+    pub LastTime: u32,
+    pub SendCount: u32,
     pub BufLen: i32,
     pub Buffer: *mut libc::c_char,
 }
@@ -72,17 +80,17 @@ pub struct CommBufferClass {
     MaxSend: i32,
     MaxReceive: i32,
     MaxPacketSize: i32,
-    DelaySum: u64,
-    NumDelay: u64,
-    MeanDelay: u64,
-    MaxDelay: u64,
+    DelaySum: u32,
+    NumDelay: u32,
+    MeanDelay: u32,
+    MaxDelay: u32,
     SendQueue: *mut SendQueueType,
     SendCount: i32,
-    SendTotal: u64,
+    SendTotal: u32,
     SendIndex: *mut i32,
     ReceiveQueue: *mut ReceiveQueueType,
     ReceiveCount: i32,
-    ReceiveTotal: u64,
+    ReceiveTotal: u32,
     ReceiveIndex: *mut i32,
     DebugOffset: i32,
     DebugSize: i32,
@@ -99,17 +107,17 @@ impl CommBufferClass {
         (&raw mut (*this).MaxSend).write(0_i32);
         (&raw mut (*this).MaxReceive).write(0_i32);
         (&raw mut (*this).MaxPacketSize).write(0_i32);
-        (&raw mut (*this).DelaySum).write(0_u64);
-        (&raw mut (*this).NumDelay).write(0_u64);
-        (&raw mut (*this).MeanDelay).write(0_u64);
-        (&raw mut (*this).MaxDelay).write(0_u64);
+        (&raw mut (*this).DelaySum).write(0_u32);
+        (&raw mut (*this).NumDelay).write(0_u32);
+        (&raw mut (*this).MeanDelay).write(0_u32);
+        (&raw mut (*this).MaxDelay).write(0_u32);
         (&raw mut (*this).SendQueue).write(std::ptr::null_mut());
         (&raw mut (*this).SendCount).write(0_i32);
-        (&raw mut (*this).SendTotal).write(0_u64);
+        (&raw mut (*this).SendTotal).write(0_u32);
         (&raw mut (*this).SendIndex).write(std::ptr::null_mut());
         (&raw mut (*this).ReceiveQueue).write(std::ptr::null_mut());
         (&raw mut (*this).ReceiveCount).write(0_i32);
-        (&raw mut (*this).ReceiveTotal).write(0_u64);
+        (&raw mut (*this).ReceiveTotal).write(0_u32);
         (&raw mut (*this).ReceiveIndex).write(std::ptr::null_mut());
         (&raw mut (*this).DebugOffset).write(0_i32);
         (&raw mut (*this).DebugSize).write(0_i32);
@@ -169,7 +177,7 @@ impl CommBufferClass {
     pub unsafe fn Max_Send(this: *mut Self) -> i32 {
         return ((*this).MaxSend);
     }
-    pub unsafe fn Send_Total(this: *mut Self) -> u64 {
+    pub unsafe fn Send_Total(this: *mut Self) -> u32 {
         return ((*this).SendTotal);
     }
     pub unsafe fn Num_Receive(this: *mut Self) -> i32 {
@@ -178,7 +186,7 @@ impl CommBufferClass {
     pub unsafe fn Max_Receive(this: *mut Self) -> i32 {
         return ((*this).MaxReceive);
     }
-    pub unsafe fn Receive_Total(this: *mut Self) -> u64 {
+    pub unsafe fn Receive_Total(this: *mut Self) -> u32 {
         return ((*this).ReceiveTotal);
     }
 }
@@ -263,12 +271,12 @@ impl DestructibleUnsafe for CommBufferClass {
 impl CommBufferClass {
     pub unsafe fn Init(this: *mut Self) {
         let mut i: i32 = 0_i32;
-        (*this).SendTotal = 0_u64;
-        (*this).ReceiveTotal = 0_u64;
-        (*this).DelaySum = 0_u64;
-        (*this).NumDelay = 0_u64;
-        (*this).MeanDelay = 0_u64;
-        (*this).MaxDelay = 0_u64;
+        (*this).SendTotal = 0_u32;
+        (*this).ReceiveTotal = 0_u32;
+        (*this).DelaySum = 0_u32;
+        (*this).NumDelay = 0_u32;
+        (*this).MeanDelay = 0_u32;
+        (*this).MaxDelay = 0_u32;
         (*this).SendCount = 0;
         (*this).ReceiveCount = 0;
         i = 0;
@@ -276,9 +284,9 @@ impl CommBufferClass {
             'for_body: {
                 (*(*this).SendQueue.offset((i) as isize)).IsActive = 0_u32;
                 (*(*this).SendQueue.offset((i) as isize)).IsACK = 0_u32;
-                (*(*this).SendQueue.offset((i) as isize)).FirstTime = 0_u64;
-                (*(*this).SendQueue.offset((i) as isize)).LastTime = 0_u64;
-                (*(*this).SendQueue.offset((i) as isize)).SendCount = 0_u64;
+                (*(*this).SendQueue.offset((i) as isize)).FirstTime = 0_u32;
+                (*(*this).SendQueue.offset((i) as isize)).LastTime = 0_u32;
+                (*(*this).SendQueue.offset((i) as isize)).SendCount = 0_u32;
                 (*(*this).SendQueue.offset((i) as isize)).BufLen = 0;
                 (*(*this).SendIndex.offset((i) as isize)) = 0;
             }
@@ -310,9 +318,9 @@ impl CommBufferClass {
             'for_body: {
                 (*(*this).SendQueue.offset((i) as isize)).IsActive = 0_u32;
                 (*(*this).SendQueue.offset((i) as isize)).IsACK = 0_u32;
-                (*(*this).SendQueue.offset((i) as isize)).FirstTime = 0_u64;
-                (*(*this).SendQueue.offset((i) as isize)).LastTime = 0_u64;
-                (*(*this).SendQueue.offset((i) as isize)).SendCount = 0_u64;
+                (*(*this).SendQueue.offset((i) as isize)).FirstTime = 0_u32;
+                (*(*this).SendQueue.offset((i) as isize)).LastTime = 0_u32;
+                (*(*this).SendQueue.offset((i) as isize)).SendCount = 0_u32;
                 (*(*this).SendIndex.offset((i) as isize)) = 0;
             }
             i.postfix_inc();
@@ -343,9 +351,9 @@ impl CommBufferClass {
         }
         (*(*this).SendQueue.offset((index) as isize)).IsActive = 1_u32;
         (*(*this).SendQueue.offset((index) as isize)).IsACK = 0_u32;
-        (*(*this).SendQueue.offset((index) as isize)).FirstTime = 0_u64;
-        (*(*this).SendQueue.offset((index) as isize)).LastTime = 0_u64;
-        (*(*this).SendQueue.offset((index) as isize)).SendCount = 0_u64;
+        (*(*this).SendQueue.offset((index) as isize)).FirstTime = 0_u32;
+        (*(*this).SendQueue.offset((index) as isize)).LastTime = 0_u32;
+        (*(*this).SendQueue.offset((index) as isize)).SendCount = 0_u32;
         (*(*this).SendQueue.offset((index) as isize)).BufLen = buflen;
         {
             let mut __tmp_0 =
@@ -415,15 +423,15 @@ impl CommBufferClass {
         (*(*this)
             .SendQueue
             .offset((*(*this).SendIndex.offset((index) as isize)) as isize))
-        .FirstTime = 0_u64;
+        .FirstTime = 0_u32;
         (*(*this)
             .SendQueue
             .offset((*(*this).SendIndex.offset((index) as isize)) as isize))
-        .LastTime = 0_u64;
+        .LastTime = 0_u32;
         (*(*this)
             .SendQueue
             .offset((*(*this).SendIndex.offset((index) as isize)) as isize))
-        .SendCount = 0_u64;
+        .SendCount = 0_u32;
         (*(*this)
             .SendQueue
             .offset((*(*this).SendIndex.offset((index) as isize)) as isize))
@@ -599,15 +607,15 @@ impl CommBufferClass {
     }
 }
 impl CommBufferClass {
-    pub unsafe fn Add_Delay(this: *mut Self, mut delay: u64) {
+    pub unsafe fn Add_Delay(this: *mut Self, mut delay: u32) {
         let mut roundoff: i32 = 0;
-        if (((*this).NumDelay) == (256_u64)) {
+        if (((*this).NumDelay) == (256_u32)) {
             (*this).DelaySum = ((*this).DelaySum).wrapping_sub((*this).MeanDelay);
             (*this).DelaySum = ((*this).DelaySum).wrapping_add(delay);
-            if ((((*this).DelaySum) & (255_u64)) > (127_u64)) {
+            if ((((*this).DelaySum) & (255_u32)) > (127_u32)) {
                 roundoff = 1;
             }
-            (*this).MeanDelay = (((*this).DelaySum) >> (8)).wrapping_add((roundoff as u64));
+            (*this).MeanDelay = (((*this).DelaySum) >> (8)).wrapping_add((roundoff as u32));
         } else {
             (*this).NumDelay.postfix_inc();
             (*this).DelaySum = ((*this).DelaySum).wrapping_add(delay);
@@ -619,21 +627,21 @@ impl CommBufferClass {
     }
 }
 impl CommBufferClass {
-    pub unsafe fn Avg_Response_Time(this: *mut Self) -> u64 {
+    pub unsafe fn Avg_Response_Time(this: *mut Self) -> u32 {
         return ((*this).MeanDelay);
     }
 }
 impl CommBufferClass {
-    pub unsafe fn Max_Response_Time(this: *mut Self) -> u64 {
+    pub unsafe fn Max_Response_Time(this: *mut Self) -> u32 {
         return ((*this).MaxDelay);
     }
 }
 impl CommBufferClass {
     pub unsafe fn Reset_Response_Time(this: *mut Self) {
-        (*this).DelaySum = 0_u64;
-        (*this).NumDelay = 0_u64;
-        (*this).MeanDelay = 0_u64;
-        (*this).MaxDelay = 0_u64;
+        (*this).DelaySum = 0_u32;
+        (*this).NumDelay = 0_u32;
+        (*this).MeanDelay = 0_u32;
+        (*this).MaxDelay = 0_u32;
     }
 }
 impl CommBufferClass {
@@ -841,7 +849,7 @@ static mut receive_col_2: std::cell::LazyCell<[i32; 3]> =
 pub struct CommHdr_3 {
     pub MagicNumber: u16,
     pub Code: u8,
-    pub PacketID: u64,
+    pub PacketID: u32,
 }
 impl CommBufferClass {
     pub unsafe fn Mono_Debug_Print2(this: *mut Self, mut refresh: i32) {
@@ -1161,6 +1169,6 @@ impl CommBufferClass {
 pub struct CommHdr_7 {
     pub MagicNumber: u16,
     pub Code: u8,
-    pub PacketID: u64,
+    pub PacketID: u32,
 }
 pub unsafe fn __cpp2rust_init_globals() {}

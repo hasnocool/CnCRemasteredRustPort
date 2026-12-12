@@ -1,16 +1,16 @@
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 /* $Header: /counterstrike/STARTUP.CPP 6     3/15/97 7:18p Steve_tall $ */
@@ -110,7 +110,7 @@ BOOL WINAPI DllMain(HINSTANCE instance, unsigned int fdwReason, void *lpvReserve
 			delete WindowsTimer;
 			WindowsTimer = NULL;
 		}
-		
+
 		/*
 		** Red Alert doesn't clean up memory. Do some of that here.
 		*/
@@ -139,7 +139,7 @@ BOOL WINAPI DllMain(HINSTANCE instance, unsigned int fdwReason, void *lpvReserve
 	case DLL_THREAD_DETACH:
 		break;
 	}
-	  
+
 	return true;
 }
 
@@ -196,11 +196,11 @@ int main(int argc, char * argv[])
 		//MessageBox (NULL, "Error - attempt to restart Red Alert 95 when already running.", "Red Alert", MB_ICONEXCLAMATION|MB_OK);
 
 		HWND ccwindow;
-    	ccwindow = FindWindow (WINDOW_NAME, WINDOW_NAME);
-    	if (ccwindow) {
-    		SetForegroundWindow ( ccwindow );
-    		ShowWindow ( ccwindow, SW_RESTORE );
-    	}
+	ccwindow = FindWindow (WINDOW_NAME, WINDOW_NAME);
+	if (ccwindow) {
+		SetForegroundWindow ( ccwindow );
+		ShowWindow ( ccwindow, SW_RESTORE );
+	}
 
 		return (EXIT_SUCCESS);
 	}
@@ -437,7 +437,7 @@ int main(int argc, char * argv[])
 #endif	//WIN32
 
 		////////////////////////////////////////
-		// The editor needs to load the Red Alert ini file from a different location than the real game. - 7/18/2019 JAS 
+		// The editor needs to load the Red Alert ini file from a different location than the real game. - 7/18/2019 JAS
 		char* red_alert_file_path = nullptr;
 		if (RunningFromEditor)
 		{
@@ -644,7 +644,7 @@ int main(int argc, char * argv[])
 				HidPage.Attach(&HiddenPage, 0, 0, 3072, 3072);
 			}
 			#endif // MPEGMOVIE - Denzil 6/10/98
-			
+
 			Options.Adjust_Variables_For_Resolution();
 
 			/*
@@ -658,7 +658,7 @@ int main(int argc, char * argv[])
 			WindowList[WINDOW_EDITOR][WINDOWHEIGHT]= SeenBuff.Get_Height();
 
 			////////////////////////////////////////
-			// The editor needs to not start the mouse up. - 7/22/2019 JAS 
+			// The editor needs to not start the mouse up. - 7/22/2019 JAS
 			if (!RunningFromEditor)
 			{
 				WWMouse = new WWMouseClass(&SeenBuff, 48, 48);
@@ -742,13 +742,13 @@ int main(int argc, char * argv[])
 			#ifdef MPEGMOVIE // Denzil 6/15/98
 			if (MpgSettings != NULL)
 				delete MpgSettings;
-	
+
 			#ifdef MCIMPEG
 			if (MciMovie != NULL)
 				delete MciMovie;
 			#endif
 			#endif
-			
+
 #ifdef WIN32
 			VisiblePage.Clear();
 			HiddenPage.Clear();
@@ -793,8 +793,8 @@ int main(int argc, char * argv[])
 
 #ifdef WIN32
 		if (WindowsTimer) {
-		 	delete WindowsTimer;
-		 	WindowsTimer = NULL;
+			delete WindowsTimer;
+			WindowsTimer = NULL;
 		}
 
 #else	//WIN32
@@ -882,7 +882,7 @@ bool InitDDraw(void)
 
 			if (WindowsTimer)
 				delete WindowsTimer;
-				
+
 			return false;
 			}
 
@@ -912,7 +912,7 @@ bool InitDDraw(void)
 			 */
 			memset(&surface_capabilities, 0, sizeof(surface_capabilities));
 			HiddenPage.Get_DD_Surface()->GetCaps(&surface_capabilities);
-			
+
 			if (surface_capabilities.dwCaps & DDSCAPS_SYSTEMMEMORY)
 				{
 				/* Oh dear, big trub. This must be an IBM Aptiva or something similarly cruddy.
@@ -967,7 +967,7 @@ bool InitDDraw(void)
 void __cdecl Prog_End(const char *why, bool fatal)
 {
 	GlyphX_Debug_Print("Prog_End()");
-	
+
 	if (why) {
 		GlyphX_Debug_Print(why);
 	}
@@ -1021,7 +1021,7 @@ void Print_Error_End_Exit(char * string)
 void Print_Error_Exit(char * string)
 {
 	GlyphX_Debug_Print(string);
-	
+
 	printf( "%s\n", string );
 	if (!RunningAsDLL) {
 		exit(1);

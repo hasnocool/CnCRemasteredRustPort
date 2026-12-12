@@ -110,7 +110,7 @@ impl Default for HSVClass {
         unsafe {
             {
                 let mut __v: HSVClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -232,7 +232,7 @@ impl Default for RGBClass {
         unsafe {
             {
                 let mut __v: RGBClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -250,7 +250,7 @@ unsafe impl<T> Sync for BlackColor_0_SyncCell<T> {}
 unsafe impl<T> Send for BlackColor_0_SyncCell<T> {}
 
 unsafe fn __static_init_BlackColor_0() -> BlackColor_0_SyncCell<HSVClass> {
-    BlackColor_0_SyncCell(unsafe { 
+    BlackColor_0_SyncCell(unsafe {
     {
         let mut __v: HSVClass = std::mem::zeroed();
         HSVClass::construct_1(&raw mut __v, 0_u8, 0_u8, 0_u8);
@@ -333,7 +333,7 @@ impl Default for PaletteClass {
         unsafe {
             {
                 let mut __v: PaletteClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -351,7 +351,7 @@ unsafe impl<T> Sync for BlackColor_3_SyncCell<T> {}
 unsafe impl<T> Send for BlackColor_3_SyncCell<T> {}
 
 unsafe fn __static_init_BlackColor_3() -> BlackColor_3_SyncCell<RGBClass> {
-    BlackColor_3_SyncCell(unsafe { 
+    BlackColor_3_SyncCell(unsafe {
     {
         let mut __v: RGBClass = std::mem::zeroed();
         RGBClass::construct_1(&raw mut __v, 0_u8, 0_u8, 0_u8);

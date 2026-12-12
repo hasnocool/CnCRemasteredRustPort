@@ -1,21 +1,21 @@
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 /* $Header:   F:\projects\c&c\vcs\code\sounddlg.h_v   2.18   16 Oct 1995 16:46:48   JOE_BOSTIC  $ */
 /***********************************************************************************************
- ***              C O N F I D E N T I A L  ---  W E S T W O O D  S T U D I O S               *** 
+ ***              C O N F I D E N T I A L  ---  W E S T W O O D  S T U D I O S               ***
  ***********************************************************************************************
  *                                                                                             *
  *                 Project Name : Command & Conquer                                            *
@@ -46,10 +46,10 @@ class SoundControlsClass
 		OPTION_WIDTH=292,
 #endif
 		OPTION_HEIGHT=146,
-		
+
 		OPTION_X=((320 - OPTION_WIDTH) / 2),
 		OPTION_Y=(200 - OPTION_HEIGHT) / 2,
-		
+
 		LISTBOX_X=1,
 		LISTBOX_Y=54,
 		LISTBOX_W=290,
@@ -62,8 +62,8 @@ class SoundControlsClass
 		STOP_X=5,						// Stop button X.
 		STOP_Y=129,						//	Stop button Y.
 
-		PLAY_X=23,		
-		PLAY_Y=129,		
+		PLAY_X=23,
+		PLAY_Y=129,
 
 		ONOFF_WIDTH=25,
 #ifdef GERMAN
@@ -114,10 +114,10 @@ class SoundControlsClass
 
 		int	Option_Width;
 		int	Option_Height;
-		
+
 		int	Option_X;
 		int	Option_Y;
-		
+
 		int	Listbox_X;
 		int	Listbox_Y;
 		int	Listbox_W;

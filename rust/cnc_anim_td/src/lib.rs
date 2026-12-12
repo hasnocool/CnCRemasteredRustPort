@@ -1040,7 +1040,7 @@ pub unsafe extern "C" fn cnc_anim_td_buildframe_height_calls() -> i32 {
     unsafe { *BuildFrameHeightCalls_150_get() }
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_anim_td_filetime_set(low: u64, high: u64) {
+pub unsafe extern "C" fn cnc_anim_td_filetime_set(low: u32, high: u32) {
     unsafe {
         *FileTimeLowFixture_153_get_mut() = low;
         *FileTimeHighFixture_154_get_mut() = high;

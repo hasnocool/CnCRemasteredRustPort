@@ -3043,8 +3043,8 @@ fn layout_and_enumerators() {
     let _guard = serial();
     assert_eq!(std::mem::size_of::<AbstractTypeClass>(), 36);
     assert_eq!(std::mem::size_of::<ObjectTypeClass>(), 352);
-    assert_eq!(std::mem::size_of::<TechnoTypeClass>(), 528);
-    assert_eq!(std::mem::size_of::<BuildingTypeClass>(), 704);
+    assert_eq!(std::mem::size_of::<TechnoTypeClass>(), 520);
+    assert_eq!(std::mem::size_of::<BuildingTypeClass>(), 696);
     assert_eq!(SNAPSHOT_LEN, 96);
     assert_eq!(StructType_STRUCT_NONE, -1);
     assert_eq!(StructType_STRUCT_COUNT, 84);
@@ -3055,7 +3055,7 @@ fn layout_and_enumerators() {
     assert_eq!(ArmorType_ARMOR_COUNT, 5);
     assert_eq!(HousesType_HOUSE_NEUTRAL, 10);
     assert_eq!(TheaterType_THEATER_COUNT, 3);
-    assert_eq!(cnc_bdata::cnc_bdata_size(), 704);
+    assert_eq!(cnc_bdata::cnc_bdata_size(), 696);
 }
 
 #[test]

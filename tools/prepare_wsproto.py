@@ -67,6 +67,10 @@ def strip_comments(text: str) -> str:
 
 def main() -> int:
     root = (Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT).resolve()
+    from cnc_long import pin_long_file
+    for f in sorted(root.rglob("*")):
+        if f.suffix in (".cpp", ".h", ".hpp") and f.is_file():
+            pin_long_file(f)
     files = sorted(p.name for p in root.iterdir() if p.suffix in (".cpp", ".h"))
     expected = ["wsproto.cpp", "wsproto.h", "wsprotostub.cpp", "wsprotostub.h"]
     if files != expected:

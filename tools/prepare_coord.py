@@ -48,6 +48,7 @@ unit's nine functions is still present.
 
 Usage: prepare_coord.py [DIR]
 """
+import json
 import re
 import subprocess
 import sys
@@ -219,6 +220,25 @@ def main() -> int:
         if not re.search(r"\b%s\s*\(" % re.escape(marker), source):
             raise SystemExit(
                 "prepare_coord: %r is missing from the source" % marker)
+    # Bitfield manifest for normalize_cpp2rust --bitfields: scan the stub
+    # headers this extraction compiles against. The cell's two 7-bit
+    # bitfields (CELL_COMPOSITE::Sub) are lowered from this manifest by the
+    # normalize pass, replacing the hand packing patch_coord_output.py
+    # used to carry.
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import scan_bitfields
+    manifest = []
+    for name in ("coordstub.h", "coord.h"):
+        header = root / name
+        if header.exists():
+            manifest += scan_bitfields.scan(header)
+    ok = [e for e in manifest
+          if e["union_name"] == "CELL_COMPOSITE" and e["status"] == "ok"]
+    if len(ok) != 1:
+        raise SystemExit(
+            "prepare_coord: expected one ok CELL_COMPOSITE bitfield entry, "
+            "got %d" % len(ok))
+    (root / "bitfields.json").write_text(json.dumps(manifest, indent=2) + "\n")
     print("prepare_coord: function.h routed at the closure stub; the two MSVC "
           "`__asm` blocks re-spelled as integer expressions (%d errors, %d "
           "functions rewritten)" % (after, rewritten))

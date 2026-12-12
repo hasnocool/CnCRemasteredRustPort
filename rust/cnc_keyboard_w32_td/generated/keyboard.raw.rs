@@ -6,6 +6,10 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub type WWKey_Type = u32;
 pub const WWKey_Type_WWKEY_SHIFT_BIT: WWKey_Type = 256;
 pub const WWKey_Type_WWKEY_CTRL_BIT: WWKey_Type = 512;
@@ -27,8 +31,8 @@ pub struct WWKeyboardClass {
     AsciiRemap: [u8; 2048],
     Buffer: [u16; 256],
     ToggleKeys: [u8; 256],
-    Head: i64,
-    Tail: i64,
+    Head: i32,
+    Tail: i32,
     MState: i32,
     Conditional: i32,
     CurrentCursor: *mut ::libc::c_void,
@@ -43,8 +47,8 @@ impl Default for WWKeyboardClass {
                 AsciiRemap: [0_u8; 2048],
                 Buffer: [0_u16; 256],
                 ToggleKeys: [0_u8; 256],
-                Head: 0_i64,
-                Tail: 0_i64,
+                Head: 0_i32,
+                Tail: 0_i32,
                 MState: 0_i32,
                 Conditional: 0_i32,
                 CurrentCursor: std::ptr::null_mut(),
@@ -145,6 +149,10 @@ pub unsafe fn CNC_KEYBOARD_W32_TD_GetAsyncKeyState_16(mut vk: i32) -> i16 {
 pub unsafe fn CNC_KEYBOARD_W32_TD_PeekCount_17() -> i32 {
     return (*std::cell::LazyCell::force_mut(&mut *&raw mut PeekCount_4));
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 impl DefaultConstructibleUnsafe for WWKeyboardClass {
     unsafe fn default_constructor(this: *mut Self) {
         (&raw mut (*this).MouseQX).write(0_i32);
@@ -153,8 +161,8 @@ impl DefaultConstructibleUnsafe for WWKeyboardClass {
         (&raw mut (*this).AsciiRemap).write([0_u8; 2048]);
         (&raw mut (*this).Buffer).write([0_u16; 256]);
         (&raw mut (*this).ToggleKeys).write([0_u8; 256]);
-        (&raw mut (*this).Head).write(0_i64);
-        (&raw mut (*this).Tail).write(0_i64);
+        (&raw mut (*this).Head).write(0_i32);
+        (&raw mut (*this).Tail).write(0_i32);
         (&raw mut (*this).MState).write(0_i32);
         (&raw mut (*this).Conditional).write(0_i32);
         (&raw mut (*this).CurrentCursor).write(std::ptr::null_mut());
@@ -219,8 +227,8 @@ impl DefaultConstructibleUnsafe for WWKeyboardClass {
             }
             __tmp_3
         };
-        (*this).Head = 0_i64;
-        (*this).Tail = 0_i64;
+        (*this).Head = 0;
+        (*this).Tail = 0;
         (*this).MouseQX = 0;
         (*this).MouseQY = 0;
         (*this).MState = 0;
@@ -234,18 +242,16 @@ impl WWKeyboardClass {
     unsafe fn Buff_Get(this: *mut Self) -> i32 {
         'loop_: while !((unsafe { WWKeyboardClass::Check(this) }) != 0) {}
         let mut temp: i32 = ((*this).Buffer[((*this).Head) as usize] as i32);
-        let mut newhead: i32 = ((*this).Head as i32);
+        let mut newhead: i32 = (*this).Head;
         if ((unsafe { WWKeyboardClass::Is_Mouse_Key(this, temp) }) != 0) {
-            (*this).MouseQX =
-                ((*this).Buffer[((((*this).Head) + (1_i64)) & (255_i64)) as usize] as i32);
-            (*this).MouseQY =
-                ((*this).Buffer[((((*this).Head) + (2_i64)) & (255_i64)) as usize] as i32);
+            (*this).MouseQX = ((*this).Buffer[((((*this).Head) + (1)) & (255)) as usize] as i32);
+            (*this).MouseQY = ((*this).Buffer[((((*this).Head) + (2)) & (255)) as usize] as i32);
             newhead += 3;
         } else {
             newhead += 1;
         }
         newhead &= 255;
-        (*this).Head = (newhead as i64);
+        (*this).Head = newhead;
         return (temp);
     }
 }
@@ -281,10 +287,10 @@ impl WWKeyboardClass {
 }
 impl WWKeyboardClass {
     pub unsafe fn Put(this: *mut Self, mut key: i32) -> i32 {
-        let mut temp: i32 = (((((*this).Tail) + (1_i64)) & (255_i64)) as i32);
-        if ((temp as i64) != ((*this).Head)) {
+        let mut temp: i32 = ((((*this).Tail) + (1)) & (255));
+        if ((temp) != ((*this).Head)) {
             (*this).Buffer[((*this).Tail) as usize] = ((key as i16) as u16);
-            (*this).Tail = (temp as i64);
+            (*this).Tail = temp;
             return (1);
         }
         return (0);

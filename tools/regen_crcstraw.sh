@@ -6,7 +6,7 @@ set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$root"
 export PATH="$HOME/.cargo/bin:$PATH"
-cpp2rust="${CPP2RUST:-/tmp/opencode/cpp2rust/build/cpp2rust/cpp2rust}"
+cpp2rust="${CPP2RUST:-$root/tools/run_cpp2rust.sh}"
 [[ -x "$cpp2rust" ]] || { echo "cpp2rust not found (set CPP2RUST=...)" >&2; exit 1; }
 
 cd cpp/extracted/crcstraw
@@ -26,6 +26,7 @@ json.dump(
     indent=1,
 )
 PY
+find "$root/cpp/extracted/crcstraw" \( -name '*.cpp' -o -name '*.h' -o -name '*.hpp' \) -print0 | xargs -0 -r python3 "$root/tools/cnc_long.py"
 rm -f crcstraw.raw.rs
 "$cpp2rust" --model=unsafe --dir=. -o crcstraw.raw.rs
 cd "$root"
@@ -58,7 +59,7 @@ shims = '''    pub unsafe fn get_from_shim(this: *mut Self, next: *mut Self) {
     pub unsafe fn Get_shim(this: &mut Self, source: *mut c_void, slen: i32) -> i32 {
         Self::Get(this, source, slen)
     }
-    pub unsafe fn result_shim(this: &Self) -> i64 {
+    pub unsafe fn result_shim(this: &Self) -> i32 {
         Self::Result(this as *const Self as *mut Self)
     }
 '''

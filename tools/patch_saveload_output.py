@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Post-cpp2rust fixes for REDALERT/SAVELOAD.CPP.
-Hoists MemFile/Pipe/Straw/Techno base fields, collapses the pipe chain
+Base fields hoisted by normalize --hierarchy (hoist_only pairs in
+prepare_saveload.py); collapses the pipe chain
 locals onto the base Pipe/Straw structs, defines all globals and
 collaborators (in-memory files, recorder heaps, Session/Rule/Theme)
 mirroring cpp/extracted/saveload/saveloadstub.cpp.
@@ -9,28 +10,6 @@ Usage: patch_saveload_output.py IN.rs OUT.rs
 import re, sys
 from pathlib import Path
 def fail(m): print(f"patch_saveload: {m}", file=sys.stderr); raise SystemExit(1)
-def struct_body(text, name):
-    m=re.search(rf"pub struct {name} \{{", text)
-    if not m: fail(f"struct {name} missing")
-    b=m.end()-1; d=0
-    for i in range(b,len(text)):
-        if text[i]=='{': d+=1
-        elif text[i]=='}':
-            d-=1
-            if d==0: return text[b+1:i]
-    fail("unterminated")
-def field_lines(body):
-    out=[]
-    for line in body.splitlines():
-        mm=re.match(r"\s*(pub\s+)?(\w+)\s*:", line)
-        if mm: out.append((mm.group(2), line.strip().rstrip(",")))
-    return out
-def hoist(text, derived, base):
-    have={n for n,_ in field_lines(struct_body(text,derived))}
-    adds=[l for n,l in field_lines(struct_body(text,base)) if n not in have]
-    marker=f"pub struct {derived} {{"
-    at=text.index(marker)+len(marker)
-    return text[:at]+"\n    "+",\n    ".join(adds)+",\n"+text[at:]
 def main():
     src,dst=sys.argv[1],sys.argv[2]
     text=Path(src).read_text()
@@ -40,14 +19,9 @@ def main():
     text=text.replace("(*this).File = file;", "(*this).File = file as *mut MemFileClass;")
     text=text.replace("(*this).File = (file);", "(*this).File = (file) as *mut MemFileClass;")
     text=text.replace("(descr).into()", "CrtArg::Str(descr)")
-    for derived in ["BufferIOFileClass","RawFileClass","CCFileClass"]:
-        text=hoist(text, derived, "MemFileClass")
-    for derived in ["FilePipe","SHAPipe","BlowPipe","LZOPipe"]:
-        text=hoist(text, derived, "Pipe")
-    for derived in ["FileStraw","SHAStraw","BlowStraw","LZOStraw"]:
-        text=hoist(text, derived, "Straw")
-    for derived in ["InfantryTypeClass","UnitTypeClass","AircraftTypeClass","BuildingTypeClass"]:
-        text=hoist(text, derived, "TechnoTypeClass")
+    text=text.replace("GameVersion_59)) = version;", "GameVersion_59)) = version as u64;")
+    # MemFile/Pipe/Straw/Techno base fields hoisted by normalize
+    # --hierarchy (hoist_only pairs in prepare_saveload.py).
     # dropped base-ctor calls in file classes
     old_ctor = "pub unsafe fn construct_1(this: *mut Self, mut name: *const c_char) {}"
     if text.count(old_ctor) != 3: fail(f"file ctor sites={text.count(old_ctor)}")
@@ -164,13 +138,13 @@ pub unsafe fn CNC_File_ClearAll() {
     for f in files.iter_mut() { f.Used = false; f.Len = 0; }
 }
 impl MemFileClass {
-    pub unsafe fn Seek(this: *mut Self, pos: i64, dir: i32) -> i64 {
+    pub unsafe fn Seek(this: *mut Self, pos: i32, dir: i32) -> i32 {
         if dir == 1 { (*this).Pos += pos; } else { (*this).Pos = pos; }
         (*this).Pos
     }
-    pub unsafe fn Size(this: *mut Self) -> i64 {
+    pub unsafe fn Size(this: *mut Self) -> i32 {
         let f = cnc_mem_find((*this).Name.as_ptr(), false);
-        if f.is_null() { 0 } else { (*f).Len }
+        if f.is_null() { 0 } else { (*f).Len as i32 }
     }
     pub unsafe fn Is_Available(this: *mut Self) -> bool {
         if CNC_FAIL_OPEN != 0 { return false; }
@@ -197,11 +171,10 @@ impl Pipe {
             if file.is_null() { return 0; }
             let f = cnc_mem_find((*file).Name.as_ptr(), true);
             if f.is_null() { return 0; }
-            if (*file).Pos + (size as i64) > 262144 { return 0; }
-            std::ptr::copy_nonoverlapping(buf as *const u8, (*f).Data.as_mut_ptr().cast::<u8>().add((*file).Pos as usize), size as usize);
-            (*file).Pos += size as i64;
-            if (*file).Pos > (*f).Len { (*f).Len = (*file).Pos; }
-            return size;
+            if (*file).Pos + size > 262144 { return 0; }
+            std::ptr::copy_nonoverlapping(buf as *const u8, ((*f).Data.as_mut_ptr() as *mut u8).add((*file).Pos as usize), size as usize);
+            (*file).Pos += size;
+            if (*file).Pos as i64 > (*f).Len { (*f).Len = (*file).Pos as i64; }
         }
         if !(*this).Next.is_null() { return Pipe::Put((*this).Next, buf, size); }
         size
@@ -214,10 +187,10 @@ impl Straw {
             if file.is_null() { return 0; }
             let f = cnc_mem_find((*file).Name.as_ptr(), false);
             if f.is_null() { return 0; }
-            let avail = ((*f).Len - (*file).Pos).max(0);
+            let avail = ((*f).Len - (*file).Pos as i64).max(0);
             let n = (size as i64).min(avail) as usize;
-            std::ptr::copy_nonoverlapping((*f).Data.as_ptr().cast::<u8>().add((*file).Pos as usize), buf as *mut u8, n);
-            (*file).Pos += n as i64;
+            std::ptr::copy_nonoverlapping(((*f).Data.as_ptr() as *const u8).add((*file).Pos as usize), buf as *mut u8, n);
+            (*file).Pos += n as i32;
             return n as i32;
         }
         if !(*this).Next.is_null() { return Straw::Get((*this).Next, buf, size); }
@@ -355,14 +328,14 @@ impl ObjectTypeClass {
 }
 pub static mut CNC_AS_OBJ: std::cell::LazyCell<ObjectClass> =
     std::cell::LazyCell::new(|| ObjectClass::default());
-pub unsafe fn As_Object_88(target: i64) -> *mut ObjectClass {
+pub unsafe fn As_Object_88(target: i32) -> *mut ObjectClass {
     let o = std::cell::LazyCell::force_mut(&mut *&raw mut CNC_AS_OBJ);
     o.ITarget = target;
     &raw mut *o
 }
 pub static mut CNC_AS_TRIG: std::cell::LazyCell<TriggerClass> =
     std::cell::LazyCell::new(|| TriggerClass::default());
-pub unsafe fn As_Trigger_81(target: i64) -> *mut TriggerClass {
+pub unsafe fn As_Trigger_81(target: i32) -> *mut TriggerClass {
     let o = std::cell::LazyCell::force_mut(&mut *&raw mut CNC_AS_TRIG);
     o.ITarget = target;
     &raw mut *o

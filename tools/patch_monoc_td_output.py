@@ -19,7 +19,11 @@ The normaliser drops cpp2rust's runtime-trait bodies. This post-step:
    default-constructor strip removed from the eight `new MonoClass()`
    sites in the C wrappers;
 6. promotes the private `Scroll` to `pub` for the wrapper (the
-   shipped TD header keeps it private; the RA header had it public).
+   shipped TD header keeps it private; the RA header had it public);
+7. widens the `MonoSegment` pointer arithmetic from the pinned
+   `cnc_long` (`i32`) back to `usize`: the shipped cast through
+   `long` carried the full pointer on the LP64 translation host,
+   and truncating it to 32 bits faults on first RAM access.
 
 The declared-but-never-defined copy constructor (`MONOC.H`, raw
 body `unreachable!()`) is deliberately not restored: the shipped
@@ -182,6 +186,26 @@ def main() -> int:
             % memmove_sites)
     text = text.replace("::std::ptr::copy_nonoverlapping(",
                         "::std::ptr::copy(")
+
+    # Pinning `long` to `cnc_long` (i32) truncated the MonoSegment
+    # pointer cast in every RAM access: `(ptr as i32) + Offset(...)`
+    # sign-extends a 32-bit fragment, not the backing-store address.
+    # Widen both operands to usize (Offset values are page/cell
+    # offsets, always small and non-negative).
+    seg = "((*MonoSegment_0_get_mut()) as i32)"
+    if text.count(seg) != 8:
+        raise SystemExit(
+            "patch_monoc_td_output: MonoSegment i32 casts are not eight (%d)"
+            % text.count(seg))
+    text = text.replace(seg, "((*MonoSegment_0_get_mut()) as usize)")
+    offset_pat = re.compile(
+        r"\+ \(unsafe \{ MonoClass::Offset\(((?:[^()]|\([^()]*\))*)\) \}\)")
+    text, n_offset = offset_pat.subn(
+        r"+ ((unsafe { MonoClass::Offset(\1) }) as usize)", text)
+    if n_offset != 8:
+        raise SystemExit(
+            "patch_monoc_td_output: MonoSegment Offset sites are not eight (%d)"
+            % n_offset)
 
     dest.write_text(text)
     print(f"patch_monoc_td_output: wrote {dest} ({len(text)} bytes)")

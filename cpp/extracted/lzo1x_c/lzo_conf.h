@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
@@ -93,7 +96,7 @@
 #if (UINT_MAX >= 0xffffffffL)
    typedef ptrdiff_t        lzo_ptrdiff_t;
 #else
-   typedef long             lzo_ptrdiff_t;
+   typedef cnc_long             lzo_ptrdiff_t;
 #endif
 
 

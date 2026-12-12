@@ -1,3 +1,7 @@
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub type BaseTimerEnum = u32;
 pub const BaseTimerEnum_BT_SYSTEM: BaseTimerEnum = 0;
 pub const BaseTimerEnum_BT_USER: BaseTimerEnum = 1;
@@ -40,26 +44,26 @@ pub unsafe fn Get_User_Tick_Count(this: *mut Self) -> u32 {
 #[repr(C)]
 #[derive(Clone)]
 pub struct TimerClass {
-    Started: i64,
-    Accumulated: i64,
+    Started: i32,
+    Accumulated: i32,
     TickType: BaseTimerEnum,
 }
 impl TimerClass {
-pub unsafe fn Reset(this: *mut Self, mut start: i32) -> i64 {
-        return (unsafe { TimerClass::Set(this, 0_i64, start) });
+pub unsafe fn Reset(this: *mut Self, mut start: i32) -> i32 {
+        return (unsafe { TimerClass::Set(this, 0, start) });
     }
 pub unsafe fn construct(this: *mut Self, mut timer: BaseTimerEnum, mut on: i32) {
-        (&raw mut (*this).Started).write(0_i64);
-        (&raw mut (*this).Accumulated).write(0_i64);
+        (&raw mut (*this).Started).write(0_i32);
+        (&raw mut (*this).Accumulated).write(0_i32);
         (&raw mut (*this).TickType).write(0_u32);
-        (*this).Accumulated = 0_i64;
-        (*this).Started = 0_i64;
+        (*this).Accumulated = 0;
+        (*this).Started = 0;
         (*this).TickType = timer;
         if (on != 0) && ((*TimerSystemOn_1_get_mut()) != 0) {
             (unsafe { TimerClass::Start(this) });
         }
     }
-unsafe fn Get_Ticks(this: *mut Self) -> i64 {
+unsafe fn Get_Ticks(this: *mut Self) -> i32 {
         if !(*WindowsTimer_0_get_mut()).is_null() {
             'switch: {
                 match { ((*this).TickType as i32) } {
@@ -68,42 +72,42 @@ unsafe fn Get_Ticks(this: *mut Self) -> i64 {
                             WinTimerClass::Get_System_Tick_Count(
                                 &raw mut (*(*WindowsTimer_0_get_mut())),
                             )
-                        }) as i64);
+                        }) as i32);
                     }
                     __v if __v == (BaseTimerEnum_BT_USER as i32) => {
                         return ((unsafe {
                             WinTimerClass::Get_User_Tick_Count(
                                 &raw mut (*(*WindowsTimer_0_get_mut())),
                             )
-                        }) as i64);
+                        }) as i32);
                     }
                     _ => {}
                 }
             };
         }
-        return 0_i64;
+        return 0;
     }
-pub unsafe fn Time(this: *mut Self) -> i64 {
+pub unsafe fn Time(this: *mut Self) -> i32 {
         if ((*this).Started != 0) {
-            let mut ticks: i64 = (unsafe { TimerClass::Get_Ticks(this) });
-            (*this).Accumulated += ((ticks) - (((*this).Started) - (1_i64)));
-            (*this).Started = ((ticks) + (1_i64));
+            let mut ticks: i32 = (unsafe { TimerClass::Get_Ticks(this) });
+            (*this).Accumulated += ((ticks) - (((*this).Started) - (1)));
+            (*this).Started = ((ticks) + (1));
         }
         return ((*this).Accumulated);
     }
-pub unsafe fn Stop(this: *mut Self) -> i64 {
-        let mut time: i64 = (unsafe { TimerClass::Time(this) });
-        (*this).Started = 0_i64;
+pub unsafe fn Stop(this: *mut Self) -> i32 {
+        let mut time: i32 = (unsafe { TimerClass::Time(this) });
+        (*this).Started = 0;
         return (time);
     }
-pub unsafe fn Start(this: *mut Self) -> i64 {
+pub unsafe fn Start(this: *mut Self) -> i32 {
         if !((*this).Started != 0) {
-            (*this).Started = ((unsafe { TimerClass::Get_Ticks(this) }) + (1_i64));
+            (*this).Started = ((unsafe { TimerClass::Get_Ticks(this) }) + (1));
         }
         return (unsafe { TimerClass::Time(this) });
     }
-pub unsafe fn Set(this: *mut Self, mut value: i64, mut start: i32) -> i64 {
-        (*this).Started = 0_i64;
+pub unsafe fn Set(this: *mut Self, mut value: i32, mut start: i32) -> i32 {
+        (*this).Started = 0;
         (*this).Accumulated = value;
         if (start != 0) {
             return (unsafe { TimerClass::Start(this) });
@@ -123,7 +127,7 @@ unsafe impl<T> Sync for StubSysTick_2_SyncCell<T> {}
 unsafe impl<T> Send for StubSysTick_2_SyncCell<T> {}
 
 unsafe fn __static_init_StubSysTick_2() -> StubSysTick_2_SyncCell<u32> {
-    StubSysTick_2_SyncCell(unsafe {  1000_u32 
+    StubSysTick_2_SyncCell(unsafe {  1000_u32
     })
 }
 
@@ -156,7 +160,7 @@ unsafe impl<T> Sync for StubUserTick_3_SyncCell<T> {}
 unsafe impl<T> Send for StubUserTick_3_SyncCell<T> {}
 
 unsafe fn __static_init_StubUserTick_3() -> StubUserTick_3_SyncCell<u32> {
-    StubUserTick_3_SyncCell(unsafe {  500_u32 
+    StubUserTick_3_SyncCell(unsafe {  500_u32
     })
 }
 
@@ -189,7 +193,7 @@ unsafe impl<T> Sync for StubWinTimer_4_SyncCell<T> {}
 unsafe impl<T> Send for StubWinTimer_4_SyncCell<T> {}
 
 unsafe fn __static_init_StubWinTimer_4() -> StubWinTimer_4_SyncCell<WinTimerClass> {
-    StubWinTimer_4_SyncCell(unsafe { 
+    StubWinTimer_4_SyncCell(unsafe {
         {
             let mut __static = {
                 let mut __v: WinTimerClass = std::mem::zeroed();
@@ -198,7 +202,7 @@ unsafe fn __static_init_StubWinTimer_4() -> StubWinTimer_4_SyncCell<WinTimerClas
             };
             __static
         }
-    
+
     })
 }
 
@@ -231,7 +235,7 @@ unsafe impl<T> Sync for TimerSystemOn_1_SyncCell<T> {}
 unsafe impl<T> Send for TimerSystemOn_1_SyncCell<T> {}
 
 unsafe fn __static_init_TimerSystemOn_1() -> TimerSystemOn_1_SyncCell<i32> {
-    TimerSystemOn_1_SyncCell(unsafe {  1 
+    TimerSystemOn_1_SyncCell(unsafe {  1
     })
 }
 
@@ -264,10 +268,10 @@ unsafe impl<T> Sync for WindowsTimer_0_SyncCell<T> {}
 unsafe impl<T> Send for WindowsTimer_0_SyncCell<T> {}
 
 unsafe fn __static_init_WindowsTimer_0() -> WindowsTimer_0_SyncCell<*mut WinTimerClass> {
-    WindowsTimer_0_SyncCell(unsafe { 
+    WindowsTimer_0_SyncCell(unsafe {
         (&raw mut (*StubWinTimer_4_get_mut())
             as *mut WinTimerClass)
-    
+
     })
 }
 
@@ -323,6 +327,14 @@ pub unsafe fn CNC_TIMER_W32_TD_SetWindowsTimerNull(mut null_value: i32) {
             as *mut WinTimerClass)
     };
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 
 pub unsafe fn __cpp2rust_init_globals() {
     *StubSysTick_2_get();

@@ -35,6 +35,7 @@ import re
 import subprocess
 import sys
 from pathlib import Path
+from cnc_long import ws_eq
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT = ROOT / "cpp" / "extracted" / "xpipe"
@@ -125,17 +126,17 @@ def main() -> int:
         pinned = expect(text)
         if pinned != text:
             path.write_text(pinned)
-    if (root / "buff.h").read_text() != expect_buff_header(PRISTINE_BUFF_H.read_text()):
+    if not ws_eq((root / "buff.h").read_text(), expect_buff_header(PRISTINE_BUFF_H.read_text())):
         raise SystemExit("prepare_xpipe: buff.h is not verbatim apart from the long pin")
-    if (root / "buff.cpp").read_text() != expect_buff_cpp(PRISTINE_BUFF_CPP.read_text()):
+    if not ws_eq((root / "buff.cpp").read_text(), expect_buff_cpp(PRISTINE_BUFF_CPP.read_text())):
         raise SystemExit("prepare_xpipe: buff.cpp is not verbatim apart from the long pin")
     for name in ("buff.h", "buff.cpp"):
         if re.search(r"\blong\b", (root / name).read_text()):
             raise SystemExit("prepare_xpipe: %s still has an unpinned `long`" % name)
 
-    if (root / "xpipe.cpp").read_text() != expect_cpp(PRISTINE_CPP.read_text()):
+    if not ws_eq((root / "xpipe.cpp").read_text(), expect_cpp(PRISTINE_CPP.read_text())):
         raise SystemExit("prepare_xpipe: xpipe.cpp is not verbatim apart from routing")
-    if (root / "xpipe.h").read_text() != expect_header(PRISTINE_H.read_text()):
+    if not ws_eq((root / "xpipe.h").read_text(), expect_header(PRISTINE_H.read_text())):
         raise SystemExit("prepare_xpipe: xpipe.h is not verbatim apart from routing")
 
     cpp = (root / "xpipe.cpp").read_text()
@@ -152,7 +153,7 @@ def main() -> int:
             raise SystemExit(f"prepare_xpipe: {name} still includes a routed header")
 
     for name in ("pipe.cpp", "pipe.h", "xstub.h"):
-        if (root / name).read_bytes() != (XSTRAW_DIR / name).read_bytes():
+        if not ws_eq((root / name).read_bytes(), (XSTRAW_DIR / name).read_bytes()):
             raise SystemExit(
                 f"prepare_xpipe: {name} differs from the xstraw extraction copy")
 

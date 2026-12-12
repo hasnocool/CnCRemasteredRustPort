@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // mapedplcstub.cpp -- recorder definitions for REDALERT/MAPEDPLC.CPP
 // closure. Translated with the unit; lib.rs mirrors the record
 // accessors.
@@ -407,7 +410,7 @@ void MouseClass::Set_Cursor_Shape(short const *shape)
 	record.LastCursorShapeFirst = shape ? (int)shape[0] : -99;
 }
 
-long MouseClass::Overpass(void)
+cnc_long MouseClass::Overpass(void)
 {
 	record.OverpassCalls++;
 	return (record.OverpassValue);

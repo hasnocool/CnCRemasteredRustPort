@@ -178,7 +178,7 @@ def main() -> int:
     # 3. The shipped constructor: the ZEROED storage plus the two assignments
     # the translator dropped with the constructor body.
     old_default = ("                let mut __v: HelpClass = std::mem::zeroed();\n"
-                   "                \n"
+                   "\n"
                    "                __v")
     if text.count(old_default) != 1:
         raise SystemExit(

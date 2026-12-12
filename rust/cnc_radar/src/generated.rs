@@ -1,4 +1,8 @@
 use std::ffi::{c_char, c_void};
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub type ColorType = u32;
 pub const ColorType_TBLACK: ColorType = 0;
 pub const ColorType_PURPLE: ColorType = 1;
@@ -223,7 +227,7 @@ pub struct CNC_Radar_Record {
     pub MouseStateCalls: i32,
     pub Overflow: i32,
     pub DelayCalls: i32,
-    pub DelayTotal: i64,
+    pub DelayTotal: i32,
     pub CallbackCalls: i32,
     pub EventsCount: i32,
     pub Events: [CNC_Radar_Event; 8192],
@@ -235,7 +239,7 @@ impl Default for CNC_Radar_Record {
                 MouseStateCalls: 0_i32,
                 Overflow: 0_i32,
                 DelayCalls: 0_i32,
-                DelayTotal: 0_i64,
+                DelayTotal: 0_i32,
                 CallbackCalls: 0_i32,
                 EventsCount: 0_i32,
                 Events: [<CNC_Radar_Event>::default(); 8192],
@@ -477,7 +481,7 @@ impl Default for RadarClass_RTacticalClass {
         unsafe {
             {
                 let mut __v: RadarClass_RTacticalClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -510,14 +514,11 @@ pub struct RadarClass {
     pub RadIHeight: i32,
     pub RadPWidth: i32,
     pub RadPHeight: i32,
-    IsToRedraw: u32,
-    RadarCursorRedraw: u32,
-    DoesRadarExist: u32,
-    IsRadarActive: u32,
-    IsRadarActivating: u32,
-    IsRadarDeactivating: u32,
+    /// Packed bitfields: IsToRedraw bits 0..1, RadarCursorRedraw bits 1..2, DoesRadarExist bits 2..3, IsRadarActive bits 3..4, IsRadarActivating bits 4..5, IsRadarDeactivating bits 5..6.
+    Bits_IsToRedraw: u32,
     IsRadarJammedByPlayerMask: u32,
-    IsPulseActive: u32,
+    /// Packed bitfields: IsPulseActive bits 0..1.
+    Bits_IsPulseActive: u32,
     RadarPulseFrame: i32,
     SpecialRadarFrame: i32,
     RadarAnimFrame: i32,
@@ -530,14 +531,116 @@ pub struct RadarClass {
     BaseY: u32,
     RadarWidth: u32,
     RadarHeight: u32,
-    IsZoomed: u32,
-    IsPlayerNames: u32,
-    IsHouseSpy: u32,
+    /// Packed bitfields: IsZoomed bits 0..1, IsPlayerNames bits 1..2, IsHouseSpy bits 2..3.
+    Bits_IsZoomed: u32,
     ZoomFactor: i32,
     SpyingOn: i32,
     PixelPtr: u32,
     PixelStack: [i32; 400],
 }
+impl RadarClass {
+    #[inline]
+    pub fn get_IsToRedraw(&self) -> u32 {
+        (((self.Bits_IsToRedraw >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsToRedraw(&mut self, value: u32) {
+        self.Bits_IsToRedraw = (self.Bits_IsToRedraw & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_RadarCursorRedraw(&self) -> u32 {
+        (((self.Bits_IsToRedraw >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_RadarCursorRedraw(&mut self, value: u32) {
+        self.Bits_IsToRedraw = (self.Bits_IsToRedraw & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_DoesRadarExist(&self) -> u32 {
+        (((self.Bits_IsToRedraw >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_DoesRadarExist(&mut self, value: u32) {
+        self.Bits_IsToRedraw = (self.Bits_IsToRedraw & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsRadarActive(&self) -> u32 {
+        (((self.Bits_IsToRedraw >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsRadarActive(&mut self, value: u32) {
+        self.Bits_IsToRedraw = (self.Bits_IsToRedraw & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+    #[inline]
+    pub fn get_IsRadarActivating(&self) -> u32 {
+        (((self.Bits_IsToRedraw >> 4) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsRadarActivating(&mut self, value: u32) {
+        self.Bits_IsToRedraw = (self.Bits_IsToRedraw & !((0x1u32) << 4)) | ((((value & 0x1u32) as u32)) << 4);
+    }
+
+    #[inline]
+    pub fn get_IsRadarDeactivating(&self) -> u32 {
+        (((self.Bits_IsToRedraw >> 5) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsRadarDeactivating(&mut self, value: u32) {
+        self.Bits_IsToRedraw = (self.Bits_IsToRedraw & !((0x1u32) << 5)) | ((((value & 0x1u32) as u32)) << 5);
+    }
+
+    #[inline]
+    pub fn get_IsPulseActive(&self) -> u32 {
+        (((self.Bits_IsPulseActive >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsPulseActive(&mut self, value: u32) {
+        self.Bits_IsPulseActive = (self.Bits_IsPulseActive & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsZoomed(&self) -> u32 {
+        (((self.Bits_IsZoomed >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsZoomed(&mut self, value: u32) {
+        self.Bits_IsZoomed = (self.Bits_IsZoomed & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsPlayerNames(&self) -> u32 {
+        (((self.Bits_IsZoomed >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsPlayerNames(&mut self, value: u32) {
+        self.Bits_IsZoomed = (self.Bits_IsZoomed & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsHouseSpy(&self) -> u32 {
+        (((self.Bits_IsZoomed >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsHouseSpy(&mut self, value: u32) {
+        self.Bits_IsZoomed = (self.Bits_IsZoomed & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+}
+
 impl RadarClass {
 pub unsafe fn construct_1(this: *mut Self, mut x: *const NoInitClass) {
         (&raw mut (*this).RadX).write(0_i32);
@@ -550,14 +653,14 @@ pub unsafe fn construct_1(this: *mut Self, mut x: *const NoInitClass) {
         (&raw mut (*this).RadIHeight).write(0_i32);
         (&raw mut (*this).RadPWidth).write(0_i32);
         (&raw mut (*this).RadPHeight).write(0_i32);
-        (&raw mut (*this).IsToRedraw).write(0_u32);
-        (&raw mut (*this).RadarCursorRedraw).write(0_u32);
-        (&raw mut (*this).DoesRadarExist).write(0_u32);
-        (&raw mut (*this).IsRadarActive).write(0_u32);
-        (&raw mut (*this).IsRadarActivating).write(0_u32);
-        (&raw mut (*this).IsRadarDeactivating).write(0_u32);
+        (*this).set_IsToRedraw(0_u32);
+        (*this).set_RadarCursorRedraw(0_u32);
+        (*this).set_DoesRadarExist(0_u32);
+        (*this).set_IsRadarActive(0_u32);
+        (*this).set_IsRadarActivating(0_u32);
+        (*this).set_IsRadarDeactivating(0_u32);
         (&raw mut (*this).IsRadarJammedByPlayerMask).write(0_u32);
-        (&raw mut (*this).IsPulseActive).write(0_u32);
+        (*this).set_IsPulseActive(0_u32);
         (&raw mut (*this).RadarPulseFrame).write(0_i32);
         (&raw mut (*this).SpecialRadarFrame).write(0_i32);
         (&raw mut (*this).RadarAnimFrame).write(0_i32);
@@ -570,22 +673,22 @@ pub unsafe fn construct_1(this: *mut Self, mut x: *const NoInitClass) {
         (&raw mut (*this).BaseY).write(0_u32);
         (&raw mut (*this).RadarWidth).write(0_u32);
         (&raw mut (*this).RadarHeight).write(0_u32);
-        (&raw mut (*this).IsZoomed).write(0_u32);
-        (&raw mut (*this).IsPlayerNames).write(0_u32);
-        (&raw mut (*this).IsHouseSpy).write(0_u32);
+        (*this).set_IsZoomed(0_u32);
+        (*this).set_IsPlayerNames(0_u32);
+        (*this).set_IsHouseSpy(0_u32);
         (&raw mut (*this).ZoomFactor).write(0_i32);
         (&raw mut (*this).SpyingOn).write(0_i32);
         (&raw mut (*this).PixelPtr).write(0_u32);
         (&raw mut (*this).PixelStack).write([0_i32; 400]);
     }
 pub unsafe fn Is_Player_Names(this: *mut Self) -> i32 {
-        return ((*this).IsPlayerNames as i32);
+        return ((*this).get_IsPlayerNames() as i32);
     }
 pub unsafe fn Spying_On_House(this: *mut Self) -> bool {
-        return ((*this).IsHouseSpy != 0);
+        return ((*this).get_IsHouseSpy() != 0);
     }
 pub unsafe fn Is_Zoomed(this: *mut Self) -> i32 {
-        return ((*this).IsZoomed as i32);
+        return ((*this).get_IsZoomed() as i32);
     }
 pub unsafe fn One_Time(&mut self) {
         self.RadWidth = ((80) * (2));
@@ -610,16 +713,16 @@ pub unsafe fn One_Time(&mut self) {
     }
 pub unsafe fn Init_Clear(&mut self) {
         (unsafe { DisplayClass::Init_Clear((self as *mut RadarClass as *mut DisplayClass)) });
-        self.IsRadarActive = (false as u32);
-        self.IsToRedraw = (true as u32);
-        self.RadarCursorRedraw = (true as u32);
-        self.IsRadarActivating = (false as u32);
-        self.IsRadarDeactivating = (false as u32);
-        self.DoesRadarExist = (false as u32);
+        self.set_IsRadarActive( (false as u32));
+        self.set_IsToRedraw( (true as u32));
+        self.set_RadarCursorRedraw( (true as u32));
+        self.set_IsRadarActivating( (false as u32));
+        self.set_IsRadarDeactivating( (false as u32));
+        self.set_DoesRadarExist( (false as u32));
         self.PixelPtr = 0_u32;
-        self.IsPlayerNames = (false as u32);
+        self.set_IsPlayerNames( (false as u32));
         if (self.MapCellWidth != 0) || (self.MapCellHeight != 0) {
-            self.IsZoomed = (false as u32);
+            self.set_IsZoomed( (false as u32));
             (unsafe {
                 RadarClass::Zoom_Mode(
                     (self as *mut RadarClass),
@@ -633,13 +736,13 @@ pub unsafe fn Init_Clear(&mut self) {
         }
     }
 pub unsafe fn Radar_Activate(this: *mut Self, mut control: i32) -> bool {
-        let mut old: bool = ((*this).IsRadarActive != 0);
+        let mut old: bool = ((*this).get_IsRadarActive() != 0);
         'switch: {
             match { control } {
                 __v if __v == -1_i32 => {
                     {
                         let mut temp: i32 =
-                            ((((*this).IsRadarActive as i32) == (false as i32)) as i32);
+                            ((((*this).get_IsRadarActive() as i32) == (false as i32)) as i32);
                         if (temp != 0) {
                             (unsafe { RadarClass::Radar_Activate(this, 1) });
                         } else {
@@ -650,11 +753,11 @@ pub unsafe fn Radar_Activate(this: *mut Self, mut control: i32) -> bool {
                 }
                 __v if __v == 0 => {
                     if (*Map_20_get_mut()).IsSidebarActive {
-                        if ((*this).IsRadarActive != 0) && (!((*this).IsRadarDeactivating != 0)) {
-                            (*this).IsRadarDeactivating = (true as u32);
-                            (*this).IsRadarActive = (false as u32);
-                            if (((*this).IsRadarActivating as i32) == (true as i32)) {
-                                (*this).IsRadarActivating = (false as u32);
+                        if ((*this).get_IsRadarActive() != 0) && (!((*this).get_IsRadarDeactivating() != 0)) {
+                            (*this).set_IsRadarDeactivating( (true as u32));
+                            (*this).set_IsRadarActive( (false as u32));
+                            if (((*this).get_IsRadarActivating() as i32) == (true as i32)) {
+                                (*this).set_IsRadarActivating( (false as u32));
                             } else {
                                 (*this).RadarAnimFrame =
                                     (RadarClass_RadarClassEnums_RADAR_ACTIVATED_FRAME as i32);
@@ -667,12 +770,12 @@ pub unsafe fn Radar_Activate(this: *mut Self, mut control: i32) -> bool {
                 }
                 __v if __v == 1 => {
                     if (*Map_20_get_mut()).IsSidebarActive {
-                        if (!((*this).IsRadarActivating != 0)) && (!((*this).IsRadarActive != 0)) {
-                            (*this).IsRadarActivating = (true as u32);
-                            if (((*this).IsRadarDeactivating as i32) == (true as i32)) {
-                                (*this).IsRadarDeactivating = (false as u32);
+                        if (!((*this).get_IsRadarActivating() != 0)) && (!((*this).get_IsRadarActive() != 0)) {
+                            (*this).set_IsRadarActivating( (true as u32));
+                            if (((*this).get_IsRadarDeactivating() as i32) == (true as i32)) {
+                                (*this).set_IsRadarDeactivating( (false as u32));
                             } else {
-                                if ((*this).DoesRadarExist != 0) {
+                                if ((*this).get_DoesRadarExist() != 0) {
                                     (*this).RadarAnimFrame =
                                         (RadarClass_RadarClassEnums_MAX_RADAR_FRAMES as i32);
                                 } else {
@@ -701,9 +804,9 @@ pub unsafe fn Radar_Activate(this: *mut Self, mut control: i32) -> bool {
                             )
                         });
                     }
-                    (*this).IsRadarActive = (false as u32);
-                    (*this).IsRadarActivating = (false as u32);
-                    (*this).IsRadarDeactivating = (false as u32);
+                    (*this).set_IsRadarActive( (false as u32));
+                    (*this).set_IsRadarActivating( (false as u32));
+                    (*this).set_IsRadarDeactivating( (false as u32));
                     break 'switch;
                 }
                 __v if __v == 3 => {
@@ -717,18 +820,18 @@ pub unsafe fn Radar_Activate(this: *mut Self, mut control: i32) -> bool {
                             )
                         });
                     }
-                    (*this).IsRadarActive = (true as u32);
-                    (*this).IsRadarActivating = (false as u32);
-                    (*this).IsRadarDeactivating = (false as u32);
+                    (*this).set_IsRadarActive( (true as u32));
+                    (*this).set_IsRadarActivating( (false as u32));
+                    (*this).set_IsRadarDeactivating( (false as u32));
                     break 'switch;
                 }
                 __v if __v == 4 => {
-                    (*this).IsRadarActive = (false as u32);
-                    (*this).IsRadarActivating = (false as u32);
-                    (*this).IsRadarDeactivating = (false as u32);
-                    (*this).DoesRadarExist = (false as u32);
+                    (*this).set_IsRadarActive( (false as u32));
+                    (*this).set_IsRadarActivating( (false as u32));
+                    (*this).set_IsRadarDeactivating( (false as u32));
+                    (*this).set_DoesRadarExist( (false as u32));
                     (unsafe { DisplayClass::Flag_To_Redraw((this as *mut DisplayClass), false) });
-                    (*this).IsToRedraw = (true as u32);
+                    (*this).set_IsToRedraw( (true as u32));
                     break 'switch;
                 }
                 _ => {
@@ -736,12 +839,12 @@ pub unsafe fn Radar_Activate(this: *mut Self, mut control: i32) -> bool {
                 }
             }
         };
-        if (((*this).IsRadarActive as i32) != (old as i32)) {
-            (*this).IsToRedraw = (true as u32);
+        if (((*this).get_IsRadarActive() as i32) != (old as i32)) {
+            (*this).set_IsToRedraw( (true as u32));
             (unsafe { DisplayClass::Flag_To_Redraw((this as *mut DisplayClass), false) });
         }
         (*FullRedraw_29_get_mut()) =
-            ((*this).IsRadarActive != 0);
+            ((*this).get_IsRadarActive() != 0);
         return (old);
     }
 pub unsafe fn Draw_It(&mut self, mut forced: bool) {
@@ -1058,13 +1161,13 @@ pub unsafe fn Zoom_Mode(this: *mut Self, mut cell: i32) {
         let mut map_c_width: i32 = 0_i32;
         let mut map_c_height: i32 = 0_i32;
         if (unsafe { RadarClass::Is_Zoomable((this).cast_const()) }) {
-            (*this).IsZoomed = (!((*this).IsZoomed != 0) as u32);
+            (*this).set_IsZoomed( (!((*this).get_IsZoomed() != 0) as u32));
         } else {
-            (*this).IsZoomed = (true as u32);
+            (*this).set_IsZoomed( (true as u32));
         }
         (*this).BaseX = 0_u32;
         (*this).BaseY = 0_u32;
-        if !((*this).IsZoomed != 0) {
+        if !((*this).get_IsZoomed() != 0) {
             let mut xfactor: i32 = (((*this).RadIWidth) / ((*this).MapCellWidth));
             let mut yfactor: i32 = (((*this).RadIHeight) / ((*this).MapCellHeight));
             (*this).ZoomFactor = (if ((if ((xfactor) < (yfactor)) {
@@ -1117,7 +1220,7 @@ pub unsafe fn Zoom_Mode(this: *mut Self, mut cell: i32) {
         (*this).RadarWidth = ((((*this).RadIWidth) - (rem_x)) as u32);
         (*this).RadarHeight = ((((*this).RadIHeight) - (rem_y)) as u32);
         (unsafe { RadarClass::Set_Radar_Position(this, cell) });
-        (*this).IsToRedraw = (true as u32);
+        (*this).set_IsToRedraw( (true as u32));
         (unsafe { DisplayClass::Flag_To_Redraw((this as *mut DisplayClass), false) });
         (*FullRedraw_29_get_mut()) = true;
     }
@@ -1149,7 +1252,7 @@ pub unsafe fn Plot_Radar_Pixel(this: *mut Self, mut cell: i32) {
         }
         let mut x: i32 = 0_i32;
         let mut y: i32 = 0_i32;
-        if (!((*this).IsRadarActive != 0)) || ((cell as u32) > (((128) * (128)) as u32)) {
+        if (!((*this).get_IsRadarActive() != 0)) || ((cell as u32) > (((128) * (128)) as u32)) {
             return;
         }
         if (!(unsafe { DisplayClass::In_Radar((this as *mut DisplayClass), cell) }))
@@ -1313,11 +1416,11 @@ pub unsafe fn Plot_Radar_Pixel(this: *mut Self, mut cell: i32) {
         }
     }
 pub unsafe fn Radar_Pixel(this: *mut Self, mut cell: i32) {
-        if (((*this).IsRadarActive != 0)
+        if (((*this).get_IsRadarActive() != 0)
             && ((*Map_20_get_mut()).IsSidebarActive))
             && (unsafe { RadarClass::Cell_On_Radar(this, cell) })
         {
-            (*this).IsToRedraw = (true as u32);
+            (*this).set_IsToRedraw( (true as u32));
             (*(unsafe { DisplayClass::operator_index((&raw mut (*this) as *mut RadarClass as *mut DisplayClass), cell) })).IsPlot = true;
             if (((*this).PixelPtr) < (RadarClass_PixelStackEnums_PIXELSTACK as u32)) {
                 (*this).PixelStack[((*this).PixelPtr.postfix_inc()) as usize] = cell;
@@ -1332,7 +1435,7 @@ pub unsafe fn Click_In_Radar(
     ) -> i32 {
         let mut x: i32 = (*ptr_x);
         let mut y: i32 = (*ptr_y);
-        if (!((*this).IsRadarActive != 0))
+        if (!((*this).get_IsRadarActive() != 0))
             || (!((*Map_20_get_mut()).IsSidebarActive))
         {
             return (0);
@@ -1619,7 +1722,7 @@ pub unsafe fn Radar_Cursor(this: *mut Self, mut forced: i32) {
             Set_Logic_Page_37(&mut (*HidPage_1_get_mut()))
         });
         let mut draw_window: GraphicViewPortClass = std::mem::zeroed();
-    GraphicViewPortClass::construct_1(&raw mut draw_window, 
+    GraphicViewPortClass::construct_1(&raw mut draw_window,
                 ((unsafe {
                     GraphicViewPortClass::Get_Graphic_Buffer(
                         &raw mut (*(*LogicPage_2_get_mut())),
@@ -1760,10 +1863,10 @@ pub unsafe fn Radar_Cursor(this: *mut Self, mut forced: i32) {
         (*_last_pos_35_get_mut()) = tac_cell;
         (*_last_frame_36_get_mut()) =
             (*this).SpecialRadarFrame;
-        (*this).RadarCursorRedraw = 0_u32;
+        (*this).set_RadarCursorRedraw( 0_u32);
     }
 pub unsafe fn Radar_Anim(this: *mut Self) {
-        if ((*this).IsPlayerNames != 0) {
+        if ((*this).get_IsPlayerNames() != 0) {
             return;
         }
         if !((*Map_20_get_mut()).IsSidebarActive) {
@@ -1773,7 +1876,7 @@ pub unsafe fn Radar_Anim(this: *mut Self) {
             Set_Logic_Page_37(&mut (*HidPage_1_get_mut()))
         });
         let mut draw_window: GraphicViewPortClass = std::mem::zeroed();
-    GraphicViewPortClass::construct_1(&raw mut draw_window, 
+    GraphicViewPortClass::construct_1(&raw mut draw_window,
                 ((unsafe {
                     GraphicViewPortClass::Get_Graphic_Buffer(
                         &raw mut (*(*LogicPage_2_get_mut())),
@@ -1819,25 +1922,25 @@ pub unsafe fn Radar_Anim(this: *mut Self) {
         (unsafe { Set_Logic_Page_38(oldpage) });
     }
 pub unsafe fn AI(&mut self, input: *mut i32, mut x: i32, mut y: i32) {
-        if ((self.IsRadarActive != 0)
+        if ((self.get_IsRadarActive() != 0)
             && ((*Map_20_get_mut()).IsSidebarActive))
             && (self.SpecialRadarFrame != 0)
         {
             self.SpecialRadarFrame.postfix_dec();
-            self.RadarCursorRedraw = 1_u32;
-            self.IsToRedraw = 1_u32;
+            self.set_RadarCursorRedraw( 1_u32);
+            self.set_IsToRedraw( 1_u32);
             (unsafe { DisplayClass::Flag_To_Redraw((self as *mut RadarClass as *mut DisplayClass), false) });
         }
-        if (self.IsRadarActivating != 0) {
-            if !(self.DoesRadarExist != 0) {
+        if (self.get_IsRadarActivating() != 0) {
+            if !(self.get_DoesRadarExist() != 0) {
                 self.RadarAnimFrame.postfix_inc();
                 if ((self.RadarAnimFrame)
                     < (RadarClass_RadarClassEnums_RADAR_ACTIVATED_FRAME as i32))
                 {
-                    self.IsToRedraw = (true as u32);
+                    self.set_IsToRedraw( (true as u32));
                     (unsafe { DisplayClass::Flag_To_Redraw((self as *mut RadarClass as *mut DisplayClass), false) });
                 } else {
-                    self.DoesRadarExist = (true as u32);
+                    self.set_DoesRadarExist( (true as u32));
                     (unsafe { RadarClass::Radar_Activate((self as *mut RadarClass), 3) });
                 }
             } else {
@@ -1845,23 +1948,23 @@ pub unsafe fn AI(&mut self, input: *mut i32, mut x: i32, mut y: i32) {
                 if ((self.RadarAnimFrame)
                     > (RadarClass_RadarClassEnums_RADAR_ACTIVATED_FRAME as i32))
                 {
-                    self.IsToRedraw = (true as u32);
+                    self.set_IsToRedraw( (true as u32));
                     (unsafe { DisplayClass::Flag_To_Redraw((self as *mut RadarClass as *mut DisplayClass), false) });
                 } else {
                     (unsafe { RadarClass::Radar_Activate((self as *mut RadarClass), 3) });
                 }
             }
         }
-        if (self.IsRadarDeactivating != 0) {
+        if (self.get_IsRadarDeactivating() != 0) {
             self.RadarAnimFrame.postfix_inc();
             if ((self.RadarAnimFrame) == (RadarClass_RadarClassEnums_MAX_RADAR_FRAMES as i32)) {
-                self.IsRadarDeactivating = (false as u32);
+                self.set_IsRadarDeactivating( (false as u32));
             } else {
-                self.IsToRedraw = (true as u32);
+                self.set_IsToRedraw( (true as u32));
                 (unsafe { DisplayClass::Flag_To_Redraw((self as *mut RadarClass as *mut DisplayClass), false) });
             }
         }
-        if (!(self.IsRadarActivating != 0)) && (!(self.IsRadarDeactivating != 0)) {
+        if (!(self.get_IsRadarActivating() != 0)) && (!(self.get_IsRadarDeactivating() != 0)) {
             self.RadarAnimFrame.postfix_inc();
             if ((self.RadarAnimFrame) < (RadarClass_RadarClassEnums_RADAR_ACTIVATED_FRAME as i32)) {
                 self.RadarAnimFrame = (RadarClass_RadarClassEnums_RADAR_ACTIVATED_FRAME as i32);
@@ -1871,22 +1974,22 @@ pub unsafe fn AI(&mut self, input: *mut i32, mut x: i32, mut y: i32) {
             {
                 self.RadarAnimFrame = (RadarClass_RadarClassEnums_RADAR_ACTIVATED_FRAME as i32);
             }
-            self.IsToRedraw = (true as u32);
+            self.set_IsToRedraw( (true as u32));
             (unsafe { DisplayClass::Flag_To_Redraw((self as *mut RadarClass as *mut DisplayClass), false) });
         }
-        if (self.IsPulseActive != 0) {
+        if (self.get_IsPulseActive() != 0) {
             (unsafe { DisplayClass::Flag_To_Redraw((self as *mut RadarClass as *mut DisplayClass), true) });
-            self.IsToRedraw = (true as u32);
+            self.set_IsToRedraw( (true as u32));
             if ((self.RadarPulseFrame) >= (8)) {
                 self.RadarPulseFrame = 0;
-                self.IsPulseActive = (false as u32);
+                self.set_IsPulseActive( (false as u32));
             }
         }
         (unsafe { DisplayClass::AI((self as *mut RadarClass as *mut DisplayClass), input, x, y) });
     }
 pub unsafe fn Refresh_Cells(&mut self, mut cell: i32, list: *const i16) {
         if (((*list) as i32) == (32766)) {
-            self.IsToRedraw = (true as u32);
+            self.set_IsToRedraw( (true as u32));
             (unsafe { DisplayClass::Flag_To_Redraw((self as *mut RadarClass as *mut DisplayClass), false) });
         }
         (unsafe { DisplayClass::Refresh_Cells((self as *mut RadarClass as *mut DisplayClass), cell, list) });
@@ -1931,7 +2034,7 @@ pub unsafe fn Set_Radar_Position(this: *mut Self, mut cell: i32) {
             (*this).RadarY = (newy as u32);
             (*this).RadarCell = (newcell as u32);
             if ((*Map_20_get_mut()).IsSidebarActive)
-                && ((*Map_20_get_mut()).IsRadarActive != 0)
+                && ((*Map_20_get_mut()).get_IsRadarActive() != 0)
             {
                 let mut radw: i32 = ((((*this).RadarCellWidth)
                     .wrapping_sub(((if ((radx) < (0)) { -(radx) } else { (radx) }) as u32)))
@@ -2149,15 +2252,15 @@ pub unsafe fn Set_Radar_Position(this: *mut Self, mut cell: i32) {
                     }
                 }
             }
-            (*this).RadarCursorRedraw = (*this).IsRadarActive;
-            (*this).IsToRedraw = (*this).IsRadarActive;
+            (*this).set_RadarCursorRedraw( (*this).get_IsRadarActive());
+            (*this).set_IsToRedraw( (*this).get_IsRadarActive());
             (unsafe { DisplayClass::Flag_To_Redraw((this as *mut DisplayClass), false) });
             if (((*this).ZoomFactor) > (4)) {
                 (*FullRedraw_29_get_mut()) = (forced != 0);
             }
         } else {
-            (*this).RadarCursorRedraw = (*this).IsRadarActive;
-            (*this).IsToRedraw = (*this).IsRadarActive;
+            (*this).set_RadarCursorRedraw( (*this).get_IsRadarActive());
+            (*this).set_IsToRedraw( (*this).get_IsRadarActive());
             (unsafe { DisplayClass::Flag_To_Redraw((this as *mut DisplayClass), false) });
         }
     }
@@ -2181,7 +2284,7 @@ pub unsafe fn Cell_On_Radar(this: *mut Self, mut cell: i32) -> bool {
         if ((cell as u32) > (((128) * (128)) as u32)) {
             return (false);
         }
-        if !((*this).IsZoomed != 0) {
+        if !((*this).get_IsZoomed() != 0) {
             return (true);
         }
         return (!(((((unsafe { Cell_X_23(cell) }) as u32).wrapping_sub((*this).RadarX))
@@ -2190,8 +2293,8 @@ pub unsafe fn Cell_On_Radar(this: *mut Self, mut cell: i32) -> bool {
                 > ((*this).RadarCellHeight))));
     }
 pub unsafe fn Player_Names(this: *mut Self, mut on: bool) {
-        (*this).IsPlayerNames = (on as u32);
-        (*this).IsToRedraw = (true as u32);
+        (*this).set_IsPlayerNames( (on as u32));
+        (*this).set_IsToRedraw( (true as u32));
         if on {
             (unsafe { DisplayClass::Flag_To_Redraw((this as *mut DisplayClass), true) });
         } else {
@@ -2202,8 +2305,8 @@ pub unsafe fn Spy_Next_House(this: *mut Self) -> bool {
         let mut tospy: bool = false;
         let mut spiedby: i32 = ((1)
             << ((*(*(*PlayerPtr_7_get_mut())).Class).House));
-        (*this).IsPlayerNames = (false as u32);
-        (*this).IsToRedraw = (true as u32);
+        (*this).set_IsPlayerNames( (false as u32));
+        (*this).set_IsToRedraw( (true as u32));
         let mut maxhouse: i32 = 0_i32;
         let mut firsthouse: i32 = 0_i32;
         let mut house: i32 = 0_i32;
@@ -2216,7 +2319,7 @@ pub unsafe fn Spy_Next_House(this: *mut Self) -> bool {
             firsthouse = 12;
             maxhouse = 20;
         }
-        if ((*this).IsHouseSpy != 0) {
+        if ((*this).get_IsHouseSpy() != 0) {
             house = ((((*this).SpyingOn) + (1)) as i32);
         } else {
             house = firsthouse;
@@ -2237,7 +2340,7 @@ pub unsafe fn Spy_Next_House(this: *mut Self) -> bool {
             }
             house.postfix_inc();
         }
-        (*this).IsHouseSpy = (tospy as u32);
+        (*this).set_IsHouseSpy( (tospy as u32));
         (unsafe { DisplayClass::Flag_To_Redraw((this as *mut DisplayClass), true) });
         return (tospy);
     }
@@ -2565,22 +2668,22 @@ pub unsafe fn Draw_Names(this: *mut Self) {
         });
     }
 pub unsafe fn Activate_Pulse(this: *mut Self) {
-        if ((*this).IsRadarActive != 0)
+        if ((*this).get_IsRadarActive() != 0)
             || ((*(*PlayerPtr_7_get_mut())).IsGPSActive)
         {
-            (*this).IsPulseActive = (true as u32);
+            (*this).set_IsPulseActive( (true as u32));
             (*this).RadarPulseFrame = 0;
         }
     }
 pub unsafe fn Is_Radar_Active(this: *mut Self) -> bool {
-        return (((*this).IsRadarActive != 0)
+        return (((*this).get_IsRadarActive() != 0)
             || ((*(*PlayerPtr_7_get_mut())).IsGPSActive));
     }
 pub unsafe fn Is_Radar_Activating(this: *mut Self) -> bool {
-        return ((*this).IsRadarActivating != 0);
+        return ((*this).get_IsRadarActivating() != 0);
     }
 pub unsafe fn Is_Radar_Existing(this: *mut Self) -> bool {
-        return (((*this).DoesRadarExist != 0)
+        return (((*this).get_DoesRadarExist() != 0)
             || ((*(*PlayerPtr_7_get_mut())).IsGPSActive));
     }
 pub unsafe fn Get_Jammed_42(this: *const Self, mut house: i32) -> bool {
@@ -2646,7 +2749,7 @@ impl Default for RadarClass {
         unsafe {
             {
                 let mut __v: RadarClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -2679,14 +2782,11 @@ pub struct MapClass {
     pub RadIHeight: i32,
     pub RadPWidth: i32,
     pub RadPHeight: i32,
-    IsToRedraw: u32,
-    RadarCursorRedraw: u32,
-    DoesRadarExist: u32,
-    IsRadarActive: u32,
-    IsRadarActivating: u32,
-    IsRadarDeactivating: u32,
+    /// Packed bitfields: IsToRedraw bits 0..1, RadarCursorRedraw bits 1..2, DoesRadarExist bits 2..3, IsRadarActive bits 3..4, IsRadarActivating bits 4..5, IsRadarDeactivating bits 5..6.
+    Bits_IsToRedraw: u32,
     IsRadarJammedByPlayerMask: u32,
-    IsPulseActive: u32,
+    /// Packed bitfields: IsPulseActive bits 0..1.
+    Bits_IsPulseActive: u32,
     RadarPulseFrame: i32,
     SpecialRadarFrame: i32,
     RadarAnimFrame: i32,
@@ -2699,9 +2799,8 @@ pub struct MapClass {
     BaseY: u32,
     RadarWidth: u32,
     RadarHeight: u32,
-    IsZoomed: u32,
-    IsPlayerNames: u32,
-    IsHouseSpy: u32,
+    /// Packed bitfields: IsZoomed bits 0..1, IsPlayerNames bits 1..2, IsHouseSpy bits 2..3.
+    Bits_IsZoomed: u32,
     ZoomFactor: i32,
     SpyingOn: i32,
     PixelPtr: u32,
@@ -2710,6 +2809,108 @@ pub struct MapClass {
     pub Repair: GadgetClass,
     pub Upgrade: GadgetClass,
     pub Zoom: GadgetClass,
+}
+impl MapClass {
+    #[inline]
+    pub fn get_IsToRedraw(&self) -> u32 {
+        (((self.Bits_IsToRedraw >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsToRedraw(&mut self, value: u32) {
+        self.Bits_IsToRedraw = (self.Bits_IsToRedraw & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_RadarCursorRedraw(&self) -> u32 {
+        (((self.Bits_IsToRedraw >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_RadarCursorRedraw(&mut self, value: u32) {
+        self.Bits_IsToRedraw = (self.Bits_IsToRedraw & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_DoesRadarExist(&self) -> u32 {
+        (((self.Bits_IsToRedraw >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_DoesRadarExist(&mut self, value: u32) {
+        self.Bits_IsToRedraw = (self.Bits_IsToRedraw & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsRadarActive(&self) -> u32 {
+        (((self.Bits_IsToRedraw >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsRadarActive(&mut self, value: u32) {
+        self.Bits_IsToRedraw = (self.Bits_IsToRedraw & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+    #[inline]
+    pub fn get_IsRadarActivating(&self) -> u32 {
+        (((self.Bits_IsToRedraw >> 4) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsRadarActivating(&mut self, value: u32) {
+        self.Bits_IsToRedraw = (self.Bits_IsToRedraw & !((0x1u32) << 4)) | ((((value & 0x1u32) as u32)) << 4);
+    }
+
+    #[inline]
+    pub fn get_IsRadarDeactivating(&self) -> u32 {
+        (((self.Bits_IsToRedraw >> 5) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsRadarDeactivating(&mut self, value: u32) {
+        self.Bits_IsToRedraw = (self.Bits_IsToRedraw & !((0x1u32) << 5)) | ((((value & 0x1u32) as u32)) << 5);
+    }
+
+    #[inline]
+    pub fn get_IsPulseActive(&self) -> u32 {
+        (((self.Bits_IsPulseActive >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsPulseActive(&mut self, value: u32) {
+        self.Bits_IsPulseActive = (self.Bits_IsPulseActive & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsZoomed(&self) -> u32 {
+        (((self.Bits_IsZoomed >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsZoomed(&mut self, value: u32) {
+        self.Bits_IsZoomed = (self.Bits_IsZoomed & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsPlayerNames(&self) -> u32 {
+        (((self.Bits_IsZoomed >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsPlayerNames(&mut self, value: u32) {
+        self.Bits_IsZoomed = (self.Bits_IsZoomed & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsHouseSpy(&self) -> u32 {
+        (((self.Bits_IsZoomed >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsHouseSpy(&mut self, value: u32) {
+        self.Bits_IsZoomed = (self.Bits_IsZoomed & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
@@ -2723,13 +2924,13 @@ unsafe impl<T> Sync for RadarButton_19_SyncCell<T> {}
 unsafe impl<T> Send for RadarButton_19_SyncCell<T> {}
 
 unsafe fn __static_init_RadarButton_19() -> RadarButton_19_SyncCell<RadarClass_RTacticalClass> {
-    RadarButton_19_SyncCell(unsafe { 
+    RadarButton_19_SyncCell(unsafe {
         {
             let mut __v: RadarClass_RTacticalClass = std::mem::zeroed();
-            
+
             __v
         }
-    
+
     })
 }
 
@@ -2762,7 +2963,7 @@ unsafe impl<T> Sync for RadarAnim_16_SyncCell<T> {}
 unsafe impl<T> Send for RadarAnim_16_SyncCell<T> {}
 
 unsafe fn __static_init_RadarAnim_16() -> RadarAnim_16_SyncCell<*const c_void> {
-    RadarAnim_16_SyncCell(unsafe {  std::ptr::null() 
+    RadarAnim_16_SyncCell(unsafe {  std::ptr::null()
     })
 }
 
@@ -2795,7 +2996,7 @@ unsafe impl<T> Sync for RadarPulse_17_SyncCell<T> {}
 unsafe impl<T> Send for RadarPulse_17_SyncCell<T> {}
 
 unsafe fn __static_init_RadarPulse_17() -> RadarPulse_17_SyncCell<*const c_void> {
-    RadarPulse_17_SyncCell(unsafe {  std::ptr::null() 
+    RadarPulse_17_SyncCell(unsafe {  std::ptr::null()
     })
 }
 
@@ -2828,7 +3029,7 @@ unsafe impl<T> Sync for RadarFrame_18_SyncCell<T> {}
 unsafe impl<T> Send for RadarFrame_18_SyncCell<T> {}
 
 unsafe fn __static_init_RadarFrame_18() -> RadarFrame_18_SyncCell<*const c_void> {
-    RadarFrame_18_SyncCell(unsafe {  std::ptr::null() 
+    RadarFrame_18_SyncCell(unsafe {  std::ptr::null()
     })
 }
 
@@ -2861,7 +3062,7 @@ unsafe impl<T> Sync for FullRedraw_29_SyncCell<T> {}
 unsafe impl<T> Send for FullRedraw_29_SyncCell<T> {}
 
 unsafe fn __static_init_FullRedraw_29() -> FullRedraw_29_SyncCell<bool> {
-    FullRedraw_29_SyncCell(unsafe {  false 
+    FullRedraw_29_SyncCell(unsafe {  false
     })
 }
 
@@ -2894,7 +3095,7 @@ unsafe impl<T> Sync for _IconStage_30_SyncCell<T> {}
 unsafe impl<T> Send for _IconStage_30_SyncCell<T> {}
 
 unsafe fn __static_init__IconStage_30() -> _IconStage_30_SyncCell<GraphicBufferClass> {
-    _IconStage_30_SyncCell(unsafe { 
+    _IconStage_30_SyncCell(unsafe {
         {
             let mut __static = {
                 let mut __v: GraphicBufferClass = std::mem::zeroed();
@@ -2903,7 +3104,7 @@ unsafe fn __static_init__IconStage_30() -> _IconStage_30_SyncCell<GraphicBufferC
             };
             __static
         }
-    
+
     })
 }
 
@@ -2936,7 +3137,7 @@ unsafe impl<T> Sync for _TileStage_31_SyncCell<T> {}
 unsafe impl<T> Send for _TileStage_31_SyncCell<T> {}
 
 unsafe fn __static_init__TileStage_31() -> _TileStage_31_SyncCell<GraphicBufferClass> {
-    _TileStage_31_SyncCell(unsafe { 
+    _TileStage_31_SyncCell(unsafe {
         {
             let mut __static = {
                 let mut __v: GraphicBufferClass = std::mem::zeroed();
@@ -2945,7 +3146,7 @@ unsafe fn __static_init__TileStage_31() -> _TileStage_31_SyncCell<GraphicBufferC
             };
             __static
         }
-    
+
     })
 }
 
@@ -2979,7 +3180,7 @@ unsafe impl<T> Sync for _last_pos_35_SyncCell<T> {}
 unsafe impl<T> Send for _last_pos_35_SyncCell<T> {}
 
 unsafe fn __static_init__last_pos_35() -> _last_pos_35_SyncCell<i32> {
-    _last_pos_35_SyncCell(unsafe {  -1_i32 
+    _last_pos_35_SyncCell(unsafe {  -1_i32
     })
 }
 
@@ -3012,7 +3213,7 @@ unsafe impl<T> Sync for _last_frame_36_SyncCell<T> {}
 unsafe impl<T> Send for _last_frame_36_SyncCell<T> {}
 
 unsafe fn __static_init__last_frame_36() -> _last_frame_36_SyncCell<i32> {
-    _last_frame_36_SyncCell(unsafe {  -1_i32 
+    _last_frame_36_SyncCell(unsafe {  -1_i32
     })
 }
 
@@ -3052,7 +3253,7 @@ pub unsafe fn Action(&mut self, flags: u32, key: *mut i32) -> i32 {
                 )
             });
         }
-        if !((*Map_20_get_mut()).IsRadarActive != 0) {
+        if !((*Map_20_get_mut()).get_IsRadarActive() != 0) {
             if (*Map_20_get_mut()).IsSidebarActive {
                 (unsafe {
                     MapClass::Override_Mouse_Shape_3(
@@ -3228,7 +3429,7 @@ pub unsafe fn Action(&mut self, flags: u32, key: *mut i32) -> i32 {
                 } else {
                     (unsafe {
                         let _zoomed: bool =
-                            !((*Map_20_get_mut()).IsZoomed
+                            !((*Map_20_get_mut()).get_IsZoomed()
                                 != 0);
                         MapClass::Set_Default_Mouse(
                             &raw mut (*Map_20_get_mut()),
@@ -3326,6 +3527,10 @@ pub unsafe fn CNC_Action(this: *mut Self, mut flags: u32, key: *mut i32) -> i32 
     }
 }
 
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 impl GraphicViewPortClass {
 pub unsafe fn construct_2(this: *mut Self, mut w: i32, mut h: i32) {
         (&raw mut (*this).Width).write(w);
@@ -4087,7 +4292,7 @@ unsafe impl<T> Sync for CNC_Record_50_SyncCell<T> {}
 unsafe impl<T> Send for CNC_Record_50_SyncCell<T> {}
 
 unsafe fn __static_init_CNC_Record_50() -> CNC_Record_50_SyncCell<CNC_Radar_Record> {
-    CNC_Record_50_SyncCell(unsafe {  <CNC_Radar_Record>::default() 
+    CNC_Record_50_SyncCell(unsafe {  <CNC_Radar_Record>::default()
     })
 }
 
@@ -4120,7 +4325,7 @@ unsafe impl<T> Sync for CNC_NextBufferId_48_SyncCell<T> {}
 unsafe impl<T> Send for CNC_NextBufferId_48_SyncCell<T> {}
 
 unsafe fn __static_init_CNC_NextBufferId_48() -> CNC_NextBufferId_48_SyncCell<i32> {
-    CNC_NextBufferId_48_SyncCell(unsafe {  0 
+    CNC_NextBufferId_48_SyncCell(unsafe {  0
     })
 }
 
@@ -4153,7 +4358,7 @@ unsafe impl<T> Sync for CNC_MouseX_51_SyncCell<T> {}
 unsafe impl<T> Send for CNC_MouseX_51_SyncCell<T> {}
 
 unsafe fn __static_init_CNC_MouseX_51() -> CNC_MouseX_51_SyncCell<i32> {
-    CNC_MouseX_51_SyncCell(unsafe {  0 
+    CNC_MouseX_51_SyncCell(unsafe {  0
     })
 }
 
@@ -4186,7 +4391,7 @@ unsafe impl<T> Sync for CNC_MouseY_52_SyncCell<T> {}
 unsafe impl<T> Send for CNC_MouseY_52_SyncCell<T> {}
 
 unsafe fn __static_init_CNC_MouseY_52() -> CNC_MouseY_52_SyncCell<i32> {
-    CNC_MouseY_52_SyncCell(unsafe {  0 
+    CNC_MouseY_52_SyncCell(unsafe {  0
     })
 }
 
@@ -4219,7 +4424,7 @@ unsafe impl<T> Sync for CNC_LogicXPos_53_SyncCell<T> {}
 unsafe impl<T> Send for CNC_LogicXPos_53_SyncCell<T> {}
 
 unsafe fn __static_init_CNC_LogicXPos_53() -> CNC_LogicXPos_53_SyncCell<i32> {
-    CNC_LogicXPos_53_SyncCell(unsafe {  0 
+    CNC_LogicXPos_53_SyncCell(unsafe {  0
     })
 }
 
@@ -4252,7 +4457,7 @@ unsafe impl<T> Sync for CNC_LogicYPos_54_SyncCell<T> {}
 unsafe impl<T> Send for CNC_LogicYPos_54_SyncCell<T> {}
 
 unsafe fn __static_init_CNC_LogicYPos_54() -> CNC_LogicYPos_54_SyncCell<i32> {
-    CNC_LogicYPos_54_SyncCell(unsafe {  0 
+    CNC_LogicYPos_54_SyncCell(unsafe {  0
     })
 }
 
@@ -4285,7 +4490,7 @@ unsafe impl<T> Sync for CNC_DisplayMapResult_55_SyncCell<T> {}
 unsafe impl<T> Send for CNC_DisplayMapResult_55_SyncCell<T> {}
 
 unsafe fn __static_init_CNC_DisplayMapResult_55() -> CNC_DisplayMapResult_55_SyncCell<i32> {
-    CNC_DisplayMapResult_55_SyncCell(unsafe {  1 
+    CNC_DisplayMapResult_55_SyncCell(unsafe {  1
     })
 }
 
@@ -4318,7 +4523,7 @@ unsafe impl<T> Sync for CNC_ScriptedCellObject_56_SyncCell<T> {}
 unsafe impl<T> Send for CNC_ScriptedCellObject_56_SyncCell<T> {}
 
 unsafe fn __static_init_CNC_ScriptedCellObject_56() -> CNC_ScriptedCellObject_56_SyncCell<*mut ObjectClass> {
-    CNC_ScriptedCellObject_56_SyncCell(unsafe {  std::ptr::null_mut() 
+    CNC_ScriptedCellObject_56_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -4541,13 +4746,13 @@ unsafe impl<T> Sync for SeenBuff_0_SyncCell<T> {}
 unsafe impl<T> Send for SeenBuff_0_SyncCell<T> {}
 
 unsafe fn __static_init_SeenBuff_0() -> SeenBuff_0_SyncCell<GraphicViewPortClass> {
-    SeenBuff_0_SyncCell(unsafe { 
+    SeenBuff_0_SyncCell(unsafe {
         {
             let mut __v: GraphicViewPortClass = std::mem::zeroed();
-            
+
             __v
         }
-    
+
     })
 }
 
@@ -4580,16 +4785,16 @@ unsafe impl<T> Sync for HidPage_1_SyncCell<T> {}
 unsafe impl<T> Send for HidPage_1_SyncCell<T> {}
 
 unsafe fn __static_init_HidPage_1() -> HidPage_1_SyncCell<GraphicBufferClass> {
-    HidPage_1_SyncCell(unsafe { 
+    HidPage_1_SyncCell(unsafe {
         {
             let mut __static = {
                 let mut __v: GraphicBufferClass = std::mem::zeroed();
-                
+
                 __v
             };
             __static
         }
-    
+
     })
 }
 
@@ -4622,10 +4827,10 @@ unsafe impl<T> Sync for LogicPage_2_SyncCell<T> {}
 unsafe impl<T> Send for LogicPage_2_SyncCell<T> {}
 
 unsafe fn __static_init_LogicPage_2() -> LogicPage_2_SyncCell<*mut GraphicViewPortClass> {
-    LogicPage_2_SyncCell(unsafe { 
+    LogicPage_2_SyncCell(unsafe {
         (&raw mut (*HidPage_1_get_mut())
             as *mut GraphicBufferClass as *mut GraphicViewPortClass)
-    
+
     })
 }
 
@@ -4804,7 +5009,7 @@ unsafe impl<T> Sync for buffer_62_SyncCell<T> {}
 unsafe impl<T> Send for buffer_62_SyncCell<T> {}
 
 unsafe fn __static_init_buffer_62() -> buffer_62_SyncCell<[c_char; 32]> {
-    buffer_62_SyncCell(unsafe {  [(0 as c_char); 32] 
+    buffer_62_SyncCell(unsafe {  [(0 as c_char); 32]
     })
 }
 
@@ -4869,7 +5074,7 @@ unsafe impl<T> Sync for FadingBrighten_3_SyncCell<T> {}
 unsafe impl<T> Send for FadingBrighten_3_SyncCell<T> {}
 
 unsafe fn __static_init_FadingBrighten_3() -> FadingBrighten_3_SyncCell<[u8; 256]> {
-    FadingBrighten_3_SyncCell(unsafe {  [0_u8; 256] 
+    FadingBrighten_3_SyncCell(unsafe {  [0_u8; 256]
     })
 }
 
@@ -4902,7 +5107,7 @@ unsafe impl<T> Sync for FadingShade_4_SyncCell<T> {}
 unsafe impl<T> Send for FadingShade_4_SyncCell<T> {}
 
 unsafe fn __static_init_FadingShade_4() -> FadingShade_4_SyncCell<[u8; 256]> {
-    FadingShade_4_SyncCell(unsafe {  [0_u8; 256] 
+    FadingShade_4_SyncCell(unsafe {  [0_u8; 256]
     })
 }
 
@@ -4935,7 +5140,7 @@ unsafe impl<T> Sync for FadingYellow_5_SyncCell<T> {}
 unsafe impl<T> Send for FadingYellow_5_SyncCell<T> {}
 
 unsafe fn __static_init_FadingYellow_5() -> FadingYellow_5_SyncCell<[u8; 256]> {
-    FadingYellow_5_SyncCell(unsafe {  [0_u8; 256] 
+    FadingYellow_5_SyncCell(unsafe {  [0_u8; 256]
     })
 }
 
@@ -4968,7 +5173,7 @@ unsafe impl<T> Sync for Debug_Unshroud_13_SyncCell<T> {}
 unsafe impl<T> Send for Debug_Unshroud_13_SyncCell<T> {}
 
 unsafe fn __static_init_Debug_Unshroud_13() -> Debug_Unshroud_13_SyncCell<bool> {
-    Debug_Unshroud_13_SyncCell(unsafe {  false 
+    Debug_Unshroud_13_SyncCell(unsafe {  false
     })
 }
 
@@ -5001,7 +5206,7 @@ unsafe impl<T> Sync for OverlappedVideoBlits_14_SyncCell<T> {}
 unsafe impl<T> Send for OverlappedVideoBlits_14_SyncCell<T> {}
 
 unsafe fn __static_init_OverlappedVideoBlits_14() -> OverlappedVideoBlits_14_SyncCell<i32> {
-    OverlappedVideoBlits_14_SyncCell(unsafe {  1 
+    OverlappedVideoBlits_14_SyncCell(unsafe {  1
     })
 }
 
@@ -5034,7 +5239,7 @@ unsafe impl<T> Sync for CNC_KeyboardObject_63_SyncCell<T> {}
 unsafe impl<T> Send for CNC_KeyboardObject_63_SyncCell<T> {}
 
 unsafe fn __static_init_CNC_KeyboardObject_63() -> CNC_KeyboardObject_63_SyncCell<KeyboardClass> {
-    CNC_KeyboardObject_63_SyncCell(unsafe {  <KeyboardClass>::default() 
+    CNC_KeyboardObject_63_SyncCell(unsafe {  <KeyboardClass>::default()
     })
 }
 
@@ -5067,10 +5272,10 @@ unsafe impl<T> Sync for Keyboard_6_SyncCell<T> {}
 unsafe impl<T> Send for Keyboard_6_SyncCell<T> {}
 
 unsafe fn __static_init_Keyboard_6() -> Keyboard_6_SyncCell<*mut KeyboardClass> {
-    Keyboard_6_SyncCell(unsafe { 
+    Keyboard_6_SyncCell(unsafe {
         (&raw mut (*CNC_KeyboardObject_63_get_mut())
             as *mut KeyboardClass)
-    
+
     })
 }
 
@@ -5231,7 +5436,7 @@ unsafe impl<T> Sync for CNC_Icons_70_SyncCell<T> {}
 unsafe impl<T> Send for CNC_Icons_70_SyncCell<T> {}
 
 unsafe fn __static_init_CNC_Icons_70() -> CNC_Icons_70_SyncCell<[[u8; 256]; 8]> {
-    CNC_Icons_70_SyncCell(unsafe {  [[0_u8; 256]; 8] 
+    CNC_Icons_70_SyncCell(unsafe {  [[0_u8; 256]; 8]
     })
 }
 
@@ -5347,13 +5552,13 @@ unsafe impl<T> Sync for CNC_Houses_74_SyncCell<T> {}
 unsafe impl<T> Send for CNC_Houses_74_SyncCell<T> {}
 
 unsafe fn __static_init_CNC_Houses_74() -> CNC_Houses_74_SyncCell<[HouseClass; 20]> {
-    CNC_Houses_74_SyncCell(unsafe { 
+    CNC_Houses_74_SyncCell(unsafe {
         std::array::from_fn::<_, 20, _>(|_| {
             let mut __v: HouseClass = std::mem::zeroed();
-            
+
             __v
         })
-    
+
     })
 }
 
@@ -5386,13 +5591,13 @@ unsafe impl<T> Sync for CNC_HouseTypes_75_SyncCell<T> {}
 unsafe impl<T> Send for CNC_HouseTypes_75_SyncCell<T> {}
 
 unsafe fn __static_init_CNC_HouseTypes_75() -> CNC_HouseTypes_75_SyncCell<[HouseTypeClass; 20]> {
-    CNC_HouseTypes_75_SyncCell(unsafe { 
+    CNC_HouseTypes_75_SyncCell(unsafe {
         std::array::from_fn::<_, 20, _>(|_| {
             let mut __v: HouseTypeClass = std::mem::zeroed();
-            
+
             __v
         })
-    
+
     })
 }
 
@@ -5441,10 +5646,10 @@ unsafe impl<T> Sync for PlayerPtr_7_SyncCell<T> {}
 unsafe impl<T> Send for PlayerPtr_7_SyncCell<T> {}
 
 unsafe fn __static_init_PlayerPtr_7() -> PlayerPtr_7_SyncCell<*mut HouseClass> {
-    PlayerPtr_7_SyncCell(unsafe { 
+    PlayerPtr_7_SyncCell(unsafe {
         (&mut (*CNC_Houses_74_get_mut())[(0) as usize]
             as *mut HouseClass)
-    
+
     })
 }
 
@@ -5489,10 +5694,10 @@ unsafe impl<T> Sync for Session_8_SyncCell<T> {}
 unsafe impl<T> Send for Session_8_SyncCell<T> {}
 
 unsafe fn __static_init_Session_8() -> Session_8_SyncCell<SessionClass> {
-    Session_8_SyncCell(unsafe { 
+    Session_8_SyncCell(unsafe {
     {
         let mut __v: SessionClass = std::mem::zeroed();
-        
+
         __v
     }
 
@@ -5540,13 +5745,13 @@ unsafe impl<T> Sync for Houses_9_SyncCell<T> {}
 unsafe impl<T> Send for Houses_9_SyncCell<T> {}
 
 unsafe fn __static_init_Houses_9() -> Houses_9_SyncCell<HouseListClass> {
-    Houses_9_SyncCell(unsafe { 
+    Houses_9_SyncCell(unsafe {
         {
             let mut __v: HouseListClass = std::mem::zeroed();
-            
+
             __v
         }
-    
+
     })
 }
 
@@ -5591,13 +5796,13 @@ unsafe impl<T> Sync for CurrentObject_10_SyncCell<T> {}
 unsafe impl<T> Send for CurrentObject_10_SyncCell<T> {}
 
 unsafe fn __static_init_CurrentObject_10() -> CurrentObject_10_SyncCell<SelectedListClass> {
-    CurrentObject_10_SyncCell(unsafe { 
+    CurrentObject_10_SyncCell(unsafe {
         {
             let mut __v: SelectedListClass = std::mem::zeroed();
-            
+
             __v
         }
-    
+
     })
 }
 
@@ -5630,10 +5835,10 @@ unsafe impl<T> Sync for Zoom_11_SyncCell<T> {}
 unsafe impl<T> Send for Zoom_11_SyncCell<T> {}
 
 unsafe fn __static_init_Zoom_11() -> Zoom_11_SyncCell<GadgetClass> {
-    Zoom_11_SyncCell(unsafe { 
+    Zoom_11_SyncCell(unsafe {
     {
         let mut __v: GadgetClass = std::mem::zeroed();
-        
+
         __v
     }
 
@@ -5669,7 +5874,7 @@ unsafe impl<T> Sync for ColorRemaps_12_SyncCell<T> {}
 unsafe impl<T> Send for ColorRemaps_12_SyncCell<T> {}
 
 unsafe fn __static_init_ColorRemaps_12() -> ColorRemaps_12_SyncCell<[RemapControlType; 16]> {
-    ColorRemaps_12_SyncCell(unsafe {  [<RemapControlType>::default(); 16] 
+    ColorRemaps_12_SyncCell(unsafe {  [<RemapControlType>::default(); 16]
     })
 }
 
@@ -5702,7 +5907,7 @@ unsafe impl<T> Sync for GreyScheme_15_SyncCell<T> {}
 unsafe impl<T> Send for GreyScheme_15_SyncCell<T> {}
 
 unsafe fn __static_init_GreyScheme_15() -> GreyScheme_15_SyncCell<RemapControlType> {
-    GreyScheme_15_SyncCell(unsafe {  <RemapControlType>::default() 
+    GreyScheme_15_SyncCell(unsafe {  <RemapControlType>::default()
     })
 }
 
@@ -5798,13 +6003,13 @@ unsafe impl<T> Sync for CNC_Overlays_77_SyncCell<T> {}
 unsafe impl<T> Send for CNC_Overlays_77_SyncCell<T> {}
 
 unsafe fn __static_init_CNC_Overlays_77() -> CNC_Overlays_77_SyncCell<[OverlayTypeClass; 32]> {
-    CNC_Overlays_77_SyncCell(unsafe { 
+    CNC_Overlays_77_SyncCell(unsafe {
         std::array::from_fn::<_, 32, _>(|_| {
             let mut __v: OverlayTypeClass = std::mem::zeroed();
-            
+
             __v
         })
-    
+
     })
 }
 
@@ -5852,7 +6057,7 @@ unsafe impl<T> Sync for CNC_Iconsets_78_SyncCell<T> {}
 unsafe impl<T> Send for CNC_Iconsets_78_SyncCell<T> {}
 
 unsafe fn __static_init_CNC_Iconsets_78() -> CNC_Iconsets_78_SyncCell<[IconsetClass; 8]> {
-    CNC_Iconsets_78_SyncCell(unsafe {  [<IconsetClass>::default(); 8] 
+    CNC_Iconsets_78_SyncCell(unsafe {  [<IconsetClass>::default(); 8]
     })
 }
 
@@ -5894,13 +6099,13 @@ unsafe impl<T> Sync for CNC_Templates_79_SyncCell<T> {}
 unsafe impl<T> Send for CNC_Templates_79_SyncCell<T> {}
 
 unsafe fn __static_init_CNC_Templates_79() -> CNC_Templates_79_SyncCell<[TemplateTypeClass; 256]> {
-    CNC_Templates_79_SyncCell(unsafe { 
+    CNC_Templates_79_SyncCell(unsafe {
         std::array::from_fn::<_, 256, _>(|_| {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
-            
+
             __v
         })
-    
+
     })
 }
 
@@ -6051,10 +6256,10 @@ unsafe impl<T> Sync for Map_20_SyncCell<T> {}
 unsafe impl<T> Send for Map_20_SyncCell<T> {}
 
 unsafe fn __static_init_Map_20() -> Map_20_SyncCell<MapClass> {
-    Map_20_SyncCell(unsafe { 
+    Map_20_SyncCell(unsafe {
     {
         let mut __v: MapClass = std::mem::zeroed();
-        
+
         __v
     }
 
@@ -6091,13 +6296,13 @@ unsafe impl<T> Sync for CNC_Terrains_80_SyncCell<T> {}
 unsafe impl<T> Send for CNC_Terrains_80_SyncCell<T> {}
 
 unsafe fn __static_init_CNC_Terrains_80() -> CNC_Terrains_80_SyncCell<[TerrainClass; 16]> {
-    CNC_Terrains_80_SyncCell(unsafe { 
+    CNC_Terrains_80_SyncCell(unsafe {
         std::array::from_fn::<_, 16, _>(|_| {
             let mut __v: TerrainClass = std::mem::zeroed();
-            
+
             __v
         })
-    
+
     })
 }
 
@@ -6130,13 +6335,13 @@ unsafe impl<T> Sync for CNC_InfantryPool_81_SyncCell<T> {}
 unsafe impl<T> Send for CNC_InfantryPool_81_SyncCell<T> {}
 
 unsafe fn __static_init_CNC_InfantryPool_81() -> CNC_InfantryPool_81_SyncCell<[InfantryClass; 16]> {
-    CNC_InfantryPool_81_SyncCell(unsafe { 
+    CNC_InfantryPool_81_SyncCell(unsafe {
         std::array::from_fn::<_, 16, _>(|_| {
             let mut __v: InfantryClass = std::mem::zeroed();
-            
+
             __v
         })
-    
+
     })
 }
 
@@ -6169,13 +6374,13 @@ unsafe impl<T> Sync for CNC_Technos_82_SyncCell<T> {}
 unsafe impl<T> Send for CNC_Technos_82_SyncCell<T> {}
 
 unsafe fn __static_init_CNC_Technos_82() -> CNC_Technos_82_SyncCell<[TechnoClass; 16]> {
-    CNC_Technos_82_SyncCell(unsafe { 
+    CNC_Technos_82_SyncCell(unsafe {
         std::array::from_fn::<_, 16, _>(|_| {
             let mut __v: TechnoClass = std::mem::zeroed();
-            
+
             __v
         })
-    
+
     })
 }
 
@@ -6208,13 +6413,13 @@ unsafe impl<T> Sync for CNC_Objects_83_SyncCell<T> {}
 unsafe impl<T> Send for CNC_Objects_83_SyncCell<T> {}
 
 unsafe fn __static_init_CNC_Objects_83() -> CNC_Objects_83_SyncCell<[ObjectClass; 16]> {
-    CNC_Objects_83_SyncCell(unsafe { 
+    CNC_Objects_83_SyncCell(unsafe {
         std::array::from_fn::<_, 16, _>(|_| {
             let mut __v: ObjectClass = std::mem::zeroed();
-            
+
             __v
         })
-    
+
     })
 }
 
@@ -6247,7 +6452,7 @@ unsafe impl<T> Sync for CNC_TerrainCount_84_SyncCell<T> {}
 unsafe impl<T> Send for CNC_TerrainCount_84_SyncCell<T> {}
 
 unsafe fn __static_init_CNC_TerrainCount_84() -> CNC_TerrainCount_84_SyncCell<i32> {
-    CNC_TerrainCount_84_SyncCell(unsafe {  0 
+    CNC_TerrainCount_84_SyncCell(unsafe {  0
     })
 }
 
@@ -6280,7 +6485,7 @@ unsafe impl<T> Sync for CNC_InfantryCount_85_SyncCell<T> {}
 unsafe impl<T> Send for CNC_InfantryCount_85_SyncCell<T> {}
 
 unsafe fn __static_init_CNC_InfantryCount_85() -> CNC_InfantryCount_85_SyncCell<i32> {
-    CNC_InfantryCount_85_SyncCell(unsafe {  0 
+    CNC_InfantryCount_85_SyncCell(unsafe {  0
     })
 }
 
@@ -6313,7 +6518,7 @@ unsafe impl<T> Sync for CNC_TechnoCount_86_SyncCell<T> {}
 unsafe impl<T> Send for CNC_TechnoCount_86_SyncCell<T> {}
 
 unsafe fn __static_init_CNC_TechnoCount_86() -> CNC_TechnoCount_86_SyncCell<i32> {
-    CNC_TechnoCount_86_SyncCell(unsafe {  0 
+    CNC_TechnoCount_86_SyncCell(unsafe {  0
     })
 }
 
@@ -6346,7 +6551,7 @@ unsafe impl<T> Sync for CNC_ObjectCount_87_SyncCell<T> {}
 unsafe impl<T> Send for CNC_ObjectCount_87_SyncCell<T> {}
 
 unsafe fn __static_init_CNC_ObjectCount_87() -> CNC_ObjectCount_87_SyncCell<i32> {
-    CNC_ObjectCount_87_SyncCell(unsafe {  0 
+    CNC_ObjectCount_87_SyncCell(unsafe {  0
     })
 }
 
@@ -6379,7 +6584,7 @@ unsafe impl<T> Sync for CNC_SessionEntries_88_SyncCell<T> {}
 unsafe impl<T> Send for CNC_SessionEntries_88_SyncCell<T> {}
 
 unsafe fn __static_init_CNC_SessionEntries_88() -> CNC_SessionEntries_88_SyncCell<[SessionPlayerEntry; 16]> {
-    CNC_SessionEntries_88_SyncCell(unsafe {  [<SessionPlayerEntry>::default(); 16] 
+    CNC_SessionEntries_88_SyncCell(unsafe {  [<SessionPlayerEntry>::default(); 16]
     })
 }
 
@@ -7062,15 +7267,15 @@ pub unsafe fn cnc_radar_init_player() {
     *Keyboard_6_get_mut() = &raw mut (*CNC_KeyboardObject_63_get_mut());
     // The shipped constructor state (the crate reset re-establishes
     // it, mirroring the harness's placement-new of the C++ global).
-    (*Map_20_get_mut()).IsZoomed = 1;
-    (*Map_20_get_mut()).IsToRedraw = 0;
-    (*Map_20_get_mut()).RadarCursorRedraw = 0;
-    (*Map_20_get_mut()).DoesRadarExist = 0;
-    (*Map_20_get_mut()).IsRadarActive = 0;
-    (*Map_20_get_mut()).IsRadarActivating = 0;
-    (*Map_20_get_mut()).IsRadarDeactivating = 0;
+    (*Map_20_get_mut()).set_IsZoomed(1);
+    (*Map_20_get_mut()).set_IsToRedraw(0);
+    (*Map_20_get_mut()).set_RadarCursorRedraw(0);
+    (*Map_20_get_mut()).set_DoesRadarExist(0);
+    (*Map_20_get_mut()).set_IsRadarActive(0);
+    (*Map_20_get_mut()).set_IsRadarActivating(0);
+    (*Map_20_get_mut()).set_IsRadarDeactivating(0);
     (*Map_20_get_mut()).IsRadarJammedByPlayerMask = 0;
-    (*Map_20_get_mut()).IsPulseActive = 0;
+    (*Map_20_get_mut()).set_IsPulseActive(0);
     (*Map_20_get_mut()).RadarPulseFrame = 0;
     (*Map_20_get_mut()).SpecialRadarFrame = 0;
     (*Map_20_get_mut()).RadarAnimFrame = 0;
@@ -7083,8 +7288,8 @@ pub unsafe fn cnc_radar_init_player() {
     (*Map_20_get_mut()).BaseY = 0;
     (*Map_20_get_mut()).RadarWidth = 0;
     (*Map_20_get_mut()).RadarHeight = 0;
-    (*Map_20_get_mut()).IsPlayerNames = 0;
-    (*Map_20_get_mut()).IsHouseSpy = 0;
+    (*Map_20_get_mut()).set_IsPlayerNames(0);
+    (*Map_20_get_mut()).set_IsHouseSpy(0);
     (*Map_20_get_mut()).ZoomFactor = 0;
     (*Map_20_get_mut()).SpyingOn = 0;
     (*Map_20_get_mut()).PixelPtr = 0;
@@ -7149,7 +7354,7 @@ pub unsafe fn cnc_radar_set_radar_view(
     (*map).BaseY = base_y;
     (*map).RadarWidth = width;
     (*map).RadarHeight = height;
-    (*map).IsZoomed = if zoomed { 1 } else { 0 };
+    (*map).set_IsZoomed(if zoomed { 1 } else { 0 });
 }
 
 pub unsafe fn cnc_radar_radar_x() -> u32 { (*Map_20_get_mut()).RadarX }
@@ -7158,12 +7363,12 @@ pub unsafe fn cnc_radar_radar_cell() -> u32 { (*Map_20_get_mut()).RadarCell }
 pub unsafe fn cnc_radar_base_x() -> u32 { (*Map_20_get_mut()).BaseX }
 pub unsafe fn cnc_radar_base_y() -> u32 { (*Map_20_get_mut()).BaseY }
 pub unsafe fn cnc_radar_zoom_factor() -> i32 { (*Map_20_get_mut()).ZoomFactor }
-pub unsafe fn cnc_radar_is_zoomed() -> i32 { (*Map_20_get_mut()).IsZoomed as i32 }
+pub unsafe fn cnc_radar_is_zoomed() -> i32 { (*Map_20_get_mut()).get_IsZoomed() as i32 }
 pub unsafe fn cnc_radar_is_player_names() -> i32 {
-    (*Map_20_get_mut()).IsPlayerNames as i32
+    (*Map_20_get_mut()).get_IsPlayerNames() as i32
 }
 pub unsafe fn cnc_radar_is_house_spy() -> i32 {
-    (*Map_20_get_mut()).IsHouseSpy as i32
+    (*Map_20_get_mut()).get_IsHouseSpy() as i32
 }
 pub unsafe fn cnc_radar_spying_on() -> i32 { (*Map_20_get_mut()).SpyingOn }
 pub unsafe fn cnc_radar_pixel_ptr() -> u32 { (*Map_20_get_mut()).PixelPtr }

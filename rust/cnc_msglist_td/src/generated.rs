@@ -22,7 +22,7 @@ impl Default for TimerClass {
         unsafe {
             {
                 let mut __v: TimerClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -144,7 +144,7 @@ impl Default for GadgetClass {
         unsafe {
             {
                 let mut __v: GadgetClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -236,7 +236,7 @@ unsafe impl<T> Sync for MessageBuffers_2_SyncCell<T> {}
 unsafe impl<T> Send for MessageBuffers_2_SyncCell<T> {}
 
 unsafe fn __static_init_MessageBuffers_2() -> MessageBuffers_2_SyncCell<[[c_char; 114]; 10]> {
-    MessageBuffers_2_SyncCell(unsafe {  [[(0 as c_char); 114]; 10] 
+    MessageBuffers_2_SyncCell(unsafe {  [[(0 as c_char); 114]; 10]
     })
 }
 
@@ -269,7 +269,7 @@ unsafe impl<T> Sync for BufferAvail_3_SyncCell<T> {}
 unsafe impl<T> Send for BufferAvail_3_SyncCell<T> {}
 
 unsafe fn __static_init_BufferAvail_3() -> BufferAvail_3_SyncCell<[c_char; 10]> {
-    BufferAvail_3_SyncCell(unsafe {  [(0 as c_char); 10] 
+    BufferAvail_3_SyncCell(unsafe {  [(0 as c_char); 10]
     })
 }
 
@@ -945,7 +945,7 @@ unsafe impl<T> Sync for Record_10_SyncCell<T> {}
 unsafe impl<T> Send for Record_10_SyncCell<T> {}
 
 unsafe fn __static_init_Record_10() -> Record_10_SyncCell<CNC_Msg_Record> {
-    Record_10_SyncCell(unsafe {  <CNC_Msg_Record>::default() 
+    Record_10_SyncCell(unsafe {  <CNC_Msg_Record>::default()
     })
 }
 
@@ -978,10 +978,10 @@ unsafe impl<T> Sync for TickCount_0_SyncCell<T> {}
 unsafe impl<T> Send for TickCount_0_SyncCell<T> {}
 
 unsafe fn __static_init_TickCount_0() -> TickCount_0_SyncCell<TimerClass> {
-    TickCount_0_SyncCell(unsafe { 
+    TickCount_0_SyncCell(unsafe {
     {
         let mut __v: TimerClass = std::mem::zeroed();
-        
+
         __v
     }
 

@@ -6,6 +6,10 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 #[repr(C)]
 #[derive(
     Copy,
@@ -18,13 +22,13 @@ use std::rc::Rc;
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[cpp_into(i64, to_i64)]
+#[cpp_into(i32, to_i32)]
 pub struct FrameTimerClass {}
 impl FrameTimerClass {
-    pub unsafe fn operator_call(this: *const Self) -> i64 {
+    pub unsafe fn operator_call(this: *const Self) -> i32 {
         return (*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_0));
     }
-    pub unsafe fn to_i64(this: *const Self) -> i64 {
+    pub unsafe fn to_i32(this: *const Self) -> i32 {
         return (*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_0));
     }
 }
@@ -43,6 +47,10 @@ pub struct NoInitClass {}
 impl NoInitClass {
     pub unsafe fn operator_call(this: *const Self) {}
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 #[repr(C)]
 #[derive(
     Clone,
@@ -56,15 +64,15 @@ impl NoInitClass {
     MovableUnsafe,
 )]
 #[memberwise(copy_assign)]
-#[cpp_from(u64, construct_1, value)]
+#[cpp_from(u32, construct_1, value)]
 #[cpp_from(NoInitClass, construct_2, ptr)]
 pub struct BasicTimerClass_FrameTimerClass_ {
     Timer: FrameTimerClass,
-    Started: u64,
+    Started: u32,
 }
 impl BasicTimerClass_FrameTimerClass_ {
-    pub unsafe fn Value(this: *const Self) -> u64 {
-        return (((unsafe { FrameTimerClass::operator_call(&raw const (*this).Timer) }) as u64)
+    pub unsafe fn Value(this: *const Self) -> u32 {
+        return (((unsafe { FrameTimerClass::operator_call(&raw const (*this).Timer) }) as u32)
             .wrapping_sub((*this).Started));
     }
 }
@@ -81,23 +89,23 @@ impl DestructibleUnsafe for BasicTimerClass_FrameTimerClass_ {
     DefaultConstructibleUnsafe,
     CopyableUnsafe,
 )]
-#[cpp_from(u64, construct_1, value)]
+#[cpp_from(u32, construct_1, value)]
 #[cpp_from(NoInitClass, construct_2, ptr)]
-#[cpp_into(u64, to_u64)]
+#[cpp_into(u32, to_u32)]
 pub struct CDTimerClass_FrameTimerClass_ {
-    DelayTime: u64,
+    DelayTime: u32,
     WasStarted: bool,
 }
 impl CDTimerClass_FrameTimerClass_ {
-    pub unsafe fn to_u64(this: *const Self) -> u64 {
-        let mut remain: u64 = (*this).DelayTime;
-        if (((*this).Started) != (4294967295_u64)) {
-            let mut value: u64 =
+    pub unsafe fn to_u32(this: *const Self) -> u32 {
+        let mut remain: u32 = (*this).DelayTime;
+        if (((*this).Started) != (4294967295_u32)) {
+            let mut value: u32 =
                 (unsafe { BasicTimerClass_FrameTimerClass_::Value((this).cast_const()) });
             if ((value) < (remain)) {
                 return ((remain).wrapping_sub(value));
             } else {
-                return ((0) as u64);
+                return ((0) as u32);
             }
         }
         return (remain);
@@ -146,15 +154,15 @@ impl StageClass {
         (*this).Timer = {
             let mut __v: CDTimerClass_FrameTimerClass_ =
                 <CDTimerClass_FrameTimerClass_>::zero_init();
-            CDTimerClass_FrameTimerClass_::construct_1(&raw mut __v, (rate as u64));
+            CDTimerClass_FrameTimerClass_::construct_1(&raw mut __v, (rate as u32));
             __v
         };
         (*this).Rate = rate;
     }
     pub unsafe fn AI(this: *mut Self) {}
     pub unsafe fn About_To_Change(this: *const Self) -> bool {
-        return (((unsafe { CDTimerClass_FrameTimerClass_::to_u64(&raw const (*this).Timer) })
-            == (0_u64))
+        return (((unsafe { CDTimerClass_FrameTimerClass_::to_u32(&raw const (*this).Timer) })
+            == (0_u32))
             && (((*this).Rate) != (0)));
     }
     pub unsafe fn Graphic_Logic(this: *mut Self) -> bool {
@@ -163,7 +171,7 @@ impl StageClass {
             (*this).Timer = {
                 let mut __v: CDTimerClass_FrameTimerClass_ =
                     <CDTimerClass_FrameTimerClass_>::zero_init();
-                CDTimerClass_FrameTimerClass_::construct_1(&raw mut __v, ((*this).Rate as u64));
+                CDTimerClass_FrameTimerClass_::construct_1(&raw mut __v, ((*this).Rate as u32));
                 __v
             };
             return (true);
@@ -174,7 +182,7 @@ impl StageClass {
 impl DefaultConstructibleUnsafe for StageClass {
     unsafe fn default_constructor(this: *mut Self) {
         (&raw mut (*this).Stage).write(0_u32);
-        CDTimerClass_FrameTimerClass_::construct_1(&raw mut (*this).Timer, 0_u64);
+        CDTimerClass_FrameTimerClass_::construct_1(&raw mut (*this).Timer, 0_u32);
         (&raw mut (*this).Rate).write(0);
     }
 }
@@ -242,6 +250,10 @@ impl DefaultConstructibleUnsafe for DoorClass {
         (*this).Stages = 0_u8;
     }
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 impl DoorClass {
     pub unsafe fn AI(this: *mut Self) {
         if (unsafe { StageClass::Graphic_Logic(&raw mut (*this).Control) }) {
@@ -324,7 +336,19 @@ impl DoorClass {
         return (0);
     }
 }
-pub static mut Frame_0: std::cell::LazyCell<i64> = std::cell::LazyCell::new(|| unsafe { 0_i64 });
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+pub static mut Frame_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const Frame_0);
 }

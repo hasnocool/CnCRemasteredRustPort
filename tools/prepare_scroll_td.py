@@ -51,7 +51,7 @@ STUB_NAMES = (
     "typedef enum BaseTimerEnum",
     "class TimerClass",
     "class CountDownTimerClass",
-    "long DelayTime;",
+    "cnc_long DelayTime;",  # cnc_long pin: long -> cnc_long (i32)
     "class HelpClass",
     "virtual void AI(KeyNumType &input, int x, int y);",
     "virtual void Init_IO(void);",
@@ -216,6 +216,12 @@ def main() -> int:
     if not root.is_dir():
         print("prepare_scroll_td: %s is not a directory" % root, file=sys.stderr)
         return 1
+    # cnc_long pin: rewrite bare long to 32-bit typedefs before asserts
+    # (regen re-pins idempotently after prepare).
+    from cnc_long import pin_long_file
+    for f in sorted(root.rglob("*")):
+        if f.suffix in (".cpp", ".h", ".hpp") and f.is_file():
+            pin_long_file(f)
 
     changed = route(root)
     compile_one(root, "scroll.cpp")

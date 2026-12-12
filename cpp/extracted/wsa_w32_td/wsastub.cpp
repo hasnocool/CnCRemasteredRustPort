@@ -1,3 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 #include "wsa_w32_td.h"
 #include <cstdlib>
 #include <cstring>
@@ -28,7 +33,7 @@ BOOL GraphicViewPortClass::Unlock(void)
 
 static int BufferToPageCalls = 0;
 
-long Buffer_To_Page(int x, int y, int w, int h, void *Buffer, void *view)
+cnc_long Buffer_To_Page(int x, int y, int w, int h, void *Buffer, void *view)
 {
 	BufferToPageCalls++;
 	GraphicViewPortClass *v = (GraphicViewPortClass *)view;
@@ -44,17 +49,17 @@ long Buffer_To_Page(int x, int y, int w, int h, void *Buffer, void *view)
 struct VFile {
 	char name[64];
 	unsigned char *data;
-	long length;
-	long pos;
+	cnc_long length;
+	cnc_long pos;
 	int is_open;
 };
 
 static VFile Files[8];
-static long RamFreeValue = 1 << 28;
-static long FramePixels = 0;
+static cnc_long RamFreeValue = 1 << 28;
+static cnc_long FramePixels = 0;
 static int AllocCalls = 0;
 static int FreeCalls = 0;
-static unsigned long LastAllocSizeValue = 0;
+static cnc_ulong LastAllocSizeValue = 0;
 static int OpenCalls = 0;
 static int CloseCalls = 0;
 static int LCWCalls = 0;
@@ -84,13 +89,13 @@ void __cdecl Close_File(int handle)
 	}
 }
 
-long __cdecl Read_File(int handle, void *buf, unsigned long bytes)
+cnc_long __cdecl Read_File(int handle, void *buf, cnc_ulong bytes)
 {
 	if (handle < 1 || handle > 8 || !Files[handle - 1].data) return(0);
 	VFile *f = &Files[handle - 1];
-	long avail = f->length - f->pos;
+	cnc_long avail = f->length - f->pos;
 	if (avail <= 0) return(0);
-	long n = (long)bytes < avail ? (long)bytes : avail;
+	cnc_long n = (cnc_long)bytes < avail ? (cnc_long)bytes : avail;
 	if (n > 0) {
 		std::memcpy(buf, f->data + f->pos, n);
 		f->pos += n;
@@ -98,7 +103,7 @@ long __cdecl Read_File(int handle, void *buf, unsigned long bytes)
 	return(n);
 }
 
-unsigned long __cdecl Seek_File(int handle, long offset, int starting)
+cnc_ulong __cdecl Seek_File(int handle, cnc_long offset, int starting)
 {
 	if (handle < 1 || handle > 8 || !Files[handle - 1].data) return(0);
 	VFile *f = &Files[handle - 1];
@@ -110,10 +115,10 @@ unsigned long __cdecl Seek_File(int handle, long offset, int starting)
 		f->pos = f->length + offset;
 	}
 	if (f->pos < 0) f->pos = 0;
-	return((unsigned long)f->pos);
+	return((cnc_ulong)f->pos);
 }
 
-void *Alloc(unsigned long bytes_to_alloc, MemoryFlagType flags)
+void *Alloc(cnc_ulong bytes_to_alloc, MemoryFlagType flags)
 {
 	AllocCalls++;
 	LastAllocSizeValue = bytes_to_alloc;
@@ -130,27 +135,27 @@ void Free(void const *pointer)
 	std::free((void *)pointer);
 }
 
-long Ram_Free(MemoryFlagType flag)
+cnc_long Ram_Free(MemoryFlagType flag)
 {
 	(void)flag;
 	return(RamFreeValue);
 }
 
-void Mem_Copy(void const *source, void *dest, unsigned long bytes_to_copy)
+void Mem_Copy(void const *source, void *dest, cnc_ulong bytes_to_copy)
 {
 	unsigned char *d = (unsigned char *)dest;
 	unsigned char const *s = (unsigned char const *)source;
-	for (unsigned long i = 0; i < bytes_to_copy; i++) {
+	for (cnc_ulong i = 0; i < bytes_to_copy; i++) {
 		d[i] = s[i];
 	}
 }
 
-unsigned long __cdecl LCW_Uncompress(void *source, void *dest, unsigned long length)
+cnc_ulong __cdecl LCW_Uncompress(void *source, void *dest, cnc_ulong length)
 {
 	LCWCalls++;
 	unsigned char *d = (unsigned char *)dest;
 	unsigned char const *s = (unsigned char const *)source;
-	for (unsigned long i = 0; i < length; i++) {
+	for (cnc_ulong i = 0; i < length; i++) {
 		d[i] = s[i];
 	}
 	return(length);
@@ -159,7 +164,7 @@ unsigned long __cdecl LCW_Uncompress(void *source, void *dest, unsigned long len
 extern "C" unsigned int __cdecl Apply_XOR_Delta(char *source_ptr, char *delta_ptr)
 {
 	XorCalls++;
-	for (long i = 0; i < FramePixels; i++) {
+	for (cnc_long i = 0; i < FramePixels; i++) {
 		source_ptr[i] ^= delta_ptr[i];
 	}
 	return((unsigned int)FramePixels);
@@ -176,7 +181,7 @@ extern "C" void __cdecl Apply_XOR_Delta_To_Page_Or_Viewport(void *target, void *
 	if (copy) {
 		std::memcpy(t, d, FramePixels);
 	} else {
-		for (long i = 0; i < FramePixels; i++) {
+		for (cnc_long i = 0; i < FramePixels; i++) {
 			t[i] ^= d[i];
 		}
 	}
@@ -204,7 +209,7 @@ void CNC_WSA_W32_TD_Reset(void)
 	UnlockCalls = 0;
 }
 
-void CNC_WSA_W32_TD_SetFile(char const *name, void const *data, long length)
+void CNC_WSA_W32_TD_SetFile(char const *name, void const *data, cnc_long length)
 {
 	for (int i = 0; i < 8; i++) {
 		if (!Files[i].data) {
@@ -219,11 +224,11 @@ void CNC_WSA_W32_TD_SetFile(char const *name, void const *data, long length)
 	}
 }
 
-void CNC_WSA_W32_TD_SetRamFree(long value) { RamFreeValue = value; }
-void CNC_WSA_W32_TD_SetFramePixels(long value) { FramePixels = value; }
+void CNC_WSA_W32_TD_SetRamFree(cnc_long value) { RamFreeValue = value; }
+void CNC_WSA_W32_TD_SetFramePixels(cnc_long value) { FramePixels = value; }
 int CNC_WSA_W32_TD_AllocCount(void) { return(AllocCalls); }
 int CNC_WSA_W32_TD_FreeCount(void) { return(FreeCalls); }
-unsigned long CNC_WSA_W32_TD_LastAllocSize(void) { return(LastAllocSizeValue); }
+cnc_ulong CNC_WSA_W32_TD_LastAllocSize(void) { return(LastAllocSizeValue); }
 int CNC_WSA_W32_TD_OpenCount(void) { return(OpenCalls); }
 int CNC_WSA_W32_TD_CloseCount(void) { return(CloseCalls); }
 int CNC_WSA_W32_TD_LCWCount(void) { return(LCWCalls); }

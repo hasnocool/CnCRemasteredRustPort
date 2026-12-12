@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // Closure REDALERT/WIN32LIB/TIMER.CPP needs, narrowed to the reached slice
 // with shipped spellings (WIN32LIB/TIMER.H TimerClass/WinTimerClass).
 // WinTimerClass tick counters and TimerSystemOn are recorder state in
@@ -43,17 +46,17 @@ class TimerClass {
 	public:
 		TimerClass(BaseTimerEnum timer = BT_SYSTEM, BOOL start = FALSE);
 		~TimerClass(void) {}
-		long Set(long value, BOOL start = TRUE);
-		long Stop(void);
-		long Start(void);
-		long Reset(BOOL start = TRUE) { return(Set(0, start)); }
-		long Time(void);
+		cnc_long Set(cnc_long value, BOOL start = TRUE);
+		cnc_long Stop(void);
+		cnc_long Start(void);
+		cnc_long Reset(BOOL start = TRUE) { return(Set(0, start)); }
+		cnc_long Time(void);
 	protected:
-		long Started;
-		long Accumulated;
+		cnc_long Started;
+		cnc_long Accumulated;
 	private:
 		BaseTimerEnum TickType;
-		long Get_Ticks(void);
+		cnc_long Get_Ticks(void);
 };
 
 void CNC_TIMER_W32_Reset(void);

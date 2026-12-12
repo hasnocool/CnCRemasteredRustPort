@@ -229,12 +229,12 @@ impl MapEditTd {
                 8 => this.TacPixelY = value as i32,
                 9 => this.TacLeptonWidth = value as i16,
                 10 => this.TacLeptonHeight = value as i16,
-                11 => this.TacticalCoord = value,
+                11 => this.TacticalCoord = value as i32,
                 12 => this.ZoneCell = value as i32,
-                13 => this.TotalValue = value,
+                13 => this.TotalValue = value as i32,
                 14 => this.CarryOverMoney = value as i32,
                 15 => this.PendingHouse = value as HousesType,
-                16 => this.LastClickTime = value as u64,
+                16 => this.LastClickTime = value as u32,
                 17 => this.GrabOffset = value as i32,
                 _ => {}
             }
@@ -571,7 +571,7 @@ pub fn snapshot_values(m: *const MapEditClass) -> [i64; SNAPSHOT_LEN] {
             out[40] = this.BaseGauge.is_null() as i64;
             out[41] = this.BaseLabel.is_null() as i64;
             out[42] = this.CurrentCell as i64;
-            out[43] = this.TacticalCoord;
+            out[43] = this.TacticalCoord as i64;
             out[44] = this.ZoneCell as i64;
             out[45] = this.TacPixelX as i64;
             out[46] = this.TacPixelY as i64;
@@ -580,7 +580,7 @@ pub fn snapshot_values(m: *const MapEditClass) -> [i64; SNAPSHOT_LEN] {
             out[49] = this.PendingObject.is_null() as i64;
             out[50] = type_index(this.PendingObject);
             out[51] = this.PendingHouse as i64;
-            out[52] = this.TotalValue;
+            out[52] = this.TotalValue as i64;
             out[53] = this.CarryOverMoney as i64;
             out[54] = this.Waypoint[0] as i64;
             out[55] = this.Waypoint[26] as i64;
@@ -605,7 +605,7 @@ pub fn snapshot_values(m: *const MapEditClass) -> [i64; SNAPSHOT_LEN] {
             if cur.Count_ > 0 && !cur.Items[0].is_null() {
                 let o = &*cur.Items[0];
                 out[64] = o.RTTI as i64;
-                out[65] = o.Coord;
+                out[65] = o.Coord as i64;
                 out[66] = o.Strength as i64;
                 out[67] = o.Mission as i64;
                 out[68] = o.OwnerHouse as i64;
@@ -623,7 +623,7 @@ pub fn snapshot_values(m: *const MapEditClass) -> [i64; SNAPSHOT_LEN] {
             out[74] = base.Nodes.Count_ as i64;
             if base.Nodes.Count_ > 0 {
                 out[75] = pooled_index(base.Nodes.Items[0].Building as *const ObjectClass);
-                out[76] = base.Nodes.Items[0].Coord;
+                out[76] = base.Nodes.Items[0].Coord as i64;
             }
         }
         out[77] = *generated::Debug_Map_40_get() as i64;

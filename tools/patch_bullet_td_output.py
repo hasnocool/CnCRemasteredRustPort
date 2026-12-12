@@ -378,12 +378,12 @@ unsafe fn Occupy_List(&self) -> *const i16 {"""
 
     # 3b. Delete_This restored to destroy + operator_delete.
     delete_this_old = """pub unsafe fn Delete_This(this: *mut Self) {
-        let mut this_ptr: *mut u64 = (this as *mut u64);
-        let mut vtable_ptr: u64 = (*this_ptr);
+        let mut this_ptr: *mut u32 = (this as *mut u32);
+        let mut vtable_ptr: u32 = (*this_ptr);
         {
             let mut __p = this;
             if !__p.is_null() {
-                
+
                 ::std::mem::drop(Box::from_raw(__p))
             }
         };
@@ -411,7 +411,7 @@ unsafe fn Occupy_List(&self) -> *const i16 {"""
         """        {
             let mut __p = ptr;
             if !__p.is_null() {
-                
+
                 ::std::mem::drop(Box::from_raw(__p))
             }
         };""",

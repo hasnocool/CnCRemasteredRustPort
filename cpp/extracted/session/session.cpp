@@ -1,16 +1,19 @@
+#include <stdint.h>
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 /* $Header: /counterstrike/SESSION.CPP 3     3/10/97 6:23p Steve_tall $ */
@@ -1757,12 +1760,12 @@ void SessionClass::Trap_Object(void)
  * HISTORY:                                                                *
  *   12/07/1995 BRR : Created.                                             *
  *=========================================================================*/
-unsigned long SessionClass::Compute_Unique_ID(void)
+cnc_ulong SessionClass::Compute_Unique_ID(void)
 {
 	return 1;//PG
 #if (0) //PG
 	time_t tm;
-	unsigned long id;
+	cnc_ulong id;
 	struct diskfree_t dtable;
 	char *path;
 	int i;
@@ -1771,16 +1774,16 @@ unsigned long SessionClass::Compute_Unique_ID(void)
 	// Start with the seconds since Jan 1, 1970 (system local time)
 	//------------------------------------------------------------------------
 	time(&tm);
-	id = (unsigned long)tm;
+	id = (cnc_ulong)tm;
 
 	//------------------------------------------------------------------------
 	// Now add in the free space on the hard drive
 	//------------------------------------------------------------------------
 	if (_dos_getdiskfree(3, &dtable) == 0) {
-		Add_CRC(&id, (unsigned long)dtable.avail_clusters);
-		Add_CRC(&id, (unsigned long)dtable.total_clusters);
-		Add_CRC(&id, (unsigned long)dtable.bytes_per_sector);
-		Add_CRC(&id, (unsigned long)dtable.sectors_per_cluster);
+		Add_CRC(&id, (cnc_ulong)dtable.avail_clusters);
+		Add_CRC(&id, (cnc_ulong)dtable.total_clusters);
+		Add_CRC(&id, (cnc_ulong)dtable.bytes_per_sector);
+		Add_CRC(&id, (cnc_ulong)dtable.sectors_per_cluster);
 	}
 
 	//------------------------------------------------------------------------
@@ -1789,7 +1792,7 @@ unsigned long SessionClass::Compute_Unique_ID(void)
 	path = getenv("PATH");
 	if (path) {
 		for (i = 0; i < strlen(path); i++) {
-			Add_CRC(&id, (unsigned long)path[i]);
+			Add_CRC(&id, (cnc_ulong)path[i]);
 		}
 	}
 

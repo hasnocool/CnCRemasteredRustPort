@@ -106,7 +106,7 @@ unsafe impl<T> Sync for _new_facing16_6_SyncCell<T> {}
 unsafe impl<T> Send for _new_facing16_6_SyncCell<T> {}
 
 unsafe fn __static_init__new_facing16_6() -> _new_facing16_6_SyncCell<[c_char; 32]> {
-    _new_facing16_6_SyncCell(unsafe { 
+    _new_facing16_6_SyncCell(unsafe {
         [
             (3 as c_char),
             (2 as c_char),
@@ -141,7 +141,7 @@ unsafe fn __static_init__new_facing16_6() -> _new_facing16_6_SyncCell<[c_char; 3
             (8 as c_char),
             (-1_i32 as c_char),
         ]
-    
+
     })
 }
 
@@ -257,7 +257,7 @@ unsafe impl<T> Sync for _new_facing8_9_SyncCell<T> {}
 unsafe impl<T> Send for _new_facing8_9_SyncCell<T> {}
 
 unsafe fn __static_init__new_facing8_9() -> _new_facing8_9_SyncCell<[c_char; 16]> {
-    _new_facing8_9_SyncCell(unsafe { 
+    _new_facing8_9_SyncCell(unsafe {
         [
             (1 as c_char),
             (2 as c_char),
@@ -276,7 +276,7 @@ unsafe fn __static_init__new_facing8_9() -> _new_facing8_9_SyncCell<[c_char; 16]
             (5 as c_char),
             (4 as c_char),
         ]
-    
+
     })
 }
 

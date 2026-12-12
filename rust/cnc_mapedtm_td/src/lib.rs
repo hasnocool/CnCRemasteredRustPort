@@ -218,7 +218,7 @@ pub fn input_clear() {
 }
 
 pub fn tick_set(value: i64) {
-    unsafe { generated::CNC_MAPEDTM_TD_Tick_Set(value) }
+    unsafe { generated::CNC_MAPEDTM_TD_Tick_Set(value as i32) }
 }
 
 pub fn mouse_set(x: i32, y: i32) {

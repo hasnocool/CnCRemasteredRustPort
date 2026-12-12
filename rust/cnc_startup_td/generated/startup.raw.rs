@@ -6,6 +6,14 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub type GBCEnum = u32;
 pub const GBCEnum_GBC_SYSTEMMEMORY: GBCEnum = 0;
 pub const GBCEnum_GBC_VIDEOMEM: GBCEnum = 1;
@@ -571,12 +579,12 @@ impl Default for StartupStubRecord {
 }
 pub static mut StubRecord_2: std::cell::LazyCell<StartupStubRecord> =
     std::cell::LazyCell::new(|| unsafe { <StartupStubRecord>::default() });
-pub static mut StubRamFreeValue_41: std::cell::LazyCell<i64> =
-    std::cell::LazyCell::new(|| unsafe { 0_i64 });
+pub static mut StubRamFreeValue_41: std::cell::LazyCell<i32> =
+    std::cell::LazyCell::new(|| unsafe { 0_i32 });
 pub static mut StubParseResult_42: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { false });
-pub static mut StubDiskFreeValue_43: std::cell::LazyCell<i64> =
-    std::cell::LazyCell::new(|| unsafe { 0_i64 });
+pub static mut StubDiskFreeValue_43: std::cell::LazyCell<i32> =
+    std::cell::LazyCell::new(|| unsafe { 0_i32 });
 pub static mut StubConfigAvailable_1: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { false });
 pub static mut StubAudioResult_44: std::cell::LazyCell<bool> =
@@ -597,8 +605,8 @@ pub static mut StubFindWindowResult_51: std::cell::LazyCell<*mut ::libc::c_void>
     std::cell::LazyCell::new(|| unsafe { std::ptr::null_mut() });
 pub static mut StubRawData_52: std::cell::LazyCell<[libc::c_char; 8192]> =
     std::cell::LazyCell::new(|| unsafe { [(0 as libc::c_char); 8192] });
-pub static mut StubRawLen_53: std::cell::LazyCell<i64> =
-    std::cell::LazyCell::new(|| unsafe { 0_i64 });
+pub static mut StubRawLen_53: std::cell::LazyCell<i32> =
+    std::cell::LazyCell::new(|| unsafe { 0_i32 });
 pub static mut StubMessageBoxResult_54: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 1 });
 pub static mut NewConfig_3: std::cell::LazyCell<NewConfigType> =
@@ -762,9 +770,9 @@ pub unsafe fn Stub_Reset_56() {
         ((&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut StubRecord_2))
             as *mut StartupStubRecord) as *mut ::libc::c_void)
     };
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut StubRamFreeValue_41)) = 20000000_i64;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut StubRamFreeValue_41)) = 20000000;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut StubParseResult_42)) = true;
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut StubDiskFreeValue_43)) = 20000000_i64;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut StubDiskFreeValue_43)) = 20000000;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut StubConfigAvailable_1)) = true;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut StubAudioResult_44)) = true;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut StubDDEGameInfo_45)) = false;
@@ -781,7 +789,7 @@ pub unsafe fn Stub_Reset_56() {
         std::ptr::null_mut();
     (*std::cell::LazyCell::force_mut(&mut *&raw mut StubRawData_52))[(0) as usize] =
         ('\0' as libc::c_char);
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut StubRawLen_53)) = 0_i64;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut StubRawLen_53)) = 0;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut StubMessageBoxResult_54)) = 1;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut MMXAvailable_19)) = false;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut IsV107_20)) = false;
@@ -800,27 +808,27 @@ impl RawFileClass {
     }
 }
 impl RawFileClass {
-    pub unsafe fn Size(this: *mut Self) -> i64 {
+    pub unsafe fn Size(this: *mut Self) -> i32 {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut StubRecord_2))
             .RawSizeCalls
             .postfix_inc();
-        return ((*std::cell::LazyCell::force_mut(&mut *&raw mut StubRawLen_53)) + (1_i64));
+        return ((*std::cell::LazyCell::force_mut(&mut *&raw mut StubRawLen_53)) + (1));
     }
 }
 impl RawFileClass {
-    pub unsafe fn Read(this: *mut Self, mut buffer: *mut ::libc::c_void, mut size: i64) -> i64 {
+    pub unsafe fn Read(this: *mut Self, mut buffer: *mut ::libc::c_void, mut size: i32) -> i32 {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut StubRecord_2))
             .RawReadCalls
             .postfix_inc();
         (*std::cell::LazyCell::force_mut(&mut *&raw mut StubRecord_2)).RawReadLastLen =
             (size as i32);
-        let mut n: i64 =
+        let mut n: i32 =
             if ((size) < (*std::cell::LazyCell::force_mut(&mut *&raw mut StubRawLen_53))) {
                 size
             } else {
                 (*std::cell::LazyCell::force_mut(&mut *&raw mut StubRawLen_53))
             };
-        if (!(buffer).is_null()) && ((size) > (0_i64)) {
+        if (!(buffer).is_null()) && ((size) > (0)) {
             {
                 let byte_0 = buffer as *mut u8;
                 for offset in 0..(size as usize) {
@@ -829,7 +837,7 @@ impl RawFileClass {
                 buffer
             };
         }
-        if (!(buffer).is_null()) && ((n) > (0_i64)) {
+        if (!(buffer).is_null()) && ((n) > (0)) {
             {
                 let mut __tmp_6 = { (n as usize) };
                 if __tmp_6 != 0 {
@@ -847,14 +855,14 @@ impl RawFileClass {
     }
 }
 impl RawFileClass {
-    pub unsafe fn Write(this: *mut Self, mut buffer: *const ::libc::c_void, mut size: i64) -> i64 {
+    pub unsafe fn Write(this: *mut Self, mut buffer: *const ::libc::c_void, mut size: i32) -> i32 {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut StubRecord_2))
             .RawWriteCalls
             .postfix_inc();
         (*std::cell::LazyCell::force_mut(&mut *&raw mut StubRecord_2)).RawWriteLastLen =
             (size as i32);
-        let mut n: i64 = if ((size) < (511_i64)) { size } else { 511_i64 };
-        if (!(buffer).is_null()) && ((n) > (0_i64)) {
+        let mut n: i32 = if ((size) < (511)) { size } else { 511 };
+        if (!(buffer).is_null()) && ((n) > (0)) {
             {
                 let mut __tmp_7 = { (n as usize) };
                 if __tmp_7 != 0 {
@@ -1006,7 +1014,7 @@ impl OptionsClass {
             .postfix_inc();
     }
 }
-pub unsafe fn Ram_Free_59(mut type_: i32) -> i64 {
+pub unsafe fn Ram_Free_59(mut type_: i32) -> i32 {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut StubRecord_2))
         .RamFreeCalls
         .postfix_inc();
@@ -1018,7 +1026,7 @@ pub unsafe fn Parse_Command_Line_60(mut argc: i32, mut argv: *mut *mut libc::c_c
         .postfix_inc();
     return (*std::cell::LazyCell::force_mut(&mut *&raw mut StubParseResult_42));
 }
-pub unsafe fn Disk_Space_Available_61() -> i64 {
+pub unsafe fn Disk_Space_Available_61() -> i32 {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut StubRecord_2))
         .DiskCalls
         .postfix_inc();
@@ -1347,14 +1355,13 @@ pub unsafe fn Load_Alloc_Data_93(_a0: *mut RawFileClass) -> *mut ::libc::c_void 
         .LoadAllocCalls
         .postfix_inc();
     let mut ptr: *mut ::libc::c_void = libcc2rs::malloc_unsafe(
-        ((if ((*std::cell::LazyCell::force_mut(&mut *&raw mut StubRawLen_53)) > (0_i64)) {
+        ((if ((*std::cell::LazyCell::force_mut(&mut *&raw mut StubRawLen_53)) > (0)) {
             (*std::cell::LazyCell::force_mut(&mut *&raw mut StubRawLen_53))
         } else {
-            1_i64
+            1
         }) as usize),
     );
-    if (!(ptr).is_null())
-        && ((*std::cell::LazyCell::force_mut(&mut *&raw mut StubRawLen_53)) > (0_i64))
+    if (!(ptr).is_null()) && ((*std::cell::LazyCell::force_mut(&mut *&raw mut StubRawLen_53)) > (0))
     {
         {
             let mut __tmp_8 =
@@ -1382,7 +1389,7 @@ pub unsafe fn Stub_SetRawContent_94(mut text: *const libc::c_char) {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut StubRawLen_53)) = ((libc::strlen(
         ((*std::cell::LazyCell::force_mut(&mut *&raw mut StubRawData_52)).as_mut_ptr())
             .cast_const(),
-    )) as i64);
+    )) as i32);
 }
 pub unsafe fn Profile_FindSection_95(
     mut profile: *const libc::c_char,
@@ -1906,6 +1913,14 @@ pub unsafe fn WWWritePrivateProfileString_101(
     }
     return true;
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub static mut WinTimer_102: std::cell::LazyCell<*mut WinTimerClass> =
     std::cell::LazyCell::new(|| unsafe { std::ptr::null_mut() });
 pub static mut VideoBackBufferAllowed_103: std::cell::LazyCell<bool> =
@@ -1972,7 +1987,7 @@ pub unsafe fn DLL_Startup_107(mut command_line_in: *const libc::c_char) -> i32 {
         }
         return (0);
     }
-    if ((unsafe { Ram_Free_59((MemType_MEM_NORMAL as i32)) }) < (5000000_i64)) {
+    if ((unsafe { Ram_Free_59((MemType_MEM_NORMAL as i32)) }) < (5000000)) {
         (unsafe { libc::printf(c"Insufficient RAM available.\n".as_ptr() as *const libc::c_char) });
         return (1);
     }
@@ -2041,7 +2056,7 @@ pub unsafe fn DLL_Startup_107(mut command_line_in: *const libc::c_char) -> i32 {
             (*std::cell::LazyCell::force_mut(&mut *&raw mut MMXAvailable_19)) = true;
         }
         (unsafe { Check_Use_Compressed_Shapes_65() });
-        if ((unsafe { Disk_Space_Available_61() }) < (4194304_i64)) {
+        if ((unsafe { Disk_Space_Available_61() }) < (4194304)) {
             let mut reply: i32 = (unsafe {
                 MessageBox_75 ( std::ptr::null_mut() , c"Warning - you are critically low on free disk space for virtual memory and save games. Do you want to play C&C anyway?" .as_ptr() , c"Command & Conquer" .as_ptr() , ( ( ( ( 32 ) | ( 4 ) ) ) as u32 ) , )
             });
@@ -2309,7 +2324,7 @@ pub unsafe fn DLL_Startup_107(mut command_line_in: *const libc::c_char) -> i32 {
             let mut buffer: *mut libc::c_char =
                 ((unsafe { Alloc_79(64000_u32, MemType_MEM_NORMAL) }) as *mut libc::c_char);
             (unsafe {
-                let _size: i64 = (unsafe { RawFileClass::Size(&raw mut cfile) });
+                let _size: i32 = (unsafe { RawFileClass::Size(&raw mut cfile) });
                 RawFileClass::Read(&raw mut cfile, (buffer as *mut ::libc::c_void), _size)
             });
             (*buffer.offset((unsafe { RawFileClass::Size(&raw mut cfile) }) as isize)) =
@@ -2348,7 +2363,7 @@ pub unsafe fn DLL_Startup_107(mut command_line_in: *const libc::c_char) -> i32 {
             });
             (unsafe {
                 let _buffer: *const ::libc::c_void = (buffer as *const ::libc::c_void);
-                let _size: i64 = ((libc::strlen((buffer).cast_const())) as i64);
+                let _size: i32 = ((libc::strlen((buffer).cast_const())) as i32);
                 RawFileClass::Write(&raw mut cfile, _buffer, _size)
             });
             (unsafe { Free_74((buffer as *mut ::libc::c_void)) });
@@ -2521,7 +2536,7 @@ pub unsafe fn Read_Setup_Options_108(mut config_file: *mut RawFileClass) {
     .as_mut_ptr();
     if (unsafe { RawFileClass::Is_Available(&raw mut (*config_file)) }) {
         (unsafe {
-            let _size: i64 = (unsafe { RawFileClass::Size(&raw mut (*config_file)) });
+            let _size: i32 = (unsafe { RawFileClass::Size(&raw mut (*config_file)) });
             RawFileClass::Read(
                 &raw mut (*config_file),
                 (buffer as *mut ::libc::c_void),

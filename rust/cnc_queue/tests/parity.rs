@@ -21,7 +21,8 @@ fn add_crc_sequence() {
     let _g = lock();
     reset_all();
     // QUEUE.CPP Add_CRC: hibit = crc>>31; crc = (crc<<1) + val + hibit.
-    // unsigned long is 64-bit in this build on both sides.
+    // Win32 unsigned long is 32-bit (pinned): the shift wraps at 32 bits
+    // on both sides; the u64 storage here only carries the u32 result.
     let mut crc: u64 = 0;
     add_crc(&mut crc, 0);
     assert_eq!(crc, 0);
@@ -29,9 +30,9 @@ fn add_crc_sequence() {
     assert_eq!(crc, 5);
     let mut crc2: u64 = 0x8000_0000;
     add_crc(&mut crc2, 0);
-    assert_eq!(crc2, 0x1_0000_0001);
+    assert_eq!(crc2, 1); // (0x8000_0000 << 1) wraps to 0, plus hibit 1
     add_crc(&mut crc2, 0xFFFF_FFFF);
-    assert_eq!(crc2, (0x1_0000_0001u64 << 1) + 0xFFFF_FFFF); // bit31 of 0x100000001 is 0
+    assert_eq!(crc2, 1); // (1 << 1) + 0xFFFF_FFFF wraps to 1 in u32; bit31 of 1 is 0
 }
 
 #[test]
@@ -44,8 +45,8 @@ fn event_length_table() {
     assert_eq!(event_length_of(16), 0); // EXIT
     assert_eq!(event_length_of(22), 0); // FRAMESYNC
     assert_eq!(event_length_of(24), 1); // RESPONSE_TIME = FrameInfo.Delay (u8)
-    assert_eq!(event_length_of(25), 16); // FRAMEINFO = u64+u16+u8+pad
-    assert_eq!(event_length_of(28), 8); // ADDPLAYER = Variable.Size (u64)
+    assert_eq!(event_length_of(25), 8); // FRAMEINFO = u32+u16+u8+pad (pinned)
+    assert_eq!(event_length_of(28), 4); // ADDPLAYER = Variable.Size (cnc_ulong, pinned)
     assert_eq!(event_length_of(30), 2); // PROCESS_TIME = u16
     assert_eq!(event_length_of(1), 4); // ALLY = General (int)
 }

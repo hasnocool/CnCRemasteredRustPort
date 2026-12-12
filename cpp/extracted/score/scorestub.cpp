@@ -1,3 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // The behaviour the score unit's closure carries -- recorders and scripted
 // fixtures, not the object model.
 //
@@ -57,7 +62,7 @@ struct CNC_Score_Record {
 	int HallScore[7];
 	int HallLevel[7];
 	unsigned int HallNameHash[7];
-	long Ticks;
+	cnc_long Ticks;
 	CNC_Score_Event Events[512];
 };
 
@@ -114,7 +119,7 @@ enum CNC_Score_Op {
 namespace {
 
 CNC_Score_Record Record;
-long TickValue;
+cnc_long TickValue;
 uint32_t RandomState;
 int NextPageId;
 int ShapeCountResult;
@@ -262,10 +267,10 @@ void InitInfantry(InfantryTypeClass & obj)
 
 unsigned char FileData[4096];
 int FileAvailableFlag;
-long FileSizeValue;
+cnc_long FileSizeValue;
 
 struct KeyEntry {
-	long tick;
+	cnc_long tick;
 	int key;
 };
 KeyEntry KeyQueue[64];
@@ -278,7 +283,7 @@ MouseClass MouseObject;
 
 } // namespace
 
-long CNC_Tick;
+cnc_long CNC_Tick;
 
 GraphicBufferClass SeenBuff;
 GraphicBufferClass SeenPage;
@@ -287,7 +292,7 @@ GraphicBufferClass VisiblePage;
 GraphicBufferClass HiddenPage;
 GraphicBufferClass SysMemPage;
 GraphicBufferClass * LogicPage;
-long CNC_Tick_Value(void) { return TickValue; }
+cnc_long CNC_Tick_Value(void) { return TickValue; }
 void const * MFCD::Retrieve(char const *name) { return (void const *)name; }
 HouseClass * PlayerPtr;
 LogicClass Logic;
@@ -297,9 +302,9 @@ SpecialClass Special;
 MouseClass * WWMouse;
 static KeyboardClass KeyboardObj;
 NonCriticalRandomClass NonCriticalRandomNumber;
-static unsigned long CNC_RandomValue = 0;
-NonCriticalRandomClass::operator unsigned long(void) const { return CNC_RandomValue; }
-extern "C" void CNC_Score_Random_Set(unsigned long v) { CNC_RandomValue = v; }
+static cnc_ulong CNC_RandomValue = 0;
+NonCriticalRandomClass::operator cnc_ulong(void) const { return CNC_RandomValue; }
+extern "C" void CNC_Score_Random_Set(cnc_ulong v) { CNC_RandomValue = v; }
 KeyboardClass * Keyboard = &KeyboardObj;
 PaletteClass ScorePalette;
 OptionsClass Options;
@@ -320,7 +325,7 @@ TimerClass TickCount;
 
 // --- timers ----------------------------------------------------------------
 
-long TimerClass::Set(long value, BOOL start)
+cnc_long TimerClass::Set(cnc_long value, BOOL start)
 {
 	Accumulated = value;
 	StartedTick = TickValue;
@@ -328,15 +333,15 @@ long TimerClass::Set(long value, BOOL start)
 	return (Time());
 }
 
-long TimerClass::Stop(void)
+cnc_long TimerClass::Stop(void)
 {
-	long t = Time();
+	cnc_long t = Time();
 	Accumulated = t;
 	StartedFlag = 0;
 	return (t);
 }
 
-long TimerClass::Start(void)
+cnc_long TimerClass::Start(void)
 {
 	if (!StartedFlag) {
 		StartedFlag = 1;
@@ -345,7 +350,7 @@ long TimerClass::Start(void)
 	return (Time());
 }
 
-long TimerClass::Time(void)
+cnc_long TimerClass::Time(void)
 {
 	if (StartedFlag) {
 		return (Accumulated + (TickValue - StartedTick));
@@ -353,7 +358,7 @@ long TimerClass::Time(void)
 	return (Accumulated);
 }
 
-long CountDownTimerClass::Set(long value, BOOL start)
+cnc_long CountDownTimerClass::Set(cnc_long value, BOOL start)
 {
 	DelayTime = value;
 	Accumulated = 0;
@@ -362,13 +367,13 @@ long CountDownTimerClass::Set(long value, BOOL start)
 	return (Time());
 }
 
-long CountDownTimerClass::Stop(void)
+cnc_long CountDownTimerClass::Stop(void)
 {
 	StartedFlag = 0;
 	return (Time());
 }
 
-long CountDownTimerClass::Start(void)
+cnc_long CountDownTimerClass::Start(void)
 {
 	if (!StartedFlag) {
 		StartedFlag = 1;
@@ -377,10 +382,10 @@ long CountDownTimerClass::Start(void)
 	return (Time());
 }
 
-long CountDownTimerClass::Time(void)
+cnc_long CountDownTimerClass::Time(void)
 {
-	long elapsed = StartedFlag ? (TickValue - StartedTick) : 0;
-	long ticks = DelayTime - elapsed;
+	cnc_long elapsed = StartedFlag ? (TickValue - StartedTick) : 0;
+	cnc_long ticks = DelayTime - elapsed;
 	return (ticks < 0 ? 0 : ticks);
 }
 
@@ -411,13 +416,13 @@ void GraphicViewPortClass::Clear(unsigned char color)
 	Rec(CNC_OP_ClearPage, CNC_PageId, (int)color, 0, 0, 0, 0);
 }
 
-unsigned long GraphicViewPortClass::Print(char const * string, int x, int y, int fcolor, int bcolor)
+cnc_ulong GraphicViewPortClass::Print(char const * string, int x, int y, int fcolor, int bcolor)
 {
 	Rec(CNC_OP_PrintText, CNC_PageId, (int)HashText(string), x, y, fcolor, bcolor);
 	return (0);
 }
 
-unsigned long GraphicViewPortClass::Print(int num, int x, int y, int fcolor, int bcolor)
+cnc_ulong GraphicViewPortClass::Print(int num, int x, int y, int fcolor, int bcolor)
 {
 	Rec(CNC_OP_PrintInt, CNC_PageId, num, x, y, fcolor, bcolor);
 	return (0);
@@ -511,7 +516,7 @@ int FileClass::Is_Available(int forced)
 	return (result);
 }
 
-long FileClass::Read(void * buffer, long size)
+cnc_long FileClass::Read(void * buffer, cnc_long size)
 {
 	Rec(CNC_OP_FileRead, (int)size, (int)CNC_Pos, 0, 0, 0, 0);
 	if (buffer) {
@@ -525,7 +530,7 @@ long FileClass::Read(void * buffer, long size)
 	return (size);
 }
 
-long FileClass::Seek(long pos, int dir)
+cnc_long FileClass::Seek(cnc_long pos, int dir)
 {
 	if (dir == SEEK_SET) CNC_Pos = pos;
 	else if (dir == SEEK_END) CNC_Pos = FileSizeValue;
@@ -533,10 +538,10 @@ long FileClass::Seek(long pos, int dir)
 	return (CNC_Pos);
 }
 
-long FileClass::Write(void const * buffer, long size)
+cnc_long FileClass::Write(void const * buffer, cnc_long size)
 {
 	Rec(CNC_OP_FileWrite, (int)size, (int)CNC_Pos, 0, 0, 0, 0);
-	if (buffer && CNC_Pos + size <= (long)sizeof(FileData)) {
+	if (buffer && CNC_Pos + size <= (cnc_long)sizeof(FileData)) {
 		memcpy(FileData + CNC_Pos, buffer, (size_t)size);
 	}
 	CNC_Pos += size;
@@ -567,7 +572,7 @@ CCFileClass::CCFileClass(void)
 
 // --- houses / logic / infantry ---------------------------------------------
 
-long HouseClass::Available_Money(void) const
+cnc_long HouseClass::Available_Money(void) const
 {
 	return (CNC_AvailableMoney);
 }
@@ -737,7 +742,7 @@ int Extract_Shape_Count(void const * shapefile)
 	return (ShapeCountResult);
 }
 
-void * Open_Animation(char const * file_name, char * user_buffer, long user_buffer_size, int user_flags, unsigned char * palette)
+void * Open_Animation(char const * file_name, char * user_buffer, cnc_long user_buffer_size, int user_flags, unsigned char * palette)
 {
 	(void)user_buffer;
 	(void)user_buffer_size;
@@ -1007,7 +1012,7 @@ extern "C" void CNC_Score_Set_Logic(int count, int const * owners)
 	}
 }
 
-extern "C" void CNC_Score_Push_Key_At(long tick, int key)
+extern "C" void CNC_Score_Push_Key_At(cnc_long tick, int key)
 {
 	if (KeyTail >= 64) return;
 	KeyQueue[KeyTail].tick = tick;

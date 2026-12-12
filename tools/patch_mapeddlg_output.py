@@ -87,7 +87,7 @@ def main():
         """                (*this).CurTrigger = {
                     let mut __p: *mut TriggerTypeClass =
                         Box::leak(Box::new(std::mem::zeroed()));
-                    
+
                     __p
                 };""",
         """                (*this).CurTrigger = {

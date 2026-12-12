@@ -177,7 +177,7 @@ unsafe impl<T> Sync for AdjacentCell_7_SyncCell<T> {}
 unsafe impl<T> Send for AdjacentCell_7_SyncCell<T> {}
 
 unsafe fn __static_init_AdjacentCell_7() -> AdjacentCell_7_SyncCell<[i16; 8]> {
-    AdjacentCell_7_SyncCell(unsafe { 
+    AdjacentCell_7_SyncCell(unsafe {
         [
             (-((1) << (6)) as i16),
             (-(((1) << (6)) - (1)) as i16),
@@ -188,7 +188,7 @@ unsafe fn __static_init_AdjacentCell_7() -> AdjacentCell_7_SyncCell<[i16; 8]> {
             (-1_i32 as i16),
             (-(((1) << (6)) + (1)) as i16),
         ]
-    
+
     })
 }
 

@@ -11,7 +11,7 @@ unsafe impl<T> Sync for FontPtr_0_SyncCell<T> {}
 unsafe impl<T> Send for FontPtr_0_SyncCell<T> {}
 
 unsafe fn __static_init_FontPtr_0() -> FontPtr_0_SyncCell<*const c_void> {
-    FontPtr_0_SyncCell(unsafe {  std::ptr::null() 
+    FontPtr_0_SyncCell(unsafe {  std::ptr::null()
     })
 }
 
@@ -44,7 +44,7 @@ unsafe impl<T> Sync for FontWidthBlockPtr_1_SyncCell<T> {}
 unsafe impl<T> Send for FontWidthBlockPtr_1_SyncCell<T> {}
 
 unsafe fn __static_init_FontWidthBlockPtr_1() -> FontWidthBlockPtr_1_SyncCell<*mut c_char> {
-    FontWidthBlockPtr_1_SyncCell(unsafe {  std::ptr::null_mut() 
+    FontWidthBlockPtr_1_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -77,7 +77,7 @@ unsafe impl<T> Sync for FontWidth_2_SyncCell<T> {}
 unsafe impl<T> Send for FontWidth_2_SyncCell<T> {}
 
 unsafe fn __static_init_FontWidth_2() -> FontWidth_2_SyncCell<c_char> {
-    FontWidth_2_SyncCell(unsafe {  (8 as c_char) 
+    FontWidth_2_SyncCell(unsafe {  (8 as c_char)
     })
 }
 
@@ -110,7 +110,7 @@ unsafe impl<T> Sync for FontHeight_3_SyncCell<T> {}
 unsafe impl<T> Send for FontHeight_3_SyncCell<T> {}
 
 unsafe fn __static_init_FontHeight_3() -> FontHeight_3_SyncCell<c_char> {
-    FontHeight_3_SyncCell(unsafe {  (8 as c_char) 
+    FontHeight_3_SyncCell(unsafe {  (8 as c_char)
     })
 }
 

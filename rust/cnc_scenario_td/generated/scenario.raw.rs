@@ -6,6 +6,14 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub type HousesType = libc::c_char;
 pub const HousesType_HOUSE_NONE: HousesType = -1;
 pub const HousesType_HOUSE_GOOD: HousesType = 0;
@@ -307,7 +315,7 @@ pub struct BuildingListClass {}
     Default,
 )]
 pub struct UnitTypeClass {
-    pub Pre: u64,
+    pub Pre: u32,
 }
 #[repr(C)]
 #[derive(
@@ -742,8 +750,8 @@ pub unsafe fn Read_Scenario_52(mut root: *mut libc::c_char) -> bool {
             )
         });
         if ((*std::cell::LazyCell::force_mut(&mut *&raw mut Scenario_16)) < (5_u32)) {
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut TutorFlags_37))[(0) as usize] = 0_i64;
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut TutorFlags_37))[(1) as usize] = 0_i64;
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut TutorFlags_37))[(0) as usize] = 0_i32;
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut TutorFlags_37))[(1) as usize] = 0_i32;
         }
     } else {
         let mut message: [libc::c_char; 200] = [(0 as libc::c_char); 200];
@@ -812,9 +820,9 @@ pub unsafe fn Fill_In_Data_61() {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut ScenarioInit_15)).postfix_dec();
 }
 pub unsafe fn Clear_Scenario_59() {
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut EndCountDown_33)) = (((15) * (30)) as i64);
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut EndCountDown_33)) = ((15) * (30));
     (*std::cell::LazyCell::force_mut(&mut *&raw mut CrateCount_34)) = 0;
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut CrateTimer_35)) = 0_i64;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut CrateTimer_35)) = 0;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut CrateMaker_36)) = false;
     (unsafe {
         MapClass::Init_Clear(&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Map_5)))
@@ -1401,12 +1409,24 @@ pub unsafe fn Fixup_Scenario_86() {
     }
     if ((*std::cell::LazyCell::force_mut(&mut *&raw mut Special_14)).ModernBalance != 0) {
         (*(unsafe { BuildingTypeClass::As_Reference(StructType_STRUCT_WEAP) })).MaxStrength = 520;
-        (*(unsafe { UnitTypeClass::As_Reference(UnitType_UNIT_APC) })).Pre |=
-            (((1_i64) << (12)) as u64);
+        match (
+            { ((1_i64) << (12)) },
+            &mut ((*(unsafe { UnitTypeClass::As_Reference(UnitType_UNIT_APC) })).Pre),
+        ) {
+            (__tmp_3, __tmp_4) => {
+                (*__tmp_4) = (((*__tmp_4) as i64) | __tmp_3) as u32;
+            }
+        };
     } else {
         (*(unsafe { BuildingTypeClass::As_Reference(StructType_STRUCT_WEAP) })).MaxStrength = 400;
-        (*(unsafe { UnitTypeClass::As_Reference(UnitType_UNIT_APC) })).Pre &=
-            (!((1_i64) << (12)) as u64);
+        match (
+            { !((1_i64) << (12)) },
+            &mut ((*(unsafe { UnitTypeClass::As_Reference(UnitType_UNIT_APC) })).Pre),
+        ) {
+            (__tmp_5, __tmp_6) => {
+                (*__tmp_6) = (((*__tmp_6) as i64) & __tmp_5) as u32;
+            }
+        };
     }
 }
 impl DefaultConstructibleUnsafe for CCMessageBox {

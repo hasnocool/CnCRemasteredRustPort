@@ -6,6 +6,10 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub type RTTIType = u8;
 pub const RTTIType_RTTI_NONE: RTTIType = 0;
 pub const RTTIType_RTTI_OVERLAY: RTTIType = 15;
@@ -760,7 +764,7 @@ impl CellClass {
     }
 }
 impl CellClass {
-    pub unsafe fn Tiberium_Adjust(this: *mut Self, mut pregame: bool) -> i64 {
+    pub unsafe fn Tiberium_Adjust(this: *mut Self, mut pregame: bool) -> i32 {
         (*this).TiberiumAdjustCount.postfix_inc();
         if (((*this).Overlay as i32) != (OverlayType_OVERLAY_NONE as i32)) {
             if (((*(unsafe { OverlayTypeClass::As_Reference((*this).Overlay) })).Land as i32)
@@ -787,10 +791,10 @@ impl CellClass {
                 }
                 (*this).OverlayData = ((*std::cell::LazyCell::force_mut(&mut *&raw mut _adj_23))
                     [(count) as usize] as u8);
-                return (((((*this).OverlayData as i32) + (1)) * (25)) as i64);
+                return (((((*this).OverlayData as i32) + (1)) * (25)) as i32);
             }
         }
-        return ((0) as i64);
+        return (0);
     }
 }
 static mut _adj_23: std::cell::LazyCell<[i32; 9]> =
@@ -1142,8 +1146,7 @@ impl OverlayClass {
                 std::ptr::null(),
                 std::ptr::null(),
                 tbuffer,
-                (((*std::cell::LazyCell::force_mut(&mut *&raw mut ShapeBufferSize_11))
-                    - (len as i64)) as i32),
+                ((*std::cell::LazyCell::force_mut(&mut *&raw mut ShapeBufferSize_11)) - (len)),
                 buffer,
             )
         });
@@ -1271,6 +1274,14 @@ impl OverlayClass {
         }
     }
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub unsafe fn stub_strupr_33(mut s: *mut libc::c_char) -> *mut libc::c_char {
     {
         let mut p: *mut libc::c_char = s;
@@ -1773,8 +1784,8 @@ pub static mut GameActive_9: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { false });
 pub static mut ScenarioInit_10: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0 });
-pub static mut ShapeBufferSize_11: std::cell::LazyCell<i64> =
-    std::cell::LazyCell::new(|| unsafe { 65536_i64 });
+pub static mut ShapeBufferSize_11: std::cell::LazyCell<i32> =
+    std::cell::LazyCell::new(|| unsafe { 65536 });
 pub static mut GameToPlay_12: std::cell::LazyCell<GameType> =
     std::cell::LazyCell::new(|| unsafe { GameType_GAME_NORMAL });
 pub static mut CrateCount_13: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });

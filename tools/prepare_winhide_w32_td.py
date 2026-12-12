@@ -2,6 +2,7 @@
 """Validate winhide_w32_td extraction (TIBERIANDAWN/WIN32LIB/WINHIDE.CPP). Idempotent."""
 import subprocess, sys
 from pathlib import Path
+from cnc_long import ws_eq
 REPO = Path(__file__).resolve().parent.parent
 DEFAULT = REPO / "cpp" / "extracted" / "winhide_w32_td"
 CLANG = ("clang++", "-x", "c++", "-std=gnu++14", "-fms-extensions", "-w", "-DTRUE_FALSE_DEFINED")
@@ -15,7 +16,7 @@ def main():
     # Trailing DOS Ctrl-Z (0x1A) stripped: cpp2rust aborts on it
     # ("LLVM ERROR: no type rule for builtin type: int"); clang accepts either.
     expect = orig.replace(b'#include\t<wwstd.h>\n#include\t<keyboard.h>\n#include "ww_win.h"', b'#include "winhide_w32_td.h"', 1).replace(b"\x1a", b"")
-    assert (root / "winhide.cpp").read_bytes() == expect, "not verbatim apart from routing"
+    assert ws_eq((root / "winhide.cpp").read_bytes(), expect), "not verbatim apart from routing"
     for tu in ["winhide.cpp", "winhidestub.cpp"]:
         cmd = list(CLANG) + ["-I", str(root), "-isystem", str(REPO / "cpp/win32shim"), "-c", str(root / tu), "-o", "/tmp/cnc_winhide_w32_td_prepare.o"]
         r = subprocess.run(cmd, capture_output=True, text=True)

@@ -1,4 +1,12 @@
 use std::ffi::{c_void};
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub type MouseType = u8;
 pub const MouseType_MOUSE_NORMAL: MouseType = 0;
 pub type TextPrintType = u16;
@@ -35,8 +43,8 @@ pub struct SidebarClass {}
 #[repr(C)]
 #[derive(Copy, Clone, Default)]
 pub struct MouseClass {
-    pub MoneyFlashTimer: u64,
-    pub FlasherTimer: u64,
+    pub MoneyFlashTimer: u32,
+    pub FlasherTimer: u32,
 }
 #[repr(C)]
 #[derive(Copy, Clone, Default)]
@@ -58,9 +66,9 @@ pub struct MFCD {}
 #[derive(Copy, Clone)]
 pub struct TabClass {
     pub Credits: CreditClass,
-    pub FlasherTimer: u64,
+    pub FlasherTimer: u32,
     pub IsToRedraw: u32,
-    pub MoneyFlashTimer: u64,
+    pub MoneyFlashTimer: u32,
 }
 impl TabClass {
 pub unsafe fn Redraw_Tab(this: *mut Self) {
@@ -77,7 +85,7 @@ pub unsafe fn Draw_It(&mut self, complete: bool) {
 pub unsafe fn Draw_Credits_Tab() {
         (unsafe {
             crate::rec_draw_shape(if (crate::map_money_flash_timer()
-                    > (1_u64))
+                    > (1_u32))
                 {
                     8
                 } else {
@@ -94,7 +102,7 @@ pub unsafe fn Draw_Credits_Tab() {
                 < (((15) * (60))
                     * crate::timer_warning()))
                 || (crate::map_flasher_timer()
-                    > (0_u64));
+                    > (0_u32));
             (unsafe {
                 crate::rec_draw_shape(if light { 4 } else { 2 },
                     320,
@@ -169,7 +177,7 @@ pub unsafe fn AI(&mut self, input: *mut KeyNumType, x: i32, y: i32) {
                 (unsafe { crate::rec_override_mouse_shape(MouseType_MOUSE_NORMAL as i32, false) });
             }
         }
-        if ((self.MoneyFlashTimer) == (1_u64)) {
+        if ((self.MoneyFlashTimer) == (1_u32)) {
             self.IsToRedraw = (true as u32);
             crate::rec_flag_to_redraw(false);
         }
@@ -204,7 +212,7 @@ pub unsafe fn One_Time(&mut self) {
 pub unsafe fn Flash_Money(this: *mut Self) {
         (*this).IsToRedraw = (true as u32);
         crate::rec_flag_to_redraw(false);
-        (*this).MoneyFlashTimer = 7_u64;
+        (*this).MoneyFlashTimer = 7_u32;
     }
 }
 impl Default for TabClass {
@@ -234,7 +242,7 @@ unsafe impl<T> Sync for TabShape_8_SyncCell<T> {}
 unsafe impl<T> Send for TabShape_8_SyncCell<T> {}
 
 unsafe fn __static_init_TabShape_8() -> TabShape_8_SyncCell<*const c_void> {
-    TabShape_8_SyncCell(unsafe {  std::ptr::null() 
+    TabShape_8_SyncCell(unsafe {  std::ptr::null()
     })
 }
 

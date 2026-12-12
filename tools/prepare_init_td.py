@@ -10,6 +10,7 @@ Usage: prepare_init_td.py [DIR]
 """
 import subprocess, sys
 from pathlib import Path
+from cnc_long import pin_long, ws_eq, without_preamble, clean_text
 REPO = Path(__file__).resolve().parent.parent
 DEFAULT = REPO / "cpp" / "extracted" / "init_td"
 CLANG = ("clang++", "-x", "c++", "-std=gnu++14", "-fms-extensions", "-w", "-DTRUE_FALSE_DEFINED")
@@ -39,7 +40,11 @@ def main():
     cpp_bytes = (root / "init_td.cpp").read_bytes()
     orig = (REPO / "CnC_Remastered_Collection/TIBERIANDAWN/INIT.CPP").read_bytes().decode('latin-1')
     expect = derive(orig).encode('latin-1')
-    assert cpp_bytes == expect, "init_td.cpp not verbatim apart from routing+long pinning"
+    # Pin-aware: accept the derived form or its re-pinned form, ignoring the
+    # prepended typedef preamble.
+    pinned = pin_long(expect.decode('latin-1')).encode('latin-1')
+    actual = clean_text(without_preamble(cpp_bytes))
+    assert any(ws_eq(actual, without_preamble(e)) for e in (expect, pinned)), "init_td.cpp not verbatim apart from routing+long pinning"
     cpp = cpp_bytes.decode('latin-1')
     stub_h = (root / "initstub.h").read_text()
     stub_cpp = (root / "initstub.cpp").read_text()

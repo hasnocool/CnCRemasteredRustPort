@@ -2,19 +2,19 @@
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
-#define TXT_NONE                 	0  	//                
+#define TXT_NONE                 	0  	//
 #define TXT_CREDIT_FORMAT        	1  	// %3d.%02d
 #define TXT_TIME_FORMAT_HOURS    	2  	// Temps:%02d:%02d:%02d
 #define TXT_TIME_FORMAT_NO_HOURS 	3  	// Temps:%02d:%02d
@@ -41,8 +41,8 @@
 #define TXT_TREE                 	24 	// Arbre
 #define TXT_LEFT                 	25 	// 
 #define TXT_RIGHT                	26 	// 
-#define TXT_UP                   	27 	// 
-#define TXT_DOWN                 	28 	// 
+#define TXT_UP                   	27 	//
+#define TXT_DOWN                 	28 	//
 #define TXT_CLEAR                	29 	// Effacer
 #define TXT_WATER                	30 	// Eau
 #define TXT_ROAD                 	31 	// Route

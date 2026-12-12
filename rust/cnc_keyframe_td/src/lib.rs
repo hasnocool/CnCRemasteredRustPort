@@ -106,7 +106,7 @@ pub fn build_frame(
     dataptr: *const std::ffi::c_void,
     framenumber: u16,
     buffptr: *mut std::ffi::c_void,
-) -> u64 {
+) -> u32 {
     unsafe { Build_Frame_29(dataptr, framenumber, buffptr) }
 }
 
@@ -171,7 +171,8 @@ pub unsafe extern "C" fn cnc_keyframe_td_build_frame(
     framenumber: u16,
     buffptr: *mut std::ffi::c_void,
 ) -> u64 {
-    Build_Frame_29(dataptr, framenumber, buffptr)
+    // Pinned: Build_Frame returns cnc_ulong (u32); harness ABI stays u64.
+    Build_Frame_29(dataptr, framenumber, buffptr) as u64
 }
 
 #[no_mangle]

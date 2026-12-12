@@ -120,7 +120,7 @@ unsafe impl<T> Sync for OverlapList_6_SyncCell<T> {}
 unsafe impl<T> Send for OverlapList_6_SyncCell<T> {}
 
 unsafe fn __static_init_OverlapList_6() -> OverlapList_6_SyncCell<[i16; 60]> {
-    OverlapList_6_SyncCell(unsafe { 
+    OverlapList_6_SyncCell(unsafe {
     [
         32767_i16, 0_i16, 0_i16, 0_i16, 0_i16, 0_i16, 0_i16, 0_i16, 0_i16, 0_i16, 0_i16, 0_i16,
         0_i16, 0_i16, 0_i16, 0_i16, 0_i16, 0_i16, 0_i16, 0_i16, 0_i16, 0_i16, 0_i16, 0_i16, 0_i16,
@@ -161,7 +161,7 @@ unsafe impl<T> Sync for HelpText_5_SyncCell<T> {}
 unsafe impl<T> Send for HelpText_5_SyncCell<T> {}
 
 unsafe fn __static_init_HelpText_5() -> HelpText_5_SyncCell<*const c_char> {
-    HelpText_5_SyncCell(unsafe {  std::ptr::null() 
+    HelpText_5_SyncCell(unsafe {  std::ptr::null()
     })
 }
 

@@ -1,16 +1,16 @@
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 /* $Header: /CounterStrike/INIT.CPP 8     3/14/97 5:15p Joe_b $ */
@@ -208,7 +208,7 @@ bool Init_Game(int , char * [])
 	Bootstrap();
 
 	////////////////////////////////////////
-	// The editor needs to not start the mouse up. - 7/22/2019 JAS 
+	// The editor needs to not start the mouse up. - 7/22/2019 JAS
 	if (!RunningFromEditor)
 	{
 		/*
@@ -507,7 +507,7 @@ bool Select_Game(bool fade)
 	unsigned int ulIdRet = 0;
 	unsigned char cBoxName[]= "\x00\x00";
 #endif
-	
+
 #ifdef FIXIT_CSII	//	checked - ajw 9/28/98
 	int cdcheck = 0;
 	bool cs = Is_Counterstrike_Installed();
@@ -568,7 +568,7 @@ bool Select_Game(bool fade)
 /* ColinM added to check for dongle */
 #ifdef DONGLE
 	iRet = CbN_BoxReady( iPortNr , cBoxName);
-	if (cBoxName[0] != 0xc5 && cBoxName[0] != 0xc9) 
+	if (cBoxName[0] != 0xc5 && cBoxName[0] != 0xc9)
 	{
 	WWMessageBox().Process("Please ensure dongle is attached. Run the dongle batch file too.", TXT_OK);
 			Emergency_Exit(EXIT_FAILURE);
@@ -795,7 +795,7 @@ bool Select_Game(bool fade)
 	#else
 					switch (Fetch_Difficulty()) {
 	#endif
-		 				case 0:
+						case 0:
 							Scen.CDifficulty = DIFF_HARD;
 							Scen.Difficulty = DIFF_EASY;
 							break;
@@ -1626,7 +1626,7 @@ bool Select_Game(bool fade)
 							NetNumType net;
 							NetNodeType node;
 							Session.Players[i]->Address.Get_Address( net, node );
-//							debugprint( "Player %i, %s, color %i, ip %i.%i.%i.%i.%i.%i\n", i, Session.Players[i]->Name, 
+//							debugprint( "Player %i, %s, color %i, ip %i.%i.%i.%i.%i.%i\n", i, Session.Players[i]->Name,
 //								Session.Players[i]->Player.Color, node[0], node[1], node[2], node[3], node[4], node[5] );
 						}
 //						debugprint( "PlanetWestwoodPortNumber is %i\n", PlanetWestwoodPortNumber );
@@ -1666,7 +1666,7 @@ static void Play_Intro(bool sequenced)
 		VisiblePage.Clear();
 		Show_Mouse();
 		Play_Movie(VQType(_counter--), THEME_NONE);
-		
+
 //		Show_Mouse();
 	} else {
 		Hide_Mouse();
@@ -1811,7 +1811,7 @@ bool Parse_Command_Line(int argc, char * argv[])
 		char arg_string[512];
 		int str_len = strlen(argv[index]);
 		char *src = argv[index];
-		char *dest = arg_string; 
+		char *dest = arg_string;
 		for (int i=0 ; i<str_len ; i++) {
 			if (*src == '\"') {
 				src++;
@@ -2635,7 +2635,7 @@ static void Init_Color_Remaps(void)
 		for (int color = 0; color < 256; color++) {
 			ptr[color] = color;
 		}
-		
+
 		int index;
 		for (index = 0; index < 16; index++) {
 			ptr[HidPage.Get_Pixel(index, 0)] = HidPage.Get_Pixel(index, pcolor);
@@ -3155,7 +3155,7 @@ static void Init_Bootstrap_Mixfiles(void)
 #ifdef DENZIL_MIXEXTRACT
 void Extract(char* filename, char* outfile);
 #endif
- 
+
 static void Init_Secondary_Mixfiles(void)
 {
 	MainMix = new MFCD("MAIN.MIX", &FastKey);
@@ -3191,7 +3191,7 @@ static void Init_Secondary_Mixfiles(void)
 	Extract("TEMPERAT.MIX", "o:\\projects\\radvd\\data\\extract\\temperat.mix");
 	#endif
 	#endif
-	
+
 	/*
 	**	Inform the file system of the various MIX files.
 	*/
@@ -3672,7 +3672,7 @@ void Extract(char* filename, char* outname)
 
 	inFile.Open();
 	outFile.Open(WRITE);
-	
+
 	void* buffer = malloc(32768);
 
 	if (buffer)
@@ -3686,7 +3686,7 @@ void Extract(char* filename, char* outname)
 			outFile.Write(buffer, bytes);
 			size -= bytes;
 			}
-		
+
 		free(buffer);
 		}
 	}
@@ -3738,7 +3738,7 @@ bool Determine_If_Using_DVD()
 	}
 	else
 		bUsingDVD = false;
-	
+
 	return bUsingDVD;
 }
 

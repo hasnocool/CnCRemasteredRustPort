@@ -220,7 +220,7 @@ impl Default for PlayerListClass {
         unsafe {
             {
                 let mut __v: PlayerListClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -347,7 +347,7 @@ impl Default for OptionsClass {
         unsafe {
             {
                 let mut __v: OptionsClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -520,7 +520,7 @@ impl Default for GadgetClass {
         unsafe {
             {
                 let mut __v: GadgetClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -733,7 +733,7 @@ impl Default for GameOptionsClass {
         unsafe {
             {
                 let mut __v: GameOptionsClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -751,7 +751,7 @@ unsafe impl<T> Sync for RedrawOptionsMenu_30_SyncCell<T> {}
 unsafe impl<T> Send for RedrawOptionsMenu_30_SyncCell<T> {}
 
 unsafe fn __static_init_RedrawOptionsMenu_30() -> RedrawOptionsMenu_30_SyncCell<bool> {
-    RedrawOptionsMenu_30_SyncCell(unsafe {  false 
+    RedrawOptionsMenu_30_SyncCell(unsafe {  false
     })
 }
 
@@ -1556,7 +1556,7 @@ unsafe impl<T> Sync for _constants_32_SyncCell<T> {}
 unsafe impl<T> Send for _constants_32_SyncCell<T> {}
 
 unsafe fn __static_init__constants_32() -> _constants_32_SyncCell<[anon_31; 7]> {
-    _constants_32_SyncCell(unsafe { 
+    _constants_32_SyncCell(unsafe {
     [
         anon_31 {
             ID: (GameOptionsClass_GameOptionsButtonEnum_BUTTON_LOAD as i32),
@@ -1627,7 +1627,7 @@ unsafe impl<T> Sync for num_buttons_33_SyncCell<T> {}
 unsafe impl<T> Send for num_buttons_33_SyncCell<T> {}
 
 unsafe fn __static_init_num_buttons_33() -> num_buttons_33_SyncCell<i32> {
-    num_buttons_33_SyncCell(unsafe { 
+    num_buttons_33_SyncCell(unsafe {
     (((::std::mem::size_of::<[anon_31; 7]>() as usize)
         .wrapping_div((::std::mem::size_of::<anon_31>() as usize))) as i32)
 

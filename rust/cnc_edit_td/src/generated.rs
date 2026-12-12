@@ -697,7 +697,7 @@ unsafe impl<T> Sync for Record_24_SyncCell<T> {}
 unsafe impl<T> Send for Record_24_SyncCell<T> {}
 
 unsafe fn __static_init_Record_24() -> Record_24_SyncCell<CNC_Edit_Record> {
-    Record_24_SyncCell(unsafe {  <CNC_Edit_Record>::default() 
+    Record_24_SyncCell(unsafe {  <CNC_Edit_Record>::default()
     })
 }
 
@@ -730,7 +730,7 @@ unsafe impl<T> Sync for SeenBuff_2_SyncCell<T> {}
 unsafe impl<T> Send for SeenBuff_2_SyncCell<T> {}
 
 unsafe fn __static_init_SeenBuff_2() -> SeenBuff_2_SyncCell<GraphicViewPortClass> {
-    SeenBuff_2_SyncCell(unsafe {  <GraphicViewPortClass>::default() 
+    SeenBuff_2_SyncCell(unsafe {  <GraphicViewPortClass>::default()
     })
 }
 
@@ -763,7 +763,7 @@ unsafe impl<T> Sync for OtherPage_25_SyncCell<T> {}
 unsafe impl<T> Send for OtherPage_25_SyncCell<T> {}
 
 unsafe fn __static_init_OtherPage_25() -> OtherPage_25_SyncCell<GraphicViewPortClass> {
-    OtherPage_25_SyncCell(unsafe {  <GraphicViewPortClass>::default() 
+    OtherPage_25_SyncCell(unsafe {  <GraphicViewPortClass>::default()
     })
 }
 
@@ -796,10 +796,10 @@ unsafe impl<T> Sync for LogicPage_1_SyncCell<T> {}
 unsafe impl<T> Send for LogicPage_1_SyncCell<T> {}
 
 unsafe fn __static_init_LogicPage_1() -> LogicPage_1_SyncCell<*mut GraphicViewPortClass> {
-    LogicPage_1_SyncCell(unsafe { 
+    LogicPage_1_SyncCell(unsafe {
         (&raw mut (*SeenBuff_2_get_mut())
             as *mut GraphicViewPortClass)
-    
+
     })
 }
 
@@ -832,7 +832,7 @@ unsafe impl<T> Sync for StuckOn_7_SyncCell<T> {}
 unsafe impl<T> Send for StuckOn_7_SyncCell<T> {}
 
 unsafe fn __static_init_StuckOn_7() -> StuckOn_7_SyncCell<*mut GadgetClass> {
-    StuckOn_7_SyncCell(unsafe {  std::ptr::null_mut() 
+    StuckOn_7_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -865,7 +865,7 @@ unsafe impl<T> Sync for Focused_8_SyncCell<T> {}
 unsafe impl<T> Send for Focused_8_SyncCell<T> {}
 
 unsafe fn __static_init_Focused_8() -> Focused_8_SyncCell<*mut GadgetClass> {
-    Focused_8_SyncCell(unsafe {  std::ptr::null_mut() 
+    Focused_8_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -898,7 +898,7 @@ unsafe impl<T> Sync for ColorScheme_9_SyncCell<T> {}
 unsafe impl<T> Send for ColorScheme_9_SyncCell<T> {}
 
 unsafe fn __static_init_ColorScheme_9() -> ColorScheme_9_SyncCell<*mut RemapControlType> {
-    ColorScheme_9_SyncCell(unsafe {  std::ptr::null_mut() 
+    ColorScheme_9_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -931,7 +931,7 @@ unsafe impl<T> Sync for FontXSpacing_3_SyncCell<T> {}
 unsafe impl<T> Send for FontXSpacing_3_SyncCell<T> {}
 
 unsafe fn __static_init_FontXSpacing_3() -> FontXSpacing_3_SyncCell<i32> {
-    FontXSpacing_3_SyncCell(unsafe {  1 
+    FontXSpacing_3_SyncCell(unsafe {  1
     })
 }
 
@@ -964,7 +964,7 @@ unsafe impl<T> Sync for FontHeight_4_SyncCell<T> {}
 unsafe impl<T> Send for FontHeight_4_SyncCell<T> {}
 
 unsafe fn __static_init_FontHeight_4() -> FontHeight_4_SyncCell<c_char> {
-    FontHeight_4_SyncCell(unsafe {  (12 as c_char) 
+    FontHeight_4_SyncCell(unsafe {  (12 as c_char)
     })
 }
 
@@ -997,7 +997,7 @@ unsafe impl<T> Sync for FontPtr_5_SyncCell<T> {}
 unsafe impl<T> Send for FontPtr_5_SyncCell<T> {}
 
 unsafe fn __static_init_FontPtr_5() -> FontPtr_5_SyncCell<*mut c_void> {
-    FontPtr_5_SyncCell(unsafe {  std::ptr::null_mut() 
+    FontPtr_5_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -1030,7 +1030,7 @@ unsafe impl<T> Sync for GradFont6Ptr_6_SyncCell<T> {}
 unsafe impl<T> Send for GradFont6Ptr_6_SyncCell<T> {}
 
 unsafe fn __static_init_GradFont6Ptr_6() -> GradFont6Ptr_6_SyncCell<*mut c_void> {
-    GradFont6Ptr_6_SyncCell(unsafe {  std::ptr::null_mut() 
+    GradFont6Ptr_6_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -1063,7 +1063,7 @@ unsafe impl<T> Sync for EditStubAscii_26_SyncCell<T> {}
 unsafe impl<T> Send for EditStubAscii_26_SyncCell<T> {}
 
 unsafe fn __static_init_EditStubAscii_26() -> EditStubAscii_26_SyncCell<i32> {
-    EditStubAscii_26_SyncCell(unsafe {  0 
+    EditStubAscii_26_SyncCell(unsafe {  0
     })
 }
 

@@ -11,7 +11,7 @@ use std::ffi::{c_char, c_void};
 // definitions from `cpp/extracted/house_td/housestub.cpp`.
 // ---------------------------------------------------------------------------
 
-pub static mut Frame_14: std::cell::LazyCell<i64> =
+pub static mut Frame_14: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { std::mem::zeroed() });
 pub static mut Map_18: std::cell::LazyCell<MapClass> =
     std::cell::LazyCell::new(|| unsafe { std::mem::zeroed() });
@@ -123,6 +123,26 @@ pub static mut TeamTypes_75: std::cell::LazyCell<DynamicVectorClass_TeamTypeClas
     std::cell::LazyCell::new(|| unsafe { std::mem::zeroed() });
 pub static mut OverlayTypes_76: std::cell::LazyCell<[OverlayTypeClass; 30]> =
     std::cell::LazyCell::new(|| unsafe { std::mem::zeroed() });
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub type KindType = u8;
 pub const KindType_KIND_NONE: KindType = 0;
 pub const KindType_KIND_CELL: KindType = 1;
@@ -1357,43 +1377,43 @@ pub unsafe fn operator_post_inc_13(mut value: *mut DiffType, mut _a1: i32) -> *m
 #[repr(C)]
 #[derive(Copy, Clone, Default)]
 pub struct TCountDownTimerClass {
-    pub Started: i64,
-    pub DelayTime: i64,
+    pub Started: i32,
+    pub DelayTime: i32,
 }
 impl TCountDownTimerClass {
-    pub unsafe fn construct(this: *mut Self, mut set: i64) {
-        (&raw mut (*this).Started).write(0_i64);
-        (&raw mut (*this).DelayTime).write(0_i64);
+    pub unsafe fn construct(this: *mut Self, mut set: i32) {
+        (&raw mut (*this).Started).write(0_i32);
+        (&raw mut (*this).DelayTime).write(0_i32);
         (unsafe { TCountDownTimerClass::Set(this, set) });
     }
-    pub unsafe fn to_i64(this: *const Self) -> i64 {
+    pub unsafe fn to_i32(this: *const Self) -> i32 {
         return (unsafe { TCountDownTimerClass::Time(this) });
     }
-    pub unsafe fn Set(this: *mut Self, mut set: i64) {
+    pub unsafe fn Set(this: *mut Self, mut set: i32) {
         (*this).Started = (*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_14));
         (*this).DelayTime = set;
     }
     pub unsafe fn Clear(this: *mut Self) {
-        (*this).Started = (-1_i32 as i64);
-        (*this).DelayTime = 0_i64;
+        (*this).Started = -1_i32;
+        (*this).DelayTime = 0;
     }
-    pub unsafe fn Get_Start(this: *const Self) -> i64 {
+    pub unsafe fn Get_Start(this: *const Self) -> i32 {
         return ((*this).Started);
     }
-    pub unsafe fn Get_Delay(this: *const Self) -> i64 {
+    pub unsafe fn Get_Delay(this: *const Self) -> i32 {
         return ((*this).DelayTime);
     }
     pub unsafe fn Active(this: *const Self) -> bool {
-        return (((*this).Started) != (-1_i32 as i64));
+        return (((*this).Started) != (-1_i32));
     }
     pub unsafe fn Expired(this: *const Self) -> i32 {
-        return (((unsafe { TCountDownTimerClass::Time(this) }) == (0_i64)) as i32);
+        return (((unsafe { TCountDownTimerClass::Time(this) }) == (0)) as i32);
     }
-    pub unsafe fn Time(this: *const Self) -> i64 {
-        let mut remain: i64 = (((*this).DelayTime)
+    pub unsafe fn Time(this: *const Self) -> i32 {
+        let mut remain: i32 = (((*this).DelayTime)
             - ((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_14)) - ((*this).Started)));
-        if ((remain) < (0_i64)) {
-            remain = 0_i64;
+        if ((remain) < (0)) {
+            remain = 0;
         }
         return (remain);
     }
@@ -1433,8 +1453,8 @@ impl SuperClass {
 #[repr(C)]
 #[derive(Copy, Clone, Default)]
 pub struct CreditClass {
-    pub Credits: i64,
-    pub Current: i64,
+    pub Credits: i32,
+    pub Current: i32,
     pub IsToRedraw: u32,
     pub IsUp: u32,
     pub IsAudible: u32,
@@ -1443,11 +1463,11 @@ pub struct CreditClass {
 #[repr(C)]
 #[derive(Copy, Clone)]
 pub struct RegionClass {
-    pub Threat: i64,
+    pub Threat: i32,
 }
 impl RegionClass {
     pub unsafe fn Clear(this: *mut Self) {
-        (*this).Threat = 0_i64;
+        (*this).Threat = 0;
     }
 }
 impl Default for RegionClass {
@@ -1455,7 +1475,7 @@ impl Default for RegionClass {
         unsafe {
             {
                 let mut __v: RegionClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1522,7 +1542,7 @@ impl Default for FileClass {
         unsafe {
             {
                 let mut __v: FileClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1592,7 +1612,7 @@ impl Default for FacingClass {
         unsafe {
             {
                 let mut __v: FacingClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1610,7 +1630,7 @@ impl Default for StageClass {
         unsafe {
             {
                 let mut __v: StageClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1658,7 +1678,7 @@ impl Default for AbstractClass {
         unsafe {
             {
                 let mut __v: AbstractClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1695,7 +1715,7 @@ impl Default for ObjectClass {
         unsafe {
             {
                 let mut __v: ObjectClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1760,7 +1780,7 @@ impl Default for RadioClass {
         unsafe {
             {
                 let mut __v: RadioClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1844,7 +1864,7 @@ impl Default for TechnoClass {
         unsafe {
             {
                 let mut __v: TechnoClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -2030,7 +2050,7 @@ impl Default for DriveClass {
         unsafe {
             {
                 let mut __v: DriveClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -2419,7 +2439,7 @@ pub struct InfantryClass {
     pub IsStoked: u32,
     pub IsProne: u32,
     pub IsBoxing: u32,
-    pub StopDriverFrame: i64,
+    pub StopDriverFrame: i32,
     pub Fear: u8,
     pub SaveLoadPadding_InfantryClass: [u8; 32],
 }
@@ -2520,7 +2540,7 @@ pub struct AircraftClass {
     pub Altitude: i32,
     pub SightTimer: TCountDownTimerClass,
     pub AttacksRemaining: c_char,
-    pub ReinforcementStart: i64,
+    pub ReinforcementStart: i32,
     pub SpeedAccum: u32,
     pub SpeedAdd: MPHType,
     pub SaveLoadPadding_AircraftClass: [u8; 28],
@@ -2662,7 +2682,7 @@ impl Default for AnimClass {
         unsafe {
             {
                 let mut __v: AnimClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -2704,7 +2724,7 @@ impl Default for BulletClass {
         unsafe {
             {
                 let mut __v: BulletClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -2743,7 +2763,7 @@ impl Default for FactoryClass {
         unsafe {
             {
                 let mut __v: FactoryClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -2795,7 +2815,7 @@ impl Default for TriggerClass {
         unsafe {
             {
                 let mut __v: TriggerClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -2818,7 +2838,7 @@ impl Default for AbstractTypeClass {
         unsafe {
             {
                 let mut __v: AbstractTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -2875,7 +2895,7 @@ pub struct TechnoTypeClass {
     pub Cost: i32,
     pub Scenario: u8,
     pub Level: u8,
-    pub Pre: i64,
+    pub Pre: i32,
     pub Risk: i32,
     pub Reward: i32,
     pub MaxSpeed: MPHType,
@@ -2922,7 +2942,7 @@ pub struct BuildingTypeClass {
     pub Cost: i32,
     pub Scenario: u8,
     pub Level: u8,
-    pub Pre: i64,
+    pub Pre: i32,
     pub Risk: i32,
     pub Reward: i32,
     pub MaxSpeed: MPHType,
@@ -2943,7 +2963,7 @@ pub struct BuildingTypeClass {
     pub ExitPoint: u32,
     pub ExitList: *const i16,
     pub Type: StructType,
-    pub CanEnter: u64,
+    pub CanEnter: u32,
     pub StartFace: DirType,
     pub Capacity: u32,
     pub Power: i32,
@@ -2986,7 +3006,7 @@ pub struct UnitTypeClass {
     pub Cost: i32,
     pub Scenario: u8,
     pub Level: u8,
-    pub Pre: i64,
+    pub Pre: i32,
     pub Risk: i32,
     pub Reward: i32,
     pub MaxSpeed: MPHType,
@@ -3047,7 +3067,7 @@ pub struct InfantryTypeClass {
     pub Cost: i32,
     pub Scenario: u8,
     pub Level: u8,
-    pub Pre: i64,
+    pub Pre: i32,
     pub Risk: i32,
     pub Reward: i32,
     pub MaxSpeed: MPHType,
@@ -3104,7 +3124,7 @@ pub struct AircraftTypeClass {
     pub Cost: i32,
     pub Scenario: u8,
     pub Level: u8,
-    pub Pre: i64,
+    pub Pre: i32,
     pub Risk: i32,
     pub Reward: i32,
     pub MaxSpeed: MPHType,
@@ -3234,7 +3254,7 @@ pub struct TeamTypeClass {
 #[repr(C)]
 #[derive(Copy, Clone)]
 pub struct UnitTrackerClass {
-    pub UnitTotals: *mut i64,
+    pub UnitTotals: *mut i32,
     pub UnitCount: i32,
     pub InNetworkFormat: i32,
 }
@@ -3250,7 +3270,7 @@ impl Default for UnitTrackerClass {
         unsafe {
             {
                 let mut __v: UnitTrackerClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -3603,7 +3623,7 @@ impl Default for TFixedIHeapClass_HouseClass_BuildChoiceClass_ {
             {
                 let mut __v: TFixedIHeapClass_HouseClass_BuildChoiceClass_ =
                     std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -3645,7 +3665,7 @@ impl Default for SidebarClass {
         unsafe {
             {
                 let mut __v: SidebarClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -3713,7 +3733,7 @@ impl Default for CellClass {
         unsafe {
             {
                 let mut __v: CellClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -3743,7 +3763,7 @@ pub struct MapClass {
     pub MapCellY: i32,
     pub MapCellWidth: i32,
     pub MapCellHeight: i32,
-    pub TotalValue: i64,
+    pub TotalValue: i32,
     pub XSize: i32,
     pub YSize: i32,
     pub Size: i32,
@@ -3781,7 +3801,7 @@ impl Default for MapClass {
         unsafe {
             {
                 let mut __v: MapClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -3808,7 +3828,7 @@ impl Default for DifficultyClass {
         unsafe {
             {
                 let mut __v: DifficultyClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -3852,7 +3872,7 @@ impl Default for RulesClass {
         unsafe {
             {
                 let mut __v: RulesClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -3868,7 +3888,7 @@ impl Default for SessionClass {
         unsafe {
             {
                 let mut __v: SessionClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -3877,7 +3897,7 @@ impl Default for SessionClass {
 #[repr(C)]
 #[derive(Copy, Clone)]
 pub struct ScenarioClass {
-    pub Scenario: i64,
+    pub Scenario: i32,
     pub Waypoint: [i32; 26],
 }
 impl Default for ScenarioClass {
@@ -3885,7 +3905,7 @@ impl Default for ScenarioClass {
         unsafe {
             {
                 let mut __v: ScenarioClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -3915,7 +3935,7 @@ impl Default for SpecialClass {
         unsafe {
             {
                 let mut __v: SpecialClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -3938,7 +3958,7 @@ impl Default for BaseNodeClass {
         unsafe {
             {
                 let mut __v: BaseNodeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -4114,23 +4134,23 @@ pub struct HouseClass {
     pub Blockage: i32,
     pub AlertTime: TCountDownTimerClass,
     pub BorrowedTime: TCountDownTimerClass,
-    pub BScan: u64,
-    pub ActiveBScan: u64,
-    pub NewBScan: u64,
-    pub NewActiveBScan: u64,
-    pub OldBScan: u64,
-    pub UScan: u64,
-    pub ActiveUScan: u64,
-    pub NewUScan: u64,
-    pub NewActiveUScan: u64,
-    pub IScan: u64,
-    pub ActiveIScan: u64,
-    pub NewIScan: u64,
-    pub NewActiveIScan: u64,
-    pub AScan: u64,
-    pub ActiveAScan: u64,
-    pub NewAScan: u64,
-    pub NewActiveAScan: u64,
+    pub BScan: u32,
+    pub ActiveBScan: u32,
+    pub NewBScan: u32,
+    pub NewActiveBScan: u32,
+    pub OldBScan: u32,
+    pub UScan: u32,
+    pub ActiveUScan: u32,
+    pub NewUScan: u32,
+    pub NewActiveUScan: u32,
+    pub IScan: u32,
+    pub ActiveIScan: u32,
+    pub NewIScan: u32,
+    pub NewActiveIScan: u32,
+    pub AScan: u32,
+    pub ActiveAScan: u32,
+    pub NewAScan: u32,
+    pub NewActiveAScan: u32,
     pub CreditsSpent: u32,
     pub HarvestedCredits: u32,
     pub CurUnits: u32,
@@ -4141,10 +4161,10 @@ pub struct HouseClass {
     pub MaxBuilding: u32,
     pub MaxInfantry: u32,
     pub MaxAircraft: u32,
-    pub Tiberium: i64,
-    pub Credits: i64,
-    pub InitialCredits: i64,
-    pub Capacity: i64,
+    pub Tiberium: i32,
+    pub Credits: i32,
+    pub InitialCredits: i32,
+    pub Capacity: i32,
     pub Resigned: u32,
     pub IGaveUp: u32,
     pub AircraftTotals: *mut UnitTrackerClass,
@@ -4255,7 +4275,7 @@ pub unsafe fn construct_1(this: *mut Self, mut house: HousesType) {
         (&raw mut (*this).IsAirstrikePending).write(0_u32);
         (&raw mut (*this).NukePieces).write(0_u32);
         (&raw mut (*this).IsFreeHarvester).write(0_u32);
-        TCountDownTimerClass::construct(&raw mut (*this).FreeHarvester, 0_i64);
+        TCountDownTimerClass::construct(&raw mut (*this).FreeHarvester, 0);
         SuperClass::construct(
             &raw mut (*this).IonCannon,
             ((10) * ((15) * (60))),
@@ -4282,25 +4302,25 @@ pub unsafe fn construct_1(this: *mut Self, mut house: HousesType) {
         );
         (&raw mut (*this).JustBuilt).write((0 as c_char));
         (&raw mut (*this).Blockage).write(0_i32);
-        TCountDownTimerClass::construct(&raw mut (*this).AlertTime, 0_i64);
-        TCountDownTimerClass::construct(&raw mut (*this).BorrowedTime, 0_i64);
-        (&raw mut (*this).BScan).write(0_u64);
-        (&raw mut (*this).ActiveBScan).write(0_u64);
-        (&raw mut (*this).NewBScan).write(0_u64);
-        (&raw mut (*this).NewActiveBScan).write(0_u64);
-        (&raw mut (*this).OldBScan).write(0_u64);
-        (&raw mut (*this).UScan).write(0_u64);
-        (&raw mut (*this).ActiveUScan).write(0_u64);
-        (&raw mut (*this).NewUScan).write(0_u64);
-        (&raw mut (*this).NewActiveUScan).write(0_u64);
-        (&raw mut (*this).IScan).write(0_u64);
-        (&raw mut (*this).ActiveIScan).write(0_u64);
-        (&raw mut (*this).NewIScan).write(0_u64);
-        (&raw mut (*this).NewActiveIScan).write(0_u64);
-        (&raw mut (*this).AScan).write(0_u64);
-        (&raw mut (*this).ActiveAScan).write(0_u64);
-        (&raw mut (*this).NewAScan).write(0_u64);
-        (&raw mut (*this).NewActiveAScan).write(0_u64);
+        TCountDownTimerClass::construct(&raw mut (*this).AlertTime, 0);
+        TCountDownTimerClass::construct(&raw mut (*this).BorrowedTime, 0);
+        (&raw mut (*this).BScan).write(0_u32);
+        (&raw mut (*this).ActiveBScan).write(0_u32);
+        (&raw mut (*this).NewBScan).write(0_u32);
+        (&raw mut (*this).NewActiveBScan).write(0_u32);
+        (&raw mut (*this).OldBScan).write(0_u32);
+        (&raw mut (*this).UScan).write(0_u32);
+        (&raw mut (*this).ActiveUScan).write(0_u32);
+        (&raw mut (*this).NewUScan).write(0_u32);
+        (&raw mut (*this).NewActiveUScan).write(0_u32);
+        (&raw mut (*this).IScan).write(0_u32);
+        (&raw mut (*this).ActiveIScan).write(0_u32);
+        (&raw mut (*this).NewIScan).write(0_u32);
+        (&raw mut (*this).NewActiveIScan).write(0_u32);
+        (&raw mut (*this).AScan).write(0_u32);
+        (&raw mut (*this).ActiveAScan).write(0_u32);
+        (&raw mut (*this).NewAScan).write(0_u32);
+        (&raw mut (*this).NewActiveAScan).write(0_u32);
         (&raw mut (*this).CreditsSpent).write(0_u32);
         (&raw mut (*this).HarvestedCredits).write(0_u32);
         (&raw mut (*this).CurUnits).write(0_u32);
@@ -4311,10 +4331,10 @@ pub unsafe fn construct_1(this: *mut Self, mut house: HousesType) {
         (&raw mut (*this).MaxBuilding).write(0_u32);
         (&raw mut (*this).MaxInfantry).write(0_u32);
         (&raw mut (*this).MaxAircraft).write(0_u32);
-        (&raw mut (*this).Tiberium).write(0_i64);
-        (&raw mut (*this).Credits).write(0_i64);
-        (&raw mut (*this).InitialCredits).write(0_i64);
-        (&raw mut (*this).Capacity).write(0_i64);
+        (&raw mut (*this).Tiberium).write(0_i32);
+        (&raw mut (*this).Credits).write(0_i32);
+        (&raw mut (*this).InitialCredits).write(0_i32);
+        (&raw mut (*this).Capacity).write(0_i32);
         (&raw mut (*this).Resigned).write(0_u32);
         (&raw mut (*this).IGaveUp).write(0_u32);
         (&raw mut (*this).AircraftTotals).write(std::ptr::null_mut());
@@ -4354,22 +4374,22 @@ pub unsafe fn construct_1(this: *mut Self, mut house: HousesType) {
         (&raw mut (*this).StartLocationOverride).write(0_i32);
         (&raw mut (*this).Regions).write(std::array::from_fn::<_, 324, _>(|_| {
             let mut __v: RegionClass = std::mem::zeroed();
-            
+
             __v
         }));
-        TCountDownTimerClass::construct(&raw mut (*this).BlitzTime, 0_i64);
+        TCountDownTimerClass::construct(&raw mut (*this).BlitzTime, 0);
         (&raw mut (*this).NukeDest).write(0_i16);
-        
+
         (&raw mut (*this).DebugUnlockBuildables).write(false);
-        TCountDownTimerClass::construct(&raw mut (*this).ScreenShakeTime, 0_i64);
+        TCountDownTimerClass::construct(&raw mut (*this).ScreenShakeTime, 0);
         (&raw mut (*this).Allies).write(0_u32);
-        TCountDownTimerClass::construct(&raw mut (*this).DamageTime, 0_i64);
-        TCountDownTimerClass::construct(&raw mut (*this).TeamTime, 0_i64);
-        TCountDownTimerClass::construct(&raw mut (*this).TriggerTime, 0_i64);
-        TCountDownTimerClass::construct(&raw mut (*this).SpeakAttackDelay, 0_i64);
-        TCountDownTimerClass::construct(&raw mut (*this).SpeakPowerDelay, 0_i64);
-        TCountDownTimerClass::construct(&raw mut (*this).SpeakMoneyDelay, 0_i64);
-        TCountDownTimerClass::construct(&raw mut (*this).SpeakMaxedDelay, 0_i64);
+        TCountDownTimerClass::construct(&raw mut (*this).DamageTime, 0);
+        TCountDownTimerClass::construct(&raw mut (*this).TeamTime, 0);
+        TCountDownTimerClass::construct(&raw mut (*this).TriggerTime, 0);
+        TCountDownTimerClass::construct(&raw mut (*this).SpeakAttackDelay, 0);
+        TCountDownTimerClass::construct(&raw mut (*this).SpeakPowerDelay, 0);
+        TCountDownTimerClass::construct(&raw mut (*this).SpeakMoneyDelay, 0);
+        TCountDownTimerClass::construct(&raw mut (*this).SpeakMaxedDelay, 0);
         (&raw mut (*this).Center).write(0_u32);
         (&raw mut (*this).Radius).write(0_i32);
         (&raw mut (*this).ZoneInfo).write([<anon_92>::default(); 5]);
@@ -4384,9 +4404,9 @@ pub unsafe fn construct_1(this: *mut Self, mut house: HousesType) {
         (&raw mut (*this).UQuantity).write([0_i32; 22]);
         (&raw mut (*this).IQuantity).write([0_i32; 20]);
         (&raw mut (*this).AQuantity).write([0_i32; 5]);
-        TCountDownTimerClass::construct(&raw mut (*this).Attack, 0_i64);
+        TCountDownTimerClass::construct(&raw mut (*this).Attack, 0);
         (&raw mut (*this).Enemy).write((0 as c_char));
-        TCountDownTimerClass::construct(&raw mut (*this).AITimer, 0_i64);
+        TCountDownTimerClass::construct(&raw mut (*this).AITimer, 0);
         (&raw mut (*this).BuildStructure).write((0 as c_char));
         (&raw mut (*this).BuildUnit).write((0 as c_char));
         (&raw mut (*this).BuildInfantry).write((0 as c_char));
@@ -4417,19 +4437,19 @@ pub unsafe fn construct_1(this: *mut Self, mut house: HousesType) {
         (*this).Blockage = 0;
         (*this).UnitsLost = 0_u32;
         (*this).BuildingsLost = 0_u32;
-        (*this).NewActiveBScan = 0_u64;
-        (*this).ActiveBScan = 0_u64;
-        (*this).NewActiveUScan = 0_u64;
-        (*this).ActiveUScan = 0_u64;
-        (*this).NewActiveIScan = 0_u64;
-        (*this).ActiveIScan = 0_u64;
-        (*this).NewActiveAScan = 0_u64;
-        (*this).ActiveAScan = 0_u64;
+        (*this).NewActiveBScan = 0_u32;
+        (*this).ActiveBScan = 0_u32;
+        (*this).NewActiveUScan = 0_u32;
+        (*this).ActiveUScan = 0_u32;
+        (*this).NewActiveIScan = 0_u32;
+        (*this).ActiveIScan = 0_u32;
+        (*this).NewActiveAScan = 0_u32;
+        (*this).ActiveAScan = 0_u32;
         (unsafe { cnc_strcpy((*this).Name.as_mut_ptr(), c"Computer".as_ptr()) });
         (*this).JustBuilt = StructType_STRUCT_NONE;
         (unsafe {
             let mut _arg0: TCountDownTimerClass = std::mem::zeroed();
-            TCountDownTimerClass::construct(&raw mut _arg0, 0_i64);
+            TCountDownTimerClass::construct(&raw mut _arg0, 0);
             (*this).AlertTime = _arg0;
         });
         (*this).IsAlerted = (false as u32);
@@ -4438,15 +4458,15 @@ pub unsafe fn construct_1(this: *mut Self, mut house: HousesType) {
         (*this).AircraftFactories = 0;
         (*this).ActLike = (*(*this).Class).House;
         (*this).Allies = 0_u32;
-        (*this).AScan = 0_u64;
+        (*this).AScan = 0_u32;
         (*this).NukeDest = 0_i16;
         (unsafe { TCountDownTimerClass::Clear(&raw mut (*this).BlitzTime) });
         (unsafe { TCountDownTimerClass::Clear(&raw mut (*this).ScreenShakeTime) });
-        (*this).BScan = 0_u64;
+        (*this).BScan = 0_u32;
         (*this).BuildingFactories = 0;
         (*this).BuildingFactory = -1_i32;
-        (*this).Capacity = 0_i64;
-        (*this).Credits = 0_i64;
+        (*this).Capacity = 0;
+        (*this).Credits = 0;
         (*this).CreditsSpent = 0_u32;
         (*this).CurBuildings = 0_u32;
         (*this).CurUnits = 0_u32;
@@ -4454,7 +4474,7 @@ pub unsafe fn construct_1(this: *mut Self, mut house: HousesType) {
             let mut _arg0: TCountDownTimerClass = std::mem::zeroed();
             TCountDownTimerClass::construct(
                 &raw mut _arg0,
-                (HouseClass_SpeakDelayEnum_DAMAGE_DELAY as i64),
+                (HouseClass_SpeakDelayEnum_DAMAGE_DELAY as i32),
             );
             (*this).DamageTime = _arg0;
         });
@@ -4472,9 +4492,9 @@ pub unsafe fn construct_1(this: *mut Self, mut house: HousesType) {
         (*this).IGaveUp = (false as u32);
         (*this).InfantryFactories = 0;
         (*this).InfantryFactory = -1_i32;
-        (*this).InitialCredits = 0_i64;
-        (*this).InitialCredits = 0_i64;
-        (*this).IScan = 0_u64;
+        (*this).InitialCredits = 0;
+        (*this).InitialCredits = 0;
+        (*this).IScan = 0_u32;
         (*this).IsRecalcNeeded = (true as u32);
         (*this).IsCivEvacuated = (false as u32);
         (*this).IsDefeated = (false as u32);
@@ -4489,10 +4509,10 @@ pub unsafe fn construct_1(this: *mut Self, mut house: HousesType) {
         (unsafe { HouseClass::Make_Ally_22(this, house) });
         (*this).MaxBuilding = 0_u32;
         (*this).MaxUnit = 0_u32;
-        (*this).NewAScan = 0_u64;
-        (*this).NewBScan = 0_u64;
-        (*this).NewIScan = 0_u64;
-        (*this).NewUScan = 0_u64;
+        (*this).NewAScan = 0_u32;
+        (*this).NewBScan = 0_u32;
+        (*this).NewIScan = 0_u32;
+        (*this).NewUScan = 0_u32;
         (*this).NukePieces = 7_u32;
         (*this).Power = 0;
         (*this).Radar = RadarEnum_RADAR_NONE;
@@ -4501,33 +4521,33 @@ pub unsafe fn construct_1(this: *mut Self, mut house: HousesType) {
         (*this).Resigned = (false as u32);
         (unsafe {
             let mut _arg0: TCountDownTimerClass = std::mem::zeroed();
-            TCountDownTimerClass::construct(&raw mut _arg0, 1_i64);
+            TCountDownTimerClass::construct(&raw mut _arg0, 1);
             (*this).SpeakAttackDelay = _arg0;
         });
         (unsafe {
             let mut _arg0: TCountDownTimerClass = std::mem::zeroed();
-            TCountDownTimerClass::construct(&raw mut _arg0, 1_i64);
+            TCountDownTimerClass::construct(&raw mut _arg0, 1);
             (*this).SpeakMaxedDelay = _arg0;
         });
         (unsafe {
             let mut _arg0: TCountDownTimerClass = std::mem::zeroed();
-            TCountDownTimerClass::construct(&raw mut _arg0, 1_i64);
+            TCountDownTimerClass::construct(&raw mut _arg0, 1);
             (*this).SpeakMoneyDelay = _arg0;
         });
         (unsafe {
             TCountDownTimerClass::Set(
                 &raw mut (*this).SpeakMoneyDelay,
-                ((unsafe {
+                (unsafe {
                     GameOptionsClass::Normalize_Delay(
                         &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Options_56)),
                         (HouseClass_SpeakDelayEnum_SPEAK_DELAY as i32),
                     )
-                }) as i64),
+                }),
             )
         });
         (unsafe {
             let mut _arg0: TCountDownTimerClass = std::mem::zeroed();
-            TCountDownTimerClass::construct(&raw mut _arg0, 1_i64);
+            TCountDownTimerClass::construct(&raw mut _arg0, 1);
             (*this).SpeakPowerDelay = _arg0;
         });
         (*this).SpecialFactories = 0;
@@ -4536,19 +4556,19 @@ pub unsafe fn construct_1(this: *mut Self, mut house: HousesType) {
             let mut _arg0: TCountDownTimerClass = std::mem::zeroed();
             TCountDownTimerClass::construct(
                 &raw mut _arg0,
-                (HouseClass_SpeakDelayEnum_TEAM_DELAY as i64),
+                (HouseClass_SpeakDelayEnum_TEAM_DELAY as i32),
             );
             (*this).TeamTime = _arg0;
         });
-        (*this).Tiberium = 0_i64;
+        (*this).Tiberium = 0;
         (unsafe {
             let mut _arg0: TCountDownTimerClass = std::mem::zeroed();
-            TCountDownTimerClass::construct(&raw mut _arg0, 0_i64);
+            TCountDownTimerClass::construct(&raw mut _arg0, 0);
             (*this).TriggerTime = _arg0;
         });
         (*this).UnitFactories = 0;
         (*this).UnitFactory = -1_i32;
-        (*this).UScan = 0_u64;
+        (*this).UScan = 0_u32;
         {
             let mut __tmp_4 = {
                 ((&mut (*this).Regions[(0) as usize] as *mut RegionClass) as *mut c_void)
@@ -4620,13 +4640,13 @@ pub unsafe fn construct_1(this: *mut Self, mut house: HousesType) {
         };
         (unsafe {
             let mut _arg0: TCountDownTimerClass = std::mem::zeroed();
-            TCountDownTimerClass::construct(&raw mut _arg0, 0_i64);
+            TCountDownTimerClass::construct(&raw mut _arg0, 0);
             (*this).Attack = _arg0;
         });
         (*this).Enemy = HousesType_HOUSE_NONE;
         (unsafe {
             let mut _arg0: TCountDownTimerClass = std::mem::zeroed();
-            TCountDownTimerClass::construct(&raw mut _arg0, 0_i64);
+            TCountDownTimerClass::construct(&raw mut _arg0, 0);
             (*this).AITimer = _arg0;
         });
         (*this).BuildStructure = StructType_STRUCT_NONE;
@@ -4637,7 +4657,7 @@ pub unsafe fn construct_1(this: *mut Self, mut house: HousesType) {
         (*this).IsTiberiumShort = (false as u32);
         (*this).IQ = (*std::cell::LazyCell::force_mut(&mut *&raw mut Rule_23)).MaxIQ;
         (*this).IsParanoid = (false as u32);
-        (*this).OldBScan = 0_u64;
+        (*this).OldBScan = 0_u32;
         (unsafe { HouseClass::Assign_Handicap(this, DiffType_DIFF_NORMAL) });
     }
 pub unsafe fn Make_Ally_23(this: *mut Self, mut object: *mut ObjectClass) {
@@ -4668,9 +4688,8 @@ pub unsafe fn Begin_Production_48(this: *mut Self) {
         (*this).IsStarted = (true as u32);
     }
 pub unsafe fn Can_Make_Money(this: *const Self) -> bool {
-        return (((unsafe { HouseClass::Available_Money(this) }) > (300_i64))
-            || ((((*this).BScan) & (((1_i64) << (StructType_STRUCT_REFINERY as i32)) as u64))
-                != 0));
+        return (((unsafe { HouseClass::Available_Money(this) }) > (300))
+            || ((((*this).BScan as i64) & ((1_i64) << (StructType_STRUCT_REFINERY as i32))) != 0));
     }
 pub unsafe fn Validate(this: *const Self) -> i32 {
         let mut num: i32 = 0_i32;
@@ -4851,39 +4870,39 @@ pub unsafe fn Can_Build_36(
         {
             return (true);
         }
-        let mut flags: i64 = ((*this).ActiveBScan as i64);
+        let mut flags: i32 = ((*this).ActiveBScan as i32);
         if !((*this).IsHuman != 0) {
-            flags = 0_i64;
+            flags = 0;
             {
                 let mut i: i32 = 0;
                 'loop_: while ((i) < (32)) {
                     'for_body: {
                         if (((*this).BQuantity[(i) as usize]) > (0)) {
-                            flags |= (((1) << (i)) as i64);
+                            flags |= ((1) << (i));
                         }
                     }
                     i.postfix_inc();
                 }
             }
         }
-        let mut pre: i32 = ((*type_).Pre as i32);
-        if (((flags) & ((1_i64) << (StructType_STRUCT_ADVANCED_POWER as i32))) != 0) {
-            flags |= ((1_i64) << (StructType_STRUCT_POWER as i32));
+        let mut pre: i32 = (*type_).Pre;
+        if (((flags as i64) & ((1_i64) << (StructType_STRUCT_ADVANCED_POWER as i32))) != 0) {
+            flags = ((flags as i64) | ((1_i64) << (StructType_STRUCT_POWER as i32))) as i32;
         }
-        if (((flags) & ((1_i64) << (StructType_STRUCT_HAND as i32))) != 0) {
-            flags |= ((1_i64) << (StructType_STRUCT_BARRACKS as i32));
+        if (((flags as i64) & ((1_i64) << (StructType_STRUCT_HAND as i32))) != 0) {
+            flags = ((flags as i64) | ((1_i64) << (StructType_STRUCT_BARRACKS as i32))) as i32;
         }
-        if (((flags) & ((1_i64) << (StructType_STRUCT_OBELISK as i32))) != 0) {
-            flags |= ((1_i64) << (StructType_STRUCT_ATOWER as i32));
+        if (((flags as i64) & ((1_i64) << (StructType_STRUCT_OBELISK as i32))) != 0) {
+            flags = ((flags as i64) | ((1_i64) << (StructType_STRUCT_ATOWER as i32))) as i32;
         }
-        if (((flags) & ((1_i64) << (StructType_STRUCT_TEMPLE as i32))) != 0) {
-            flags |= ((1_i64) << (StructType_STRUCT_EYE as i32));
+        if (((flags as i64) & ((1_i64) << (StructType_STRUCT_TEMPLE as i32))) != 0) {
+            flags = ((flags as i64) | ((1_i64) << (StructType_STRUCT_EYE as i32))) as i32;
         }
-        if (((flags) & ((1_i64) << (StructType_STRUCT_AIRSTRIP as i32))) != 0) {
-            flags |= ((1_i64) << (StructType_STRUCT_WEAP as i32));
+        if (((flags as i64) & ((1_i64) << (StructType_STRUCT_AIRSTRIP as i32))) != 0) {
+            flags = ((flags as i64) | ((1_i64) << (StructType_STRUCT_WEAP as i32))) as i32;
         }
-        if (((flags) & ((1_i64) << (StructType_STRUCT_SAM as i32))) != 0) {
-            flags |= ((1_i64) << (StructType_STRUCT_HELIPAD as i32));
+        if (((flags as i64) & ((1_i64) << (StructType_STRUCT_SAM as i32))) != 0) {
+            flags = ((flags as i64) | ((1_i64) << (StructType_STRUCT_HELIPAD as i32))) as i32;
         }
         if (((*std::cell::LazyCell::force_mut(&mut *&raw mut GameToPlay_32)) as i32)
             != (GameEnum_GAME_NORMAL as i32))
@@ -4893,7 +4912,7 @@ pub unsafe fn Can_Build_36(
             if (*this).DebugUnlockBuildables {
                 return true;
             }
-            return ((((pre as i64) & (flags)) == (pre as i64))
+            return ((((pre) & (flags)) == (pre))
                 && (((*type_).Level as u32)
                     <= (*std::cell::LazyCell::force_mut(&mut *&raw mut BuildLevel_21))));
         }
@@ -4991,8 +5010,7 @@ pub unsafe fn Can_Build_36(
         if (*std::cell::LazyCell::force_mut(&mut *&raw mut Debug_Cheat_33)) {
             level = 98;
         }
-        return ((((pre as i64) & (flags)) == (pre as i64))
-            && (((*type_).Scenario as i32) <= (level)));
+        return ((((pre) & (flags)) == (pre)) && (((*type_).Scenario as i32) <= (level)));
     }
 pub unsafe fn Can_Build_32(
         this: *const Self,
@@ -5074,14 +5092,14 @@ pub unsafe fn AI(this: *mut Self) {
         (*this).ActiveBScan = (*this).NewActiveBScan;
         (*this).ActiveUScan = (*this).NewActiveUScan;
         (*this).ActiveAScan = (*this).NewActiveAScan;
-        (*this).NewIScan = 0_u64;
-        (*this).NewBScan = 0_u64;
-        (*this).NewUScan = 0_u64;
-        (*this).NewAScan = 0_u64;
-        (*this).NewActiveIScan = 0_u64;
-        (*this).NewActiveBScan = 0_u64;
-        (*this).NewActiveUScan = 0_u64;
-        (*this).NewActiveAScan = 0_u64;
+        (*this).NewIScan = 0_u32;
+        (*this).NewBScan = 0_u32;
+        (*this).NewUScan = 0_u32;
+        (*this).NewAScan = 0_u32;
+        (*this).NewActiveIScan = 0_u32;
+        (*this).NewActiveBScan = 0_u32;
+        (*this).NewActiveUScan = 0_u32;
+        (*this).NewActiveAScan = 0_u32;
         if ((!((*this).IsHuman != 0))
             && (((*std::cell::LazyCell::force_mut(&mut *&raw mut GameToPlay_32)) as i32)
                 != (GameEnum_GAME_NORMAL as i32)))
@@ -5182,7 +5200,7 @@ pub unsafe fn AI(this: *mut Self) {
                     let mut _arg0: TCountDownTimerClass = std::mem::zeroed();
                     TCountDownTimerClass::construct(
                         &raw mut _arg0,
-                        ((((15) * (60)) * (unsafe { Random_Pick_90(4, 10) })) as i64),
+                        (((15) * (60)) * (unsafe { Random_Pick_90(4, 10) })),
                     );
                     (*this).AlertTime = _arg0;
                 });
@@ -5197,7 +5215,7 @@ pub unsafe fn AI(this: *mut Self) {
                         let mut _arg0: TCountDownTimerClass = std::mem::zeroed();
                         TCountDownTimerClass::construct(
                             &raw mut _arg0,
-                            ((((15) * (60)) * (unsafe { Random_Pick_90(16, 40) })) as i64),
+                            (((15) * (60)) * (unsafe { Random_Pick_90(16, 40) })),
                         );
                         (*this).AlertTime = _arg0;
                     });
@@ -5206,7 +5224,7 @@ pub unsafe fn AI(this: *mut Self) {
                         let mut _arg0: TCountDownTimerClass = std::mem::zeroed();
                         TCountDownTimerClass::construct(
                             &raw mut _arg0,
-                            ((((15) * (60)) * (unsafe { Random_Pick_90(5, 20) })) as i64),
+                            (((15) * (60)) * (unsafe { Random_Pick_90(5, 20) })),
                         );
                         (*this).AlertTime = _arg0;
                     });
@@ -5295,8 +5313,8 @@ pub unsafe fn AI(this: *mut Self) {
                         if ((*std::cell::LazyCell::force_mut(&mut *&raw mut BuildLevel_21))
                             >= (7_u32))
                         {
-                            if !((((*this).UScan)
-                                & (((1_i64) << (UnitType_UNIT_VICE as i32)) as u64))
+                            if !((((*this).UScan as i64)
+                                & ((1_i64) << (UnitType_UNIT_VICE as i32)))
                                 != 0)
                             {
                                 obj = {
@@ -5346,7 +5364,7 @@ pub unsafe fn AI(this: *mut Self) {
                             {
                                 let mut __p = obj;
                                 if !__p.is_null() {
-                                    
+
                                     ::std::mem::drop(Box::from_raw(__p))
                                 }
                             };
@@ -5357,7 +5375,7 @@ pub unsafe fn AI(this: *mut Self) {
             (unsafe {
                 TCountDownTimerClass::Set(
                     &raw mut (*this).TeamTime,
-                    (HouseClass_SpeakDelayEnum_TEAM_DELAY as i64),
+                    (HouseClass_SpeakDelayEnum_TEAM_DELAY as i32),
                 )
             });
         }
@@ -5419,7 +5437,7 @@ pub unsafe fn AI(this: *mut Self) {
             (unsafe {
                 TCountDownTimerClass::Set(
                     &raw mut (*this).DamageTime,
-                    (HouseClass_SpeakDelayEnum_DAMAGE_DELAY as i64),
+                    (HouseClass_SpeakDelayEnum_DAMAGE_DELAY as i32),
                 )
             });
         }
@@ -5437,7 +5455,7 @@ pub unsafe fn AI(this: *mut Self) {
         if ((*std::cell::LazyCell::force_mut(&mut *&raw mut PlayerPtr_20)) == (this)) {
             if (((unsafe { TCountDownTimerClass::Expired(&raw const (*this).SpeakMoneyDelay) })
                 != 0)
-                && ((unsafe { HouseClass::Available_Money((this).cast_const()) }) < (100_i64)))
+                && ((unsafe { HouseClass::Available_Money((this).cast_const()) }) < (100)))
                 && (((((*this).UnitFactories) + ((*this).BuildingFactories))
                     + ((*this).InfantryFactories))
                     > (0))
@@ -5446,14 +5464,14 @@ pub unsafe fn AI(this: *mut Self) {
                 (unsafe {
                     TCountDownTimerClass::Set(
                         &raw mut (*this).SpeakMoneyDelay,
-                        ((unsafe {
+                        (unsafe {
                             GameOptionsClass::Normalize_Delay(
                                 &raw mut (*std::cell::LazyCell::force_mut(
                                     &mut *&raw mut Options_56,
                                 )),
                                 (HouseClass_SpeakDelayEnum_SPEAK_DELAY as i32),
                             )
-                        }) as i64),
+                        }),
                     )
                 });
                 let mut text_id: i32 = 756;
@@ -5466,26 +5484,25 @@ pub unsafe fn AI(this: *mut Self) {
                 && ((*this).IsMaxedOut != 0)
             {
                 (*this).IsMaxedOut = (false as u32);
-                if (((((*this).Capacity) - ((*this).Tiberium)) < (300_i64))
-                    && (((*this).Capacity) > (500_i64)))
-                    && ((((*this).BScan)
-                        & ((((1_i64) << (StructType_STRUCT_REFINERY as i32))
-                            | ((1_i64) << (StructType_STRUCT_CONST as i32)))
-                            as u64))
+                if (((((*this).Capacity) - ((*this).Tiberium)) < (300))
+                    && (((*this).Capacity) > (500)))
+                    && ((((*this).BScan as i64)
+                        & (((1_i64) << (StructType_STRUCT_REFINERY as i32))
+                            | ((1_i64) << (StructType_STRUCT_CONST as i32))))
                         != 0)
                 {
                     (unsafe { Speak_101(VoxType_VOX_NEED_MO_CAPACITY) });
                     (unsafe {
                         TCountDownTimerClass::Set(
                             &raw mut (*this).SpeakMaxedDelay,
-                            ((unsafe {
+                            (unsafe {
                                 GameOptionsClass::Normalize_Delay(
                                     &raw mut (*std::cell::LazyCell::force_mut(
                                         &mut *&raw mut Options_56,
                                     )),
                                     (HouseClass_SpeakDelayEnum_SPEAK_DELAY as i32),
                                 )
-                            }) as i64),
+                            }),
                         )
                     });
                 }
@@ -5493,20 +5510,19 @@ pub unsafe fn AI(this: *mut Self) {
             if ((unsafe { TCountDownTimerClass::Expired(&raw const (*this).SpeakPowerDelay) }) != 0)
                 && ((unsafe { HouseClass::Power_Fraction((this).cast_const()) }) < (256))
             {
-                if ((((*this).BScan) & (((1_i64) << (StructType_STRUCT_CONST as i32)) as u64)) != 0)
-                {
+                if ((((*this).BScan as i64) & ((1_i64) << (StructType_STRUCT_CONST as i32))) != 0) {
                     (unsafe { Speak_101(VoxType_VOX_LOW_POWER) });
                     (unsafe {
                         TCountDownTimerClass::Set(
                             &raw mut (*this).SpeakPowerDelay,
-                            ((unsafe {
+                            (unsafe {
                                 GameOptionsClass::Normalize_Delay(
                                     &raw mut (*std::cell::LazyCell::force_mut(
                                         &mut *&raw mut Options_56,
                                     )),
                                     (HouseClass_SpeakDelayEnum_SPEAK_DELAY as i32),
                                 )
-                            }) as i64),
+                            }),
                         )
                     });
                     let mut text_id: i32 = 755;
@@ -5550,12 +5566,12 @@ pub unsafe fn AI(this: *mut Self) {
             is_time = true;
             (unsafe {
                 let mut _arg0: TCountDownTimerClass = std::mem::zeroed();
-                TCountDownTimerClass::construct(&raw mut _arg0, ((((15) * (60)) / (10)) as i64));
+                TCountDownTimerClass::construct(&raw mut _arg0, (((15) * (60)) / (10)));
                 (*this).TriggerTime = _arg0;
             });
         }
         if (unsafe { SuperClass::Is_Present(&raw const (*this).IonCannon) }) {
-            if (!((((*this).ActiveBScan) & (((1_i64) << (StructType_STRUCT_EYE as i32)) as u64))
+            if (!((((*this).ActiveBScan as i64) & ((1_i64) << (StructType_STRUCT_EYE as i32)))
                 != 0))
                 && (!(unsafe { SuperClass::Is_One_Time(&raw const (*this).IonCannon) }))
             {
@@ -5600,8 +5616,7 @@ pub unsafe fn AI(this: *mut Self) {
             if ((((((*std::cell::LazyCell::force_mut(&mut *&raw mut GameToPlay_32)) as i32)
                 == (GameEnum_GAME_NORMAL as i32))
                 || ((*std::cell::LazyCell::force_mut(&mut *&raw mut Rule_23)).AllowSuperWeapons))
-                && ((((*this).ActiveBScan)
-                    & (((1_i64) << (StructType_STRUCT_EYE as i32)) as u64))
+                && ((((*this).ActiveBScan as i64) & ((1_i64) << (StructType_STRUCT_EYE as i32)))
                     != 0))
                 && ((((*this).ActLike as i32) == (HousesType_HOUSE_GOOD as i32))
                     || (((*std::cell::LazyCell::force_mut(&mut *&raw mut GameToPlay_32)) as i32)
@@ -5649,8 +5664,7 @@ pub unsafe fn AI(this: *mut Self) {
             }
         }
         if (unsafe { SuperClass::Is_Present(&raw const (*this).NukeStrike) }) {
-            if (!((((*this).ActiveBScan)
-                & (((1_i64) << (StructType_STRUCT_TEMPLE as i32)) as u64))
+            if (!((((*this).ActiveBScan as i64) & ((1_i64) << (StructType_STRUCT_TEMPLE as i32)))
                 != 0))
                 && ((!(unsafe { SuperClass::Is_One_Time(&raw const (*this).NukeStrike) }))
                     || (((*std::cell::LazyCell::force_mut(&mut *&raw mut GameToPlay_32)) as i32)
@@ -5699,8 +5713,8 @@ pub unsafe fn AI(this: *mut Self) {
             if ((((((*std::cell::LazyCell::force_mut(&mut *&raw mut GameToPlay_32)) as i32)
                 == (GameEnum_GAME_NORMAL as i32))
                 || ((*std::cell::LazyCell::force_mut(&mut *&raw mut Rule_23)).AllowSuperWeapons))
-                && ((((*this).ActiveBScan)
-                    & (((1_i64) << (StructType_STRUCT_TEMPLE as i32)) as u64))
+                && ((((*this).ActiveBScan as i64)
+                    & ((1_i64) << (StructType_STRUCT_TEMPLE as i32)))
                     != 0))
                 && (unsafe { HouseClass::Has_Nuke_Device(this) }))
                 && ((*this).IsHuman != 0)
@@ -5824,7 +5838,7 @@ pub unsafe fn AI(this: *mut Self) {
             && (!((*this).ActiveAScan != 0)))
             && (!((*this).UScan != 0)))
             && (!((*this).ActiveIScan != 0)))
-            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_14)) > (0_i64))
+            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_14)) > (0))
         {
             (unsafe { HouseClass::MPlayer_Defeated(this) });
         }
@@ -5922,14 +5936,13 @@ pub unsafe fn AI(this: *mut Self) {
                                 break 'for_body;
                             }
                         }
-                        if !((((((*this).ActiveUScan)
-                            & (!((1_i64) << (UnitType_UNIT_GUNBOAT as i32)) as u64))
-                            | ((*this).IScan))
-                            | (((*this).ActiveAScan)
+                        if !((((((*this).ActiveUScan as i64)
+                            & (!((1_i64) << (UnitType_UNIT_GUNBOAT as i32))))
+                            | ((*this).IScan as i64))
+                            | (((*this).ActiveAScan as i64)
                                 & (!((((1_i64) << (AircraftType_AIRCRAFT_TRANSPORT as i32))
                                     | ((1_i64) << (AircraftType_AIRCRAFT_CARGO as i32)))
-                                    | ((1_i64) << (AircraftType_AIRCRAFT_A10 as i32)))
-                                    as u64)))
+                                    | ((1_i64) << (AircraftType_AIRCRAFT_A10 as i32))))))
                             != 0)
                         {
                             if (unsafe {
@@ -5942,15 +5955,14 @@ pub unsafe fn AI(this: *mut Self) {
                                 break 'for_body;
                             }
                         }
-                        if !((((((*this).ActiveBScan)
-                            | (((*this).ActiveUScan)
-                                & (!((1_i64) << (UnitType_UNIT_GUNBOAT as i32)) as u64)))
-                            | ((*this).IScan))
-                            | (((*this).ActiveAScan)
+                        if !((((((*this).ActiveBScan as i64)
+                            | (((*this).ActiveUScan as i64)
+                                & (!((1_i64) << (UnitType_UNIT_GUNBOAT as i32)))))
+                            | ((*this).IScan as i64))
+                            | (((*this).ActiveAScan as i64)
                                 & (!((((1_i64) << (AircraftType_AIRCRAFT_TRANSPORT as i32))
                                     | ((1_i64) << (AircraftType_AIRCRAFT_CARGO as i32)))
-                                    | ((1_i64) << (AircraftType_AIRCRAFT_A10 as i32)))
-                                    as u64)))
+                                    | ((1_i64) << (AircraftType_AIRCRAFT_A10 as i32))))))
                             != 0)
                         {
                             if (unsafe {
@@ -5966,7 +5978,7 @@ pub unsafe fn AI(this: *mut Self) {
                     }
                     if (unsafe {
                         let _house: HousesType = (*(*this).Class).House;
-                        let _value: i32 = ((*this).Credits as i32);
+                        let _value: i32 = (*this).Credits;
                         TriggerClass::Spring_4(
                             &raw mut (*t),
                             EventType_EVENT_CREDITS,
@@ -5987,12 +5999,11 @@ pub unsafe fn AI(this: *mut Self) {
                     {
                         break 'for_body;
                     }
-                    if (!((((*this).BScan)
-                        & ((((((1_i64) << (StructType_STRUCT_AIRSTRIP as i32))
+                    if (!((((*this).BScan as i64)
+                        & (((((1_i64) << (StructType_STRUCT_AIRSTRIP as i32))
                             | ((1_i64) << (StructType_STRUCT_HAND as i32)))
                             | ((1_i64) << (StructType_STRUCT_WEAP as i32)))
-                            | ((1_i64) << (StructType_STRUCT_BARRACKS as i32)))
-                            as u64))
+                            | ((1_i64) << (StructType_STRUCT_BARRACKS as i32))))
                         != 0))
                         && (unsafe {
                             TriggerClass::Spring_3(
@@ -6014,10 +6025,9 @@ pub unsafe fn AI(this: *mut Self) {
                     &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut Map_18)),
                 )
             }) {
-                if ((((*this).BScan)
-                    & ((((1_i64) << (StructType_STRUCT_RADAR as i32))
-                        | ((1_i64) << (StructType_STRUCT_EYE as i32)))
-                        as u64))
+                if ((((*this).BScan as i64)
+                    & (((1_i64) << (StructType_STRUCT_RADAR as i32))
+                        | ((1_i64) << (StructType_STRUCT_EYE as i32))))
                     != 0)
                 {
                     if ((unsafe { HouseClass::Power_Fraction((this).cast_const()) }) < (256)) {
@@ -6037,10 +6047,9 @@ pub unsafe fn AI(this: *mut Self) {
                     });
                 }
             } else {
-                if ((((*this).BScan)
-                    & ((((1_i64) << (StructType_STRUCT_RADAR as i32))
-                        | ((1_i64) << (StructType_STRUCT_EYE as i32)))
-                        as u64))
+                if ((((*this).BScan as i64)
+                    & (((1_i64) << (StructType_STRUCT_RADAR as i32))
+                        | ((1_i64) << (StructType_STRUCT_EYE as i32))))
                     != 0)
                 {
                     if ((unsafe { HouseClass::Power_Fraction((this).cast_const()) }) >= (256)) {
@@ -6066,9 +6075,9 @@ pub unsafe fn AI(this: *mut Self) {
                     }
                 }
             }
-            if !((((*this).BScan)
-                & ((((1_i64) << (StructType_STRUCT_RADAR as i32))
-                    | ((1_i64) << (StructType_STRUCT_EYE as i32))) as u64))
+            if !((((*this).BScan as i64)
+                & (((1_i64) << (StructType_STRUCT_RADAR as i32))
+                    | ((1_i64) << (StructType_STRUCT_EYE as i32))))
                 != 0)
             {
                 (*this).Radar = RadarEnum_RADAR_NONE;
@@ -6097,14 +6106,13 @@ pub unsafe fn AI(this: *mut Self) {
             && (((*this).IsHuman as i32) == (false as i32))
         {
             if ((*this).IsBaseBuilding != 0)
-                && ((unsafe { TCountDownTimerClass::to_i64(&raw const (*this).AITimer) })
-                    == (0_i64))
+                && ((unsafe { TCountDownTimerClass::to_i32(&raw const (*this).AITimer) }) == (0))
             {
                 (unsafe {
                     let mut _arg0: TCountDownTimerClass = std::mem::zeroed();
                     TCountDownTimerClass::construct(
                         &raw mut _arg0,
-                        ((unsafe { HouseClass::Expert_AI(this) }) as i64),
+                        (unsafe { HouseClass::Expert_AI(this) }),
                     );
                     (*this).AITimer = _arg0;
                 });
@@ -6193,12 +6201,12 @@ pub unsafe fn Attacked(this: *mut Self, mut source: *mut BuildingClass) {
             (unsafe {
                 TCountDownTimerClass::Set(
                     &raw mut (*this).SpeakAttackDelay,
-                    ((unsafe {
+                    (unsafe {
                         GameOptionsClass::Normalize_Delay(
                             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Options_56)),
                             ((((15) * (60)) / (2)) + ((15) * (5))),
                         )
-                    }) as i64),
+                    }),
                 )
             });
             {
@@ -6237,54 +6245,54 @@ pub unsafe fn Attacked(this: *mut Self, mut source: *mut BuildingClass) {
     }
 pub unsafe fn Harvested(this: *mut Self, mut tiberium: u32) {
         (unsafe { HouseClass::Validate((this).cast_const()) });
-        let mut oldtib: i64 = (*this).Tiberium;
-        (*this).Tiberium += (tiberium as i64);
+        let mut oldtib: i32 = (*this).Tiberium;
+        (*this).Tiberium = (((*this).Tiberium as u32).wrapping_add(tiberium)) as i32;
         if (((*this).Tiberium) > ((*this).Capacity)) {
             (*this).Tiberium = (*this).Capacity;
             (*this).IsMaxedOut = (true as u32);
         }
         (*this).HarvestedCredits = ((*this).HarvestedCredits).wrapping_add(tiberium);
         (unsafe {
-            let _oldcap: i64 = (*this).Capacity;
+            let _oldcap: i32 = (*this).Capacity;
             HouseClass::Silo_Redraw_Check(this, oldtib, _oldcap)
         });
     }
-pub unsafe fn Available_Money(this: *const Self) -> i64 {
+pub unsafe fn Available_Money(this: *const Self) -> i32 {
         (unsafe { HouseClass::Validate(this) });
         return (((*this).Tiberium) + ((*this).Credits));
     }
 pub unsafe fn Spend_Money(this: *mut Self, mut money: u32) {
         (unsafe { HouseClass::Validate((this).cast_const()) });
-        let mut oldtib: i64 = (*this).Tiberium;
-        if (((money as i32) as i64) > ((*this).Tiberium)) {
+        let mut oldtib: i32 = (*this).Tiberium;
+        if ((money as i32) > ((*this).Tiberium)) {
             money = (money).wrapping_sub(((*this).Tiberium as u32));
-            (*this).Tiberium = 0_i64;
-            (*this).Credits -= (money as i64);
+            (*this).Tiberium = 0;
+            (*this).Credits = (((*this).Credits as u32).wrapping_sub(money)) as i32;
         } else {
-            (*this).Tiberium -= (money as i64);
+            (*this).Tiberium = (((*this).Tiberium as u32).wrapping_sub(money)) as i32;
         }
         (unsafe {
-            let _oldcap: i64 = (*this).Capacity;
+            let _oldcap: i32 = (*this).Capacity;
             HouseClass::Silo_Redraw_Check(this, oldtib, _oldcap)
         });
         (*this).CreditsSpent = ((*this).CreditsSpent).wrapping_add(money);
     }
 pub unsafe fn Refund_Money(this: *mut Self, mut money: u32) {
         (unsafe { HouseClass::Validate((this).cast_const()) });
-        (*this).Credits += (money as i64);
+        (*this).Credits = (((*this).Credits as u32).wrapping_add(money)) as i32;
     }
 pub unsafe fn Adjust_Capacity(this: *mut Self, mut adjust: i32, mut inanger: bool) -> i32 {
         (unsafe { HouseClass::Validate((this).cast_const()) });
-        let mut oldcap: i64 = (*this).Capacity;
+        let mut oldcap: i32 = (*this).Capacity;
         let mut retval: i32 = 0;
-        (*this).Capacity += (adjust as i64);
-        (*this).Capacity = (if (((*this).Capacity) > (0_i64)) {
-            ((*this).Capacity)
+        (*this).Capacity += adjust;
+        (*this).Capacity = ((if ((((*this).Capacity) as i64) > (0_i64)) {
+            (((*this).Capacity) as i64)
         } else {
             (0_i64)
-        });
+        }) as i32);
         if (((*this).Tiberium) > ((*this).Capacity)) {
-            retval = ((((*this).Tiberium) - ((*this).Capacity)) as i32);
+            retval = (((*this).Tiberium) - ((*this).Capacity));
             (*this).Tiberium = (*this).Capacity;
             if !(inanger) {
                 (unsafe { HouseClass::Refund_Money(this, (retval as u32)) });
@@ -6294,20 +6302,20 @@ pub unsafe fn Adjust_Capacity(this: *mut Self, mut adjust: i32, mut inanger: boo
             }
         }
         (unsafe {
-            let _oldtib: i64 = (*this).Tiberium;
+            let _oldtib: i32 = (*this).Tiberium;
             HouseClass::Silo_Redraw_Check(this, _oldtib, oldcap)
         });
         return (retval);
     }
-unsafe fn Silo_Redraw_Check(this: *mut Self, mut oldtib: i64, mut oldcap: i64) {
+unsafe fn Silo_Redraw_Check(this: *mut Self, mut oldtib: i32, mut oldcap: i32) {
         (unsafe { HouseClass::Validate((this).cast_const()) });
         let mut oldratio: i32 = 0;
         if (oldcap != 0) {
-            oldratio = ((((oldtib) * (5_i64)) / (oldcap)) as i32);
+            oldratio = (((oldtib) * (5)) / (oldcap));
         }
         let mut newratio: i32 = 0;
         if ((*this).Capacity != 0) {
-            newratio = (((((*this).Tiberium) * (5_i64)) / ((*this).Capacity)) as i32);
+            newratio = ((((*this).Tiberium) * (5)) / ((*this).Capacity));
         }
         if ((oldratio) != (newratio)) {
             {
@@ -6392,7 +6400,7 @@ pub unsafe fn Read_INI(mut buffer: *mut c_char) {
                     };
                     (*p).MaxBuilding = (maxbuilding as u32);
                     (*p).MaxUnit = (maxunit as u32);
-                    (*p).Credits = ((credits as i64) * (100_i64));
+                    (*p).Credits = ((credits as i32) * (100));
                     (*p).InitialCredits = (*p).Credits;
                     (unsafe {
                         let _retbuffer: *mut c_char = buf.as_mut_ptr();
@@ -6468,7 +6476,7 @@ pub unsafe fn Write_INI(mut buffer: *mut c_char) {
                     if !(p).is_null() {
                         (unsafe {
                             let _section: *const c_char = (*(*p).Class).IniName;
-                            let _value: i32 = ((((*p).Credits) / (100_i64)) as i32);
+                            let _value: i32 = (((*p).Credits) / (100));
                             WWWritePrivateProfileInt_114(
                                 _section,
                                 c"Credits".as_ptr(),
@@ -6768,8 +6776,8 @@ pub unsafe fn Suggested_New_Team(
         (unsafe { HouseClass::Validate((this).cast_const()) });
         return (unsafe {
             let _house: *mut HouseClass = this;
-            let _uscan: u64 = (*this).UScan;
-            let _iscan: u64 = (*this).IScan;
+            let _uscan: u32 = (*this).UScan;
+            let _iscan: u32 = (*this).IScan;
             let _alertcheck: bool = ((*this).IsAlerted != 0) && (alertcheck);
             TeamTypeClass::Suggested_New_Team(_house, _uscan, _iscan, _alertcheck)
         });
@@ -6865,7 +6873,7 @@ pub unsafe fn Begin_Production_7(
         } else {
             fptr = {
                 let mut __p: *mut FactoryClass = Box::leak(Box::new(std::mem::zeroed()));
-                
+
                 __p
             };
             if !(!(fptr).is_null()) {
@@ -7627,7 +7635,7 @@ pub unsafe fn Clobber_All(this: *mut Self) {
                             )
                         }));
                         if !__p.is_null() {
-                            
+
                             ::std::mem::drop(Box::from_raw(__p))
                         }
                     };
@@ -7662,7 +7670,7 @@ pub unsafe fn Clobber_All(this: *mut Self) {
                             )
                         }));
                         if !__p.is_null() {
-                            
+
                             ::std::mem::drop(Box::from_raw(__p))
                         }
                     };
@@ -7699,7 +7707,7 @@ pub unsafe fn Clobber_All(this: *mut Self) {
                             )
                         }));
                         if !__p.is_null() {
-                            
+
                             ::std::mem::drop(Box::from_raw(__p))
                         }
                     };
@@ -7736,7 +7744,7 @@ pub unsafe fn Clobber_All(this: *mut Self) {
                             )
                         }));
                         if !__p.is_null() {
-                            
+
                             ::std::mem::drop(Box::from_raw(__p))
                         }
                     };
@@ -7820,7 +7828,7 @@ pub unsafe fn Clobber_All(this: *mut Self) {
         {
             let mut __p = this;
             if !__p.is_null() {
-                
+
                 ::std::mem::drop(Box::from_raw(__p))
             }
         };
@@ -7854,7 +7862,7 @@ pub unsafe fn Does_Enemy_Building_Exist(this: *const Self, mut btype: StructType
                     let mut house: *mut HouseClass = (unsafe { HouseClass::As_Pointer(index) });
                     if ((!(house).is_null())
                         && (!(unsafe { HouseClass::Is_Ally_27(this, (house).cast_const()) })))
-                        && ((((*house).BScan) & (bflag as u64)) != (0_u64))
+                        && ((((*house).BScan) & (bflag as u32)) != (0_u32))
                     {
                         return (true);
                     }
@@ -7929,11 +7937,11 @@ pub unsafe fn Suggest_New_Object(
                                 .Difficulty as i32)
                                 == (DiffType_DIFF_EASY as i32))))
                             && (!((*this).IsHuman != 0)))
-                            && ((((*this).ActiveBScan)
-                                & (((1_i64) << (StructType_STRUCT_REFINERY as i32)) as u64))
+                            && ((((*this).ActiveBScan as i64)
+                                & ((1_i64) << (StructType_STRUCT_REFINERY as i32)))
                                 != 0))
-                            && (!((((*this).UScan)
-                                & (((1_i64) << (UnitType_UNIT_HARVESTER as i32)) as u64))
+                            && (!((((*this).UScan as i64)
+                                & ((1_i64) << (UnitType_UNIT_HARVESTER as i32)))
                                 != 0))
                         {
                             techno = ((unsafe { UnitTypeClass::As_Reference(UnitType_UNIT_HARVESTER) }) as *const TechnoTypeClass);
@@ -8150,10 +8158,9 @@ pub unsafe fn Suggest_New_Object(
                                             let _house: HousesType = (*(*this).Class).House;
                                             HouseClass::Can_Build_34(this, utype, _house)
                                         }))
-                                        && (((unsafe {
+                                        && ((unsafe {
                                             TechnoTypeClass::Cost_Of(&raw const (*(unsafe { UnitTypeClass::As_Reference(utype) } as *const TechnoTypeClass)))
-                                        }) as i64)
-                                            <= (unsafe { HouseClass::Available_Money(this) }))
+                                        }) <= (unsafe { HouseClass::Available_Money(this) }))
                                     {
                                         if ((bestval) == (-1_i32))
                                             || ((bestval) < (counter[(utype) as usize]))
@@ -8407,10 +8414,9 @@ pub unsafe fn Suggest_New_Object(
                                             let _house: HousesType = (*(*this).Class).House;
                                             HouseClass::Can_Build_33(this, utype, _house)
                                         }))
-                                        && (((unsafe {
+                                        && ((unsafe {
                                             TechnoTypeClass::Cost_Of(&raw const (*(unsafe { InfantryTypeClass::As_Reference(utype) } as *const TechnoTypeClass)))
-                                        }) as i64)
-                                            <= (unsafe { HouseClass::Available_Money(this) }))
+                                        }) <= (unsafe { HouseClass::Available_Money(this) }))
                                     {
                                         if ((bestval) == (-1_i32))
                                             || ((bestval) < (counter[(utype) as usize]))
@@ -9190,7 +9196,7 @@ pub unsafe fn Blowup_All(this: *mut Self) {
                             {
                                 let mut __p = uptr;
                                 if !__p.is_null() {
-                                    
+
                                     ::std::mem::drop(Box::from_raw(__p))
                                 }
                             };
@@ -9307,7 +9313,7 @@ pub unsafe fn Blowup_All(this: *mut Self) {
                             {
                                 let mut __p = bptr;
                                 if !__p.is_null() {
-                                    
+
                                     ::std::mem::drop(Box::from_raw(__p))
                                 }
                             };
@@ -9391,7 +9397,7 @@ pub unsafe fn Blowup_All(this: *mut Self) {
                             {
                                 let mut __p = iptr;
                                 if !__p.is_null() {
-                                    
+
                                     ::std::mem::drop(Box::from_raw(__p))
                                 }
                             };
@@ -9410,13 +9416,13 @@ pub unsafe fn Flag_To_Die(this: *mut Self) -> bool {
             if (*std::cell::LazyCell::force_mut(&mut *&raw mut IsV107_35)) {
                 (unsafe {
                     let mut _arg0: TCountDownTimerClass = std::mem::zeroed();
-                    TCountDownTimerClass::construct(&raw mut _arg0, (((15) * (3)) as i64));
+                    TCountDownTimerClass::construct(&raw mut _arg0, ((15) * (3)));
                     (*this).BorrowedTime = _arg0;
                 });
             } else {
                 (unsafe {
                     let mut _arg0: TCountDownTimerClass = std::mem::zeroed();
-                    TCountDownTimerClass::construct(&raw mut _arg0, (((15) * (1)) as i64));
+                    TCountDownTimerClass::construct(&raw mut _arg0, ((15) * (1)));
                     (*this).BorrowedTime = _arg0;
                 });
             }
@@ -9430,13 +9436,13 @@ pub unsafe fn Flag_To_Win(this: *mut Self) -> bool {
             if (*std::cell::LazyCell::force_mut(&mut *&raw mut IsV107_35)) {
                 (unsafe {
                     let mut _arg0: TCountDownTimerClass = std::mem::zeroed();
-                    TCountDownTimerClass::construct(&raw mut _arg0, (((15) * (3)) as i64));
+                    TCountDownTimerClass::construct(&raw mut _arg0, ((15) * (3)));
                     (*this).BorrowedTime = _arg0;
                 });
             } else {
                 (unsafe {
                     let mut _arg0: TCountDownTimerClass = std::mem::zeroed();
-                    TCountDownTimerClass::construct(&raw mut _arg0, (((15) * (1)) as i64));
+                    TCountDownTimerClass::construct(&raw mut _arg0, ((15) * (1)));
                     (*this).BorrowedTime = _arg0;
                 });
             }
@@ -9451,13 +9457,13 @@ pub unsafe fn Flag_To_Lose(this: *mut Self) -> bool {
             if (*std::cell::LazyCell::force_mut(&mut *&raw mut IsV107_35)) {
                 (unsafe {
                     let mut _arg0: TCountDownTimerClass = std::mem::zeroed();
-                    TCountDownTimerClass::construct(&raw mut _arg0, (((15) * (3)) as i64));
+                    TCountDownTimerClass::construct(&raw mut _arg0, ((15) * (3)));
                     (*this).BorrowedTime = _arg0;
                 });
             } else {
                 (unsafe {
                     let mut _arg0: TCountDownTimerClass = std::mem::zeroed();
-                    TCountDownTimerClass::construct(&raw mut _arg0, (((15) * (1)) as i64));
+                    TCountDownTimerClass::construct(&raw mut _arg0, ((15) * (1)));
                     (*this).BorrowedTime = _arg0;
                 });
             }
@@ -9472,7 +9478,7 @@ pub unsafe fn Init_Data(
     ) {
         (unsafe { HouseClass::Validate((this).cast_const()) });
         (*this).Credits = {
-            (*this).InitialCredits = (credits as i64);
+            (*this).InitialCredits = credits;
             (*this).InitialCredits
         };
         (*this).VisibleCredits.Current = (*this).Credits;
@@ -10333,13 +10339,13 @@ pub unsafe fn Expert_AI(this: *mut Self) -> i32 {
             let mut h: *mut HouseClass = (unsafe { HouseClass::As_Pointer((*this).Enemy) });
             if (((((h).is_null()) || (!((*h).IsActive != 0))) || ((*h).IsDefeated != 0))
                 || (unsafe { HouseClass::Is_Ally_27((this).cast_const(), (h).cast_const()) }))
-                || (((*h).BScan) == (0_u64))
+                || (((*h).BScan) == (0_u32))
             {
                 (*this).Enemy = HousesType_HOUSE_NONE;
             }
         }
         if (((*this).ActiveBScan != 0) && ((*this).Center != 0))
-            && ((unsafe { TCountDownTimerClass::to_i64(&raw const (*this).Attack) }) == (0_i64))
+            && ((unsafe { TCountDownTimerClass::to_i32(&raw const (*this).Attack) }) == (0))
         {
             let mut close: i32 = 0;
             let mut enemy: HousesType = HousesType_HOUSE_NONE;
@@ -10437,23 +10443,23 @@ pub unsafe fn Expert_AI(this: *mut Self) -> i32 {
             (unsafe { HouseClass::Do_All_To_Hunt((this).cast_const()) });
         } else {
             if (((*this).State as i32) == (StateType_STATE_BUILDUP as i32)) {
-                if ((unsafe { HouseClass::Available_Money((this).cast_const()) }) < (25_i64)) {
+                if ((unsafe { HouseClass::Available_Money((this).cast_const()) }) < (25)) {
                     (*this).State = StateType_STATE_BROKE;
                 }
             }
             if (((*this).State as i32) == (StateType_STATE_BROKE as i32)) {
-                if ((unsafe { HouseClass::Available_Money((this).cast_const()) }) >= (25_i64)) {
+                if ((unsafe { HouseClass::Available_Money((this).cast_const()) }) >= (25)) {
                     (*this).State = StateType_STATE_BUILDUP;
                 }
             }
             if (((*this).State as i32) == (StateType_STATE_ATTACKED as i32))
-                && (((((*this).LATime) + ((15) * (60))) as i64)
+                && ((((*this).LATime) + ((15) * (60)))
                     < (*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_14)))
             {
                 (*this).State = StateType_STATE_BUILDUP;
             }
             if (((*this).State as i32) != (StateType_STATE_ATTACKED as i32))
-                && (((((*this).LATime) + ((15) * (60))) as i64)
+                && ((((*this).LATime) + ((15) * (60)))
                     > (*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_14)))
             {
                 (*this).State = StateType_STATE_ATTACKED;
@@ -10705,8 +10711,8 @@ pub unsafe fn Check_Build_Offense(this: *const Self) -> UrgencyType {
         return (UrgencyType_URGENCY_NONE);
     }
 pub unsafe fn Check_Attack(this: *const Self) -> UrgencyType {
-        if ((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_14)) > (((15) * (60)) as i64))
-            && ((unsafe { TCountDownTimerClass::to_i64(&raw const (*this).Attack) }) == (0_i64))
+        if ((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_14)) > ((15) * (60)))
+            && ((unsafe { TCountDownTimerClass::to_i32(&raw const (*this).Attack) }) == (0))
         {
             if (((*this).State as i32) == (StateType_STATE_ATTACKED as i32)) {
                 return (UrgencyType_URGENCY_LOW);
@@ -10721,12 +10727,12 @@ pub unsafe fn Check_Build_Income(this: *const Self) -> UrgencyType {
 pub unsafe fn Check_Fire_Sale(this: *const Self) -> UrgencyType {
         if ((((*this).State as i32) != (StateType_STATE_ATTACKED as i32))
             && ((*this).CurBuildings != 0))
-            && (!((((*this).ActiveBScan)
-                & (((((((1_i64) << (StructType_STRUCT_BARRACKS as i32))
+            && (!((((*this).ActiveBScan as i64)
+                & ((((((1_i64) << (StructType_STRUCT_BARRACKS as i32))
                     | ((1_i64) << (StructType_STRUCT_CONST as i32)))
                     | ((1_i64) << (StructType_STRUCT_AIRSTRIP as i32)))
                     | ((1_i64) << (StructType_STRUCT_WEAP as i32)))
-                    | ((1_i64) << (StructType_STRUCT_HELIPAD as i32))) as u64))
+                    | ((1_i64) << (StructType_STRUCT_HELIPAD as i32))))
                 != 0))
         {
             return (UrgencyType_URGENCY_CRITICAL);
@@ -10738,10 +10744,10 @@ pub unsafe fn Check_Build_Engineer(this: *const Self) -> UrgencyType {
     }
 pub unsafe fn Check_Raise_Money(this: *const Self) -> UrgencyType {
         let mut urgency: UrgencyType = UrgencyType_URGENCY_NONE;
-        if ((unsafe { HouseClass::Available_Money(this) }) < (100_i64)) {
+        if ((unsafe { HouseClass::Available_Money(this) }) < (100)) {
             urgency = UrgencyType_URGENCY_LOW;
         }
-        if ((unsafe { HouseClass::Available_Money(this) }) < (2000_i64))
+        if ((unsafe { HouseClass::Available_Money(this) }) < (2000))
             && (!(unsafe { HouseClass::Can_Make_Money(this) }))
         {
             (unsafe {
@@ -10776,7 +10782,7 @@ pub unsafe fn Check_Raise_Power(this: *const Self) -> UrgencyType {
     }
 pub unsafe fn AI_Attack(this: *mut Self, mut _a0: UrgencyType) -> bool {
         let mut shuffle: bool = !((((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_14))
-            > (((15) * (60)) as i64))
+            > ((15) * (60)))
             && (!((*this).CurBuildings != 0)))
             || (unsafe { Percent_Chance_138(33) }));
         let mut forced: bool = (((*this).CurBuildings) == (0_u32));
@@ -10907,9 +10913,8 @@ pub unsafe fn AI_Attack(this: *mut Self, mut _a0: UrgencyType) -> bool {
             let mut _arg0: TCountDownTimerClass = std::mem::zeroed();
             TCountDownTimerClass::construct(
                 &raw mut _arg0,
-                ((((*std::cell::LazyCell::force_mut(&mut *&raw mut Rule_23)).AttackInterval)
-                    * (unsafe { Random_Pick_90((((15) * (60)) / (2)), (((15) * (60)) * (2))) }))
-                    as i64),
+                (((*std::cell::LazyCell::force_mut(&mut *&raw mut Rule_23)).AttackInterval)
+                    * (unsafe { Random_Pick_90((((15) * (60)) / (2)), (((15) * (60)) * (2))) })),
             );
             (*this).Attack = _arg0;
         });
@@ -11059,8 +11064,7 @@ pub unsafe fn AI_Building(this: *mut Self) -> i32 {
             });
             let mut choiceptr: *mut HouseClass_BuildChoiceClass = std::ptr::null_mut();
             let mut stype: StructType = StructType_STRUCT_NONE;
-            let mut money: i32 =
-                ((unsafe { HouseClass::Available_Money((this).cast_const()) }) as i32);
+            let mut money: i32 = (unsafe { HouseClass::Available_Money((this).cast_const()) });
             let mut hasincome: bool =
                 (((((*this).BQuantity[(StructType_STRUCT_REFINERY) as usize]) > (0))
                     && (!((*this).IsTiberiumShort != 0)))
@@ -11388,7 +11392,7 @@ pub unsafe fn AI_Building(this: *mut Self) -> i32 {
             {
                 let mut airthreat: bool = false;
                 let mut threat_quantity: i32 = 0;
-                if (!((enemy).is_null())) && (((*enemy).AScan) != (0_u64)) {
+                if (!((enemy).is_null())) && (((*enemy).AScan) != (0_u32)) {
                     airthreat = true;
                     threat_quantity = ((*enemy).CurAircraft as i32);
                 }
@@ -11403,7 +11407,7 @@ pub unsafe fn AI_Building(this: *mut Self) -> i32 {
                                     && (!(unsafe {
                                         HouseClass::Is_Ally_26((this).cast_const(), house)
                                     })))
-                                    && (((*h).AScan) != (0_u64))
+                                    && (((*h).AScan) != (0_u32))
                                 {
                                     airthreat = true;
                                     break 'loop_;
@@ -11783,10 +11787,9 @@ pub unsafe fn AI_Unit(this: *mut Self) -> i32 {
                                 _house,
                             )
                         }))
-                        && (((unsafe {
+                        && ((unsafe {
                             TechnoTypeClass::Cost_Of(&raw const (*(unsafe { UnitTypeClass::As_Reference(utype) } as *const TechnoTypeClass)))
-                        }) as i64)
-                            <= (unsafe { HouseClass::Available_Money((this).cast_const()) }))
+                        }) <= (unsafe { HouseClass::Available_Money((this).cast_const()) }))
                     {
                         if ((bestval) == (-1_i32)) || ((bestval) < (counter[(utype) as usize])) {
                             bestval = counter[(utype) as usize];
@@ -11894,8 +11897,7 @@ pub unsafe fn AI_Infantry(this: *mut Self) -> i32 {
                                     > ((*this).IQuantity[(index) as usize])))
                                 || ((unsafe { HouseClass::Available_Money((this).cast_const()) })
                                     > ((*std::cell::LazyCell::force_mut(&mut *&raw mut Rule_23))
-                                        .InfantryReserve
-                                        as i64)))
+                                        .InfantryReserve)))
                                 || (((*this).CurInfantry)
                                     < (((*this).CurBuildings).wrapping_mul(
                                         ((*std::cell::LazyCell::force_mut(&mut *&raw mut Rule_23))
@@ -12119,14 +12121,16 @@ pub unsafe fn Tracking_Add(this: *mut Self, mut techno: *const TechnoClass) {
                     (*this).CurBuildings.postfix_inc();
                     building = (*(unsafe { TechnoClass::Class_Of(&raw const (*techno)) } as *const BuildingTypeClass)).Type;
                     (*this).BQuantity[(building) as usize].postfix_inc();
-                    (*this).BScan |= (((1_i64) << (building as i32)) as u64);
+                    (*this).BScan =
+                        (((*this).BScan as i64) | ((1_i64) << (building as i32))) as u32;
                     break 'switch;
                 }
                 __v if __v == (RTTIType_RTTI_AIRCRAFT as i32) => {
                     (*this).CurAircraft.postfix_inc();
                     aircraft = (*(unsafe { TechnoClass::Class_Of(&raw const (*techno)) } as *const AircraftTypeClass)).Type;
                     (*this).AQuantity[(aircraft) as usize].postfix_inc();
-                    (*this).AScan |= (((1_i64) << (aircraft as i32)) as u64);
+                    (*this).AScan =
+                        (((*this).AScan as i64) | ((1_i64) << (aircraft as i32))) as u32;
                     break 'switch;
                 }
                 __v if __v == (RTTIType_RTTI_INFANTRY as i32) => {
@@ -12134,7 +12138,8 @@ pub unsafe fn Tracking_Add(this: *mut Self, mut techno: *const TechnoClass) {
                     infantry = (*(unsafe { TechnoClass::Class_Of(&raw const (*techno)) } as *const InfantryTypeClass)).Type;
                     if !((*(techno as *mut InfantryClass)).IsTechnician != 0) {
                         (*this).IQuantity[(infantry) as usize].postfix_inc();
-                        (*this).IScan |= (((1_i64) << (infantry as i32)) as u64);
+                        (*this).IScan =
+                            (((*this).IScan as i64) | ((1_i64) << (infantry as i32))) as u32;
                     }
                     break 'switch;
                 }
@@ -12142,7 +12147,7 @@ pub unsafe fn Tracking_Add(this: *mut Self, mut techno: *const TechnoClass) {
                     (*this).CurUnits.postfix_inc();
                     unit = (*(unsafe { TechnoClass::Class_Of(&raw const (*techno)) } as *const UnitTypeClass)).Type;
                     (*this).UQuantity[(unit) as usize].postfix_inc();
-                    (*this).UScan |= (((1_i64) << (unit as i32)) as u64);
+                    (*this).UScan = (((*this).UScan as i64) | ((1_i64) << (unit as i32))) as u32;
                     break 'switch;
                 }
                 _ => {
@@ -12278,14 +12283,14 @@ pub unsafe fn Recalc_Attributes() {
                     )
                 }));
                 if !((house).is_null()) {
-                    (*house).BScan = 0_u64;
-                    (*house).ActiveBScan = 0_u64;
-                    (*house).IScan = 0_u64;
-                    (*house).ActiveIScan = 0_u64;
-                    (*house).UScan = 0_u64;
-                    (*house).ActiveUScan = 0_u64;
-                    (*house).AScan = 0_u64;
-                    (*house).ActiveAScan = 0_u64;
+                    (*house).BScan = 0_u32;
+                    (*house).ActiveBScan = 0_u32;
+                    (*house).IScan = 0_u32;
+                    (*house).ActiveIScan = 0_u32;
+                    (*house).UScan = 0_u32;
+                    (*house).ActiveUScan = 0_u32;
+                    (*house).AScan = 0_u32;
+                    (*house).ActiveAScan = 0_u32;
                 }
             }
             index.postfix_inc();
@@ -12306,11 +12311,14 @@ pub unsafe fn Recalc_Attributes() {
                     )
                 }))
                 .cast_const();
-                (*(*unit).House).UScan |= (((1_i64) << ((*(*unit).Class).Type as i32)) as u64);
+                (*(*unit).House).UScan = (((*(*unit).House).UScan as i64)
+                    | ((1_i64) << ((*(*unit).Class).Type as i32)))
+                    as u32;
                 if ((*unit).IsLocked != 0) {
                     if !((*unit).IsInLimbo != 0) {
-                        (*(*unit).House).ActiveUScan |=
-                            (((1_i64) << ((*(*unit).Class).Type as i32)) as u64);
+                        (*(*unit).House).ActiveUScan = (((*(*unit).House).ActiveUScan as i64)
+                            | ((1_i64) << ((*(*unit).Class).Type as i32)))
+                            as u32;
                     }
                 }
             }
@@ -12332,12 +12340,15 @@ pub unsafe fn Recalc_Attributes() {
                     )
                 }))
                 .cast_const();
-                (*(*infantry).House).IScan |=
-                    (((1_i64) << ((*(*infantry).Class).Type as i32)) as u64);
+                (*(*infantry).House).IScan = (((*(*infantry).House).IScan as i64)
+                    | ((1_i64) << ((*(*infantry).Class).Type as i32)))
+                    as u32;
                 if ((*infantry).IsLocked != 0) {
                     if !((*infantry).IsInLimbo != 0) {
-                        (*(*infantry).House).ActiveIScan |=
-                            (((1_i64) << ((*(*infantry).Class).Type as i32)) as u64);
+                        (*(*infantry).House).ActiveIScan = (((*(*infantry).House).ActiveIScan
+                            as i64)
+                            | ((1_i64) << ((*(*infantry).Class).Type as i32)))
+                            as u32;
                     }
                 }
             }
@@ -12359,12 +12370,15 @@ pub unsafe fn Recalc_Attributes() {
                     )
                 }))
                 .cast_const();
-                (*(*aircraft).House).AScan |=
-                    (((1_i64) << ((*(*aircraft).Class).Type as i32)) as u64);
+                (*(*aircraft).House).AScan = (((*(*aircraft).House).AScan as i64)
+                    | ((1_i64) << ((*(*aircraft).Class).Type as i32)))
+                    as u32;
                 if ((*aircraft).IsLocked != 0) {
                     if !((*aircraft).IsInLimbo != 0) {
-                        (*(*aircraft).House).ActiveAScan |=
-                            (((1_i64) << ((*(*aircraft).Class).Type as i32)) as u64);
+                        (*(*aircraft).House).ActiveAScan = (((*(*aircraft).House).ActiveAScan
+                            as i64)
+                            | ((1_i64) << ((*(*aircraft).Class).Type as i32)))
+                            as u32;
                     }
                 }
             }
@@ -12387,14 +12401,18 @@ pub unsafe fn Recalc_Attributes() {
                 }))
                 .cast_const();
                 if (((*(*building).Class).Type as i32) < (32)) {
-                    (*(*building).House).BScan |=
-                        (((1_i64) << ((*(*building).Class).Type as i32)) as u64);
+                    (*(*building).House).BScan = (((*(*building).House).BScan as i64)
+                        | ((1_i64) << ((*(*building).Class).Type as i32)))
+                        as u32;
                     if ((*building).IsLocked != 0) {
                         if !((*building).IsInLimbo != 0) {
-                            (*(*building).House).ActiveBScan |=
-                                (((1_i64) << ((*(*building).Class).Type as i32)) as u64);
-                            (*(*building).House).OldBScan |=
-                                (((1_i64) << ((*(*building).Class).Type as i32)) as u64);
+                            (*(*building).House).ActiveBScan = (((*(*building).House).ActiveBScan
+                                as i64)
+                                | ((1_i64) << ((*(*building).Class).Type as i32)))
+                                as u32;
+                            (*(*building).House).OldBScan = (((*(*building).House).OldBScan as i64)
+                                | ((1_i64) << ((*(*building).Class).Type as i32)))
+                                as u32;
                         }
                     }
                 }
@@ -13225,7 +13243,7 @@ unsafe impl<T> Sync for _val_120_SyncCell<T> {}
 unsafe impl<T> Send for _val_120_SyncCell<T> {}
 
 unsafe fn __static_init__val_120() -> _val_120_SyncCell<[i32; 9]> {
-    _val_120_SyncCell(unsafe { 
+    _val_120_SyncCell(unsafe {
     [
         ((-(((((1) << (6)) + ((4) - (1))) / (4)) + (2))) - (1)),
         -(((((1) << (6)) + ((4) - (1))) / (4)) + (2)),
@@ -13270,7 +13288,7 @@ unsafe impl<T> Sync for _thr_121_SyncCell<T> {}
 unsafe impl<T> Send for _thr_121_SyncCell<T> {}
 
 unsafe fn __static_init__thr_121() -> _thr_121_SyncCell<[i32; 9]> {
-    _thr_121_SyncCell(unsafe {  [2, 1, 2, 1, 0, 1, 2, 1, 2] 
+    _thr_121_SyncCell(unsafe {  [2, 1, 2, 1, 0, 1, 2, 1, 2]
     })
 }
 
@@ -13307,14 +13325,14 @@ unsafe impl<T> Sync for BuildChoice_91_SyncCell<T> {}
 unsafe impl<T> Send for BuildChoice_91_SyncCell<T> {}
 
 unsafe fn __static_init_BuildChoice_91() -> BuildChoice_91_SyncCell<TFixedIHeapClass_HouseClass_BuildChoiceClass_> {
-    BuildChoice_91_SyncCell(unsafe { 
+    BuildChoice_91_SyncCell(unsafe {
         {
             let mut __v: TFixedIHeapClass_HouseClass_BuildChoiceClass_ =
                 std::mem::zeroed();
-            
+
             __v
         }
-    
+
     })
 }
 
@@ -13367,7 +13385,7 @@ unsafe impl<T> Sync for _zones_142_SyncCell<T> {}
 unsafe impl<T> Send for _zones_142_SyncCell<T> {}
 
 unsafe fn __static_init__zones_142() -> _zones_142_SyncCell<[ZoneType; 5]> {
-    _zones_142_SyncCell(unsafe { 
+    _zones_142_SyncCell(unsafe {
     [
         ZoneType_ZONE_CORE,
         ZoneType_ZONE_NORTH,
@@ -13415,7 +13433,7 @@ unsafe impl<T> Sync for _types_145_SyncCell<T> {}
 unsafe impl<T> Send for _types_145_SyncCell<T> {}
 
 unsafe fn __static_init__types_145() -> _types_145_SyncCell<[anon_144; 8]> {
-    _types_145_SyncCell(unsafe { 
+    _types_145_SyncCell(unsafe {
     [
         anon_144 {
             Structure: StructType_STRUCT_BIO_LAB,
@@ -13490,7 +13508,7 @@ unsafe impl<T> Sync for _types_147_SyncCell<T> {}
 unsafe impl<T> Send for _types_147_SyncCell<T> {}
 
 unsafe fn __static_init__types_147() -> _types_147_SyncCell<[anon_146; 13]> {
-    _types_147_SyncCell(unsafe { 
+    _types_147_SyncCell(unsafe {
     [
         anon_146 {
             Structure: StructType_STRUCT_BIO_LAB,

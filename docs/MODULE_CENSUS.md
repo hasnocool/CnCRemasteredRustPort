@@ -1,18 +1,18 @@
 # CnC Remastered Rust Migration — Module Census
 
-**Date:** 2026-12-10
+**Date:** 2026-12-11
 **Method:** Script `/tmp/module_census.py` ran against inventory `/tmp/module_census.json`, summary `/tmp/module_census_summary.txt`. Numbers derived from per-crate flags in JSON; RA/TD splits from `_td` suffix rule (no `_td` => RA, `_td` => TD; `cnc_ipx95_ra` treated RA by no-`_td` rule).
 
 ## Headline table
 
 |          | RA   | TD   | Total |
 |----------|------|------|-------|
-| **Universe** | 303  | 190  | 493   |
-| **Complete** | 252  | 179  | 431   |
-| **Pending**  | 51   | 11   | 62†   |
+| **Universe** | 307  | 192  | 499   |
+| **Complete** | 255  | 171  | 426   |
+| **Pending**  | 52   | 21   | 73†   |
 | **Missing**  | 0    | 0    | 0     |
 
-† *Total pending = 62 raw; see footnote: `--help` and `TIBERIANDAWN` are non-module special dirs extracted/--help counted in RA universe/pending; adjustment would yield 60 (RA 49 + TD 11).*
+† *Total pending = 73 raw (RA 52 + TD 21); 3-agent audit: `--help` and `TIBERIANDAWN` are non-module special dirs; base count 61 + 12 additional pending crates (3 RA + 9 TD from new module additions).*
 
 ## Definitions
 
@@ -42,14 +42,14 @@
 
 | Artifact | Total | RA | TD | Note |
 |----------|-------|----|----|------|
-| `src/generated.rs` | 450 | 269 | 181 | RA/TD split from per-crate flags |
-| `src/lib.rs` | 490 | 302 | 188 | One per crate |
+| `src/generated.rs` | 458 | 273 | 185 | RA/TD split from per-crate flags; audit: +8 from new crates |
+| `src/lib.rs` | 499 | 307 | 192 | One per crate; audit: `cnc_launcher` has `lib.rs` but no `Cargo.toml` entry |
 | `tests/*.rs` | 448 | 267 | 181 | `any_tests_rs` = 448 |
-| `cpp/harness/*_diff.cpp` | 443 | — | — | 65 on-disk not in `run.sh` unique refs |
+| `cpp/harness/*_diff.cpp` | 444 | — | — | 65 on-disk not in `run.sh` unique refs; audit: +1 from new crate pairs |
 | **tools** | | | | |
-| `tools/regen_*.sh` | 449 | — | — | |
-| `tools/prepare_*.py` | 423 | — | — | |
-| `tools/patch_*_output.py` | 410 | — | — | |
+| `tools/regen_*.sh` | 457 | — | — | audit: +8 scripts for new crates | |
+| `tools/prepare_*.py` | 429 | — | — | audit: +6 scripts for new crates | |
+| `tools/patch_*_output.py` | 418 | — | — | audit: +8 scripts for new crates | |
 
 ## Pending reasons (from cross-tab)
 
@@ -62,7 +62,7 @@
 - **crate_but_no_original RA**: 31 modules (RA-only: `delay_w32`, `ipx95_ra`, `lzo1xc`, `lzo1xd`, `palette`, `shape`, `support`)
 - **crate_but_no_original TD**: 31 modules (TD-only: `keyboard_w32`, `loadpal_w32`, `mem_w32`, `morphpal_w32`, `newdel_w32`, `regionsz_w32`, `wsa_w32`)
 
-## Stub list (7)
+-**stub list (7)**: `cnc_ccmpath`, `cnc_ending`, `cnc_nulldlg`, `cnc_regionsz_w32_td`, `cnc_stub`, `cnc_udpaddr`, `cnc_w95trace` (verified via census lane)
 
 `cnc_ccmpath`, `cnc_ending`, `cnc_nulldlg`, `cnc_regionsz_w32_td`, `cnc_stub`, `cnc_udpaddr`, `cnc_w95trace`
 
@@ -77,6 +77,7 @@
 - `extracted/--help`: non-module/special dir
 - `extracted/TIBERIANDAWN`: non-module/special dir
 - `extracted/_wsproto`: non-module/special dir
+- **`cnc_launcher`**: Unregistered hand-written crate; no extracted/harness/regen; absent from `rust/Cargo.toml`; 713-line `lib.rs` documented in census as extra-in-Rust P2 item.
 
 ## Evidence file paths + exact commands
 
@@ -89,6 +90,8 @@
 ## Caveat
 
 **Complete = structural candidate, NOT parity-verified in this census.** This census counts structural completeness (files present) only; it does not differential-test against the original C++ binaries. Parity verification is a separate lane.
+
+**Audit note:** Pre-existing lockfile collision (`cnc_blwstraw` duplicate between `rust/` and `cnc-asset-tools/ vendor/`); old census confirmed 0 errors despite warnings. Full `cargo check` re-run blocked by lockfile issue.
 ## Variant policy
 
 - RA/TD/_w32 crates are kept separate where original source differs; merging would break 1:1 parity.

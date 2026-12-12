@@ -100,7 +100,7 @@ impl Default for TemplateTypeClass {
         unsafe {
             {
                 let mut __v: TemplateTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -214,7 +214,7 @@ impl Default for CellClass {
         unsafe {
             {
                 let mut __v: CellClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -288,7 +288,7 @@ impl Default for MapClass {
         unsafe {
             {
                 let mut __v: MapClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -398,7 +398,7 @@ impl Default for TemplateHeapClass {
         unsafe {
             {
                 let mut __v: TemplateHeapClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -426,7 +426,7 @@ impl Default for TemplateTypeHeapClass {
         unsafe {
             {
                 let mut __v: TemplateTypeHeapClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -870,7 +870,7 @@ unsafe impl<T> Sync for noup_13_SyncCell<T> {}
 unsafe impl<T> Send for noup_13_SyncCell<T> {}
 
 unsafe fn __static_init_noup_13() -> noup_13_SyncCell<bool> {
-    noup_13_SyncCell(unsafe {  false 
+    noup_13_SyncCell(unsafe {  false
     })
 }
 

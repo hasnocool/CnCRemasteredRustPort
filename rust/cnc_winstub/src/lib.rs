@@ -131,7 +131,7 @@ pub unsafe extern "C" fn cnc_winstub_window_dialog_box(
     hinst: *mut c_void,
     tmpl: *const c_char,
     owner: *mut c_void,
-    dlg: i64,
+    dlg: *mut c_void,
 ) {
     g::Window_Dialog_Box_64(hinst, tmpl, owner, dlg);
 }
@@ -149,8 +149,8 @@ pub extern "C" fn cnc_winstub_any_locked() -> i32 {
 #[no_mangle]
 pub unsafe extern "C" fn cnc_winstub_flag_to_set_palette(
     palette: *mut u8,
-    numbytes: i64,
-    slowpal: u64,
+    numbytes: i32,
+    slowpal: u32,
 ) {
     g::Flag_To_Set_Palette_73(palette, numbytes, slowpal);
 }
@@ -161,7 +161,7 @@ pub extern "C" fn cnc_winstub_check_vq_palette_set() {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_winstub_set_palette(palette: *mut u8, numbytes: i64, slowpal: u64) {
+pub unsafe extern "C" fn cnc_winstub_set_palette(palette: *mut u8, numbytes: i32, slowpal: u32) {
     g::SetPalette_75(palette, numbytes, slowpal);
 }
 
@@ -184,7 +184,7 @@ pub unsafe extern "C" fn cnc_winstub_read_pcx_file(
     name: *mut c_char,
     palette: *mut c_char,
     buff: *mut c_void,
-    size: i64,
+    size: i32,
 ) -> *mut c_void {
     g::Read_PCX_File_78(name, palette, buff, size) as *mut c_void
 }

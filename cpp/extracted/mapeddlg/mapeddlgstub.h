@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // Stub closure for REDALERT/MAPEDDLG.CPP (cnc_mapeddlg): the reached
 // slice of the scenario-dialog machinery -- Scen/Session state,
 // HouseClass/HouseStaticClass tables, trigger types, gadget and
@@ -25,7 +28,7 @@
 #define FALSE 0
 #endif
 
-typedef long COORDINATE;
+typedef cnc_long COORDINATE;
 typedef signed short LEPTON;
 typedef int CELL;
 typedef int KeyNumType;
@@ -75,7 +78,7 @@ inline LEPTON Coord_Y(COORDINATE coord) { return (LEPTON)(short)((coord >> 16) &
 inline int Coord_XCell(COORDINATE coord) { return (int)(unsigned char)(Coord_X(coord) >> 8); }
 inline int Coord_YCell(COORDINATE coord) { return (int)(unsigned char)(Coord_Y(coord) >> 8); }
 inline CELL Coord_Cell(COORDINATE coord) { return XY_Cell(Coord_XCell(coord), Coord_YCell(coord)); }
-inline COORDINATE XY_Coord(LEPTON x, LEPTON y) { return (COORDINATE)(((long)(unsigned short)y << 16) | (unsigned short)x); }
+inline COORDINATE XY_Coord(LEPTON x, LEPTON y) { return (COORDINATE)(((cnc_long)(unsigned short)y << 16) | (unsigned short)x); }
 inline COORDINATE Cell_Coord(CELL cell) { return XY_Coord((LEPTON)((Cell_X(cell) << 8) + 128), (LEPTON)((Cell_Y(cell) << 8) + 128)); }
 
 typedef int HousesType;
@@ -160,7 +163,7 @@ struct HouseStaticClass {
 	int MaxUnit;
 	int MaxInfantry;
 	int IQ;
-	long Allies;
+	cnc_long Allies;
 	HouseStaticClass(void) : InitialCredits(0), TechLevel(0), Edge(0), MaxUnit(0), MaxInfantry(0), IQ(0), Allies(0) {}
 };
 
@@ -170,7 +173,7 @@ class HouseClass {
 		HouseTypeClass const *Class;
 		bool IsHuman;
 		bool IsPlayerControl;
-		long Allies;
+		cnc_long Allies;
 		int RemapColor;
 		HouseStaticClass Control;
 		HouseClass(void) : Idx(0), Class(0), IsHuman(false), IsPlayerControl(false), Allies(0), RemapColor(0) {}
@@ -187,7 +190,7 @@ class TriggerTypeClass {
 		static void *operator new(size_t size) throw();
 		static void operator delete(void *ptr);
 		bool Edit(void);
-		long As_Target(void);
+		cnc_long As_Target(void);
 		int Attaches_To(void);
 };
 
@@ -576,7 +579,7 @@ void Show_Mouse(void);
 void Call_Back(void);
 void Flag_To_Redraw(bool redraw);
 void Flag_Cell(CELL cell);
-void Detach_This_From_All(long target, bool all);
+void Detach_This_From_All(cnc_long target, bool all);
 void Clear_Scenario(void);
 void Fill_In_Data(void);
 int Read_Scenario_INI(char const *name);

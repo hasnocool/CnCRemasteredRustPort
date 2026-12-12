@@ -123,7 +123,7 @@ pub fn recorder_set_next_timer_id(v: u32) {
         generated::CNC_TIMERINI_W32_TD_SetNextTimerId(v);
     }
 }
-pub fn recorder_set_last_error(v: u64) {
+pub fn recorder_set_last_error(v: u32) {
     unsafe {
         generated::CNC_TIMERINI_W32_TD_SetLastError(v);
     }
@@ -240,7 +240,7 @@ pub extern "C" fn cnc_timerini_w32_td_set_next_timer_id(v: u32) {
     recorder_set_next_timer_id(v);
 }
 #[no_mangle]
-pub extern "C" fn cnc_timerini_w32_td_set_last_error(v: u64) {
+pub extern "C" fn cnc_timerini_w32_td_set_last_error(v: u32) {
     recorder_set_last_error(v);
 }
 #[no_mangle]

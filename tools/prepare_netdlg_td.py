@@ -39,6 +39,9 @@ import re
 import subprocess
 import sys
 from pathlib import Path
+import json
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from class_hierarchy import scan_hierarchy
 
 REPO = Path(__file__).resolve().parent.parent
 DEFAULT = REPO / "cpp" / "extracted" / "netdlg_td"
@@ -129,6 +132,31 @@ def compile_all(root):
                 % (name, "\n".join(errors[:5]) or result.stderr.strip()))
 
 
+HOIST_ONLY_PAIRS = [
+    ("ControlClass", "GadgetClass"),
+    ("ToggleClass", "ControlClass"),
+    ("TextButtonClass", "ToggleClass"),
+    ("EditClass", "ControlClass"),
+    ("ListClass", "ControlClass"),
+    ("ColorListClass", "ListClass"),
+    ("GaugeClass", "ControlClass"),
+]
+
+def write_hierarchy(root: Path) -> None:
+    """Write hierarchy.json from the module headers for normalize."""
+    texts = {
+        h.name: h.read_text(errors="replace")
+        for h in sorted(root.glob("*.h"))
+    }
+    manifest = scan_hierarchy(texts, hoist_only_pairs=HOIST_ONLY_PAIRS)
+    keep = set(HOIST_ONLY_PAIRS)
+    manifest["pairs"] = [
+        p for p in manifest["pairs"]
+        if (p["derived"], p["base"]) in keep]
+    (root / "hierarchy.json").write_text(
+        json.dumps(manifest, indent=2) + "\n")
+
+
 def main():
     root = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT
     pristine = PRISTINE.read_bytes().decode("latin-1")
@@ -170,14 +198,19 @@ def main():
             raise SystemExit("prepare_netdlg_td: %s include not found once" % old)
         derived = derived.replace(old, new, 1)
     dest = root / "netdlg_td.cpp"
-    dest.write_text(derived, encoding="latin-1")
-    # Verbatim apart from the routing above.
+    # Pin-aware: the stub is pinned in place by regen's cnc_long pass, so
+    # pin the derived TU too; otherwise the fresh unpinned TU mismatches
+    # the pinned stub (MAX deduction, Compute_Name_CRC return type,
+    # Add_CRC argument). MEMBERS below still check the unpinned text.
+    from cnc_long import pin_long
+    dest.write_text(pin_long(derived), encoding="latin-1")
+    # Verbatim apart from the routing above (and the pin).
     expect = PRISTINE.read_bytes().decode("latin-1")
     for old, new in (('#include "function.h"', '#include "netdlg_td.h"'),
                      ('#include "tcpip.h"\n', ""),
                      ('#include "ccdde.h"\n', "")):
         expect = expect.replace(old, new, 1)
-    assert dest.read_bytes().decode("latin-1") == expect, "extraction is not verbatim apart from routing"
+    assert dest.read_bytes().decode("latin-1") == pin_long(expect), "extraction is not verbatim apart from routing"
     for member in MEMBERS:
         if member not in derived:
             raise SystemExit("prepare_netdlg_td: missing body %r" % member)
@@ -185,13 +218,19 @@ def main():
         raise SystemExit("prepare_netdlg_td: umbrella include survived")
 
     stub = (root / "netdlgstub_td.h").read_text()
+    # Pin-aware: regen's cnc_long pass rewrites the stub in place
+    # (`unsigned long` -> `cnc_ulong`), so normalise pinned forms back
+    # before checking the shipped spellings.
+    stub_check = re.sub(r"\bcnc_ulong\b", "unsigned long", stub)
+    stub_check = re.sub(r"\bcnc_long\b", "long", stub_check)
     for needle in STUB_REQUIRED:
-        if needle not in stub:
+        if needle not in stub_check:
             raise SystemExit("prepare_netdlg_td: stub missing %r" % needle)
     header = (root / "netdlg_td.h").read_text()
     if '#include "netdlgstub_td.h"' not in header:
         raise SystemExit("prepare_netdlg_td: netdlg_td.h does not route at the stub")
     compile_all(root)
+    write_hierarchy(root)
     print("prepare_netdlg_td: wrote %s (%d bytes), compiles clean" % (dest, len(derived.encode("latin-1"))))
     return 0
 

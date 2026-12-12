@@ -24,6 +24,7 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from cnc_long import pin_long, ws_eq
 
 DEFAULT = Path(__file__).resolve().parent.parent / "cpp" / "extracted" / "sidebarglyphx_td"
 
@@ -149,7 +150,11 @@ def assert_closure(root: Path) -> None:
     repo_root = Path(__file__).resolve().parent.parent
     pristine = (repo_root / "CnC_Remastered_Collection" / "TIBERIANDAWN" / "SIDEBARGlyphx.CPP").read_text()
     expect = pristine.replace('#include\t"function.h"\n#include "SidebarGlyphx.h"', '#include "sidebarglyphx_td.h"', 1)
-    if source != expect:
+    # Pin-aware: regen's cnc_long pass rewrites sidebarglyphx_td.cpp in
+    # place, so accept the verbatim routing or its pinned form, ignoring
+    # trailing whitespace.
+    pinned = pin_long(expect)
+    if not (ws_eq(source, expect) or ws_eq(source, pinned)):
         raise SystemExit("prepare_sidebarglyphx_td: cpp is not verbatim apart from routing")
 
     if "function.h" in source or "function.h" in header:

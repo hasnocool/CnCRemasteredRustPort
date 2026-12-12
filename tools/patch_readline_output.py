@@ -113,7 +113,8 @@ def main() -> int:
 
     # The base `Straw` impl forwards to `Get_From_3`, which lives in STRAW.CPP
     # and is not part of this closure. The struct stays (FileStraw's hoisted
-    # prefix names it); the one-method impl goes.
+    # prefix names it; hoist_only pair (FileStraw, Straw) in
+    # prepare_readline.py via hierarchy.json); the one-method impl goes.
     m = re.search(r"impl\s+Straw\s*\{", text)
     if not m:
         raise SystemExit("patch_readline_output: no Straw impl to drop")

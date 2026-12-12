@@ -13,7 +13,9 @@ constructor call entirely.
 The post-pass therefore rebuilds the single concrete struct the shipped class
 actually is, using the translated bodies unchanged where they exist:
 
-* flatten the reached base fields in front of ``PortHandle``/``SendBuf``;
+* base fields hoisted by normalize --hierarchy (hoist_only pair in
+  prepare); the rebuilt struct below takes its field list from that
+  hoisted derived struct, pub-ified;
 * merge the shipped base constructor (eight parameters, the last defaulted)
   with the derived constructor, so ``MaxPacketLen`` and ``SendBuf`` are sized
   from the same pinned 32-bit ``sizeof(CommHeaderType) == 8``;
@@ -174,25 +176,25 @@ def main() -> int:
     crc = text[crc_i:crc_end]
     overhead = text[overhead_i:overhead_end]
 
+    # Field list from the normalize-hoisted derived struct, pub-ified.
+    derived_block = struct_block("NullModemConnClass")
+    hoisted_fields = []
+    for line in derived_block.splitlines():
+        fm = re.match(r"\s*(?:pub\s+)?(\w+)\s*:\s*(.+?),?\s*$", line)
+        if fm:
+            hoisted_fields.append("    pub %s: %s," % (fm.group(1), fm.group(2)))
+    if [re.match(r"\s*(?:pub\s+)?(\w+)\s*:", l).group(1)
+            for l in hoisted_fields] != list(BASE_FIELDS + DERIVED_FIELDS):
+        raise SystemExit(
+            "patch_nullconn_output: hoisted field list drifted: %r"
+            % (hoisted_fields,))
+
     module = """\
 %s%s
 #[repr(C)]
 #[derive(Clone)]
 pub struct NullModemConnClass {
-    pub MaxPacketLen: i32,
-    pub PacketBuf: *mut c_char,
-    pub MagicNum: u16,
-    pub RetryDelta: u32,
-    pub MaxRetries: u32,
-    pub Timeout: u32,
-    pub NumRecNoAck: u32,
-    pub NumRecAck: u32,
-    pub NumSendNoAck: u32,
-    pub NumSendAck: u32,
-    pub LastSeqID: u32,
-    pub LastReadID: u32,
-    pub PortHandle: *mut c_void,
-    pub SendBuf: *mut c_char,
+%s
 }
 
 impl NullModemConnClass {
@@ -246,7 +248,7 @@ impl NullModemConnClass {
 }
 
 pub unsafe fn __cpp2rust_init_globals() {}
-""" % (preamble, value_types, base_body, derived_body, actual,
+""" % (preamble, value_types, "\n".join(hoisted_fields), base_body, derived_body, actual,
        derived_init_body, send, crc, overhead)
 
     # Post-state assertions.

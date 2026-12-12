@@ -45,7 +45,7 @@ MEMBERS = (
     "bool TechnoClass::Revealed(HouseClass * house)",
     "void TechnoClass::Hidden(void)",
     "bool TechnoClass::Mark(MarkType mark)",
-    "RadioMessageType TechnoClass::Receive_Message(RadioClass * from, RadioMessageType message, long & param)",
+    "RadioMessageType TechnoClass::Receive_Message(RadioClass * from, RadioMessageType message, cnc_long & param)",
     "void TechnoClass::Per_Cell_Process(bool )",
     "void TechnoClass::Draw_It(int x, int y, WindowNumberType window)",
     "bool TechnoClass::Unlimbo(COORDINATE coord, DirType dir)",

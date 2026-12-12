@@ -14,7 +14,7 @@
 # defines.
 #
 # `tools/patch_dllinterface_td_output.py` is the post-step: trailing-comma
-# fixes, base-field hoisting, missing virtual-method injections, the
+# fixes, missing virtual-method injections, the
 # derived-to-base pointer casts, the pack(1) wire-struct pinning, and
 # the strcat/snprintf/srand/rand/malloc/calloc reroutes onto the crate
 # helpers in lib.rs.
@@ -25,6 +25,7 @@ export PATH="$HOME/.cargo/bin:$PATH"
 cpp2rust="${CPP2RUST:-$root/tools/run_cpp2rust.sh}"
 [[ -x "$cpp2rust" ]] || { echo "cpp2rust not found (set CPP2RUST=...)" >&2; exit 1; }
 python3 "$root/tools/prepare_dllinterface_td.py" cpp/extracted/dllinterface_td
+find "$root/cpp/extracted/dllinterface_td" \( -name '*.cpp' -o -name '*.h' -o -name '*.hpp' \) -print0 | xargs -0 -r python3 "$root/tools/cnc_long.py"
 cd cpp/extracted/dllinterface_td
 python3 - <<'PY'
 import json, os
@@ -44,7 +45,7 @@ PY
 rm -f dllinterface_td.raw.rs
 "$cpp2rust" --model=unsafe --dir=. -o dllinterface_td.raw.rs
 cd "$root"
-python3 tools/normalize_cpp2rust.py cpp/extracted/dllinterface_td/dllinterface_td.raw.rs ${TMPDIR:-/tmp}/cnc_dllinterface_td.1.rs
+python3 tools/normalize_cpp2rust.py cpp/extracted/dllinterface_td/dllinterface_td.raw.rs ${TMPDIR:-/tmp}/cnc_dllinterface_td.1.rs --hierarchy cpp/extracted/dllinterface_td/hierarchy.json
 python3 tools/patch_dllinterface_td_output.py ${TMPDIR:-/tmp}/cnc_dllinterface_td.1.rs ${TMPDIR:-/tmp}/cnc_dllinterface_td.2.rs
 mkdir -p rust/cnc_dllinterface_td/generated
 cp ${TMPDIR:-/tmp}/cnc_dllinterface_td.2.rs rust/cnc_dllinterface_td/src/generated.rs

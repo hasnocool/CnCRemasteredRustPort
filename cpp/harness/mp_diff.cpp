@@ -10,7 +10,7 @@
 // sides with the same inputs and compares the outputs directly.
 //
 // Two documented exclusions, both properties of the ORIGINAL code on a
-// 64-bit-digit build, not of the translation:
+// 32-bit-digit build, not of the translation:
 //
 // * `XMP_Is_Small_Prime` passes `&candidate` to `bsearch` but its comparator
 //   dereferences the key as `unsigned short *`, so it compares bits of the
@@ -20,12 +20,11 @@
 //   the consequences.
 // * The modular family (`XMP_Prepare_Modulus` and everything that calls it)
 //   reads `_scratch_modulus[sub_precision - 2]`, which is one digit *before*
-//   the array when the modulus has significance 1 (value < 2^64). Defined
+//   the array when the modulus has significance 1 (value < 2^32). Defined
 //   garbage in C++, a bounds-checked panic in Rust. Cases below use moduli of
 //   significance >= 2, where both sides run the real algorithm -- which, with
-//   64-bit digits, walks only the low 32 bits of each digit. The two sides
-//   therefore agree with each other and disagree with schoolbook arithmetic;
-//   that agreement is what the translation must reproduce.
+//   32-bit digits, walks both 16-bit sub-units of each digit. The two sides
+//   therefore agree with each other and with schoolbook arithmetic.
 //
 // Build/run via `cpp/harness/run.sh` from the repository root.
 #include <cstdio>
@@ -40,56 +39,56 @@
 extern "C" {
 int32_t cnc_mp_xmp_digits_to_bits_1(int32_t digits);
 int32_t cnc_mp_xmp_bits_to_digits_2(int32_t bits);
-uint64_t cnc_mp_xmp_bits_to_mask_3(int32_t bits);
-bool cnc_mp_xmp_is_negative_4(uint64_t const *r, int32_t precision);
-bool cnc_mp_xmp_test_eq_int_5(uint64_t const *r, int32_t i, int32_t p);
-void cnc_mp_xmp_set_bit_7(uint64_t *r, uint32_t bit);
-bool cnc_mp_xmp_test_bit_8(uint64_t const *r, uint32_t bit);
-int32_t cnc_mp_xmp_der_length_encode_10(uint64_t length, uint8_t *output);
-int32_t cnc_mp_xmp_der_encode_11(uint64_t const *from, uint8_t *output, int32_t precision);
-void cnc_mp_xmp_der_decode_13(uint64_t *result, uint8_t const *input, int32_t precision);
-uint32_t cnc_mp_xmp_encode_15(uint8_t *to, uint32_t tobytes, uint64_t const *from, int32_t precision);
-uint32_t cnc_mp_xmp_encode_12(uint8_t *to, uint64_t const *from, int32_t precision);
-void cnc_mp_xmp_signed_decode_14(uint64_t *result, uint8_t const *from, int32_t frombytes, int32_t precision);
-void cnc_mp_xmp_unsigned_decode_16(uint64_t *result, uint8_t const *from, int32_t frombytes, int32_t precision);
-int32_t cnc_mp_xmp_significance_6(uint64_t const *number, int32_t precision);
-void cnc_mp_xmp_inc_17(uint64_t *number, int32_t precision);
-void cnc_mp_xmp_dec_18(uint64_t *number, int32_t precision);
-void cnc_mp_xmp_neg_19(uint64_t *number, int32_t precision);
-void cnc_mp_xmp_abs_21(uint64_t *number, int32_t precision);
-void cnc_mp_xmp_shift_right_bits_22(uint64_t *number, int32_t bits, int32_t precision);
-void cnc_mp_xmp_shift_left_bits_23(uint64_t *number, int32_t bits, int32_t precision);
-bool cnc_mp_xmp_rotate_left_24(uint64_t *number, bool carry, int32_t precision);
-void cnc_mp_xmp_not_20(uint64_t *number, int32_t precision);
-void cnc_mp_xmp_init_25(uint64_t *number, uint64_t value, int32_t precision);
-uint32_t cnc_mp_xmp_count_bits_26(uint64_t const *number, int32_t precision);
-int32_t cnc_mp_xmp_count_bytes_27(uint64_t const *number, int32_t precision);
-void cnc_mp_xmp_move_28(uint64_t *dest, uint64_t const *source, int32_t precision);
-int32_t cnc_mp_xmp_compare_29(uint64_t const *l, uint64_t const *r, int32_t precision);
-bool cnc_mp_xmp_add_30(uint64_t *result, uint64_t const *l, uint64_t const *r, bool carry, int32_t precision);
-bool cnc_mp_xmp_add_int_31(uint64_t *result, uint64_t const *l, uint64_t r, bool carry, int32_t precision);
-bool cnc_mp_xmp_sub_32(uint64_t *result, uint64_t const *l, uint64_t const *r, bool borrow, int32_t precision);
-bool cnc_mp_xmp_sub_int_33(uint64_t *result, uint64_t const *l, uint16_t r, bool borrow, int32_t precision);
-int32_t cnc_mp_xmp_unsigned_mult_34(uint64_t *prod, uint64_t const *a, uint64_t const *b, int32_t precision);
-int32_t cnc_mp_xmp_unsigned_mult_int_35(uint64_t *prod, uint64_t const *a, int16_t b, int32_t precision);
-int32_t cnc_mp_xmp_signed_mult_int_36(uint64_t *prod, uint64_t const *a, int16_t b, int32_t precision);
-int32_t cnc_mp_xmp_signed_mult_37(uint64_t *prod, uint64_t const *a, uint64_t const *b, int32_t precision);
-int32_t cnc_mp_xmp_unsigned_div_int_38(uint64_t *quotient, uint64_t const *dividend, uint16_t divisor, int32_t precision);
-int32_t cnc_mp_xmp_unsigned_div_39(uint64_t *remainder, uint64_t *quotient, uint64_t const *dividend, uint64_t const *divisor, int32_t precision);
-void cnc_mp_xmp_signed_div_40(uint64_t *remainder, uint64_t *quotient, uint64_t const *dividend, uint64_t const *divisor, int32_t precision);
-void cnc_mp_xmp_inverse_a_mod_b_41(uint64_t *result, uint64_t const *number, uint64_t const *modulus, int32_t precision);
-int32_t cnc_mp_xmp_reciprocal_42(uint64_t *quotient, uint64_t const *divisor, int32_t precision);
-void cnc_mp_xmp_decode_ascii_43(char const *str, uint64_t *mpn, int32_t precision);
-int32_t cnc_mp_xmp_prepare_modulus_57(uint64_t const *n_modulus, int32_t precision);
-int32_t cnc_mp_xmp_mod_mult_58(uint64_t *prod, uint64_t const *a, uint64_t const *b, int32_t precision);
+uint32_t cnc_mp_xmp_bits_to_mask_3(int32_t bits);
+bool cnc_mp_xmp_is_negative_4(uint32_t const *r, int32_t precision);
+bool cnc_mp_xmp_test_eq_int_5(uint32_t const *r, int32_t i, int32_t p);
+void cnc_mp_xmp_set_bit_7(uint32_t *r, uint32_t bit);
+bool cnc_mp_xmp_test_bit_8(uint32_t const *r, uint32_t bit);
+int32_t cnc_mp_xmp_der_length_encode_10(uint32_t length, uint8_t *output);
+int32_t cnc_mp_xmp_der_encode_11(uint32_t const *from, uint8_t *output, int32_t precision);
+void cnc_mp_xmp_der_decode_13(uint32_t *result, uint8_t const *input, int32_t precision);
+uint32_t cnc_mp_xmp_encode_15(uint8_t *to, uint32_t tobytes, uint32_t const *from, int32_t precision);
+uint32_t cnc_mp_xmp_encode_12(uint8_t *to, uint32_t const *from, int32_t precision);
+void cnc_mp_xmp_signed_decode_14(uint32_t *result, uint8_t const *from, int32_t frombytes, int32_t precision);
+void cnc_mp_xmp_unsigned_decode_16(uint32_t *result, uint8_t const *from, int32_t frombytes, int32_t precision);
+int32_t cnc_mp_xmp_significance_6(uint32_t const *number, int32_t precision);
+void cnc_mp_xmp_inc_17(uint32_t *number, int32_t precision);
+void cnc_mp_xmp_dec_18(uint32_t *number, int32_t precision);
+void cnc_mp_xmp_neg_19(uint32_t *number, int32_t precision);
+void cnc_mp_xmp_abs_21(uint32_t *number, int32_t precision);
+void cnc_mp_xmp_shift_right_bits_22(uint32_t *number, int32_t bits, int32_t precision);
+void cnc_mp_xmp_shift_left_bits_23(uint32_t *number, int32_t bits, int32_t precision);
+bool cnc_mp_xmp_rotate_left_24(uint32_t *number, bool carry, int32_t precision);
+void cnc_mp_xmp_not_20(uint32_t *number, int32_t precision);
+void cnc_mp_xmp_init_25(uint32_t *number, uint32_t value, int32_t precision);
+uint32_t cnc_mp_xmp_count_bits_26(uint32_t const *number, int32_t precision);
+int32_t cnc_mp_xmp_count_bytes_27(uint32_t const *number, int32_t precision);
+void cnc_mp_xmp_move_28(uint32_t *dest, uint32_t const *source, int32_t precision);
+int32_t cnc_mp_xmp_compare_29(uint32_t const *l, uint32_t const *r, int32_t precision);
+bool cnc_mp_xmp_add_30(uint32_t *result, uint32_t const *l, uint32_t const *r, bool carry, int32_t precision);
+bool cnc_mp_xmp_add_int_31(uint32_t *result, uint32_t const *l, uint32_t r, bool carry, int32_t precision);
+bool cnc_mp_xmp_sub_32(uint32_t *result, uint32_t const *l, uint32_t const *r, bool borrow, int32_t precision);
+bool cnc_mp_xmp_sub_int_33(uint32_t *result, uint32_t const *l, uint16_t r, bool borrow, int32_t precision);
+int32_t cnc_mp_xmp_unsigned_mult_34(uint32_t *prod, uint32_t const *a, uint32_t const *b, int32_t precision);
+int32_t cnc_mp_xmp_unsigned_mult_int_35(uint32_t *prod, uint32_t const *a, int16_t b, int32_t precision);
+int32_t cnc_mp_xmp_signed_mult_int_36(uint32_t *prod, uint32_t const *a, int16_t b, int32_t precision);
+int32_t cnc_mp_xmp_signed_mult_37(uint32_t *prod, uint32_t const *a, uint32_t const *b, int32_t precision);
+int32_t cnc_mp_xmp_unsigned_div_int_38(uint32_t *quotient, uint32_t const *dividend, uint16_t divisor, int32_t precision);
+int32_t cnc_mp_xmp_unsigned_div_39(uint32_t *remainder, uint32_t *quotient, uint32_t const *dividend, uint32_t const *divisor, int32_t precision);
+void cnc_mp_xmp_signed_div_40(uint32_t *remainder, uint32_t *quotient, uint32_t const *dividend, uint32_t const *divisor, int32_t precision);
+void cnc_mp_xmp_inverse_a_mod_b_41(uint32_t *result, uint32_t const *number, uint32_t const *modulus, int32_t precision);
+int32_t cnc_mp_xmp_reciprocal_42(uint32_t *quotient, uint32_t const *divisor, int32_t precision);
+void cnc_mp_xmp_decode_ascii_43(char const *str, uint32_t *mpn, int32_t precision);
+int32_t cnc_mp_xmp_prepare_modulus_57(uint32_t const *n_modulus, int32_t precision);
+int32_t cnc_mp_xmp_mod_mult_58(uint32_t *prod, uint32_t const *a, uint32_t const *b, int32_t precision);
 void cnc_mp_xmp_mod_mult_clear_60(int32_t precision);
-int32_t cnc_mp_xmp_exponent_mod_61(uint64_t *expout, uint64_t const *expin, uint64_t const *exponent, uint64_t const *modulus, int32_t precision);
-bool cnc_mp_xmp_is_small_prime_64(uint64_t const *candidate, int32_t precision);
-bool cnc_mp_xmp_small_divisors_test_65(uint64_t const *candidate, int32_t precision);
-bool cnc_mp_xmp_fermat_test_66(uint64_t const *candidate, uint32_t rounds, int32_t precision);
-bool cnc_mp_xmp_rabin_miller_test_67(void *rng, uint64_t const *w, int32_t rounds, int32_t precision);
-void cnc_mp_xmp_randomize_69(uint64_t *result, void *rng, int32_t total_bits, int32_t precision);
-bool cnc_mp_xmp_is_prime_70(uint64_t const *prime, int32_t precision);
+int32_t cnc_mp_xmp_exponent_mod_61(uint32_t *expout, uint32_t const *expin, uint32_t const *exponent, uint32_t const *modulus, int32_t precision);
+bool cnc_mp_xmp_is_small_prime_64(uint32_t const *candidate, int32_t precision);
+bool cnc_mp_xmp_small_divisors_test_65(uint32_t const *candidate, int32_t precision);
+bool cnc_mp_xmp_fermat_test_66(uint32_t const *candidate, uint32_t rounds, int32_t precision);
+bool cnc_mp_xmp_rabin_miller_test_67(void *rng, uint32_t const *w, int32_t rounds, int32_t precision);
+void cnc_mp_xmp_randomize_69(uint32_t *result, void *rng, int32_t total_bits, int32_t precision);
+bool cnc_mp_xmp_is_prime_70(uint32_t const *prime, int32_t precision);
 void *cnc_mp_straw_create();
 void cnc_mp_straw_destroy(void *handle);
 void cnc_mp_straw_get_from(void *this_straw, void *pipe);
@@ -100,10 +99,10 @@ namespace {
 int failures = 0;
 int checks = 0;
 
-// The C++ `digit` type is `unsigned long`, 64-bit on this host, which
-// matches the Rust ABI's `u64`. mp.h spells the name as a macro, so
+// The C++ `digit` type is `unsigned long` pinned to 32 bits (`cnc_ulong`),
+// which matches the Rust ABI's `u32`. mp.h spells the name as a macro, so
 // this harness uses a distinct alias.
-typedef uint64_t mp_digit;
+typedef uint32_t mp_digit;
 
 } // namespace
 
@@ -126,7 +125,7 @@ uint32_t lcg() {
 	return lcg_state;
 }
 mp_digit lcg_digit() {
-	return ((mp_digit)lcg() << 32) | (mp_digit)lcg();
+	return (mp_digit)lcg();
 }
 
 // Fill `v` with `nd` pseudo-random digits (zero above, so significance and
@@ -153,10 +152,10 @@ int main() {
 	for (int d = 0; d <= 80; d++) {
 		check(cnc_mp_xmp_digits_to_bits_1(d) == XMP_Digits_To_Bits(d), "digits to bits", index);
 		check(cnc_mp_xmp_bits_to_digits_2(d) == XMP_Bits_To_Digits(d), "bits to digits", index);
-		check(cnc_mp_xmp_bits_to_mask_3(d) == (uint64_t)XMP_Bits_To_Mask(d), "bits to mask", index);
+		check(cnc_mp_xmp_bits_to_mask_3(d) == (uint32_t)XMP_Bits_To_Mask(d), "bits to mask", index);
 		index++;
 	}
-	for (unsigned long len : {0ul, 1ul, 127ul, 128ul, 255ul, 256ul, 65535ul, 1000000ul}) {
+	for (uint32_t len : {0u, 1u, 127u, 128u, 255u, 256u, 65535u, 1000000u}) {
 		uint8_t a[16] = {0}, b[16] = {0};
 		int na = XMP_DER_Length_Encode(len, a);
 		int nb = cnc_mp_xmp_der_length_encode_10(len, b);
@@ -173,7 +172,7 @@ int main() {
 		for (int t = 0; t < 8; t++) {
 			std::vector<mp_digit> v(MAX_UNIT_PRECISION, 0);
 			fill(v, precision);
-			if (t % 3 == 0) v[precision - 1] |= 0x8000000000000000ull; // force negative
+			if (t % 3 == 0) v[precision - 1] |= 0x80000000u; // force negative
 
 			// DER encode -> decode.
 			std::vector<uint8_t> der_c(1024, 0), der_r(1024, 0);
@@ -190,7 +189,7 @@ int main() {
 			// Byte encode at fixed widths -> unsigned decode. The decode
 			// width must fit within precision digits: XMP_Unsigned_Decode
 			// fills downward from result[precision] and writes below result[0]
-			// when frombytes > precision * 8, on both sides.
+			// when frombytes > precision * 4, on both sides.
 			unsigned const widths[] = {4u, 8u, 16u, 32u};
 			for (unsigned tobytes : widths) {
 				if (tobytes > (unsigned)precision * sizeof(mp_digit)) continue;
@@ -216,7 +215,7 @@ int main() {
 			std::vector<mp_digit> a(MAX_UNIT_PRECISION, 0), b(MAX_UNIT_PRECISION, 0);
 			fill(a, precision);
 			fill(b, precision);
-			if (t % 2 == 1 && precision >= 2) a[precision - 1] |= 0x8000000000000000ull;
+			if (t % 2 == 1 && precision >= 2) a[precision - 1] |= 0x80000000u;
 			if (t == 5) std::fill(a.begin(), a.end(), (mp_digit)0), a[0] = t;
 
 			std::vector<mp_digit> rc(MAX_UNIT_PRECISION, 0xEE), rr(MAX_UNIT_PRECISION, 0xEE);
@@ -347,7 +346,7 @@ int main() {
 	// ---- The modular family, at significance >= 2 moduli only. ----
 	//
 	// Two reference-driven restrictions, both properties of the original on a
-	// 64-bit-digit build: the operands stay at most 32 bits wide (the modular
+	// 32-bit-digit build: the operands stay at most 32 bits wide (the modular
 	// family walks them in 16-bit sub-units, so wider values make the division
 	// behind XMP_Inverse_A_Mod_B's Euclid loop diverge -- on the C++ side
 	// too), and exponents stay small. Moduli keep a non-zero second digit so
@@ -356,8 +355,8 @@ int main() {
 	{
 		struct ModCase { uint32_t a, e, m_lo, m_hi; };
 		ModCase const cases[] = {
-			{5, 2, 3, 1},      // inv(5) and exmod bases against 2^64+3
-			{3, 5, 13, 1},     // 2^64+13
+			{5, 2, 3, 1},      // inv(5) and exmod bases against 2^32+3
+			{3, 5, 13, 1},     // 2^32+13
 			{7, 20, 15, 1},
 			{0xFFFFFFFBu, 3, 0x101, 1},
 		};

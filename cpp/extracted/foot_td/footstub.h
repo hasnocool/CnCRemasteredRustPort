@@ -1,3 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // The closure `foot.cpp` (Tiberian Dawn) needs from the object model:
 // `cpp/extracted/techno_td/technostub.h` with its narrowed stub `FootClass`
 // replaced by the shipped `FOOT.H` (included below at the cut), the narrowed
@@ -467,7 +472,7 @@ typedef enum UnitType : char{
 
 #ifdef PETROGLYPH_EXAMPLE_MOD
 	UNIT_NUKE_TANK,			// Mammoth with a nuke
-#endif			
+#endif
 
 	UNIT_COUNT,
 	UNIT_FIRST=0
@@ -1376,7 +1381,7 @@ typedef enum WeaponType : char {
 #ifdef PETROGLYPH_EXAMPLE_MOD
 	WEAPON_NUKE_LOB,
 #endif PETROGLYPH_EXAMPLE_MOD
-			
+
 	WEAPON_COUNT
 } WeaponType;
 
@@ -1669,7 +1674,7 @@ typedef enum VocType : char{
 #ifdef PETROGLYPH_EXAMPLE_MOD
 	VOC_NUKE_LOB,		// Modded unit firing sound
 #endif
-			
+
 	VOC_COUNT,
 	VOC_BUILD_SELECT=VOC_TARGET,
 	VOC_FIRST=0
@@ -1791,27 +1796,27 @@ class ObjectTypeClass;
 class AbstractTypeClass;
 class AbstractClass;
 
-extern long Frame;
+extern cnc_long Frame;
 
 /* `FTIMER.H:43-87`, verbatim bodies against the shipped frame clock. */
 class TCountDownTimerClass {
 	public:
-		TCountDownTimerClass(long set=0) { Set(set); };
+		TCountDownTimerClass(cnc_long set=0) { Set(set); };
 		~TCountDownTimerClass(void) {}
-		operator long(void) const {return Time();};
-		void Set(long set) { Started = Frame; DelayTime = set; };
+		operator cnc_long(void) const {return Time();};
+		void Set(cnc_long set) { Started = Frame; DelayTime = set; };
 		void Clear(void) { Started = -1; DelayTime = 0; };
-		long Get_Start(void) const { return(Started); };
-		long Get_Delay(void) const { return(DelayTime); };
+		cnc_long Get_Start(void) const { return(Started); };
+		cnc_long Get_Delay(void) const { return(DelayTime); };
 		bool Active(void) const { return(Started != -1); };
 		int Expired(void) const {return (Time() == 0);};
-		long Time(void) const {
-			long remain = DelayTime - (Frame-Started);
+		cnc_long Time(void) const {
+			cnc_long remain = DelayTime - (Frame-Started);
 			if (remain < 0) remain = 0;
 			return(remain);
 		};
-		long Started;
-		long DelayTime;
+		cnc_long Started;
+		cnc_long DelayTime;
 };
 
 /* `SUPER.H:40-85`, narrowed to the reached surface. */
@@ -1852,8 +1857,8 @@ class CreditClass {
 		void Update(bool forced=false, bool redraw=false);
 		void Graphic_Logic(bool forced=false);
 		void AI(bool forced=false, HouseClass *player_ptr = 0, bool logic_only = false);
-		long Credits;
-		long Current;
+		cnc_long Credits;
+		cnc_long Current;
 		unsigned IsToRedraw:1;
 		unsigned IsUp:1;
 		unsigned IsAudible:1;
@@ -1865,7 +1870,7 @@ class CreditClass {
 class RegionClass {
 	public:
 		RegionClass(void) : Threat(0) {};
-		long Threat;
+		cnc_long Threat;
 		void Clear(void) { Threat = 0; };
 		void Adjust_Threat(int threat, bool negative);
 };
@@ -2075,8 +2080,8 @@ class MissionClass : public ObjectClass {
 class RadioClass : public MissionClass {
 	public:
 		RadioClass(void) : LastMessage((RadioMessageType)0), Radio(0) {};
-		RadioMessageType Receive_Message(RadioClass * from, RadioMessageType message, long & param);
-		RadioMessageType Transmit_Message(RadioMessageType message, long & param, RadioClass * to);
+		RadioMessageType Receive_Message(RadioClass * from, RadioMessageType message, cnc_long & param);
+		RadioMessageType Transmit_Message(RadioMessageType message, cnc_long & param, RadioClass * to);
 		RadioMessageType Transmit_Message(RadioMessageType message, RadioClass * to);
 		RadioMessageType Transmit_Message(RadioMessageType message);
 		bool In_Radio_Contact(void) const {return (Radio != 0);};
@@ -2156,7 +2161,7 @@ class HouseClass {
 		bool Is_Ally(HouseClass const * house) const;
 		bool Is_Ally(ObjectClass const * object) const;
 		unsigned char const * Remap_Table(bool blushing = false, bool unit = false) const;
-		long Available_Money(void) const;
+		cnc_long Available_Money(void) const;
 		void Spend_Money(unsigned money);
 		int Power_Fraction(void) const;
 		void Tracking_Remove(TechnoClass const * techno);
@@ -2187,7 +2192,7 @@ class HouseClass {
 		int IQ;
 		DiffType Difficulty;
 		HousesType ActLike;
-		unsigned long BScan;
+		cnc_ulong BScan;
 		float CostBias;
 };
 
@@ -2288,7 +2293,7 @@ class TechnoClass :	public RadioClass,
 		bool Is_Cloaked(ObjectClass const * object) const;
 		void AI(void);
 		bool Revealed(HouseClass * house);
-		RadioMessageType Receive_Message(RadioClass * from, RadioMessageType message, long & param);
+		RadioMessageType Receive_Message(RadioClass * from, RadioMessageType message, cnc_long & param);
 		void Debug_Dump(MonoClass *mono) const;
 		void Code_Pointers(void);
 		void Decode_Pointers(void);
@@ -2344,7 +2349,7 @@ typedef struct {
 	int Cost;
 	int Length;
 	FacingType *Command;
-	unsigned long *Overlap;
+	cnc_ulong *Overlap;
 	CELL LastOverlap;
 	CELL LastFixup;
 } PathType;
@@ -2411,11 +2416,11 @@ int Get_Mouse_Y(void);
 class EventClass {
 	public:
 		EventClass(void) : Type(ANIM_MOVE_FLASH), House(HOUSE_NONE), Coord(0), Data(0) {};
-		EventClass(AnimType type, HousesType house, COORDINATE coord, long data = 0) : Type(type), House(house), Coord(coord), Data(data) {};
+		EventClass(AnimType type, HousesType house, COORDINATE coord, cnc_long data = 0) : Type(type), House(house), Coord(coord), Data(data) {};
 		AnimType Type;
 		HousesType House;
 		COORDINATE Coord;
-		long Data;
+		cnc_long Data;
 };
 class FootOutList {
 	public:
@@ -2484,7 +2489,7 @@ class InfantryClass : public FootClass {
 		unsigned IsStoked:1;
 		unsigned IsProne:1;
 		unsigned IsBoxing:1;
-		long StopDriverFrame;
+		cnc_long StopDriverFrame;
 		unsigned char Fear;
 		unsigned char SaveLoadPadding[32];
 };
@@ -2506,7 +2511,7 @@ class AircraftClass : public FootClass {
 		int Altitude;
 		TCountDownTimerClass SightTimer;
 		char AttacksRemaining;
-		long ReinforcementStart;
+		cnc_long ReinforcementStart;
 		unsigned SpeedAccum;
 		MPHType SpeedAdd;
 		unsigned char SaveLoadPadding[28];
@@ -2755,7 +2760,7 @@ class TechnoTypeClass : public ObjectTypeClass {
 				int name,
 				char const *ininame,
 				unsigned char level,
-				long pre,
+				cnc_long pre,
 				bool is_leader,
 				bool is_scanner,
 				bool is_nominal,
@@ -2809,7 +2814,7 @@ class TechnoTypeClass : public ObjectTypeClass {
 		int Cost;
 		unsigned char Scenario;
 		unsigned char Level;
-		long Pre;
+		cnc_long Pre;
 		int Risk;
 		int Reward;
 		MPHType MaxSpeed;
@@ -2841,7 +2846,7 @@ class BuildingTypeClass : public TechnoTypeClass {
 		COORDINATE ExitPoint;
 		short const *ExitList;
 		StructType Type;
-		unsigned long CanEnter;
+		cnc_ulong CanEnter;
 		DirType StartFace;
 		unsigned Capacity;
 		int Power;
@@ -2990,7 +2995,7 @@ class HouseTypeClass {
 class TeamTypeClass : public AbstractTypeClass {
 	public:
 		static TeamTypeClass *As_Pointer(char *name);
-		static TeamTypeClass const * Suggested_New_Team(HouseClass * house, unsigned long uscan, unsigned long iscan, bool alertcheck);
+		static TeamTypeClass const * Suggested_New_Team(HouseClass * house, cnc_ulong uscan, cnc_ulong iscan, bool alertcheck);
 		TeamClass * Create_One_Of(void) const;
 		void Destroy_All_Of(void) const;
 		unsigned IsActive:1;
@@ -3023,7 +3028,7 @@ class UnitTrackerClass {
 		void Increment_Unit_Total(int id, int total);
 		void Increment_Unit_Total(int unit_type);
 		void Increment_Captured_Unit_Total(int id, int total);
-		long *UnitTotals;
+		cnc_long *UnitTotals;
 		int UnitCount;
 		int InNetworkFormat;
 };
@@ -3271,7 +3276,7 @@ class MapClass : public SidebarClass {
 		int MapCellY;
 		int MapCellWidth;
 		int MapCellHeight;
-		long TotalValue;
+		cnc_long TotalValue;
 		int XSize;
 		int YSize;
 		int Size;
@@ -3366,7 +3371,7 @@ class SessionClass {
 class ScenarioClass {
 	public:
 		ScenarioClass(void) : Scenario(0) {};
-		long Scenario;
+		cnc_long Scenario;
 		int Waypoint[26];
 };
 

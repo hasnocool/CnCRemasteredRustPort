@@ -12,14 +12,15 @@
 #
 # `tools/patch_abstract_output.py` is the second post-step and asserts the
 # shape, the shipped building tables, the radius arithmetic, the two strncpy
-# sites and the distance arithmetic, restoring the six virtual members
-# cpp2rust leaves as body-less calls.
+# sites and the distance arithmetic. The six inline virtuals are emitted by
+# cpp2rust itself: prepare moves their bodies out-of-line into abstract.cpp
+# (`tools/inline_virtuals.py`) and writes hierarchy.json for the normaliser.
 set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$root"
 export PATH="$HOME/.cargo/bin:$PATH"
 
-cpp2rust="${CPP2RUST:-/tmp/opencode/cpp2rust/build/cpp2rust/cpp2rust}"
+cpp2rust="${CPP2RUST:-$root/tools/run_cpp2rust.sh}"
 [[ -x "$cpp2rust" ]] || { echo "cpp2rust not found (set CPP2RUST=...)" >&2; exit 1; }
 
 python3 "$root/tools/prepare_abstract.py" cpp/extracted/abstract
@@ -32,7 +33,7 @@ JSON
 rm -f abstract.raw.rs
 "$cpp2rust" --model=unsafe --dir=. -o abstract.raw.rs
 cd "$root"
-python3 tools/normalize_cpp2rust.py cpp/extracted/abstract/abstract.raw.rs /tmp/cnc_abstract.1.rs
+python3 tools/normalize_cpp2rust.py cpp/extracted/abstract/abstract.raw.rs /tmp/cnc_abstract.1.rs --hierarchy cpp/extracted/abstract/hierarchy.json
 python3 tools/patch_abstract_output.py /tmp/cnc_abstract.1.rs /tmp/cnc_abstract.2.rs
 cp /tmp/cnc_abstract.2.rs rust/cnc_abstract/src/generated.rs
 mkdir -p rust/cnc_abstract/generated

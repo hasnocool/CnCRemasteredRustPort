@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // The keyframe builder's declarations, as `FUNCTION.H` carries them.
 //
 // The Tiberian Dawn tree has no `KEYFRAME.H`; `TIBERIANDAWN/KEYFRAME.CPP`
@@ -46,7 +49,7 @@ void Reallocate_Big_Shape_Buffer(void);
 void Check_Use_Compressed_Shapes(void);
 void Disable_Uncompressed_Shapes(void);
 void Enable_Uncompressed_Shapes(void);
-unsigned long Build_Frame(void const *dataptr, unsigned short framenumber, void *buffptr);
+cnc_ulong Build_Frame(void const *dataptr, unsigned short framenumber, void *buffptr);
 unsigned short Get_Build_Frame_Count(void const *dataptr);
 unsigned short Get_Build_Frame_X(void const *dataptr);
 unsigned short Get_Build_Frame_Y(void const *dataptr);

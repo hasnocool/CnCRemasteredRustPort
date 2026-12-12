@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 /* iomapstub.h -- closure for TIBERIANDAWN/IOMAP.CPP (cnc_iomap_td).
 **
 ** `function.h` pulls in the whole object model; this stub carries the
@@ -39,7 +42,7 @@
 #define Check_Ptr(ptr, file, line) ((void)(ptr))
 #endif
 
-typedef long TARGET;
+typedef cnc_long TARGET;
 typedef signed short CELL;
 
 typedef enum TheaterType : char {
@@ -89,12 +92,12 @@ ObjectClass * As_Object(TARGET target, bool check_active);
 class FileClass {
 	public:
 		FileClass(void);
-		long Read(void * buffer, long size);
-		long Write(void const * buffer, long size);
-		long Seek(long offset, int origin);
+		cnc_long Read(void * buffer, cnc_long size);
+		cnc_long Write(void const * buffer, cnc_long size);
+		cnc_long Seek(cnc_long offset, int origin);
 		unsigned char Buffer[65536];
-		long Length;
-		long Pos;
+		cnc_long Length;
+		cnc_long Pos;
 };
 bool Read_Object(void * obj, int size, FileClass & file, bool unused);
 bool Write_Object(void * obj, int size, FileClass & file);

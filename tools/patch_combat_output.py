@@ -172,7 +172,7 @@ def main() -> int:
         r"impl Default for CellClass \{\n    fn default\(\) -> Self \{\n"
         r"        unsafe \{\n            \{\n"
         r"                let mut __v: CellClass = std::mem::zeroed\(\);\n"
-        r"                \n"
+        r"\n"
         r"                __v\n            \}\n        \}\n    \}\n\}")
     matches = cell_default.findall(text)
     if len(matches) != 1:

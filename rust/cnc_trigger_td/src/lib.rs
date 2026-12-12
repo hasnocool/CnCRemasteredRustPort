@@ -450,7 +450,7 @@ pub unsafe fn spring_house(
     pointer: *mut TriggerClass,
     event: EventType,
     house: HousesType,
-    data: i64,
+    data: i32, // cnc_long pin: long -> i32
 ) -> bool {
     TriggerClass::Spring_6(pointer, event, house, data)
 }
@@ -511,8 +511,8 @@ pub unsafe extern "C" fn cnc_trigger_td_get(pointer: *const TriggerClass, field:
         3 => (*pointer).Event as i64,
         4 => (*pointer).Action as i64,
         5 => (*pointer).House as i64,
-        6 => (*pointer).Data,
-        7 => (*pointer).DataCopy,
+        6 => (*pointer).Data as i64,
+        7 => (*pointer).DataCopy as i64,
         _ => 0,
     }
 }
@@ -528,8 +528,8 @@ pub unsafe extern "C" fn cnc_trigger_td_set(pointer: *mut TriggerClass, field: i
         3 => (*pointer).Event = value as EventType,
         4 => (*pointer).Action = value as TriggerClass_ActionType,
         5 => (*pointer).House = value as HousesType,
-        6 => (*pointer).Data = value,
-        7 => (*pointer).DataCopy = value,
+        6 => (*pointer).Data = value as i32,
+        7 => (*pointer).DataCopy = value as i32,
         _ => {}
     }
 }
@@ -579,7 +579,7 @@ pub unsafe extern "C" fn cnc_trigger_td_spring_house(
     pointer: *mut TriggerClass,
     event: i32,
     house: i32,
-    data: i64,
+    data: i32,
 ) -> i32 {
     spring_house(pointer, event as EventType, house as HousesType, data) as i32
 }

@@ -56,7 +56,7 @@ def main():
     init_del = """        {
             let mut __p = ptr;
             if !__p.is_null() {
-                
+
                 ::std::mem::drop(Box::from_raw(__p))
             }
         };"""
@@ -66,7 +66,7 @@ def main():
     rem_del = """        {
             let mut __p = this;
             if !__p.is_null() {
-                
+
                 ::std::mem::drop(Box::from_raw(__p))
             }
         };"""
@@ -114,7 +114,7 @@ pub static mut Triggers_14: std::cell::LazyCell<TriggerHeap> =
     std::cell::LazyCell::new(|| TriggerHeap::default());
 pub static mut Teams_15: std::cell::LazyCell<TeamHeap> =
     std::cell::LazyCell::new(|| TeamHeap::default());
-pub static mut ShapeBufferSize_4: std::cell::LazyCell<i64> = std::cell::LazyCell::new(|| 32768);
+pub static mut ShapeBufferSize_4: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| 32768);
 pub static mut ScenarioInit_5: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| 0);
 pub static mut Number_3: std::cell::LazyCell<[u8; 60]> = std::cell::LazyCell::new(|| [0; 60]);
 impl TeamTypeHeap {

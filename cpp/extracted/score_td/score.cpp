@@ -1,16 +1,21 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 /* $Header:   F:\projects\c&c\vcs\code\score.cpv   2.17   16 Oct 1995 16:49:54   JOE_BOSTIC  $ */
@@ -639,7 +644,7 @@ void ScoreClass::Presentation(void)
 	*/
 	anim = Open_Animation(ScreenNames[house],NULL,0L,(WSAOpenType)(WSA_OPEN_FROM_MEM | WSA_OPEN_TO_PAGE),Palette);
 
-	unsigned minutes = (unsigned)((ElapsedTime / (long)TIMER_MINUTE))+1;
+	unsigned minutes = (unsigned)((ElapsedTime / (cnc_long)TIMER_MINUTE))+1;
 
 	/*
 	**	Determine leadership rating.
@@ -691,7 +696,7 @@ void ScoreClass::Presentation(void)
 	/*
 	** Calculate total score
 	*/
-	long total = ((leadership * 40) + (4600) + (efficiency * 14))/100;
+	cnc_long total = ((leadership * 40) + (4600) + (efficiency * 14))/100;
 	if (!total) total++;
 	total *= (BuildLevel+1);
 
@@ -768,7 +773,7 @@ void ScoreClass::Presentation(void)
 	Play_Sample(sfx4, 255, Options.Normalize_Sound(120));
 	Call_Back_Delay(13);
 
-	max = MAX((long)leadership, (long)efficiency);
+	max = MAX((cnc_long)leadership, (cnc_long)efficiency);
 	int scorecounter = 0;
 	Keyboard::Clear();
 
@@ -1006,7 +1011,7 @@ void Cycle_Wait_Click(void)
 {
 	int counter = 0;
 	int minclicks = 20;
-	unsigned long timingtime = TickCount.Time();
+	cnc_ulong timingtime = TickCount.Time();
 	//SerialPacketType sendpacket;
 	//SerialPacketType receivepacket;
 	//int packetlen;
@@ -1931,7 +1936,7 @@ void Multi_Score_Presentation(void)
 	TextPrintBuffer = new GraphicBufferClass(SeenBuff.Get_Width(), SeenBuff.Get_Height() ,(void*)NULL);
 	BlitList.Clear();
 
-   	SysMemPage.Clear();
+	SysMemPage.Clear();
 	PseudoSeenBuff->Clear();
 	HiddenPage.Clear();
 	TextPrintBuffer->Clear();
@@ -2057,10 +2062,10 @@ static BitMapHeaderType LocalHeader = {
 /* The following static functions are in this file:                       */
 /*=========================================================================*/
 
-static long CCWrite_BMHD(CCFileClass &lbmhandle, short bitplanes);
-static long CCWrite_CMAP(CCFileClass &lbmhandle, unsigned char * palette, short bitplanes);
-static long CCWrite_BODY(CCFileClass &lbmhandle, BufferClass& buff, short bitplanes);
-static long CCWrite_Row(CCFileClass &lbmhandle, unsigned char *buffer);
+static cnc_long CCWrite_BMHD(CCFileClass &lbmhandle, short bitplanes);
+static cnc_long CCWrite_CMAP(CCFileClass &lbmhandle, unsigned char * palette, short bitplanes);
+static cnc_long CCWrite_BODY(CCFileClass &lbmhandle, BufferClass& buff, short bitplanes);
+static cnc_long CCWrite_Row(CCFileClass &lbmhandle, unsigned char *buffer);
 
 
 /*= = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = =*/
@@ -2082,7 +2087,7 @@ static long CCWrite_Row(CCFileClass &lbmhandle, unsigned char *buffer);
  *=========================================================================*/
 bool CCWrite_LBM_File(CCFileClass &lbmhandle, BufferClass& buff, short bitplanes, unsigned char *palette)
 {
-	long filesize;
+	cnc_long filesize;
 
 
 	lbmhandle.Seek(0L, SEEK_SET);						// goto beginning of file
@@ -2126,9 +2131,9 @@ bool CCWrite_LBM_File(CCFileClass &lbmhandle, BufferClass& buff, short bitplanes
  * HISTORY:                                                                *
  *   11/19/1991  SB : Created.                                             *
  *=========================================================================*/
-static long CCWrite_BMHD(CCFileClass &lbmhandle, short bitplanes)
+static cnc_long CCWrite_BMHD(CCFileClass &lbmhandle, short bitplanes)
 {
-	long size;
+	cnc_long size;
 
 	lbmhandle.Write("BMHD", 4L);					// write out chunk title
 	size = Reverse_LONG(sizeof(LocalHeader));			// write out size of LocalHeader chunk
@@ -2158,10 +2163,10 @@ static long CCWrite_BMHD(CCFileClass &lbmhandle, short bitplanes)
  * HISTORY:                                                                *
  *   11/19/1991  SB : Created.                                             *
  *=========================================================================*/
-static long CCWrite_CMAP(CCFileClass &lbmhandle, unsigned char * palette, short bitplanes)
+static cnc_long CCWrite_CMAP(CCFileClass &lbmhandle, unsigned char * palette, short bitplanes)
 {
 	short color, r, g, b, colors;
-	long size;
+	cnc_long size;
 	unsigned char *pal_ptr;
 	char rgb[3];
 
@@ -2170,7 +2175,7 @@ static long CCWrite_CMAP(CCFileClass &lbmhandle, unsigned char * palette, short 
 	colors = 1 << bitplanes;									// colors = 2 to the bitplanes
 	size = Reverse_LONG(colors * 3L);						// size = colors * 3 guns
 
- 	lbmhandle.Write((char *) &size, 4L);
+	lbmhandle.Write((char *) &size, 4L);
 
 	for (pal_ptr = palette, color = 0; color < colors; color++) { // for each color
 
@@ -2206,11 +2211,11 @@ static long CCWrite_CMAP(CCFileClass &lbmhandle, unsigned char * palette, short 
  * HISTORY:                                                                *
  *   11/19/1991  SB : Created.                                             *
  *=========================================================================*/
-static long CCWrite_BODY(CCFileClass &lbmhandle, BufferClass& buff, short bitplanes)
+static cnc_long CCWrite_BODY(CCFileClass &lbmhandle, BufferClass& buff, short bitplanes)
 {
-	long bodysize = 0;
-	long actualsize;
-	long size;
+	cnc_long bodysize = 0;
+	cnc_long actualsize;
+	cnc_long size;
 	short planebit;
 	short line, plane;
 	unsigned char buffer[40];
@@ -2260,7 +2265,7 @@ static long CCWrite_BODY(CCFileClass &lbmhandle, BufferClass& buff, short bitpla
  * HISTORY:                                                                *
  *   11/19/1991  SB : Created.                                             *
  *=========================================================================*/
-static long CCWrite_Row(CCFileClass &lbmhandle, unsigned char *buffer)
+static cnc_long CCWrite_Row(CCFileClass &lbmhandle, unsigned char *buffer)
 {
 	short i;
 	short chunksize = 0;
@@ -2270,7 +2275,7 @@ static long CCWrite_Row(CCFileClass &lbmhandle, unsigned char *buffer)
 
 	while (dataLength) {
 
-  		// If at least 2 more bytes and they are equal, then replicate
+		// If at least 2 more bytes and they are equal, then replicate
 
 		if ((dataLength >= 2) && (buffer[0] == buffer[1])) {
 			buffptr = buffer;
@@ -2309,7 +2314,7 @@ static long CCWrite_Row(CCFileClass &lbmhandle, unsigned char *buffer)
 			}
 			repCode = i - 1;
 			lbmhandle.Write(&repCode, 1L);			// Write count as count-1
-			lbmhandle.Write(buffer, (long) i);		// Write 'count' bytes
+			lbmhandle.Write(buffer, (cnc_long) i);		// Write 'count' bytes
 			buffer += i;
 			dataLength -= i;
 			chunksize += i + 1;

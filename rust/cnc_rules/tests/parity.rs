@@ -237,9 +237,9 @@ fn the_diff_records_are_the_static_zero() {
         assert_eq!(fixed_raw(record.BuildDelay), 0);
         assert_eq!(
             [
-                record.IsBuildSlowdown,
-                record.IsWallDestroyer,
-                record.IsContentScan
+                record.get_IsBuildSlowdown(),
+                record.get_IsWallDestroyer(),
+                record.get_IsContentScan()
             ],
             [0, 0, 0]
         );

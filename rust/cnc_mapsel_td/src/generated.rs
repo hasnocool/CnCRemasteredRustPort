@@ -1,4 +1,8 @@
 use std::ffi::{c_char, c_void};
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub type ColorType = u32;
 pub const ColorType_TBLACK: ColorType = 0;
 pub const ColorType_PURPLE: ColorType = 1;
@@ -147,7 +151,7 @@ pub struct CNC_MapselTD_Record {
     pub MouseStateCalls: i32,
     pub Overflow: i32,
     pub DelayCalls: i32,
-    pub DelayTotal: i64,
+    pub DelayTotal: i32,
     pub CallbackCalls: i32,
     pub KeyboardClears: i32,
     pub KeyboardChecks: i32,
@@ -162,7 +166,7 @@ impl Default for CNC_MapselTD_Record {
                 MouseStateCalls: 0_i32,
                 Overflow: 0_i32,
                 DelayCalls: 0_i32,
-                DelayTotal: 0_i64,
+                DelayTotal: 0_i32,
                 CallbackCalls: 0_i32,
                 KeyboardClears: 0_i32,
                 KeyboardChecks: 0_i32,
@@ -270,7 +274,7 @@ unsafe impl<T> Sync for CountryRemap_23_SyncCell<T> {}
 unsafe impl<T> Send for CountryRemap_23_SyncCell<T> {}
 
 unsafe fn __static_init_CountryRemap_23() -> CountryRemap_23_SyncCell<[u8; 256]> {
-    CountryRemap_23_SyncCell(unsafe {  [0_u8; 256] 
+    CountryRemap_23_SyncCell(unsafe {  [0_u8; 256]
     })
 }
 
@@ -314,7 +318,7 @@ unsafe impl<T> Sync for CountryArray_24_SyncCell<T> {}
 unsafe impl<T> Send for CountryArray_24_SyncCell<T> {}
 
 unsafe fn __static_init_CountryArray_24() -> CountryArray_24_SyncCell<[countrylist; 27]> {
-    CountryArray_24_SyncCell(unsafe { 
+    CountryArray_24_SyncCell(unsafe {
         [
             countrylist {
                 Choices: [0_i32; 2],
@@ -1132,7 +1136,7 @@ unsafe fn __static_init_CountryArray_24() -> CountryArray_24_SyncCell<[countryli
                 ],
             },
         ]
-    
+
     })
 }
 
@@ -1177,7 +1181,7 @@ unsafe impl<T> Sync for GDIStats_25_SyncCell<T> {}
 unsafe impl<T> Send for GDIStats_25_SyncCell<T> {}
 
 unsafe fn __static_init_GDIStats_25() -> GDIStats_25_SyncCell<[gdistats; 22]> {
-    GDIStats_25_SyncCell(unsafe { 
+    GDIStats_25_SyncCell(unsafe {
         [
             gdistats {
                 nameindex: 0,
@@ -1400,7 +1404,7 @@ unsafe fn __static_init_GDIStats_25() -> GDIStats_25_SyncCell<[gdistats; 22]> {
                 military: 0,
             },
         ]
-    
+
     })
 }
 
@@ -1447,7 +1451,7 @@ unsafe impl<T> Sync for NodStats_26_SyncCell<T> {}
 unsafe impl<T> Send for NodStats_26_SyncCell<T> {}
 
 unsafe fn __static_init_NodStats_26() -> NodStats_26_SyncCell<[nodstats; 23]> {
-    NodStats_26_SyncCell(unsafe { 
+    NodStats_26_SyncCell(unsafe {
         [
             nodstats {
                 nameindex: 16,
@@ -1726,7 +1730,7 @@ unsafe fn __static_init_NodStats_26() -> NodStats_26_SyncCell<[nodstats; 23]> {
                 probability: 100,
             },
         ]
-    
+
     })
 }
 
@@ -1838,7 +1842,7 @@ pub unsafe fn Map_Selection_27() {
         Open_Animation_36(
             c"GREYERTH.WSA".as_ptr(),
             std::ptr::null_mut(),
-            0_i64,
+            0,
             (((WSAOpenType_WSA_OPEN_FROM_MEM as i32) | (WSAOpenType_WSA_OPEN_TO_PAGE as i32))
                 as WSAOpenType),
             localpalette.as_mut_ptr(),
@@ -1848,7 +1852,7 @@ pub unsafe fn Map_Selection_27() {
         Open_Animation_36(
             c"E-BWTOCL.WSA".as_ptr(),
             std::ptr::null_mut(),
-            0_i64,
+            0,
             (((WSAOpenType_WSA_OPEN_FROM_MEM as i32) | (WSAOpenType_WSA_OPEN_TO_PAGE as i32))
                 as WSAOpenType),
             grey2palette,
@@ -1859,7 +1863,7 @@ pub unsafe fn Map_Selection_27() {
             Open_Animation_36(
                 c"HEARTH_E.WSA".as_ptr(),
                 std::ptr::null_mut(),
-                0_i64,
+                0,
                 (((WSAOpenType_WSA_OPEN_FROM_MEM as i32) | (WSAOpenType_WSA_OPEN_TO_PAGE as i32))
                     as WSAOpenType),
                 (*Palette_14_get_mut()),
@@ -1873,7 +1877,7 @@ pub unsafe fn Map_Selection_27() {
                     c"EUROPE.WSA".as_ptr()
                 },
                 std::ptr::null_mut(),
-                0_i64,
+                0,
                 (((WSAOpenType_WSA_OPEN_FROM_MEM as i32) | (WSAOpenType_WSA_OPEN_TO_PAGE as i32))
                     as WSAOpenType),
                 progresspalette,
@@ -1884,7 +1888,7 @@ pub unsafe fn Map_Selection_27() {
             Open_Animation_36(
                 c"HEARTH_A.WSA".as_ptr(),
                 std::ptr::null_mut(),
-                0_i64,
+                0,
                 (((WSAOpenType_WSA_OPEN_FROM_MEM as i32) | (WSAOpenType_WSA_OPEN_TO_PAGE as i32))
                     as WSAOpenType),
                 (*Palette_14_get_mut()),
@@ -1898,7 +1902,7 @@ pub unsafe fn Map_Selection_27() {
                     c"AFRICA.WSA".as_ptr()
                 },
                 std::ptr::null_mut(),
-                0_i64,
+                0,
                 (((WSAOpenType_WSA_OPEN_FROM_MEM as i32) | (WSAOpenType_WSA_OPEN_TO_PAGE as i32))
                     as WSAOpenType),
                 progresspalette,
@@ -3647,7 +3651,7 @@ pub unsafe fn Map_Selection_27() {
     {
         let mut __p = europe;
         if !__p.is_null() {
-            
+
             ::std::mem::drop(Box::from_raw(__p))
         }
     };
@@ -3666,7 +3670,7 @@ pub unsafe fn Map_Selection_27() {
     {
         let mut __p = (*TextPrintBuffer_12_get_mut());
         if !__p.is_null() {
-            
+
             ::std::mem::drop(Box::from_raw(__p))
         }
     };
@@ -3687,7 +3691,7 @@ unsafe impl<T> Sync for _countryx_28_SyncCell<T> {}
 unsafe impl<T> Send for _countryx_28_SyncCell<T> {}
 
 unsafe fn __static_init__countryx_28() -> _countryx_28_SyncCell<[i32; 35]> {
-    _countryx_28_SyncCell(unsafe { 
+    _countryx_28_SyncCell(unsafe {
     [
         195, 217, 115, 167, 244, 97, 130, 142, 171, 170, 139, 158, 180, 207, 177, 213, 201, 198,
         69, 82, 105, 119, 184, 149, 187, 130, 153, 124, 162, 144, 145, 164, 166, 200, 201,
@@ -3725,7 +3729,7 @@ unsafe impl<T> Sync for _countryy_29_SyncCell<T> {}
 unsafe impl<T> Send for _countryy_29_SyncCell<T> {}
 
 unsafe fn __static_init__countryy_29() -> _countryy_29_SyncCell<[i32; 35]> {
-    _countryy_29_SyncCell(unsafe { 
+    _countryy_29_SyncCell(unsafe {
     [
         35, 57, 82, 75, 93, 111, 108, 91, 100, 111, 120, 136, 136, 117, 158, 143, 167, 21, 45, 80,
         75, 76, 31, 64, 69, 89, 88, 106, 115, 139, 168, 164, 183, 123, 154,
@@ -3763,7 +3767,7 @@ unsafe impl<T> Sync for _greenpal_30_SyncCell<T> {}
 unsafe impl<T> Send for _greenpal_30_SyncCell<T> {}
 
 unsafe fn __static_init__greenpal_30() -> _greenpal_30_SyncCell<[c_char; 16]> {
-    _greenpal_30_SyncCell(unsafe { 
+    _greenpal_30_SyncCell(unsafe {
         [
             (0 as c_char),
             (65 as c_char),
@@ -3782,7 +3786,7 @@ unsafe fn __static_init__greenpal_30() -> _greenpal_30_SyncCell<[c_char; 16]> {
             (68 as c_char),
             (68 as c_char),
         ]
-    
+
     })
 }
 
@@ -3815,7 +3819,7 @@ unsafe impl<T> Sync for _othergreenpal_31_SyncCell<T> {}
 unsafe impl<T> Send for _othergreenpal_31_SyncCell<T> {}
 
 unsafe fn __static_init__othergreenpal_31() -> _othergreenpal_31_SyncCell<[c_char; 16]> {
-    _othergreenpal_31_SyncCell(unsafe { 
+    _othergreenpal_31_SyncCell(unsafe {
         [
             (0 as c_char),
             (33 as c_char),
@@ -3834,7 +3838,7 @@ unsafe fn __static_init__othergreenpal_31() -> _othergreenpal_31_SyncCell<[c_cha
             (38 as c_char),
             (38 as c_char),
         ]
-    
+
     })
 }
 
@@ -3867,7 +3871,7 @@ unsafe impl<T> Sync for _regpal_32_SyncCell<T> {}
 unsafe impl<T> Send for _regpal_32_SyncCell<T> {}
 
 unsafe fn __static_init__regpal_32() -> _regpal_32_SyncCell<[c_char; 16]> {
-    _regpal_32_SyncCell(unsafe { 
+    _regpal_32_SyncCell(unsafe {
         [
             (0 as c_char),
             (1 as c_char),
@@ -3886,7 +3890,7 @@ unsafe fn __static_init__regpal_32() -> _regpal_32_SyncCell<[c_char; 16]> {
             (14 as c_char),
             (15 as c_char),
         ]
-    
+
     })
 }
 
@@ -4487,7 +4491,7 @@ unsafe impl<T> Sync for _gdistatnames_66_SyncCell<T> {}
 unsafe impl<T> Send for _gdistatnames_66_SyncCell<T> {}
 
 unsafe fn __static_init__gdistatnames_66() -> _gdistatnames_66_SyncCell<[i32; 7]> {
-    _gdistatnames_66_SyncCell(unsafe {  [506, 507, 508, 509, 510, 511, 512] 
+    _gdistatnames_66_SyncCell(unsafe {  [506, 507, 508, 509, 510, 511, 512]
     })
 }
 
@@ -4520,7 +4524,7 @@ unsafe impl<T> Sync for _nodstatnames_67_SyncCell<T> {}
 unsafe impl<T> Send for _nodstatnames_67_SyncCell<T> {}
 
 unsafe fn __static_init__nodstatnames_67() -> _nodstatnames_67_SyncCell<[i32; 9]> {
-    _nodstatnames_67_SyncCell(unsafe {  [506, 513, 508, 509, 514, 515, 511, 516, 517] 
+    _nodstatnames_67_SyncCell(unsafe {  [506, 513, 508, 509, 514, 515, 511, 516, 517]
     })
 }
 
@@ -4553,7 +4557,7 @@ unsafe impl<T> Sync for _countryname_68_SyncCell<T> {}
 unsafe impl<T> Send for _countryname_68_SyncCell<T> {}
 
 unsafe fn __static_init__countryname_68() -> _countryname_68_SyncCell<[i32; 35]> {
-    _countryname_68_SyncCell(unsafe { 
+    _countryname_68_SyncCell(unsafe {
     [
         518, 519, 520, 521, 522, 523, 524, 525, 526, 527, 528, 529, 530, 531, 532, 533, 534, 535,
         536, 537, 538, 539, 540, 541, 542, 543, 544, 545, 546, 547, 548, 549, 550, 551, 552,
@@ -4591,7 +4595,7 @@ unsafe impl<T> Sync for _govtnames_69_SyncCell<T> {}
 unsafe impl<T> Send for _govtnames_69_SyncCell<T> {}
 
 unsafe fn __static_init__govtnames_69() -> _govtnames_69_SyncCell<[i32; 12]> {
-    _govtnames_69_SyncCell(unsafe { 
+    _govtnames_69_SyncCell(unsafe {
     [553, 554, 555, 556, 557, 558, 559, 560, 561, 562, 563, 564]
 
     })
@@ -4626,7 +4630,7 @@ unsafe impl<T> Sync for _armynames_70_SyncCell<T> {}
 unsafe impl<T> Send for _armynames_70_SyncCell<T> {}
 
 unsafe fn __static_init__armynames_70() -> _armynames_70_SyncCell<[i32; 6]> {
-    _armynames_70_SyncCell(unsafe {  [565, 566, 567, 568, 569, 570] 
+    _armynames_70_SyncCell(unsafe {  [565, 566, 567, 568, 569, 570]
     })
 }
 
@@ -4659,7 +4663,7 @@ unsafe impl<T> Sync for _military_71_SyncCell<T> {}
 unsafe impl<T> Send for _military_71_SyncCell<T> {}
 
 unsafe fn __static_init__military_71() -> _military_71_SyncCell<[i32; 5]> {
-    _military_71_SyncCell(unsafe {  [571, 572, 573, 574, 575] 
+    _military_71_SyncCell(unsafe {  [571, 572, 573, 574, 575]
     })
 }
 
@@ -4692,7 +4696,7 @@ unsafe impl<T> Sync for _greenpal_72_SyncCell<T> {}
 unsafe impl<T> Send for _greenpal_72_SyncCell<T> {}
 
 unsafe fn __static_init__greenpal_72() -> _greenpal_72_SyncCell<[c_char; 16]> {
-    _greenpal_72_SyncCell(unsafe { 
+    _greenpal_72_SyncCell(unsafe {
         [
             (0 as c_char),
             (65 as c_char),
@@ -4711,7 +4715,7 @@ unsafe fn __static_init__greenpal_72() -> _greenpal_72_SyncCell<[c_char; 16]> {
             (68 as c_char),
             (68 as c_char),
         ]
-    
+
     })
 }
 
@@ -4744,7 +4748,7 @@ unsafe impl<T> Sync for _deststr_73_SyncCell<T> {}
 unsafe impl<T> Send for _deststr_73_SyncCell<T> {}
 
 unsafe fn __static_init__deststr_73() -> _deststr_73_SyncCell<[c_char; 16]> {
-    _deststr_73_SyncCell(unsafe {  [(0 as c_char); 16] 
+    _deststr_73_SyncCell(unsafe {  [(0 as c_char); 16]
     })
 }
 
@@ -4809,7 +4813,7 @@ unsafe impl<T> Sync for _counter_75_SyncCell<T> {}
 unsafe impl<T> Send for _counter_75_SyncCell<T> {}
 
 unsafe fn __static_init__counter_75() -> _counter_75_SyncCell<i32> {
-    _counter_75_SyncCell(unsafe {  0_i32 
+    _counter_75_SyncCell(unsafe {  0_i32
     })
 }
 
@@ -4981,6 +4985,14 @@ pub unsafe fn Bit_It_In_80(
 ) {
     (unsafe { Bit_It_In_Scale_40(x, y, w, h, src, dest, std::ptr::null_mut(), delay, dagger) });
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 impl GraphicViewPortClass {
 pub unsafe fn construct_1(this: *mut Self, mut w: i32, mut h: i32) {
         (&raw mut (*this).Width).write(w);
@@ -5308,7 +5320,7 @@ unsafe impl<T> Sync for CNC_Record_85_SyncCell<T> {}
 unsafe impl<T> Send for CNC_Record_85_SyncCell<T> {}
 
 unsafe fn __static_init_CNC_Record_85() -> CNC_Record_85_SyncCell<CNC_MapselTD_Record> {
-    CNC_Record_85_SyncCell(unsafe {  <CNC_MapselTD_Record>::default() 
+    CNC_Record_85_SyncCell(unsafe {  <CNC_MapselTD_Record>::default()
     })
 }
 
@@ -5341,7 +5353,7 @@ unsafe impl<T> Sync for CNC_NextBufferId_81_SyncCell<T> {}
 unsafe impl<T> Send for CNC_NextBufferId_81_SyncCell<T> {}
 
 unsafe fn __static_init_CNC_NextBufferId_81() -> CNC_NextBufferId_81_SyncCell<i32> {
-    CNC_NextBufferId_81_SyncCell(unsafe {  0 
+    CNC_NextBufferId_81_SyncCell(unsafe {  0
     })
 }
 
@@ -5475,7 +5487,7 @@ unsafe impl<T> Sync for CNC_MixNames_89_SyncCell<T> {}
 unsafe impl<T> Send for CNC_MixNames_89_SyncCell<T> {}
 
 unsafe fn __static_init_CNC_MixNames_89() -> CNC_MixNames_89_SyncCell<[[c_char; 64]; 32]> {
-    CNC_MixNames_89_SyncCell(unsafe {  [[(0 as c_char); 64]; 32] 
+    CNC_MixNames_89_SyncCell(unsafe {  [[(0 as c_char); 64]; 32]
     })
 }
 
@@ -5508,7 +5520,7 @@ unsafe impl<T> Sync for CNC_MixCount_90_SyncCell<T> {}
 unsafe impl<T> Send for CNC_MixCount_90_SyncCell<T> {}
 
 unsafe fn __static_init_CNC_MixCount_90() -> CNC_MixCount_90_SyncCell<i32> {
-    CNC_MixCount_90_SyncCell(unsafe {  0 
+    CNC_MixCount_90_SyncCell(unsafe {  0
     })
 }
 
@@ -5597,7 +5609,7 @@ unsafe impl<T> Sync for CNC_Keys_91_SyncCell<T> {}
 unsafe impl<T> Send for CNC_Keys_91_SyncCell<T> {}
 
 unsafe fn __static_init_CNC_Keys_91() -> CNC_Keys_91_SyncCell<[i32; 256]> {
-    CNC_Keys_91_SyncCell(unsafe {  [0_i32; 256] 
+    CNC_Keys_91_SyncCell(unsafe {  [0_i32; 256]
     })
 }
 
@@ -5630,7 +5642,7 @@ unsafe impl<T> Sync for CNC_KeyHead_92_SyncCell<T> {}
 unsafe impl<T> Send for CNC_KeyHead_92_SyncCell<T> {}
 
 unsafe fn __static_init_CNC_KeyHead_92() -> CNC_KeyHead_92_SyncCell<i32> {
-    CNC_KeyHead_92_SyncCell(unsafe {  0 
+    CNC_KeyHead_92_SyncCell(unsafe {  0
     })
 }
 
@@ -5663,7 +5675,7 @@ unsafe impl<T> Sync for CNC_KeyCount_93_SyncCell<T> {}
 unsafe impl<T> Send for CNC_KeyCount_93_SyncCell<T> {}
 
 unsafe fn __static_init_CNC_KeyCount_93() -> CNC_KeyCount_93_SyncCell<i32> {
-    CNC_KeyCount_93_SyncCell(unsafe {  0 
+    CNC_KeyCount_93_SyncCell(unsafe {  0
     })
 }
 
@@ -5696,7 +5708,7 @@ unsafe impl<T> Sync for CNC_PendingKey_94_SyncCell<T> {}
 unsafe impl<T> Send for CNC_PendingKey_94_SyncCell<T> {}
 
 unsafe fn __static_init_CNC_PendingKey_94() -> CNC_PendingKey_94_SyncCell<i32> {
-    CNC_PendingKey_94_SyncCell(unsafe {  0 
+    CNC_PendingKey_94_SyncCell(unsafe {  0
     })
 }
 
@@ -5729,7 +5741,7 @@ unsafe impl<T> Sync for CNC_ArmAfterClears_95_SyncCell<T> {}
 unsafe impl<T> Send for CNC_ArmAfterClears_95_SyncCell<T> {}
 
 unsafe fn __static_init_CNC_ArmAfterClears_95() -> CNC_ArmAfterClears_95_SyncCell<i32> {
-    CNC_ArmAfterClears_95_SyncCell(unsafe {  -1_i32 
+    CNC_ArmAfterClears_95_SyncCell(unsafe {  -1_i32
     })
 }
 
@@ -5762,7 +5774,7 @@ unsafe impl<T> Sync for CNC_ArmedKey_96_SyncCell<T> {}
 unsafe impl<T> Send for CNC_ArmedKey_96_SyncCell<T> {}
 
 unsafe fn __static_init_CNC_ArmedKey_96() -> CNC_ArmedKey_96_SyncCell<i32> {
-    CNC_ArmedKey_96_SyncCell(unsafe {  0 
+    CNC_ArmedKey_96_SyncCell(unsafe {  0
     })
 }
 
@@ -5795,7 +5807,7 @@ unsafe impl<T> Sync for CNC_ClearsSeen_97_SyncCell<T> {}
 unsafe impl<T> Send for CNC_ClearsSeen_97_SyncCell<T> {}
 
 unsafe fn __static_init_CNC_ClearsSeen_97() -> CNC_ClearsSeen_97_SyncCell<i32> {
-    CNC_ClearsSeen_97_SyncCell(unsafe {  0 
+    CNC_ClearsSeen_97_SyncCell(unsafe {  0
     })
 }
 
@@ -5889,7 +5901,7 @@ unsafe impl<T> Sync for CNC_MouseObject_98_SyncCell<T> {}
 unsafe impl<T> Send for CNC_MouseObject_98_SyncCell<T> {}
 
 unsafe fn __static_init_CNC_MouseObject_98() -> CNC_MouseObject_98_SyncCell<MouseClass> {
-    CNC_MouseObject_98_SyncCell(unsafe {  <MouseClass>::default() 
+    CNC_MouseObject_98_SyncCell(unsafe {  <MouseClass>::default()
     })
 }
 
@@ -5922,10 +5934,10 @@ unsafe impl<T> Sync for WWMouse_0_SyncCell<T> {}
 unsafe impl<T> Send for WWMouse_0_SyncCell<T> {}
 
 unsafe fn __static_init_WWMouse_0() -> WWMouse_0_SyncCell<*mut MouseClass> {
-    WWMouse_0_SyncCell(unsafe { 
+    WWMouse_0_SyncCell(unsafe {
         (&raw mut (*CNC_MouseObject_98_get_mut())
             as *mut MouseClass)
-    
+
     })
 }
 
@@ -5976,7 +5988,7 @@ unsafe impl<T> Sync for Theme_1_SyncCell<T> {}
 unsafe impl<T> Send for Theme_1_SyncCell<T> {}
 
 unsafe fn __static_init_Theme_1() -> Theme_1_SyncCell<ThemeClass> {
-    Theme_1_SyncCell(unsafe {  <ThemeClass>::default() 
+    Theme_1_SyncCell(unsafe {  <ThemeClass>::default()
     })
 }
 
@@ -6023,7 +6035,7 @@ unsafe impl<T> Sync for Options_2_SyncCell<T> {}
 unsafe impl<T> Send for Options_2_SyncCell<T> {}
 
 unsafe fn __static_init_Options_2() -> Options_2_SyncCell<OptionsClass> {
-    Options_2_SyncCell(unsafe {  <OptionsClass>::default() 
+    Options_2_SyncCell(unsafe {  <OptionsClass>::default()
     })
 }
 
@@ -6073,7 +6085,7 @@ unsafe impl<T> Sync for BlitList_3_SyncCell<T> {}
 unsafe impl<T> Send for BlitList_3_SyncCell<T> {}
 
 unsafe fn __static_init_BlitList_3() -> BlitList_3_SyncCell<BlitListClass> {
-    BlitList_3_SyncCell(unsafe {  <BlitListClass>::default() 
+    BlitList_3_SyncCell(unsafe {  <BlitListClass>::default()
     })
 }
 
@@ -6120,7 +6132,7 @@ unsafe impl<T> Sync for CNC_Countdown_99_SyncCell<T> {}
 unsafe impl<T> Send for CNC_Countdown_99_SyncCell<T> {}
 
 unsafe fn __static_init_CNC_Countdown_99() -> CNC_Countdown_99_SyncCell<i32> {
-    CNC_Countdown_99_SyncCell(unsafe {  0 
+    CNC_Countdown_99_SyncCell(unsafe {  0
     })
 }
 
@@ -6153,7 +6165,7 @@ unsafe impl<T> Sync for CountDownTimer_4_SyncCell<T> {}
 unsafe impl<T> Send for CountDownTimer_4_SyncCell<T> {}
 
 unsafe fn __static_init_CountDownTimer_4() -> CountDownTimer_4_SyncCell<CDTimerClass> {
-    CountDownTimer_4_SyncCell(unsafe {  <CDTimerClass>::default() 
+    CountDownTimer_4_SyncCell(unsafe {  <CDTimerClass>::default()
     })
 }
 
@@ -6195,13 +6207,13 @@ unsafe impl<T> Sync for CNC_PlayerType_84_SyncCell<T> {}
 unsafe impl<T> Send for CNC_PlayerType_84_SyncCell<T> {}
 
 unsafe fn __static_init_CNC_PlayerType_84() -> CNC_PlayerType_84_SyncCell<HouseTypeClass> {
-    CNC_PlayerType_84_SyncCell(unsafe { 
+    CNC_PlayerType_84_SyncCell(unsafe {
         {
             let mut __v: HouseTypeClass = std::mem::zeroed();
-            
+
             __v
         }
-    
+
     })
 }
 
@@ -6234,13 +6246,13 @@ unsafe impl<T> Sync for CNC_Player_100_SyncCell<T> {}
 unsafe impl<T> Send for CNC_Player_100_SyncCell<T> {}
 
 unsafe fn __static_init_CNC_Player_100() -> CNC_Player_100_SyncCell<HouseClass> {
-    CNC_Player_100_SyncCell(unsafe { 
+    CNC_Player_100_SyncCell(unsafe {
         {
             let mut __v: HouseClass = std::mem::zeroed();
-            
+
             __v
         }
-    
+
     })
 }
 
@@ -6273,10 +6285,10 @@ unsafe impl<T> Sync for PlayerPtr_5_SyncCell<T> {}
 unsafe impl<T> Send for PlayerPtr_5_SyncCell<T> {}
 
 unsafe fn __static_init_PlayerPtr_5() -> PlayerPtr_5_SyncCell<*mut HouseClass> {
-    PlayerPtr_5_SyncCell(unsafe { 
+    PlayerPtr_5_SyncCell(unsafe {
         (&raw mut (*CNC_Player_100_get_mut())
             as *mut HouseClass)
-    
+
     })
 }
 
@@ -6309,7 +6321,7 @@ unsafe impl<T> Sync for ScoreObjs_6_SyncCell<T> {}
 unsafe impl<T> Send for ScoreObjs_6_SyncCell<T> {}
 
 unsafe fn __static_init_ScoreObjs_6() -> ScoreObjs_6_SyncCell<[*mut c_void; 8]> {
-    ScoreObjs_6_SyncCell(unsafe {  [std::ptr::null_mut(); 8] 
+    ScoreObjs_6_SyncCell(unsafe {  [std::ptr::null_mut(); 8]
     })
 }
 
@@ -6395,16 +6407,16 @@ unsafe impl<T> Sync for SeenBuff_7_SyncCell<T> {}
 unsafe impl<T> Send for SeenBuff_7_SyncCell<T> {}
 
 unsafe fn __static_init_SeenBuff_7() -> SeenBuff_7_SyncCell<GraphicBufferClass> {
-    SeenBuff_7_SyncCell(unsafe { 
+    SeenBuff_7_SyncCell(unsafe {
         {
             let mut __static = {
                 let mut __v: GraphicBufferClass = std::mem::zeroed();
-                
+
                 __v
             };
             __static
         }
-    
+
     })
 }
 
@@ -6437,16 +6449,16 @@ unsafe impl<T> Sync for HidPage_8_SyncCell<T> {}
 unsafe impl<T> Send for HidPage_8_SyncCell<T> {}
 
 unsafe fn __static_init_HidPage_8() -> HidPage_8_SyncCell<GraphicBufferClass> {
-    HidPage_8_SyncCell(unsafe { 
+    HidPage_8_SyncCell(unsafe {
         {
             let mut __static = {
                 let mut __v: GraphicBufferClass = std::mem::zeroed();
-                
+
                 __v
             };
             __static
         }
-    
+
     })
 }
 
@@ -6479,16 +6491,16 @@ unsafe impl<T> Sync for SysMemPage_9_SyncCell<T> {}
 unsafe impl<T> Send for SysMemPage_9_SyncCell<T> {}
 
 unsafe fn __static_init_SysMemPage_9() -> SysMemPage_9_SyncCell<GraphicBufferClass> {
-    SysMemPage_9_SyncCell(unsafe { 
+    SysMemPage_9_SyncCell(unsafe {
         {
             let mut __static = {
                 let mut __v: GraphicBufferClass = std::mem::zeroed();
-                
+
                 __v
             };
             __static
         }
-    
+
     })
 }
 
@@ -6521,16 +6533,16 @@ unsafe impl<T> Sync for HiddenPage_10_SyncCell<T> {}
 unsafe impl<T> Send for HiddenPage_10_SyncCell<T> {}
 
 unsafe fn __static_init_HiddenPage_10() -> HiddenPage_10_SyncCell<GraphicBufferClass> {
-    HiddenPage_10_SyncCell(unsafe { 
+    HiddenPage_10_SyncCell(unsafe {
         {
             let mut __static = {
                 let mut __v: GraphicBufferClass = std::mem::zeroed();
-                
+
                 __v
             };
             __static
         }
-    
+
     })
 }
 
@@ -6563,7 +6575,7 @@ unsafe impl<T> Sync for PseudoSeenBuff_11_SyncCell<T> {}
 unsafe impl<T> Send for PseudoSeenBuff_11_SyncCell<T> {}
 
 unsafe fn __static_init_PseudoSeenBuff_11() -> PseudoSeenBuff_11_SyncCell<*mut GraphicBufferClass> {
-    PseudoSeenBuff_11_SyncCell(unsafe {  std::ptr::null_mut() 
+    PseudoSeenBuff_11_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -6596,7 +6608,7 @@ unsafe impl<T> Sync for TextPrintBuffer_12_SyncCell<T> {}
 unsafe impl<T> Send for TextPrintBuffer_12_SyncCell<T> {}
 
 unsafe fn __static_init_TextPrintBuffer_12() -> TextPrintBuffer_12_SyncCell<*mut GraphicBufferClass> {
-    TextPrintBuffer_12_SyncCell(unsafe {  std::ptr::null_mut() 
+    TextPrintBuffer_12_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -6629,7 +6641,7 @@ unsafe impl<T> Sync for CNC_BlackPal_101_SyncCell<T> {}
 unsafe impl<T> Send for CNC_BlackPal_101_SyncCell<T> {}
 
 unsafe fn __static_init_CNC_BlackPal_101() -> CNC_BlackPal_101_SyncCell<[u8; 768]> {
-    CNC_BlackPal_101_SyncCell(unsafe {  [0_u8; 768] 
+    CNC_BlackPal_101_SyncCell(unsafe {  [0_u8; 768]
     })
 }
 
@@ -6662,7 +6674,7 @@ unsafe impl<T> Sync for CNC_GamePal_102_SyncCell<T> {}
 unsafe impl<T> Send for CNC_GamePal_102_SyncCell<T> {}
 
 unsafe fn __static_init_CNC_GamePal_102() -> CNC_GamePal_102_SyncCell<[u8; 768]> {
-    CNC_GamePal_102_SyncCell(unsafe {  [0_u8; 768] 
+    CNC_GamePal_102_SyncCell(unsafe {  [0_u8; 768]
     })
 }
 
@@ -6695,7 +6707,7 @@ unsafe impl<T> Sync for CNC_CurPal_103_SyncCell<T> {}
 unsafe impl<T> Send for CNC_CurPal_103_SyncCell<T> {}
 
 unsafe fn __static_init_CNC_CurPal_103() -> CNC_CurPal_103_SyncCell<[u8; 768]> {
-    CNC_CurPal_103_SyncCell(unsafe {  [0_u8; 768] 
+    CNC_CurPal_103_SyncCell(unsafe {  [0_u8; 768]
     })
 }
 
@@ -6728,9 +6740,9 @@ unsafe impl<T> Sync for BlackPalette_13_SyncCell<T> {}
 unsafe impl<T> Send for BlackPalette_13_SyncCell<T> {}
 
 unsafe fn __static_init_BlackPalette_13() -> BlackPalette_13_SyncCell<*mut u8> {
-    BlackPalette_13_SyncCell(unsafe { 
+    BlackPalette_13_SyncCell(unsafe {
         (*CNC_BlackPal_101_get_mut()).as_mut_ptr()
-    
+
     })
 }
 
@@ -6763,7 +6775,7 @@ unsafe impl<T> Sync for Palette_14_SyncCell<T> {}
 unsafe impl<T> Send for Palette_14_SyncCell<T> {}
 
 unsafe fn __static_init_Palette_14() -> Palette_14_SyncCell<*mut u8> {
-    Palette_14_SyncCell(unsafe { 
+    Palette_14_SyncCell(unsafe {
     (*CNC_GamePal_102_get_mut()).as_mut_ptr()
 
     })
@@ -6798,9 +6810,9 @@ unsafe impl<T> Sync for CurrentPalette_15_SyncCell<T> {}
 unsafe impl<T> Send for CurrentPalette_15_SyncCell<T> {}
 
 unsafe fn __static_init_CurrentPalette_15() -> CurrentPalette_15_SyncCell<*mut u8> {
-    CurrentPalette_15_SyncCell(unsafe { 
+    CurrentPalette_15_SyncCell(unsafe {
         (*CNC_CurPal_103_get_mut()).as_mut_ptr()
-    
+
     })
 }
 
@@ -6833,7 +6845,7 @@ unsafe impl<T> Sync for InterpolationPalette_16_SyncCell<T> {}
 unsafe impl<T> Send for InterpolationPalette_16_SyncCell<T> {}
 
 unsafe fn __static_init_InterpolationPalette_16() -> InterpolationPalette_16_SyncCell<*mut u8> {
-    InterpolationPalette_16_SyncCell(unsafe {  std::ptr::null_mut() 
+    InterpolationPalette_16_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -6866,7 +6878,7 @@ unsafe impl<T> Sync for InterpolationPaletteChanged_17_SyncCell<T> {}
 unsafe impl<T> Send for InterpolationPaletteChanged_17_SyncCell<T> {}
 
 unsafe fn __static_init_InterpolationPaletteChanged_17() -> InterpolationPaletteChanged_17_SyncCell<i32> {
-    InterpolationPaletteChanged_17_SyncCell(unsafe {  0 
+    InterpolationPaletteChanged_17_SyncCell(unsafe {  0
     })
 }
 
@@ -6899,7 +6911,7 @@ unsafe impl<T> Sync for Scenario_18_SyncCell<T> {}
 unsafe impl<T> Send for Scenario_18_SyncCell<T> {}
 
 unsafe fn __static_init_Scenario_18() -> Scenario_18_SyncCell<i32> {
-    Scenario_18_SyncCell(unsafe {  0 
+    Scenario_18_SyncCell(unsafe {  0
     })
 }
 
@@ -6932,7 +6944,7 @@ unsafe impl<T> Sync for ScenDir_19_SyncCell<T> {}
 unsafe impl<T> Send for ScenDir_19_SyncCell<T> {}
 
 unsafe fn __static_init_ScenDir_19() -> ScenDir_19_SyncCell<ScenarioDirType> {
-    ScenDir_19_SyncCell(unsafe {  ScenarioDirType_SCEN_DIR_EAST 
+    ScenDir_19_SyncCell(unsafe {  ScenarioDirType_SCEN_DIR_EAST
     })
 }
 
@@ -6965,7 +6977,7 @@ unsafe impl<T> Sync for ScenVar_20_SyncCell<T> {}
 unsafe impl<T> Send for ScenVar_20_SyncCell<T> {}
 
 unsafe fn __static_init_ScenVar_20() -> ScenVar_20_SyncCell<ScenarioVarType> {
-    ScenVar_20_SyncCell(unsafe {  ScenarioVarType_SCEN_VAR_NONE 
+    ScenVar_20_SyncCell(unsafe {  ScenarioVarType_SCEN_VAR_NONE
     })
 }
 
@@ -6998,7 +7010,7 @@ unsafe impl<T> Sync for ControlQ_21_SyncCell<T> {}
 unsafe impl<T> Send for ControlQ_21_SyncCell<T> {}
 
 unsafe fn __static_init_ControlQ_21() -> ControlQ_21_SyncCell<i32> {
-    ControlQ_21_SyncCell(unsafe {  0 
+    ControlQ_21_SyncCell(unsafe {  0
     })
 }
 
@@ -7031,7 +7043,7 @@ unsafe impl<T> Sync for ScoreFontPtr_22_SyncCell<T> {}
 unsafe impl<T> Send for ScoreFontPtr_22_SyncCell<T> {}
 
 unsafe fn __static_init_ScoreFontPtr_22() -> ScoreFontPtr_22_SyncCell<*mut c_void> {
-    ScoreFontPtr_22_SyncCell(unsafe {  (1_usize as *mut c_void) 
+    ScoreFontPtr_22_SyncCell(unsafe {  (1_usize as *mut c_void)
     })
 }
 
@@ -7202,7 +7214,7 @@ unsafe impl<T> Sync for buffer_104_SyncCell<T> {}
 unsafe impl<T> Send for buffer_104_SyncCell<T> {}
 
 unsafe fn __static_init_buffer_104() -> buffer_104_SyncCell<[c_char; 32]> {
-    buffer_104_SyncCell(unsafe {  [(0 as c_char); 32] 
+    buffer_104_SyncCell(unsafe {  [(0 as c_char); 32]
     })
 }
 
@@ -7239,7 +7251,7 @@ pub unsafe fn Call_Back_Delay_46(mut time: i32) {
     (*CNC_Record_85_get_mut())
         .DelayCalls
         .postfix_inc();
-    (*CNC_Record_85_get_mut()).DelayTotal += (time as i64);
+    (*CNC_Record_85_get_mut()).DelayTotal += time;
     slot = 0;
     'loop_: while ((slot) < (8)) {
         'for_body: {
@@ -7266,7 +7278,7 @@ unsafe impl<T> Sync for CNC_RngState_105_SyncCell<T> {}
 unsafe impl<T> Send for CNC_RngState_105_SyncCell<T> {}
 
 unsafe fn __static_init_CNC_RngState_105() -> CNC_RngState_105_SyncCell<u32> {
-    CNC_RngState_105_SyncCell(unsafe {  12345_u32 
+    CNC_RngState_105_SyncCell(unsafe {  12345_u32
     })
 }
 
@@ -7329,7 +7341,7 @@ unsafe impl<T> Sync for CNC_MouseX_106_SyncCell<T> {}
 unsafe impl<T> Send for CNC_MouseX_106_SyncCell<T> {}
 
 unsafe fn __static_init_CNC_MouseX_106() -> CNC_MouseX_106_SyncCell<i32> {
-    CNC_MouseX_106_SyncCell(unsafe {  0 
+    CNC_MouseX_106_SyncCell(unsafe {  0
     })
 }
 
@@ -7362,7 +7374,7 @@ unsafe impl<T> Sync for CNC_MouseY_107_SyncCell<T> {}
 unsafe impl<T> Send for CNC_MouseY_107_SyncCell<T> {}
 
 unsafe fn __static_init_CNC_MouseY_107() -> CNC_MouseY_107_SyncCell<i32> {
-    CNC_MouseY_107_SyncCell(unsafe {  0 
+    CNC_MouseY_107_SyncCell(unsafe {  0
     })
 }
 
@@ -7395,7 +7407,7 @@ unsafe impl<T> Sync for CNC_MouseState_108_SyncCell<T> {}
 unsafe impl<T> Send for CNC_MouseState_108_SyncCell<T> {}
 
 unsafe fn __static_init_CNC_MouseState_108() -> CNC_MouseState_108_SyncCell<i32> {
-    CNC_MouseState_108_SyncCell(unsafe {  0 
+    CNC_MouseState_108_SyncCell(unsafe {  0
     })
 }
 
@@ -7492,7 +7504,7 @@ unsafe impl<T> Sync for CNC_Anims_109_SyncCell<T> {}
 unsafe impl<T> Send for CNC_Anims_109_SyncCell<T> {}
 
 unsafe fn __static_init_CNC_Anims_109() -> CNC_Anims_109_SyncCell<[CNC_AnimRec; 16]> {
-    CNC_Anims_109_SyncCell(unsafe {  [<CNC_AnimRec>::default(); 16] 
+    CNC_Anims_109_SyncCell(unsafe {  [<CNC_AnimRec>::default(); 16]
     })
 }
 
@@ -7525,7 +7537,7 @@ unsafe impl<T> Sync for CNC_AnimCount_110_SyncCell<T> {}
 unsafe impl<T> Send for CNC_AnimCount_110_SyncCell<T> {}
 
 unsafe fn __static_init_CNC_AnimCount_110() -> CNC_AnimCount_110_SyncCell<i32> {
-    CNC_AnimCount_110_SyncCell(unsafe {  0 
+    CNC_AnimCount_110_SyncCell(unsafe {  0
     })
 }
 
@@ -7560,7 +7572,7 @@ pub unsafe fn CNC_AnimFramesFor_111(mut name: *const c_char) -> i32 {
 pub unsafe fn Open_Animation_36(
     mut name: *const c_char,
     mut buffer: *mut c_char,
-    mut size: i64,
+    mut size: i32,
     mut flags: WSAOpenType,
     mut pal: *mut u8,
 ) -> *mut c_void {
@@ -7658,7 +7670,7 @@ unsafe impl<T> Sync for CNC_ClickPixX_112_SyncCell<T> {}
 unsafe impl<T> Send for CNC_ClickPixX_112_SyncCell<T> {}
 
 unsafe fn __static_init_CNC_ClickPixX_112() -> CNC_ClickPixX_112_SyncCell<i32> {
-    CNC_ClickPixX_112_SyncCell(unsafe {  10 
+    CNC_ClickPixX_112_SyncCell(unsafe {  10
     })
 }
 
@@ -7691,7 +7703,7 @@ unsafe impl<T> Sync for CNC_ClickPixY_113_SyncCell<T> {}
 unsafe impl<T> Send for CNC_ClickPixY_113_SyncCell<T> {}
 
 unsafe fn __static_init_CNC_ClickPixY_113() -> CNC_ClickPixY_113_SyncCell<i32> {
-    CNC_ClickPixY_113_SyncCell(unsafe {  10 
+    CNC_ClickPixY_113_SyncCell(unsafe {  10
     })
 }
 
@@ -7724,7 +7736,7 @@ unsafe impl<T> Sync for CNC_ClickPixColor_114_SyncCell<T> {}
 unsafe impl<T> Send for CNC_ClickPixColor_114_SyncCell<T> {}
 
 unsafe fn __static_init_CNC_ClickPixColor_114() -> CNC_ClickPixColor_114_SyncCell<i32> {
-    CNC_ClickPixColor_114_SyncCell(unsafe {  128 
+    CNC_ClickPixColor_114_SyncCell(unsafe {  128
     })
 }
 

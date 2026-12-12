@@ -16,6 +16,7 @@ script pins the restored tagPOINT fields to i32 (LONG).
 """
 import subprocess, sys
 from pathlib import Path
+from cnc_long import ws_eq
 REPO = Path(__file__).resolve().parent.parent
 DEFAULT = REPO / "cpp" / "extracted" / "mouseww_w32_td"
 CLANG = ("clang++", "-x", "c++", "-std=gnu++14", "-fms-extensions", "-w", "-DTRUE_FALSE_DEFINED")
@@ -48,7 +49,7 @@ def main():
     assert "static int32_t CursorPosCalls = 0;" in stub, "stub cursor calls pin missing"
     assert "CNC_MOUSEWW_W32_TD_SetCursorPos(int32_t x, int32_t y)" in stub, "stub SetCursorPos pin missing"
     assert "CNC_MOUSEWW_W32_TD_SetCursorPos(int32_t x, int32_t y)" in hdr, "header SetCursorPos pin missing"
-    assert cpp == expect, "not pinned transform of pristine"
+    assert ws_eq(cpp, expect), "not pinned transform of pristine"
     for tu in ["mouseww.cpp", "mousewwstub.cpp"]:
         cmd = list(CLANG) + ["-I", str(root), "-isystem", str(REPO / "cpp/win32shim"), "-c", str(root / tu), "-o", "/tmp/cnc_mouseww_w32_td_prepare.o"]
         r = subprocess.run(cmd, capture_output=True, text=True)

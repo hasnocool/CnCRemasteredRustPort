@@ -41,7 +41,7 @@ import re
 import sys
 from pathlib import Path
 
-FIELDS = ("IsSmall", "CurrentMouseShape", "NormalMouseShape", "Frame")
+FIELDS = ("Bits", "CurrentMouseShape", "NormalMouseShape", "Frame")
 
 METHODS = (
     "Set_Default_Mouse", "Revert_Mouse_Shape", "Mouse_Small",
@@ -55,8 +55,8 @@ HOOKS = '''
 // reference. These route the translated calls onto the crate's recorders.
 // ---------------------------------------------------------------------------
 
-unsafe fn Get_Ticks_0() -> i64 {
-    crate::rec_ticks()
+unsafe fn Get_Ticks_0() -> i32 {
+    crate::rec_ticks() as i32
 }
 
 unsafe fn Load_Alloc_Data_4(_file: *mut RawFileClass) -> *mut c_void {
@@ -98,7 +98,10 @@ ACCESSORS = '''
 /// stores. The shipped constructor does not touch the animation timer.
 impl MouseClass {
     pub unsafe fn construct(this: *mut Self) {
-        (*this).IsSmall = 0_u32;
+        // `MOUSE.H:101`'s `IsSmall:1` lives in the packed `Bits` word
+        // (see the --bitfields manifest in prepare_mouse.py), so the
+        // constructor clears it through the generated setter.
+        (*this).set_IsSmall(0_u32);
         (*this).CurrentMouseShape = 0;
         (*this).NormalMouseShape = 0;
         (*this).Frame = 0_i32;
@@ -119,7 +122,7 @@ impl MouseClass {
     }
 
     pub unsafe fn is_small(&self) -> u32 {
-        self.IsSmall
+        self.get_IsSmall()
     }
 
     pub unsafe fn frame(&self) -> i32 {
@@ -132,7 +135,7 @@ impl MouseClass {
 /// C++ harness's `Timer = CDTimerClass<SystemTimerClass>()` both construct.
 pub unsafe fn test_reset_timer() {
     let mut value: CDTimerClass_SystemTimerClass_ = std::mem::zeroed();
-    CDTimerClass_SystemTimerClass_::construct(&raw mut value, 0_u64);
+    CDTimerClass_SystemTimerClass_::construct(&raw mut value, 0_u32);
     *Timer_3_get_mut() = value;
 }
 
@@ -164,11 +167,23 @@ def make_public_fields(text: str) -> str:
 
 
 def make_public_methods(text: str) -> str:
-    start = text.index("impl MouseClass {")
-    end = text.index("\n}\n", start)
-    body = text[start:end]
-    body = re.sub(r"(?m)^unsafe fn ", "pub unsafe fn ", body)
-    return text[:start] + body + text[end:]
+    # Every `impl MouseClass` block, not just the first: the bitfield
+    # pass inserts its own accessor impl right after the struct, ahead of
+    # the translated method impl.
+    out = []
+    pos = 0
+    while True:
+        start = text.find("impl MouseClass {", pos)
+        if start < 0:
+            out.append(text[pos:])
+            break
+        end = text.index("\n}\n", start)
+        body = text[start:end]
+        body = re.sub(r"(?m)^unsafe fn ", "pub unsafe fn ", body)
+        out.append(text[pos:start])
+        out.append(body)
+        pos = end
+    return "".join(out)
 
 
 def entry(start_frame, count, rate, small, x, y):
@@ -195,6 +210,22 @@ def assert_shape(text: str) -> None:
         raise SystemExit(
             "patch_mouse_output: MouseClass does not carry exactly the four "
             "shipped fields")
+
+    # --- packed MOUSE.H bitfield word guard --------------------------------
+    # The normalize --bitfields pass (manifest from prepare_mouse.py)
+    # lowered MOUSE.H:101's `unsigned IsSmall:1` into one `pub Bits: u32`
+    # word with get_/set_ accessors on MouseClass. Assert the packed shape
+    # so a manifest or pass regression fails here.
+    if "pub Bits: u32," not in body:
+        raise SystemExit(
+            "patch_mouse_output: MouseClass does not carry the packed Bits word")
+    for acc in ("get_IsSmall", "set_IsSmall"):
+        if not re.search(r"pub fn %s\(&(?:mut )?self[,)]" % acc, text):
+            raise SystemExit(
+                "patch_mouse_output: the bitfield accessor %s is missing" % acc)
+    if re.search(r"\bIsSmall\s*:", body):
+        raise SystemExit(
+            "patch_mouse_output: MouseClass still declares IsSmall unpacked")
 
     for method in METHODS:
         if len(re.findall(r"unsafe fn %s\(" % re.escape(method), text)) != 1:
@@ -254,7 +285,7 @@ def assert_shape(text: str) -> None:
         raise SystemExit(
             "patch_mouse_output: the two shipped assert sites are not intact")
 
-    if text.count("CDTimerClass_SystemTimerClass_::to_u64(") != 1:
+    if text.count("CDTimerClass_SystemTimerClass_::to_u32(") != 1:
         raise SystemExit(
             "patch_mouse_output: the shipped `Timer == 0` conversion is missing")
     if text.count("CDTimerClass_SystemTimerClass_::construct(") != 3:
@@ -295,6 +326,13 @@ def main() -> int:
     text = make_public_methods(text)
 
     text = text.rstrip("\n") + "\n" + HOOKS + ACCESSORS
+
+    # The ACCESSORS/HOOKS blocks above are injected by this script, i.e.
+    # after the normaliser ran, so their IsSmall writes must go through
+    # the packed accessors too.
+    if re.search(r"\.IsSmall\b", text):
+        raise SystemExit(
+            "patch_mouse_output: an unpacked MOUSE.H bitfield access survived")
 
     depth = text.count("{") - text.count("}")
     if depth != 0:

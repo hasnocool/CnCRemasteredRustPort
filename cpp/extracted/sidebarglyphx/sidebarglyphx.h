@@ -1,16 +1,16 @@
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 /* $Header:   F:\projects\c&c\vcs\code\sidebar.h_v   2.18   16 Oct 1995 16:45:24   JOE_BOSTIC  $ */
@@ -41,16 +41,16 @@
 
 /*
 **  ST - 3/14/2019 10:49AM
-** 
-**  We are going to need one sidebar per player for multiplayer with GlyphX. We can't have different maps / cell arrays per 
+**
+**  We are going to need one sidebar per player for multiplayer with GlyphX. We can't have different maps / cell arrays per
 **  player though, so SidebarClass being in the middle of the map/display class hierarchy is a problem.
-** 
+**
 **  All the class static data will have to be made non-static so we can have multiple instances.
-** 
+**
 **  So, this is a stub sidebar class with the functionality we need just to support the exporting of production data to the
 **  GlyphX client.
-** 
-** 
+**
+**
 */
 
 
@@ -59,11 +59,11 @@
 class SidebarGlyphxClass
 {
 	public:
-		
+
 		enum SideBarClassEnums {
 			COLUMNS=2							// Number of side strips on sidebar.
 		};
-	
+
 		SidebarGlyphxClass(void);
 
 		/*
@@ -83,7 +83,7 @@ class SidebarGlyphxClass
 		**	File I/O.
 		*/
 		void Code_Pointers(void);
-	  	void Decode_Pointers(void);
+		void Decode_Pointers(void);
 		bool Load(Straw &file);
 		bool Save(Pipe &pipe);
 

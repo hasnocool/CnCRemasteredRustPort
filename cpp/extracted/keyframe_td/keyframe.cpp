@@ -1,3 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 #include "keyframe.h"
 
 #define SUBFRAMEOFFS			7	// 3 1/2 frame offsets loaded (2 offsets/frame)
@@ -42,7 +47,7 @@ void *Get_Shape_Header_Data(void *ptr)
 	if (UseBigShapeBuffer){
 
 		ShapeHeaderType *header = (ShapeHeaderType*) ptr;
-		return ((void*)  (header->shape_data + (long)(header->shape_buffer ? TheaterShapeBufferStart : BigShapeBufferStart) ) );
+		return ((void*)  (header->shape_data + (cnc_long)(header->shape_buffer ? TheaterShapeBufferStart : BigShapeBufferStart) ) );
 
 	}else{
 		return (ptr);
@@ -155,21 +160,21 @@ void Enable_Uncompressed_Shapes (void)
 
 #define FIXIT_SCORE_CRASH
 
-unsigned long Build_Frame(void const *dataptr, unsigned short framenumber, void *buffptr)
+cnc_ulong Build_Frame(void const *dataptr, unsigned short framenumber, void *buffptr)
 {
 #ifdef FIXIT_SCORE_CRASH
 	char * ptr;
-	unsigned long offcurr, offdiff;
+	cnc_ulong offcurr, offdiff;
 #else
 	char * ptr, * lockptr;
-	unsigned long offcurr, off16, offdiff;
+	cnc_ulong offcurr, off16, offdiff;
 #endif
-	unsigned long offset[SUBFRAMEOFFS];
+	cnc_ulong offset[SUBFRAMEOFFS];
 	KeyFrameHeaderType *keyfr;
 	unsigned short buffsize, currframe, subframe;
-	unsigned long length = 0;
+	cnc_ulong length = 0;
 	char frameflags;
-	unsigned long return_value;
+	cnc_ulong return_value;
 	char *temp_shape_ptr;
 
 	//
@@ -269,9 +274,9 @@ unsigned long Build_Frame(void const *dataptr, unsigned short framenumber, void 
 		*/
 		if (*(KeyFrameSlots[keyfr->y]+framenumber)){
 			if (IsTheaterShape){
-				return ((unsigned long)TheaterShapeBufferStart + (unsigned long)*(KeyFrameSlots[keyfr->y]+framenumber));
+				return ((cnc_ulong)TheaterShapeBufferStart + (cnc_ulong)*(KeyFrameSlots[keyfr->y]+framenumber));
 			}else{
-				return ((unsigned long)BigShapeBufferStart + (unsigned long)*(KeyFrameSlots[keyfr->y]+framenumber));
+				return ((cnc_ulong)BigShapeBufferStart + (cnc_ulong)*(KeyFrameSlots[keyfr->y]+framenumber));
 			}
 		}
 	}
@@ -280,7 +285,7 @@ unsigned long Build_Frame(void const *dataptr, unsigned short framenumber, void 
 	buffsize = keyfr->width * keyfr->height;
 
 	// get offset into data
-	ptr = (char *)Add_Long_To_Pointer( dataptr, (((unsigned long)framenumber << 3) + sizeof(KeyFrameHeaderType)) );
+	ptr = (char *)Add_Long_To_Pointer( dataptr, (((cnc_ulong)framenumber << 3) + sizeof(KeyFrameHeaderType)) );
 	Mem_Copy( ptr, &offset[0], 12L );
 	frameflags = (char)(offset[0] >> 24);
 
@@ -298,8 +303,8 @@ unsigned long Build_Frame(void const *dataptr, unsigned short framenumber, void 
 		if ( (frameflags & KF_DELTA) ) {
 			currframe = (unsigned short)offset[1];
 
-			ptr = (char *)Add_Long_To_Pointer( dataptr, (((unsigned long)currframe << 3) + sizeof(KeyFrameHeaderType)) );
-			Mem_Copy( ptr, &offset[0], (long)(SUBFRAMEOFFS * sizeof(unsigned long)) );
+			ptr = (char *)Add_Long_To_Pointer( dataptr, (((cnc_ulong)currframe << 3) + sizeof(KeyFrameHeaderType)) );
+			Mem_Copy( ptr, &offset[0], (cnc_long)(SUBFRAMEOFFS * sizeof(cnc_ulong)) );
 		}
 
 		// key frame
@@ -315,7 +320,7 @@ unsigned long Build_Frame(void const *dataptr, unsigned short framenumber, void 
 		}
 
 #ifndef FIXIT_SCORE_CRASH
-		off16 = (unsigned long)lockptr & 0x00003FFFL;
+		off16 = (cnc_ulong)lockptr & 0x00003FFFL;
 #endif
 		length = LCW_Uncompress( ptr, buffptr, buffsize );
 
@@ -327,7 +332,7 @@ unsigned long Build_Frame(void const *dataptr, unsigned short framenumber, void 
 		if ( ((offset[2] & 0x00FFFFFFL) - offcurr) >= (0x00010000L - off16) ) {
 
 			ptr = (char *)Add_Long_To_Pointer( ptr, offdiff );
-			off16 = (unsigned long)ptr & 0x00003FFFL;
+			off16 = (cnc_ulong)ptr & 0x00003FFFL;
 
 			offcurr += offdiff;
 			offdiff = 0;
@@ -349,7 +354,7 @@ unsigned long Build_Frame(void const *dataptr, unsigned short framenumber, void 
 				if ( ((offset[subframe+2] & 0x00FFFFFFL) - offcurr) >= (0x00010000L - off16) ) {
 
 					ptr = (char *)Add_Long_To_Pointer( ptr, offdiff );
-					off16 = (unsigned long)lockptr & 0x00003FFFL;
+					off16 = (cnc_ulong)lockptr & 0x00003FFFL;
 
 					offcurr += offdiff;
 					offdiff = 0;
@@ -365,9 +370,9 @@ unsigned long Build_Frame(void const *dataptr, unsigned short framenumber, void 
 				if ( subframe >= (SUBFRAMEOFFS - 1) &&
 					currframe <= framenumber ) {
 					Mem_Copy( Add_Long_To_Pointer( dataptr,
-									(((unsigned long)currframe << 3) +
+									(((cnc_ulong)currframe << 3) +
 									sizeof(KeyFrameHeaderType)) ),
-						&offset[0], (long)(SUBFRAMEOFFS * sizeof(unsigned long)) );
+						&offset[0], (cnc_long)(SUBFRAMEOFFS * sizeof(cnc_ulong)) );
 					subframe = 0;
 				}
 			}
@@ -386,7 +391,7 @@ unsigned long Build_Frame(void const *dataptr, unsigned short framenumber, void 
 			/*
 			** Shape is a theater specific shape
 			*/
-			return_value = (unsigned long) TheaterShapeBufferPtr;
+			return_value = (cnc_ulong) TheaterShapeBufferPtr;
 			temp_shape_ptr = TheaterShapeBufferPtr + keyfr->height+sizeof(ShapeHeaderType);
 			/*
 			** align the actual shape data
@@ -413,7 +418,7 @@ unsigned long Build_Frame(void const *dataptr, unsigned short framenumber, void 
 		}else{
 
 
-			return_value=(unsigned long)BigShapeBufferPtr;
+			return_value=(cnc_ulong)BigShapeBufferPtr;
 			temp_shape_ptr = BigShapeBufferPtr + keyfr->height+sizeof(ShapeHeaderType);
 			/*
 			** align the actual shape data
@@ -436,7 +441,7 @@ unsigned long Build_Frame(void const *dataptr, unsigned short framenumber, void 
 		}
 
 	}else{
-		return ((unsigned long)buffptr);
+		return ((cnc_ulong)buffptr);
 	}
 }
 
@@ -534,7 +539,7 @@ bool Get_Build_Frame_Palette(void const * dataptr, void * palette)
 {
 	if (dataptr && (((KeyFrameHeaderType const *)dataptr)->flags & 1)) {
 		char const * ptr = (char const *)Add_Long_To_Pointer( dataptr,
-							( (( (long)sizeof(unsigned long) << 1) *
+							( (( (cnc_long)sizeof(cnc_ulong) << 1) *
 								((KeyFrameHeaderType *) dataptr)->frames ) +
 							16 + sizeof(KeyFrameHeaderType) ) );
 

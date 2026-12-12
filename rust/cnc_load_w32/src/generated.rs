@@ -1,4 +1,20 @@
 use std::ffi::{c_char, c_void};
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub type MemoryFlagType = u32;
 pub const MemoryFlagType_MEM_NORMAL: MemoryFlagType = 0;
 pub const MemoryFlagType_MEM_NEW: MemoryFlagType = 1;
@@ -17,20 +33,20 @@ pub const CompressionType_LCW: CompressionType = 4;
 pub struct CompHeaderType {
     pub Method: c_char,
     pub pad: c_char,
-    pub Size: i64,
+    pub Size: i32,
     pub Skip: i16,
 }
 #[repr(C)]
 
 pub struct BufferClass {
     pub Buffer: *mut c_void,
-    pub Size: i64,
+    pub Size: i32,
     pub Allocated: i32,
 }
 impl BufferClass {
-    pub unsafe fn construct_2(this: *mut Self, mut buffer: *mut c_void, mut size: i64) {
+    pub unsafe fn construct_2(this: *mut Self, mut buffer: *mut c_void, mut size: i32) {
         (&raw mut (*this).Buffer).write(std::ptr::null_mut());
-        (&raw mut (*this).Size).write(0_i64);
+        (&raw mut (*this).Size).write(0_i32);
         (&raw mut (*this).Allocated).write(0_i32);
         (*this).Size = size;
         if !(buffer).is_null() {
@@ -41,9 +57,9 @@ impl BufferClass {
             (*this).Allocated = 1;
         }
     }
-    pub unsafe fn construct_1(this: *mut Self, mut size: i64) {
+    pub unsafe fn construct_1(this: *mut Self, mut size: i32) {
         (&raw mut (*this).Buffer).write(std::ptr::null_mut());
-        (&raw mut (*this).Size).write(0_i64);
+        (&raw mut (*this).Size).write(0_i32);
         (&raw mut (*this).Allocated).write(0_i32);
         (*this).Size = size;
         (*this).Buffer = (({ let mut __v: ::std::vec::Vec<u8> = ::std::vec::from_elem(0_u8, (0..((*this).Size as usize)).count()); let __p = __v.as_mut_ptr(); ::std::mem::forget(__v); __p }) as *mut c_void);
@@ -52,13 +68,13 @@ impl BufferClass {
     pub unsafe fn Get_Buffer(this: *mut Self) -> *mut c_void {
         return ((*this).Buffer);
     }
-    pub unsafe fn Get_Size(this: *mut Self) -> i64 {
+    pub unsafe fn Get_Size(this: *mut Self) -> i32 {
         return ((*this).Size);
     }
 }
 pub unsafe fn Add_Long_To_Pointer(
     mut ptr: *const c_void,
-    mut size: i64,
+    mut size: i32,
 ) -> *mut c_void {
     return (((ptr as *const c_char).offset((size) as isize)) as *mut c_void);
 }
@@ -74,7 +90,7 @@ unsafe impl<T> Sync for Files_1_SyncCell<T> {}
 unsafe impl<T> Send for Files_1_SyncCell<T> {}
 
 unsafe fn __static_init_Files_1() -> Files_1_SyncCell<[*mut c_void; 16]> {
-    Files_1_SyncCell(unsafe {  [std::ptr::null_mut(); 16] 
+    Files_1_SyncCell(unsafe {  [std::ptr::null_mut(); 16]
     })
 }
 
@@ -107,7 +123,7 @@ unsafe impl<T> Sync for LCWCalls_2_SyncCell<T> {}
 unsafe impl<T> Send for LCWCalls_2_SyncCell<T> {}
 
 unsafe fn __static_init_LCWCalls_2() -> LCWCalls_2_SyncCell<i32> {
-    LCWCalls_2_SyncCell(unsafe {  0 
+    LCWCalls_2_SyncCell(unsafe {  0
     })
 }
 
@@ -140,7 +156,7 @@ unsafe impl<T> Sync for MemCopyCalls_3_SyncCell<T> {}
 unsafe impl<T> Send for MemCopyCalls_3_SyncCell<T> {}
 
 unsafe fn __static_init_MemCopyCalls_3() -> MemCopyCalls_3_SyncCell<i32> {
-    MemCopyCalls_3_SyncCell(unsafe {  0 
+    MemCopyCalls_3_SyncCell(unsafe {  0
     })
 }
 
@@ -173,7 +189,7 @@ unsafe impl<T> Sync for OpenCalls_4_SyncCell<T> {}
 unsafe impl<T> Send for OpenCalls_4_SyncCell<T> {}
 
 unsafe fn __static_init_OpenCalls_4() -> OpenCalls_4_SyncCell<i32> {
-    OpenCalls_4_SyncCell(unsafe {  0 
+    OpenCalls_4_SyncCell(unsafe {  0
     })
 }
 
@@ -235,76 +251,78 @@ pub unsafe fn Close_File(mut handle: i32) {
             std::ptr::null_mut();
     }
 }
-pub unsafe fn Read_File(mut handle: i32, mut buf: *mut c_void, mut bytes: u64) -> i64 {
+pub unsafe fn Read_File(mut handle: i32, mut buf: *mut c_void, mut bytes: u32) -> i32 {
     if (((handle) < (0)) || ((handle) >= (16)))
         || (!(!((*Files_1_get_mut())[(handle) as usize])
             .is_null()))
     {
-        return ((0) as i64);
+        return (0);
     }
     return ((cnc_fread(
         buf,
         1_usize,
         (bytes as usize),
         (*Files_1_get_mut())[(handle) as usize],
-    )) as i64);
+    )) as i32);
 }
-pub unsafe fn Write_File(mut handle: i32, mut buf: *const c_void, mut bytes: u64) -> i64 {
+pub unsafe fn Write_File(mut handle: i32, mut buf: *const c_void, mut bytes: u32) -> i32 {
     if (((handle) < (0)) || ((handle) >= (16)))
         || (!(!((*Files_1_get_mut())[(handle) as usize])
             .is_null()))
     {
-        return ((0) as i64);
+        return (0);
     }
     return ((cnc_fwrite(
         buf,
         1_usize,
         (bytes as usize),
         (*Files_1_get_mut())[(handle) as usize],
-    )) as i64);
+    )) as i32);
 }
-pub unsafe fn Seek_File(mut handle: i32, mut offset: i64, mut starting: i32) -> u64 {
+pub unsafe fn Seek_File(mut handle: i32, mut offset: i32, mut starting: i32) -> u32 {
     if (((handle) < (0)) || ((handle) >= (16)))
         || (!(!((*Files_1_get_mut())[(handle) as usize])
             .is_null()))
     {
-        return ((0) as u64);
+        return ((0) as u32);
     }
     cnc_fseek(
         (*Files_1_get_mut())[(handle) as usize],
-        offset as i64,
+        (offset as i64) as i64,
         starting,
     );
     return ((cnc_ftell(
         (*Files_1_get_mut())[(handle) as usize],
-    ) as i64) as u64);
+    ) as i64) as u32);
 }
-pub unsafe fn File_Size(mut handle: i32) -> u64 {
-    let mut pos: i64 = 0_i64;
-    let mut size: i64 = 0_i64;
+pub unsafe fn File_Size(mut handle: i32) -> u32 {
+    let mut pos: i32 = 0_i32;
+    let mut size: i32 = 0_i32;
     if (((handle) < (0)) || ((handle) >= (16)))
         || (!(!((*Files_1_get_mut())[(handle) as usize])
             .is_null()))
     {
-        return ((0) as u64);
+        return ((0) as u32);
     }
-    pos = cnc_ftell((*Files_1_get_mut())[(handle) as usize])
-        as i64;
+    pos =
+        ((cnc_ftell((*Files_1_get_mut())[(handle) as usize])
+            as i64) as i32);
     cnc_fseek(
         (*Files_1_get_mut())[(handle) as usize],
         0_i64 as i64,
         2,
     );
-    size = cnc_ftell((*Files_1_get_mut())[(handle) as usize])
-        as i64;
+    size =
+        ((cnc_ftell((*Files_1_get_mut())[(handle) as usize])
+            as i64) as i32);
     cnc_fseek(
         (*Files_1_get_mut())[(handle) as usize],
-        pos as i64,
+        (pos as i64) as i64,
         0,
     );
-    return (size as u64);
+    return (size as u32);
 }
-pub unsafe fn Alloc(mut bytes_to_alloc: u64, mut flags: MemoryFlagType) -> *mut c_void {
+pub unsafe fn Alloc(mut bytes_to_alloc: u32, mut flags: MemoryFlagType) -> *mut c_void {
     let mut p: *mut c_void = malloc_unsafe((bytes_to_alloc as usize));
     if (!(p).is_null()) && (((flags as i32) & (MemoryFlagType_MEM_CLEAR as i32)) != 0) {
         {
@@ -323,12 +341,13 @@ pub unsafe fn Free(mut pointer: *const c_void) {
 pub unsafe fn Mem_Copy(
     mut source: *const c_void,
     mut dest: *mut c_void,
-    mut length: u64,
+    mut length: u32,
 ) {
     (*MemCopyCalls_3_get_mut()).postfix_inc();
     {
-        if (length as usize) != 0 {
-            ::std::ptr::copy_nonoverlapping(source, dest, (length as usize))
+        let mut __tmp_0 = { (length as usize) };
+        if __tmp_0 != 0 {
+            ::std::ptr::copy_nonoverlapping(source, dest, __tmp_0)
         }
         dest
     };
@@ -336,13 +355,14 @@ pub unsafe fn Mem_Copy(
 pub unsafe fn LCW_Uncompress(
     mut source: *mut c_void,
     mut dest: *mut c_void,
-    mut length: u64,
-) -> u64 {
+    mut length: u32,
+) -> u32 {
     (*LCWCalls_2_get_mut()).postfix_inc();
     {
-        let mut __tmp_0 = { (source).cast_const() };
-        if (length as usize) != 0 {
-            ::std::ptr::copy_nonoverlapping(__tmp_0, dest, (length as usize))
+        let mut __tmp_1 = { (source).cast_const() };
+        let mut __tmp_2 = { (length as usize) };
+        if __tmp_2 != 0 {
+            ::std::ptr::copy_nonoverlapping(__tmp_1, dest, __tmp_2)
         }
         dest
     };
@@ -377,25 +397,41 @@ pub unsafe fn CNC_LOAD_W32_MemCopyCalls() -> i32 {
 pub unsafe fn CNC_LOAD_W32_OpenCalls() -> i32 {
     return (*OpenCalls_4_get_mut());
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub unsafe fn Load_Data(
     mut name: *const c_char,
     mut ptr: *mut c_void,
-    mut size: u64,
-) -> u64 {
+    mut size: u32,
+) -> u32 {
     let mut fd: i32 = 0_i32;
     fd = (unsafe { Open_File(name, 1) });
-    size = ((unsafe { Read_File(fd, ptr, size) }) as u64);
+    size = ((unsafe { Read_File(fd, ptr, size) }) as u32);
     (unsafe { Close_File(fd) });
     return (size);
 }
 pub unsafe fn Write_Data(
     mut name: *const c_char,
     mut ptr: *mut c_void,
-    mut size: u64,
-) -> u64 {
+    mut size: u32,
+) -> u32 {
     let mut fd: i32 = 0_i32;
     fd = (unsafe { Open_File(name, 2) });
-    size = ((unsafe { Write_File(fd, (ptr).cast_const(), size) }) as u64);
+    size = ((unsafe { Write_File(fd, (ptr).cast_const(), size) }) as u32);
     (unsafe { Close_File(fd) });
     return (size);
 }
@@ -404,7 +440,7 @@ pub unsafe fn Load_Alloc_Data(
     mut flags: MemoryFlagType,
 ) -> *mut c_void {
     let mut fd: i32 = 0_i32;
-    let mut size: u64 = 0_u64;
+    let mut size: u32 = 0_u32;
     let mut buffer: *mut c_void = std::ptr::null_mut();
     fd = (unsafe { Open_File(name, 1) });
     size = (unsafe { File_Size(fd) });
@@ -420,7 +456,7 @@ pub unsafe fn Load_Uncompress(
     uncomp_buff: *mut BufferClass,
     dest_buff: *mut BufferClass,
     mut reserved_data: *mut c_void,
-) -> u64 {
+) -> u32 {
     let mut fd: i32 = 0_i32;
     let mut isize: u32 = 0_u32;
     let mut skipsize: u32 = 0_u32;
@@ -432,38 +468,38 @@ pub unsafe fn Load_Uncompress(
         Read_File(
             fd,
             (((&mut isize as *mut u32) as *mut c_char) as *mut c_void),
-            2_u64,
+            2_u32,
         )
     });
-    (unsafe { Read_File(fd, uncomp_ptr, 8_u64) });
+    (unsafe { Read_File(fd, uncomp_ptr, 8_u32) });
     isize = (isize).wrapping_sub(8_u32);
     skipsize = ((*((uncomp_ptr as *mut i16).offset((3) as isize))) as u32);
     if (!(reserved_data).is_null()) && (skipsize != 0) {
-        (unsafe { Read_File(fd, reserved_data, (skipsize as u64)) });
+        (unsafe { Read_File(fd, reserved_data, (skipsize as u32)) });
     } else {
-        (unsafe { Seek_File(fd, (skipsize as i64), 1) });
+        (unsafe { Seek_File(fd, (skipsize as i32), 1) });
     }
     (*((uncomp_ptr as *mut i16).offset((3) as isize))) = 0_i16;
     isize = (isize).wrapping_sub(skipsize);
     newuncomp_ptr = ((unsafe {
         let _ptr: *const c_void =
             (unsafe { BufferClass::Get_Buffer(&raw mut (*uncomp_buff)) }).cast_const();
-        let _size: i64 = ((unsafe { BufferClass::Get_Size(&raw mut (*uncomp_buff)) })
-            - ((isize as i64) + (8_i64)));
+        let _size: i32 = ((((unsafe { BufferClass::Get_Size(&raw mut (*uncomp_buff)) }) as i64)
+            - ((isize as i64) + (8_i64))) as i32);
         Add_Long_To_Pointer(_ptr, _size)
     }) as *mut c_char);
     (unsafe {
         Mem_Copy(
             (uncomp_ptr).cast_const(),
             (newuncomp_ptr as *mut c_void),
-            8_u64,
+            8_u32,
         )
     });
     (unsafe {
         Read_File(
             fd,
             (newuncomp_ptr.offset((8) as isize) as *mut c_void),
-            (isize as u64),
+            (isize as u32),
         )
     });
     (unsafe { Close_File(fd) });
@@ -477,20 +513,20 @@ pub unsafe fn Load_Uncompress(
 pub unsafe fn Uncompress_Data(
     mut src: *const c_void,
     mut dst: *mut c_void,
-) -> u64 {
+) -> u32 {
     let mut skip: u32 = 0_u32;
     let mut method: CompressionType = 0_u32;
-    let mut uncomp_size: u64 = 0u64;
+    let mut uncomp_size: u32 = 0u32;
     if (!(!(src).is_null())) || (!(!(dst).is_null())) {
-        return 0u64;
+        return 0u32;
     }
-    uncomp_size = ((*(src as *mut CompHeaderType)).Size as u64);
+    uncomp_size = ((*(src as *mut CompHeaderType)).Size as u32);
     skip = ((*(src as *mut CompHeaderType)).Skip as u32);
     method = (((*(src as *mut CompHeaderType)).Method) as CompressionType);
     src = (unsafe {
         Add_Long_To_Pointer(
             (src as *mut c_void).cast_const(),
-            ((::std::mem::size_of::<CompHeaderType>() as i64) + (skip as i64)),
+            ((::std::mem::size_of::<CompHeaderType>() as i32) + (skip as i32)),
         )
     })
     .cast_const();

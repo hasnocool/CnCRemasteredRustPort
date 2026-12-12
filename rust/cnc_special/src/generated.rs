@@ -175,7 +175,7 @@ impl Default for RuleClass {
         unsafe {
             {
                 let mut __v: RuleClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -378,7 +378,7 @@ impl Default for GadgetClass {
         unsafe {
             {
                 let mut __v: GadgetClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -557,7 +557,7 @@ impl Default for TextButtonClass {
         unsafe {
             {
                 let mut __v: TextButtonClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1139,7 +1139,7 @@ pub unsafe fn Fetch_Password(
     }) - (height))
         / (2));
     let mut button1: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct_1(&raw mut button1, 
+    TextButtonClass::construct_1(&raw mut button1,
             1_u32,
             btext,
             ((((anon_0_TPF_CENTER as i32) | (anon_0_TPF_6PT_GRAD as i32))
@@ -1168,7 +1168,7 @@ pub unsafe fn Fetch_Password(
         - (editx))
         * (2));
     let mut button2: PWEditClass = std::mem::zeroed();
-    PWEditClass::construct(&raw mut button2, 
+    PWEditClass::construct(&raw mut button2,
             2,
             (&mut (*pbuffer_get_mut())[(0) as usize]
                 as *mut c_char),
@@ -1198,7 +1198,7 @@ pub unsafe fn Fetch_Password(
             0_u32,
             ((((anon_0_TPF_6PT_GRAD as i32) | (anon_0_TPF_USE_GRAD_PAL as i32))
                 | (anon_0_TPF_NOSHADOW as i32)) as u16),
-            
+
         )
     });
     if !(buttonlist).is_null() {
@@ -1251,7 +1251,7 @@ unsafe impl<T> Sync for pbuffer_30_SyncCell<T> {}
 unsafe impl<T> Send for pbuffer_30_SyncCell<T> {}
 
 unsafe fn __static_init_pbuffer_30() -> pbuffer_30_SyncCell<[c_char; 45]> {
-    pbuffer_30_SyncCell(unsafe {  [(0 as c_char); 45] 
+    pbuffer_30_SyncCell(unsafe {  [(0 as c_char); 45]
     })
 }
 
@@ -1298,7 +1298,7 @@ pub unsafe fn Fetch_Difficulty() -> i32 {
         )
     });
     let mut okbutton: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct_1(&raw mut okbutton, 
+    TextButtonClass::construct_1(&raw mut okbutton,
             1_u32,
             37,
             ((((anon_0_TPF_CENTER as i32) | (anon_0_TPF_6PT_GRAD as i32))
@@ -1311,7 +1311,7 @@ pub unsafe fn Fetch_Difficulty() -> i32 {
         );
     let mut buttonlist: *mut GadgetClass = (&mut okbutton as *mut TextButtonClass as *mut GadgetClass);
     let mut slider: SliderClass = std::mem::zeroed();
-    SliderClass::construct(&raw mut slider, 
+    SliderClass::construct(&raw mut slider,
             2_u32,
             ((x) + ((20) * (2))),
             (((y) + (h)) - ((29) * (2))),
@@ -1345,7 +1345,7 @@ pub unsafe fn Fetch_Difficulty() -> i32 {
                     (unsafe { GadgetClass::Get_Color_Scheme() }),
                     0_u32,
                     (((anon_0_TPF_6PT_GRAD as i32) | (anon_0_TPF_NOSHADOW as i32)) as u16),
-                    
+
                 )
             });
             (unsafe {
@@ -1359,7 +1359,7 @@ pub unsafe fn Fetch_Difficulty() -> i32 {
                     0_u32,
                     ((((anon_0_TPF_RIGHT as i32) | (anon_0_TPF_6PT_GRAD as i32))
                         | (anon_0_TPF_DROPSHADOW as i32)) as u16),
-                    
+
                 )
             });
             (unsafe {
@@ -1372,7 +1372,7 @@ pub unsafe fn Fetch_Difficulty() -> i32 {
                     (unsafe { GadgetClass::Get_Color_Scheme() }),
                     0_u32,
                     (((anon_0_TPF_6PT_GRAD as i32) | (anon_0_TPF_DROPSHADOW as i32)) as u16),
-                    
+
                 )
             });
             (unsafe {
@@ -1386,7 +1386,7 @@ pub unsafe fn Fetch_Difficulty() -> i32 {
                     0_u32,
                     ((((anon_0_TPF_CENTER as i32) | (anon_0_TPF_6PT_GRAD as i32))
                         | (anon_0_TPF_DROPSHADOW as i32)) as u16),
-                    
+
                 )
             });
             if !(buttonlist).is_null() {

@@ -6,6 +6,10 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub static mut cnc_errno_slot_0: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0_i32 });
 pub static mut Hard_Error_Occured_1: std::cell::LazyCell<i16> =
@@ -79,11 +83,15 @@ pub unsafe fn filelength_7(mut handle: *mut ::libc::FILE) -> i32 {
         return (-1_i32);
     }
     end = ((libc::ftell(handle) as i64) as i32);
-    libc::fseek(handle, (here as i64) as ::libc::c_long, ::libc::SEEK_SET);
+    libc::fseek(
+        handle,
+        ((here as i32) as i64) as ::libc::c_long,
+        ::libc::SEEK_SET,
+    );
     return (end);
 }
 pub unsafe fn lseek_8(mut handle: *mut ::libc::FILE, mut pos: i32, mut dir: i32) -> i32 {
-    if ((libc::fseek(handle, (pos as i64) as ::libc::c_long, dir)) != (0)) {
+    if ((libc::fseek(handle, ((pos as i32) as i64) as ::libc::c_long, dir)) != (0)) {
         return (-1_i32);
     }
     return ((libc::ftell(handle) as i64) as i32);

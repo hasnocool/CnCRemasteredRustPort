@@ -58,11 +58,11 @@ DELETE_NEW = "crate::destroy_trigger(__p);"
 APPENDIX = """
 // The two closure functions the module calls but does not define. The model in
 // `lib.rs` owns `Target_Legal`'s predicate and `As_TriggerType`'s RTTI test.
-pub unsafe fn Target_Legal_17(target: i64) -> bool {
+pub unsafe fn Target_Legal_17(target: i32) -> bool {
     crate::target_legal(target)
 }
 
-pub unsafe fn As_TriggerType_18(target: i64) -> *mut TriggerTypeClass {
+pub unsafe fn As_TriggerType_18(target: i32) -> *mut TriggerTypeClass {
     crate::as_trigger_type(target)
 }
 """

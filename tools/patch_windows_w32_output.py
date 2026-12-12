@@ -30,9 +30,9 @@ def main():
     old_open = "        switch!(match (c as i32) {"
     assert text.count(old_open) == 1, "Window_Print switch open"
     text = text.replace(old_open, "        match (c as i32) {")
-    old_close = "        });\n    }\n    if ((*Pos_65_get_mut()) != 0) {"
+    old_close = "        });\n    }\n    if ((*Pos_64_get_mut()) != 0) {"
     assert text.count(old_close) == 1, "Window_Print switch close"
-    text = text.replace(old_close, "        }\n    }\n    if ((*Pos_65_get_mut()) != 0) {")
+    text = text.replace(old_close, "        }\n    }\n    if ((*Pos_64_get_mut()) != 0) {")
     lo = text.index("pub unsafe fn Window_Print(")
     hi = text.index("pub unsafe fn Scroll_Window", lo)
     seg, n = re.subn(r"(?m)^ {16}break;\n", "", text[lo:hi])

@@ -229,7 +229,7 @@ unsafe impl<T> Sync for grey_26_SyncCell<T> {}
 unsafe impl<T> Send for grey_26_SyncCell<T> {}
 
 unsafe fn __static_init_grey_26() -> grey_26_SyncCell<RemapControlType> {
-    grey_26_SyncCell(unsafe { 
+    grey_26_SyncCell(unsafe {
     RemapControlType {
         BrightColor: 15_u8,
         Color: 0_u8,
@@ -317,7 +317,7 @@ unsafe impl<T> Sync for buffer_49_SyncCell<T> {}
 unsafe impl<T> Send for buffer_49_SyncCell<T> {}
 
 unsafe fn __static_init_buffer_49() -> buffer_49_SyncCell<[c_char; 32]> {
-    buffer_49_SyncCell(unsafe {  [(0 as c_char); 32] 
+    buffer_49_SyncCell(unsafe {  [(0 as c_char); 32]
     })
 }
 
@@ -1051,7 +1051,7 @@ unsafe impl<T> Sync for yspace_55_SyncCell<T> {}
 unsafe impl<T> Send for yspace_55_SyncCell<T> {}
 
 unsafe fn __static_init_yspace_55() -> yspace_55_SyncCell<i32> {
-    yspace_55_SyncCell(unsafe {  0 
+    yspace_55_SyncCell(unsafe {  0
     })
 }
 
@@ -1084,7 +1084,7 @@ unsafe impl<T> Sync for xspace_56_SyncCell<T> {}
 unsafe impl<T> Send for xspace_56_SyncCell<T> {}
 
 unsafe fn __static_init_xspace_56() -> xspace_56_SyncCell<i32> {
-    xspace_56_SyncCell(unsafe {  0 
+    xspace_56_SyncCell(unsafe {  0
     })
 }
 
@@ -1348,7 +1348,7 @@ unsafe impl<T> Sync for _fpalette_66_SyncCell<T> {}
 unsafe impl<T> Send for _fpalette_66_SyncCell<T> {}
 
 unsafe fn __static_init__fpalette_66() -> _fpalette_66_SyncCell<[u8; 16]> {
-    _fpalette_66_SyncCell(unsafe {  [0_u8; 16] 
+    _fpalette_66_SyncCell(unsafe {  [0_u8; 16]
     })
 }
 

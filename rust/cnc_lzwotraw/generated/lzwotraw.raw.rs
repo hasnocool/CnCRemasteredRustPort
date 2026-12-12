@@ -23,6 +23,14 @@ impl DefaultConstructibleUnsafe for Straw {
         (&raw mut (*this).ChainFrom).write(std::ptr::null_mut());
     }
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub type LZWStraw_CompControl = u32;
 pub const LZWStraw_CompControl_COMPRESS: LZWStraw_CompControl = 0;
 pub const LZWStraw_CompControl_DECOMPRESS: LZWStraw_CompControl = 1;
@@ -100,6 +108,18 @@ impl DestructibleUnsafe for LZWStraw {
         };
     }
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub unsafe fn do_compress_3(
     mut in_: *const u8,
     mut in_len: u32,
@@ -430,6 +450,14 @@ pub unsafe fn lzo1x_1_compress_2(
     }
     return r;
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub unsafe fn lzo1x_decompress_1(
     mut in_: *const u8,
     mut in_len: u32,

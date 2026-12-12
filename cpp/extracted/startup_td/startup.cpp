@@ -1,16 +1,19 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 /* $Header:   F:\projects\c&c\vcs\code\startup.cpv   2.17   16 Oct 1995 16:48:12   JOE_BOSTIC  $ */
@@ -122,7 +125,7 @@ BOOL WINAPI DllMain(HINSTANCE instance, unsigned int fdwReason, void *lpvReserve
 	lpvReserved;
 
 	switch (fdwReason) {
-		
+
 		case DLL_PROCESS_ATTACH:
 			ProgramInstance = instance;
 			break;
@@ -139,13 +142,13 @@ BOOL WINAPI DllMain(HINSTANCE instance, unsigned int fdwReason, void *lpvReserve
 			Uninit_Game();
 
 			break;
-			
+
 		case DLL_THREAD_ATTACH:
 		case DLL_THREAD_DETACH:
 			break;
 	}
 
-	
+
 
 	return true;
 }
@@ -188,11 +191,11 @@ int DLL_Startup(const char * command_line_in)
 		//MessageBox (NULL, "Error - attempt to restart C&C95 when already running.", "Command & Conquer", MB_ICONEXCLAMATION|MB_OK);
 
 		HWND ccwindow;
-    	ccwindow = FindWindow ("Command & Conquer", "Command & Conquer");
-    	if (ccwindow){
-    		SetForegroundWindow ( ccwindow );
-    		ShowWindow ( ccwindow, SW_RESTORE );
-    	}
+	ccwindow = FindWindow ("Command & Conquer", "Command & Conquer");
+	if (ccwindow){
+		SetForegroundWindow ( ccwindow );
+		ShowWindow ( ccwindow, SW_RESTORE );
+	}
 
 		return (EXIT_SUCCESS);
 	}
@@ -443,14 +446,14 @@ int DLL_Startup(const char * command_line_in)
 				VisiblePage.Init( ScreenWidth , ScreenHeight , NULL , 0 , (GBC_Enum)0);
 				ModeXBuff.Init( ScreenWidth , ScreenHeight , NULL , 0 , (GBC_Enum)(GBC_VISIBLE | GBC_VIDEOMEM));
 			} else {
-				
+
 #if (1)	//ST - 1/3/2019 2:11PM
 
 				VisiblePage.Init( ScreenWidth , ScreenHeight , NULL , 0 , (GBC_Enum)0);
 				HiddenPage.Init (ScreenWidth , ScreenHeight , NULL , 0 , (GBC_Enum)0);
 
 
-#else				  
+#else
 				VisiblePage.Init( ScreenWidth , ScreenHeight , NULL , 0 , (GBC_Enum)(GBC_VISIBLE | GBC_VIDEOMEM));
 
 				/*
@@ -478,7 +481,7 @@ int DLL_Startup(const char * command_line_in)
 				** Use a system memory page if the user has specified it via the ccsetup program.
 				*/
 				CCDebugString ("C&C95 - Allocating back buffer ");
-				long video_memory = Get_Free_Video_Memory();
+				cnc_long video_memory = Get_Free_Video_Memory();
 				unsigned video_capabilities = Get_Video_Hardware_Capabilities();
 				if (video_memory < ScreenWidth*ScreenHeight ||
 						(! (video_capabilities & VIDEO_BLITTER)) ||
@@ -654,8 +657,8 @@ int DLL_Startup(const char * command_line_in)
 
 //		Remove_Keyboard_Interrupt();
 		if (WindowsTimer){
-		 	delete WindowsTimer;
-		 	WindowsTimer = NULL;
+			delete WindowsTimer;
+			WindowsTimer = NULL;
 		}
 
 		if (Palette){
@@ -691,17 +694,17 @@ int DLL_Startup(const char * command_line_in)
  * HISTORY:                                                                                    *
  *   03/20/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
-void __cdecl Prog_End(const char *why, bool fatal)  // Added why and fatal parameters. ST - 6/27/2019 10:10PM		
+void __cdecl Prog_End(const char *why, bool fatal)  // Added why and fatal parameters. ST - 6/27/2019 10:10PM
 {
 	GlyphX_Debug_Print("Prog_End()");
-	
+
 	if (why) {
 		GlyphX_Debug_Print(why);
 	}
 	if (fatal) {
 		*((int*)0) = 0;
 	}
-	
+
 #ifndef DEMO
 	if (GameToPlay == GAME_MODEM || GameToPlay == GAME_NULL_MODEM) {
 //		NullModem.Change_IRQ_Priority(0);

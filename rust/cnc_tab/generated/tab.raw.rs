@@ -6,6 +6,14 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub type MouseType = u8;
 pub const MouseType_MOUSE_NORMAL: MouseType = 0;
 pub type TextPrintType = u16;
@@ -90,8 +98,8 @@ pub struct SidebarClass {}
     Default,
 )]
 pub struct MouseClass {
-    pub MoneyFlashTimer: u64,
-    pub FlasherTimer: u64,
+    pub MoneyFlashTimer: u32,
+    pub FlasherTimer: u32,
 }
 #[repr(C)]
 #[derive(
@@ -151,9 +159,9 @@ pub struct MFCD {}
 )]
 pub struct TabClass {
     pub Credits: CreditClass,
-    pub FlasherTimer: u64,
+    pub FlasherTimer: u32,
     IsToRedraw: u32,
-    MoneyFlashTimer: u64,
+    MoneyFlashTimer: u32,
 }
 impl TabClass {
     pub unsafe fn Redraw_Tab(this: *mut Self) {
@@ -164,9 +172,9 @@ impl TabClass {
 impl DefaultConstructibleUnsafe for TabClass {
     unsafe fn default_constructor(this: *mut Self) {
         (&raw mut (*this).Credits).write(<CreditClass>::default());
-        (&raw mut (*this).FlasherTimer).write(0_u64);
+        (&raw mut (*this).FlasherTimer).write(0_u32);
         (&raw mut (*this).IsToRedraw).write((false as u32));
-        (&raw mut (*this).MoneyFlashTimer).write(0_u64);
+        (&raw mut (*this).MoneyFlashTimer).write(0_u32);
     }
 }
 impl Default for TabClass {
@@ -197,7 +205,7 @@ impl TabClass {
             CC_Draw_Shape_10(
                 (*std::cell::LazyCell::force_mut(&mut *&raw mut TabShape_8)),
                 if (((*std::cell::LazyCell::force_mut(&mut *&raw mut Map_5)).MoneyFlashTimer)
-                    > (1_u64))
+                    > (1_u32))
                 {
                     8
                 } else {
@@ -215,7 +223,7 @@ impl TabClass {
             )
         }) {
             let mut light: bool = (((unsafe {
-                MissionTimerClass::to_u64(
+                MissionTimerClass::to_u32(
                     &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut Scen_6))
                         .MissionTimer,
                 )
@@ -223,7 +231,7 @@ impl TabClass {
                 < (((15) * (60))
                     * ((*std::cell::LazyCell::force_mut(&mut *&raw mut Rule_7)).TimerWarning)))
                 || (((*std::cell::LazyCell::force_mut(&mut *&raw mut Map_5)).FlasherTimer)
-                    > (0_u64));
+                    > (0_u32));
             (unsafe {
                 CC_Draw_Shape_10(
                     (*std::cell::LazyCell::force_mut(&mut *&raw mut TabShape_8)),
@@ -313,7 +321,7 @@ impl TabClass {
                 (unsafe { Override_Mouse_Shape_9(MouseType_MOUSE_NORMAL, false) });
             }
         }
-        if ((self.MoneyFlashTimer) == (1_u64)) {
+        if ((self.MoneyFlashTimer) == (1_u32)) {
             self.IsToRedraw = (true as u32);
             (unsafe { SidebarClass::Flag_To_Redraw((self as *mut TabClass), false) });
         }
@@ -357,7 +365,7 @@ impl TabClass {
     pub unsafe fn Flash_Money(this: *mut Self) {
         (*this).IsToRedraw = (true as u32);
         (unsafe { SidebarClass::Flag_To_Redraw(this, false) });
-        (*this).MoneyFlashTimer = 7_u64;
+        (*this).MoneyFlashTimer = 7_u32;
     }
 }
 impl DefaultConstructibleUnsafe for SidebarClass {
@@ -399,7 +407,7 @@ unsafe impl SidebarClass for TabClass {
                 (unsafe { Override_Mouse_Shape_9(MouseType_MOUSE_NORMAL, false) });
             }
         }
-        if ((self.MoneyFlashTimer) == (1_u64)) {
+        if ((self.MoneyFlashTimer) == (1_u32)) {
             self.IsToRedraw = (true as u32);
             (unsafe { SidebarClass::Flag_To_Redraw((self as *mut TabClass), false) });
         }

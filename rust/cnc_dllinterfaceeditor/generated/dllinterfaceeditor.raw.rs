@@ -6,6 +6,18 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub type HousesType = libc::c_char;
 pub const HousesType_HOUSE_NONE: HousesType = -1;
 pub const HousesType_HOUSE_SPAIN: HousesType = 0;
@@ -86,8 +98,8 @@ pub const WindowListIndex_WINDOWCURSORY: WindowListIndex = 7;
     Default,
 )]
 pub struct tagSAFEARRAYBOUND {
-    pub lLbound: i64,
-    pub cElements: u64,
+    pub lLbound: i32,
+    pub cElements: u32,
 }
 #[repr(C)]
 #[derive(
@@ -103,7 +115,7 @@ pub struct tagSAFEARRAYBOUND {
 pub struct tagSAFEARRAY {
     pub vt: u16,
     pub dims: u32,
-    pub cElements: u64,
+    pub cElements: u32,
     pub data: *mut ::libc::c_void,
 }
 #[repr(C)]
@@ -181,7 +193,7 @@ impl MFCD {
     pub unsafe fn construct(
         this: *mut Self,
         mut filename: *const libc::c_char,
-        mut key: *const u64,
+        mut key: *const u32,
     ) {
         (&raw mut (*this).Filename).write(std::ptr::null());
         (*this).Filename = filename;
@@ -423,7 +435,7 @@ impl Default for PaletteClass {
 }
 pub static mut WindowList_0: std::cell::LazyCell<[[i32; 8]; 16]> =
     std::cell::LazyCell::new(|| unsafe { [[0_i32; 8]; 16] });
-pub static mut FastKey_1: std::cell::LazyCell<u64> = std::cell::LazyCell::new(|| unsafe { 0_u64 });
+pub static mut FastKey_1: std::cell::LazyCell<u32> = std::cell::LazyCell::new(|| unsafe { 0_u32 });
 pub static mut RunningFromEditor_2: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { false });
 pub static mut Whom_3: std::cell::LazyCell<HousesType> =
@@ -477,8 +489,8 @@ pub static mut Stub_SafeArrayCreateCount_6: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut Stub_SafeArrayLastVT_7: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0 });
-pub static mut Stub_SafeArrayLastElements_8: std::cell::LazyCell<u64> =
-    std::cell::LazyCell::new(|| unsafe { 0_u64 });
+pub static mut Stub_SafeArrayLastElements_8: std::cell::LazyCell<u32> =
+    std::cell::LazyCell::new(|| unsafe { 0_u32 });
 pub static mut Stub_SafeArrayAccessCount_9: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut Stub_SafeArrayUnaccessCount_10: std::cell::LazyCell<i32> =
@@ -492,21 +504,21 @@ pub unsafe fn SafeArrayCreate_59(
 ) -> *mut tagSAFEARRAY {
     let mut arr: *mut tagSAFEARRAY =
         ((libcc2rs::malloc_unsafe(::std::mem::size_of::<tagSAFEARRAY>())) as *mut tagSAFEARRAY);
-    let mut elems: u64 = if (((dims) > (0_u32)) && (!(bounds).is_null())) {
+    let mut elems: u32 = if (((dims) > (0_u32)) && (!(bounds).is_null())) {
         (*bounds.offset((0) as isize)).cElements
     } else {
-        0_u64
+        0_u32
     };
-    let mut elemsize: u64 = (if ((vt as i32) == (3)) {
+    let mut elemsize: u32 = (if ((vt as i32) == (3)) {
         ::std::mem::size_of::<i32>()
     } else {
         1_usize
-    } as u64);
+    } as u32);
     (*arr).vt = vt;
     (*arr).dims = dims;
     (*arr).cElements = elems;
     (*arr).data = libcc2rs::calloc_unsafe(
-        (if ((elems) > (0_u64)) { elems } else { 1_u64 } as usize),
+        (if ((elems) > (0_u32)) { elems } else { 1_u32 } as usize),
         (elemsize as usize),
     );
     (*std::cell::LazyCell::force_mut(&mut *&raw mut Stub_SafeArrayCreateCount_6)).postfix_inc();
@@ -517,17 +529,17 @@ pub unsafe fn SafeArrayCreate_59(
 pub unsafe fn SafeArrayAccessData_60(
     mut psa: *mut tagSAFEARRAY,
     mut ppvData: *mut *mut ::libc::c_void,
-) -> i64 {
+) -> i32 {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut Stub_SafeArrayAccessCount_9)).postfix_inc();
     if ((*std::cell::LazyCell::force_mut(&mut *&raw mut Stub_SafeArrayFailAccess_11)) != 0) {
-        return (-1_i32 as i64);
+        return -1_i32;
     }
     (*ppvData) = (*psa).data;
-    return 0_i64;
+    return 0;
 }
-pub unsafe fn SafeArrayUnaccessData_61(mut psa: *mut tagSAFEARRAY) -> i64 {
+pub unsafe fn SafeArrayUnaccessData_61(mut psa: *mut tagSAFEARRAY) -> i32 {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut Stub_SafeArrayUnaccessCount_10)).postfix_inc();
-    return 0_i64;
+    return 0;
 }
 pub static mut Stub_CCFileCtorCount_12: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0 });
@@ -966,7 +978,7 @@ pub unsafe fn DLL_Startup_64(mut command_line: *const libc::c_char) -> i32 {
 pub unsafe fn Stub_ResetRecorders_65() {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut Stub_SafeArrayCreateCount_6)) = 0;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut Stub_SafeArrayLastVT_7)) = 0;
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut Stub_SafeArrayLastElements_8)) = 0_u64;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut Stub_SafeArrayLastElements_8)) = 0_u32;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut Stub_SafeArrayAccessCount_9)) = 0;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut Stub_SafeArrayUnaccessCount_10)) = 0;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut Stub_CCFileCtorCount_12)) = 0;
@@ -1006,6 +1018,18 @@ pub unsafe fn Stub_ResetRecorders_65() {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut Stub_DLLStartupLast_52))[(0) as usize] =
         (0 as libc::c_char);
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub static mut EditorMapINIBuffer_66: std::cell::LazyCell<[libc::c_char; 131072]> =
     std::cell::LazyCell::new(|| unsafe { [(0 as libc::c_char); 131072] });
 pub static mut EditorMapInitialized_67: std::cell::LazyCell<bool> =
@@ -1069,7 +1093,7 @@ pub unsafe fn CNC_Editor_Load_Mix_Files_76() {
                         __p,
                         MixFileNames[(i) as usize],
                         (&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut FastKey_1))
-                            as *mut u64)
+                            as *mut u32)
                             .cast_const(),
                     );
                     __p
@@ -1349,7 +1373,7 @@ pub unsafe fn CNC_Editor_Get_Map_Stats_83(
 pub unsafe fn CNC_Editor_Get_Cell_Data_By_Index_84(
     mut cell_index: i32,
     mut cell_name: *mut libc::c_char,
-    mut cell_name_size: u64,
+    mut cell_name_size: u32,
     template_type: *mut i32,
     template_icon_index: *mut i32,
 ) -> i32 {
@@ -1391,7 +1415,7 @@ pub unsafe fn CNC_Editor_Get_Cell_Data_85(
     mut x: i32,
     mut y: i32,
     mut cell_name: *mut libc::c_char,
-    mut cell_name_size: u64,
+    mut cell_name_size: u32,
     template_type: *mut i32,
     template_icon_index: *mut i32,
 ) -> i32 {
@@ -1504,18 +1528,18 @@ pub unsafe fn CNC_Editor_Get_Cell_Texture_Buffer_86(
         (*out_height) = (unsafe { GraphicViewPortClass::Get_Height(&raw const temp_viewport) });
         let COLOR_SIZE: i32 = 3;
         let mut Bound: tagSAFEARRAYBOUND = <tagSAFEARRAYBOUND>::default();
-        Bound.lLbound = 0_i64;
-        Bound.cElements = ((((*out_width) * (*out_height)) * (COLOR_SIZE)) as u64);
+        Bound.lLbound = 0;
+        Bound.cElements = ((((*out_width) * (*out_height)) * (COLOR_SIZE)) as u32);
         (*out_texture_array) =
             (unsafe { SafeArrayCreate_59(17_u16, 1_u32, (&mut Bound as *mut tagSAFEARRAYBOUND)) });
         let mut out_buffer: *mut u8 = std::ptr::null_mut();
-        let mut hr: i64 = (unsafe {
+        let mut hr: i32 = (unsafe {
             SafeArrayAccessData_60(
                 (*out_texture_array),
                 ((&mut out_buffer as *mut *mut u8) as *mut *mut ::libc::c_void),
             )
         });
-        if ((hr) >= (0_i64)) {
+        if ((hr) >= (0)) {
             let mut Graphic_Buffer: *mut GraphicBufferClass =
                 (unsafe { GraphicViewPortClass::Get_Graphic_Buffer(&raw const temp_viewport) });
             let mut VP_Scan_Line: i32 =
@@ -1621,18 +1645,18 @@ pub unsafe fn CNC_Editor_Get_Template_Data_87(
     let mut occupy_list_size: i32 = ((((counter as usize - occupy_list as usize)
         / ::std::mem::size_of::<i16>()) as i64) as i32);
     let mut bounds: tagSAFEARRAYBOUND = <tagSAFEARRAYBOUND>::default();
-    bounds.lLbound = 0_i64;
-    bounds.cElements = (((occupy_list_size) * (2)) as u64);
+    bounds.lLbound = 0;
+    bounds.cElements = (((occupy_list_size) * (2)) as u32);
     (*template_points) =
         (unsafe { SafeArrayCreate_59(3_u16, 1_u32, (&mut bounds as *mut tagSAFEARRAYBOUND)) });
     let mut pData: *mut i32 = std::ptr::null_mut();
-    let mut hr: i64 = (unsafe {
+    let mut hr: i32 = (unsafe {
         SafeArrayAccessData_60(
             (*template_points),
             ((&mut pData as *mut *mut i32) as *mut *mut ::libc::c_void),
         )
     });
-    if ((hr) >= (0_i64)) {
+    if ((hr) >= (0)) {
         {
             let mut i: i32 = 0;
             'loop_: while ((i) < (occupy_list_size)) {

@@ -6,6 +6,14 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub type HousesType = libc::c_char;
 pub const HousesType_HOUSE_NONE: HousesType = -1;
 pub const HousesType_HOUSE_SPAIN: HousesType = 0;
@@ -1050,7 +1058,7 @@ pub unsafe fn Do_Reinforcements_23(mut teamtype: *mut TeamTypeClass) -> bool {
                     'loop_: while !(thisone).is_null() {
                         let mut next: *mut AircraftClass = ((*thisone).Next as *mut AircraftClass);
                         let mut newcoord: u32 = 0_u32;
-                        let mut reinforcement_delay: i64 = (-1_i32 as i64);
+                        let mut reinforcement_delay: i32 = -1_i32;
                         (*std::cell::LazyCell::force_mut(&mut *&raw mut ScenarioInit_18))
                             .postfix_inc();
                         newcoord = (unsafe {
@@ -1110,8 +1118,7 @@ pub unsafe fn Do_Reinforcements_23(mut teamtype: *mut TeamTypeClass) -> bool {
                                     let mut spawn_x: i32 = ((unsafe { Coord_X_9(docking_coord) })
                                         + ((((speed) * (1000)) * (75)) / ((45) * (10))));
                                     if ((spawn_x) > (border_x)) {
-                                        reinforcement_delay =
-                                            ((((spawn_x) - (border_x)) / (speed)) as i64);
+                                        reinforcement_delay = (((spawn_x) - (border_x)) / (speed));
                                         spawn_x = border_x;
                                     }
                                     newcoord = (unsafe {
@@ -1139,7 +1146,7 @@ pub unsafe fn Do_Reinforcements_23(mut teamtype: *mut TeamTypeClass) -> bool {
                         if ((*std::cell::LazyCell::force_mut(&mut *&raw mut Special_21))
                             .ModernBalance
                             != 0)
-                            && ((reinforcement_delay) >= (0_i64))
+                            && ((reinforcement_delay) >= (0))
                         {
                             (unsafe {
                                 AircraftClass::Set_Reinforcement_Delay(

@@ -19,6 +19,7 @@ Idempotent: it rewrites the checked-in extraction in place and asserts that no
 
 Usage: prepare_ini.py [DIR]
 """
+import json
 import sys
 from pathlib import Path
 
@@ -65,6 +66,28 @@ UMBRELLA_REMOVALS = {
 }
 
 FORBIDDEN = ("FileClass", "FileStraw", "FilePipe", "wwfile.h", 'function.h"')
+
+# Explicit hoist-only pairs (no scan_hierarchy), verbatim from
+# patch_ini_output.py LIST_HIERARCHY + NODE_FIELD_OWNERS: List/Node
+# instantiations take GenericList/GenericNode fields, and the INI entry
+# types (Node instantiations) take GenericNode's two pointers.
+HOIST_ONLY_PAIRS = [
+    ("List_INIClass_INIEntry_", "GenericList"),
+    ("List_INIClass_INISection_", "GenericList"),
+    ("Node_INIClass_INIEntry_", "GenericNode"),
+    ("Node_INIClass_INISection_", "GenericNode"),
+    ("INIClass_INIEntry", "GenericNode"),
+    ("INIClass_INISection", "GenericNode"),
+]
+
+
+def write_hierarchy(root: Path) -> None:
+    """Write hierarchy.json explicitly for normalize --hierarchy."""
+    manifest = {"pairs": [
+        {"derived": d, "base": b, "kind": "hoist_only"}
+        for d, b in HOIST_ONLY_PAIRS]}
+    (root / "hierarchy.json").write_text(
+        json.dumps(manifest, indent=2) + "\n")
 
 
 def main() -> int:
@@ -117,6 +140,7 @@ def main() -> int:
         if needed not in (root / name).read_text():
             print(f"prepare_ini: {name} lost its stream half", file=sys.stderr)
             return 1
+    write_hierarchy(root)
     print("prepare_ini: trimmed to the Straw/Pipe half "
           "(FileClass overloads and wwfile.h removed)")
     return 0

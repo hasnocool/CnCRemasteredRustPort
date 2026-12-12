@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // TIBERIANDAWN/EVENT.H narrowed to the members QUEUE.CPP reaches, plus
 // QUEUE.H's QueueClass<T,size> (FIFO bodies in queuestub.cpp, explicit
 // instantiations for the OutList/DoList sizes) and the queue globals.
@@ -31,7 +34,7 @@ class EventClass {
 			struct { RTTIType Type; int ID; } Specific;
 			struct { RTTIType Type; CELL Cell; } Place;
 			struct { int ID; CELL Cell; } Special;
-			struct { unsigned long CRC; unsigned short CommandCount; unsigned char Delay; } FrameInfo;
+			struct { cnc_ulong CRC; unsigned short CommandCount; unsigned char Delay; } FrameInfo;
 			struct { unsigned short DesiredFrameRate; unsigned short MaxAhead; } Timing;
 			struct { unsigned short AverageTicks; } ProcessTime;
 		} Data;
@@ -74,7 +77,7 @@ int Add_Uncompressed_Events(void *buf, int bufsize, int frame_delay, int size, i
 int Add_Compressed_Events(void *buf, int bufsize, int frame_delay, int size, int cap);
 int Extract_Uncompressed_Events(void *buf, int bufsize);
 int Extract_Compressed_Events(void *buf, int bufsize);
-void Add_CRC(unsigned long *crc, unsigned long val);
+void Add_CRC(cnc_ulong *crc, cnc_ulong val);
 void Print_CRCs(EventClass *ev);
 void Dump_Packet_Too_Late_Stuff(EventClass *event);
 extern int NetMonoMode;
@@ -103,12 +106,12 @@ int CNC_Queue_OutDest(int i);
 int CNC_Queue_DoDest(int i);
 int CNC_Queue_OutMPlayerId(int i);
 int CNC_Queue_DoMPlayerId(int i);
-unsigned long CNC_Queue_DoCRC(int i);
+cnc_ulong CNC_Queue_DoCRC(int i);
 int CNC_Queue_DoCmdCount(int i);
 int CNC_Queue_DoDelay(int i);
 void CNC_Queue_DoAddRaw(int type, unsigned int frame, unsigned int id, int mplayerid, int executed);
 void CNC_Queue_OutAddRaw(int type, unsigned int frame, unsigned int id, int mplayerid, int executed);
-void CNC_Queue_DoSetFrameInfo(int i, unsigned long crc, int cmdcount, int delay);
+void CNC_Queue_DoSetFrameInfo(int i, cnc_ulong crc, int cmdcount, int delay);
 void CNC_Queue_EventWriteFields(void *ev, int type, unsigned int frame, unsigned int id, int mplayerid, int executed, int whom, int mission, int target, int dest);
 void CNC_Queue_EventReadFields(const void *ev, int *type, unsigned int *frame, unsigned int *id, int *mplayerid, int *executed, int *whom, int *mission, int *target, int *dest);
 int CNC_Queue_EventDataOffset(void);

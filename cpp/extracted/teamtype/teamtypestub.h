@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // Closure REDALERT/TEAMTYPE.CPP needs. Measured (shipped): 327 own live
 // lines; classes AbstractTypeClass, AircraftTypeClass, HouseClass,
 // InfantryTypeClass, TeamClass, TeamTypeClass, TechnoTypeClass,
@@ -91,7 +94,7 @@ typedef enum MissionType : char {
 	MISSION_COUNT, MISSION_FIRST=0
 } MissionType;
 typedef int WAYPOINT;
-typedef long TARGET;
+typedef cnc_long TARGET;
 #define TXT_NONE 0
 inline TARGET Build_Target(RTTIType kind, int value) { return (TARGET)(((unsigned)kind << 24) | (unsigned)value); }
 inline RTTIType Target_Kind(TARGET a) { return (RTTIType)((a >> 24) & 0xFF); }
@@ -168,8 +171,8 @@ class TriggerCCPtr {
 		TriggerCCPtr(void) : ID(-1) {}
 		TriggerCCPtr(TriggerTypeClass * ptr) : ID(ptr ? CNC_TriggerType_ID(ptr) : -1) {}
 		bool Is_Valid(void) const { return ID != -1; }
-		long Raw(void) const { return ID; }
-		void Set_Raw(long value) { ID = (int)value; }
+		cnc_long Raw(void) const { return ID; }
+		void Set_Raw(cnc_long value) { ID = (int)value; }
 		TriggerCCPtr & operator = (TriggerTypeClass * ptr) { ID = ptr ? CNC_TriggerType_ID(ptr) : -1; return (*this); }
 		bool operator == (TriggerTypeClass const * ptr) const { return ID == (ptr ? CNC_TriggerType_ID(ptr) : -1); }
 		bool operator != (TriggerTypeClass const * ptr) const { return !(*this == ptr); }

@@ -113,8 +113,8 @@ fn suite_body() {
         assert_eq!(s.save_pipe(), 1);
         let v = snap(&s);
         assert_eq!(v[84], 17); // Put calls: 4 (FIXIT_MULTI_SAVE) + 13
-        assert_eq!(v[85], 67); // bytes: 4+8+8+4 + 1+1+1+4 + 7*4 + 4+4
-        let saved: Vec<u8> = record_get().as_ref().unwrap().PipeData[..67].to_vec();
+        assert_eq!(v[85], 59); // bytes: 4+4+4+4 + 1+1+1+4 + 7*4 + 4+4 (Win32 long = 4B)
+        let saved: Vec<u8> = record_get().as_ref().unwrap().PipeData[..59].to_vec();
         drop(s);
 
         record_reset();
@@ -123,7 +123,7 @@ fn suite_body() {
         assert_eq!(s.load_straw(), 1);
         let v = snap(&s);
         assert_eq!(v[87], 17); // Get calls
-        assert_eq!(v[88], 67); // StrawPos consumed everything
+        assert_eq!(v[88], 59); // StrawPos consumed everything
         assert_eq!(v[1], 0); // CommProtocol restored
         assert_eq!(v[18], 9); // MaxAhead restored (FIXIT_MULTI_SAVE)
         assert_eq!(v[20], 30); // DesiredFrameRate restored

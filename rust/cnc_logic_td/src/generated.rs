@@ -1,4 +1,16 @@
 use std::ffi::{c_char};
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub type GameEnum = u8;
 pub const GameEnum_GAME_NORMAL: GameEnum = 0;
 pub const GameEnum_GAME_MODEM: GameEnum = 1;
@@ -58,41 +70,41 @@ pub struct MapClass {}
 pub struct HouseClass {
     pub IsActive: u32,
     pub IsHuman: u32,
-    pub NewUScan: u64,
-    pub NewActiveUScan: u64,
-    pub NewIScan: u64,
-    pub NewActiveIScan: u64,
-    pub NewAScan: u64,
-    pub NewActiveAScan: u64,
-    pub NewBScan: u64,
-    pub NewActiveBScan: u64,
+    pub NewUScan: u32,
+    pub NewActiveUScan: u32,
+    pub NewIScan: u32,
+    pub NewActiveIScan: u32,
+    pub NewAScan: u32,
+    pub NewActiveAScan: u32,
+    pub NewBScan: u32,
+    pub NewActiveBScan: u32,
     pub FixtureId: i32,
 }
 #[repr(C)]
 #[derive(Copy, Clone)]
 pub struct TCountDownTimerClass {
-    pub Started: i64,
-    pub DelayTime: i64,
+    pub Started: i32,
+    pub DelayTime: i32,
 }
 impl TCountDownTimerClass {
-    pub unsafe fn construct(this: *mut Self, mut set: i64) {
-        (&raw mut (*this).Started).write(0_i64);
-        (&raw mut (*this).DelayTime).write(0_i64);
+    pub unsafe fn construct(this: *mut Self, mut set: i32) {
+        (&raw mut (*this).Started).write(0_i32);
+        (&raw mut (*this).DelayTime).write(0_i32);
         (*this).Started = (*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_0));
         (*this).DelayTime = set;
     }
     pub unsafe fn Expired(this: *const Self) -> i32 {
-        return (((unsafe { TCountDownTimerClass::Time(this) }) == (0_i64)) as i32);
+        return (((unsafe { TCountDownTimerClass::Time(this) }) == (0)) as i32);
     }
-    pub unsafe fn Time(this: *const Self) -> i64 {
-        let mut remain: i64 = (((*this).DelayTime)
+    pub unsafe fn Time(this: *const Self) -> i32 {
+        let mut remain: i32 = (((*this).DelayTime)
             - ((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_0)) - ((*this).Started)));
-        if ((remain) < (0_i64)) {
-            remain = 0_i64;
+        if ((remain) < (0)) {
+            remain = 0;
         }
         return (remain);
     }
-    pub unsafe fn operator_assign_4(this: *mut Self, mut set: i64) -> *mut TCountDownTimerClass {
+    pub unsafe fn operator_assign_4(this: *mut Self, mut set: i32) -> *mut TCountDownTimerClass {
         (*this).Started = (*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_0));
         (*this).DelayTime = set;
         return &mut (*this);
@@ -103,7 +115,7 @@ impl Default for TCountDownTimerClass {
         unsafe {
             {
                 let mut __v: TCountDownTimerClass = std::mem::zeroed();
-                TCountDownTimerClass::construct(&raw mut __v, 0_i64);
+                TCountDownTimerClass::construct(&raw mut __v, 0);
                 __v
             }
         }
@@ -296,7 +308,7 @@ unsafe impl<T> Sync for FramesPerSecond_13_SyncCell<T> {}
 unsafe impl<T> Send for FramesPerSecond_13_SyncCell<T> {}
 
 unsafe fn __static_init_FramesPerSecond_13() -> FramesPerSecond_13_SyncCell<u32> {
-    FramesPerSecond_13_SyncCell(unsafe {  0_u32 
+    FramesPerSecond_13_SyncCell(unsafe {  0_u32
     })
 }
 
@@ -338,7 +350,7 @@ pub unsafe fn AI(this: *mut Self) {
             (unsafe {
                 TCountDownTimerClass::operator_assign_4(
                     &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut CrateTimer_6)),
-                    ((((15) * (60)) * (unsafe { Random_Pick_1(7, 15) })) as i64),
+                    (((15) * (60)) * (unsafe { Random_Pick_1(7, 15) })),
                 )
             });
         }
@@ -404,10 +416,13 @@ pub unsafe fn AI(this: *mut Self) {
                         || (!((*(*unit).House).IsHuman != 0)))
                         || ((*unit).IsDiscoveredByPlayer != 0))
                 {
-                    (*(*unit).House).NewUScan |= (((1_i64) << ((*(*unit).Class).Type)) as u64);
+                    (*(*unit).House).NewUScan = (((*(*unit).House).NewUScan as i64)
+                        | ((1_i64) << ((*(*unit).Class).Type)))
+                        as u32;
                     if !((*unit).IsInLimbo != 0) {
-                        (*(*unit).House).NewActiveUScan |=
-                            (((1_i64) << ((*(*unit).Class).Type)) as u64);
+                        (*(*unit).House).NewActiveUScan = (((*(*unit).House).NewActiveUScan as i64)
+                            | ((1_i64) << ((*(*unit).Class).Type)))
+                            as u32;
                     }
                 }
             }
@@ -435,11 +450,14 @@ pub unsafe fn AI(this: *mut Self) {
                         || (!((*(*infantry).House).IsHuman != 0)))
                         || ((*infantry).IsDiscoveredByPlayer != 0))
                 {
-                    (*(*infantry).House).NewIScan |=
-                        (((1_i64) << ((*(*infantry).Class).Type)) as u64);
+                    (*(*infantry).House).NewIScan = (((*(*infantry).House).NewIScan as i64)
+                        | ((1_i64) << ((*(*infantry).Class).Type)))
+                        as u32;
                     if !((*infantry).IsInLimbo != 0) {
-                        (*(*infantry).House).NewActiveIScan |=
-                            (((1_i64) << ((*(*infantry).Class).Type)) as u64);
+                        (*(*infantry).House).NewActiveIScan = (((*(*infantry).House).NewActiveIScan
+                            as i64)
+                            | ((1_i64) << ((*(*infantry).Class).Type)))
+                            as u32;
                     }
                 }
             }
@@ -467,11 +485,14 @@ pub unsafe fn AI(this: *mut Self) {
                         || (!((*(*aircraft).House).IsHuman != 0)))
                         || ((*aircraft).IsDiscoveredByPlayer != 0))
                 {
-                    (*(*aircraft).House).NewAScan |=
-                        (((1_i64) << ((*(*aircraft).Class).Type)) as u64);
+                    (*(*aircraft).House).NewAScan = (((*(*aircraft).House).NewAScan as i64)
+                        | ((1_i64) << ((*(*aircraft).Class).Type)))
+                        as u32;
                     if !((*aircraft).IsInLimbo != 0) {
-                        (*(*aircraft).House).NewActiveAScan |=
-                            (((1_i64) << ((*(*aircraft).Class).Type)) as u64);
+                        (*(*aircraft).House).NewActiveAScan = (((*(*aircraft).House).NewActiveAScan
+                            as i64)
+                            | ((1_i64) << ((*(*aircraft).Class).Type)))
+                            as u32;
                     }
                 }
             }
@@ -499,11 +520,14 @@ pub unsafe fn AI(this: *mut Self) {
                         || (!((*(*building).House).IsHuman != 0)))
                         || ((*building).IsDiscoveredByPlayer != 0))
                 {
-                    (*(*building).House).NewBScan |=
-                        (((1_i64) << ((*(*building).Class).Type)) as u64);
+                    (*(*building).House).NewBScan = (((*(*building).House).NewBScan as i64)
+                        | ((1_i64) << ((*(*building).Class).Type)))
+                        as u32;
                     if !((*building).IsInLimbo != 0) {
-                        (*(*building).House).NewActiveBScan |=
-                            (((1_i64) << ((*(*building).Class).Type)) as u64);
+                        (*(*building).House).NewActiveBScan = (((*(*building).House).NewActiveBScan
+                            as i64)
+                            | ((1_i64) << ((*(*building).Class).Type)))
+                            as u32;
                     }
                 }
             }
@@ -602,7 +626,7 @@ pub unsafe fn __cpp2rust_init_globals() {
 // is not repeated here.
 // ---------------------------------------------------------------------------
 
-pub static mut Frame_0: std::cell::LazyCell<i64> =
+pub static mut Frame_0: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| 0);
 pub static mut GameToPlay_3: std::cell::LazyCell<GameEnum> =
     std::cell::LazyCell::new(|| GameEnum_GAME_NORMAL);

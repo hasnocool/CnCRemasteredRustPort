@@ -1,4 +1,8 @@
 use std::ffi::{c_char, c_void};
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 #[repr(C)]
 #[derive(Copy, Clone)]
 pub struct CNC_DDE_TD_Record {
@@ -80,7 +84,7 @@ unsafe impl<T> Sync for Record_4_SyncCell<T> {}
 unsafe impl<T> Send for Record_4_SyncCell<T> {}
 
 unsafe fn __static_init_Record_4() -> Record_4_SyncCell<CNC_DDE_TD_Record> {
-    Record_4_SyncCell(unsafe {  <CNC_DDE_TD_Record>::default() 
+    Record_4_SyncCell(unsafe {  <CNC_DDE_TD_Record>::default()
     })
 }
 
@@ -208,6 +212,14 @@ pub unsafe fn DdeClientTransaction_14(
     };
     return (*Record_4_get_mut()).TransactResult;
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 impl Instance_Class {
 pub unsafe fn construct(
         this: *mut Self,
@@ -330,7 +342,7 @@ unsafe impl<T> Sync for id_inst_1_SyncCell<T> {}
 unsafe impl<T> Send for id_inst_1_SyncCell<T> {}
 
 unsafe fn __static_init_id_inst_1() -> id_inst_1_SyncCell<u32> {
-    id_inst_1_SyncCell(unsafe {  0_u32 
+    id_inst_1_SyncCell(unsafe {  0_u32
     })
 }
 
@@ -363,7 +375,7 @@ unsafe impl<T> Sync for process_pokes_2_SyncCell<T> {}
 unsafe impl<T> Send for process_pokes_2_SyncCell<T> {}
 
 unsafe fn __static_init_process_pokes_2() -> process_pokes_2_SyncCell<i32> {
-    process_pokes_2_SyncCell(unsafe {  0_i32 
+    process_pokes_2_SyncCell(unsafe {  0_i32
     })
 }
 
@@ -396,7 +408,7 @@ unsafe impl<T> Sync for ascii_name_3_SyncCell<T> {}
 unsafe impl<T> Send for ascii_name_3_SyncCell<T> {}
 
 unsafe fn __static_init_ascii_name_3() -> ascii_name_3_SyncCell<[c_char; 32]> {
-    ascii_name_3_SyncCell(unsafe {  [(0 as c_char); 32] 
+    ascii_name_3_SyncCell(unsafe {  [(0 as c_char); 32]
     })
 }
 

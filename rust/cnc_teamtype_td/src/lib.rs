@@ -319,8 +319,8 @@ pub unsafe extern "C" fn cnc_teamtype_td_destroy_all_of(obj: *const TeamTypeClas
 #[no_mangle]
 pub unsafe extern "C" fn cnc_teamtype_td_suggested_new_team(
     house: *mut HouseClass,
-    u: i64,
-    i: i64,
+    u: i32,
+    i: i32,
     alerted: i32,
 ) -> *const TeamTypeClass {
     TeamTypeClass::Suggested_New_Team(house, u, i, alerted != 0)

@@ -10,7 +10,7 @@ unsafe impl<T> Sync for RandNumb_0_SyncCell<T> {}
 unsafe impl<T> Send for RandNumb_0_SyncCell<T> {}
 
 unsafe fn __static_init_RandNumb_0() -> RandNumb_0_SyncCell<u32> {
-    RandNumb_0_SyncCell(unsafe {  305436790_u32 
+    RandNumb_0_SyncCell(unsafe {  305436790_u32
     })
 }
 

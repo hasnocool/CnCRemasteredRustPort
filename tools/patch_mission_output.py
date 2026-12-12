@@ -177,12 +177,12 @@ pub static mut MissionControl_7: std::cell::LazyCell<[MissionControlClass; 23]> 
 impl MissionControlClass {
     pub unsafe fn construct(this: *mut Self) {
         (*this).Mission = MissionType_MISSION_NONE;
-        (*this).IsNoThreat = 0;
-        (*this).IsZombie = 0;
-        (*this).IsRecruitable = 1;
-        (*this).IsParalyzed = 0;
-        (*this).IsRetaliate = 1;
-        (*this).IsScatter = 1;
+        (*this).set_IsNoThreat(0);
+        (*this).set_IsZombie(0);
+        (*this).set_IsRecruitable(1);
+        (*this).set_IsParalyzed(0);
+        (*this).set_IsRetaliate(1);
+        (*this).set_IsScatter(1);
         fixed::construct_3(&raw mut (*this).Rate, c".016".as_ptr());
         fixed::construct_3(&raw mut (*this).AARate, c".016".as_ptr());
     }
@@ -298,15 +298,26 @@ def assert_constants(text: str) -> None:
                 % (field, ty))
 
     control = struct_body(text, "MissionControlClass")
-    for field, ty in (("Mission", "MissionType"), ("IsNoThreat", "u32"),
-                      ("IsZombie", "u32"), ("IsRecruitable", "u32"),
-                      ("IsParalyzed", "u32"), ("IsRetaliate", "u32"),
-                      ("IsScatter", "u32"), ("Rate", "fixed"),
-                      ("AARate", "fixed")):
+    # The six `MISSION.H` flags share one packed word (see the
+    # --bitfields manifest in prepare_mission.py).
+    for field, ty in (("Mission", "MissionType"), ("Bits", "u32"),
+                      ("Rate", "fixed"), ("AARate", "fixed")):
         if not re.search(r"\n\s*(?:pub )?%s:\s*%s," % (field, ty), control):
             raise SystemExit(
                 "patch_mission_output: MissionControlClass::%s is not %s"
                 % (field, ty))
+
+    # --- packed MISSION.H bitfield word guards -----------------------------
+    for acc in ("get_IsNoThreat", "set_IsNoThreat", "get_IsZombie",
+                "set_IsZombie", "get_IsRecruitable", "set_IsRecruitable",
+                "get_IsParalyzed", "set_IsParalyzed", "get_IsRetaliate",
+                "set_IsRetaliate", "get_IsScatter", "set_IsScatter"):
+        if not re.search(r"pub fn %s\(&(?:mut )?self[,)]" % acc, text):
+            raise SystemExit(
+                "patch_mission_output: the bitfield accessor %s is missing" % acc)
+    if re.search(r"\n\s*(?:pub )?Is(?:NoThreat|Zombie|Recruitable|Paralyzed|Retaliate|Scatter)\s*:", control):
+        raise SystemExit(
+            "patch_mission_output: MissionControlClass still declares a flag unpacked")
 
     # Every mission stub answers the shipped `TICKS_PER_SECOND * 30`.
     for name in MISSION_STUBS:
@@ -361,8 +372,8 @@ def assert_constants(text: str) -> None:
         if needle not in text:
             raise SystemExit("patch_mission_output: " + why)
 
-    # The recruitable test indexes the table.
-    if "MissionControl_7" not in text or ".IsRecruitable" not in text:
+    # The recruitable test indexes the table (packed accessor form).
+    if "MissionControl_7" not in text or ".get_IsRecruitable()" not in text:
         raise SystemExit(
             "patch_mission_output: the recruitable table test is missing")
 
@@ -483,7 +494,7 @@ def restore_control_default(text: str) -> str:
         unsafe {
             {
                 let mut __v: MissionControlClass = std::mem::zeroed();
-                
+
                 __v
             }
         }

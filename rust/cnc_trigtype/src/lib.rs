@@ -380,8 +380,8 @@ pub unsafe extern "C" fn cnc_trigtype_event_field(
     };
     match field {
         0 => event.Event as i64,
-        1 => CCPtr_TeamTypeClass_::Raw(&raw const event.Team),
-        2 => event.Data.Value,
+        1 => CCPtr_TeamTypeClass_::Raw(&raw const event.Team) as i64, // cnc_long pin: Raw/Data i32
+        2 => event.Data.Value as i64,
         3 => TeamHeap::Logical_ID(
             teams(),
             CCPtr_TeamTypeClass_::to_pmutTeamTypeClass(&raw const event.Team).cast_const(),
@@ -404,8 +404,8 @@ pub unsafe extern "C" fn cnc_trigtype_set_event(
         &mut (*pointer).Event2
     };
     target.Event = event;
-    CCPtr_TeamTypeClass_::Set_Raw(&raw mut target.Team, team_raw);
-    target.Data.Value = data;
+    CCPtr_TeamTypeClass_::Set_Raw(&raw mut target.Team, team_raw as i32);
+    target.Data.Value = data as i32;
 }
 
 #[no_mangle]
@@ -421,9 +421,9 @@ pub unsafe extern "C" fn cnc_trigtype_action_field(
     };
     match field {
         0 => action.Action as i64,
-        1 => CCPtr_TeamTypeClass_::Raw(&raw const action.Team),
-        2 => CCPtr_TriggerTypeClass_::Raw(&raw const action.Trigger),
-        3 => action.Data.Value,
+        1 => CCPtr_TeamTypeClass_::Raw(&raw const action.Team) as i64,
+        2 => CCPtr_TriggerTypeClass_::Raw(&raw const action.Trigger) as i64,
+        3 => action.Data.Value as i64,
         4 => TeamHeap::Logical_ID(
             teams(),
             CCPtr_TeamTypeClass_::to_pmutTeamTypeClass(&raw const action.Team).cast_const(),
@@ -452,9 +452,9 @@ pub unsafe extern "C" fn cnc_trigtype_set_action(
         &mut (*pointer).Action2
     };
     target.Action = action;
-    CCPtr_TeamTypeClass_::Set_Raw(&raw mut target.Team, team_raw);
-    CCPtr_TriggerTypeClass_::Set_Raw(&raw mut target.Trigger, trigger_raw);
-    target.Data.Value = data;
+    CCPtr_TeamTypeClass_::Set_Raw(&raw mut target.Team, team_raw as i32);
+    CCPtr_TriggerTypeClass_::Set_Raw(&raw mut target.Trigger, trigger_raw as usize); // Stored widened to usize (holds strdup ptr)
+    target.Data.Value = data as i32;
 }
 
 #[no_mangle]

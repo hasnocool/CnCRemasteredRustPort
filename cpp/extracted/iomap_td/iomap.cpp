@@ -1,16 +1,19 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 /* $Header:   F:\projects\c&c\vcs\code\iomap.cpv   2.18   16 Oct 1995 16:50:34   JOE_BOSTIC  $ */
@@ -247,7 +250,7 @@ void CellClass::Code_Pointers(void)
 void CellClass::Decode_Pointers(void)
 {
 	char bad[128];
-	
+
 	if (OccupierPtr) {
 		OccupierPtr = As_Object((TARGET)OccupierPtr, false);
 		Check_Ptr((void *)OccupierPtr,__FILE__,__LINE__);
@@ -439,7 +442,7 @@ bool MouseClass::Load(FileClass & file)
 bool MouseClass::Save(FileClass & file)
 {
 	unsigned count;
-	long pos;
+	cnc_long pos;
 
 	/*
 	-------------------------- Save Theater >first< --------------------------
@@ -466,7 +469,7 @@ bool MouseClass::Save(FileClass & file)
 	*/
 	count = 0;
 	for (CELL cell = 0; cell < MAP_CELL_TOTAL; cell++) {
-		
+
 		if ((*this)[cell].Should_Save()) {
 			if (file.Write(&cell, sizeof(cell)) != sizeof(cell))
 				return(false);
@@ -938,7 +941,7 @@ void DisplayClass::Code_Pointers(void)
 	if (CursorSize && CursorSize != CursorShapeSave) {
 
 		int save_buffer_element_size = sizeof(CursorShapeSave) / sizeof(CursorShapeSave[0]);
-		
+
 		int index = 0;
 
 		while (index < save_buffer_element_size - 2 && CursorSize[index] != REFRESH_EOL) {

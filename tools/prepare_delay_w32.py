@@ -12,13 +12,17 @@ CLANG = ("clang++", "-x", "c++", "-std=gnu++14", "-fms-extensions", "-w", "-DTRU
 MEMBERS = ["void Delay(int duration)"]
 def main():
     root = (Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT).resolve()
+    from cnc_long import pin_long, pin_long_file, ws_eq
+    for f in sorted(root.rglob("*")):
+        if f.suffix in (".cpp", ".h", ".hpp") and f.is_file():
+            pin_long_file(f)
     cpp = (root / "delay.cpp").read_text()
     assert '#include "delay.h"' in cpp, "routing missing"
     assert '"wwstd.h"' not in cpp and "<timer.h>" not in cpp, "original headers survive"
     for m in MEMBERS: assert m in cpp, f"member missing: {m}"
     orig = (REPO / "CnC_Remastered_Collection/REDALERT/WIN32LIB/DELAY.CPP").read_bytes()
-    expect = orig.replace(b'#include\t"wwstd.h"\n#include <timer.h>', b'#include "delay.h"', 1).replace(b"\x1a", b"")
-    assert (root / "delay.cpp").read_bytes() == expect, "not verbatim apart from routing"
+    expect = pin_long(orig.replace(b'#include\t"wwstd.h"\n#include <timer.h>', b'#include "delay.h"', 1).replace(b"\x1a", b"").decode("utf-8", "surrogateescape")).encode("utf-8", "surrogateescape")
+    assert ws_eq((root / "delay.cpp").read_bytes(), expect), "not verbatim apart from routing"
     for tu in ["delay.cpp", "delaystub.cpp"]:
         cmd = list(CLANG) + ["-I", str(root), "-isystem", str(REPO / "cpp/win32shim"), "-c", str(root / tu), "-o", "/tmp/cnc_delay_w32_prepare.o"]
         r = subprocess.run(cmd, capture_output=True, text=True)

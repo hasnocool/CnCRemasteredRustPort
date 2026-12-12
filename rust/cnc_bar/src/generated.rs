@@ -10,7 +10,7 @@ unsafe impl<T> Sync for PRECISION_0_SyncCell<T> {}
 unsafe impl<T> Send for PRECISION_0_SyncCell<T> {}
 
 unsafe fn __static_init_PRECISION_0() -> PRECISION_0_SyncCell<u32> {
-    PRECISION_0_SyncCell(unsafe {  (((1) << (16)) as u32) 
+    PRECISION_0_SyncCell(unsafe {  (((1) << (16)) as u32)
     })
 }
 
@@ -132,7 +132,7 @@ impl Default for fixed {
         unsafe {
             {
                 let mut __v: fixed = std::mem::zeroed();
-                
+
                 __v
             }
         }

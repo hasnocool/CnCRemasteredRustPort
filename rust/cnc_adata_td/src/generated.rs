@@ -327,7 +327,7 @@ impl Default for FileClass {
         unsafe {
             {
                 let mut __v: FileClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -351,7 +351,7 @@ impl Default for RawFileClass {
         unsafe {
             {
                 let mut __v: RawFileClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -641,7 +641,7 @@ unsafe impl<T> Sync for TricDie_4_SyncCell<T> {}
 unsafe impl<T> Send for TricDie_4_SyncCell<T> {}
 
 unsafe fn __static_init_TricDie_4() -> TricDie_4_SyncCell<AnimTypeClass> {
-    TricDie_4_SyncCell(unsafe { 
+    TricDie_4_SyncCell(unsafe {
         {
             let mut __v: AnimTypeClass = std::mem::zeroed();
             AnimTypeClass::construct(
@@ -673,7 +673,7 @@ unsafe fn __static_init_TricDie_4() -> TricDie_4_SyncCell<AnimTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -706,7 +706,7 @@ unsafe impl<T> Sync for TRexDie_5_SyncCell<T> {}
 unsafe impl<T> Send for TRexDie_5_SyncCell<T> {}
 
 unsafe fn __static_init_TRexDie_5() -> TRexDie_5_SyncCell<AnimTypeClass> {
-    TRexDie_5_SyncCell(unsafe { 
+    TRexDie_5_SyncCell(unsafe {
         {
             let mut __v: AnimTypeClass = std::mem::zeroed();
             AnimTypeClass::construct(
@@ -738,7 +738,7 @@ unsafe fn __static_init_TRexDie_5() -> TRexDie_5_SyncCell<AnimTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -771,7 +771,7 @@ unsafe impl<T> Sync for StegDie_6_SyncCell<T> {}
 unsafe impl<T> Send for StegDie_6_SyncCell<T> {}
 
 unsafe fn __static_init_StegDie_6() -> StegDie_6_SyncCell<AnimTypeClass> {
-    StegDie_6_SyncCell(unsafe { 
+    StegDie_6_SyncCell(unsafe {
         {
             let mut __v: AnimTypeClass = std::mem::zeroed();
             AnimTypeClass::construct(
@@ -803,7 +803,7 @@ unsafe fn __static_init_StegDie_6() -> StegDie_6_SyncCell<AnimTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -836,7 +836,7 @@ unsafe impl<T> Sync for RaptDie_7_SyncCell<T> {}
 unsafe impl<T> Send for RaptDie_7_SyncCell<T> {}
 
 unsafe fn __static_init_RaptDie_7() -> RaptDie_7_SyncCell<AnimTypeClass> {
-    RaptDie_7_SyncCell(unsafe { 
+    RaptDie_7_SyncCell(unsafe {
         {
             let mut __v: AnimTypeClass = std::mem::zeroed();
             AnimTypeClass::construct(
@@ -868,7 +868,7 @@ unsafe fn __static_init_RaptDie_7() -> RaptDie_7_SyncCell<AnimTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -901,7 +901,7 @@ unsafe impl<T> Sync for SAMN_8_SyncCell<T> {}
 unsafe impl<T> Send for SAMN_8_SyncCell<T> {}
 
 unsafe fn __static_init_SAMN_8() -> SAMN_8_SyncCell<AnimTypeClass> {
-    SAMN_8_SyncCell(unsafe { 
+    SAMN_8_SyncCell(unsafe {
     {
         let mut __v: AnimTypeClass = std::mem::zeroed();
         AnimTypeClass::construct(
@@ -966,7 +966,7 @@ unsafe impl<T> Sync for SAMNW_9_SyncCell<T> {}
 unsafe impl<T> Send for SAMNW_9_SyncCell<T> {}
 
 unsafe fn __static_init_SAMNW_9() -> SAMNW_9_SyncCell<AnimTypeClass> {
-    SAMNW_9_SyncCell(unsafe { 
+    SAMNW_9_SyncCell(unsafe {
     {
         let mut __v: AnimTypeClass = std::mem::zeroed();
         AnimTypeClass::construct(
@@ -1031,7 +1031,7 @@ unsafe impl<T> Sync for SAMW_10_SyncCell<T> {}
 unsafe impl<T> Send for SAMW_10_SyncCell<T> {}
 
 unsafe fn __static_init_SAMW_10() -> SAMW_10_SyncCell<AnimTypeClass> {
-    SAMW_10_SyncCell(unsafe { 
+    SAMW_10_SyncCell(unsafe {
     {
         let mut __v: AnimTypeClass = std::mem::zeroed();
         AnimTypeClass::construct(
@@ -1096,7 +1096,7 @@ unsafe impl<T> Sync for SAMSW_11_SyncCell<T> {}
 unsafe impl<T> Send for SAMSW_11_SyncCell<T> {}
 
 unsafe fn __static_init_SAMSW_11() -> SAMSW_11_SyncCell<AnimTypeClass> {
-    SAMSW_11_SyncCell(unsafe { 
+    SAMSW_11_SyncCell(unsafe {
     {
         let mut __v: AnimTypeClass = std::mem::zeroed();
         AnimTypeClass::construct(
@@ -1161,7 +1161,7 @@ unsafe impl<T> Sync for SAMS_12_SyncCell<T> {}
 unsafe impl<T> Send for SAMS_12_SyncCell<T> {}
 
 unsafe fn __static_init_SAMS_12() -> SAMS_12_SyncCell<AnimTypeClass> {
-    SAMS_12_SyncCell(unsafe { 
+    SAMS_12_SyncCell(unsafe {
     {
         let mut __v: AnimTypeClass = std::mem::zeroed();
         AnimTypeClass::construct(
@@ -1226,7 +1226,7 @@ unsafe impl<T> Sync for SAMSE_13_SyncCell<T> {}
 unsafe impl<T> Send for SAMSE_13_SyncCell<T> {}
 
 unsafe fn __static_init_SAMSE_13() -> SAMSE_13_SyncCell<AnimTypeClass> {
-    SAMSE_13_SyncCell(unsafe { 
+    SAMSE_13_SyncCell(unsafe {
     {
         let mut __v: AnimTypeClass = std::mem::zeroed();
         AnimTypeClass::construct(
@@ -1291,7 +1291,7 @@ unsafe impl<T> Sync for SAME_14_SyncCell<T> {}
 unsafe impl<T> Send for SAME_14_SyncCell<T> {}
 
 unsafe fn __static_init_SAME_14() -> SAME_14_SyncCell<AnimTypeClass> {
-    SAME_14_SyncCell(unsafe { 
+    SAME_14_SyncCell(unsafe {
     {
         let mut __v: AnimTypeClass = std::mem::zeroed();
         AnimTypeClass::construct(
@@ -1356,7 +1356,7 @@ unsafe impl<T> Sync for SAMNE_15_SyncCell<T> {}
 unsafe impl<T> Send for SAMNE_15_SyncCell<T> {}
 
 unsafe fn __static_init_SAMNE_15() -> SAMNE_15_SyncCell<AnimTypeClass> {
-    SAMNE_15_SyncCell(unsafe { 
+    SAMNE_15_SyncCell(unsafe {
     {
         let mut __v: AnimTypeClass = std::mem::zeroed();
         AnimTypeClass::construct(
@@ -1421,7 +1421,7 @@ unsafe impl<T> Sync for LZSmoke_16_SyncCell<T> {}
 unsafe impl<T> Send for LZSmoke_16_SyncCell<T> {}
 
 unsafe fn __static_init_LZSmoke_16() -> LZSmoke_16_SyncCell<AnimTypeClass> {
-    LZSmoke_16_SyncCell(unsafe { 
+    LZSmoke_16_SyncCell(unsafe {
         {
             let mut __v: AnimTypeClass = std::mem::zeroed();
             AnimTypeClass::construct(
@@ -1453,7 +1453,7 @@ unsafe fn __static_init_LZSmoke_16() -> LZSmoke_16_SyncCell<AnimTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -1486,7 +1486,7 @@ unsafe impl<T> Sync for BurnSmall_17_SyncCell<T> {}
 unsafe impl<T> Send for BurnSmall_17_SyncCell<T> {}
 
 unsafe fn __static_init_BurnSmall_17() -> BurnSmall_17_SyncCell<AnimTypeClass> {
-    BurnSmall_17_SyncCell(unsafe { 
+    BurnSmall_17_SyncCell(unsafe {
         {
             let mut __v: AnimTypeClass = std::mem::zeroed();
             AnimTypeClass::construct(
@@ -1518,7 +1518,7 @@ unsafe fn __static_init_BurnSmall_17() -> BurnSmall_17_SyncCell<AnimTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -1551,7 +1551,7 @@ unsafe impl<T> Sync for BurnMed_18_SyncCell<T> {}
 unsafe impl<T> Send for BurnMed_18_SyncCell<T> {}
 
 unsafe fn __static_init_BurnMed_18() -> BurnMed_18_SyncCell<AnimTypeClass> {
-    BurnMed_18_SyncCell(unsafe { 
+    BurnMed_18_SyncCell(unsafe {
         {
             let mut __v: AnimTypeClass = std::mem::zeroed();
             AnimTypeClass::construct(
@@ -1583,7 +1583,7 @@ unsafe fn __static_init_BurnMed_18() -> BurnMed_18_SyncCell<AnimTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -1616,7 +1616,7 @@ unsafe impl<T> Sync for BurnBig_19_SyncCell<T> {}
 unsafe impl<T> Send for BurnBig_19_SyncCell<T> {}
 
 unsafe fn __static_init_BurnBig_19() -> BurnBig_19_SyncCell<AnimTypeClass> {
-    BurnBig_19_SyncCell(unsafe { 
+    BurnBig_19_SyncCell(unsafe {
         {
             let mut __v: AnimTypeClass = std::mem::zeroed();
             AnimTypeClass::construct(
@@ -1648,7 +1648,7 @@ unsafe fn __static_init_BurnBig_19() -> BurnBig_19_SyncCell<AnimTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -1681,7 +1681,7 @@ unsafe impl<T> Sync for OnFireSmall_20_SyncCell<T> {}
 unsafe impl<T> Send for OnFireSmall_20_SyncCell<T> {}
 
 unsafe fn __static_init_OnFireSmall_20() -> OnFireSmall_20_SyncCell<AnimTypeClass> {
-    OnFireSmall_20_SyncCell(unsafe { 
+    OnFireSmall_20_SyncCell(unsafe {
         {
             let mut __v: AnimTypeClass = std::mem::zeroed();
             AnimTypeClass::construct(
@@ -1713,7 +1713,7 @@ unsafe fn __static_init_OnFireSmall_20() -> OnFireSmall_20_SyncCell<AnimTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -1746,7 +1746,7 @@ unsafe impl<T> Sync for OnFireMed_21_SyncCell<T> {}
 unsafe impl<T> Send for OnFireMed_21_SyncCell<T> {}
 
 unsafe fn __static_init_OnFireMed_21() -> OnFireMed_21_SyncCell<AnimTypeClass> {
-    OnFireMed_21_SyncCell(unsafe { 
+    OnFireMed_21_SyncCell(unsafe {
         {
             let mut __v: AnimTypeClass = std::mem::zeroed();
             AnimTypeClass::construct(
@@ -1778,7 +1778,7 @@ unsafe fn __static_init_OnFireMed_21() -> OnFireMed_21_SyncCell<AnimTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -1811,7 +1811,7 @@ unsafe impl<T> Sync for OnFireBig_22_SyncCell<T> {}
 unsafe impl<T> Send for OnFireBig_22_SyncCell<T> {}
 
 unsafe fn __static_init_OnFireBig_22() -> OnFireBig_22_SyncCell<AnimTypeClass> {
-    OnFireBig_22_SyncCell(unsafe { 
+    OnFireBig_22_SyncCell(unsafe {
         {
             let mut __v: AnimTypeClass = std::mem::zeroed();
             AnimTypeClass::construct(
@@ -1843,7 +1843,7 @@ unsafe fn __static_init_OnFireBig_22() -> OnFireBig_22_SyncCell<AnimTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -1876,7 +1876,7 @@ unsafe impl<T> Sync for FlameN_23_SyncCell<T> {}
 unsafe impl<T> Send for FlameN_23_SyncCell<T> {}
 
 unsafe fn __static_init_FlameN_23() -> FlameN_23_SyncCell<AnimTypeClass> {
-    FlameN_23_SyncCell(unsafe { 
+    FlameN_23_SyncCell(unsafe {
         {
             let mut __v: AnimTypeClass = std::mem::zeroed();
             AnimTypeClass::construct(
@@ -1908,7 +1908,7 @@ unsafe fn __static_init_FlameN_23() -> FlameN_23_SyncCell<AnimTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -1941,7 +1941,7 @@ unsafe impl<T> Sync for FlameNW_24_SyncCell<T> {}
 unsafe impl<T> Send for FlameNW_24_SyncCell<T> {}
 
 unsafe fn __static_init_FlameNW_24() -> FlameNW_24_SyncCell<AnimTypeClass> {
-    FlameNW_24_SyncCell(unsafe { 
+    FlameNW_24_SyncCell(unsafe {
         {
             let mut __v: AnimTypeClass = std::mem::zeroed();
             AnimTypeClass::construct(
@@ -1973,7 +1973,7 @@ unsafe fn __static_init_FlameNW_24() -> FlameNW_24_SyncCell<AnimTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -2006,7 +2006,7 @@ unsafe impl<T> Sync for FlameW_25_SyncCell<T> {}
 unsafe impl<T> Send for FlameW_25_SyncCell<T> {}
 
 unsafe fn __static_init_FlameW_25() -> FlameW_25_SyncCell<AnimTypeClass> {
-    FlameW_25_SyncCell(unsafe { 
+    FlameW_25_SyncCell(unsafe {
         {
             let mut __v: AnimTypeClass = std::mem::zeroed();
             AnimTypeClass::construct(
@@ -2038,7 +2038,7 @@ unsafe fn __static_init_FlameW_25() -> FlameW_25_SyncCell<AnimTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -2071,7 +2071,7 @@ unsafe impl<T> Sync for FlameSW_26_SyncCell<T> {}
 unsafe impl<T> Send for FlameSW_26_SyncCell<T> {}
 
 unsafe fn __static_init_FlameSW_26() -> FlameSW_26_SyncCell<AnimTypeClass> {
-    FlameSW_26_SyncCell(unsafe { 
+    FlameSW_26_SyncCell(unsafe {
         {
             let mut __v: AnimTypeClass = std::mem::zeroed();
             AnimTypeClass::construct(
@@ -2103,7 +2103,7 @@ unsafe fn __static_init_FlameSW_26() -> FlameSW_26_SyncCell<AnimTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -2136,7 +2136,7 @@ unsafe impl<T> Sync for FlameS_27_SyncCell<T> {}
 unsafe impl<T> Send for FlameS_27_SyncCell<T> {}
 
 unsafe fn __static_init_FlameS_27() -> FlameS_27_SyncCell<AnimTypeClass> {
-    FlameS_27_SyncCell(unsafe { 
+    FlameS_27_SyncCell(unsafe {
         {
             let mut __v: AnimTypeClass = std::mem::zeroed();
             AnimTypeClass::construct(
@@ -2168,7 +2168,7 @@ unsafe fn __static_init_FlameS_27() -> FlameS_27_SyncCell<AnimTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -2201,7 +2201,7 @@ unsafe impl<T> Sync for FlameSE_28_SyncCell<T> {}
 unsafe impl<T> Send for FlameSE_28_SyncCell<T> {}
 
 unsafe fn __static_init_FlameSE_28() -> FlameSE_28_SyncCell<AnimTypeClass> {
-    FlameSE_28_SyncCell(unsafe { 
+    FlameSE_28_SyncCell(unsafe {
         {
             let mut __v: AnimTypeClass = std::mem::zeroed();
             AnimTypeClass::construct(
@@ -2233,7 +2233,7 @@ unsafe fn __static_init_FlameSE_28() -> FlameSE_28_SyncCell<AnimTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -2266,7 +2266,7 @@ unsafe impl<T> Sync for FlameE_29_SyncCell<T> {}
 unsafe impl<T> Send for FlameE_29_SyncCell<T> {}
 
 unsafe fn __static_init_FlameE_29() -> FlameE_29_SyncCell<AnimTypeClass> {
-    FlameE_29_SyncCell(unsafe { 
+    FlameE_29_SyncCell(unsafe {
         {
             let mut __v: AnimTypeClass = std::mem::zeroed();
             AnimTypeClass::construct(
@@ -2298,7 +2298,7 @@ unsafe fn __static_init_FlameE_29() -> FlameE_29_SyncCell<AnimTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -2331,7 +2331,7 @@ unsafe impl<T> Sync for FlameNE_30_SyncCell<T> {}
 unsafe impl<T> Send for FlameNE_30_SyncCell<T> {}
 
 unsafe fn __static_init_FlameNE_30() -> FlameNE_30_SyncCell<AnimTypeClass> {
-    FlameNE_30_SyncCell(unsafe { 
+    FlameNE_30_SyncCell(unsafe {
         {
             let mut __v: AnimTypeClass = std::mem::zeroed();
             AnimTypeClass::construct(
@@ -2363,7 +2363,7 @@ unsafe fn __static_init_FlameNE_30() -> FlameNE_30_SyncCell<AnimTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -2396,7 +2396,7 @@ unsafe impl<T> Sync for ChemN_31_SyncCell<T> {}
 unsafe impl<T> Send for ChemN_31_SyncCell<T> {}
 
 unsafe fn __static_init_ChemN_31() -> ChemN_31_SyncCell<AnimTypeClass> {
-    ChemN_31_SyncCell(unsafe { 
+    ChemN_31_SyncCell(unsafe {
     {
         let mut __v: AnimTypeClass = std::mem::zeroed();
         AnimTypeClass::construct(
@@ -2461,7 +2461,7 @@ unsafe impl<T> Sync for ChemNW_32_SyncCell<T> {}
 unsafe impl<T> Send for ChemNW_32_SyncCell<T> {}
 
 unsafe fn __static_init_ChemNW_32() -> ChemNW_32_SyncCell<AnimTypeClass> {
-    ChemNW_32_SyncCell(unsafe { 
+    ChemNW_32_SyncCell(unsafe {
         {
             let mut __v: AnimTypeClass = std::mem::zeroed();
             AnimTypeClass::construct(
@@ -2493,7 +2493,7 @@ unsafe fn __static_init_ChemNW_32() -> ChemNW_32_SyncCell<AnimTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -2526,7 +2526,7 @@ unsafe impl<T> Sync for ChemW_33_SyncCell<T> {}
 unsafe impl<T> Send for ChemW_33_SyncCell<T> {}
 
 unsafe fn __static_init_ChemW_33() -> ChemW_33_SyncCell<AnimTypeClass> {
-    ChemW_33_SyncCell(unsafe { 
+    ChemW_33_SyncCell(unsafe {
     {
         let mut __v: AnimTypeClass = std::mem::zeroed();
         AnimTypeClass::construct(
@@ -2591,7 +2591,7 @@ unsafe impl<T> Sync for ChemSW_34_SyncCell<T> {}
 unsafe impl<T> Send for ChemSW_34_SyncCell<T> {}
 
 unsafe fn __static_init_ChemSW_34() -> ChemSW_34_SyncCell<AnimTypeClass> {
-    ChemSW_34_SyncCell(unsafe { 
+    ChemSW_34_SyncCell(unsafe {
         {
             let mut __v: AnimTypeClass = std::mem::zeroed();
             AnimTypeClass::construct(
@@ -2623,7 +2623,7 @@ unsafe fn __static_init_ChemSW_34() -> ChemSW_34_SyncCell<AnimTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -2656,7 +2656,7 @@ unsafe impl<T> Sync for ChemS_35_SyncCell<T> {}
 unsafe impl<T> Send for ChemS_35_SyncCell<T> {}
 
 unsafe fn __static_init_ChemS_35() -> ChemS_35_SyncCell<AnimTypeClass> {
-    ChemS_35_SyncCell(unsafe { 
+    ChemS_35_SyncCell(unsafe {
     {
         let mut __v: AnimTypeClass = std::mem::zeroed();
         AnimTypeClass::construct(
@@ -2721,7 +2721,7 @@ unsafe impl<T> Sync for ChemSE_36_SyncCell<T> {}
 unsafe impl<T> Send for ChemSE_36_SyncCell<T> {}
 
 unsafe fn __static_init_ChemSE_36() -> ChemSE_36_SyncCell<AnimTypeClass> {
-    ChemSE_36_SyncCell(unsafe { 
+    ChemSE_36_SyncCell(unsafe {
         {
             let mut __v: AnimTypeClass = std::mem::zeroed();
             AnimTypeClass::construct(
@@ -2753,7 +2753,7 @@ unsafe fn __static_init_ChemSE_36() -> ChemSE_36_SyncCell<AnimTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -2786,7 +2786,7 @@ unsafe impl<T> Sync for ChemE_37_SyncCell<T> {}
 unsafe impl<T> Send for ChemE_37_SyncCell<T> {}
 
 unsafe fn __static_init_ChemE_37() -> ChemE_37_SyncCell<AnimTypeClass> {
-    ChemE_37_SyncCell(unsafe { 
+    ChemE_37_SyncCell(unsafe {
     {
         let mut __v: AnimTypeClass = std::mem::zeroed();
         AnimTypeClass::construct(
@@ -2851,7 +2851,7 @@ unsafe impl<T> Sync for ChemNE_38_SyncCell<T> {}
 unsafe impl<T> Send for ChemNE_38_SyncCell<T> {}
 
 unsafe fn __static_init_ChemNE_38() -> ChemNE_38_SyncCell<AnimTypeClass> {
-    ChemNE_38_SyncCell(unsafe { 
+    ChemNE_38_SyncCell(unsafe {
         {
             let mut __v: AnimTypeClass = std::mem::zeroed();
             AnimTypeClass::construct(
@@ -2883,7 +2883,7 @@ unsafe fn __static_init_ChemNE_38() -> ChemNE_38_SyncCell<AnimTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -2916,7 +2916,7 @@ unsafe impl<T> Sync for Grenade_39_SyncCell<T> {}
 unsafe impl<T> Send for Grenade_39_SyncCell<T> {}
 
 unsafe fn __static_init_Grenade_39() -> Grenade_39_SyncCell<AnimTypeClass> {
-    Grenade_39_SyncCell(unsafe { 
+    Grenade_39_SyncCell(unsafe {
         {
             let mut __v: AnimTypeClass = std::mem::zeroed();
             AnimTypeClass::construct(
@@ -2948,7 +2948,7 @@ unsafe fn __static_init_Grenade_39() -> Grenade_39_SyncCell<AnimTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -2981,7 +2981,7 @@ unsafe impl<T> Sync for FBall1_40_SyncCell<T> {}
 unsafe impl<T> Send for FBall1_40_SyncCell<T> {}
 
 unsafe fn __static_init_FBall1_40() -> FBall1_40_SyncCell<AnimTypeClass> {
-    FBall1_40_SyncCell(unsafe { 
+    FBall1_40_SyncCell(unsafe {
         {
             let mut __v: AnimTypeClass = std::mem::zeroed();
             AnimTypeClass::construct(
@@ -3013,7 +3013,7 @@ unsafe fn __static_init_FBall1_40() -> FBall1_40_SyncCell<AnimTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -3046,7 +3046,7 @@ unsafe impl<T> Sync for Frag1_41_SyncCell<T> {}
 unsafe impl<T> Send for Frag1_41_SyncCell<T> {}
 
 unsafe fn __static_init_Frag1_41() -> Frag1_41_SyncCell<AnimTypeClass> {
-    Frag1_41_SyncCell(unsafe { 
+    Frag1_41_SyncCell(unsafe {
     {
         let mut __v: AnimTypeClass = std::mem::zeroed();
         AnimTypeClass::construct(
@@ -3111,7 +3111,7 @@ unsafe impl<T> Sync for Frag3_42_SyncCell<T> {}
 unsafe impl<T> Send for Frag3_42_SyncCell<T> {}
 
 unsafe fn __static_init_Frag3_42() -> Frag3_42_SyncCell<AnimTypeClass> {
-    Frag3_42_SyncCell(unsafe { 
+    Frag3_42_SyncCell(unsafe {
     {
         let mut __v: AnimTypeClass = std::mem::zeroed();
         AnimTypeClass::construct(
@@ -3176,7 +3176,7 @@ unsafe impl<T> Sync for VehHit1_43_SyncCell<T> {}
 unsafe impl<T> Send for VehHit1_43_SyncCell<T> {}
 
 unsafe fn __static_init_VehHit1_43() -> VehHit1_43_SyncCell<AnimTypeClass> {
-    VehHit1_43_SyncCell(unsafe { 
+    VehHit1_43_SyncCell(unsafe {
         {
             let mut __v: AnimTypeClass = std::mem::zeroed();
             AnimTypeClass::construct(
@@ -3208,7 +3208,7 @@ unsafe fn __static_init_VehHit1_43() -> VehHit1_43_SyncCell<AnimTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -3241,7 +3241,7 @@ unsafe impl<T> Sync for VehHit2_44_SyncCell<T> {}
 unsafe impl<T> Send for VehHit2_44_SyncCell<T> {}
 
 unsafe fn __static_init_VehHit2_44() -> VehHit2_44_SyncCell<AnimTypeClass> {
-    VehHit2_44_SyncCell(unsafe { 
+    VehHit2_44_SyncCell(unsafe {
         {
             let mut __v: AnimTypeClass = std::mem::zeroed();
             AnimTypeClass::construct(
@@ -3273,7 +3273,7 @@ unsafe fn __static_init_VehHit2_44() -> VehHit2_44_SyncCell<AnimTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -3306,7 +3306,7 @@ unsafe impl<T> Sync for VehHit3_45_SyncCell<T> {}
 unsafe impl<T> Send for VehHit3_45_SyncCell<T> {}
 
 unsafe fn __static_init_VehHit3_45() -> VehHit3_45_SyncCell<AnimTypeClass> {
-    VehHit3_45_SyncCell(unsafe { 
+    VehHit3_45_SyncCell(unsafe {
         {
             let mut __v: AnimTypeClass = std::mem::zeroed();
             AnimTypeClass::construct(
@@ -3338,7 +3338,7 @@ unsafe fn __static_init_VehHit3_45() -> VehHit3_45_SyncCell<AnimTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -3371,7 +3371,7 @@ unsafe impl<T> Sync for ArtExp1_46_SyncCell<T> {}
 unsafe impl<T> Send for ArtExp1_46_SyncCell<T> {}
 
 unsafe fn __static_init_ArtExp1_46() -> ArtExp1_46_SyncCell<AnimTypeClass> {
-    ArtExp1_46_SyncCell(unsafe { 
+    ArtExp1_46_SyncCell(unsafe {
         {
             let mut __v: AnimTypeClass = std::mem::zeroed();
             AnimTypeClass::construct(
@@ -3403,7 +3403,7 @@ unsafe fn __static_init_ArtExp1_46() -> ArtExp1_46_SyncCell<AnimTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -3436,7 +3436,7 @@ unsafe impl<T> Sync for Napalm1_47_SyncCell<T> {}
 unsafe impl<T> Send for Napalm1_47_SyncCell<T> {}
 
 unsafe fn __static_init_Napalm1_47() -> Napalm1_47_SyncCell<AnimTypeClass> {
-    Napalm1_47_SyncCell(unsafe { 
+    Napalm1_47_SyncCell(unsafe {
         {
             let mut __v: AnimTypeClass = std::mem::zeroed();
             AnimTypeClass::construct(
@@ -3468,7 +3468,7 @@ unsafe fn __static_init_Napalm1_47() -> Napalm1_47_SyncCell<AnimTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -3501,7 +3501,7 @@ unsafe impl<T> Sync for Napalm2_48_SyncCell<T> {}
 unsafe impl<T> Send for Napalm2_48_SyncCell<T> {}
 
 unsafe fn __static_init_Napalm2_48() -> Napalm2_48_SyncCell<AnimTypeClass> {
-    Napalm2_48_SyncCell(unsafe { 
+    Napalm2_48_SyncCell(unsafe {
         {
             let mut __v: AnimTypeClass = std::mem::zeroed();
             AnimTypeClass::construct(
@@ -3533,7 +3533,7 @@ unsafe fn __static_init_Napalm2_48() -> Napalm2_48_SyncCell<AnimTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -3566,7 +3566,7 @@ unsafe impl<T> Sync for Napalm3_49_SyncCell<T> {}
 unsafe impl<T> Send for Napalm3_49_SyncCell<T> {}
 
 unsafe fn __static_init_Napalm3_49() -> Napalm3_49_SyncCell<AnimTypeClass> {
-    Napalm3_49_SyncCell(unsafe { 
+    Napalm3_49_SyncCell(unsafe {
         {
             let mut __v: AnimTypeClass = std::mem::zeroed();
             AnimTypeClass::construct(
@@ -3598,7 +3598,7 @@ unsafe fn __static_init_Napalm3_49() -> Napalm3_49_SyncCell<AnimTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -3631,7 +3631,7 @@ unsafe impl<T> Sync for SmokePuff_50_SyncCell<T> {}
 unsafe impl<T> Send for SmokePuff_50_SyncCell<T> {}
 
 unsafe fn __static_init_SmokePuff_50() -> SmokePuff_50_SyncCell<AnimTypeClass> {
-    SmokePuff_50_SyncCell(unsafe { 
+    SmokePuff_50_SyncCell(unsafe {
         {
             let mut __v: AnimTypeClass = std::mem::zeroed();
             AnimTypeClass::construct(
@@ -3663,7 +3663,7 @@ unsafe fn __static_init_SmokePuff_50() -> SmokePuff_50_SyncCell<AnimTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -3696,7 +3696,7 @@ unsafe impl<T> Sync for Piff_51_SyncCell<T> {}
 unsafe impl<T> Send for Piff_51_SyncCell<T> {}
 
 unsafe fn __static_init_Piff_51() -> Piff_51_SyncCell<AnimTypeClass> {
-    Piff_51_SyncCell(unsafe { 
+    Piff_51_SyncCell(unsafe {
     {
         let mut __v: AnimTypeClass = std::mem::zeroed();
         AnimTypeClass::construct(
@@ -3761,7 +3761,7 @@ unsafe impl<T> Sync for PiffPiff_52_SyncCell<T> {}
 unsafe impl<T> Send for PiffPiff_52_SyncCell<T> {}
 
 unsafe fn __static_init_PiffPiff_52() -> PiffPiff_52_SyncCell<AnimTypeClass> {
-    PiffPiff_52_SyncCell(unsafe { 
+    PiffPiff_52_SyncCell(unsafe {
         {
             let mut __v: AnimTypeClass = std::mem::zeroed();
             AnimTypeClass::construct(
@@ -3793,7 +3793,7 @@ unsafe fn __static_init_PiffPiff_52() -> PiffPiff_52_SyncCell<AnimTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -3826,7 +3826,7 @@ unsafe impl<T> Sync for Fire3_53_SyncCell<T> {}
 unsafe impl<T> Send for Fire3_53_SyncCell<T> {}
 
 unsafe fn __static_init_Fire3_53() -> Fire3_53_SyncCell<AnimTypeClass> {
-    Fire3_53_SyncCell(unsafe { 
+    Fire3_53_SyncCell(unsafe {
     {
         let mut __v: AnimTypeClass = std::mem::zeroed();
         AnimTypeClass::construct(
@@ -3891,7 +3891,7 @@ unsafe impl<T> Sync for Fire3Virtual_54_SyncCell<T> {}
 unsafe impl<T> Send for Fire3Virtual_54_SyncCell<T> {}
 
 unsafe fn __static_init_Fire3Virtual_54() -> Fire3Virtual_54_SyncCell<AnimTypeClass> {
-    Fire3Virtual_54_SyncCell(unsafe { 
+    Fire3Virtual_54_SyncCell(unsafe {
         {
             let mut __v: AnimTypeClass = std::mem::zeroed();
             AnimTypeClass::construct(
@@ -3923,7 +3923,7 @@ unsafe fn __static_init_Fire3Virtual_54() -> Fire3Virtual_54_SyncCell<AnimTypeCl
             );
             __v
         }
-    
+
     })
 }
 
@@ -3956,7 +3956,7 @@ unsafe impl<T> Sync for Fire1_55_SyncCell<T> {}
 unsafe impl<T> Send for Fire1_55_SyncCell<T> {}
 
 unsafe fn __static_init_Fire1_55() -> Fire1_55_SyncCell<AnimTypeClass> {
-    Fire1_55_SyncCell(unsafe { 
+    Fire1_55_SyncCell(unsafe {
     {
         let mut __v: AnimTypeClass = std::mem::zeroed();
         AnimTypeClass::construct(
@@ -4021,7 +4021,7 @@ unsafe impl<T> Sync for Fire1Virtual_56_SyncCell<T> {}
 unsafe impl<T> Send for Fire1Virtual_56_SyncCell<T> {}
 
 unsafe fn __static_init_Fire1Virtual_56() -> Fire1Virtual_56_SyncCell<AnimTypeClass> {
-    Fire1Virtual_56_SyncCell(unsafe { 
+    Fire1Virtual_56_SyncCell(unsafe {
         {
             let mut __v: AnimTypeClass = std::mem::zeroed();
             AnimTypeClass::construct(
@@ -4053,7 +4053,7 @@ unsafe fn __static_init_Fire1Virtual_56() -> Fire1Virtual_56_SyncCell<AnimTypeCl
             );
             __v
         }
-    
+
     })
 }
 
@@ -4086,7 +4086,7 @@ unsafe impl<T> Sync for Fire4_57_SyncCell<T> {}
 unsafe impl<T> Send for Fire4_57_SyncCell<T> {}
 
 unsafe fn __static_init_Fire4_57() -> Fire4_57_SyncCell<AnimTypeClass> {
-    Fire4_57_SyncCell(unsafe { 
+    Fire4_57_SyncCell(unsafe {
     {
         let mut __v: AnimTypeClass = std::mem::zeroed();
         AnimTypeClass::construct(
@@ -4151,7 +4151,7 @@ unsafe impl<T> Sync for Fire4Virtual_58_SyncCell<T> {}
 unsafe impl<T> Send for Fire4Virtual_58_SyncCell<T> {}
 
 unsafe fn __static_init_Fire4Virtual_58() -> Fire4Virtual_58_SyncCell<AnimTypeClass> {
-    Fire4Virtual_58_SyncCell(unsafe { 
+    Fire4Virtual_58_SyncCell(unsafe {
         {
             let mut __v: AnimTypeClass = std::mem::zeroed();
             AnimTypeClass::construct(
@@ -4183,7 +4183,7 @@ unsafe fn __static_init_Fire4Virtual_58() -> Fire4Virtual_58_SyncCell<AnimTypeCl
             );
             __v
         }
-    
+
     })
 }
 
@@ -4216,7 +4216,7 @@ unsafe impl<T> Sync for Fire2_59_SyncCell<T> {}
 unsafe impl<T> Send for Fire2_59_SyncCell<T> {}
 
 unsafe fn __static_init_Fire2_59() -> Fire2_59_SyncCell<AnimTypeClass> {
-    Fire2_59_SyncCell(unsafe { 
+    Fire2_59_SyncCell(unsafe {
     {
         let mut __v: AnimTypeClass = std::mem::zeroed();
         AnimTypeClass::construct(
@@ -4281,7 +4281,7 @@ unsafe impl<T> Sync for Fire2Virtual_60_SyncCell<T> {}
 unsafe impl<T> Send for Fire2Virtual_60_SyncCell<T> {}
 
 unsafe fn __static_init_Fire2Virtual_60() -> Fire2Virtual_60_SyncCell<AnimTypeClass> {
-    Fire2Virtual_60_SyncCell(unsafe { 
+    Fire2Virtual_60_SyncCell(unsafe {
         {
             let mut __v: AnimTypeClass = std::mem::zeroed();
             AnimTypeClass::construct(
@@ -4313,7 +4313,7 @@ unsafe fn __static_init_Fire2Virtual_60() -> Fire2Virtual_60_SyncCell<AnimTypeCl
             );
             __v
         }
-    
+
     })
 }
 
@@ -4346,7 +4346,7 @@ unsafe impl<T> Sync for OilFieldBurn_61_SyncCell<T> {}
 unsafe impl<T> Send for OilFieldBurn_61_SyncCell<T> {}
 
 unsafe fn __static_init_OilFieldBurn_61() -> OilFieldBurn_61_SyncCell<AnimTypeClass> {
-    OilFieldBurn_61_SyncCell(unsafe { 
+    OilFieldBurn_61_SyncCell(unsafe {
         {
             let mut __v: AnimTypeClass = std::mem::zeroed();
             AnimTypeClass::construct(
@@ -4378,7 +4378,7 @@ unsafe fn __static_init_OilFieldBurn_61() -> OilFieldBurn_61_SyncCell<AnimTypeCl
             );
             __v
         }
-    
+
     })
 }
 
@@ -4411,7 +4411,7 @@ unsafe impl<T> Sync for Gunfire_62_SyncCell<T> {}
 unsafe impl<T> Send for Gunfire_62_SyncCell<T> {}
 
 unsafe fn __static_init_Gunfire_62() -> Gunfire_62_SyncCell<AnimTypeClass> {
-    Gunfire_62_SyncCell(unsafe { 
+    Gunfire_62_SyncCell(unsafe {
         {
             let mut __v: AnimTypeClass = std::mem::zeroed();
             AnimTypeClass::construct(
@@ -4443,7 +4443,7 @@ unsafe fn __static_init_Gunfire_62() -> Gunfire_62_SyncCell<AnimTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -4476,7 +4476,7 @@ unsafe impl<T> Sync for SmokeM_63_SyncCell<T> {}
 unsafe impl<T> Send for SmokeM_63_SyncCell<T> {}
 
 unsafe fn __static_init_SmokeM_63() -> SmokeM_63_SyncCell<AnimTypeClass> {
-    SmokeM_63_SyncCell(unsafe { 
+    SmokeM_63_SyncCell(unsafe {
         {
             let mut __v: AnimTypeClass = std::mem::zeroed();
             AnimTypeClass::construct(
@@ -4508,7 +4508,7 @@ unsafe fn __static_init_SmokeM_63() -> SmokeM_63_SyncCell<AnimTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -4541,7 +4541,7 @@ unsafe impl<T> Sync for GUNN_64_SyncCell<T> {}
 unsafe impl<T> Send for GUNN_64_SyncCell<T> {}
 
 unsafe fn __static_init_GUNN_64() -> GUNN_64_SyncCell<AnimTypeClass> {
-    GUNN_64_SyncCell(unsafe { 
+    GUNN_64_SyncCell(unsafe {
     {
         let mut __v: AnimTypeClass = std::mem::zeroed();
         AnimTypeClass::construct(
@@ -4606,7 +4606,7 @@ unsafe impl<T> Sync for GUNNW_65_SyncCell<T> {}
 unsafe impl<T> Send for GUNNW_65_SyncCell<T> {}
 
 unsafe fn __static_init_GUNNW_65() -> GUNNW_65_SyncCell<AnimTypeClass> {
-    GUNNW_65_SyncCell(unsafe { 
+    GUNNW_65_SyncCell(unsafe {
     {
         let mut __v: AnimTypeClass = std::mem::zeroed();
         AnimTypeClass::construct(
@@ -4671,7 +4671,7 @@ unsafe impl<T> Sync for GUNW_66_SyncCell<T> {}
 unsafe impl<T> Send for GUNW_66_SyncCell<T> {}
 
 unsafe fn __static_init_GUNW_66() -> GUNW_66_SyncCell<AnimTypeClass> {
-    GUNW_66_SyncCell(unsafe { 
+    GUNW_66_SyncCell(unsafe {
     {
         let mut __v: AnimTypeClass = std::mem::zeroed();
         AnimTypeClass::construct(
@@ -4736,7 +4736,7 @@ unsafe impl<T> Sync for GUNSW_67_SyncCell<T> {}
 unsafe impl<T> Send for GUNSW_67_SyncCell<T> {}
 
 unsafe fn __static_init_GUNSW_67() -> GUNSW_67_SyncCell<AnimTypeClass> {
-    GUNSW_67_SyncCell(unsafe { 
+    GUNSW_67_SyncCell(unsafe {
     {
         let mut __v: AnimTypeClass = std::mem::zeroed();
         AnimTypeClass::construct(
@@ -4801,7 +4801,7 @@ unsafe impl<T> Sync for GUNS_68_SyncCell<T> {}
 unsafe impl<T> Send for GUNS_68_SyncCell<T> {}
 
 unsafe fn __static_init_GUNS_68() -> GUNS_68_SyncCell<AnimTypeClass> {
-    GUNS_68_SyncCell(unsafe { 
+    GUNS_68_SyncCell(unsafe {
     {
         let mut __v: AnimTypeClass = std::mem::zeroed();
         AnimTypeClass::construct(
@@ -4866,7 +4866,7 @@ unsafe impl<T> Sync for GUNSE_69_SyncCell<T> {}
 unsafe impl<T> Send for GUNSE_69_SyncCell<T> {}
 
 unsafe fn __static_init_GUNSE_69() -> GUNSE_69_SyncCell<AnimTypeClass> {
-    GUNSE_69_SyncCell(unsafe { 
+    GUNSE_69_SyncCell(unsafe {
     {
         let mut __v: AnimTypeClass = std::mem::zeroed();
         AnimTypeClass::construct(
@@ -4931,7 +4931,7 @@ unsafe impl<T> Sync for GUNE_70_SyncCell<T> {}
 unsafe impl<T> Send for GUNE_70_SyncCell<T> {}
 
 unsafe fn __static_init_GUNE_70() -> GUNE_70_SyncCell<AnimTypeClass> {
-    GUNE_70_SyncCell(unsafe { 
+    GUNE_70_SyncCell(unsafe {
     {
         let mut __v: AnimTypeClass = std::mem::zeroed();
         AnimTypeClass::construct(
@@ -4996,7 +4996,7 @@ unsafe impl<T> Sync for GUNNE_71_SyncCell<T> {}
 unsafe impl<T> Send for GUNNE_71_SyncCell<T> {}
 
 unsafe fn __static_init_GUNNE_71() -> GUNNE_71_SyncCell<AnimTypeClass> {
-    GUNNE_71_SyncCell(unsafe { 
+    GUNNE_71_SyncCell(unsafe {
     {
         let mut __v: AnimTypeClass = std::mem::zeroed();
         AnimTypeClass::construct(
@@ -5061,7 +5061,7 @@ unsafe impl<T> Sync for IonCannon_72_SyncCell<T> {}
 unsafe impl<T> Send for IonCannon_72_SyncCell<T> {}
 
 unsafe fn __static_init_IonCannon_72() -> IonCannon_72_SyncCell<AnimTypeClass> {
-    IonCannon_72_SyncCell(unsafe { 
+    IonCannon_72_SyncCell(unsafe {
         {
             let mut __v: AnimTypeClass = std::mem::zeroed();
             AnimTypeClass::construct(
@@ -5093,7 +5093,7 @@ unsafe fn __static_init_IonCannon_72() -> IonCannon_72_SyncCell<AnimTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -5126,7 +5126,7 @@ unsafe impl<T> Sync for AtomBomb_73_SyncCell<T> {}
 unsafe impl<T> Send for AtomBomb_73_SyncCell<T> {}
 
 unsafe fn __static_init_AtomBomb_73() -> AtomBomb_73_SyncCell<AnimTypeClass> {
-    AtomBomb_73_SyncCell(unsafe { 
+    AtomBomb_73_SyncCell(unsafe {
         {
             let mut __v: AnimTypeClass = std::mem::zeroed();
             AnimTypeClass::construct(
@@ -5158,7 +5158,7 @@ unsafe fn __static_init_AtomBomb_73() -> AtomBomb_73_SyncCell<AnimTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -5191,7 +5191,7 @@ unsafe impl<T> Sync for AtomDoor_74_SyncCell<T> {}
 unsafe impl<T> Send for AtomDoor_74_SyncCell<T> {}
 
 unsafe fn __static_init_AtomDoor_74() -> AtomDoor_74_SyncCell<AnimTypeClass> {
-    AtomDoor_74_SyncCell(unsafe { 
+    AtomDoor_74_SyncCell(unsafe {
         {
             let mut __v: AnimTypeClass = std::mem::zeroed();
             AnimTypeClass::construct(
@@ -5223,7 +5223,7 @@ unsafe fn __static_init_AtomDoor_74() -> AtomDoor_74_SyncCell<AnimTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -5256,7 +5256,7 @@ unsafe impl<T> Sync for CDeviator_75_SyncCell<T> {}
 unsafe impl<T> Send for CDeviator_75_SyncCell<T> {}
 
 unsafe fn __static_init_CDeviator_75() -> CDeviator_75_SyncCell<AnimTypeClass> {
-    CDeviator_75_SyncCell(unsafe { 
+    CDeviator_75_SyncCell(unsafe {
         {
             let mut __v: AnimTypeClass = std::mem::zeroed();
             AnimTypeClass::construct(
@@ -5288,7 +5288,7 @@ unsafe fn __static_init_CDeviator_75() -> CDeviator_75_SyncCell<AnimTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -5321,7 +5321,7 @@ unsafe impl<T> Sync for CDollar_76_SyncCell<T> {}
 unsafe impl<T> Send for CDollar_76_SyncCell<T> {}
 
 unsafe fn __static_init_CDollar_76() -> CDollar_76_SyncCell<AnimTypeClass> {
-    CDollar_76_SyncCell(unsafe { 
+    CDollar_76_SyncCell(unsafe {
         {
             let mut __v: AnimTypeClass = std::mem::zeroed();
             AnimTypeClass::construct(
@@ -5353,7 +5353,7 @@ unsafe fn __static_init_CDollar_76() -> CDollar_76_SyncCell<AnimTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -5386,7 +5386,7 @@ unsafe impl<T> Sync for CEarth_77_SyncCell<T> {}
 unsafe impl<T> Send for CEarth_77_SyncCell<T> {}
 
 unsafe fn __static_init_CEarth_77() -> CEarth_77_SyncCell<AnimTypeClass> {
-    CEarth_77_SyncCell(unsafe { 
+    CEarth_77_SyncCell(unsafe {
         {
             let mut __v: AnimTypeClass = std::mem::zeroed();
             AnimTypeClass::construct(
@@ -5418,7 +5418,7 @@ unsafe fn __static_init_CEarth_77() -> CEarth_77_SyncCell<AnimTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -5451,7 +5451,7 @@ unsafe impl<T> Sync for CEmpulse_78_SyncCell<T> {}
 unsafe impl<T> Send for CEmpulse_78_SyncCell<T> {}
 
 unsafe fn __static_init_CEmpulse_78() -> CEmpulse_78_SyncCell<AnimTypeClass> {
-    CEmpulse_78_SyncCell(unsafe { 
+    CEmpulse_78_SyncCell(unsafe {
         {
             let mut __v: AnimTypeClass = std::mem::zeroed();
             AnimTypeClass::construct(
@@ -5483,7 +5483,7 @@ unsafe fn __static_init_CEmpulse_78() -> CEmpulse_78_SyncCell<AnimTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -5516,7 +5516,7 @@ unsafe impl<T> Sync for CInvun_79_SyncCell<T> {}
 unsafe impl<T> Send for CInvun_79_SyncCell<T> {}
 
 unsafe fn __static_init_CInvun_79() -> CInvun_79_SyncCell<AnimTypeClass> {
-    CInvun_79_SyncCell(unsafe { 
+    CInvun_79_SyncCell(unsafe {
         {
             let mut __v: AnimTypeClass = std::mem::zeroed();
             AnimTypeClass::construct(
@@ -5548,7 +5548,7 @@ unsafe fn __static_init_CInvun_79() -> CInvun_79_SyncCell<AnimTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -5581,7 +5581,7 @@ unsafe impl<T> Sync for CMine_80_SyncCell<T> {}
 unsafe impl<T> Send for CMine_80_SyncCell<T> {}
 
 unsafe fn __static_init_CMine_80() -> CMine_80_SyncCell<AnimTypeClass> {
-    CMine_80_SyncCell(unsafe { 
+    CMine_80_SyncCell(unsafe {
     {
         let mut __v: AnimTypeClass = std::mem::zeroed();
         AnimTypeClass::construct(
@@ -5646,7 +5646,7 @@ unsafe impl<T> Sync for CRapid_81_SyncCell<T> {}
 unsafe impl<T> Send for CRapid_81_SyncCell<T> {}
 
 unsafe fn __static_init_CRapid_81() -> CRapid_81_SyncCell<AnimTypeClass> {
-    CRapid_81_SyncCell(unsafe { 
+    CRapid_81_SyncCell(unsafe {
         {
             let mut __v: AnimTypeClass = std::mem::zeroed();
             AnimTypeClass::construct(
@@ -5678,7 +5678,7 @@ unsafe fn __static_init_CRapid_81() -> CRapid_81_SyncCell<AnimTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -5711,7 +5711,7 @@ unsafe impl<T> Sync for CStealth_82_SyncCell<T> {}
 unsafe impl<T> Send for CStealth_82_SyncCell<T> {}
 
 unsafe fn __static_init_CStealth_82() -> CStealth_82_SyncCell<AnimTypeClass> {
-    CStealth_82_SyncCell(unsafe { 
+    CStealth_82_SyncCell(unsafe {
         {
             let mut __v: AnimTypeClass = std::mem::zeroed();
             AnimTypeClass::construct(
@@ -5743,7 +5743,7 @@ unsafe fn __static_init_CStealth_82() -> CStealth_82_SyncCell<AnimTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -5776,7 +5776,7 @@ unsafe impl<T> Sync for CMissile_83_SyncCell<T> {}
 unsafe impl<T> Send for CMissile_83_SyncCell<T> {}
 
 unsafe fn __static_init_CMissile_83() -> CMissile_83_SyncCell<AnimTypeClass> {
-    CMissile_83_SyncCell(unsafe { 
+    CMissile_83_SyncCell(unsafe {
         {
             let mut __v: AnimTypeClass = std::mem::zeroed();
             AnimTypeClass::construct(
@@ -5808,7 +5808,7 @@ unsafe fn __static_init_CMissile_83() -> CMissile_83_SyncCell<AnimTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -5841,7 +5841,7 @@ unsafe impl<T> Sync for MoveFlash_84_SyncCell<T> {}
 unsafe impl<T> Send for MoveFlash_84_SyncCell<T> {}
 
 unsafe fn __static_init_MoveFlash_84() -> MoveFlash_84_SyncCell<AnimTypeClass> {
-    MoveFlash_84_SyncCell(unsafe { 
+    MoveFlash_84_SyncCell(unsafe {
         {
             let mut __v: AnimTypeClass = std::mem::zeroed();
             AnimTypeClass::construct(
@@ -5873,7 +5873,7 @@ unsafe fn __static_init_MoveFlash_84() -> MoveFlash_84_SyncCell<AnimTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -5906,7 +5906,7 @@ unsafe impl<T> Sync for ChemBall_85_SyncCell<T> {}
 unsafe impl<T> Send for ChemBall_85_SyncCell<T> {}
 
 unsafe fn __static_init_ChemBall_85() -> ChemBall_85_SyncCell<AnimTypeClass> {
-    ChemBall_85_SyncCell(unsafe { 
+    ChemBall_85_SyncCell(unsafe {
         {
             let mut __v: AnimTypeClass = std::mem::zeroed();
             AnimTypeClass::construct(
@@ -5938,7 +5938,7 @@ unsafe fn __static_init_ChemBall_85() -> ChemBall_85_SyncCell<AnimTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -5971,7 +5971,7 @@ unsafe impl<T> Sync for Flag_86_SyncCell<T> {}
 unsafe impl<T> Send for Flag_86_SyncCell<T> {}
 
 unsafe fn __static_init_Flag_86() -> Flag_86_SyncCell<AnimTypeClass> {
-    Flag_86_SyncCell(unsafe { 
+    Flag_86_SyncCell(unsafe {
     {
         let mut __v: AnimTypeClass = std::mem::zeroed();
         AnimTypeClass::construct(
@@ -6036,7 +6036,7 @@ unsafe impl<T> Sync for Beacon_87_SyncCell<T> {}
 unsafe impl<T> Send for Beacon_87_SyncCell<T> {}
 
 unsafe fn __static_init_Beacon_87() -> Beacon_87_SyncCell<AnimTypeClass> {
-    Beacon_87_SyncCell(unsafe { 
+    Beacon_87_SyncCell(unsafe {
         {
             let mut __v: AnimTypeClass = std::mem::zeroed();
             AnimTypeClass::construct(
@@ -6068,7 +6068,7 @@ unsafe fn __static_init_Beacon_87() -> Beacon_87_SyncCell<AnimTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -6101,7 +6101,7 @@ unsafe impl<T> Sync for BeaconVirtual_88_SyncCell<T> {}
 unsafe impl<T> Send for BeaconVirtual_88_SyncCell<T> {}
 
 unsafe fn __static_init_BeaconVirtual_88() -> BeaconVirtual_88_SyncCell<AnimTypeClass> {
-    BeaconVirtual_88_SyncCell(unsafe { 
+    BeaconVirtual_88_SyncCell(unsafe {
         {
             let mut __v: AnimTypeClass = std::mem::zeroed();
             AnimTypeClass::construct(
@@ -6133,7 +6133,7 @@ unsafe fn __static_init_BeaconVirtual_88() -> BeaconVirtual_88_SyncCell<AnimType
             );
             __v
         }
-    
+
     })
 }
 
@@ -6166,7 +6166,7 @@ unsafe impl<T> Sync for Pointers_3_SyncCell<T> {}
 unsafe impl<T> Send for Pointers_3_SyncCell<T> {}
 
 unsafe fn __static_init_Pointers_3() -> Pointers_3_SyncCell<[*const AnimTypeClass; 85]> {
-    Pointers_3_SyncCell(unsafe { 
+    Pointers_3_SyncCell(unsafe {
         [
             (&raw const (*FBall1_40_get_mut())
                 as *const AnimTypeClass),
@@ -6339,7 +6339,7 @@ unsafe fn __static_init_Pointers_3() -> Pointers_3_SyncCell<[*const AnimTypeClas
             (&raw const (*BeaconVirtual_88_get_mut())
                 as *const AnimTypeClass),
         ]
-    
+
     })
 }
 

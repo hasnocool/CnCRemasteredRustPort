@@ -1,10 +1,15 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // The recorder definitions and global state for `house.cpp` -- the Tiberian
 // Dawn copy. This translation unit is the harness's second TU and is not
 // translated; the Rust side carries the same recorders in `lib.rs`.
 #include "buildingstub.h"
 #include "building.h"
 
-long Frame = 0;
+cnc_long Frame = 0;
 MapClass Map;
 DynamicVectorClass<HouseClass *> Houses;
 HouseClass * PlayerPtr = 0;
@@ -96,8 +101,8 @@ int FacingClass::Rotation_Adjust(int rate) { (void)rate; return(0); }
 COORDINATE ObjectClass::Center_Coord(void) const { return(Coord); }
 
 void MissionClass::Assign_Mission(MissionType mission) { Mission = mission; }
-RadioMessageType RadioClass::Receive_Message(RadioClass * from, RadioMessageType message, long & param) { (void)from; (void)param; return(message); }
-RadioMessageType RadioClass::Transmit_Message(RadioMessageType message, long & param, RadioClass * to) { (void)param; (void)to; return((RadioMessageType)0); }
+RadioMessageType RadioClass::Receive_Message(RadioClass * from, RadioMessageType message, cnc_long & param) { (void)from; (void)param; return(message); }
+RadioMessageType RadioClass::Transmit_Message(RadioMessageType message, cnc_long & param, RadioClass * to) { (void)param; (void)to; return((RadioMessageType)0); }
 RadioMessageType RadioClass::Transmit_Message(RadioMessageType message, RadioClass * to) { (void)to; return((RadioMessageType)0); }
 COORDINATE Adjacent_Cell(COORDINATE coord, DirType dir) { (void)dir; return(coord); }
 
@@ -252,7 +257,7 @@ bool MapClass::Passes_Proximity_Check(TechnoTypeClass const * type, HousesType h
 
 bool TechnoTypeClass::Legal_Placement(CELL cell) const { (void)cell; return(false); }
 
-TeamTypeClass const * TeamTypeClass::Suggested_New_Team(HouseClass * house, unsigned long uscan, unsigned long iscan, bool alertcheck) { (void)house; (void)uscan; (void)iscan; (void)alertcheck; return(0); }
+TeamTypeClass const * TeamTypeClass::Suggested_New_Team(HouseClass * house, cnc_ulong uscan, cnc_ulong iscan, bool alertcheck) { (void)house; (void)uscan; (void)iscan; (void)alertcheck; return(0); }
 
 int GameOptionsClass::Normalize_Delay(int delay) { return(delay); }
 int IPXManagerClass::Num_Connections(void) { return(0); }
@@ -316,20 +321,20 @@ HouseClass::HouseClass(void)
 	for (int i = 0; i < HOUSE_COUNT; i++) { UnitsKilled[i] = 0; BuildingsKilled[i] = 0; }
 	for (int i = 0; i < ZONE_COUNT; i++) { ZoneInfo[i].AirDefense = 0; ZoneInfo[i].ArmorDefense = 0; ZoneInfo[i].InfantryDefense = 0; }
 }
-long HouseClass::Available_Money(void) const { return(Tiberium + Credits); }
+cnc_long HouseClass::Available_Money(void) const { return(Tiberium + Credits); }
 void HouseClass::Spend_Money(unsigned money)
 {
 	unsigned paid = money;
-	if ((long)paid > Tiberium) { paid = (unsigned)Tiberium; }
+	if ((cnc_long)paid > Tiberium) { paid = (unsigned)Tiberium; }
 	Tiberium -= paid;
-	Credits -= (long)(money - paid);
+	Credits -= (cnc_long)(money - paid);
 	CreditsSpent += money;
 }
-void HouseClass::Refund_Money(unsigned money) { Credits += (long)money; }
+void HouseClass::Refund_Money(unsigned money) { Credits += (cnc_long)money; }
 void HouseClass::Harvested(unsigned tiberium)
 {
 	HarvestedCredits += tiberium;
-	Tiberium += (long)tiberium;
+	Tiberium += (cnc_long)tiberium;
 	if (Tiberium > Capacity) { Tiberium = Capacity; IsMaxedOut = 1; }
 }
 int HouseClass::Adjust_Capacity(int adjust, bool inanger)

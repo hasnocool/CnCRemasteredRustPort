@@ -211,3 +211,15 @@ int AbstractTypeClass::Get_Ownable(void) const
 
 
 
+
+char const * AbstractClass::Name(void) const {return("");}
+
+HousesType AbstractClass::Owner(void) const {return HOUSE_NONE;}
+
+COORDINATE AbstractClass::Center_Coord(void) const {return Coord;}
+
+COORDINATE AbstractClass::Target_Coord(void) const {return Coord;}
+
+MoveType AbstractClass::Can_Enter_Cell(CELL, FacingType) const {return MOVE_OK;}
+
+void AbstractClass::AI(void) {}

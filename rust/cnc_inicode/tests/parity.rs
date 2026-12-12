@@ -136,7 +136,7 @@ fn full_conversion_normal() {
         assert_eq!(rec.LastMsg2, 9002); // TXT_OK
 
         // CRC over the truncated text with the stub Add_CRC.
-        assert_eq!(snap[21], 18260935071938956058u64 as i64);
+        assert_eq!(snap[21], 2237975322);
         assert_eq!(rec.CRCCalls, 227); // strlen of the truncated INI text
 
         // Recorder tallies.
@@ -153,8 +153,8 @@ fn full_conversion_normal() {
         assert_eq!(rec.FileCloseCalls, 1);
         assert_eq!(rec.AllocCalls, 1);
         assert_eq!(rec.MapBinaryCalls, 0);
-        // Written: 8-byte version + (4-byte len + 48 string bytes + 12 num bytes).
-        assert_eq!(rec.WrittenLen, 72);
+        // Written: 4-byte version + (4-byte len + 48 string bytes + 12 num bytes).
+        assert_eq!(rec.WrittenLen, 68);
         assert_eq!(snap[28], hash_str("testscen.INB"));
     }
 }
@@ -195,7 +195,7 @@ fn fresh_binary_paths() {
         assert_eq!(rec.ReadINICalls[3], 1); // Map
         assert_eq!(rec.ReadINICalls[4], 0); // Terrain not reached
         assert_eq!(rec.CallBackCalls, 4); // house, team, trigger, map (return precedes the next)
-        assert_eq!(rec.WrittenLen, 8); // version header only
+        assert_eq!(rec.WrittenLen, 4); // version header only
         assert_eq!(rec.FileWriteCalls, 1);
 
         // fresh + map binary present: full run.
@@ -208,7 +208,7 @@ fn fresh_binary_paths() {
         ));
         assert_eq!((*record_get()).MapBinaryCalls, 1);
         assert_eq!((*record_get()).CallBackCalls, 14);
-        assert_eq!((*record_get()).WrittenLen, 72);
+        assert_eq!((*record_get()).WrittenLen, 68);
     }
 }
 
@@ -224,7 +224,7 @@ fn bin_length_failure() {
             false
         ));
         let rec = &*record_get();
-        assert_eq!(rec.WrittenLen, 8); // header only; image write skipped
+        assert_eq!(rec.WrittenLen, 4); // header only; image write skipped
         assert_eq!(rec.FileWriteCalls, 1);
         assert_eq!(rec.CallBackCalls, 14);
     }

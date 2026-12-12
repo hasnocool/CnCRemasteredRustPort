@@ -11,7 +11,7 @@ unsafe impl<T> Sync for PRECISION_0_SyncCell<T> {}
 unsafe impl<T> Send for PRECISION_0_SyncCell<T> {}
 
 unsafe fn __static_init_PRECISION_0() -> PRECISION_0_SyncCell<u32> {
-    PRECISION_0_SyncCell(unsafe {  (((1) << (16)) as u32) 
+    PRECISION_0_SyncCell(unsafe {  (((1) << (16)) as u32)
     })
 }
 
@@ -759,7 +759,7 @@ impl Default for fixed {
         unsafe {
             {
                 let mut __v: fixed = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -777,7 +777,7 @@ unsafe impl<T> Sync for _1_2_23_SyncCell<T> {}
 unsafe impl<T> Send for _1_2_23_SyncCell<T> {}
 
 unsafe fn __static_init__1_2_23() -> _1_2_23_SyncCell<fixed> {
-    _1_2_23_SyncCell(unsafe { 
+    _1_2_23_SyncCell(unsafe {
     {
         let mut __v: fixed = std::mem::zeroed();
         fixed::construct_5(&raw mut __v, 1, 2);
@@ -816,7 +816,7 @@ unsafe impl<T> Sync for _1_3_24_SyncCell<T> {}
 unsafe impl<T> Send for _1_3_24_SyncCell<T> {}
 
 unsafe fn __static_init__1_3_24() -> _1_3_24_SyncCell<fixed> {
-    _1_3_24_SyncCell(unsafe { 
+    _1_3_24_SyncCell(unsafe {
     {
         let mut __v: fixed = std::mem::zeroed();
         fixed::construct_5(&raw mut __v, 1, 3);
@@ -855,7 +855,7 @@ unsafe impl<T> Sync for _1_4_25_SyncCell<T> {}
 unsafe impl<T> Send for _1_4_25_SyncCell<T> {}
 
 unsafe fn __static_init__1_4_25() -> _1_4_25_SyncCell<fixed> {
-    _1_4_25_SyncCell(unsafe { 
+    _1_4_25_SyncCell(unsafe {
     {
         let mut __v: fixed = std::mem::zeroed();
         fixed::construct_5(&raw mut __v, 1, 4);
@@ -894,7 +894,7 @@ unsafe impl<T> Sync for _3_4_26_SyncCell<T> {}
 unsafe impl<T> Send for _3_4_26_SyncCell<T> {}
 
 unsafe fn __static_init__3_4_26() -> _3_4_26_SyncCell<fixed> {
-    _3_4_26_SyncCell(unsafe { 
+    _3_4_26_SyncCell(unsafe {
     {
         let mut __v: fixed = std::mem::zeroed();
         fixed::construct_5(&raw mut __v, 3, 4);
@@ -933,7 +933,7 @@ unsafe impl<T> Sync for _2_3_27_SyncCell<T> {}
 unsafe impl<T> Send for _2_3_27_SyncCell<T> {}
 
 unsafe fn __static_init__2_3_27() -> _2_3_27_SyncCell<fixed> {
-    _2_3_27_SyncCell(unsafe { 
+    _2_3_27_SyncCell(unsafe {
     {
         let mut __v: fixed = std::mem::zeroed();
         fixed::construct_5(&raw mut __v, 2, 3);
@@ -973,7 +973,7 @@ unsafe impl<T> Sync for buffer_35_SyncCell<T> {}
 unsafe impl<T> Send for buffer_35_SyncCell<T> {}
 
 unsafe fn __static_init_buffer_35() -> buffer_35_SyncCell<[c_char; 32]> {
-    buffer_35_SyncCell(unsafe {  [(0 as c_char); 32] 
+    buffer_35_SyncCell(unsafe {  [(0 as c_char); 32]
     })
 }
 

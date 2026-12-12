@@ -1,16 +1,16 @@
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 /***************************************************************************
@@ -57,7 +57,7 @@ static void Write_Pcx_ScanLine ( int file_handle , int scansize , unsigned char 
  *=========================================================================*/
 int Write_PCX_File (char* name, GraphicViewPortClass& pic, unsigned char* palette )
 {
- 	unsigned char palcopy[256 * 3];
+	unsigned char palcopy[256 * 3];
 	unsigned     i ;
 	//unsigned	   width ;
 	int 	      file_handle ;
@@ -84,7 +84,7 @@ int Write_PCX_File (char* name, GraphicViewPortClass& pic, unsigned char* palett
 	ptr += ( (pic.Get_YPos() * VP_Scan_Line) + pic.Get_XPos() );
 
 	for ( i = 0 ; i < (unsigned)header.height + 1 ; i ++ )
-   	Write_Pcx_ScanLine ( file_handle , header.byte_per_line, (unsigned char*)ptr + i * VP_Scan_Line ) ;
+	Write_Pcx_ScanLine ( file_handle , header.byte_per_line, (unsigned char*)ptr + i * VP_Scan_Line ) ;
 
 	Mem_Copy(palette, palcopy, 256 * 3);
 	pal = ( RGB * ) palcopy ;
@@ -141,7 +141,7 @@ void Write_Pcx_ScanLine ( int file_handle , int scansize , unsigned char * ptr )
 	rle = 1 ;
 
 	for ( i = 1 ; i < (unsigned)scansize ; i ++ ) {
-   	color = 0xff & * ++ ptr ;
+	color = 0xff & * ++ ptr ;
 		if ( color == last ) {
 			rle ++ ;
 			if ( rle == 63 )	 {
@@ -150,12 +150,12 @@ void Write_Pcx_ScanLine ( int file_handle , int scansize , unsigned char * ptr )
 				rle = 0 ;
 			}
 		} else {
-	  		if ( rle ) {
-		 		if ( rle == 1 && ( 192 != ( 192 & last ))) {
-			   	WRITE_CHAR ( last ) ;
-		     	} else {
-		      	WRITE_CHAR ( rle | 192 ) ;
-	     	   	WRITE_CHAR ( last ) ;
+			if ( rle ) {
+				if ( rle == 1 && ( 192 != ( 192 & last ))) {
+				WRITE_CHAR ( last ) ;
+			} else {
+			WRITE_CHAR ( rle | 192 ) ;
+			WRITE_CHAR ( last ) ;
 				}
 			}
 			last = color ;
@@ -167,7 +167,7 @@ void Write_Pcx_ScanLine ( int file_handle , int scansize , unsigned char * ptr )
 			WRITE_CHAR ( last ) ;
 		} else {
 			WRITE_CHAR ( rle | 192 ) ;
-	   	WRITE_CHAR ( last) ;
+		WRITE_CHAR ( last) ;
 		}
 	}
 

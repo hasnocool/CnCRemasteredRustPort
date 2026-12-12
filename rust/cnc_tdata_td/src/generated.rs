@@ -1,4 +1,8 @@
 use std::ffi::{c_char, c_void};
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub type ArmorType = u8;
 pub const ArmorType_ARMOR_NONE: ArmorType = 0;
 pub const ArmorType_ARMOR_WOOD: ArmorType = 1;
@@ -120,7 +124,7 @@ impl Default for ObjectClass {
         unsafe {
             {
                 let mut __v: ObjectClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -454,7 +458,7 @@ unsafe impl<T> Sync for _List1_17_SyncCell<T> {}
 unsafe impl<T> Send for _List1_17_SyncCell<T> {}
 
 unsafe fn __static_init__List1_17() -> _List1_17_SyncCell<[i16; 2]> {
-    _List1_17_SyncCell(unsafe {  [0_i16, 32767_i16] 
+    _List1_17_SyncCell(unsafe {  [0_i16, 32767_i16]
     })
 }
 
@@ -487,7 +491,7 @@ unsafe impl<T> Sync for _List000010_18_SyncCell<T> {}
 unsafe impl<T> Send for _List000010_18_SyncCell<T> {}
 
 unsafe fn __static_init__List000010_18() -> _List000010_18_SyncCell<[i16; 2]> {
-    _List000010_18_SyncCell(unsafe {  [(((64) + (1)) as i16), 32767_i16] 
+    _List000010_18_SyncCell(unsafe {  [(((64) + (1)) as i16), 32767_i16]
     })
 }
 
@@ -520,7 +524,7 @@ unsafe impl<T> Sync for _List000011101000_19_SyncCell<T> {}
 unsafe impl<T> Send for _List000011101000_19_SyncCell<T> {}
 
 unsafe fn __static_init__List000011101000_19() -> _List000011101000_19_SyncCell<[i16; 5]> {
-    _List000011101000_19_SyncCell(unsafe { 
+    _List000011101000_19_SyncCell(unsafe {
         [
             64_i16,
             (((64) + (1)) as i16),
@@ -528,7 +532,7 @@ unsafe fn __static_init__List000011101000_19() -> _List000011101000_19_SyncCell<
             (((64) * (2)) as i16),
             32767_i16,
         ]
-    
+
     })
 }
 
@@ -561,7 +565,7 @@ unsafe impl<T> Sync for _List00001_20_SyncCell<T> {}
 unsafe impl<T> Send for _List00001_20_SyncCell<T> {}
 
 unsafe fn __static_init__List00001_20() -> _List00001_20_SyncCell<[i16; 2]> {
-    _List00001_20_SyncCell(unsafe {  [4_i16, 32767_i16] 
+    _List00001_20_SyncCell(unsafe {  [4_i16, 32767_i16]
     })
 }
 
@@ -594,7 +598,7 @@ unsafe impl<T> Sync for _List000110_21_SyncCell<T> {}
 unsafe impl<T> Send for _List000110_21_SyncCell<T> {}
 
 unsafe fn __static_init__List000110_21() -> _List000110_21_SyncCell<[i16; 3]> {
-    _List000110_21_SyncCell(unsafe {  [64_i16, (((64) + (1)) as i16), 32767_i16] 
+    _List000110_21_SyncCell(unsafe {  [64_i16, (((64) + (1)) as i16), 32767_i16]
     })
 }
 
@@ -627,14 +631,14 @@ unsafe impl<T> Sync for _List000111_22_SyncCell<T> {}
 unsafe impl<T> Send for _List000111_22_SyncCell<T> {}
 
 unsafe fn __static_init__List000111_22() -> _List000111_22_SyncCell<[i16; 4]> {
-    _List000111_22_SyncCell(unsafe { 
+    _List000111_22_SyncCell(unsafe {
         [
             64_i16,
             (((64) + (1)) as i16),
             (((64) + (2)) as i16),
             32767_i16,
         ]
-    
+
     })
 }
 
@@ -667,7 +671,7 @@ unsafe impl<T> Sync for _List001011100110_23_SyncCell<T> {}
 unsafe impl<T> Send for _List001011100110_23_SyncCell<T> {}
 
 unsafe fn __static_init__List001011100110_23() -> _List001011100110_23_SyncCell<[i16; 7]> {
-    _List001011100110_23_SyncCell(unsafe { 
+    _List001011100110_23_SyncCell(unsafe {
         [
             2_i16,
             64_i16,
@@ -677,7 +681,7 @@ unsafe fn __static_init__List001011100110_23() -> _List001011100110_23_SyncCell<
             ((((64) * (2)) + (2)) as i16),
             32767_i16,
         ]
-    
+
     })
 }
 
@@ -710,7 +714,7 @@ unsafe impl<T> Sync for _List0010_24_SyncCell<T> {}
 unsafe impl<T> Send for _List0010_24_SyncCell<T> {}
 
 unsafe fn __static_init__List0010_24() -> _List0010_24_SyncCell<[i16; 2]> {
-    _List0010_24_SyncCell(unsafe {  [64_i16, 32767_i16] 
+    _List0010_24_SyncCell(unsafe {  [64_i16, 32767_i16]
     })
 }
 
@@ -743,7 +747,7 @@ unsafe impl<T> Sync for _List0011_25_SyncCell<T> {}
 unsafe impl<T> Send for _List0011_25_SyncCell<T> {}
 
 unsafe fn __static_init__List0011_25() -> _List0011_25_SyncCell<[i16; 3]> {
-    _List0011_25_SyncCell(unsafe {  [64_i16, (((64) + (1)) as i16), 32767_i16] 
+    _List0011_25_SyncCell(unsafe {  [64_i16, (((64) + (1)) as i16), 32767_i16]
     })
 }
 
@@ -776,7 +780,7 @@ unsafe impl<T> Sync for _List001_26_SyncCell<T> {}
 unsafe impl<T> Send for _List001_26_SyncCell<T> {}
 
 unsafe fn __static_init__List001_26() -> _List001_26_SyncCell<[i16; 2]> {
-    _List001_26_SyncCell(unsafe {  [2_i16, 32767_i16] 
+    _List001_26_SyncCell(unsafe {  [2_i16, 32767_i16]
     })
 }
 
@@ -809,7 +813,7 @@ unsafe impl<T> Sync for _List010110_27_SyncCell<T> {}
 unsafe impl<T> Send for _List010110_27_SyncCell<T> {}
 
 unsafe fn __static_init__List010110_27() -> _List010110_27_SyncCell<[i16; 4]> {
-    _List010110_27_SyncCell(unsafe {  [1_i16, 64_i16, (((64) + (1)) as i16), 32767_i16] 
+    _List010110_27_SyncCell(unsafe {  [1_i16, 64_i16, (((64) + (1)) as i16), 32767_i16]
     })
 }
 
@@ -842,7 +846,7 @@ unsafe impl<T> Sync for _List01_28_SyncCell<T> {}
 unsafe impl<T> Send for _List01_28_SyncCell<T> {}
 
 unsafe fn __static_init__List01_28() -> _List01_28_SyncCell<[i16; 2]> {
-    _List01_28_SyncCell(unsafe {  [1_i16, 32767_i16] 
+    _List01_28_SyncCell(unsafe {  [1_i16, 32767_i16]
     })
 }
 
@@ -875,7 +879,7 @@ unsafe impl<T> Sync for _List1001_29_SyncCell<T> {}
 unsafe impl<T> Send for _List1001_29_SyncCell<T> {}
 
 unsafe fn __static_init__List1001_29() -> _List1001_29_SyncCell<[i16; 3]> {
-    _List1001_29_SyncCell(unsafe {  [0_i16, (((64) + (1)) as i16), 32767_i16] 
+    _List1001_29_SyncCell(unsafe {  [0_i16, (((64) + (1)) as i16), 32767_i16]
     })
 }
 
@@ -908,7 +912,7 @@ unsafe impl<T> Sync for _List101001_30_SyncCell<T> {}
 unsafe impl<T> Send for _List101001_30_SyncCell<T> {}
 
 unsafe fn __static_init__List101001_30() -> _List101001_30_SyncCell<[i16; 4]> {
-    _List101001_30_SyncCell(unsafe {  [0_i16, 2_i16, (((64) + (2)) as i16), 32767_i16] 
+    _List101001_30_SyncCell(unsafe {  [0_i16, 2_i16, (((64) + (2)) as i16), 32767_i16]
     })
 }
 
@@ -941,7 +945,7 @@ unsafe impl<T> Sync for _List10_31_SyncCell<T> {}
 unsafe impl<T> Send for _List10_31_SyncCell<T> {}
 
 unsafe fn __static_init__List10_31() -> _List10_31_SyncCell<[i16; 2]> {
-    _List10_31_SyncCell(unsafe {  [0_i16, 32767_i16] 
+    _List10_31_SyncCell(unsafe {  [0_i16, 32767_i16]
     })
 }
 
@@ -974,7 +978,7 @@ unsafe impl<T> Sync for _List110000011001_32_SyncCell<T> {}
 unsafe impl<T> Send for _List110000011001_32_SyncCell<T> {}
 
 unsafe fn __static_init__List110000011001_32() -> _List110000011001_32_SyncCell<[i16; 6]> {
-    _List110000011001_32_SyncCell(unsafe { 
+    _List110000011001_32_SyncCell(unsafe {
         [
             0_i16,
             1_i16,
@@ -983,7 +987,7 @@ unsafe fn __static_init__List110000011001_32() -> _List110000011001_32_SyncCell<
             ((((64) * (2)) + (3)) as i16),
             32767_i16,
         ]
-    
+
     })
 }
 
@@ -1016,7 +1020,7 @@ unsafe impl<T> Sync for _List110000_33_SyncCell<T> {}
 unsafe impl<T> Send for _List110000_33_SyncCell<T> {}
 
 unsafe fn __static_init__List110000_33() -> _List110000_33_SyncCell<[i16; 3]> {
-    _List110000_33_SyncCell(unsafe {  [0_i16, 1_i16, 32767_i16] 
+    _List110000_33_SyncCell(unsafe {  [0_i16, 1_i16, 32767_i16]
     })
 }
 
@@ -1049,7 +1053,7 @@ unsafe impl<T> Sync for _List110001_34_SyncCell<T> {}
 unsafe impl<T> Send for _List110001_34_SyncCell<T> {}
 
 unsafe fn __static_init__List110001_34() -> _List110001_34_SyncCell<[i16; 4]> {
-    _List110001_34_SyncCell(unsafe {  [0_i16, 1_i16, (((64) + (2)) as i16), 32767_i16] 
+    _List110001_34_SyncCell(unsafe {  [0_i16, 1_i16, (((64) + (2)) as i16), 32767_i16]
     })
 }
 
@@ -1082,7 +1086,7 @@ unsafe impl<T> Sync for _List1100_35_SyncCell<T> {}
 unsafe impl<T> Send for _List1100_35_SyncCell<T> {}
 
 unsafe fn __static_init__List1100_35() -> _List1100_35_SyncCell<[i16; 3]> {
-    _List1100_35_SyncCell(unsafe {  [0_i16, 1_i16, 32767_i16] 
+    _List1100_35_SyncCell(unsafe {  [0_i16, 1_i16, 32767_i16]
     })
 }
 
@@ -1115,9 +1119,9 @@ unsafe impl<T> Sync for _List110110_36_SyncCell<T> {}
 unsafe impl<T> Send for _List110110_36_SyncCell<T> {}
 
 unsafe fn __static_init__List110110_36() -> _List110110_36_SyncCell<[i16; 5]> {
-    _List110110_36_SyncCell(unsafe { 
+    _List110110_36_SyncCell(unsafe {
         [0_i16, 1_i16, 64_i16, (((64) + (1)) as i16), 32767_i16]
-    
+
     })
 }
 
@@ -1150,7 +1154,7 @@ unsafe impl<T> Sync for _List1101_37_SyncCell<T> {}
 unsafe impl<T> Send for _List1101_37_SyncCell<T> {}
 
 unsafe fn __static_init__List1101_37() -> _List1101_37_SyncCell<[i16; 4]> {
-    _List1101_37_SyncCell(unsafe {  [0_i16, 1_i16, (((64) + (1)) as i16), 32767_i16] 
+    _List1101_37_SyncCell(unsafe {  [0_i16, 1_i16, (((64) + (1)) as i16), 32767_i16]
     })
 }
 
@@ -1183,7 +1187,7 @@ unsafe impl<T> Sync for _List111000010110_38_SyncCell<T> {}
 unsafe impl<T> Send for _List111000010110_38_SyncCell<T> {}
 
 unsafe fn __static_init__List111000010110_38() -> _List111000010110_38_SyncCell<[i16; 7]> {
-    _List111000010110_38_SyncCell(unsafe { 
+    _List111000010110_38_SyncCell(unsafe {
         [
             0_i16,
             1_i16,
@@ -1193,7 +1197,7 @@ unsafe fn __static_init__List111000010110_38() -> _List111000010110_38_SyncCell<
             ((((64) * (2)) + (2)) as i16),
             32767_i16,
         ]
-    
+
     })
 }
 
@@ -1226,7 +1230,7 @@ unsafe impl<T> Sync for _List111001_39_SyncCell<T> {}
 unsafe impl<T> Send for _List111001_39_SyncCell<T> {}
 
 unsafe fn __static_init__List111001_39() -> _List111001_39_SyncCell<[i16; 5]> {
-    _List111001_39_SyncCell(unsafe {  [0_i16, 1_i16, 2_i16, (((64) + (2)) as i16), 32767_i16] 
+    _List111001_39_SyncCell(unsafe {  [0_i16, 1_i16, 2_i16, (((64) + (2)) as i16), 32767_i16]
     })
 }
 
@@ -1259,7 +1263,7 @@ unsafe impl<T> Sync for _List111101_40_SyncCell<T> {}
 unsafe impl<T> Send for _List111101_40_SyncCell<T> {}
 
 unsafe fn __static_init__List111101_40() -> _List111101_40_SyncCell<[i16; 6]> {
-    _List111101_40_SyncCell(unsafe { 
+    _List111101_40_SyncCell(unsafe {
         [
             0_i16,
             1_i16,
@@ -1268,7 +1272,7 @@ unsafe fn __static_init__List111101_40() -> _List111101_40_SyncCell<[i16; 6]> {
             (((64) + (2)) as i16),
             32767_i16,
         ]
-    
+
     })
 }
 
@@ -1301,7 +1305,7 @@ unsafe impl<T> Sync for _List11110_41_SyncCell<T> {}
 unsafe impl<T> Send for _List11110_41_SyncCell<T> {}
 
 unsafe fn __static_init__List11110_41() -> _List11110_41_SyncCell<[i16; 5]> {
-    _List11110_41_SyncCell(unsafe {  [0_i16, 1_i16, 2_i16, 3_i16, 32767_i16] 
+    _List11110_41_SyncCell(unsafe {  [0_i16, 1_i16, 2_i16, 3_i16, 32767_i16]
     })
 }
 
@@ -1334,7 +1338,7 @@ unsafe impl<T> Sync for Tree1Class_42_SyncCell<T> {}
 unsafe impl<T> Send for Tree1Class_42_SyncCell<T> {}
 
 unsafe fn __static_init_Tree1Class_42() -> Tree1Class_42_SyncCell<TerrainTypeClass> {
-    Tree1Class_42_SyncCell(unsafe { 
+    Tree1Class_42_SyncCell(unsafe {
         {
             let mut __v: TerrainTypeClass = std::mem::zeroed();
             TerrainTypeClass::construct(
@@ -1342,7 +1346,7 @@ unsafe fn __static_init_Tree1Class_42() -> Tree1Class_42_SyncCell<TerrainTypeCla
                 TerrainType_TERRAIN_TREE1,
                 (((1) << (TheaterType_THEATER_WINTER as i32))
                     | ((1) << (TheaterType_THEATER_TEMPERATE as i32))),
-                ((((((11) * (256)) / (24)) + ((((41) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((11) * (256)) / (24)) + ((((41) * (256)) / (24)) << (16))) as u32),
                 false,
                 true,
                 false,
@@ -1361,7 +1365,7 @@ unsafe fn __static_init_Tree1Class_42() -> Tree1Class_42_SyncCell<TerrainTypeCla
             );
             __v
         }
-    
+
     })
 }
 
@@ -1394,7 +1398,7 @@ unsafe impl<T> Sync for Tree2Class_43_SyncCell<T> {}
 unsafe impl<T> Send for Tree2Class_43_SyncCell<T> {}
 
 unsafe fn __static_init_Tree2Class_43() -> Tree2Class_43_SyncCell<TerrainTypeClass> {
-    Tree2Class_43_SyncCell(unsafe { 
+    Tree2Class_43_SyncCell(unsafe {
         {
             let mut __v: TerrainTypeClass = std::mem::zeroed();
             TerrainTypeClass::construct(
@@ -1402,7 +1406,7 @@ unsafe fn __static_init_Tree2Class_43() -> Tree2Class_43_SyncCell<TerrainTypeCla
                 TerrainType_TERRAIN_TREE2,
                 (((1) << (TheaterType_THEATER_WINTER as i32))
                     | ((1) << (TheaterType_THEATER_TEMPERATE as i32))),
-                ((((((11) * (256)) / (24)) + ((((44) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((11) * (256)) / (24)) + ((((44) * (256)) / (24)) << (16))) as u32),
                 false,
                 true,
                 false,
@@ -1421,7 +1425,7 @@ unsafe fn __static_init_Tree2Class_43() -> Tree2Class_43_SyncCell<TerrainTypeCla
             );
             __v
         }
-    
+
     })
 }
 
@@ -1454,7 +1458,7 @@ unsafe impl<T> Sync for Tree3Class_44_SyncCell<T> {}
 unsafe impl<T> Send for Tree3Class_44_SyncCell<T> {}
 
 unsafe fn __static_init_Tree3Class_44() -> Tree3Class_44_SyncCell<TerrainTypeClass> {
-    Tree3Class_44_SyncCell(unsafe { 
+    Tree3Class_44_SyncCell(unsafe {
         {
             let mut __v: TerrainTypeClass = std::mem::zeroed();
             TerrainTypeClass::construct(
@@ -1462,7 +1466,7 @@ unsafe fn __static_init_Tree3Class_44() -> Tree3Class_44_SyncCell<TerrainTypeCla
                 TerrainType_TERRAIN_TREE3,
                 (((1) << (TheaterType_THEATER_WINTER as i32))
                     | ((1) << (TheaterType_THEATER_TEMPERATE as i32))),
-                ((((((12) * (256)) / (24)) + ((((45) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((12) * (256)) / (24)) + ((((45) * (256)) / (24)) << (16))) as u32),
                 false,
                 true,
                 false,
@@ -1481,7 +1485,7 @@ unsafe fn __static_init_Tree3Class_44() -> Tree3Class_44_SyncCell<TerrainTypeCla
             );
             __v
         }
-    
+
     })
 }
 
@@ -1514,14 +1518,14 @@ unsafe impl<T> Sync for Tree4Class_45_SyncCell<T> {}
 unsafe impl<T> Send for Tree4Class_45_SyncCell<T> {}
 
 unsafe fn __static_init_Tree4Class_45() -> Tree4Class_45_SyncCell<TerrainTypeClass> {
-    Tree4Class_45_SyncCell(unsafe { 
+    Tree4Class_45_SyncCell(unsafe {
         {
             let mut __v: TerrainTypeClass = std::mem::zeroed();
             TerrainTypeClass::construct(
                 &raw mut __v,
                 TerrainType_TERRAIN_TREE4,
                 ((1) << (TheaterType_THEATER_DESERT as i32)),
-                ((((((8) * (256)) / (24)) + ((((9) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((8) * (256)) / (24)) + ((((9) * (256)) / (24)) << (16))) as u32),
                 false,
                 true,
                 false,
@@ -1540,7 +1544,7 @@ unsafe fn __static_init_Tree4Class_45() -> Tree4Class_45_SyncCell<TerrainTypeCla
             );
             __v
         }
-    
+
     })
 }
 
@@ -1573,7 +1577,7 @@ unsafe impl<T> Sync for Tree5Class_46_SyncCell<T> {}
 unsafe impl<T> Send for Tree5Class_46_SyncCell<T> {}
 
 unsafe fn __static_init_Tree5Class_46() -> Tree5Class_46_SyncCell<TerrainTypeClass> {
-    Tree5Class_46_SyncCell(unsafe { 
+    Tree5Class_46_SyncCell(unsafe {
         {
             let mut __v: TerrainTypeClass = std::mem::zeroed();
             TerrainTypeClass::construct(
@@ -1581,7 +1585,7 @@ unsafe fn __static_init_Tree5Class_46() -> Tree5Class_46_SyncCell<TerrainTypeCla
                 TerrainType_TERRAIN_TREE5,
                 (((1) << (TheaterType_THEATER_WINTER as i32))
                     | ((1) << (TheaterType_THEATER_TEMPERATE as i32))),
-                ((((((15) * (256)) / (24)) + ((((41) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((15) * (256)) / (24)) + ((((41) * (256)) / (24)) << (16))) as u32),
                 false,
                 true,
                 false,
@@ -1600,7 +1604,7 @@ unsafe fn __static_init_Tree5Class_46() -> Tree5Class_46_SyncCell<TerrainTypeCla
             );
             __v
         }
-    
+
     })
 }
 
@@ -1633,7 +1637,7 @@ unsafe impl<T> Sync for Tree6Class_47_SyncCell<T> {}
 unsafe impl<T> Send for Tree6Class_47_SyncCell<T> {}
 
 unsafe fn __static_init_Tree6Class_47() -> Tree6Class_47_SyncCell<TerrainTypeClass> {
-    Tree6Class_47_SyncCell(unsafe { 
+    Tree6Class_47_SyncCell(unsafe {
         {
             let mut __v: TerrainTypeClass = std::mem::zeroed();
             TerrainTypeClass::construct(
@@ -1641,7 +1645,7 @@ unsafe fn __static_init_Tree6Class_47() -> Tree6Class_47_SyncCell<TerrainTypeCla
                 TerrainType_TERRAIN_TREE6,
                 (((1) << (TheaterType_THEATER_WINTER as i32))
                     | ((1) << (TheaterType_THEATER_TEMPERATE as i32))),
-                ((((((16) * (256)) / (24)) + ((((37) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((16) * (256)) / (24)) + ((((37) * (256)) / (24)) << (16))) as u32),
                 false,
                 true,
                 false,
@@ -1660,7 +1664,7 @@ unsafe fn __static_init_Tree6Class_47() -> Tree6Class_47_SyncCell<TerrainTypeCla
             );
             __v
         }
-    
+
     })
 }
 
@@ -1693,7 +1697,7 @@ unsafe impl<T> Sync for Tree7Class_48_SyncCell<T> {}
 unsafe impl<T> Send for Tree7Class_48_SyncCell<T> {}
 
 unsafe fn __static_init_Tree7Class_48() -> Tree7Class_48_SyncCell<TerrainTypeClass> {
-    Tree7Class_48_SyncCell(unsafe { 
+    Tree7Class_48_SyncCell(unsafe {
         {
             let mut __v: TerrainTypeClass = std::mem::zeroed();
             TerrainTypeClass::construct(
@@ -1701,7 +1705,7 @@ unsafe fn __static_init_Tree7Class_48() -> Tree7Class_48_SyncCell<TerrainTypeCla
                 TerrainType_TERRAIN_TREE7,
                 (((1) << (TheaterType_THEATER_WINTER as i32))
                     | ((1) << (TheaterType_THEATER_TEMPERATE as i32))),
-                ((((((15) * (256)) / (24)) + ((((41) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((15) * (256)) / (24)) + ((((41) * (256)) / (24)) << (16))) as u32),
                 false,
                 true,
                 false,
@@ -1720,7 +1724,7 @@ unsafe fn __static_init_Tree7Class_48() -> Tree7Class_48_SyncCell<TerrainTypeCla
             );
             __v
         }
-    
+
     })
 }
 
@@ -1753,7 +1757,7 @@ unsafe impl<T> Sync for Tree8Class_49_SyncCell<T> {}
 unsafe impl<T> Send for Tree8Class_49_SyncCell<T> {}
 
 unsafe fn __static_init_Tree8Class_49() -> Tree8Class_49_SyncCell<TerrainTypeClass> {
-    Tree8Class_49_SyncCell(unsafe { 
+    Tree8Class_49_SyncCell(unsafe {
         {
             let mut __v: TerrainTypeClass = std::mem::zeroed();
             TerrainTypeClass::construct(
@@ -1762,7 +1766,7 @@ unsafe fn __static_init_Tree8Class_49() -> Tree8Class_49_SyncCell<TerrainTypeCla
                 ((((1) << (TheaterType_THEATER_WINTER as i32))
                     | ((1) << (TheaterType_THEATER_TEMPERATE as i32)))
                     | ((1) << (TheaterType_THEATER_DESERT as i32))),
-                ((((((14) * (256)) / (24)) + ((((22) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((14) * (256)) / (24)) + ((((22) * (256)) / (24)) << (16))) as u32),
                 false,
                 true,
                 false,
@@ -1781,7 +1785,7 @@ unsafe fn __static_init_Tree8Class_49() -> Tree8Class_49_SyncCell<TerrainTypeCla
             );
             __v
         }
-    
+
     })
 }
 
@@ -1814,14 +1818,14 @@ unsafe impl<T> Sync for Tree9Class_50_SyncCell<T> {}
 unsafe impl<T> Send for Tree9Class_50_SyncCell<T> {}
 
 unsafe fn __static_init_Tree9Class_50() -> Tree9Class_50_SyncCell<TerrainTypeClass> {
-    Tree9Class_50_SyncCell(unsafe { 
+    Tree9Class_50_SyncCell(unsafe {
         {
             let mut __v: TerrainTypeClass = std::mem::zeroed();
             TerrainTypeClass::construct(
                 &raw mut __v,
                 TerrainType_TERRAIN_TREE9,
                 ((1) << (TheaterType_THEATER_DESERT as i32)),
-                ((((((11) * (256)) / (24)) + ((((22) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((11) * (256)) / (24)) + ((((22) * (256)) / (24)) << (16))) as u32),
                 false,
                 true,
                 false,
@@ -1840,7 +1844,7 @@ unsafe fn __static_init_Tree9Class_50() -> Tree9Class_50_SyncCell<TerrainTypeCla
             );
             __v
         }
-    
+
     })
 }
 
@@ -1873,7 +1877,7 @@ unsafe impl<T> Sync for Tree10Class_51_SyncCell<T> {}
 unsafe impl<T> Send for Tree10Class_51_SyncCell<T> {}
 
 unsafe fn __static_init_Tree10Class_51() -> Tree10Class_51_SyncCell<TerrainTypeClass> {
-    Tree10Class_51_SyncCell(unsafe { 
+    Tree10Class_51_SyncCell(unsafe {
         {
             let mut __v: TerrainTypeClass = std::mem::zeroed();
             TerrainTypeClass::construct(
@@ -1881,7 +1885,7 @@ unsafe fn __static_init_Tree10Class_51() -> Tree10Class_51_SyncCell<TerrainTypeC
                 TerrainType_TERRAIN_TREE10,
                 (((1) << (TheaterType_THEATER_WINTER as i32))
                     | ((1) << (TheaterType_THEATER_TEMPERATE as i32))),
-                ((((((25) * (256)) / (24)) + ((((43) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((25) * (256)) / (24)) + ((((43) * (256)) / (24)) << (16))) as u32),
                 false,
                 true,
                 false,
@@ -1900,7 +1904,7 @@ unsafe fn __static_init_Tree10Class_51() -> Tree10Class_51_SyncCell<TerrainTypeC
             );
             __v
         }
-    
+
     })
 }
 
@@ -1933,7 +1937,7 @@ unsafe impl<T> Sync for Tree11Class_52_SyncCell<T> {}
 unsafe impl<T> Send for Tree11Class_52_SyncCell<T> {}
 
 unsafe fn __static_init_Tree11Class_52() -> Tree11Class_52_SyncCell<TerrainTypeClass> {
-    Tree11Class_52_SyncCell(unsafe { 
+    Tree11Class_52_SyncCell(unsafe {
         {
             let mut __v: TerrainTypeClass = std::mem::zeroed();
             TerrainTypeClass::construct(
@@ -1941,7 +1945,7 @@ unsafe fn __static_init_Tree11Class_52() -> Tree11Class_52_SyncCell<TerrainTypeC
                 TerrainType_TERRAIN_TREE11,
                 (((1) << (TheaterType_THEATER_WINTER as i32))
                     | ((1) << (TheaterType_THEATER_TEMPERATE as i32))),
-                ((((((23) * (256)) / (24)) + ((((44) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((23) * (256)) / (24)) + ((((44) * (256)) / (24)) << (16))) as u32),
                 false,
                 true,
                 false,
@@ -1960,7 +1964,7 @@ unsafe fn __static_init_Tree11Class_52() -> Tree11Class_52_SyncCell<TerrainTypeC
             );
             __v
         }
-    
+
     })
 }
 
@@ -1993,7 +1997,7 @@ unsafe impl<T> Sync for Tree12Class_53_SyncCell<T> {}
 unsafe impl<T> Send for Tree12Class_53_SyncCell<T> {}
 
 unsafe fn __static_init_Tree12Class_53() -> Tree12Class_53_SyncCell<TerrainTypeClass> {
-    Tree12Class_53_SyncCell(unsafe { 
+    Tree12Class_53_SyncCell(unsafe {
         {
             let mut __v: TerrainTypeClass = std::mem::zeroed();
             TerrainTypeClass::construct(
@@ -2001,7 +2005,7 @@ unsafe fn __static_init_Tree12Class_53() -> Tree12Class_53_SyncCell<TerrainTypeC
                 TerrainType_TERRAIN_TREE12,
                 (((1) << (TheaterType_THEATER_WINTER as i32))
                     | ((1) << (TheaterType_THEATER_TEMPERATE as i32))),
-                ((((((14) * (256)) / (24)) + ((((36) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((14) * (256)) / (24)) + ((((36) * (256)) / (24)) << (16))) as u32),
                 false,
                 true,
                 false,
@@ -2020,7 +2024,7 @@ unsafe fn __static_init_Tree12Class_53() -> Tree12Class_53_SyncCell<TerrainTypeC
             );
             __v
         }
-    
+
     })
 }
 
@@ -2053,7 +2057,7 @@ unsafe impl<T> Sync for Tree13Class_54_SyncCell<T> {}
 unsafe impl<T> Send for Tree13Class_54_SyncCell<T> {}
 
 unsafe fn __static_init_Tree13Class_54() -> Tree13Class_54_SyncCell<TerrainTypeClass> {
-    Tree13Class_54_SyncCell(unsafe { 
+    Tree13Class_54_SyncCell(unsafe {
         {
             let mut __v: TerrainTypeClass = std::mem::zeroed();
             TerrainTypeClass::construct(
@@ -2061,7 +2065,7 @@ unsafe fn __static_init_Tree13Class_54() -> Tree13Class_54_SyncCell<TerrainTypeC
                 TerrainType_TERRAIN_TREE13,
                 (((1) << (TheaterType_THEATER_WINTER as i32))
                     | ((1) << (TheaterType_THEATER_TEMPERATE as i32))),
-                ((((((19) * (256)) / (24)) + ((((40) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((19) * (256)) / (24)) + ((((40) * (256)) / (24)) << (16))) as u32),
                 false,
                 true,
                 false,
@@ -2080,7 +2084,7 @@ unsafe fn __static_init_Tree13Class_54() -> Tree13Class_54_SyncCell<TerrainTypeC
             );
             __v
         }
-    
+
     })
 }
 
@@ -2113,7 +2117,7 @@ unsafe impl<T> Sync for Tree14Class_55_SyncCell<T> {}
 unsafe impl<T> Send for Tree14Class_55_SyncCell<T> {}
 
 unsafe fn __static_init_Tree14Class_55() -> Tree14Class_55_SyncCell<TerrainTypeClass> {
-    Tree14Class_55_SyncCell(unsafe { 
+    Tree14Class_55_SyncCell(unsafe {
         {
             let mut __v: TerrainTypeClass = std::mem::zeroed();
             TerrainTypeClass::construct(
@@ -2121,7 +2125,7 @@ unsafe fn __static_init_Tree14Class_55() -> Tree14Class_55_SyncCell<TerrainTypeC
                 TerrainType_TERRAIN_TREE14,
                 (((1) << (TheaterType_THEATER_WINTER as i32))
                     | ((1) << (TheaterType_THEATER_TEMPERATE as i32))),
-                ((((((19) * (256)) / (24)) + ((((40) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((19) * (256)) / (24)) + ((((40) * (256)) / (24)) << (16))) as u32),
                 false,
                 true,
                 false,
@@ -2140,7 +2144,7 @@ unsafe fn __static_init_Tree14Class_55() -> Tree14Class_55_SyncCell<TerrainTypeC
             );
             __v
         }
-    
+
     })
 }
 
@@ -2173,7 +2177,7 @@ unsafe impl<T> Sync for Tree15Class_56_SyncCell<T> {}
 unsafe impl<T> Send for Tree15Class_56_SyncCell<T> {}
 
 unsafe fn __static_init_Tree15Class_56() -> Tree15Class_56_SyncCell<TerrainTypeClass> {
-    Tree15Class_56_SyncCell(unsafe { 
+    Tree15Class_56_SyncCell(unsafe {
         {
             let mut __v: TerrainTypeClass = std::mem::zeroed();
             TerrainTypeClass::construct(
@@ -2181,7 +2185,7 @@ unsafe fn __static_init_Tree15Class_56() -> Tree15Class_56_SyncCell<TerrainTypeC
                 TerrainType_TERRAIN_TREE15,
                 (((1) << (TheaterType_THEATER_WINTER as i32))
                     | ((1) << (TheaterType_THEATER_TEMPERATE as i32))),
-                ((((((19) * (256)) / (24)) + ((((40) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((19) * (256)) / (24)) + ((((40) * (256)) / (24)) << (16))) as u32),
                 false,
                 true,
                 false,
@@ -2200,7 +2204,7 @@ unsafe fn __static_init_Tree15Class_56() -> Tree15Class_56_SyncCell<TerrainTypeC
             );
             __v
         }
-    
+
     })
 }
 
@@ -2233,7 +2237,7 @@ unsafe impl<T> Sync for Tree16Class_57_SyncCell<T> {}
 unsafe impl<T> Send for Tree16Class_57_SyncCell<T> {}
 
 unsafe fn __static_init_Tree16Class_57() -> Tree16Class_57_SyncCell<TerrainTypeClass> {
-    Tree16Class_57_SyncCell(unsafe { 
+    Tree16Class_57_SyncCell(unsafe {
         {
             let mut __v: TerrainTypeClass = std::mem::zeroed();
             TerrainTypeClass::construct(
@@ -2241,7 +2245,7 @@ unsafe fn __static_init_Tree16Class_57() -> Tree16Class_57_SyncCell<TerrainTypeC
                 TerrainType_TERRAIN_TREE16,
                 (((1) << (TheaterType_THEATER_WINTER as i32))
                     | ((1) << (TheaterType_THEATER_TEMPERATE as i32))),
-                ((((((13) * (256)) / (24)) + ((((36) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((13) * (256)) / (24)) + ((((36) * (256)) / (24)) << (16))) as u32),
                 false,
                 true,
                 false,
@@ -2260,7 +2264,7 @@ unsafe fn __static_init_Tree16Class_57() -> Tree16Class_57_SyncCell<TerrainTypeC
             );
             __v
         }
-    
+
     })
 }
 
@@ -2293,7 +2297,7 @@ unsafe impl<T> Sync for Tree17Class_58_SyncCell<T> {}
 unsafe impl<T> Send for Tree17Class_58_SyncCell<T> {}
 
 unsafe fn __static_init_Tree17Class_58() -> Tree17Class_58_SyncCell<TerrainTypeClass> {
-    Tree17Class_58_SyncCell(unsafe { 
+    Tree17Class_58_SyncCell(unsafe {
         {
             let mut __v: TerrainTypeClass = std::mem::zeroed();
             TerrainTypeClass::construct(
@@ -2301,7 +2305,7 @@ unsafe fn __static_init_Tree17Class_58() -> Tree17Class_58_SyncCell<TerrainTypeC
                 TerrainType_TERRAIN_TREE17,
                 (((1) << (TheaterType_THEATER_WINTER as i32))
                     | ((1) << (TheaterType_THEATER_TEMPERATE as i32))),
-                ((((((18) * (256)) / (24)) + ((((44) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((18) * (256)) / (24)) + ((((44) * (256)) / (24)) << (16))) as u32),
                 false,
                 true,
                 false,
@@ -2320,7 +2324,7 @@ unsafe fn __static_init_Tree17Class_58() -> Tree17Class_58_SyncCell<TerrainTypeC
             );
             __v
         }
-    
+
     })
 }
 
@@ -2353,14 +2357,14 @@ unsafe impl<T> Sync for Tree18Class_59_SyncCell<T> {}
 unsafe impl<T> Send for Tree18Class_59_SyncCell<T> {}
 
 unsafe fn __static_init_Tree18Class_59() -> Tree18Class_59_SyncCell<TerrainTypeClass> {
-    Tree18Class_59_SyncCell(unsafe { 
+    Tree18Class_59_SyncCell(unsafe {
         {
             let mut __v: TerrainTypeClass = std::mem::zeroed();
             TerrainTypeClass::construct(
                 &raw mut __v,
                 TerrainType_TERRAIN_TREE18,
                 ((1) << (TheaterType_THEATER_DESERT as i32)),
-                ((((((33) * (256)) / (24)) + ((((40) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((33) * (256)) / (24)) + ((((40) * (256)) / (24)) << (16))) as u32),
                 false,
                 true,
                 false,
@@ -2379,7 +2383,7 @@ unsafe fn __static_init_Tree18Class_59() -> Tree18Class_59_SyncCell<TerrainTypeC
             );
             __v
         }
-    
+
     })
 }
 
@@ -2412,7 +2416,7 @@ unsafe impl<T> Sync for Split1Class_60_SyncCell<T> {}
 unsafe impl<T> Send for Split1Class_60_SyncCell<T> {}
 
 unsafe fn __static_init_Split1Class_60() -> Split1Class_60_SyncCell<TerrainTypeClass> {
-    Split1Class_60_SyncCell(unsafe { 
+    Split1Class_60_SyncCell(unsafe {
         {
             let mut __v: TerrainTypeClass = std::mem::zeroed();
             TerrainTypeClass::construct(
@@ -2420,7 +2424,7 @@ unsafe fn __static_init_Split1Class_60() -> Split1Class_60_SyncCell<TerrainTypeC
                 TerrainType_TERRAIN_BLOSSOMTREE1,
                 (((1) << (TheaterType_THEATER_TEMPERATE as i32))
                     | ((1) << (TheaterType_THEATER_WINTER as i32))),
-                ((((((18) * (256)) / (24)) + ((((44) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((18) * (256)) / (24)) + ((((44) * (256)) / (24)) << (16))) as u32),
                 true,
                 false,
                 true,
@@ -2439,7 +2443,7 @@ unsafe fn __static_init_Split1Class_60() -> Split1Class_60_SyncCell<TerrainTypeC
             );
             __v
         }
-    
+
     })
 }
 
@@ -2472,7 +2476,7 @@ unsafe impl<T> Sync for Split2Class_61_SyncCell<T> {}
 unsafe impl<T> Send for Split2Class_61_SyncCell<T> {}
 
 unsafe fn __static_init_Split2Class_61() -> Split2Class_61_SyncCell<TerrainTypeClass> {
-    Split2Class_61_SyncCell(unsafe { 
+    Split2Class_61_SyncCell(unsafe {
         {
             let mut __v: TerrainTypeClass = std::mem::zeroed();
             TerrainTypeClass::construct(
@@ -2481,7 +2485,7 @@ unsafe fn __static_init_Split2Class_61() -> Split2Class_61_SyncCell<TerrainTypeC
                 ((((1) << (TheaterType_THEATER_TEMPERATE as i32))
                     | ((1) << (TheaterType_THEATER_WINTER as i32)))
                     | ((1) << (TheaterType_THEATER_DESERT as i32))),
-                ((((((18) * (256)) / (24)) + ((((44) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((18) * (256)) / (24)) + ((((44) * (256)) / (24)) << (16))) as u32),
                 true,
                 false,
                 true,
@@ -2500,7 +2504,7 @@ unsafe fn __static_init_Split2Class_61() -> Split2Class_61_SyncCell<TerrainTypeC
             );
             __v
         }
-    
+
     })
 }
 
@@ -2533,7 +2537,7 @@ unsafe impl<T> Sync for Clump1Class_62_SyncCell<T> {}
 unsafe impl<T> Send for Clump1Class_62_SyncCell<T> {}
 
 unsafe fn __static_init_Clump1Class_62() -> Clump1Class_62_SyncCell<TerrainTypeClass> {
-    Clump1Class_62_SyncCell(unsafe { 
+    Clump1Class_62_SyncCell(unsafe {
         {
             let mut __v: TerrainTypeClass = std::mem::zeroed();
             TerrainTypeClass::construct(
@@ -2541,7 +2545,7 @@ unsafe fn __static_init_Clump1Class_62() -> Clump1Class_62_SyncCell<TerrainTypeC
                 TerrainType_TERRAIN_CLUMP1,
                 (((1) << (TheaterType_THEATER_WINTER as i32))
                     | ((1) << (TheaterType_THEATER_TEMPERATE as i32))),
-                ((((((28) * (256)) / (24)) + ((((41) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((28) * (256)) / (24)) + ((((41) * (256)) / (24)) << (16))) as u32),
                 false,
                 false,
                 false,
@@ -2560,7 +2564,7 @@ unsafe fn __static_init_Clump1Class_62() -> Clump1Class_62_SyncCell<TerrainTypeC
             );
             __v
         }
-    
+
     })
 }
 
@@ -2593,7 +2597,7 @@ unsafe impl<T> Sync for Clump2Class_63_SyncCell<T> {}
 unsafe impl<T> Send for Clump2Class_63_SyncCell<T> {}
 
 unsafe fn __static_init_Clump2Class_63() -> Clump2Class_63_SyncCell<TerrainTypeClass> {
-    Clump2Class_63_SyncCell(unsafe { 
+    Clump2Class_63_SyncCell(unsafe {
         {
             let mut __v: TerrainTypeClass = std::mem::zeroed();
             TerrainTypeClass::construct(
@@ -2601,7 +2605,7 @@ unsafe fn __static_init_Clump2Class_63() -> Clump2Class_63_SyncCell<TerrainTypeC
                 TerrainType_TERRAIN_CLUMP2,
                 (((1) << (TheaterType_THEATER_WINTER as i32))
                     | ((1) << (TheaterType_THEATER_TEMPERATE as i32))),
-                ((((((38) * (256)) / (24)) + ((((41) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((38) * (256)) / (24)) + ((((41) * (256)) / (24)) << (16))) as u32),
                 false,
                 false,
                 false,
@@ -2620,7 +2624,7 @@ unsafe fn __static_init_Clump2Class_63() -> Clump2Class_63_SyncCell<TerrainTypeC
             );
             __v
         }
-    
+
     })
 }
 
@@ -2653,7 +2657,7 @@ unsafe impl<T> Sync for Clump3Class_64_SyncCell<T> {}
 unsafe impl<T> Send for Clump3Class_64_SyncCell<T> {}
 
 unsafe fn __static_init_Clump3Class_64() -> Clump3Class_64_SyncCell<TerrainTypeClass> {
-    Clump3Class_64_SyncCell(unsafe { 
+    Clump3Class_64_SyncCell(unsafe {
         {
             let mut __v: TerrainTypeClass = std::mem::zeroed();
             TerrainTypeClass::construct(
@@ -2661,7 +2665,7 @@ unsafe fn __static_init_Clump3Class_64() -> Clump3Class_64_SyncCell<TerrainTypeC
                 TerrainType_TERRAIN_CLUMP3,
                 (((1) << (TheaterType_THEATER_WINTER as i32))
                     | ((1) << (TheaterType_THEATER_TEMPERATE as i32))),
-                ((((((33) * (256)) / (24)) + ((((35) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((33) * (256)) / (24)) + ((((35) * (256)) / (24)) << (16))) as u32),
                 false,
                 false,
                 false,
@@ -2680,7 +2684,7 @@ unsafe fn __static_init_Clump3Class_64() -> Clump3Class_64_SyncCell<TerrainTypeC
             );
             __v
         }
-    
+
     })
 }
 
@@ -2713,7 +2717,7 @@ unsafe impl<T> Sync for Clump4Class_65_SyncCell<T> {}
 unsafe impl<T> Send for Clump4Class_65_SyncCell<T> {}
 
 unsafe fn __static_init_Clump4Class_65() -> Clump4Class_65_SyncCell<TerrainTypeClass> {
-    Clump4Class_65_SyncCell(unsafe { 
+    Clump4Class_65_SyncCell(unsafe {
         {
             let mut __v: TerrainTypeClass = std::mem::zeroed();
             TerrainTypeClass::construct(
@@ -2721,7 +2725,7 @@ unsafe fn __static_init_Clump4Class_65() -> Clump4Class_65_SyncCell<TerrainTypeC
                 TerrainType_TERRAIN_CLUMP4,
                 (((1) << (TheaterType_THEATER_WINTER as i32))
                     | ((1) << (TheaterType_THEATER_TEMPERATE as i32))),
-                ((((((44) * (256)) / (24)) + ((((49) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((44) * (256)) / (24)) + ((((49) * (256)) / (24)) << (16))) as u32),
                 false,
                 false,
                 false,
@@ -2740,7 +2744,7 @@ unsafe fn __static_init_Clump4Class_65() -> Clump4Class_65_SyncCell<TerrainTypeC
             );
             __v
         }
-    
+
     })
 }
 
@@ -2773,7 +2777,7 @@ unsafe impl<T> Sync for Clump5Class_66_SyncCell<T> {}
 unsafe impl<T> Send for Clump5Class_66_SyncCell<T> {}
 
 unsafe fn __static_init_Clump5Class_66() -> Clump5Class_66_SyncCell<TerrainTypeClass> {
-    Clump5Class_66_SyncCell(unsafe { 
+    Clump5Class_66_SyncCell(unsafe {
         {
             let mut __v: TerrainTypeClass = std::mem::zeroed();
             TerrainTypeClass::construct(
@@ -2781,7 +2785,7 @@ unsafe fn __static_init_Clump5Class_66() -> Clump5Class_66_SyncCell<TerrainTypeC
                 TerrainType_TERRAIN_CLUMP5,
                 (((1) << (TheaterType_THEATER_WINTER as i32))
                     | ((1) << (TheaterType_THEATER_TEMPERATE as i32))),
-                ((((((49) * (256)) / (24)) + ((((58) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((49) * (256)) / (24)) + ((((58) * (256)) / (24)) << (16))) as u32),
                 false,
                 false,
                 false,
@@ -2800,7 +2804,7 @@ unsafe fn __static_init_Clump5Class_66() -> Clump5Class_66_SyncCell<TerrainTypeC
             );
             __v
         }
-    
+
     })
 }
 
@@ -2833,14 +2837,14 @@ unsafe impl<T> Sync for Rock1Class_67_SyncCell<T> {}
 unsafe impl<T> Send for Rock1Class_67_SyncCell<T> {}
 
 unsafe fn __static_init_Rock1Class_67() -> Rock1Class_67_SyncCell<TerrainTypeClass> {
-    Rock1Class_67_SyncCell(unsafe { 
+    Rock1Class_67_SyncCell(unsafe {
         {
             let mut __v: TerrainTypeClass = std::mem::zeroed();
             TerrainTypeClass::construct(
                 &raw mut __v,
                 TerrainType_TERRAIN_ROCK1,
                 ((1) << (TheaterType_THEATER_DESERT as i32)),
-                ((((((33) * (256)) / (24)) + ((((41) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((33) * (256)) / (24)) + ((((41) * (256)) / (24)) << (16))) as u32),
                 false,
                 false,
                 false,
@@ -2859,7 +2863,7 @@ unsafe fn __static_init_Rock1Class_67() -> Rock1Class_67_SyncCell<TerrainTypeCla
             );
             __v
         }
-    
+
     })
 }
 
@@ -2892,14 +2896,14 @@ unsafe impl<T> Sync for Rock2Class_68_SyncCell<T> {}
 unsafe impl<T> Send for Rock2Class_68_SyncCell<T> {}
 
 unsafe fn __static_init_Rock2Class_68() -> Rock2Class_68_SyncCell<TerrainTypeClass> {
-    Rock2Class_68_SyncCell(unsafe { 
+    Rock2Class_68_SyncCell(unsafe {
         {
             let mut __v: TerrainTypeClass = std::mem::zeroed();
             TerrainTypeClass::construct(
                 &raw mut __v,
                 TerrainType_TERRAIN_ROCK2,
                 ((1) << (TheaterType_THEATER_DESERT as i32)),
-                ((((((24) * (256)) / (24)) + ((((23) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((24) * (256)) / (24)) + ((((23) * (256)) / (24)) << (16))) as u32),
                 false,
                 false,
                 false,
@@ -2918,7 +2922,7 @@ unsafe fn __static_init_Rock2Class_68() -> Rock2Class_68_SyncCell<TerrainTypeCla
             );
             __v
         }
-    
+
     })
 }
 
@@ -2951,14 +2955,14 @@ unsafe impl<T> Sync for Rock3Class_69_SyncCell<T> {}
 unsafe impl<T> Send for Rock3Class_69_SyncCell<T> {}
 
 unsafe fn __static_init_Rock3Class_69() -> Rock3Class_69_SyncCell<TerrainTypeClass> {
-    Rock3Class_69_SyncCell(unsafe { 
+    Rock3Class_69_SyncCell(unsafe {
         {
             let mut __v: TerrainTypeClass = std::mem::zeroed();
             TerrainTypeClass::construct(
                 &raw mut __v,
                 TerrainType_TERRAIN_ROCK3,
                 ((1) << (TheaterType_THEATER_DESERT as i32)),
-                ((((((20) * (256)) / (24)) + ((((39) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((20) * (256)) / (24)) + ((((39) * (256)) / (24)) << (16))) as u32),
                 false,
                 false,
                 false,
@@ -2977,7 +2981,7 @@ unsafe fn __static_init_Rock3Class_69() -> Rock3Class_69_SyncCell<TerrainTypeCla
             );
             __v
         }
-    
+
     })
 }
 
@@ -3010,14 +3014,14 @@ unsafe impl<T> Sync for Rock4Class_70_SyncCell<T> {}
 unsafe impl<T> Send for Rock4Class_70_SyncCell<T> {}
 
 unsafe fn __static_init_Rock4Class_70() -> Rock4Class_70_SyncCell<TerrainTypeClass> {
-    Rock4Class_70_SyncCell(unsafe { 
+    Rock4Class_70_SyncCell(unsafe {
         {
             let mut __v: TerrainTypeClass = std::mem::zeroed();
             TerrainTypeClass::construct(
                 &raw mut __v,
                 TerrainType_TERRAIN_ROCK4,
                 ((1) << (TheaterType_THEATER_DESERT as i32)),
-                ((((((12) * (256)) / (24)) + ((((20) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((12) * (256)) / (24)) + ((((20) * (256)) / (24)) << (16))) as u32),
                 false,
                 false,
                 false,
@@ -3036,7 +3040,7 @@ unsafe fn __static_init_Rock4Class_70() -> Rock4Class_70_SyncCell<TerrainTypeCla
             );
             __v
         }
-    
+
     })
 }
 
@@ -3069,14 +3073,14 @@ unsafe impl<T> Sync for Rock5Class_71_SyncCell<T> {}
 unsafe impl<T> Send for Rock5Class_71_SyncCell<T> {}
 
 unsafe fn __static_init_Rock5Class_71() -> Rock5Class_71_SyncCell<TerrainTypeClass> {
-    Rock5Class_71_SyncCell(unsafe { 
+    Rock5Class_71_SyncCell(unsafe {
         {
             let mut __v: TerrainTypeClass = std::mem::zeroed();
             TerrainTypeClass::construct(
                 &raw mut __v,
                 TerrainType_TERRAIN_ROCK5,
                 ((1) << (TheaterType_THEATER_DESERT as i32)),
-                ((((((17) * (256)) / (24)) + ((((19) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((17) * (256)) / (24)) + ((((19) * (256)) / (24)) << (16))) as u32),
                 false,
                 false,
                 false,
@@ -3095,7 +3099,7 @@ unsafe fn __static_init_Rock5Class_71() -> Rock5Class_71_SyncCell<TerrainTypeCla
             );
             __v
         }
-    
+
     })
 }
 
@@ -3128,14 +3132,14 @@ unsafe impl<T> Sync for Rock6Class_72_SyncCell<T> {}
 unsafe impl<T> Send for Rock6Class_72_SyncCell<T> {}
 
 unsafe fn __static_init_Rock6Class_72() -> Rock6Class_72_SyncCell<TerrainTypeClass> {
-    Rock6Class_72_SyncCell(unsafe { 
+    Rock6Class_72_SyncCell(unsafe {
         {
             let mut __v: TerrainTypeClass = std::mem::zeroed();
             TerrainTypeClass::construct(
                 &raw mut __v,
                 TerrainType_TERRAIN_ROCK6,
                 ((1) << (TheaterType_THEATER_DESERT as i32)),
-                ((((((28) * (256)) / (24)) + ((((40) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((28) * (256)) / (24)) + ((((40) * (256)) / (24)) << (16))) as u32),
                 false,
                 false,
                 false,
@@ -3154,7 +3158,7 @@ unsafe fn __static_init_Rock6Class_72() -> Rock6Class_72_SyncCell<TerrainTypeCla
             );
             __v
         }
-    
+
     })
 }
 
@@ -3187,14 +3191,14 @@ unsafe impl<T> Sync for Rock7Class_73_SyncCell<T> {}
 unsafe impl<T> Send for Rock7Class_73_SyncCell<T> {}
 
 unsafe fn __static_init_Rock7Class_73() -> Rock7Class_73_SyncCell<TerrainTypeClass> {
-    Rock7Class_73_SyncCell(unsafe { 
+    Rock7Class_73_SyncCell(unsafe {
         {
             let mut __v: TerrainTypeClass = std::mem::zeroed();
             TerrainTypeClass::construct(
                 &raw mut __v,
                 TerrainType_TERRAIN_ROCK7,
                 ((1) << (TheaterType_THEATER_DESERT as i32)),
-                ((((((57) * (256)) / (24)) + ((((22) * (256)) / (24)) << (16))) as u64) as u32),
+                (((((57) * (256)) / (24)) + ((((22) * (256)) / (24)) << (16))) as u32),
                 false,
                 false,
                 false,
@@ -3213,7 +3217,7 @@ unsafe fn __static_init_Rock7Class_73() -> Rock7Class_73_SyncCell<TerrainTypeCla
             );
             __v
         }
-    
+
     })
 }
 
@@ -3246,7 +3250,7 @@ unsafe impl<T> Sync for Pointers_16_SyncCell<T> {}
 unsafe impl<T> Send for Pointers_16_SyncCell<T> {}
 
 unsafe fn __static_init_Pointers_16() -> Pointers_16_SyncCell<[*const TerrainTypeClass; 32]> {
-    Pointers_16_SyncCell(unsafe { 
+    Pointers_16_SyncCell(unsafe {
         [
             (&raw const (*Tree1Class_42_get_mut())
                 as *const TerrainTypeClass),
@@ -3313,7 +3317,7 @@ unsafe fn __static_init_Pointers_16() -> Pointers_16_SyncCell<[*const TerrainTyp
             (&raw const (*Rock7Class_73_get_mut())
                 as *const TerrainTypeClass),
         ]
-    
+
     })
 }
 
@@ -3347,7 +3351,7 @@ unsafe impl<T> Sync for _simple_76_SyncCell<T> {}
 unsafe impl<T> Send for _simple_76_SyncCell<T> {}
 
 unsafe fn __static_init__simple_76() -> _simple_76_SyncCell<[i16; 1]> {
-    _simple_76_SyncCell(unsafe {  [32767_i16] 
+    _simple_76_SyncCell(unsafe {  [32767_i16]
     })
 }
 
@@ -3381,7 +3385,7 @@ unsafe impl<T> Sync for _simple_77_SyncCell<T> {}
 unsafe impl<T> Send for _simple_77_SyncCell<T> {}
 
 unsafe fn __static_init__simple_77() -> _simple_77_SyncCell<[i16; 1]> {
-    _simple_77_SyncCell(unsafe {  [32767_i16] 
+    _simple_77_SyncCell(unsafe {  [32767_i16]
     })
 }
 
@@ -3402,6 +3406,10 @@ pub unsafe fn _simple_77_get_mut() -> &'static mut [i16; 1] {
     let cell = _simple_77.get_or_init(|| unsafe { __static_init__simple_77() });
     &mut (*(cell as *const _simple_77_SyncCell<[i16; 1]> as *mut _simple_77_SyncCell<[i16; 1]>)).0
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 impl TerrainClass {
     pub unsafe fn construct(this: *mut Self, mut type_: TerrainType, mut cell: i16) {
         (&raw mut (*this).Type).write(type_);
@@ -3428,7 +3436,7 @@ unsafe impl<T> Sync for Theaters_2_SyncCell<T> {}
 unsafe impl<T> Send for Theaters_2_SyncCell<T> {}
 
 unsafe fn __static_init_Theaters_2() -> Theaters_2_SyncCell<[TheaterDataType; 4]> {
-    Theaters_2_SyncCell(unsafe { 
+    Theaters_2_SyncCell(unsafe {
         [
             TheaterDataType {
                 Name: std::mem::transmute(*b"DESERT\0\0\0\0\0\0\0\0\0\0"),
@@ -3451,7 +3459,7 @@ unsafe fn __static_init_Theaters_2() -> Theaters_2_SyncCell<[TheaterDataType; 4]
                 Suffix: std::mem::transmute(*b"WIN\0"),
             },
         ]
-    
+
     })
 }
 
@@ -3484,7 +3492,7 @@ unsafe impl<T> Sync for LastTheater_3_SyncCell<T> {}
 unsafe impl<T> Send for LastTheater_3_SyncCell<T> {}
 
 unsafe fn __static_init_LastTheater_3() -> LastTheater_3_SyncCell<TheaterType> {
-    LastTheater_3_SyncCell(unsafe {  TheaterType_THEATER_NONE 
+    LastTheater_3_SyncCell(unsafe {  TheaterType_THEATER_NONE
     })
 }
 
@@ -3517,7 +3525,7 @@ unsafe impl<T> Sync for IsTheaterShape_4_SyncCell<T> {}
 unsafe impl<T> Send for IsTheaterShape_4_SyncCell<T> {}
 
 unsafe fn __static_init_IsTheaterShape_4() -> IsTheaterShape_4_SyncCell<bool> {
-    IsTheaterShape_4_SyncCell(unsafe {  false 
+    IsTheaterShape_4_SyncCell(unsafe {  false
     })
 }
 
@@ -3550,7 +3558,7 @@ unsafe impl<T> Sync for TdataRadarCalls_7_SyncCell<T> {}
 unsafe impl<T> Send for TdataRadarCalls_7_SyncCell<T> {}
 
 unsafe fn __static_init_TdataRadarCalls_7() -> TdataRadarCalls_7_SyncCell<i32> {
-    TdataRadarCalls_7_SyncCell(unsafe {  0 
+    TdataRadarCalls_7_SyncCell(unsafe {  0
     })
 }
 
@@ -3583,7 +3591,7 @@ unsafe impl<T> Sync for TdataRadarShape_8_SyncCell<T> {}
 unsafe impl<T> Send for TdataRadarShape_8_SyncCell<T> {}
 
 unsafe fn __static_init_TdataRadarShape_8() -> TdataRadarShape_8_SyncCell<[i32; 32]> {
-    TdataRadarShape_8_SyncCell(unsafe {  [0_i32; 32] 
+    TdataRadarShape_8_SyncCell(unsafe {  [0_i32; 32]
     })
 }
 
@@ -3616,7 +3624,7 @@ unsafe impl<T> Sync for TdataRadarNum_9_SyncCell<T> {}
 unsafe impl<T> Send for TdataRadarNum_9_SyncCell<T> {}
 
 unsafe fn __static_init_TdataRadarNum_9() -> TdataRadarNum_9_SyncCell<[i32; 32]> {
-    TdataRadarNum_9_SyncCell(unsafe {  [0_i32; 32] 
+    TdataRadarNum_9_SyncCell(unsafe {  [0_i32; 32]
     })
 }
 
@@ -3649,7 +3657,7 @@ unsafe impl<T> Sync for TdataRadarFrames_10_SyncCell<T> {}
 unsafe impl<T> Send for TdataRadarFrames_10_SyncCell<T> {}
 
 unsafe fn __static_init_TdataRadarFrames_10() -> TdataRadarFrames_10_SyncCell<[i32; 32]> {
-    TdataRadarFrames_10_SyncCell(unsafe {  [0_i32; 32] 
+    TdataRadarFrames_10_SyncCell(unsafe {  [0_i32; 32]
     })
 }
 
@@ -3682,7 +3690,7 @@ unsafe impl<T> Sync for TdataRadarZoom_11_SyncCell<T> {}
 unsafe impl<T> Send for TdataRadarZoom_11_SyncCell<T> {}
 
 unsafe fn __static_init_TdataRadarZoom_11() -> TdataRadarZoom_11_SyncCell<[i32; 32]> {
-    TdataRadarZoom_11_SyncCell(unsafe {  [0_i32; 32] 
+    TdataRadarZoom_11_SyncCell(unsafe {  [0_i32; 32]
     })
 }
 
@@ -3715,7 +3723,7 @@ unsafe impl<T> Sync for TdataCreateCalls_12_SyncCell<T> {}
 unsafe impl<T> Send for TdataCreateCalls_12_SyncCell<T> {}
 
 unsafe fn __static_init_TdataCreateCalls_12() -> TdataCreateCalls_12_SyncCell<i32> {
-    TdataCreateCalls_12_SyncCell(unsafe {  0 
+    TdataCreateCalls_12_SyncCell(unsafe {  0
     })
 }
 
@@ -3748,7 +3756,7 @@ unsafe impl<T> Sync for TdataCreateType_13_SyncCell<T> {}
 unsafe impl<T> Send for TdataCreateType_13_SyncCell<T> {}
 
 unsafe fn __static_init_TdataCreateType_13() -> TdataCreateType_13_SyncCell<[i32; 32]> {
-    TdataCreateType_13_SyncCell(unsafe {  [0_i32; 32] 
+    TdataCreateType_13_SyncCell(unsafe {  [0_i32; 32]
     })
 }
 
@@ -3781,7 +3789,7 @@ unsafe impl<T> Sync for TdataCreateCell_14_SyncCell<T> {}
 unsafe impl<T> Send for TdataCreateCell_14_SyncCell<T> {}
 
 unsafe fn __static_init_TdataCreateCell_14() -> TdataCreateCell_14_SyncCell<[i32; 32]> {
-    TdataCreateCell_14_SyncCell(unsafe {  [0_i32; 32] 
+    TdataCreateCell_14_SyncCell(unsafe {  [0_i32; 32]
     })
 }
 

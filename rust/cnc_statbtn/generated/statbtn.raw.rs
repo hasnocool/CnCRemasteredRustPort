@@ -6,6 +6,10 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub type anon_0 = u32;
 pub const anon_0_TPF_8POINT: anon_0 = 2;
 pub const anon_0_TPF_CENTER: anon_0 = 256;
@@ -307,8 +311,7 @@ impl StaticButtonClass {
                     let _h: i32 = self.Height;
                     let _buff: *mut ::libc::c_void =
                         (unsafe { Buffer::to_pmutlibcc_void(&raw const self.Background) });
-                    let _size: i64 =
-                        ((unsafe { Buffer::Get_Size(&raw const self.Background) }) as i64);
+                    let _size: i32 = (unsafe { Buffer::Get_Size(&raw const self.Background) });
                     GraphicViewPortClass::To_Buffer(
                         &raw mut (*(*std::cell::LazyCell::force_mut(&mut *&raw mut LogicPage_1))),
                         _x,
@@ -478,8 +481,7 @@ unsafe impl GadgetClass for StaticButtonClass {
                     let _h: i32 = self.Height;
                     let _buff: *mut ::libc::c_void =
                         (unsafe { Buffer::to_pmutlibcc_void(&raw const self.Background) });
-                    let _size: i64 =
-                        ((unsafe { Buffer::Get_Size(&raw const self.Background) }) as i64);
+                    let _size: i32 = (unsafe { Buffer::Get_Size(&raw const self.Background) });
                     GraphicViewPortClass::To_Buffer(
                         &raw mut (*(*std::cell::LazyCell::force_mut(&mut *&raw mut LogicPage_1))),
                         _x,

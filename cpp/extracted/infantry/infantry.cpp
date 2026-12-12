@@ -1,16 +1,19 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 /* $Header: /CounterStrike/INFANTRY.CPP 2     3/03/97 10:35p Joe_bostic $ */
@@ -500,7 +503,7 @@ int InfantryClass::Shape_Number(WindowNumberType window) const
 					}
 				}
 			}
-		}					  
+		}
 	}
 
 	/*
@@ -510,7 +513,7 @@ int InfantryClass::Shape_Number(WindowNumberType window) const
 	if (window != WINDOW_VIRTUAL && !IsOwnedByPlayer && *this == INFANTRY_SPY) {
 		do_controls = InfantryTypeClass::As_Reference(INFANTRY_E1).DoControls;
 	}
-			
+
 	/*
 	**	The infantry shape is always modulo the number of animation frames
 	**	of the action stage that the infantry is doing.
@@ -524,7 +527,7 @@ int InfantryClass::Shape_Number(WindowNumberType window) const
 	if (do_controls[doit].Jump) {
 		shapenum += HumanShape[Dir_To_32(PrimaryFacing.Current())] * do_controls[doit].Jump;
 	}
-	
+
 	/*
 	**	Finally, the shape number is biased according to the starting frame number for
 	**	that action in the infantry shape file.
@@ -695,9 +698,9 @@ void InfantryClass::Per_Cell_Process(PCPType why)
 							if (build == STRUCT_RADAR /* || build == STRUCT_EYE */ ) {
 								tech->House->RadarSpied |= housespy;
 							}
-							
+
 							if (Session.Type == GAME_NORMAL || !MPSuperWeaponDisable) {
-							
+
 								// If they're spying on a sub pen, give 'em a sonar pulse
 								if (build == STRUCT_SUB_PEN) {
 									House->SuperWeapon[SPC_SONAR_PULSE].Enable(false, true, false);
@@ -748,14 +751,14 @@ void InfantryClass::Per_Cell_Process(PCPType why)
 									*/
 									if (IsOwnedByPlayer || bldg->IsOwnedByPlayer) Speak(VOX_MONEY_STOLEN);
 #ifdef OBSOLETE
-									long capacity = bldg->Class->Capacity * 256;
+									cnc_long capacity = bldg->Class->Capacity * 256;
 									capacity /= (bldg->House->Tiberium+1);
 									int bldgcap = bldg->Class->Capacity;
 
-									long cash = (bldgcap * 256) / (capacity+1);
+									cnc_long cash = (bldgcap * 256) / (capacity+1);
 									if (cash > (bldgcap / 2)) cash = bldgcap / 2;
 #else
-									long cash = bldg->House->Available_Money() / 2;
+									cnc_long cash = bldg->House->Available_Money() / 2;
 #endif
 									bldg->House->Spend_Money(cash);
 									House->Refund_Money(cash);
@@ -2261,7 +2264,7 @@ bool InfantryClass::Start_Driver(COORDINATE & headto)
 		/*
 		**	Remove the occupation bit from the infantry's current location.
 		*/
-  		Clear_Occupy_Bit(Coord);
+		Clear_Occupy_Bit(Coord);
 
 		/*
 		**	Set the occupation bit for the new headto location.

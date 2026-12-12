@@ -6,6 +6,10 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 #[repr(C)]
 #[derive(
     FnPtrArg,
@@ -15,16 +19,16 @@ use std::rc::Rc;
     MoveAssignableUnsafe,
     SwappableUnsafe,
 )]
-#[cpp_from(i64, construct_1, value)]
+#[cpp_from(i32, construct_1, value)]
 pub struct BufferClass {
     pub Buffer: *mut ::libc::c_void,
-    pub Size: i64,
+    pub Size: i32,
     pub Allocated: i32,
 }
 impl BufferClass {
-    pub unsafe fn construct_2(this: *mut Self, mut buffer: *mut ::libc::c_void, mut size: i64) {
+    pub unsafe fn construct_2(this: *mut Self, mut buffer: *mut ::libc::c_void, mut size: i32) {
         (&raw mut (*this).Buffer).write(std::ptr::null_mut());
-        (&raw mut (*this).Size).write(0_i64);
+        (&raw mut (*this).Size).write(0_i32);
         (&raw mut (*this).Allocated).write(0_i32);
         (*this).Size = size;
         if !(buffer).is_null() {
@@ -39,9 +43,9 @@ impl BufferClass {
             (*this).Allocated = 1;
         }
     }
-    pub unsafe fn construct_1(this: *mut Self, mut size: i64) {
+    pub unsafe fn construct_1(this: *mut Self, mut size: i32) {
         (&raw mut (*this).Buffer).write(std::ptr::null_mut());
-        (&raw mut (*this).Size).write(0_i64);
+        (&raw mut (*this).Size).write(0_i32);
         (&raw mut (*this).Allocated).write(0_i32);
         (*this).Size = size;
         (*this).Buffer = (Box::leak(
@@ -54,17 +58,17 @@ impl BufferClass {
     pub unsafe fn Get_Buffer(this: *mut Self) -> *mut ::libc::c_void {
         return ((*this).Buffer);
     }
-    pub unsafe fn Get_Size(this: *mut Self) -> i64 {
+    pub unsafe fn Get_Size(this: *mut Self) -> i32 {
         return ((*this).Size);
     }
 }
 impl DefaultConstructibleUnsafe for BufferClass {
     unsafe fn default_constructor(this: *mut Self) {
         (&raw mut (*this).Buffer).write(std::ptr::null_mut());
-        (&raw mut (*this).Size).write(0_i64);
+        (&raw mut (*this).Size).write(0_i32);
         (&raw mut (*this).Allocated).write(0_i32);
         (*this).Buffer = std::ptr::null_mut();
-        (*this).Size = 0_i64;
+        (*this).Size = 0;
         (*this).Allocated = 0;
     }
 }

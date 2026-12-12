@@ -419,7 +419,7 @@ impl Default for TextButtonClass {
         unsafe {
             {
                 let mut __v: TextButtonClass = std::mem::zeroed();
-                
+
                 __v
             }
         }

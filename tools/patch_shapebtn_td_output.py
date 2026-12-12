@@ -132,7 +132,7 @@ SHAPE_CONSTRUCT_NEW = """pub unsafe fn construct_1(
         );"""
 
 DEFAULT_OLD = """                let mut __v: ShapeButtonClass = std::mem::zeroed();
-                
+
                 __v"""
 DEFAULT_NEW = """                let mut __v: ShapeButtonClass = std::mem::zeroed();
                 // `ShapeButtonClass(void) : ToggleClass(0, 0, 0, 0, 0)` from

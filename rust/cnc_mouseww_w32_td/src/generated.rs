@@ -1,4 +1,8 @@
 use std::ffi::{c_char, c_void};
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 #[repr(C)]
 #[derive(Copy, Clone, Default)]
 pub struct tagPOINT {
@@ -24,15 +28,15 @@ const _: () = assert!(
 #[repr(C)]
 #[derive(Copy, Clone, Default)]
 pub struct CRITICAL_SECTION {
-    pub EnterCount: i64,
-    pub LeaveCount: i64,
-    pub InitCount: i64,
-    pub DeleteCount: i64,
+    pub EnterCount: i32,
+    pub LeaveCount: i32,
+    pub InitCount: i32,
+    pub DeleteCount: i32,
 }
 #[repr(C)]
 #[derive(Clone)]
 pub struct GraphicBufferClass {
-    pub StubId: i64,
+    pub StubId: i32,
 }
 #[repr(C)]
 #[derive(Copy, Clone)]
@@ -76,7 +80,7 @@ impl Default for GraphicViewPortClass {
         unsafe {
             {
                 let mut __v: GraphicViewPortClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -129,7 +133,7 @@ unsafe impl<T> Sync for StubCursorX_1_SyncCell<T> {}
 unsafe impl<T> Send for StubCursorX_1_SyncCell<T> {}
 
 unsafe fn __static_init_StubCursorX_1() -> StubCursorX_1_SyncCell<i32> {
-    StubCursorX_1_SyncCell(unsafe {  0 
+    StubCursorX_1_SyncCell(unsafe {  0
     })
 }
 
@@ -162,7 +166,7 @@ unsafe impl<T> Sync for StubCursorY_2_SyncCell<T> {}
 unsafe impl<T> Send for StubCursorY_2_SyncCell<T> {}
 
 unsafe fn __static_init_StubCursorY_2() -> StubCursorY_2_SyncCell<i32> {
-    StubCursorY_2_SyncCell(unsafe {  0 
+    StubCursorY_2_SyncCell(unsafe {  0
     })
 }
 
@@ -195,7 +199,7 @@ unsafe impl<T> Sync for CursorPosCalls_3_SyncCell<T> {}
 unsafe impl<T> Send for CursorPosCalls_3_SyncCell<T> {}
 
 unsafe fn __static_init_CursorPosCalls_3() -> CursorPosCalls_3_SyncCell<i32> {
-    CursorPosCalls_3_SyncCell(unsafe {  0 
+    CursorPosCalls_3_SyncCell(unsafe {  0
     })
 }
 
@@ -228,7 +232,7 @@ unsafe impl<T> Sync for BeginCalls_4_SyncCell<T> {}
 unsafe impl<T> Send for BeginCalls_4_SyncCell<T> {}
 
 unsafe fn __static_init_BeginCalls_4() -> BeginCalls_4_SyncCell<i32> {
-    BeginCalls_4_SyncCell(unsafe {  0 
+    BeginCalls_4_SyncCell(unsafe {  0
     })
 }
 
@@ -261,7 +265,7 @@ unsafe impl<T> Sync for EndCalls_5_SyncCell<T> {}
 unsafe impl<T> Send for EndCalls_5_SyncCell<T> {}
 
 unsafe fn __static_init_EndCalls_5() -> EndCalls_5_SyncCell<i32> {
-    EndCalls_5_SyncCell(unsafe {  0 
+    EndCalls_5_SyncCell(unsafe {  0
     })
 }
 
@@ -294,7 +298,7 @@ unsafe impl<T> Sync for KillCalls_6_SyncCell<T> {}
 unsafe impl<T> Send for KillCalls_6_SyncCell<T> {}
 
 unsafe fn __static_init_KillCalls_6() -> KillCalls_6_SyncCell<i32> {
-    KillCalls_6_SyncCell(unsafe {  0 
+    KillCalls_6_SyncCell(unsafe {  0
     })
 }
 
@@ -327,7 +331,7 @@ unsafe impl<T> Sync for GameInFocus_7_SyncCell<T> {}
 unsafe impl<T> Send for GameInFocus_7_SyncCell<T> {}
 
 unsafe fn __static_init_GameInFocus_7() -> GameInFocus_7_SyncCell<bool> {
-    GameInFocus_7_SyncCell(unsafe {  false 
+    GameInFocus_7_SyncCell(unsafe {  false
     })
 }
 
@@ -360,7 +364,7 @@ unsafe impl<T> Sync for DLLForceMouseX_8_SyncCell<T> {}
 unsafe impl<T> Send for DLLForceMouseX_8_SyncCell<T> {}
 
 unsafe fn __static_init_DLLForceMouseX_8() -> DLLForceMouseX_8_SyncCell<i32> {
-    DLLForceMouseX_8_SyncCell(unsafe {  -1_i32 
+    DLLForceMouseX_8_SyncCell(unsafe {  -1_i32
     })
 }
 
@@ -393,7 +397,7 @@ unsafe impl<T> Sync for DLLForceMouseY_9_SyncCell<T> {}
 unsafe impl<T> Send for DLLForceMouseY_9_SyncCell<T> {}
 
 unsafe fn __static_init_DLLForceMouseY_9() -> DLLForceMouseY_9_SyncCell<i32> {
-    DLLForceMouseY_9_SyncCell(unsafe {  -1_i32 
+    DLLForceMouseY_9_SyncCell(unsafe {  -1_i32
     })
 }
 
@@ -415,10 +419,10 @@ pub unsafe fn DLLForceMouseY_9_get_mut() -> &'static mut i32 {
     &mut (*(cell as *const DLLForceMouseY_9_SyncCell<i32> as *mut DLLForceMouseY_9_SyncCell<i32>)).0
 }
 pub unsafe fn InitializeCriticalSection(mut cs: *mut CRITICAL_SECTION) {
-    (*cs).EnterCount = 0_i64;
-    (*cs).LeaveCount = 0_i64;
-    (*cs).InitCount = 1_i64;
-    (*cs).DeleteCount = 0_i64;
+    (*cs).EnterCount = 0;
+    (*cs).LeaveCount = 0;
+    (*cs).InitCount = 1;
+    (*cs).DeleteCount = 0;
 }
 pub unsafe fn DeleteCriticalSection(mut cs: *mut CRITICAL_SECTION) {
     (*cs).DeleteCount.postfix_inc();
@@ -490,6 +494,10 @@ pub unsafe fn CNC_MOUSEWW_W32_TD_EndCalls() -> i32 {
 pub unsafe fn CNC_MOUSEWW_W32_TD_KillCalls() -> i32 {
     return (*KillCalls_6_get_mut());
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 const _: () = assert!(
     ((::std::mem::size_of::<tagPOINT>()) == (8_usize)),
     "sizeof(POINT) == 8"
@@ -749,7 +757,7 @@ unsafe impl<T> Sync for _Mouse_29_SyncCell<T> {}
 unsafe impl<T> Send for _Mouse_29_SyncCell<T> {}
 
 unsafe fn __static_init__Mouse_29() -> _Mouse_29_SyncCell<*mut WWMouseClass> {
-    _Mouse_29_SyncCell(unsafe {  std::ptr::null_mut() 
+    _Mouse_29_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -822,7 +830,7 @@ unsafe impl<T> Sync for in_mouse_callback_33_SyncCell<T> {}
 unsafe impl<T> Send for in_mouse_callback_33_SyncCell<T> {}
 
 unsafe fn __static_init_in_mouse_callback_33() -> in_mouse_callback_33_SyncCell<i32> {
-    in_mouse_callback_33_SyncCell(unsafe {  (false as i32) 
+    in_mouse_callback_33_SyncCell(unsafe {  (false as i32)
     })
 }
 

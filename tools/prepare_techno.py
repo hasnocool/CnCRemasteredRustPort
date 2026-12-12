@@ -33,7 +33,7 @@ MEMBERS = (
     "TechnoClass::TechnoClass(RTTIType rtti, int id, HousesType house)",
     "bool TechnoClass::Is_Visible_On_Radar(void) const",
     "bool TechnoClass::Revealed(HouseClass * house)",
-    "RadioMessageType TechnoClass::Receive_Message(RadioClass * from, RadioMessageType message, long & param)",
+    "RadioMessageType TechnoClass::Receive_Message(RadioClass * from, RadioMessageType message, cnc_long & param)",
     "void TechnoClass::AI(void)",
     "void TechnoClass::Cloaking_AI(void)",
     "bool TechnoClass::Is_Ready_To_Cloak(void) const",

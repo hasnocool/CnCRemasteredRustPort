@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 #ifndef TECHNODERIVED_H
 #define TECHNODERIVED_H
 
@@ -91,7 +94,7 @@ class InfantryClass : public FootClass {
 		unsigned IsStoked:1;
 		unsigned IsProne:1;
 		unsigned IsBoxing:1;
-		long StopDriverFrame;
+		cnc_long StopDriverFrame;
 		unsigned char Fear;
 		unsigned char SaveLoadPadding[32];
 };
@@ -112,7 +115,7 @@ class AircraftClass : public FootClass {
 		int Altitude;
 		TCountDownTimerClass SightTimer;
 		char AttacksRemaining;
-		long ReinforcementStart;
+		cnc_long ReinforcementStart;
 		unsigned SpeedAccum;
 		MPHType SpeedAdd;
 		unsigned char SaveLoadPadding[28];

@@ -250,7 +250,7 @@ pub fn snapshot_values(event: *const TEventClass, td: *const TDEventClass) -> [i
             out[4] = e.Data.Infantry as i64;
             out[5] = e.Data.Aircraft as i64;
             out[6] = e.Data.House as i64;
-            out[7] = e.Data.Value;
+            out[7] = e.Data.Value as i64;
         }
         if !td.is_null() {
             let d = &*td;
@@ -424,7 +424,7 @@ pub unsafe extern "C" fn cnc_tevent_set_event_data(event_ptr: *mut c_void, field
         3 => (*e).Data.Infantry = value as i32,
         4 => (*e).Data.Aircraft = value as i32,
         5 => (*e).Data.House = value as HousesType,
-        6 => (*e).Data.Value = value,
+        6 => (*e).Data.Value = value as i32,
         7 => {
             let id = value as i32;
             generated::CCPtr_TeamTypeClass_::Set_Raw(&raw mut (*e).Team, id);
@@ -478,11 +478,11 @@ pub unsafe extern "C" fn cnc_tevent_house_set(house: i32, field: i32, value: i64
     }
     match field {
         0 => (*h).Money = value as i32,
-        1 => (*h).BScan = value as u64,
-        2 => (*h).ActiveBScan = value as u64,
-        3 => (*h).ActiveUScan = value as u64,
-        4 => (*h).ActiveIScan = value as u64,
-        5 => (*h).ActiveVScan = value as u64,
+        1 => (*h).BScan = value as u32,
+        2 => (*h).ActiveBScan = value as u32,
+        3 => (*h).ActiveUScan = value as u32,
+        4 => (*h).ActiveIScan = value as u32,
+        5 => (*h).ActiveVScan = value as u32,
         6 => (*h).IsCivEvacuated = value != 0,
         7 => (*h).IsThieved = value != 0,
         8 => (*h).IsDiscovered = value != 0,
@@ -490,8 +490,8 @@ pub unsafe extern "C" fn cnc_tevent_house_set(house: i32, field: i32, value: i64
         10 => (*h).JustBuiltUnit = value as i32,
         11 => (*h).JustBuiltInfantry = value as i32,
         12 => (*h).JustBuiltAircraft = value as i32,
-        13 => (*h).BuildingsLost = value as u64,
-        14 => (*h).UnitsLost = value as u64,
+        13 => (*h).BuildingsLost = value as u32,
+        14 => (*h).UnitsLost = value as u32,
         15 => (*h).PowerFractionValue = value as f64 / 1000.0,
         _ => {}
     }

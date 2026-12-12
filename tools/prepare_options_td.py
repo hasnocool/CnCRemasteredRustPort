@@ -22,6 +22,7 @@ Idempotent: every rewrite is guarded and the post state is asserted.
 import re
 import subprocess
 import sys
+import json
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
@@ -165,6 +166,56 @@ def assert_post_state(root: Path) -> None:
         raise SystemExit(
             "prepare_options_td: the extraction still has %d compile errors"
             % errors)
+
+    write_bitfield_manifest(root)
+
+
+def write_bitfield_manifest(root: Path) -> None:
+    """Write bitfields.json from the module header for normalize.
+
+    `OPTIONS.H:88-92` declares `OptionsClass`'s five flag members as one
+    contiguous `unsigned` run: `AutoScroll:1`, `IsScoreRepeat:1`,
+    `IsScoreShuffle:1`, `IsDeathAnnounce:1`, `IsFreeScroll:1`. MSVC x86 packs
+    a contiguous same-type run into ONE unsigned allocation unit, so the five
+    flags share a single 32-bit word (AutoScroll in bit 0 through IsFreeScroll
+    in bit 4) -- exactly one `unsigned` wide. The translator lowers each flag
+    to a full `u32`, which inflates `OptionsClass` by 16 bytes and shifts every
+    `Key*` hotkey field off its shipped offset; the shared
+    `normalize_cpp2rust.py --bitfields` pass lowers the run back to one
+    `pub Bits: u32` word with get_/set_ accessors (the cell/target/coord
+    precedent), restoring the shipped layout.
+
+    The manifest is scanned out of the module's own header (the same file
+    the harness compiles), so a change to the shipped widths fails here
+    rather than as a silently mis-sized options block on disk.
+
+    The Tiberian Dawn variant keeps its own five flags; the Red Alert
+    variant has four (`OPTIONS.H:91-94`). They are separate modules and are
+    audited separately.
+    """
+    sys.path.insert(0, str(REPO / "tools"))
+    import scan_bitfields
+    scanned = scan_bitfields.scan(root / "options.h")
+    want = ["AutoScroll", "IsScoreRepeat", "IsScoreShuffle",
+            "IsDeathAnnounce", "IsFreeScroll"]
+    opts = [e for e in scanned
+            if e.get("struct_name") == "OptionsClass"
+            and [f["name"] for f in e["fields"]] == want]
+    if (len(opts) != 1 or opts[0]["status"] != "ok"
+            or opts[0]["storage"] != "u32" or opts[0]["total_bits"] != 5):
+        raise SystemExit(
+            "prepare_options_td: expected one ok OptionsClass 5-bit "
+            "bitfield entry, got %s"
+            % [(e.get("struct_name"), e["status"]) for e in opts])
+    widths = [(f["name"], f["width"], f["offset"]) for f in opts[0]["fields"]]
+    if widths != [("AutoScroll", 1, 0), ("IsScoreRepeat", 1, 1),
+                  ("IsScoreShuffle", 1, 2), ("IsDeathAnnounce", 1, 3),
+                  ("IsFreeScroll", 1, 4)]:
+        raise SystemExit(
+            "prepare_options_td: OptionsClass flag widths moved: %s"
+            % (widths,))
+    (root / "bitfields.json").write_text(
+        json.dumps(opts, indent=2) + "\n")
 
 
 def main() -> int:

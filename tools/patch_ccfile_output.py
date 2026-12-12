@@ -186,7 +186,7 @@ def add_default_constructor(text):
 def fix_handles_init(text):
     old = ("        std::array::from_fn::<_, 10, _>(|_| {\n"
            "            let mut __v: CCFileClass = std::mem::zeroed();\n"
-           "            \n"
+           "\n"
            "            __v\n"
            "        })")
     new = ("        std::array::from_fn::<_, 10, _>(|_| {\n"

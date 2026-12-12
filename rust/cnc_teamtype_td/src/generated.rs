@@ -1,4 +1,16 @@
 use std::ffi::{c_char, c_void};
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub unsafe fn stricmp_0(mut a: *const c_char, mut b: *const c_char) -> i32 {
     if (!(!(a).is_null())) || (!(!(b).is_null())) {
         return if ((a) == (b)) {
@@ -152,7 +164,7 @@ impl Default for TechnoTypeClass {
         unsafe {
             {
                 let mut __v: TechnoTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -172,7 +184,7 @@ impl Default for InfantryTypeClass {
         unsafe {
             {
                 let mut __v: InfantryTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -192,7 +204,7 @@ impl Default for UnitTypeClass {
         unsafe {
             {
                 let mut __v: UnitTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -212,7 +224,7 @@ impl Default for AircraftTypeClass {
         unsafe {
             {
                 let mut __v: AircraftTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -240,7 +252,7 @@ impl Default for HouseTypeClass {
         unsafe {
             {
                 let mut __v: HouseTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -256,7 +268,7 @@ impl Default for HouseClass {
         unsafe {
             {
                 let mut __v: HouseClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -273,7 +285,7 @@ impl Default for TeamClass {
         unsafe {
             {
                 let mut __v: TeamClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -289,7 +301,7 @@ impl Default for TriggerClass {
         unsafe {
             {
                 let mut __v: TriggerClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -386,7 +398,7 @@ impl Default for AbstractTypeClass {
         unsafe {
             {
                 let mut __v: AbstractTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -436,7 +448,7 @@ pub unsafe fn Init() {
         });
         ptr = {
             let mut __p: *mut TeamTypeClass = TeamTypeHeap::Allocate(&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut TeamTypes_13))) as *mut TeamTypeClass; if !__p.is_null() { TeamTypeClass::construct_0(__p); (*__p).IsActive = 1; }
-            
+
             __p
         };
         (*VTable_12_get_mut()) = std::ptr::read_unaligned(((ptr as *mut c_char).offset((::std::mem::size_of::<AbstractTypeClass>()) as isize).offset(-((4) as isize))) as *const *mut c_void);
@@ -455,15 +467,14 @@ pub unsafe fn Read_INI(mut buffer: *mut c_char) {
                 std::ptr::null(),
                 std::ptr::null(),
                 tbuffer,
-                (((*std::cell::LazyCell::force_mut(&mut *&raw mut ShapeBufferSize_4))
-                    - (len as i64)) as i32),
+                ((*std::cell::LazyCell::force_mut(&mut *&raw mut ShapeBufferSize_4)) - (len)),
                 buffer,
             )
         });
         'loop_: while (((*tbuffer) as i32) != (('\0' as c_char) as i32)) {
             team = {
                 let mut __p: *mut TeamTypeClass = TeamTypeHeap::Allocate(&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut TeamTypes_13))) as *mut TeamTypeClass; if !__p.is_null() { TeamTypeClass::construct_0(__p); (*__p).IsActive = 1; }
-                
+
                 __p
             };
             (unsafe {
@@ -752,15 +763,14 @@ pub unsafe fn Read_Old_INI(mut buffer: *mut c_char) {
                 std::ptr::null(),
                 std::ptr::null(),
                 tbuffer,
-                (((*std::cell::LazyCell::force_mut(&mut *&raw mut ShapeBufferSize_4))
-                    - (len as i64)) as i32),
+                ((*std::cell::LazyCell::force_mut(&mut *&raw mut ShapeBufferSize_4)) - (len)),
                 buffer,
             )
         });
         'loop_: while (((*tbuffer) as i32) != (('\0' as c_char) as i32)) {
             team = {
                 let mut __p: *mut TeamTypeClass = TeamTypeHeap::Allocate(&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut TeamTypes_13))) as *mut TeamTypeClass; if !__p.is_null() { TeamTypeClass::construct_0(__p); (*__p).IsActive = 1; }
-                
+
                 __p
             };
             (unsafe { AbstractTypeClass::Set_Name((&raw const (*team)) as *const AbstractTypeClass, (tbuffer).cast_const()) });
@@ -1035,8 +1045,8 @@ pub unsafe fn Destroy_All_Of(this: *const Self) {
     }
 pub unsafe fn Suggested_New_Team(
         mut house: *mut HouseClass,
-        mut utypes: i64,
-        mut itypes: i64,
+        mut utypes: i32,
+        mut itypes: i32,
         mut alerted: bool,
     ) -> *const TeamTypeClass {
         let mut best: *const TeamTypeClass = std::ptr::null();
@@ -1070,8 +1080,8 @@ pub unsafe fn Suggested_New_Team(
                                 0
                             }))
                     {
-                        let mut uneeded: i64 = 0_i64;
-                        let mut ineeded: i64 = 0_i64;
+                        let mut uneeded: i32 = 0;
+                        let mut ineeded: i32 = 0;
                         {
                             let mut ctype: i32 = 0;
                             'loop__5: while ((ctype) < ((*ttype).ClassCount as i32)) {
@@ -1085,21 +1095,19 @@ pub unsafe fn Suggested_New_Team(
                                             }) as i32)
                                         } {
                                             __v if __v == (RTTIType_RTTI_INFANTRYTYPE as i32) => {
-                                                ineeded |= (((1)
+                                                ineeded |= ((1)
                                                     << ((*((*ttype).Class[(ctype) as usize]
                                                         as *mut InfantryTypeClass))
                                                         .Type
-                                                        as i32))
-                                                    as i64);
+                                                        as i32));
                                                 break 'switch;
                                             }
                                             __v if __v == (RTTIType_RTTI_UNITTYPE as i32) => {
-                                                uneeded |= (((1)
+                                                uneeded |= ((1)
                                                     << ((*((*ttype).Class[(ctype) as usize]
                                                         as *mut UnitTypeClass))
                                                         .Type
-                                                        as i32))
-                                                    as i64);
+                                                        as i32));
                                                 break 'switch;
                                             }
                                             _ => {}
@@ -1162,7 +1170,7 @@ impl Default for TriggerHeap {
         unsafe {
             {
                 let mut __v: TriggerHeap = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1187,7 +1195,7 @@ impl Default for TeamHeap {
         unsafe {
             {
                 let mut __v: TeamHeap = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1205,7 +1213,7 @@ unsafe impl<T> Sync for TMissions_11_SyncCell<T> {}
 unsafe impl<T> Send for TMissions_11_SyncCell<T> {}
 
 unsafe fn __static_init_TMissions_11() -> TMissions_11_SyncCell<[*const c_char; 12]> {
-    TMissions_11_SyncCell(unsafe { 
+    TMissions_11_SyncCell(unsafe {
         [
             c"Attack Base".as_ptr(),
             c"Attack Units".as_ptr(),
@@ -1220,7 +1228,7 @@ unsafe fn __static_init_TMissions_11() -> TMissions_11_SyncCell<[*const c_char; 
             c"Attack Tarcom".as_ptr(),
             c"Unload".as_ptr(),
         ]
-    
+
     })
 }
 
@@ -1253,7 +1261,7 @@ unsafe impl<T> Sync for VTable_12_SyncCell<T> {}
 unsafe impl<T> Send for VTable_12_SyncCell<T> {}
 
 unsafe fn __static_init_VTable_12() -> VTable_12_SyncCell<*mut c_void> {
-    VTable_12_SyncCell(unsafe {  std::ptr::null_mut() 
+    VTable_12_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -1296,7 +1304,7 @@ pub static mut Triggers_14: std::cell::LazyCell<TriggerHeap> =
     std::cell::LazyCell::new(|| TriggerHeap::default());
 pub static mut Teams_15: std::cell::LazyCell<TeamHeap> =
     std::cell::LazyCell::new(|| TeamHeap::default());
-pub static mut ShapeBufferSize_4: std::cell::LazyCell<i64> = std::cell::LazyCell::new(|| 32768);
+pub static mut ShapeBufferSize_4: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| 32768);
 pub static mut ScenarioInit_5: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| 0);
 pub static mut Number_3: std::cell::LazyCell<[u8; 60]> = std::cell::LazyCell::new(|| [0; 60]);
 impl TeamTypeHeap {

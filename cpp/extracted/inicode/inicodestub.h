@@ -1,3 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // Stub closure for REDALERT/INICODE.CPP (cnc_inicode): the reached
 // slice of the INI/scenario machinery -- WWGetPrivateProfileString/
 // Int over an in-memory INI text, CCFileClass over a scripted file
@@ -47,7 +52,7 @@
 #define KEY_N "100000007"
 
 extern char _staging_buffer[32000];
-extern unsigned long ScenarioCRC;
+extern cnc_ulong ScenarioCRC;
 
 // Stub BigInt: a four-limb little-endian value; only Limb[0] takes
 // part in the stub arithmetic (DERDecode reads a count-prefixed
@@ -70,7 +75,7 @@ class BigInt {
 class SHAEngine {
 	public:
 		SHAEngine(void) : HashValue(5381) {}
-		void Hash(void const *data, long length);
+		void Hash(void const *data, cnc_long length);
 		int Result(void *result) const;
 		unsigned long long HashValue;
 };
@@ -88,22 +93,22 @@ WWMessageBoxClass &WWMessageBox(void);
 class CCFileClass {
 	public:
 		CCFileClass(char const *filename);
-		long Read(void *buffer, long size);
+		cnc_long Read(void *buffer, cnc_long size);
 		void Set_Name(char const *filename);
 		void Cache(int size);
 		void Open(int mode);
-		long Write(void const *buffer, long size);
+		cnc_long Write(void const *buffer, cnc_long size);
 		void Close(void);
 		char FileName[256];
 };
 
-void Add_CRC(unsigned long *crc, unsigned long value);
-unsigned long Ini_Binary_Version(void);
-void *Alloc(unsigned long size, int flags);
+void Add_CRC(cnc_ulong *crc, cnc_ulong value);
+cnc_ulong Ini_Binary_Version(void);
+void *Alloc(cnc_ulong size, int flags);
 void Free(void *ptr);
 void Print_Error_End_Exit(char const *message);
 
-void Write_Bin_Init(char *buffer, unsigned long size);
+void Write_Bin_Init(char *buffer, cnc_ulong size);
 void Write_Bin_String(char const *str, int len, char *buffer);
 void Write_Bin_Num(void *ptr, int size, char *buffer);
 int Write_Bin_Length(char *buffer);
@@ -149,8 +154,8 @@ extern SessionClass Session;
 class HouseClass {
 	public:
 		bool IsHuman;
-		long Credits;
-		struct { long InitialCredits; } Control;
+		cnc_long Credits;
+		struct { cnc_long InitialCredits; } Control;
 		HouseClass(void) : IsHuman(false), Credits(0) { Control.InitialCredits = 0; }
 		static void Read_INI(char *ini);
 		static HouseClass *As_Pointer(int house);
@@ -171,7 +176,7 @@ class SmudgeClass { public: static void Read_INI(char *ini); };
 class MapClass {
 	public:
 		void Read_INI(char *ini);
-		bool Read_Binary(char *root, unsigned long *crc);
+		bool Read_Binary(char *root, cnc_ulong *crc);
 };
 extern MapClass Map;
 
@@ -220,7 +225,7 @@ struct InicodeStubRecord {
 	int HouseValue;
 	int HouseFromNameCalls;
 	long long LastHouseNameHash;
-	unsigned long IniVersion;
+	cnc_ulong IniVersion;
 	int PlayerHouseIdx;
 	int ErrorExitCalls;
 	long long LastErrorHash;
@@ -232,12 +237,12 @@ extern "C" {
 struct InicodeStubRecord *CNC_INICODE_Record_Get(void);
 void CNC_INICODE_Record_Reset(void);
 void CNC_INICODE_File_Set(char const *content);
-void CNC_INICODE_IniVersion_Set(unsigned long value);
+void CNC_INICODE_IniVersion_Set(cnc_ulong value);
 void CNC_INICODE_Theme_Set(int value);
 void CNC_INICODE_House_Set(int value);
 void CNC_INICODE_MapBinary_Set(int result);
 void CNC_INICODE_BinLengthFail_Set(int value);
-void CNC_INICODE_HouseCredits_Set(int index, long credits, long initial);
+void CNC_INICODE_HouseCredits_Set(int index, cnc_long credits, cnc_long initial);
 #ifdef __cplusplus
 }
 #endif

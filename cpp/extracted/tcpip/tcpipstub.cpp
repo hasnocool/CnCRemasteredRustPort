@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 #include "tcpipstub.h"
 
 HWND MainWindow = 0;
@@ -5,7 +8,7 @@ static KeyboardClass keyboard_instance;
 KeyboardClass *Keyboard = &keyboard_instance;
 
 char PlanetWestwoodIPAddress[40] = {"206.154.108.87"};
-long PlanetWestwoodPortNumber = 1234;
+cnc_long PlanetWestwoodPortNumber = 1234;
 bool PlanetWestwoodIsHost = false;
 
 static CNC_TCPIP_Record record;

@@ -6,6 +6,14 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub type RTTIType = u8;
 pub const RTTIType_RTTI_NONE: RTTIType = 0;
 pub const RTTIType_RTTI_AIRCRAFT: RTTIType = 1;
@@ -3392,8 +3400,8 @@ impl Default for AnimPoolClass {
 )]
 pub struct FrameTimerClass {}
 impl FrameTimerClass {
-    pub unsafe fn operator_call(this: *const Self) -> u64 {
-        return ((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_71)) as u64);
+    pub unsafe fn operator_call(this: *const Self) -> u32 {
+        return ((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_71)) as u32);
     }
 }
 #[repr(C)]
@@ -3408,45 +3416,45 @@ impl FrameTimerClass {
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[cpp_from(u64, construct_1, value)]
+#[cpp_from(u32, construct_1, value)]
 #[cpp_from(NoInitClass, construct_2, ptr)]
-#[cpp_into(u64, to_u64)]
+#[cpp_into(u32, to_u32)]
 pub struct CDTimerClass_FrameTimerClass_ {
     TimerObj: FrameTimerClass,
-    DelayTime: u64,
-    Started: u64,
+    DelayTime: u32,
+    Started: u32,
     WasStarted: bool,
 }
 impl CDTimerClass_FrameTimerClass_ {
-    pub unsafe fn construct_1(this: *mut Self, mut set: u64) {
+    pub unsafe fn construct_1(this: *mut Self, mut set: u32) {
         (&raw mut (*this).TimerObj).write(<FrameTimerClass>::default());
         (&raw mut (*this).DelayTime).write(set);
         (&raw mut (*this).Started).write(
             (unsafe { FrameTimerClass::operator_call(&raw const (*this).TimerObj) })
-                .wrapping_sub(0_u64),
+                .wrapping_sub(0_u32),
         );
         (&raw mut (*this).WasStarted).write(false);
     }
     pub unsafe fn construct_2(this: *mut Self, _a0: *const NoInitClass) {
         (&raw mut (*this).TimerObj).write(<FrameTimerClass>::default());
-        (&raw mut (*this).DelayTime).write(0_u64);
-        (&raw mut (*this).Started).write(0_u64);
+        (&raw mut (*this).DelayTime).write(0_u32);
+        (&raw mut (*this).Started).write(0_u32);
         (&raw mut (*this).WasStarted).write(false);
     }
-    pub unsafe fn Value(this: *const Self) -> u64 {
-        let mut remain: u64 = (*this).DelayTime;
-        if (((*this).Started) != (4294967295_u64)) {
-            let mut value: u64 =
+    pub unsafe fn Value(this: *const Self) -> u32 {
+        let mut remain: u32 = (*this).DelayTime;
+        if (((*this).Started as u64) != (4294967295_u64)) {
+            let mut value: u32 =
                 (unsafe { FrameTimerClass::operator_call(&raw const (*this).TimerObj) })
                     .wrapping_sub((*this).Started);
             if ((value) < (remain)) {
                 return ((remain).wrapping_sub(value));
             }
-            return ((0) as u64);
+            return ((0) as u32);
         }
         return (remain);
     }
-    pub unsafe fn to_u64(this: *const Self) -> u64 {
+    pub unsafe fn to_u32(this: *const Self) -> u32 {
         return (unsafe { CDTimerClass_FrameTimerClass_::Value(this) });
     }
 }
@@ -3469,7 +3477,7 @@ impl StageClass {
     pub unsafe fn Fetch_Stage(this: *const Self) -> i32 {
         return (((*this).Stage) as i32);
     }
-    pub unsafe fn Fetch_Timer(this: *const Self) -> u64 {
+    pub unsafe fn Fetch_Timer(this: *const Self) -> u32 {
         return (unsafe { CDTimerClass_FrameTimerClass_::Value(&raw const (*this).Timer) });
     }
     pub unsafe fn Fetch_Rate(this: *const Self) -> i32 {
@@ -3482,15 +3490,15 @@ impl StageClass {
         (*this).Timer = {
             let mut __v: CDTimerClass_FrameTimerClass_ =
                 <CDTimerClass_FrameTimerClass_>::zero_init();
-            CDTimerClass_FrameTimerClass_::construct_1(&raw mut __v, (rate as u64));
+            CDTimerClass_FrameTimerClass_::construct_1(&raw mut __v, (rate as u32));
             __v
         };
         (*this).Rate = rate;
     }
     pub unsafe fn AI(this: *mut Self) {}
     pub unsafe fn About_To_Change(this: *const Self) -> bool {
-        return (((unsafe { CDTimerClass_FrameTimerClass_::to_u64(&raw const (*this).Timer) })
-            == (0_u64))
+        return (((unsafe { CDTimerClass_FrameTimerClass_::to_u32(&raw const (*this).Timer) })
+            == (0_u32))
             && (((*this).Rate) != (0)));
     }
     pub unsafe fn Graphic_Logic(this: *mut Self) -> bool {
@@ -3499,7 +3507,7 @@ impl StageClass {
             (*this).Timer = {
                 let mut __v: CDTimerClass_FrameTimerClass_ =
                     <CDTimerClass_FrameTimerClass_>::zero_init();
-                CDTimerClass_FrameTimerClass_::construct_1(&raw mut __v, ((*this).Rate as u64));
+                CDTimerClass_FrameTimerClass_::construct_1(&raw mut __v, ((*this).Rate as u32));
                 __v
             };
             return (true);
@@ -3510,7 +3518,7 @@ impl StageClass {
 impl DefaultConstructibleUnsafe for StageClass {
     unsafe fn default_constructor(this: *mut Self) {
         (&raw mut (*this).Stage).write(0_u32);
-        CDTimerClass_FrameTimerClass_::construct_1(&raw mut (*this).Timer, 0_u64);
+        CDTimerClass_FrameTimerClass_::construct_1(&raw mut (*this).Timer, 0_u32);
         (&raw mut (*this).Rate).write(0);
     }
 }
@@ -3564,8 +3572,8 @@ pub unsafe fn BEnd_115(mut bench: BenchType) {}
     Default,
 )]
 pub struct FILETIME {
-    pub dwLowDateTime: u64,
-    pub dwHighDateTime: u64,
+    pub dwLowDateTime: u32,
+    pub dwHighDateTime: u32,
 }
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
@@ -4157,10 +4165,10 @@ impl AnimClass {
                 {
                     (unsafe {
                         let _object: *const ObjectClass = (self as *const AnimClass);
-                        let _virtualscale: i64 = ((*(unsafe {
+                        let _virtualscale: i32 = (*(unsafe {
                             CCPtr_AnimTypeClass_::operator_arrow(&raw const self.Class)
                         }))
-                        .VirtualScale as i64);
+                        .VirtualScale;
                         CC_Draw_Shape_129(
                             _object,
                             shapefile,
@@ -4430,7 +4438,8 @@ impl AnimClass {
         if ((self.KillTime) > (0_u64)) {
             let ft: FILETIME = <FILETIME>::default();
             (unsafe { GetSystemTimeAsFileTime_130((&mut ft as *mut FILETIME)) });
-            let now: u64 = (ft.dwLowDateTime).wrapping_add(((ft.dwHighDateTime) << (32_u64)));
+            let now: u64 =
+                (ft.dwLowDateTime as u64).wrapping_add(((ft.dwHighDateTime as u64) << (32_u64)));
             if ((now) >= (self.KillTime)) {
                 self.IsToDelete = (true as u32);
             }
@@ -5122,6 +5131,22 @@ impl AnimClass {
         }
     }
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 impl CCPtr_AnimTypeClass_ {
     pub unsafe fn construct_2(this: *mut Self, mut ptr: *mut AnimTypeClass) {
         (&raw mut (*this).Ptr).write(ptr);
@@ -5231,8 +5256,8 @@ pub static mut CombatAnimFixture_139: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { -1_i32 });
 pub static mut ANIM_POOL_SLOTS_140: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 32 });
-pub static mut AnimStorage_141: std::cell::LazyCell<[[u8; 288]; 32]> =
-    std::cell::LazyCell::new(|| unsafe { [[0_u8; 288]; 32] });
+pub static mut AnimStorage_141: std::cell::LazyCell<[[u8; 264]; 32]> =
+    std::cell::LazyCell::new(|| unsafe { [[0_u8; 264]; 32] });
 pub static mut AnimSlotUsed_142: std::cell::LazyCell<[bool; 32]> =
     std::cell::LazyCell::new(|| unsafe { [false; 32] });
 pub unsafe fn Anim_Slot_Index_143(mut ptr: *const AnimClass) -> i32 {
@@ -5651,7 +5676,7 @@ pub unsafe fn CC_Draw_Shape_129(
     mut fadingdata: *const ::libc::c_void,
     mut ghostdata: *const ::libc::c_void,
     mut rotation: u8,
-    mut virtualscale: i64,
+    mut virtualscale: i32,
     mut width: i32,
     mut height: i32,
 ) {
@@ -5799,10 +5824,10 @@ pub unsafe fn Get_Build_Frame_Height_128(mut shape: *const ::libc::c_void) -> i3
 }
 pub static mut FileTimeCalls_182: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0 });
-pub static mut FileTimeLowFixture_183: std::cell::LazyCell<u64> =
-    std::cell::LazyCell::new(|| unsafe { 0_u64 });
-pub static mut FileTimeHighFixture_184: std::cell::LazyCell<u64> =
-    std::cell::LazyCell::new(|| unsafe { 0_u64 });
+pub static mut FileTimeLowFixture_183: std::cell::LazyCell<u32> =
+    std::cell::LazyCell::new(|| unsafe { 0_u32 });
+pub static mut FileTimeHighFixture_184: std::cell::LazyCell<u32> =
+    std::cell::LazyCell::new(|| unsafe { 0_u32 });
 pub unsafe fn GetSystemTimeAsFileTime_130(mut ft: *mut FILETIME) {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut FileTimeCalls_182)).postfix_inc();
     (*ft).dwLowDateTime = (*std::cell::LazyCell::force_mut(&mut *&raw mut FileTimeLowFixture_183));
@@ -6237,10 +6262,10 @@ unsafe impl ObjectClass for AnimClass {
                 {
                     (unsafe {
                         let _object: *const ObjectClass = (self as *const AnimClass);
-                        let _virtualscale: i64 = ((*(unsafe {
+                        let _virtualscale: i32 = (*(unsafe {
                             CCPtr_AnimTypeClass_::operator_arrow(&raw const self.Class)
                         }))
-                        .VirtualScale as i64);
+                        .VirtualScale;
                         CC_Draw_Shape_129(
                             _object,
                             shapefile,
@@ -6325,7 +6350,8 @@ unsafe impl ObjectClass for AnimClass {
         if ((self.KillTime) > (0_u64)) {
             let ft: FILETIME = <FILETIME>::default();
             (unsafe { GetSystemTimeAsFileTime_130((&mut ft as *mut FILETIME)) });
-            let now: u64 = (ft.dwLowDateTime).wrapping_add(((ft.dwHighDateTime) << (32_u64)));
+            let now: u64 =
+                (ft.dwLowDateTime as u64).wrapping_add(((ft.dwHighDateTime as u64) << (32_u64)));
             if ((now) >= (self.KillTime)) {
                 self.IsToDelete = (true as u32);
             }

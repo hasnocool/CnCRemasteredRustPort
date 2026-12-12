@@ -8,11 +8,11 @@
 #include "timer_w32.h"
 extern "C" {
 void *cnc_timer_w32_new(unsigned int, int);
-long cnc_timer_w32_time(void *);
-long cnc_timer_w32_set(void *, long, int);
-long cnc_timer_w32_start(void *);
-long cnc_timer_w32_stop(void *);
-long cnc_timer_w32_reset_obj(void *, int);
+int cnc_timer_w32_time(void *);
+int cnc_timer_w32_set(void *, int, int);
+int cnc_timer_w32_start(void *);
+int cnc_timer_w32_stop(void *);
+int cnc_timer_w32_reset_obj(void *, int);
 void cnc_timer_w32_reset(void);
 void cnc_timer_w32_set_sys_tick(unsigned);
 void cnc_timer_w32_set_user_tick(unsigned);

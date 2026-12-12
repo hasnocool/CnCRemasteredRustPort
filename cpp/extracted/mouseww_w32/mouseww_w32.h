@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // Closure REDALERT/WIN32LIB/MOUSEWW.CPP needs, narrowed to the reached slice
 // with shipped spellings (MOUSE.H WWMouseClass layout, GBUFFER.H viewport
 // accessors). All WWMouseClass fields are public here so the harness can
@@ -47,10 +50,10 @@ template<class T> T MAX(T a, T b) { return (b > a) ? b : a; }
 template<class T> T MIN(T a, T b) { return (b < a) ? b : a; }
 
 typedef struct {
-	long EnterCount;
-	long LeaveCount;
-	long InitCount;
-	long DeleteCount;
+	cnc_long EnterCount;
+	cnc_long LeaveCount;
+	cnc_long InitCount;
+	cnc_long DeleteCount;
 } CRITICAL_SECTION;
 typedef CRITICAL_SECTION *LPCRITICAL_SECTION;
 void InitializeCriticalSection(LPCRITICAL_SECTION cs);
@@ -64,7 +67,7 @@ class GraphicBufferClass {
 	public:
 		GraphicBufferClass(void) : StubId(0) {}
 		~GraphicBufferClass(void) {}
-		long StubId; // dummy field: Rust ZST instances would all share one address
+		cnc_long StubId; // dummy field: Rust ZST instances would all share one address
 };
 
 class GraphicViewPortClass {

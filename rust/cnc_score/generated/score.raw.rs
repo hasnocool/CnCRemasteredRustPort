@@ -6,6 +6,26 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub unsafe fn max_1(mut a: i32, mut b: i32) -> i32 {
     return (if ((a) > (b)) { a } else { b });
 }
@@ -140,24 +160,24 @@ pub unsafe fn Fixed_To_Cardinal_12(mut base: u32, mut fixed: u32) -> u32 {
 #[derive(
     Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, TriviallyCopyableUnsafe,
 )]
-#[cpp_into(u64, to_u64, mut_ptr)]
+#[cpp_into(u32, to_u32, mut_ptr)]
 pub struct TimerClass {
-    pub Accumulated: i64,
-    pub StartedTick: i64,
+    pub Accumulated: i32,
+    pub StartedTick: i32,
     pub StartedFlag: i32,
 }
 impl TimerClass {
-    pub unsafe fn Reset(this: *mut Self, mut start: i32) -> i64 {
-        return (unsafe { TimerClass::Set(this, 0_i64, start) });
+    pub unsafe fn Reset(this: *mut Self, mut start: i32) -> i32 {
+        return (unsafe { TimerClass::Set(this, 0, start) });
     }
-    pub unsafe fn to_u64(this: *mut Self) -> u64 {
-        return ((unsafe { TimerClass::Time(this) }) as u64);
+    pub unsafe fn to_u32(this: *mut Self) -> u32 {
+        return ((unsafe { TimerClass::Time(this) }) as u32);
     }
 }
 impl DefaultConstructibleUnsafe for TimerClass {
     unsafe fn default_constructor(this: *mut Self) {
-        (&raw mut (*this).Accumulated).write(0_i64);
-        (&raw mut (*this).StartedTick).write(0_i64);
+        (&raw mut (*this).Accumulated).write(0);
+        (&raw mut (*this).StartedTick).write(0);
         (&raw mut (*this).StartedFlag).write(0);
     }
 }
@@ -175,21 +195,21 @@ impl Default for TimerClass {
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
 pub struct CountDownTimerClass {
-    pub DelayTime: i64,
-    pub Accumulated: i64,
-    pub StartedTick: i64,
+    pub DelayTime: i32,
+    pub Accumulated: i32,
+    pub StartedTick: i32,
     pub StartedFlag: i32,
 }
 impl CountDownTimerClass {
-    pub unsafe fn Reset(this: *mut Self, mut start: i32) -> i64 {
-        return (unsafe { CountDownTimerClass::Set(this, 0_i64, start) });
+    pub unsafe fn Reset(this: *mut Self, mut start: i32) -> i32 {
+        return (unsafe { CountDownTimerClass::Set(this, 0, start) });
     }
 }
 impl DefaultConstructibleUnsafe for CountDownTimerClass {
     unsafe fn default_constructor(this: *mut Self) {
-        (&raw mut (*this).DelayTime).write(0_i64);
-        (&raw mut (*this).Accumulated).write(0_i64);
-        (&raw mut (*this).StartedTick).write(0_i64);
+        (&raw mut (*this).DelayTime).write(0);
+        (&raw mut (*this).Accumulated).write(0);
+        (&raw mut (*this).StartedTick).write(0);
         (&raw mut (*this).StartedFlag).write(0);
     }
 }
@@ -232,37 +252,37 @@ pub struct NoInitClass {}
 #[derive(
     Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, TriviallyCopyableUnsafe,
 )]
-#[cpp_into(i64, to_i64)]
+#[cpp_into(i32, to_i32)]
 pub struct CDTimerClass_SystemTimerClass_ {
-    pub DelayTime: i64,
-    pub Accumulated: i64,
-    pub StartedTick: i64,
+    pub DelayTime: i32,
+    pub Accumulated: i32,
+    pub StartedTick: i32,
     pub StartedFlag: i32,
 }
 impl CDTimerClass_SystemTimerClass_ {
-    pub unsafe fn Set(this: *mut Self, mut value: i64, mut start: i32) -> i64 {
+    pub unsafe fn Set(this: *mut Self, mut value: i32, mut start: i32) -> i32 {
         (*this).DelayTime = value;
-        (*this).Accumulated = 0_i64;
+        (*this).Accumulated = 0;
         (*this).StartedTick = (unsafe { CNC_Tick_Value_15() });
         (*this).StartedFlag = if (start != 0) { 1 } else { 0 };
         return (unsafe { CDTimerClass_SystemTimerClass_::Time((this).cast_const()) });
     }
-    pub unsafe fn Time(this: *const Self) -> i64 {
-        let mut e: i64 = (((*this).Accumulated)
+    pub unsafe fn Time(this: *const Self) -> i32 {
+        let mut e: i32 = (((*this).Accumulated)
             + (if ((*this).StartedFlag != 0) {
                 ((unsafe { CNC_Tick_Value_15() }) - ((*this).StartedTick))
             } else {
-                0_i64
+                0
             }));
-        let mut r: i64 = (((*this).DelayTime) - (e));
-        return (if ((r) > (0_i64)) { r } else { 0_i64 });
+        let mut r: i32 = (((*this).DelayTime) - (e));
+        return (if ((r) > (0)) { r } else { 0 });
     }
-    pub unsafe fn to_i64(this: *const Self) -> i64 {
+    pub unsafe fn to_i32(this: *const Self) -> i32 {
         return (unsafe { CDTimerClass_SystemTimerClass_::Time(this) });
     }
     pub unsafe fn operator_assign_8(
         this: *mut Self,
-        mut value: i64,
+        mut value: i32,
     ) -> *mut CDTimerClass_SystemTimerClass_ {
         (unsafe { CDTimerClass_SystemTimerClass_::Set(this, value, 1) });
         return &mut (*this);
@@ -270,9 +290,9 @@ impl CDTimerClass_SystemTimerClass_ {
 }
 impl DefaultConstructibleUnsafe for CDTimerClass_SystemTimerClass_ {
     unsafe fn default_constructor(this: *mut Self) {
-        (&raw mut (*this).DelayTime).write(0_i64);
-        (&raw mut (*this).Accumulated).write(0_i64);
-        (&raw mut (*this).StartedTick).write(0_i64);
+        (&raw mut (*this).DelayTime).write(0);
+        (&raw mut (*this).Accumulated).write(0);
+        (&raw mut (*this).StartedTick).write(0);
         (&raw mut (*this).StartedFlag).write(0);
     }
 }
@@ -291,30 +311,30 @@ impl Default for CDTimerClass_SystemTimerClass_ {
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
 pub struct TTimerClass_SystemTimerClass_ {
-    pub DelayTime: i64,
-    pub Accumulated: i64,
-    pub StartedTick: i64,
+    pub DelayTime: i32,
+    pub Accumulated: i32,
+    pub StartedTick: i32,
     pub StartedFlag: i32,
 }
 impl TTimerClass_SystemTimerClass_ {
-    pub unsafe fn Set(this: *mut Self, mut value: i64, mut start: i32) -> i64 {
+    pub unsafe fn Set(this: *mut Self, mut value: i32, mut start: i32) -> i32 {
         (*this).DelayTime = value;
-        (*this).Accumulated = 0_i64;
+        (*this).Accumulated = 0;
         (*this).StartedTick = (unsafe { CNC_Tick_Value_15() });
         (*this).StartedFlag = if (start != 0) { 1 } else { 0 };
         return (unsafe { TTimerClass_SystemTimerClass_::Time((this).cast_const()) });
     }
-    pub unsafe fn Time(this: *const Self) -> i64 {
+    pub unsafe fn Time(this: *const Self) -> i32 {
         return (((*this).Accumulated)
             + (if ((*this).StartedFlag != 0) {
                 ((unsafe { CNC_Tick_Value_15() }) - ((*this).StartedTick))
             } else {
-                0_i64
+                0
             }));
     }
     pub unsafe fn operator_assign_8(
         this: *mut Self,
-        mut value: i64,
+        mut value: i32,
     ) -> *mut TTimerClass_SystemTimerClass_ {
         (unsafe { TTimerClass_SystemTimerClass_::Set(this, value, 1) });
         return &mut (*this);
@@ -322,9 +342,9 @@ impl TTimerClass_SystemTimerClass_ {
 }
 impl DefaultConstructibleUnsafe for TTimerClass_SystemTimerClass_ {
     unsafe fn default_constructor(this: *mut Self) {
-        (&raw mut (*this).DelayTime).write(0_i64);
-        (&raw mut (*this).Accumulated).write(0_i64);
-        (&raw mut (*this).StartedTick).write(0_i64);
+        (&raw mut (*this).DelayTime).write(0);
+        (&raw mut (*this).Accumulated).write(0);
+        (&raw mut (*this).StartedTick).write(0);
         (&raw mut (*this).StartedFlag).write(0);
     }
 }
@@ -445,7 +465,7 @@ pub struct DisplayClass {}
 #[memberwise(copy_assign)]
 pub struct FileClass {
     pub CNC_OpenMode: i32,
-    pub CNC_Pos: i64,
+    pub CNC_Pos: i32,
     pub CNC_Name: [libc::c_char; 64],
 }
 impl DestructibleUnsafe for FileClass {
@@ -488,8 +508,8 @@ pub struct HouseClass {
     pub UnitsLost: u32,
     pub BuildingsLost: u32,
     pub HarvestedCredits: u32,
-    pub InitialCredits: i64,
-    pub CNC_AvailableMoney: i64,
+    pub InitialCredits: i32,
+    pub CNC_AvailableMoney: i32,
 }
 #[repr(C)]
 #[derive(
@@ -778,7 +798,7 @@ pub struct ScoreClass {
     pub NHarvested: i32,
     pub GHarvested: i32,
     pub CHarvested: i32,
-    pub ElapsedTime: u64,
+    pub ElapsedTime: u32,
     pub RealTime: TTimerClass_SystemTimerClass_,
     ChangingGun: *mut u8,
 }
@@ -794,7 +814,7 @@ impl ScoreClass {
         (&raw mut (*this).NHarvested).write(0_i32);
         (&raw mut (*this).GHarvested).write(0_i32);
         (&raw mut (*this).CHarvested).write(0_i32);
-        (&raw mut (*this).ElapsedTime).write(0_u64);
+        (&raw mut (*this).ElapsedTime).write(0_u32);
         DefaultConstructibleUnsafe::default_constructor(&raw mut (*this).RealTime);
         (&raw mut (*this).ChangingGun).write(std::ptr::null_mut());
     }
@@ -811,7 +831,7 @@ impl DefaultConstructibleUnsafe for ScoreClass {
         (&raw mut (*this).NHarvested).write(0_i32);
         (&raw mut (*this).GHarvested).write(0_i32);
         (&raw mut (*this).CHarvested).write(0_i32);
-        (&raw mut (*this).ElapsedTime).write(0_u64);
+        (&raw mut (*this).ElapsedTime).write(0_u32);
         DefaultConstructibleUnsafe::default_constructor(&raw mut (*this).RealTime);
         (&raw mut (*this).ChangingGun).write(std::ptr::null_mut());
     }
@@ -858,9 +878,7 @@ impl ScoreAnimClass {
         (&raw mut (*this).DataPtr).write(std::ptr::null());
         (*this).XPos = ((x) * (1));
         (*this).YPos = ((y) * (1));
-        (unsafe {
-            CDTimerClass_SystemTimerClass_::operator_assign_8(&raw mut (*this).Timer, 0_i64)
-        });
+        (unsafe { CDTimerClass_SystemTimerClass_::operator_assign_8(&raw mut (*this).Timer, 0) });
         (*this).DataPtr = data;
     }
 }
@@ -1150,8 +1168,8 @@ impl ScoreClass {
 pub unsafe fn Cycle_Wait_Click_62(mut cycle: bool) {
     let mut counter: i32 = 0;
     let mut minclicks: i32 = 20;
-    let mut timingtime: u64 = (unsafe {
-        TimerClass::to_u64(&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut TickCount_14)))
+    let mut timingtime: u32 = (unsafe {
+        TimerClass::to_u32(&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut TickCount_14)))
     });
     (unsafe {
         KeyboardClass::Clear(
@@ -1818,12 +1836,12 @@ impl ScoreClass {
                     (*std::cell::LazyCell::force_mut(&mut *&raw mut InfantryMan_52))
                         [((i) + (r)) as usize]
                         .delay = (((unsafe {
-                        NonCriticalRandomClass::to_u64(
+                        NonCriticalRandomClass::to_u32(
                             &raw const (*std::cell::LazyCell::force_mut(
                                 &mut *&raw mut NonCriticalRandomNumber_37,
                             )),
                         )
-                    }) & (31_u64)) as libc::c_char);
+                    }) & (31_u32)) as libc::c_char);
                     (*std::cell::LazyCell::force_mut(&mut *&raw mut InfantryMan_52))
                         [((i) + (r)) as usize]
                         .delay
@@ -2060,16 +2078,16 @@ impl ScoreClass {
                 __p
             })
         });
-        minval = (((unsafe {
+        minval = ((unsafe {
             HouseClass::Available_Money(
                 &raw const (*(*std::cell::LazyCell::force_mut(&mut *&raw mut PlayerPtr_30))
                     .cast_const()),
             )
-        }) / (100_i64)) as i32);
+        }) / (100));
         i = -50_i32;
         let mut __do_while = true;
         'loop_: while __do_while
-            || ((i as i64)
+            || ((i)
                 < (unsafe {
                     HouseClass::Available_Money(
                         &raw const (*(*std::cell::LazyCell::force_mut(
@@ -2086,8 +2104,8 @@ impl ScoreClass {
                     &raw const (*(*std::cell::LazyCell::force_mut(&mut *&raw mut PlayerPtr_30))
                         .cast_const()),
                 )
-            }) - (i as i64))
-                > (100_i64))
+            }) - (i))
+                > (100))
             {
                 add += 15;
             }
@@ -2096,8 +2114,8 @@ impl ScoreClass {
                     &raw const (*(*std::cell::LazyCell::force_mut(&mut *&raw mut PlayerPtr_30))
                         .cast_const()),
                 )
-            }) - (i as i64))
-                > (500_i64))
+            }) - (i))
+                > (500))
             {
                 add += 30;
             }
@@ -2106,18 +2124,17 @@ impl ScoreClass {
                     &raw const (*(*std::cell::LazyCell::force_mut(&mut *&raw mut PlayerPtr_30))
                         .cast_const()),
                 )
-            }) - (i as i64))
-                > (1000_i64))
+            }) - (i))
+                > (1000))
             {
-                add = ((add as i64)
-                    + ((unsafe {
-                        HouseClass::Available_Money(
-                            &raw const (*(*std::cell::LazyCell::force_mut(
-                                &mut *&raw mut PlayerPtr_30,
-                            ))
-                            .cast_const()),
-                        )
-                    }) / (40_i64))) as i32;
+                add += ((unsafe {
+                    HouseClass::Available_Money(
+                        &raw const (*(*std::cell::LazyCell::force_mut(
+                            &mut *&raw mut PlayerPtr_30,
+                        ))
+                        .cast_const()),
+                    )
+                }) / (40));
             }
             if ((add) < (minval)) {
                 add = minval;
@@ -2136,14 +2153,14 @@ impl ScoreClass {
                     this,
                     (c"%d".as_ptr()).cast_mut(),
                     i,
-                    ((unsafe {
+                    (unsafe {
                         HouseClass::Available_Money(
                             &raw const (*(*std::cell::LazyCell::force_mut(
                                 &mut *&raw mut PlayerPtr_30,
                             ))
                             .cast_const()),
                         )
-                    }) as i32),
+                    }),
                     _xpos,
                     _ypos,
                 )
@@ -2509,7 +2526,7 @@ pub unsafe fn Animate_Cursor_79(mut pos: i32, mut ypos: i32) {
         )
     });
     if !((unsafe {
-        CDTimerClass_SystemTimerClass_::to_i64(
+        CDTimerClass_SystemTimerClass_::to_i32(
             &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut _timer_82)),
         )
     }) != 0)
@@ -2518,7 +2535,7 @@ pub unsafe fn Animate_Cursor_79(mut pos: i32, mut ypos: i32) {
         (unsafe {
             CDTimerClass_SystemTimerClass_::operator_assign_8(
                 &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut _timer_82)),
-                5_i64,
+                5,
             )
         });
     }
@@ -2641,12 +2658,12 @@ pub unsafe fn New_Infantry_Anim_84(mut index: i32, mut anim: i32) {
     } else {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut InfantryMan_52))[(index) as usize].delay =
             (((unsafe {
-                NonCriticalRandomClass::to_u64(
+                NonCriticalRandomClass::to_u32(
                     &raw const (*std::cell::LazyCell::force_mut(
                         &mut *&raw mut NonCriticalRandomNumber_37,
                     )),
                 )
-            }) & (15_u64)) as libc::c_char);
+            }) & (15_u32)) as libc::c_char);
     }
 }
 pub unsafe fn Draw_Bar_Graphs_68(mut i: i32, mut gkilled: i32, mut nkilled: i32) {
@@ -2693,14 +2710,14 @@ pub unsafe fn Draw_Bar_Graphs_68(mut i: i32, mut gkilled: i32, mut nkilled: i32)
                     (unsafe {
                         New_Infantry_Anim_84(
                             ((i) / (11)),
-                            (((DoType_DO_GUN_DEATH as u64).wrapping_add(
+                            (((DoType_DO_GUN_DEATH as u32).wrapping_add(
                                 ((unsafe {
-                                    NonCriticalRandomClass::to_u64(
+                                    NonCriticalRandomClass::to_u32(
                                         &raw const (*std::cell::LazyCell::force_mut(
                                             &mut *&raw mut NonCriticalRandomNumber_37,
                                         )),
                                     )
-                                }) & (3_u64)),
+                                }) & (3_u32)),
                             )) as i32),
                         )
                     });
@@ -2753,14 +2770,14 @@ pub unsafe fn Draw_Bar_Graphs_68(mut i: i32, mut gkilled: i32, mut nkilled: i32)
                     (unsafe {
                         New_Infantry_Anim_84(
                             (((10) / (2)) + ((i) / (11))),
-                            (((DoType_DO_GUN_DEATH as u64).wrapping_add(
+                            (((DoType_DO_GUN_DEATH as u32).wrapping_add(
                                 ((unsafe {
-                                    NonCriticalRandomClass::to_u64(
+                                    NonCriticalRandomClass::to_u32(
                                         &raw const (*std::cell::LazyCell::force_mut(
                                             &mut *&raw mut NonCriticalRandomNumber_37,
                                         )),
                                     )
-                                }) & (3_u64)),
+                                }) & (3_u32)),
                             )) as i32),
                         )
                     });
@@ -2823,10 +2840,8 @@ impl ScoreClass {
         (*this).NHarvested = 0;
         (*this).GHarvested = 0;
         (*this).CHarvested = 0;
-        (*this).ElapsedTime = 0_u64;
-        (unsafe {
-            TTimerClass_SystemTimerClass_::operator_assign_8(&raw mut (*this).RealTime, 0_i64)
-        });
+        (*this).ElapsedTime = 0_u32;
+        (unsafe { TTimerClass_SystemTimerClass_::operator_assign_8(&raw mut (*this).RealTime, 0) });
         (*this).ChangingGun = std::ptr::null_mut();
     }
 }
@@ -2853,9 +2868,9 @@ impl DefaultConstructibleUnsafe for TextBlitClass {
 unsafe impl ScoreAnimClass for ScoreCredsClass {
     unsafe fn Update(&mut self) {
         let oldpage: *mut GraphicBufferClass = std::ptr::null_mut();
-        if !((unsafe { CDTimerClass_SystemTimerClass_::to_i64(&raw const self.Timer) }) != 0) {
+        if !((unsafe { CDTimerClass_SystemTimerClass_::to_i32(&raw const self.Timer) }) != 0) {
             (unsafe {
-                let _value: i64 = (self.TimerReset as i64);
+                let _value: i32 = self.TimerReset;
                 CDTimerClass_SystemTimerClass_::operator_assign_8(&raw mut self.Timer, _value)
             });
             if ((*self.Stage.prefix_inc()) >= (self.MaxStage)) {
@@ -2900,9 +2915,9 @@ unsafe impl ScoreAnimClass for ScoreCredsClass {
     }
     unsafe fn Update(&mut self) {
         let oldpage: *mut GraphicBufferClass = std::ptr::null_mut();
-        if !((unsafe { CDTimerClass_SystemTimerClass_::to_i64(&raw const self.Timer) }) != 0) {
+        if !((unsafe { CDTimerClass_SystemTimerClass_::to_i32(&raw const self.Timer) }) != 0) {
             (unsafe {
-                let _value: i64 = (self.TimerReset as i64);
+                let _value: i32 = self.TimerReset;
                 CDTimerClass_SystemTimerClass_::operator_assign_8(&raw mut self.Timer, _value)
             });
             if ((*self.Stage.prefix_inc()) >= (self.MaxStage)) {
@@ -2977,10 +2992,8 @@ unsafe impl ScoreAnimClass for ScorePrintClass {
             };
             return;
         }
-        if !((unsafe { CDTimerClass_SystemTimerClass_::to_i64(&raw const self.Timer) }) != 0) {
-            (unsafe {
-                CDTimerClass_SystemTimerClass_::operator_assign_8(&raw mut self.Timer, 1_i64)
-            });
+        if !((unsafe { CDTimerClass_SystemTimerClass_::to_i32(&raw const self.Timer) }) != 0) {
+            (unsafe { CDTimerClass_SystemTimerClass_::operator_assign_8(&raw mut self.Timer, 1) });
             let pos: i32 = ((self.XPos) + ((self.Stage) * ((6) * (1))));
             if (self.Stage != 0) {
                 (unsafe { Set_Font_Palette_48(self.PrimaryPalette) });
@@ -3094,10 +3107,8 @@ unsafe impl ScoreAnimClass for ScorePrintClass {
             };
             return;
         }
-        if !((unsafe { CDTimerClass_SystemTimerClass_::to_i64(&raw const self.Timer) }) != 0) {
-            (unsafe {
-                CDTimerClass_SystemTimerClass_::operator_assign_8(&raw mut self.Timer, 1_i64)
-            });
+        if !((unsafe { CDTimerClass_SystemTimerClass_::to_i32(&raw const self.Timer) }) != 0) {
+            (unsafe { CDTimerClass_SystemTimerClass_::operator_assign_8(&raw mut self.Timer, 1) });
             let pos: i32 = ((self.XPos) + ((self.Stage) * ((6) * (1))));
             if (self.Stage != 0) {
                 (unsafe { Set_Font_Palette_48(self.PrimaryPalette) });
@@ -3184,10 +3195,8 @@ unsafe impl ScoreAnimClass for ScorePrintClass {
 }
 unsafe impl ScoreAnimClass for ScoreScaleClass {
     unsafe fn Update(&mut self) {
-        if !((unsafe { CDTimerClass_SystemTimerClass_::to_i64(&raw const self.Timer) }) != 0) {
-            (unsafe {
-                CDTimerClass_SystemTimerClass_::operator_assign_8(&raw mut self.Timer, 1_i64)
-            });
+        if !((unsafe { CDTimerClass_SystemTimerClass_::to_i32(&raw const self.Timer) }) != 0) {
+            (unsafe { CDTimerClass_SystemTimerClass_::operator_assign_8(&raw mut self.Timer, 1) });
             if ((self.Stage) != (5)) {
                 let destx: i32 = (((*std::cell::LazyCell::force_mut(&mut *&raw mut _destx_49))
                     [((self.Stage) + (1)) as usize])
@@ -3332,10 +3341,8 @@ unsafe impl ScoreAnimClass for ScoreScaleClass {
         }
     }
     unsafe fn Update(&mut self) {
-        if !((unsafe { CDTimerClass_SystemTimerClass_::to_i64(&raw const self.Timer) }) != 0) {
-            (unsafe {
-                CDTimerClass_SystemTimerClass_::operator_assign_8(&raw mut self.Timer, 1_i64)
-            });
+        if !((unsafe { CDTimerClass_SystemTimerClass_::to_i32(&raw const self.Timer) }) != 0) {
+            (unsafe { CDTimerClass_SystemTimerClass_::operator_assign_8(&raw mut self.Timer, 1) });
             if ((self.Stage) != (5)) {
                 let destx: i32 = (((*std::cell::LazyCell::force_mut(&mut *&raw mut _destx_49))
                     [((self.Stage) + (1)) as usize])
@@ -3483,9 +3490,9 @@ unsafe impl ScoreAnimClass for ScoreScaleClass {
 unsafe impl ScoreAnimClass for ScoreTimeClass {
     unsafe fn Update(&mut self) {
         let oldpage: *mut GraphicBufferClass = std::ptr::null_mut();
-        if !((unsafe { CDTimerClass_SystemTimerClass_::to_i64(&raw const self.Timer) }) != 0) {
+        if !((unsafe { CDTimerClass_SystemTimerClass_::to_i32(&raw const self.Timer) }) != 0) {
             (unsafe {
-                let _value: i64 = (self.TimerReset as i64);
+                let _value: i32 = self.TimerReset;
                 CDTimerClass_SystemTimerClass_::operator_assign_8(&raw mut self.Timer, _value)
             });
             if ((*self.Stage.prefix_inc()) >= (self.MaxStage)) {
@@ -3518,9 +3525,9 @@ unsafe impl ScoreAnimClass for ScoreTimeClass {
     }
     unsafe fn Update(&mut self) {
         let oldpage: *mut GraphicBufferClass = std::ptr::null_mut();
-        if !((unsafe { CDTimerClass_SystemTimerClass_::to_i64(&raw const self.Timer) }) != 0) {
+        if !((unsafe { CDTimerClass_SystemTimerClass_::to_i32(&raw const self.Timer) }) != 0) {
             (unsafe {
-                let _value: i64 = (self.TimerReset as i64);
+                let _value: i32 = self.TimerReset;
                 CDTimerClass_SystemTimerClass_::operator_assign_8(&raw mut self.Timer, _value)
             });
             if ((*self.Stage.prefix_inc()) >= (self.MaxStage)) {

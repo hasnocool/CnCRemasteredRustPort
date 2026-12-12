@@ -1,4 +1,12 @@
 use std::ffi::{c_char, c_void};
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub unsafe trait FileClass {
     unsafe fn File_Name(&self) -> *const c_char;
     unsafe fn Set_Name(&mut self, filename: *const c_char) -> *const c_char;
@@ -8,15 +16,15 @@ pub unsafe trait FileClass {
     unsafe fn Is_Open(&self) -> i32;
     unsafe fn Open_8(&mut self, filename: *const c_char, rights: i32) -> i32;
     unsafe fn Open_9(&mut self, rights: i32) -> i32;
-    unsafe fn Read(&mut self, buffer: *mut c_void, size: i64) -> i64;
-    unsafe fn Seek(&mut self, pos: i64, dir: i32) -> i64;
-    unsafe fn Size(&mut self) -> i64;
-    unsafe fn Write(&mut self, buffer: *const c_void, size: i64) -> i64;
+    unsafe fn Read(&mut self, buffer: *mut c_void, size: i32) -> i32;
+    unsafe fn Seek(&mut self, pos: i32, dir: i32) -> i32;
+    unsafe fn Size(&mut self) -> i32;
+    unsafe fn Write(&mut self, buffer: *const c_void, size: i32) -> i32;
     unsafe fn Close(&mut self);
-    unsafe fn Get_Date_Time(&mut self) -> u64 {
-        return ((0) as u64);
+    unsafe fn Get_Date_Time(&mut self) -> u32 {
+        return ((0) as u32);
     }
-    unsafe fn Set_Date_Time(&mut self, _a0: u64) -> bool {
+    unsafe fn Set_Date_Time(&mut self, _a0: u32) -> bool {
         return (false);
     }
     unsafe fn Error(&mut self, error: i32, canretry: i32, filename: *const c_char);

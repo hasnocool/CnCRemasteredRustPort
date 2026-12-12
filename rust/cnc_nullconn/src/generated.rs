@@ -1,4 +1,8 @@
 use std::ffi::{c_char, c_void};
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 #[repr(C)]
 #[derive(Copy, Clone, Default)]
 pub struct CommHeaderType {
@@ -76,7 +80,7 @@ impl NullModemConnClass {
                 std::alloc::Layout::from_size_align_unchecked(__len, 1),
             ) as *mut c_char
         };
-    
+
         (&raw mut (*this).PortHandle).write(std::ptr::null_mut());
         (&raw mut (*this).SendBuf).write(std::ptr::null_mut());
         (*this).PortHandle = std::ptr::null_mut();
@@ -131,7 +135,7 @@ pub unsafe fn Actual_Max_Packet(this: *mut Self) -> u32 {
         (*this).NumSendAck = 0_u32;
         (*this).LastSeqID = 4294967295_u32;
         (*this).LastReadID = 4294967295_u32;
-    
+
     }
         (*this).PortHandle = port_handle;
         }

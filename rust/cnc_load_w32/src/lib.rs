@@ -46,10 +46,10 @@ use std::ffi::{c_char, c_void};
 pub const MEM_NORMAL: u32 = 0;
 pub const MEM_CLEAR: u32 = 2;
 
-pub fn load_data(name: *const c_char, ptr: *mut c_void, size: u64) -> u64 {
+pub fn load_data(name: *const c_char, ptr: *mut c_void, size: u32) -> u32 {
     unsafe { generated::Load_Data(name, ptr, size) }
 }
-pub fn write_data(name: *const c_char, ptr: *mut c_void, size: u64) -> u64 {
+pub fn write_data(name: *const c_char, ptr: *mut c_void, size: u32) -> u32 {
     unsafe { generated::Write_Data(name, ptr, size) }
 }
 pub fn load_alloc_data(name: *const c_char, flags: u32) -> *mut c_void {
@@ -60,10 +60,10 @@ pub fn load_uncompress(
     uncomp: *mut BufferClass,
     dest: *mut BufferClass,
     reserved: *mut c_void,
-) -> u64 {
+) -> u32 {
     unsafe { generated::Load_Uncompress(file, uncomp, dest, reserved) }
 }
-pub fn uncompress_data(src: *const c_void, dst: *mut c_void) -> u64 {
+pub fn uncompress_data(src: *const c_void, dst: *mut c_void) -> u32 {
     unsafe { generated::Uncompress_Data(src, dst) }
 }
 pub fn free_block(p: *const c_void) {
@@ -71,7 +71,7 @@ pub fn free_block(p: *const c_void) {
         generated::Free(p);
     }
 }
-pub fn new_buffer_user(ptr: *mut c_void, size: i64) -> *mut BufferClass {
+pub fn new_buffer_user(ptr: *mut c_void, size: i32) -> *mut BufferClass {
     let p = Box::leak(Box::new(unsafe { std::mem::zeroed::<BufferClass>() }));
     unsafe {
         BufferClass::construct_2(p, ptr, size);
@@ -81,7 +81,7 @@ pub fn new_buffer_user(ptr: *mut c_void, size: i64) -> *mut BufferClass {
 pub fn buffer_ptr(this: *mut BufferClass) -> *mut c_void {
     unsafe { BufferClass::Get_Buffer(this) }
 }
-pub fn buffer_size(this: *mut BufferClass) -> i64 {
+pub fn buffer_size(this: *mut BufferClass) -> i32 {
     unsafe { BufferClass::Get_Size(this) }
 }
 pub fn recorder_reset() {
@@ -100,7 +100,7 @@ pub fn recorder_open_calls() -> i32 {
 }
 
 #[no_mangle]
-pub extern "C" fn cnc_load_w32_load_data(name: *const c_char, ptr: *mut c_void, size: u64) -> u64 {
+pub extern "C" fn cnc_load_w32_load_data(name: *const c_char, ptr: *mut c_void, size: u32) -> u32 {
     if name.is_null() {
         return 0;
     }
@@ -110,7 +110,7 @@ pub extern "C" fn cnc_load_w32_load_data(name: *const c_char, ptr: *mut c_void, 
     load_data(name, ptr, size)
 }
 #[no_mangle]
-pub extern "C" fn cnc_load_w32_write_data(name: *const c_char, ptr: *mut c_void, size: u64) -> u64 {
+pub extern "C" fn cnc_load_w32_write_data(name: *const c_char, ptr: *mut c_void, size: u32) -> u32 {
     if name.is_null() {
         return 0;
     }
@@ -132,7 +132,7 @@ pub extern "C" fn cnc_load_w32_load_uncompress(
     uncomp: *mut BufferClass,
     dest: *mut BufferClass,
     reserved: *mut c_void,
-) -> u64 {
+) -> u32 {
     if file.is_null() {
         return 0;
     }
@@ -145,7 +145,7 @@ pub extern "C" fn cnc_load_w32_load_uncompress(
     load_uncompress(file, uncomp, dest, reserved)
 }
 #[no_mangle]
-pub extern "C" fn cnc_load_w32_uncompress_data(src: *const c_void, dst: *mut c_void) -> u64 {
+pub extern "C" fn cnc_load_w32_uncompress_data(src: *const c_void, dst: *mut c_void) -> u32 {
     uncompress_data(src, dst)
 }
 #[no_mangle]
@@ -153,7 +153,7 @@ pub extern "C" fn cnc_load_w32_free_block(p: *const c_void) {
     free_block(p);
 }
 #[no_mangle]
-pub extern "C" fn cnc_load_w32_new_buffer_user(ptr: *mut c_void, size: i64) -> *mut BufferClass {
+pub extern "C" fn cnc_load_w32_new_buffer_user(ptr: *mut c_void, size: i32) -> *mut BufferClass {
     new_buffer_user(ptr, size)
 }
 #[no_mangle]
@@ -164,7 +164,7 @@ pub extern "C" fn cnc_load_w32_buffer_ptr(this: *mut BufferClass) -> *mut c_void
     buffer_ptr(this)
 }
 #[no_mangle]
-pub extern "C" fn cnc_load_w32_buffer_size(this: *mut BufferClass) -> i64 {
+pub extern "C" fn cnc_load_w32_buffer_size(this: *mut BufferClass) -> i32 {
     if this.is_null() {
         return 0;
     }

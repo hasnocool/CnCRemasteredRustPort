@@ -6,6 +6,10 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub type RTTIType = u8;
 pub const RTTIType_RTTI_NONE: RTTIType = 0;
 pub const RTTIType_RTTI_INFANTRY: RTTIType = 1;
@@ -1244,8 +1248,7 @@ impl SmudgeClass {
                 std::ptr::null(),
                 std::ptr::null(),
                 tbuffer,
-                (((*std::cell::LazyCell::force_mut(&mut *&raw mut ShapeBufferSize_26))
-                    - (len as i64)) as i32),
+                ((*std::cell::LazyCell::force_mut(&mut *&raw mut ShapeBufferSize_26)) - (len)),
                 buffer,
             )
         });
@@ -1446,6 +1449,14 @@ impl SmudgeClass {
         }
     }
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub unsafe fn stub_strupr_38(mut s: *mut libc::c_char) -> *mut libc::c_char {
     {
         let mut p: *mut libc::c_char = s;
@@ -2405,8 +2416,8 @@ pub static mut ScenarioInit_23: std::cell::LazyCell<i32> =
 pub static mut GameToPlay_24: std::cell::LazyCell<GameEnum> =
     std::cell::LazyCell::new(|| unsafe { GameEnum_GAME_NORMAL });
 pub static mut CrateCount_25: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
-pub static mut ShapeBufferSize_26: std::cell::LazyCell<i64> =
-    std::cell::LazyCell::new(|| unsafe { 65536_i64 });
+pub static mut ShapeBufferSize_26: std::cell::LazyCell<i32> =
+    std::cell::LazyCell::new(|| unsafe { 65536 });
 pub static mut Smudges_30: std::cell::LazyCell<SmudgeHeapClass> =
     std::cell::LazyCell::new(|| unsafe {
         {

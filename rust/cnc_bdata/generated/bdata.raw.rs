@@ -6,6 +6,14 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 #[repr(C)]
 #[derive(
     Copy,
@@ -696,17 +704,17 @@ impl CCINIClass {
         this: *const Self,
         mut section: *const libc::c_char,
         mut entry: *const libc::c_char,
-        mut _a2: i64,
-    ) -> i64 {
-        return (((unsafe { CNC_Hash_19(section, entry) }) & (65535_u32)) as i64);
+        mut _a2: i32,
+    ) -> i32 {
+        return (((unsafe { CNC_Hash_19(section, entry) }) & (65535_u32)) as i32);
     }
     pub unsafe fn Get_Owners(
         this: *const Self,
         mut section: *const libc::c_char,
         mut entry: *const libc::c_char,
-        mut _a2: i64,
-    ) -> i64 {
-        return (((unsafe { CNC_Hash_19(section, entry) }) & (65535_u32)) as i64);
+        mut _a2: i32,
+    ) -> i32 {
+        return (((unsafe { CNC_Hash_19(section, entry) }) & (65535_u32)) as i32);
     }
     pub unsafe fn Get_String(
         this: *const Self,
@@ -1259,13 +1267,13 @@ pub struct TechnoTypeClass {
     pub SightRange: i32,
     pub Cost: i32,
     pub Level: u32,
-    pub Prerequisite: i64,
+    pub Prerequisite: i32,
     pub Risk: i32,
     pub Reward: i32,
     pub MaxSpeed: MPHType,
     pub Speed: SpeedType,
     pub MaxAmmo: i32,
-    pub Ownable: i64,
+    pub Ownable: i32,
     pub CameoData: *const ::libc::c_void,
     pub Rotation: i32,
     pub ROT: i32,
@@ -1301,13 +1309,13 @@ impl TechnoTypeClass {
         (&raw mut (*this).SightRange).write(0_i32);
         (&raw mut (*this).Cost).write(0_i32);
         (&raw mut (*this).Level).write(0_u32);
-        (&raw mut (*this).Prerequisite).write(0_i64);
+        (&raw mut (*this).Prerequisite).write(0_i32);
         (&raw mut (*this).Risk).write(0_i32);
         (&raw mut (*this).Reward).write(0_i32);
         (&raw mut (*this).MaxSpeed).write(0_u8);
         (&raw mut (*this).Speed).write((0 as libc::c_char));
         (&raw mut (*this).MaxAmmo).write(0_i32);
-        (&raw mut (*this).Ownable).write(0_i64);
+        (&raw mut (*this).Ownable).write(0_i32);
         (&raw mut (*this).CameoData).write(std::ptr::null());
         (&raw mut (*this).Rotation).write(0_i32);
         (&raw mut (*this).ROT).write(0_i32);
@@ -1367,13 +1375,13 @@ impl TechnoTypeClass {
         (&raw mut (*this).SightRange).write(0);
         (&raw mut (*this).Cost).write(0);
         (&raw mut (*this).Level).write((-1_i32 as u32));
-        (&raw mut (*this).Prerequisite).write(0_i64);
+        (&raw mut (*this).Prerequisite).write(0_i32);
         (&raw mut (*this).Risk).write(0);
         (&raw mut (*this).Reward).write(0);
         (&raw mut (*this).MaxSpeed).write(MPHType_MPH_IMMOBILE);
         (&raw mut (*this).Speed).write(speed);
         (&raw mut (*this).MaxAmmo).write(-1_i32);
-        (&raw mut (*this).Ownable).write(0_i64);
+        (&raw mut (*this).Ownable).write(0);
         (&raw mut (*this).CameoData).write(std::ptr::null());
         (&raw mut (*this).Rotation).write(rotation);
         (&raw mut (*this).ROT).write(0);
@@ -1480,7 +1488,7 @@ impl TechnoTypeClass {
             });
             (*this).Prerequisite = (unsafe {
                 let _section: *const libc::c_char = (unsafe { AbstractTypeClass::Name(this) });
-                let _arg2: i64 = (*this).Prerequisite;
+                let _arg2: i32 = (*this).Prerequisite;
                 CCINIClass::Get_Buildings(
                     &raw const (*ini),
                     _section,
@@ -1557,7 +1565,7 @@ impl TechnoTypeClass {
             };
             (*this).Ownable = (unsafe {
                 let _section: *const libc::c_char = (unsafe { AbstractTypeClass::Name(this) });
-                let _arg2: i64 = (*this).Ownable;
+                let _arg2: i32 = (*this).Ownable;
                 CCINIClass::Get_Owners(&raw const (*ini), _section, c"Owner".as_ptr(), _arg2)
             });
             (*this).IsCrew = ((unsafe {
@@ -6345,6 +6353,10 @@ impl BuildingTypeClass {
         return (305);
     }
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 impl BuildingClass {
     pub unsafe fn construct(this: *mut Self, mut type_: StructType, mut house: HousesType) {
         (&raw mut (*this).Type).write(type_);

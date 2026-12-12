@@ -51,3 +51,20 @@ when a real translation (`src/generated.rs` with live code) lands.
 
 Verification for the 39 crates above: `cargo test --tests` and clippy pass
 with 0 tests (nothing to run). Waivers recorded wave-3 (fix/1to1-blockers-wave3).
+
+## ABI waivers (de-virtualised polymorphic classes)
+
+The cpp2rust translation drops the C++ vptr and widens `:1` bitfields to whole
+words. Deliberate, not drift: the extracted closures carry no object model that
+would dispatch through the vtable, and no consumer overlays C++ memory onto the
+Rust side -- the differential harness reads every Rust answer through an
+`extern "C"` accessor on an opaque pointer, and the game's DLL interface only
+touches game objects with member access compiled into the C++ side. Instead of
+matching the vptr ABI, both layouts stay pinned loudly on each side:
+
+| Crate | Original | Waiver | Evidence |
+|---|---|---|---|
+| cnc_abstract | REDALERT/ABSTRACT.H:77,84,91 | Rust `AbstractClass` keeps no vptr; `IsActive`/`IsRecentlyCreated` are whole `u32` words at offsets 16/20 of a 24-byte struct (`rust/cnc_abstract/src/generated.rs:248-254`). C++ offsets pinned by `static_assert` in `cpp/harness/abstract_diff.cpp`, Rust offsets by const asserts in `rust/cnc_abstract/src/lib.rs`, regen pinned by `tools/patch_abstract_output.py` | `unsigned IsActive:1` at ABSTRACT.H:77, `unsigned IsRecentlyCreated:1` at :84, `virtual ~AbstractClass` at :91; harness boundary `cpp/harness/abstract_diff.cpp:16-46`; DLL interface member access only (`REDALERT/DLLInterface.cpp:3748`) |
+
+Revisit if a consumer ever shares an `AbstractClass` object across the C++/Rust
+boundary; the vptr then returns through the regen pipeline, never a hand edit.

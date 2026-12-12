@@ -9,15 +9,15 @@ gadget list built inside ``Process``. ``descdlgstub.h`` supplies the closure:
 constructor bodies, the shipped ``Add_Tail``/``Draw_All``/``Draw_Me`` bodies,
 and a scripted key source in place of the game input loop.
 
-cpp2rust does not emit the base/derived markers that
-``normalize_cpp2rust.py`` hoists fields from, so this post-pass performs the
-same flatten at the Rust level for the four derived gadget classes, then
-restores the base initialisers the translation cannot see:
+``normalize_cpp2rust.py`` hoists the base fields for the four derived
+gadget classes via ``hierarchy.json`` (hoist_only pairs); this post-pass
+then restores the base initialisers the translation cannot see:
 
-1. **The flattened prefixes.** ``ControlClass`` gets the whole
-   ``GadgetClass`` prefix; ``ToggleClass`` gets ``ControlClass``'s; and
-   ``TextButtonClass``/``EditClass`` get theirs. The field order is the shipped
-   base-then-owned order, so a derived pointer is a valid base pointer.
+1. **The flattened prefixes** (done by the normaliser). ``ControlClass``
+   gets the whole ``GadgetClass`` prefix; ``ToggleClass`` gets
+   ``ControlClass``'s; and ``TextButtonClass``/``EditClass`` get theirs.
+   The field order is the shipped base-then-owned order, so a derived
+   pointer is a valid base pointer.
 2. **The base initialisers.** The raw ``construct`` functions only initialise
    the struct's own fields. Each gets its shipped base-constructor call,
    transcribed: ``ControlClass`` -> ``GadgetClass``; ``ToggleClass`` ->
@@ -46,52 +46,6 @@ import re
 import sys
 from pathlib import Path
 
-# The flattened base prefixes, in shipped base-then-owned order.
-GADGET_FIELDS = (
-    "    pub X: i32,\n"
-    "    pub Y: i32,\n"
-    "    pub Width: i32,\n"
-    "    pub Height: i32,\n"
-    "    pub Flags: u32,\n"
-    "    pub IsToRepaint: u32,\n"
-    "    pub IsSticky: u32,\n"
-    "    pub IsDisabled: u32,\n"
-    "    pub Next: *mut GadgetClass,\n"
-    "    pub Prev: *mut GadgetClass,\n"
-    "    pub CNC_Kind: u32,\n"
-    "    pub CNC_ID: u32,\n"
-)
-
-CONTROL_FIELDS = GADGET_FIELDS + (
-    "    pub ID: u32,\n"
-)
-
-TOGGLE_EXTRA = (
-    "    pub IsPressed: u32,\n"
-    "    pub IsOn: u32,\n"
-    "    pub IsToggleType: u32,\n"
-)
-
-TOGGLE_FIELDS = CONTROL_FIELDS + TOGGLE_EXTRA
-
-TEXTBUTTON_EXTRA = (
-    "    pub String: *const c_char,\n"
-    "    pub PrintFlags: u32,\n"
-    "    pub IsBlackBorder: u32,\n"
-)
-
-TEXTBUTTON_FIELDS = TOGGLE_FIELDS + TEXTBUTTON_EXTRA
-
-EDIT_EXTRA = (
-    "    pub String: *mut c_char,\n"
-    "    pub MaxLength: i32,\n"
-    "    pub Length: i32,\n"
-    "    pub TextFlags: u32,\n"
-    "    pub EditFlags: i32,\n"
-    "    pub IsReadOnly: i32,\n"
-)
-
-EDIT_FIELDS = CONTROL_FIELDS + EDIT_EXTRA
 
 RECORDER_REPLACEMENTS = (
     (r"CNC_Record_AddTail_\d+", "crate::rec_add_tail"),
@@ -122,14 +76,6 @@ def replace_once(text: str, old: str, new: str, what: str) -> str:
     return text.replace(old, new, 1)
 
 
-def replace_struct(text: str, name: str, fields: str) -> str:
-    pattern = re.compile(r"pub struct %s \{\n(?:    pub [^\n]*\n)*\}" % name)
-    matches = pattern.findall(text)
-    if len(matches) != 1:
-        raise SystemExit(
-            "patch_descdlg_output: the %s struct occurs %d times, expected once"
-            % (name, len(matches)))
-    return pattern.sub("pub struct %s {\n%s}" % (name, fields), text, count=1)
 
 
 def assert_shape(text: str) -> None:
@@ -192,12 +138,6 @@ def assert_shape(text: str) -> None:
         raise SystemExit("patch_descdlg_output: expected exactly one Input call")
 
 
-def flatten_structs(text: str) -> str:
-    text = replace_struct(text, "ControlClass", CONTROL_FIELDS)
-    text = replace_struct(text, "ToggleClass", TOGGLE_FIELDS)
-    text = replace_struct(text, "TextButtonClass", TEXTBUTTON_FIELDS)
-    text = replace_struct(text, "EditClass", EDIT_FIELDS)
-    return text
 
 
 def restore_base_constructors(text: str) -> str:
@@ -337,13 +277,43 @@ def route_closure(text: str) -> str:
     return text
 
 
+def strip_hoist_blank_lines(text: str, expected: dict) -> str:
+    """Remove blank lines the normaliser's hoist inserted in derived
+    struct bodies (one after each hoisted block)."""
+    for name, count in expected.items():
+        marker = "pub struct %s {" % name
+        i = text.index(marker)
+        brace = i + len(marker) - 1
+        depth = 0
+        for k in range(brace, len(text)):
+            if text[k] == "{":
+                depth += 1
+            elif text[k] == "}":
+                depth -= 1
+                if depth == 0:
+                    break
+        lines = text[brace + 1:k].split("\n")
+        inner = lines[1:-1]
+        kept = [line for line in inner if line.strip()]
+        removed = len(inner) - len(kept)
+        if removed != count:
+            raise SystemExit(
+                "patch_descdlg_output: %s has %d hoist blank lines, "
+                "expected %d" % (name, removed, count))
+        text = (text[:brace + 1] + "\n" + "\n".join(kept) + "\n"
+                + text[k:])
+    return text
+
+
 def main() -> int:
     if len(sys.argv) != 3:
         raise SystemExit("usage: patch_descdlg_output.py IN.rs OUT.rs")
     source = Path(sys.argv[1])
     text = source.read_text()
     assert_shape(text)
-    text = flatten_structs(text)
+    text = strip_hoist_blank_lines(text, {
+        "ControlClass": 1, "ToggleClass": 2,
+        "TextButtonClass": 3, "EditClass": 2})
     text = restore_base_constructors(text)
     text = fix_gadget_constructor(text)
     text = flatten_calls(text)

@@ -1,3 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // The closure `REDALERT/CREDITS.CPP` needs from the object model -- the Red
 // Alert copy.
 //
@@ -190,7 +195,7 @@ extern RemapControlType ColorRemaps[PCOLOR_COUNT];
 ** (`CREDITS.CPP:116-118`): the shipped declaration is varargs, but the only
 ** call this closure reaches passes exactly one trailing value. */
 void Fancy_Text_Print(char const *text, unsigned x, unsigned y,
-	RemapControlType * fore, unsigned back, TextPrintType flag, long value);
+	RemapControlType * fore, unsigned back, TextPrintType flag, cnc_long value);
 
 /* `EXTERNS.H:127` and `GBUFFER.H:528-530`: the seen page, narrowed to the one
 ** accessor this unit reaches. */
@@ -204,7 +209,7 @@ class GraphicViewPortClass {
 extern GraphicViewPortClass SeenBuff;
 
 /* `JSHELL.H:344`: the frame counter the timer regulator reads. */
-extern long Frame;
+extern cnc_long Frame;
 
 /* `FTIMER.H:460-476`'s `CDTimerClass<FrameTimerClass>`, flattened onto the
 ** reached members with the inherited `BasicTimerClass<T>`'s `Frame`-driven
@@ -212,7 +217,7 @@ extern long Frame;
 ** `BasicTimerClass<T>::Value()` is `Timer()-Started`, i.e. `Frame-Started`. */
 class CDTimerClass {
 	public:
-		CDTimerClass(unsigned long set=0) :
+		CDTimerClass(cnc_ulong set=0) :
 			Started(Frame),
 			DelayTime(set),
 			WasStarted(false)
@@ -220,11 +225,11 @@ class CDTimerClass {
 		}
 
 		/* `FTIMER.H:556-567`, with the regulator's value inlined. */
-		unsigned long Value(void) const
+		cnc_ulong Value(void) const
 		{
-			unsigned long remain = DelayTime;
+			cnc_ulong remain = DelayTime;
 			if (Started != 0xFFFFFFFFU) {
-				unsigned long value = (unsigned long)Frame - Started;
+				cnc_ulong value = (cnc_ulong)Frame - Started;
 				if (value < remain) {
 					return(remain - value);
 				} else {
@@ -236,7 +241,7 @@ class CDTimerClass {
 
 		/* `FTIMER.H`'s `CDTimerClass<T>::operator unsigned long`, the same
 		** body as `Value`. */
-		operator unsigned long(void) const
+		operator cnc_ulong(void) const
 		{
 			return(Value());
 		}
@@ -247,8 +252,8 @@ class CDTimerClass {
 			return(Started != 0xFFFFFFFFU);
 		}
 
-		unsigned long Started;
-		unsigned long DelayTime;
+		cnc_ulong Started;
+		cnc_ulong DelayTime;
 		bool WasStarted;
 };
 
@@ -277,13 +282,13 @@ class HouseClass {
 	public:
 		/* `HOUSE.CPP:1758-1762`, with the release build's no-op `Validate`
 		** left out: `return (Credits + Tiberium);`. */
-		long Available_Money(void) const
+		cnc_long Available_Money(void) const
 		{
 			return (Credits + Tiberium);
 		}
 
-		long Tiberium;
-		long Credits;
+		cnc_long Tiberium;
+		cnc_long Credits;
 };
 
 extern HouseClass *PlayerPtr;

@@ -31,7 +31,7 @@
 extern "C" {
 void *cnc_techno_td_new(int house);
 void cnc_techno_td_destroy(void *techno);
-void *cnc_techno_td_new_type(int name, const char *ininame, unsigned char level, long pre,
+void *cnc_techno_td_new_type(int name, const char *ininame, unsigned char level, int pre,
 	bool is_leader, bool is_scanner, bool is_nominal, bool is_transporter, bool is_flammable,
 	bool is_crushable, bool is_stealthy, bool is_selectable, bool is_legal_target,
 	bool is_insignificant, bool is_immune, bool is_theater, bool is_twoshooter,
@@ -89,7 +89,7 @@ int cnc_techno_td_time_to_build(const void *ty, int house);
 int cnc_techno_td_cameo_is_null(const void *ty);
 int cnc_techno_td_legal_placement(const void *ty, int cell);
 int cnc_techno_td_get_cost(const void *ty);
-long cnc_techno_td_get_pre(const void *ty);
+int cnc_techno_td_get_pre(const void *ty);
 int cnc_techno_td_get_level(const void *ty);
 int cnc_techno_td_get_scenario(const void *ty);
 int cnc_techno_td_get_sightrange(const void *ty);

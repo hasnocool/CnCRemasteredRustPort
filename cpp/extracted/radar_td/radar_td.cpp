@@ -1,16 +1,19 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 /* $Header:   F:\projects\c&c\vcs\code\radar.cpv   2.17   16 Oct 1995 16:49:28   JOE_BOSTIC  $ */
@@ -383,7 +386,7 @@ void RadarClass::Draw_It(bool forced)
 					*/
 					for (unsigned int index = 0; index < PixelPtr; index++) {
 						CELL cell = PixelStack[index];
-					  	if (Cell_On_Radar(cell)) {
+						if (Cell_On_Radar(cell)) {
 							(*this)[cell].IsPlot = false;
 							Plot_Radar_Pixel(cell);
 							RadarCursorRedraw |= (*this)[cell].IsRadarCursor;
@@ -402,7 +405,7 @@ void RadarClass::Draw_It(bool forced)
 						for (int y = 0; y < MapCellHeight; y++) {
 							for (int x = 0; x < MapCellWidth; x++) {
 								CELL cell = XY_Cell(MapCellX + x, MapCellY + y);
-							  	if (Cell_On_Radar(cell)) {
+								if (Cell_On_Radar(cell)) {
 
 									if ((*this)[cell].IsPlot) {
 										PixelStack[PixelPtr++] = cell;
@@ -635,7 +638,7 @@ void RadarClass::Render_Infantry(CELL cell, int x, int y, int size)
 void RadarClass::Render_Overlay(CELL cell, int x, int y, int size)
 {
 	OverlayType overlay = (*this)[cell].Overlay;
- 	if (overlay != OVERLAY_NONE) {
+	if (overlay != OVERLAY_NONE) {
 		OverlayTypeClass const * otype = &OverlayTypeClass::As_Reference(overlay);
 
 		if (otype->IsRadarVisible) {
@@ -784,32 +787,32 @@ void RadarClass::Plot_Radar_Pixel(CELL cell)
 
 	if (LogicPage->Lock()) {
 		CellClass * cellptr = &(*this)[cell];
- 		x = RadX + RadOffX + BaseX + (x * ZoomFactor);
- 		y = RadY + RadOffY + BaseY + (y * ZoomFactor);
+		x = RadX + RadOffX + BaseX + (x * ZoomFactor);
+		y = RadY + RadOffY + BaseY + (y * ZoomFactor);
 
- 		/*
- 		**	Determine what (if any) vehicle or unit should be rendered in this blip.
- 		*/
+		/*
+		**	Determine what (if any) vehicle or unit should be rendered in this blip.
+		*/
 		int color=TBLACK;		// Color of the pixel to plot.
- 		if ((*this)[cell].IsVisible || Debug_Unshroud) {
- 			color = cellptr->Cell_Color(true);
- 		} else  {
- 			color = BLACK;
- 		}
+		if ((*this)[cell].IsVisible || Debug_Unshroud) {
+			color = cellptr->Cell_Color(true);
+		} else  {
+			color = BLACK;
+		}
 
 // ST 8/13/96 2:24PM
 //if (cellptr->IsRadarCursor){
 //	color = WHITE;
 //}
 
- 		/*
- 		**	If no color override occurs for this cell, then render the underlying
- 		**	terrain.
- 		*/
+		/*
+		**	If no color override occurs for this cell, then render the underlying
+		**	terrain.
+		*/
 		if (color == TBLACK) {
 			if (ZoomFactor > 1) {
 				void const *ptr;
-				long offset;
+				cnc_long offset;
 				int icon;
 
 				if (cellptr->TType != TEMPLATE_NONE) {
@@ -848,7 +851,7 @@ void RadarClass::Plot_Radar_Pixel(CELL cell)
 		}
 		if (color != BLACK) {
 			Render_Overlay(cell, x, y, ZoomFactor);
-		 	Render_Terrain(cell, x, y, ZoomFactor);
+			Render_Terrain(cell, x, y, ZoomFactor);
 			Render_Infantry(cell, x, y, ZoomFactor);
 		}
 		LogicPage->Unlock();
@@ -1219,7 +1222,7 @@ void RadarClass::Radar_Cursor(int forced)
 							(int)(RadY + RadOffY + BaseY),
 							(int)draw_window.Get_Width(),
 							(int)draw_window.Get_Height(),
-						 	(BOOL)FALSE);
+							(BOOL)FALSE);
 
 		Show_Mouse();
 	}
@@ -1622,7 +1625,7 @@ void RadarClass::Set_Radar_Position(CELL cell)
 				** Blit the section that is actually overlapping.
 				*/
 				if (OverlappedVideoBlits || !HidPage.Get_IsDirectDraw()){
-			  		HidPage.Blit(HidPage,
+					HidPage.Blit(HidPage,
 								(((radx < 0) ? -radx : 0) * ZoomFactor) + RadX + RadOffX + BaseX,
 								(((rady < 0) ? -rady : 0) * ZoomFactor) + RadY + RadOffY + BaseY,
 								(((radx < 0) ? 0 : radx) * ZoomFactor) + RadX+ RadOffX + BaseX,

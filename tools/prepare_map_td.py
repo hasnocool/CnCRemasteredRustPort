@@ -88,10 +88,12 @@ def main():
     vendor_h = (VENDOR / "MAP.H").read_bytes()
     extracted_cpp = (root / "map_td.cpp").read_bytes()
     extracted_h = (root / "map_td.h").read_bytes()
-    if transform_cpp(vendor_cpp.decode()).encode() != extracted_cpp:
+    # cnc_long pin: vendor transforms pinned before compare (extracted already pinned by regen cnc_long pass).
+    from cnc_long import pin_long
+    if pin_long(transform_cpp(vendor_cpp.decode())).encode() != extracted_cpp:
         raise SystemExit("prepare_map_td: map_td.cpp differs from vendor MAP.CPP "
                          "beyond the function.h routing")
-    if transform_header(vendor_h.decode()).encode() != extracted_h:
+    if pin_long(transform_header(vendor_h.decode())).encode() != extracted_h:
         raise SystemExit("prepare_map_td: map_td.h differs from vendor MAP.H beyond "
                          "the include/virtual/appendage transforms")
     print("prepare_map_td: vendor bytes MAP.CPP=%d MAP.H=%d; extracted map_td.cpp=%d map_td.h=%d"

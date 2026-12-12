@@ -1,4 +1,20 @@
 use std::ffi::{c_char, c_void};
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub type anon_0 = u32;
 pub const anon_0_WINDOWX: anon_0 = 0;
 pub const anon_0_WINDOWY: anon_0 = 1;
@@ -63,7 +79,7 @@ unsafe impl<T> Sync for KN_NONE_7_SyncCell<T> {}
 unsafe impl<T> Send for KN_NONE_7_SyncCell<T> {}
 
 unsafe fn __static_init_KN_NONE_7() -> KN_NONE_7_SyncCell<i32> {
-    KN_NONE_7_SyncCell(unsafe {  0 
+    KN_NONE_7_SyncCell(unsafe {  0
     })
 }
 
@@ -96,7 +112,7 @@ unsafe impl<T> Sync for KN_0_8_SyncCell<T> {}
 unsafe impl<T> Send for KN_0_8_SyncCell<T> {}
 
 unsafe fn __static_init_KN_0_8() -> KN_0_8_SyncCell<i32> {
-    KN_0_8_SyncCell(unsafe {  (('0' as c_char) as i32) 
+    KN_0_8_SyncCell(unsafe {  (('0' as c_char) as i32)
     })
 }
 
@@ -129,7 +145,7 @@ unsafe impl<T> Sync for KN_1_9_SyncCell<T> {}
 unsafe impl<T> Send for KN_1_9_SyncCell<T> {}
 
 unsafe fn __static_init_KN_1_9() -> KN_1_9_SyncCell<i32> {
-    KN_1_9_SyncCell(unsafe {  (('1' as c_char) as i32) 
+    KN_1_9_SyncCell(unsafe {  (('1' as c_char) as i32)
     })
 }
 
@@ -162,7 +178,7 @@ unsafe impl<T> Sync for KN_2_10_SyncCell<T> {}
 unsafe impl<T> Send for KN_2_10_SyncCell<T> {}
 
 unsafe fn __static_init_KN_2_10() -> KN_2_10_SyncCell<i32> {
-    KN_2_10_SyncCell(unsafe {  (('2' as c_char) as i32) 
+    KN_2_10_SyncCell(unsafe {  (('2' as c_char) as i32)
     })
 }
 
@@ -195,7 +211,7 @@ unsafe impl<T> Sync for KN_3_11_SyncCell<T> {}
 unsafe impl<T> Send for KN_3_11_SyncCell<T> {}
 
 unsafe fn __static_init_KN_3_11() -> KN_3_11_SyncCell<i32> {
-    KN_3_11_SyncCell(unsafe {  (('3' as c_char) as i32) 
+    KN_3_11_SyncCell(unsafe {  (('3' as c_char) as i32)
     })
 }
 
@@ -228,7 +244,7 @@ unsafe impl<T> Sync for KN_4_12_SyncCell<T> {}
 unsafe impl<T> Send for KN_4_12_SyncCell<T> {}
 
 unsafe fn __static_init_KN_4_12() -> KN_4_12_SyncCell<i32> {
-    KN_4_12_SyncCell(unsafe {  (('4' as c_char) as i32) 
+    KN_4_12_SyncCell(unsafe {  (('4' as c_char) as i32)
     })
 }
 
@@ -261,7 +277,7 @@ unsafe impl<T> Sync for KN_5_13_SyncCell<T> {}
 unsafe impl<T> Send for KN_5_13_SyncCell<T> {}
 
 unsafe fn __static_init_KN_5_13() -> KN_5_13_SyncCell<i32> {
-    KN_5_13_SyncCell(unsafe {  (('5' as c_char) as i32) 
+    KN_5_13_SyncCell(unsafe {  (('5' as c_char) as i32)
     })
 }
 
@@ -294,7 +310,7 @@ unsafe impl<T> Sync for KN_6_14_SyncCell<T> {}
 unsafe impl<T> Send for KN_6_14_SyncCell<T> {}
 
 unsafe fn __static_init_KN_6_14() -> KN_6_14_SyncCell<i32> {
-    KN_6_14_SyncCell(unsafe {  (('6' as c_char) as i32) 
+    KN_6_14_SyncCell(unsafe {  (('6' as c_char) as i32)
     })
 }
 
@@ -327,7 +343,7 @@ unsafe impl<T> Sync for KN_7_15_SyncCell<T> {}
 unsafe impl<T> Send for KN_7_15_SyncCell<T> {}
 
 unsafe fn __static_init_KN_7_15() -> KN_7_15_SyncCell<i32> {
-    KN_7_15_SyncCell(unsafe {  (('7' as c_char) as i32) 
+    KN_7_15_SyncCell(unsafe {  (('7' as c_char) as i32)
     })
 }
 
@@ -360,7 +376,7 @@ unsafe impl<T> Sync for KN_8_16_SyncCell<T> {}
 unsafe impl<T> Send for KN_8_16_SyncCell<T> {}
 
 unsafe fn __static_init_KN_8_16() -> KN_8_16_SyncCell<i32> {
-    KN_8_16_SyncCell(unsafe {  (('8' as c_char) as i32) 
+    KN_8_16_SyncCell(unsafe {  (('8' as c_char) as i32)
     })
 }
 
@@ -393,7 +409,7 @@ unsafe impl<T> Sync for KN_9_17_SyncCell<T> {}
 unsafe impl<T> Send for KN_9_17_SyncCell<T> {}
 
 unsafe fn __static_init_KN_9_17() -> KN_9_17_SyncCell<i32> {
-    KN_9_17_SyncCell(unsafe {  (('9' as c_char) as i32) 
+    KN_9_17_SyncCell(unsafe {  (('9' as c_char) as i32)
     })
 }
 
@@ -426,7 +442,7 @@ unsafe impl<T> Sync for KN_A_18_SyncCell<T> {}
 unsafe impl<T> Send for KN_A_18_SyncCell<T> {}
 
 unsafe fn __static_init_KN_A_18() -> KN_A_18_SyncCell<i32> {
-    KN_A_18_SyncCell(unsafe {  (('A' as c_char) as i32) 
+    KN_A_18_SyncCell(unsafe {  (('A' as c_char) as i32)
     })
 }
 
@@ -459,7 +475,7 @@ unsafe impl<T> Sync for KN_B_19_SyncCell<T> {}
 unsafe impl<T> Send for KN_B_19_SyncCell<T> {}
 
 unsafe fn __static_init_KN_B_19() -> KN_B_19_SyncCell<i32> {
-    KN_B_19_SyncCell(unsafe {  (('B' as c_char) as i32) 
+    KN_B_19_SyncCell(unsafe {  (('B' as c_char) as i32)
     })
 }
 
@@ -492,7 +508,7 @@ unsafe impl<T> Sync for KN_C_20_SyncCell<T> {}
 unsafe impl<T> Send for KN_C_20_SyncCell<T> {}
 
 unsafe fn __static_init_KN_C_20() -> KN_C_20_SyncCell<i32> {
-    KN_C_20_SyncCell(unsafe {  (('C' as c_char) as i32) 
+    KN_C_20_SyncCell(unsafe {  (('C' as c_char) as i32)
     })
 }
 
@@ -525,7 +541,7 @@ unsafe impl<T> Sync for KN_D_21_SyncCell<T> {}
 unsafe impl<T> Send for KN_D_21_SyncCell<T> {}
 
 unsafe fn __static_init_KN_D_21() -> KN_D_21_SyncCell<i32> {
-    KN_D_21_SyncCell(unsafe {  (('D' as c_char) as i32) 
+    KN_D_21_SyncCell(unsafe {  (('D' as c_char) as i32)
     })
 }
 
@@ -558,7 +574,7 @@ unsafe impl<T> Sync for KN_E_22_SyncCell<T> {}
 unsafe impl<T> Send for KN_E_22_SyncCell<T> {}
 
 unsafe fn __static_init_KN_E_22() -> KN_E_22_SyncCell<i32> {
-    KN_E_22_SyncCell(unsafe {  (('E' as c_char) as i32) 
+    KN_E_22_SyncCell(unsafe {  (('E' as c_char) as i32)
     })
 }
 
@@ -591,7 +607,7 @@ unsafe impl<T> Sync for KN_F_23_SyncCell<T> {}
 unsafe impl<T> Send for KN_F_23_SyncCell<T> {}
 
 unsafe fn __static_init_KN_F_23() -> KN_F_23_SyncCell<i32> {
-    KN_F_23_SyncCell(unsafe {  (('F' as c_char) as i32) 
+    KN_F_23_SyncCell(unsafe {  (('F' as c_char) as i32)
     })
 }
 
@@ -624,7 +640,7 @@ unsafe impl<T> Sync for KN_G_24_SyncCell<T> {}
 unsafe impl<T> Send for KN_G_24_SyncCell<T> {}
 
 unsafe fn __static_init_KN_G_24() -> KN_G_24_SyncCell<i32> {
-    KN_G_24_SyncCell(unsafe {  (('G' as c_char) as i32) 
+    KN_G_24_SyncCell(unsafe {  (('G' as c_char) as i32)
     })
 }
 
@@ -657,7 +673,7 @@ unsafe impl<T> Sync for KN_H_25_SyncCell<T> {}
 unsafe impl<T> Send for KN_H_25_SyncCell<T> {}
 
 unsafe fn __static_init_KN_H_25() -> KN_H_25_SyncCell<i32> {
-    KN_H_25_SyncCell(unsafe {  (('H' as c_char) as i32) 
+    KN_H_25_SyncCell(unsafe {  (('H' as c_char) as i32)
     })
 }
 
@@ -690,7 +706,7 @@ unsafe impl<T> Sync for KN_I_26_SyncCell<T> {}
 unsafe impl<T> Send for KN_I_26_SyncCell<T> {}
 
 unsafe fn __static_init_KN_I_26() -> KN_I_26_SyncCell<i32> {
-    KN_I_26_SyncCell(unsafe {  (('I' as c_char) as i32) 
+    KN_I_26_SyncCell(unsafe {  (('I' as c_char) as i32)
     })
 }
 
@@ -723,7 +739,7 @@ unsafe impl<T> Sync for KN_J_27_SyncCell<T> {}
 unsafe impl<T> Send for KN_J_27_SyncCell<T> {}
 
 unsafe fn __static_init_KN_J_27() -> KN_J_27_SyncCell<i32> {
-    KN_J_27_SyncCell(unsafe {  (('J' as c_char) as i32) 
+    KN_J_27_SyncCell(unsafe {  (('J' as c_char) as i32)
     })
 }
 
@@ -756,7 +772,7 @@ unsafe impl<T> Sync for KN_K_28_SyncCell<T> {}
 unsafe impl<T> Send for KN_K_28_SyncCell<T> {}
 
 unsafe fn __static_init_KN_K_28() -> KN_K_28_SyncCell<i32> {
-    KN_K_28_SyncCell(unsafe {  (('K' as c_char) as i32) 
+    KN_K_28_SyncCell(unsafe {  (('K' as c_char) as i32)
     })
 }
 
@@ -789,7 +805,7 @@ unsafe impl<T> Sync for KN_L_29_SyncCell<T> {}
 unsafe impl<T> Send for KN_L_29_SyncCell<T> {}
 
 unsafe fn __static_init_KN_L_29() -> KN_L_29_SyncCell<i32> {
-    KN_L_29_SyncCell(unsafe {  (('L' as c_char) as i32) 
+    KN_L_29_SyncCell(unsafe {  (('L' as c_char) as i32)
     })
 }
 
@@ -822,7 +838,7 @@ unsafe impl<T> Sync for KN_M_30_SyncCell<T> {}
 unsafe impl<T> Send for KN_M_30_SyncCell<T> {}
 
 unsafe fn __static_init_KN_M_30() -> KN_M_30_SyncCell<i32> {
-    KN_M_30_SyncCell(unsafe {  (('M' as c_char) as i32) 
+    KN_M_30_SyncCell(unsafe {  (('M' as c_char) as i32)
     })
 }
 
@@ -855,7 +871,7 @@ unsafe impl<T> Sync for KN_N_31_SyncCell<T> {}
 unsafe impl<T> Send for KN_N_31_SyncCell<T> {}
 
 unsafe fn __static_init_KN_N_31() -> KN_N_31_SyncCell<i32> {
-    KN_N_31_SyncCell(unsafe {  (('N' as c_char) as i32) 
+    KN_N_31_SyncCell(unsafe {  (('N' as c_char) as i32)
     })
 }
 
@@ -888,7 +904,7 @@ unsafe impl<T> Sync for KN_O_32_SyncCell<T> {}
 unsafe impl<T> Send for KN_O_32_SyncCell<T> {}
 
 unsafe fn __static_init_KN_O_32() -> KN_O_32_SyncCell<i32> {
-    KN_O_32_SyncCell(unsafe {  (('O' as c_char) as i32) 
+    KN_O_32_SyncCell(unsafe {  (('O' as c_char) as i32)
     })
 }
 
@@ -921,7 +937,7 @@ unsafe impl<T> Sync for KN_P_33_SyncCell<T> {}
 unsafe impl<T> Send for KN_P_33_SyncCell<T> {}
 
 unsafe fn __static_init_KN_P_33() -> KN_P_33_SyncCell<i32> {
-    KN_P_33_SyncCell(unsafe {  (('P' as c_char) as i32) 
+    KN_P_33_SyncCell(unsafe {  (('P' as c_char) as i32)
     })
 }
 
@@ -954,7 +970,7 @@ unsafe impl<T> Sync for KN_Q_34_SyncCell<T> {}
 unsafe impl<T> Send for KN_Q_34_SyncCell<T> {}
 
 unsafe fn __static_init_KN_Q_34() -> KN_Q_34_SyncCell<i32> {
-    KN_Q_34_SyncCell(unsafe {  (('Q' as c_char) as i32) 
+    KN_Q_34_SyncCell(unsafe {  (('Q' as c_char) as i32)
     })
 }
 
@@ -987,7 +1003,7 @@ unsafe impl<T> Sync for KN_R_35_SyncCell<T> {}
 unsafe impl<T> Send for KN_R_35_SyncCell<T> {}
 
 unsafe fn __static_init_KN_R_35() -> KN_R_35_SyncCell<i32> {
-    KN_R_35_SyncCell(unsafe {  (('R' as c_char) as i32) 
+    KN_R_35_SyncCell(unsafe {  (('R' as c_char) as i32)
     })
 }
 
@@ -1020,7 +1036,7 @@ unsafe impl<T> Sync for KN_S_36_SyncCell<T> {}
 unsafe impl<T> Send for KN_S_36_SyncCell<T> {}
 
 unsafe fn __static_init_KN_S_36() -> KN_S_36_SyncCell<i32> {
-    KN_S_36_SyncCell(unsafe {  (('S' as c_char) as i32) 
+    KN_S_36_SyncCell(unsafe {  (('S' as c_char) as i32)
     })
 }
 
@@ -1053,7 +1069,7 @@ unsafe impl<T> Sync for KN_T_37_SyncCell<T> {}
 unsafe impl<T> Send for KN_T_37_SyncCell<T> {}
 
 unsafe fn __static_init_KN_T_37() -> KN_T_37_SyncCell<i32> {
-    KN_T_37_SyncCell(unsafe {  (('T' as c_char) as i32) 
+    KN_T_37_SyncCell(unsafe {  (('T' as c_char) as i32)
     })
 }
 
@@ -1086,7 +1102,7 @@ unsafe impl<T> Sync for KN_U_38_SyncCell<T> {}
 unsafe impl<T> Send for KN_U_38_SyncCell<T> {}
 
 unsafe fn __static_init_KN_U_38() -> KN_U_38_SyncCell<i32> {
-    KN_U_38_SyncCell(unsafe {  (('U' as c_char) as i32) 
+    KN_U_38_SyncCell(unsafe {  (('U' as c_char) as i32)
     })
 }
 
@@ -1119,7 +1135,7 @@ unsafe impl<T> Sync for KN_V_39_SyncCell<T> {}
 unsafe impl<T> Send for KN_V_39_SyncCell<T> {}
 
 unsafe fn __static_init_KN_V_39() -> KN_V_39_SyncCell<i32> {
-    KN_V_39_SyncCell(unsafe {  (('V' as c_char) as i32) 
+    KN_V_39_SyncCell(unsafe {  (('V' as c_char) as i32)
     })
 }
 
@@ -1152,7 +1168,7 @@ unsafe impl<T> Sync for KN_W_40_SyncCell<T> {}
 unsafe impl<T> Send for KN_W_40_SyncCell<T> {}
 
 unsafe fn __static_init_KN_W_40() -> KN_W_40_SyncCell<i32> {
-    KN_W_40_SyncCell(unsafe {  (('W' as c_char) as i32) 
+    KN_W_40_SyncCell(unsafe {  (('W' as c_char) as i32)
     })
 }
 
@@ -1185,7 +1201,7 @@ unsafe impl<T> Sync for KN_X_41_SyncCell<T> {}
 unsafe impl<T> Send for KN_X_41_SyncCell<T> {}
 
 unsafe fn __static_init_KN_X_41() -> KN_X_41_SyncCell<i32> {
-    KN_X_41_SyncCell(unsafe {  (('X' as c_char) as i32) 
+    KN_X_41_SyncCell(unsafe {  (('X' as c_char) as i32)
     })
 }
 
@@ -1218,7 +1234,7 @@ unsafe impl<T> Sync for KN_Y_42_SyncCell<T> {}
 unsafe impl<T> Send for KN_Y_42_SyncCell<T> {}
 
 unsafe fn __static_init_KN_Y_42() -> KN_Y_42_SyncCell<i32> {
-    KN_Y_42_SyncCell(unsafe {  (('Y' as c_char) as i32) 
+    KN_Y_42_SyncCell(unsafe {  (('Y' as c_char) as i32)
     })
 }
 
@@ -1251,7 +1267,7 @@ unsafe impl<T> Sync for KN_Z_43_SyncCell<T> {}
 unsafe impl<T> Send for KN_Z_43_SyncCell<T> {}
 
 unsafe fn __static_init_KN_Z_43() -> KN_Z_43_SyncCell<i32> {
-    KN_Z_43_SyncCell(unsafe {  (('Z' as c_char) as i32) 
+    KN_Z_43_SyncCell(unsafe {  (('Z' as c_char) as i32)
     })
 }
 
@@ -1284,7 +1300,7 @@ unsafe impl<T> Sync for KN_SLASH_44_SyncCell<T> {}
 unsafe impl<T> Send for KN_SLASH_44_SyncCell<T> {}
 
 unsafe fn __static_init_KN_SLASH_44() -> KN_SLASH_44_SyncCell<i32> {
-    KN_SLASH_44_SyncCell(unsafe {  (('/' as c_char) as i32) 
+    KN_SLASH_44_SyncCell(unsafe {  (('/' as c_char) as i32)
     })
 }
 
@@ -1317,7 +1333,7 @@ unsafe impl<T> Sync for KN_SPACE_45_SyncCell<T> {}
 unsafe impl<T> Send for KN_SPACE_45_SyncCell<T> {}
 
 unsafe fn __static_init_KN_SPACE_45() -> KN_SPACE_45_SyncCell<i32> {
-    KN_SPACE_45_SyncCell(unsafe {  ((' ' as c_char) as i32) 
+    KN_SPACE_45_SyncCell(unsafe {  ((' ' as c_char) as i32)
     })
 }
 
@@ -1350,7 +1366,7 @@ unsafe impl<T> Sync for KN_ESC_46_SyncCell<T> {}
 unsafe impl<T> Send for KN_ESC_46_SyncCell<T> {}
 
 unsafe fn __static_init_KN_ESC_46() -> KN_ESC_46_SyncCell<i32> {
-    KN_ESC_46_SyncCell(unsafe {  ((27) | (anon_6_WWKEY_VK_BIT as i32)) 
+    KN_ESC_46_SyncCell(unsafe {  ((27) | (anon_6_WWKEY_VK_BIT as i32))
     })
 }
 
@@ -1383,7 +1399,7 @@ unsafe impl<T> Sync for KN_F1_47_SyncCell<T> {}
 unsafe impl<T> Send for KN_F1_47_SyncCell<T> {}
 
 unsafe fn __static_init_KN_F1_47() -> KN_F1_47_SyncCell<i32> {
-    KN_F1_47_SyncCell(unsafe {  ((112) | (anon_6_WWKEY_VK_BIT as i32)) 
+    KN_F1_47_SyncCell(unsafe {  ((112) | (anon_6_WWKEY_VK_BIT as i32))
     })
 }
 
@@ -1416,7 +1432,7 @@ unsafe impl<T> Sync for KN_F2_48_SyncCell<T> {}
 unsafe impl<T> Send for KN_F2_48_SyncCell<T> {}
 
 unsafe fn __static_init_KN_F2_48() -> KN_F2_48_SyncCell<i32> {
-    KN_F2_48_SyncCell(unsafe {  (((112) + (1)) | (anon_6_WWKEY_VK_BIT as i32)) 
+    KN_F2_48_SyncCell(unsafe {  (((112) + (1)) | (anon_6_WWKEY_VK_BIT as i32))
     })
 }
 
@@ -1449,7 +1465,7 @@ unsafe impl<T> Sync for KN_F3_49_SyncCell<T> {}
 unsafe impl<T> Send for KN_F3_49_SyncCell<T> {}
 
 unsafe fn __static_init_KN_F3_49() -> KN_F3_49_SyncCell<i32> {
-    KN_F3_49_SyncCell(unsafe {  (((112) + (2)) | (anon_6_WWKEY_VK_BIT as i32)) 
+    KN_F3_49_SyncCell(unsafe {  (((112) + (2)) | (anon_6_WWKEY_VK_BIT as i32))
     })
 }
 
@@ -1482,7 +1498,7 @@ unsafe impl<T> Sync for KN_F4_50_SyncCell<T> {}
 unsafe impl<T> Send for KN_F4_50_SyncCell<T> {}
 
 unsafe fn __static_init_KN_F4_50() -> KN_F4_50_SyncCell<i32> {
-    KN_F4_50_SyncCell(unsafe {  (((112) + (3)) | (anon_6_WWKEY_VK_BIT as i32)) 
+    KN_F4_50_SyncCell(unsafe {  (((112) + (3)) | (anon_6_WWKEY_VK_BIT as i32))
     })
 }
 
@@ -1515,7 +1531,7 @@ unsafe impl<T> Sync for KN_F5_51_SyncCell<T> {}
 unsafe impl<T> Send for KN_F5_51_SyncCell<T> {}
 
 unsafe fn __static_init_KN_F5_51() -> KN_F5_51_SyncCell<i32> {
-    KN_F5_51_SyncCell(unsafe {  (((112) + (4)) | (anon_6_WWKEY_VK_BIT as i32)) 
+    KN_F5_51_SyncCell(unsafe {  (((112) + (4)) | (anon_6_WWKEY_VK_BIT as i32))
     })
 }
 
@@ -1548,7 +1564,7 @@ unsafe impl<T> Sync for KN_F6_52_SyncCell<T> {}
 unsafe impl<T> Send for KN_F6_52_SyncCell<T> {}
 
 unsafe fn __static_init_KN_F6_52() -> KN_F6_52_SyncCell<i32> {
-    KN_F6_52_SyncCell(unsafe {  (((112) + (5)) | (anon_6_WWKEY_VK_BIT as i32)) 
+    KN_F6_52_SyncCell(unsafe {  (((112) + (5)) | (anon_6_WWKEY_VK_BIT as i32))
     })
 }
 
@@ -1581,7 +1597,7 @@ unsafe impl<T> Sync for KN_F7_53_SyncCell<T> {}
 unsafe impl<T> Send for KN_F7_53_SyncCell<T> {}
 
 unsafe fn __static_init_KN_F7_53() -> KN_F7_53_SyncCell<i32> {
-    KN_F7_53_SyncCell(unsafe {  ((118) | (anon_6_WWKEY_VK_BIT as i32)) 
+    KN_F7_53_SyncCell(unsafe {  ((118) | (anon_6_WWKEY_VK_BIT as i32))
     })
 }
 
@@ -1614,7 +1630,7 @@ unsafe impl<T> Sync for KN_F8_54_SyncCell<T> {}
 unsafe impl<T> Send for KN_F8_54_SyncCell<T> {}
 
 unsafe fn __static_init_KN_F8_54() -> KN_F8_54_SyncCell<i32> {
-    KN_F8_54_SyncCell(unsafe {  ((119) | (anon_6_WWKEY_VK_BIT as i32)) 
+    KN_F8_54_SyncCell(unsafe {  ((119) | (anon_6_WWKEY_VK_BIT as i32))
     })
 }
 
@@ -1647,7 +1663,7 @@ unsafe impl<T> Sync for KN_F9_55_SyncCell<T> {}
 unsafe impl<T> Send for KN_F9_55_SyncCell<T> {}
 
 unsafe fn __static_init_KN_F9_55() -> KN_F9_55_SyncCell<i32> {
-    KN_F9_55_SyncCell(unsafe {  ((120) | (anon_6_WWKEY_VK_BIT as i32)) 
+    KN_F9_55_SyncCell(unsafe {  ((120) | (anon_6_WWKEY_VK_BIT as i32))
     })
 }
 
@@ -1680,7 +1696,7 @@ unsafe impl<T> Sync for KN_F10_56_SyncCell<T> {}
 unsafe impl<T> Send for KN_F10_56_SyncCell<T> {}
 
 unsafe fn __static_init_KN_F10_56() -> KN_F10_56_SyncCell<i32> {
-    KN_F10_56_SyncCell(unsafe {  ((121) | (anon_6_WWKEY_VK_BIT as i32)) 
+    KN_F10_56_SyncCell(unsafe {  ((121) | (anon_6_WWKEY_VK_BIT as i32))
     })
 }
 
@@ -1713,7 +1729,7 @@ unsafe impl<T> Sync for KN_F11_57_SyncCell<T> {}
 unsafe impl<T> Send for KN_F11_57_SyncCell<T> {}
 
 unsafe fn __static_init_KN_F11_57() -> KN_F11_57_SyncCell<i32> {
-    KN_F11_57_SyncCell(unsafe {  (((112) + (10)) | (anon_6_WWKEY_VK_BIT as i32)) 
+    KN_F11_57_SyncCell(unsafe {  (((112) + (10)) | (anon_6_WWKEY_VK_BIT as i32))
     })
 }
 
@@ -1746,7 +1762,7 @@ unsafe impl<T> Sync for KN_F12_58_SyncCell<T> {}
 unsafe impl<T> Send for KN_F12_58_SyncCell<T> {}
 
 unsafe fn __static_init_KN_F12_58() -> KN_F12_58_SyncCell<i32> {
-    KN_F12_58_SyncCell(unsafe {  (((112) + (11)) | (anon_6_WWKEY_VK_BIT as i32)) 
+    KN_F12_58_SyncCell(unsafe {  (((112) + (11)) | (anon_6_WWKEY_VK_BIT as i32))
     })
 }
 
@@ -1779,7 +1795,7 @@ unsafe impl<T> Sync for KN_HOME_59_SyncCell<T> {}
 unsafe impl<T> Send for KN_HOME_59_SyncCell<T> {}
 
 unsafe fn __static_init_KN_HOME_59() -> KN_HOME_59_SyncCell<i32> {
-    KN_HOME_59_SyncCell(unsafe {  ((36) | (anon_6_WWKEY_VK_BIT as i32)) 
+    KN_HOME_59_SyncCell(unsafe {  ((36) | (anon_6_WWKEY_VK_BIT as i32))
     })
 }
 
@@ -1812,7 +1828,7 @@ unsafe impl<T> Sync for KN_LEFT_60_SyncCell<T> {}
 unsafe impl<T> Send for KN_LEFT_60_SyncCell<T> {}
 
 unsafe fn __static_init_KN_LEFT_60() -> KN_LEFT_60_SyncCell<i32> {
-    KN_LEFT_60_SyncCell(unsafe {  ((37) | (anon_6_WWKEY_VK_BIT as i32)) 
+    KN_LEFT_60_SyncCell(unsafe {  ((37) | (anon_6_WWKEY_VK_BIT as i32))
     })
 }
 
@@ -1845,7 +1861,7 @@ unsafe impl<T> Sync for KN_UP_61_SyncCell<T> {}
 unsafe impl<T> Send for KN_UP_61_SyncCell<T> {}
 
 unsafe fn __static_init_KN_UP_61() -> KN_UP_61_SyncCell<i32> {
-    KN_UP_61_SyncCell(unsafe {  ((38) | (anon_6_WWKEY_VK_BIT as i32)) 
+    KN_UP_61_SyncCell(unsafe {  ((38) | (anon_6_WWKEY_VK_BIT as i32))
     })
 }
 
@@ -1878,7 +1894,7 @@ unsafe impl<T> Sync for KN_RIGHT_62_SyncCell<T> {}
 unsafe impl<T> Send for KN_RIGHT_62_SyncCell<T> {}
 
 unsafe fn __static_init_KN_RIGHT_62() -> KN_RIGHT_62_SyncCell<i32> {
-    KN_RIGHT_62_SyncCell(unsafe {  ((39) | (anon_6_WWKEY_VK_BIT as i32)) 
+    KN_RIGHT_62_SyncCell(unsafe {  ((39) | (anon_6_WWKEY_VK_BIT as i32))
     })
 }
 
@@ -1911,7 +1927,7 @@ unsafe impl<T> Sync for KN_DOWN_63_SyncCell<T> {}
 unsafe impl<T> Send for KN_DOWN_63_SyncCell<T> {}
 
 unsafe fn __static_init_KN_DOWN_63() -> KN_DOWN_63_SyncCell<i32> {
-    KN_DOWN_63_SyncCell(unsafe {  ((40) | (anon_6_WWKEY_VK_BIT as i32)) 
+    KN_DOWN_63_SyncCell(unsafe {  ((40) | (anon_6_WWKEY_VK_BIT as i32))
     })
 }
 
@@ -1944,7 +1960,7 @@ unsafe impl<T> Sync for KN_UPLEFT_64_SyncCell<T> {}
 unsafe impl<T> Send for KN_UPLEFT_64_SyncCell<T> {}
 
 unsafe fn __static_init_KN_UPLEFT_64() -> KN_UPLEFT_64_SyncCell<i32> {
-    KN_UPLEFT_64_SyncCell(unsafe {  ((36) | (anon_6_WWKEY_VK_BIT as i32)) 
+    KN_UPLEFT_64_SyncCell(unsafe {  ((36) | (anon_6_WWKEY_VK_BIT as i32))
     })
 }
 
@@ -1977,7 +1993,7 @@ unsafe impl<T> Sync for KN_UPRIGHT_65_SyncCell<T> {}
 unsafe impl<T> Send for KN_UPRIGHT_65_SyncCell<T> {}
 
 unsafe fn __static_init_KN_UPRIGHT_65() -> KN_UPRIGHT_65_SyncCell<i32> {
-    KN_UPRIGHT_65_SyncCell(unsafe {  ((33) | (anon_6_WWKEY_VK_BIT as i32)) 
+    KN_UPRIGHT_65_SyncCell(unsafe {  ((33) | (anon_6_WWKEY_VK_BIT as i32))
     })
 }
 
@@ -2010,7 +2026,7 @@ unsafe impl<T> Sync for KN_DOWNLEFT_66_SyncCell<T> {}
 unsafe impl<T> Send for KN_DOWNLEFT_66_SyncCell<T> {}
 
 unsafe fn __static_init_KN_DOWNLEFT_66() -> KN_DOWNLEFT_66_SyncCell<i32> {
-    KN_DOWNLEFT_66_SyncCell(unsafe {  ((35) | (anon_6_WWKEY_VK_BIT as i32)) 
+    KN_DOWNLEFT_66_SyncCell(unsafe {  ((35) | (anon_6_WWKEY_VK_BIT as i32))
     })
 }
 
@@ -2043,7 +2059,7 @@ unsafe impl<T> Sync for KN_DOWNRIGHT_67_SyncCell<T> {}
 unsafe impl<T> Send for KN_DOWNRIGHT_67_SyncCell<T> {}
 
 unsafe fn __static_init_KN_DOWNRIGHT_67() -> KN_DOWNRIGHT_67_SyncCell<i32> {
-    KN_DOWNRIGHT_67_SyncCell(unsafe {  ((34) | (anon_6_WWKEY_VK_BIT as i32)) 
+    KN_DOWNRIGHT_67_SyncCell(unsafe {  ((34) | (anon_6_WWKEY_VK_BIT as i32))
     })
 }
 
@@ -2076,7 +2092,7 @@ unsafe impl<T> Sync for KN_SHIFT_BIT_68_SyncCell<T> {}
 unsafe impl<T> Send for KN_SHIFT_BIT_68_SyncCell<T> {}
 
 unsafe fn __static_init_KN_SHIFT_BIT_68() -> KN_SHIFT_BIT_68_SyncCell<i32> {
-    KN_SHIFT_BIT_68_SyncCell(unsafe {  (anon_6_WWKEY_SHIFT_BIT as i32) 
+    KN_SHIFT_BIT_68_SyncCell(unsafe {  (anon_6_WWKEY_SHIFT_BIT as i32)
     })
 }
 
@@ -2109,7 +2125,7 @@ unsafe impl<T> Sync for KN_CTRL_BIT_69_SyncCell<T> {}
 unsafe impl<T> Send for KN_CTRL_BIT_69_SyncCell<T> {}
 
 unsafe fn __static_init_KN_CTRL_BIT_69() -> KN_CTRL_BIT_69_SyncCell<i32> {
-    KN_CTRL_BIT_69_SyncCell(unsafe {  (anon_6_WWKEY_CTRL_BIT as i32) 
+    KN_CTRL_BIT_69_SyncCell(unsafe {  (anon_6_WWKEY_CTRL_BIT as i32)
     })
 }
 
@@ -2142,7 +2158,7 @@ unsafe impl<T> Sync for KN_ALT_BIT_70_SyncCell<T> {}
 unsafe impl<T> Send for KN_ALT_BIT_70_SyncCell<T> {}
 
 unsafe fn __static_init_KN_ALT_BIT_70() -> KN_ALT_BIT_70_SyncCell<i32> {
-    KN_ALT_BIT_70_SyncCell(unsafe {  (anon_6_WWKEY_ALT_BIT as i32) 
+    KN_ALT_BIT_70_SyncCell(unsafe {  (anon_6_WWKEY_ALT_BIT as i32)
     })
 }
 
@@ -2175,7 +2191,7 @@ unsafe impl<T> Sync for KN_RLSE_BIT_71_SyncCell<T> {}
 unsafe impl<T> Send for KN_RLSE_BIT_71_SyncCell<T> {}
 
 unsafe fn __static_init_KN_RLSE_BIT_71() -> KN_RLSE_BIT_71_SyncCell<i32> {
-    KN_RLSE_BIT_71_SyncCell(unsafe {  (anon_6_WWKEY_RLS_BIT as i32) 
+    KN_RLSE_BIT_71_SyncCell(unsafe {  (anon_6_WWKEY_RLS_BIT as i32)
     })
 }
 
@@ -2208,7 +2224,7 @@ unsafe impl<T> Sync for KN_BUTTON_72_SyncCell<T> {}
 unsafe impl<T> Send for KN_BUTTON_72_SyncCell<T> {}
 
 unsafe fn __static_init_KN_BUTTON_72() -> KN_BUTTON_72_SyncCell<i32> {
-    KN_BUTTON_72_SyncCell(unsafe {  (anon_6_WWKEY_BTN_BIT as i32) 
+    KN_BUTTON_72_SyncCell(unsafe {  (anon_6_WWKEY_BTN_BIT as i32)
     })
 }
 
@@ -2564,7 +2580,7 @@ unsafe impl<T> Sync for SHAPE_NORMAL_78_SyncCell<T> {}
 unsafe impl<T> Send for SHAPE_NORMAL_78_SyncCell<T> {}
 
 unsafe fn __static_init_SHAPE_NORMAL_78() -> SHAPE_NORMAL_78_SyncCell<i32> {
-    SHAPE_NORMAL_78_SyncCell(unsafe {  0 
+    SHAPE_NORMAL_78_SyncCell(unsafe {  0
     })
 }
 
@@ -2597,7 +2613,7 @@ unsafe impl<T> Sync for SHAPE_FADING_79_SyncCell<T> {}
 unsafe impl<T> Send for SHAPE_FADING_79_SyncCell<T> {}
 
 unsafe fn __static_init_SHAPE_FADING_79() -> SHAPE_FADING_79_SyncCell<i32> {
-    SHAPE_FADING_79_SyncCell(unsafe {  256 
+    SHAPE_FADING_79_SyncCell(unsafe {  256
     })
 }
 
@@ -2630,7 +2646,7 @@ unsafe impl<T> Sync for SHAPE_PREDATOR_80_SyncCell<T> {}
 unsafe impl<T> Send for SHAPE_PREDATOR_80_SyncCell<T> {}
 
 unsafe fn __static_init_SHAPE_PREDATOR_80() -> SHAPE_PREDATOR_80_SyncCell<i32> {
-    SHAPE_PREDATOR_80_SyncCell(unsafe {  512 
+    SHAPE_PREDATOR_80_SyncCell(unsafe {  512
     })
 }
 
@@ -2663,7 +2679,7 @@ unsafe impl<T> Sync for SHAPE_GHOST_81_SyncCell<T> {}
 unsafe impl<T> Send for SHAPE_GHOST_81_SyncCell<T> {}
 
 unsafe fn __static_init_SHAPE_GHOST_81() -> SHAPE_GHOST_81_SyncCell<i32> {
-    SHAPE_GHOST_81_SyncCell(unsafe {  4096 
+    SHAPE_GHOST_81_SyncCell(unsafe {  4096
     })
 }
 
@@ -2696,7 +2712,7 @@ unsafe impl<T> Sync for MOUSE_NORMAL_82_SyncCell<T> {}
 unsafe impl<T> Send for MOUSE_NORMAL_82_SyncCell<T> {}
 
 unsafe fn __static_init_MOUSE_NORMAL_82() -> MOUSE_NORMAL_82_SyncCell<i32> {
-    MOUSE_NORMAL_82_SyncCell(unsafe {  0 
+    MOUSE_NORMAL_82_SyncCell(unsafe {  0
     })
 }
 
@@ -2738,23 +2754,23 @@ pub unsafe fn Cell_Y_85(mut cell: i16) -> i32 {
 pub unsafe fn XY_Cell_86(mut x: i32, mut y: i32) -> i16 {
     return ((((x) & (63)) | (((y) & (63)) << (6))) as i16);
 }
-pub unsafe fn XY_Coord_87(mut x: i32, mut y: i32) -> u64 {
-    return ((((y as u32) << (16)) | (x as u32)) as u64);
+pub unsafe fn XY_Coord_87(mut x: i32, mut y: i32) -> u32 {
+    return ((((y as u32) << (16)) | (x as u32)) as u32);
 }
-pub unsafe fn Coord_Cell_88(mut coord: u64) -> i16 {
+pub unsafe fn Coord_Cell_88(mut coord: u32) -> i16 {
     return (unsafe {
-        let _x: i32 = ((((coord) >> (8)) & (63_u64)) as i32);
-        let _y: i32 = ((((coord) >> (24)) & (63_u64)) as i32);
+        let _x: i32 = ((((coord) >> (8)) & (63_u32)) as i32);
+        let _y: i32 = ((((coord) >> (24)) & (63_u32)) as i32);
         XY_Cell_86(_x, _y)
     });
 }
-pub unsafe fn Cell_Coord_89(mut cell: i16) -> u64 {
+pub unsafe fn Cell_Coord_89(mut cell: i16) -> u32 {
     return (((((((unsafe { Cell_Y_85(cell) }) as u32) << (8)) | (128_u32)) << (16))
-        | ((((unsafe { Cell_X_84(cell) }) as u32) << (8)) | (128_u32))) as u64);
+        | ((((unsafe { Cell_X_84(cell) }) as u32) << (8)) | (128_u32))) as u32);
 }
 pub unsafe fn Add_Long_To_Pointer_90(
     mut ptr: *mut c_void,
-    mut off: i64,
+    mut off: i32,
 ) -> *mut c_void {
     return (((ptr as *mut c_char).offset((off) as isize)) as *mut c_void);
 }
@@ -2771,7 +2787,7 @@ impl Default for Rect {
         unsafe {
             {
                 let mut __v: Rect = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -2783,7 +2799,7 @@ pub struct CountDownTimerClass {
     pub Remain: i32,
 }
 impl CountDownTimerClass {
-    pub unsafe fn construct_1(this: *mut Self, mut _a0: i32, mut v: i64) {
+    pub unsafe fn construct_1(this: *mut Self, mut _a0: i32, mut v: i32) {
         (&raw mut (*this).Remain).write((v as i32));
     }
     pub unsafe fn Set_3(this: *mut Self, mut v: i32) {
@@ -2804,7 +2820,7 @@ impl Default for CountDownTimerClass {
         unsafe {
             {
                 let mut __v: CountDownTimerClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -2870,7 +2886,7 @@ impl Default for GraphicBufferClass {
         unsafe {
             {
                 let mut __v: GraphicBufferClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -2914,7 +2930,7 @@ impl Default for TechnoTypeClass {
         unsafe {
             {
                 let mut __v: TechnoTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -2934,7 +2950,7 @@ impl Default for UnitTypeClass {
         unsafe {
             {
                 let mut __v: UnitTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -2954,7 +2970,7 @@ impl Default for BuildingTypeClass {
         unsafe {
             {
                 let mut __v: BuildingTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -2974,7 +2990,7 @@ impl Default for InfantryTypeClass {
         unsafe {
             {
                 let mut __v: InfantryTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -2994,7 +3010,7 @@ impl Default for AircraftTypeClass {
         unsafe {
             {
                 let mut __v: AircraftTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -3050,7 +3066,7 @@ impl Default for HouseTypeClass {
         unsafe {
             {
                 let mut __v: HouseTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -3074,7 +3090,7 @@ impl Default for HouseClass {
         unsafe {
             {
                 let mut __v: HouseClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -3089,8 +3105,8 @@ pub struct ObjectClass {
     pub House: *mut HouseClass,
     pub Class: *mut TechnoTypeClass,
     pub Group: i32,
-    pub TargetValue: i64,
-    pub Coord: u64,
+    pub TargetValue: i32,
+    pub Coord: u32,
 }
 impl ObjectClass {
 pub unsafe fn Can_Player_Move(this: *const Self) -> bool {
@@ -3105,10 +3121,10 @@ pub unsafe fn What_Am_I(this: *const Self) -> RTTIType {
 pub unsafe fn Is_Selected_By_Player(this: *const Self) -> bool {
         return (*this).IsSelected;
     }
-pub unsafe fn Center_Coord(this: *const Self) -> u64 {
+pub unsafe fn Center_Coord(this: *const Self) -> u32 {
         return (*this).Coord;
     }
-pub unsafe fn As_Target(this: *const Self) -> i64 {
+pub unsafe fn As_Target(this: *const Self) -> i32 {
         return (*this).TargetValue;
     }
 pub unsafe fn Owner(this: *const Self) -> HousesType {
@@ -3147,7 +3163,7 @@ impl Default for ObjectClass {
         unsafe {
             {
                 let mut __v: ObjectClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -3200,7 +3216,7 @@ impl Default for ObjectVector {
         unsafe {
             {
                 let mut __v: ObjectVector = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -3216,8 +3232,8 @@ pub struct TechnoClass {
     pub House: *mut HouseClass,
     pub Class: *mut TechnoTypeClass,
     pub Group: i32,
-    pub TargetValue: i64,
-    pub Coord: u64,
+    pub TargetValue: i32,
+    pub Coord: u32,
 }
 #[repr(C)]
 #[derive(Copy, Clone, Default)]
@@ -3228,8 +3244,8 @@ pub struct FootClass {
     pub House: *mut HouseClass,
     pub Class: *mut TechnoTypeClass,
     pub Group: i32,
-    pub TargetValue: i64,
-    pub Coord: u64,
+    pub TargetValue: i32,
+    pub Coord: u32,
 }
 #[repr(C)]
 #[derive(Copy, Clone, Default)]
@@ -3240,8 +3256,8 @@ pub struct BuildingClass {
     pub House: *mut HouseClass,
     pub Class: *mut TechnoTypeClass,
     pub Group: i32,
-    pub TargetValue: i64,
-    pub Coord: u64,
+    pub TargetValue: i32,
+    pub Coord: u32,
 }
 impl BuildingClass {
     pub unsafe fn operator_eq(this: *const Self, mut t: StructType) -> bool {
@@ -3257,8 +3273,8 @@ pub struct UnitClass {
     pub House: *mut HouseClass,
     pub Class: *mut TechnoTypeClass,
     pub Group: i32,
-    pub TargetValue: i64,
-    pub Coord: u64,
+    pub TargetValue: i32,
+    pub Coord: u32,
 }
 impl UnitClass {
     pub unsafe fn operator_eq(this: *const Self, mut t: UnitType) -> bool {
@@ -3274,8 +3290,8 @@ pub struct InfantryClass {
     pub House: *mut HouseClass,
     pub Class: *mut TechnoTypeClass,
     pub Group: i32,
-    pub TargetValue: i64,
-    pub Coord: u64,
+    pub TargetValue: i32,
+    pub Coord: u32,
 }
 #[repr(C)]
 #[derive(Copy, Clone, Default)]
@@ -3286,8 +3302,8 @@ pub struct AircraftClass {
     pub House: *mut HouseClass,
     pub Class: *mut TechnoTypeClass,
     pub Group: i32,
-    pub TargetValue: i64,
-    pub Coord: u64,
+    pub TargetValue: i32,
+    pub Coord: u32,
 }
 #[repr(C)]
 #[derive(Copy, Clone, Default)]
@@ -3298,8 +3314,8 @@ pub struct AnimClass {
     pub House: *mut HouseClass,
     pub Class: *mut TechnoTypeClass,
     pub Group: i32,
-    pub TargetValue: i64,
-    pub Coord: u64,
+    pub TargetValue: i32,
+    pub Coord: u32,
 }
 #[repr(C)]
 #[derive(Copy, Clone, Default)]
@@ -3310,8 +3326,8 @@ pub struct BulletClass {
     pub House: *mut HouseClass,
     pub Class: *mut TechnoTypeClass,
     pub Group: i32,
-    pub TargetValue: i64,
-    pub Coord: u64,
+    pub TargetValue: i32,
+    pub Coord: u32,
 }
 #[repr(C)]
 #[derive(Copy, Clone)]
@@ -3339,7 +3355,7 @@ impl Default for BuildingHeap {
         unsafe {
             {
                 let mut __v: BuildingHeap = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -3371,7 +3387,7 @@ impl Default for UnitHeap {
         unsafe {
             {
                 let mut __v: UnitHeap = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -3403,7 +3419,7 @@ impl Default for InfantryHeap {
         unsafe {
             {
                 let mut __v: InfantryHeap = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -3435,7 +3451,7 @@ impl Default for AircraftHeap {
         unsafe {
             {
                 let mut __v: AircraftHeap = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -3467,7 +3483,7 @@ impl Default for AnimHeap {
         unsafe {
             {
                 let mut __v: AnimHeap = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -3499,7 +3515,7 @@ impl Default for BulletHeap {
         unsafe {
             {
                 let mut __v: BulletHeap = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -3521,7 +3537,7 @@ impl Default for TrapPtrStruct {
         unsafe {
             {
                 let mut __v: TrapPtrStruct = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -3557,34 +3573,34 @@ pub const EventClass_EventType_SPECIAL: EventClass_EventType = 19;
 #[derive(Copy, Clone)]
 pub struct EventClass {
     pub Type: EventClass_EventType,
-    pub Target: i64,
+    pub Target: i32,
     pub Mission: i32,
     pub House: i32,
 }
 impl EventClass {
     pub unsafe fn construct_1(this: *mut Self, mut t: EventClass_EventType) {
         (&raw mut (*this).Type).write(t);
-        (&raw mut (*this).Target).write(0_i64);
+        (&raw mut (*this).Target).write(0);
         (&raw mut (*this).Mission).write(0);
         (&raw mut (*this).House).write(0);
     }
-    pub unsafe fn construct_2(this: *mut Self, mut t: EventClass_EventType, mut tg: i64) {
+    pub unsafe fn construct_2(this: *mut Self, mut t: EventClass_EventType, mut tg: i32) {
         (&raw mut (*this).Type).write(t);
         (&raw mut (*this).Target).write(tg);
         (&raw mut (*this).Mission).write(0);
         (&raw mut (*this).House).write(0);
     }
-    pub unsafe fn construct_3(this: *mut Self, mut tg: i64, mut m: MissionType) {
+    pub unsafe fn construct_3(this: *mut Self, mut tg: i32, mut m: MissionType) {
         (&raw mut (*this).Type).write(EventClass_EventType_EMPTY);
         (&raw mut (*this).Target).write(tg);
         (&raw mut (*this).Mission).write((m as i32));
         (&raw mut (*this).House).write(0);
     }
-    pub unsafe fn construct_4(this: *mut Self, mut t: EventClass_EventType, mut h: i32) {
+    pub unsafe fn construct_4(this: *mut Self, mut t: EventClass_EventType, mut h: HousesType) {
         (&raw mut (*this).Type).write(t);
-        (&raw mut (*this).Target).write(0_i64);
+        (&raw mut (*this).Target).write(0);
         (&raw mut (*this).Mission).write(0);
-        (&raw mut (*this).House).write(h);
+        (&raw mut (*this).House).write((h as i32));
     }
 }
 impl Default for EventClass {
@@ -3592,7 +3608,7 @@ impl Default for EventClass {
         unsafe {
             {
                 let mut __v: EventClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -3623,7 +3639,7 @@ impl Default for EventVector {
         unsafe {
             {
                 let mut __v: EventVector = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -3672,7 +3688,7 @@ impl Default for CCFileClass {
         unsafe {
             {
                 let mut __v: CCFileClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -3723,7 +3739,7 @@ impl Default for MessageClass {
         unsafe {
             {
                 let mut __v: MessageClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -3737,7 +3753,7 @@ impl Default for IPXAddressClass {
         unsafe {
             {
                 let mut __v: IPXAddressClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -3762,7 +3778,7 @@ impl Default for GPacketStruct {
         unsafe {
             {
                 let mut __v: GPacketStruct = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -3813,10 +3829,10 @@ unsafe impl<T> Sync for a_146_SyncCell<T> {}
 unsafe impl<T> Send for a_146_SyncCell<T> {}
 
 unsafe fn __static_init_a_146() -> a_146_SyncCell<IPXAddressClass> {
-    a_146_SyncCell(unsafe { 
+    a_146_SyncCell(unsafe {
     {
         let mut __v: IPXAddressClass = std::mem::zeroed();
-        
+
         __v
     }
 
@@ -3850,8 +3866,8 @@ impl LayerClass {
 #[derive(Copy, Clone)]
 pub struct DisplayClass {
     pub IsToRedraw: bool,
-    pub TacticalCoord: u64,
-    pub DesiredTacticalCoord: u64,
+    pub TacticalCoord: u32,
+    pub DesiredTacticalCoord: u32,
     pub Layer: [LayerClass; 4],
     pub SpecialGhost: *const c_void,
 }
@@ -3880,7 +3896,7 @@ impl DisplayClass {
     pub unsafe fn Validate(this: *mut Self) -> bool {
         return true;
     }
-    pub unsafe fn Set_Tactical_Position(this: *mut Self, mut c: u64) {
+    pub unsafe fn Set_Tactical_Position(this: *mut Self, mut c: u32) {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut CNC_Rec_SetTactical_107)).postfix_inc();
         (*this).TacticalCoord = c;
         (*this).DesiredTacticalCoord = c;
@@ -3891,7 +3907,7 @@ impl Default for DisplayClass {
         unsafe {
             {
                 let mut __v: DisplayClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -3926,7 +3942,7 @@ impl Default for OptionsClass {
         unsafe {
             {
                 let mut __v: OptionsClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -3942,7 +3958,7 @@ impl Default for SpecialClass {
         unsafe {
             {
                 let mut __v: SpecialClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -3984,14 +4000,14 @@ impl LogicClass {
 #[repr(C)]
 #[derive(Copy, Clone)]
 pub struct ScoreClass {
-    pub ElapsedTime: u64,
+    pub ElapsedTime: u32,
 }
 impl Default for ScoreClass {
     fn default() -> Self {
         unsafe {
             {
                 let mut __v: ScoreClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -4011,7 +4027,7 @@ impl Default for MixFileClass {
         unsafe {
             {
                 let mut __v: MixFileClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -4049,7 +4065,7 @@ unsafe impl<T> Sync for InMainLoop_220_SyncCell<T> {}
 unsafe impl<T> Send for InMainLoop_220_SyncCell<T> {}
 
 unsafe fn __static_init_InMainLoop_220() -> InMainLoop_220_SyncCell<bool> {
-    InMainLoop_220_SyncCell(unsafe {  false 
+    InMainLoop_220_SyncCell(unsafe {  false
     })
 }
 
@@ -4451,7 +4467,7 @@ pub unsafe fn Keyboard_Process_236(mut input: *mut i32) {
                 )
             });
             break 'switch;
-        
+
         }
         __v if __v == 72 => {
             index = 0;
@@ -4644,7 +4660,7 @@ pub unsafe fn Keyboard_Process_236(mut input: *mut i32) {
                             EventClass::construct_4(
                                 &raw mut _e,
                                 EventClass_EventType_ALLY,
-                                ((unsafe {
+                                (unsafe {
                                     ObjectClass::Owner(
                                         &raw const (*(unsafe {
                                             ObjectVector::operator_index(
@@ -4656,7 +4672,7 @@ pub unsafe fn Keyboard_Process_236(mut input: *mut i32) {
                                         })
                                         .cast_const()),
                                     )
-                                }) as i32),
+                                }),
                             );
                             EventVector::Add(
                                 &raw mut (*std::cell::LazyCell::force_mut(
@@ -4946,7 +4962,7 @@ pub unsafe fn Message_Input_237(mut input: *mut i32) {
                 {
                     (*std::cell::LazyCell::force_mut(&mut *&raw mut MessageAddress_194)) = {
                         let mut __v: IPXAddressClass = std::mem::zeroed();
-                        
+
                         __v
                     };
                     (unsafe { cnc_strcpy(txt.as_mut_ptr(), (unsafe { Text_String_243(294) })) });
@@ -5237,13 +5253,13 @@ unsafe impl<T> Sync for _timer_246_SyncCell<T> {}
 unsafe impl<T> Send for _timer_246_SyncCell<T> {}
 
 unsafe fn __static_init__timer_246() -> _timer_246_SyncCell<CountDownTimerClass> {
-    _timer_246_SyncCell(unsafe { 
+    _timer_246_SyncCell(unsafe {
         {
             let mut __v: CountDownTimerClass = std::mem::zeroed();
-            CountDownTimerClass::construct_1(&raw mut __v, 0, 0_i64);
+            CountDownTimerClass::construct_1(&raw mut __v, 0, 0_i32);
             __v
         }
-    
+
     })
 }
 
@@ -5276,13 +5292,13 @@ unsafe impl<T> Sync for _ftimer_247_SyncCell<T> {}
 unsafe impl<T> Send for _ftimer_247_SyncCell<T> {}
 
 unsafe fn __static_init__ftimer_247() -> _ftimer_247_SyncCell<CountDownTimerClass> {
-    _ftimer_247_SyncCell(unsafe { 
+    _ftimer_247_SyncCell(unsafe {
         {
             let mut __v: CountDownTimerClass = std::mem::zeroed();
-            CountDownTimerClass::construct_1(&raw mut __v, 0, 0_i64);
+            CountDownTimerClass::construct_1(&raw mut __v, 0, 0_i32);
             __v
         }
-    
+
     })
 }
 
@@ -5315,7 +5331,7 @@ unsafe impl<T> Sync for _up_248_SyncCell<T> {}
 unsafe impl<T> Send for _up_248_SyncCell<T> {}
 
 unsafe fn __static_init__up_248() -> _up_248_SyncCell<bool> {
-    _up_248_SyncCell(unsafe {  false 
+    _up_248_SyncCell(unsafe {  false
     })
 }
 
@@ -5601,7 +5617,7 @@ unsafe impl<T> Sync for _fullname_258_SyncCell<T> {}
 unsafe impl<T> Send for _fullname_258_SyncCell<T> {}
 
 unsafe fn __static_init__fullname_258() -> _fullname_258_SyncCell<[c_char; 512]> {
-    _fullname_258_SyncCell(unsafe {  [(0 as c_char); 512] 
+    _fullname_258_SyncCell(unsafe {  [(0 as c_char); 512]
     })
 }
 
@@ -5901,7 +5917,7 @@ pub unsafe fn Main_Loop_229() -> bool {
             CountDownTimerClass::Time(
                 &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut ProcessTimer_213)),
             )
-        }) as u64);
+        }) as u32);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut ProcessTicks_206)) =
             (*std::cell::LazyCell::force_mut(&mut *&raw mut ProcessTicks_206)).wrapping_add(__tmp_3)
     };
@@ -5909,7 +5925,7 @@ pub unsafe fn Main_Loop_229() -> bool {
     (unsafe { Queue_AI_269() });
     (*std::cell::LazyCell::force_mut(&mut *&raw mut Score_156)).ElapsedTime =
         ((*std::cell::LazyCell::force_mut(&mut *&raw mut Score_156)).ElapsedTime)
-            .wrapping_add((((60) / (15)) as u64));
+            .wrapping_add((((60) / (15)) as u32));
     (unsafe { Call_Back_251() });
     if ((*std::cell::LazyCell::force_mut(&mut *&raw mut EndCountDown_208)) != 0) {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut EndCountDown_208)).postfix_dec();
@@ -6025,11 +6041,11 @@ pub unsafe fn Main_Loop_229() -> bool {
 }
 pub unsafe fn MixFileHandler_276(
     mut vqa: *mut *mut c_void,
-    mut action: i64,
+    mut action: i32,
     mut buffer: *mut c_void,
-    mut nbytes: i64,
-) -> i64 {
-    return 0_i64;
+    mut nbytes: i32,
+) -> i32 {
+    return 0;
     panic!("ub: non-void function does not return a value")
 }
 pub unsafe fn Rebuild_Interpolated_Palette_277(mut interpal: *mut u8) {
@@ -6064,7 +6080,7 @@ unsafe impl<T> Sync for InterpolatedPalettes_278_SyncCell<T> {}
 unsafe impl<T> Send for InterpolatedPalettes_278_SyncCell<T> {}
 
 unsafe fn __static_init_InterpolatedPalettes_278() -> InterpolatedPalettes_278_SyncCell<[*mut u8; 100]> {
-    InterpolatedPalettes_278_SyncCell(unsafe {  [std::ptr::null_mut(); 100] 
+    InterpolatedPalettes_278_SyncCell(unsafe {  [std::ptr::null_mut(); 100]
     })
 }
 
@@ -6097,7 +6113,7 @@ unsafe impl<T> Sync for PalettesRead_279_SyncCell<T> {}
 unsafe impl<T> Send for PalettesRead_279_SyncCell<T> {}
 
 unsafe fn __static_init_PalettesRead_279() -> PalettesRead_279_SyncCell<i32> {
-    PalettesRead_279_SyncCell(unsafe {  0_i32 
+    PalettesRead_279_SyncCell(unsafe {  0_i32
     })
 }
 
@@ -6130,7 +6146,7 @@ unsafe impl<T> Sync for PaletteCounter_280_SyncCell<T> {}
 unsafe impl<T> Send for PaletteCounter_280_SyncCell<T> {}
 
 unsafe fn __static_init_PaletteCounter_280() -> PaletteCounter_280_SyncCell<u32> {
-    PaletteCounter_280_SyncCell(unsafe {  0_u32 
+    PaletteCounter_280_SyncCell(unsafe {  0_u32
     })
 }
 
@@ -6435,7 +6451,7 @@ unsafe impl<T> Sync for _buffer_290_SyncCell<T> {}
 unsafe impl<T> Send for _buffer_290_SyncCell<T> {}
 
 unsafe fn __static_init__buffer_290() -> _buffer_290_SyncCell<[c_char; 512]> {
-    _buffer_290_SyncCell(unsafe {  [(0 as c_char); 512] 
+    _buffer_290_SyncCell(unsafe {  [(0 as c_char); 512]
     })
 }
 
@@ -6538,7 +6554,7 @@ pub unsafe fn Get_Radar_Icon_291(
                                                                     lp = 0;
                                                                     'loop__10: while ((lp) < (9)) {
                                                                         'for_body_9: {
-                                                                            pixel = ( * ( ( ( ( unsafe { Add_Long_To_Pointer_90 ( ptr , ( ( ( ( ( ( ( ( ( ( ( ( gety ) - ( (*_offy_293_get_mut()) [ ( lp ) as usize ] ) ) ) ) * ( pixel_width ) ) ) ) + ( getx ) ) ) - ( (*_offx_292_get_mut()) [ ( lp ) as usize ] ) ) ) as i64 ) , ) } ) ) as *mut c_char ) ) ) ;
+                                                                            pixel = ( * ( ( ( ( unsafe { Add_Long_To_Pointer_90 ( ptr , ( ( ( ( ( ( ( ( ( ( gety ) - ( (*_offy_293_get_mut()) [ ( lp ) as usize ] ) ) ) ) * ( pixel_width ) ) ) ) + ( getx ) ) ) - ( (*_offx_292_get_mut()) [ ( lp ) as usize ] ) ) , ) } ) ) as *mut c_char ) ) ) ;
                                                                             if ((pixel as i32)
                                                                                 == (4))
                                                                             {
@@ -6591,7 +6607,7 @@ unsafe impl<T> Sync for _offx_292_SyncCell<T> {}
 unsafe impl<T> Send for _offx_292_SyncCell<T> {}
 
 unsafe fn __static_init__offx_292() -> _offx_292_SyncCell<[i32; 9]> {
-    _offx_292_SyncCell(unsafe {  [0, 0, -1_i32, 1, 0, -1_i32, 1, -1_i32, 1] 
+    _offx_292_SyncCell(unsafe {  [0, 0, -1_i32, 1, 0, -1_i32, 1, -1_i32, 1]
     })
 }
 
@@ -6624,7 +6640,7 @@ unsafe impl<T> Sync for _offy_293_SyncCell<T> {}
 unsafe impl<T> Send for _offy_293_SyncCell<T> {}
 
 unsafe fn __static_init__offy_293() -> _offy_293_SyncCell<[i32; 9]> {
-    _offy_293_SyncCell(unsafe {  [0, 0, -1_i32, 1, 0, -1_i32, 1, -1_i32, 1] 
+    _offy_293_SyncCell(unsafe {  [0, 0, -1_i32, 1, 0, -1_i32, 1, -1_i32, 1]
     })
 }
 
@@ -6654,7 +6670,7 @@ pub unsafe fn CC_Texture_Fill_299(
     mut height: i32,
 ) {
     let mut shape_pointer: *mut u8 = std::ptr::null_mut();
-    let mut shape_size: u64 = 0_u64;
+    let mut shape_size: u32 = 0_u32;
     if (!(shapefile).is_null()) && ((shapenum) != (-1_i32)) {
         shape_size = (unsafe {
             Build_Frame_297(
@@ -6664,7 +6680,7 @@ pub unsafe fn CC_Texture_Fill_299(
                     as *mut c_void),
             )
         });
-        if (((unsafe { Get_Last_Frame_Length_300() }) as u64)
+        if (((unsafe { Get_Last_Frame_Length_300() }) as u32)
             > (*std::cell::LazyCell::force_mut(&mut *&raw mut _ShapeBufferSize_165)))
         {
             (unsafe {
@@ -6838,7 +6854,7 @@ pub unsafe fn CC_Draw_Shape_305(
 ) {
     let mut predoffset: i32 = 0_i32;
     let mut shape_pointer: *mut c_char = std::ptr::null_mut();
-    let mut shape_size: u64 = 0_u64;
+    let mut shape_size: u32 = 0_u32;
     if (!(shapefile).is_null()) && ((shapenum) != (-1_i32)) {
         shape_size = (unsafe {
             Build_Frame_297(
@@ -6848,7 +6864,7 @@ pub unsafe fn CC_Draw_Shape_305(
                     as *mut c_void),
             )
         });
-        if (((unsafe { Get_Last_Frame_Length_300() }) as u64)
+        if (((unsafe { Get_Last_Frame_Length_300() }) as u32)
             > (*std::cell::LazyCell::force_mut(&mut *&raw mut _ShapeBufferSize_165)))
         {
             (unsafe {
@@ -6865,7 +6881,7 @@ pub unsafe fn CC_Draw_Shape_305(
         }
         if (shape_size != 0) {
             let mut draw_window: GraphicViewPortClass = std::mem::zeroed();
-    GraphicViewPortClass::construct(&raw mut draw_window, 
+    GraphicViewPortClass::construct(&raw mut draw_window,
                     (unsafe {
                         GraphicBufferClass::Get_Graphic_Buffer(
                             &raw mut (*(*std::cell::LazyCell::force_mut(
@@ -7638,8 +7654,8 @@ pub unsafe fn Trap_Object_267() {
     };
 }
 pub unsafe fn VQA_PauseAudio_316() {}
-pub unsafe fn VQ_Call_Back_317(mut _a0: *mut u8, mut _a1: i64) -> i64 {
-    return ((false) as i64);
+pub unsafe fn VQ_Call_Back_317(mut _a0: *mut u8, mut _a1: i32) -> i32 {
+    return ((false) as i32);
 }
 pub unsafe fn Handle_Team_241(mut team: i32, mut action: i32) {
     let mut index: i32 = 0_i32;
@@ -8005,19 +8021,20 @@ pub unsafe fn Handle_Team_241(mut team: i32, mut action: i32) {
 }
 pub unsafe fn Handle_View_240(mut view: i32, mut action: i32) {
     if (((view as u32) as usize)
-        < ((::std::mem::size_of::<[u64; 4]>() as usize)
-            .wrapping_div((::std::mem::size_of::<u64>() as usize))))
+        < ((::std::mem::size_of::<[u32; 4]>() as usize)
+            .wrapping_div((::std::mem::size_of::<u32>() as usize))))
     {
         if ((action) == (0)) {
             (unsafe {
                 DisplayClass::Set_Tactical_Position(
                     &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Map_148)),
-                    ((unsafe {
+                    ((((unsafe {
                         Cell_Coord_89(
                             ((*std::cell::LazyCell::force_mut(&mut *&raw mut Views_167))
                                 [(view) as usize] as i16),
                         )
-                    }) & (4278255360_u64)),
+                    }) as i64)
+                        & (4278255360_i64)) as u32),
                 )
             });
             (unsafe {
@@ -8032,7 +8049,7 @@ pub unsafe fn Handle_View_240(mut view: i32, mut action: i32) {
                     (*std::cell::LazyCell::force_mut(&mut *&raw mut Map_148)).TacticalCoord,
                 )
             })
-                as u64);
+                as u32);
         }
     }
 }
@@ -8058,12 +8075,12 @@ pub unsafe fn Get_CD_Index_318(mut cd_drive: i32, mut timeout: i32) -> i32 {
             GetVolumeInformation_321(
                 (buffer.as_mut_ptr() as *const c_char),
                 (&mut volume_name[(0) as usize] as *mut c_char),
-                128_u64,
+                128_u32,
                 std::ptr::null_mut(),
-                ((&mut filename_length as *mut u32) as *mut u64),
-                ((&mut misc_dword as *mut u32) as *mut u64),
+                ((&mut filename_length as *mut u32) as *mut u32),
+                ((&mut misc_dword as *mut u32) as *mut u32),
                 std::ptr::null_mut(),
-                0_u64,
+                0_u32,
             )
         }) != 0)
         {
@@ -8077,11 +8094,11 @@ pub unsafe fn Get_CD_Index_318(mut cd_drive: i32, mut timeout: i32) -> i32 {
             let mut handle: *mut c_void = (unsafe {
                 CreateFile_322(
                     (buffer.as_mut_ptr()).cast_const(),
-                    2147483648_u64,
-                    1_u64,
+                    2147483648_u32,
+                    1_u32,
                     std::ptr::null_mut(),
-                    3_u64,
-                    128_u64,
+                    3_u32,
+                    128_u32,
                     std::ptr::null_mut(),
                 )
             });
@@ -8114,7 +8131,7 @@ pub unsafe fn Get_CD_Index_318(mut cd_drive: i32, mut timeout: i32) -> i32 {
                 }
             }
         } else {
-            if ((unsafe { GetLastError_324() }) != (21_u64))
+            if ((unsafe { GetLastError_324() }) != (21_u32))
                 || (!((unsafe { CountDownTimerClass::Time(&raw mut timer) }) != 0))
             {
                 return (-1_i32);
@@ -8135,13 +8152,13 @@ unsafe impl<T> Sync for _volid_319_SyncCell<T> {}
 unsafe impl<T> Send for _volid_319_SyncCell<T> {}
 
 unsafe fn __static_init__volid_319() -> _volid_319_SyncCell<[*mut c_char; 3]> {
-    _volid_319_SyncCell(unsafe { 
+    _volid_319_SyncCell(unsafe {
         [
             (c"GDI95".as_ptr()).cast_mut(),
             (c"NOD95".as_ptr()).cast_mut(),
             (c"COVERT".as_ptr()).cast_mut(),
         ]
-    
+
     })
 }
 
@@ -8174,7 +8191,7 @@ unsafe impl<T> Sync for num_volumes_320_SyncCell<T> {}
 unsafe impl<T> Send for num_volumes_320_SyncCell<T> {}
 
 unsafe fn __static_init_num_volumes_320() -> num_volumes_320_SyncCell<i32> {
-    num_volumes_320_SyncCell(unsafe {  3 
+    num_volumes_320_SyncCell(unsafe {  3
     })
 }
 
@@ -8259,7 +8276,7 @@ unsafe impl<T> Sync for _last_326_SyncCell<T> {}
 unsafe impl<T> Send for _last_326_SyncCell<T> {}
 
 unsafe fn __static_init__last_326() -> _last_326_SyncCell<i32> {
-    _last_326_SyncCell(unsafe {  -1_i32 
+    _last_326_SyncCell(unsafe {  -1_i32
     })
 }
 
@@ -8280,8 +8297,8 @@ pub unsafe fn _last_326_get_mut() -> &'static mut i32 {
     let cell = _last_326.get_or_init(|| unsafe { __static_init__last_326() });
     &mut (*(cell as *const _last_326_SyncCell<i32> as *mut _last_326_SyncCell<i32>)).0
 }
-pub unsafe fn Disk_Space_Available_327() -> u64 {
-    return 2147483647_u64;
+pub unsafe fn Disk_Space_Available_327() -> u32 {
+    return 2147483647_u32;
 }
 pub unsafe fn Validate_Error_328(mut name: *mut c_char) {
     (unsafe { GlyphX_Debug_Print_287(c"Validate_Error".as_ptr()) });
@@ -8290,13 +8307,13 @@ pub unsafe fn Validate_Error_328(mut name: *mut c_char) {
 }
 pub unsafe fn Do_Record_Playback_268() {
     let mut count: i32 = 0_i32;
-    let mut tgt: i64 = 0_i64;
+    let mut tgt: i32 = 0_i32;
     let mut i: i32 = 0_i32;
-    let mut coord: u64 = 0_u64;
+    let mut coord: u32 = 0_u32;
     let mut obj: *mut ObjectClass = std::ptr::null_mut();
-    let mut sum: u64 = 0_u64;
-    let mut sum2: u64 = 0_u64;
-    let mut ltgt: u64 = 0_u64;
+    let mut sum: u32 = 0_u32;
+    let mut sum2: u32 = 0_u32;
+    let mut ltgt: u32 = 0_u32;
     if (*std::cell::LazyCell::force_mut(&mut *&raw mut RecordGame_192)) {
         if (*std::cell::LazyCell::force_mut(&mut *&raw mut SuperRecord_193)) {
             (unsafe {
@@ -8316,8 +8333,8 @@ pub unsafe fn Do_Record_Playback_268() {
         (unsafe {
             let _arg0: *const c_void =
                 ((&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Map_148))
-                    .DesiredTacticalCoord as *mut u64) as *const c_void);
-            let _arg1: i32 = (::std::mem::size_of::<u64>() as i32);
+                    .DesiredTacticalCoord as *mut u32) as *const c_void);
+            let _arg1: i32 = (::std::mem::size_of::<u32>() as i32);
             CCFileClass::Write(
                 &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut RecordFile_138)),
                 _arg0,
@@ -8338,7 +8355,7 @@ pub unsafe fn Do_Record_Playback_268() {
                 _arg1,
             )
         });
-        sum = 0_u64;
+        sum = 0_u32;
         i = 0;
         'loop_: while ((i) < (count)) {
             'for_body: {
@@ -8354,14 +8371,14 @@ pub unsafe fn Do_Record_Playback_268() {
                         })
                         .cast_const()),
                     )
-                }) as u64);
+                }) as u32);
                 sum = (sum).wrapping_add(ltgt);
             }
             i.postfix_inc();
         }
         (unsafe {
-            let _arg0: *const c_void = ((&mut sum as *mut u64) as *const c_void);
-            let _arg1: i32 = (::std::mem::size_of::<u64>() as i32);
+            let _arg0: *const c_void = ((&mut sum as *mut u32) as *const c_void);
+            let _arg1: i32 = (::std::mem::size_of::<u32>() as i32);
             CCFileClass::Write(
                 &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut RecordFile_138)),
                 _arg0,
@@ -8386,8 +8403,8 @@ pub unsafe fn Do_Record_Playback_268() {
                 });
                 (unsafe {
                     let _arg0: *const c_void =
-                        ((&mut tgt as *mut i64) as *const c_void);
-                    let _arg1: i32 = (::std::mem::size_of::<i64>() as i32);
+                        ((&mut tgt as *mut i32) as *const c_void);
+                    let _arg1: i32 = (::std::mem::size_of::<i32>() as i32);
                     CCFileClass::Write(
                         &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut RecordFile_138)),
                         _arg0,
@@ -8407,15 +8424,15 @@ pub unsafe fn Do_Record_Playback_268() {
     }
     if (*std::cell::LazyCell::force_mut(&mut *&raw mut PlaybackGame_191)) {
         if (((unsafe {
-            let _arg0: *mut c_void = ((&mut coord as *mut u64) as *mut c_void);
-            let _arg1: i32 = (::std::mem::size_of::<u64>() as i32);
+            let _arg0: *mut c_void = ((&mut coord as *mut u32) as *mut c_void);
+            let _arg1: i32 = (::std::mem::size_of::<u32>() as i32);
             CCFileClass::Read(
                 &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut RecordFile_138)),
                 _arg0,
                 _arg1,
             )
         }) as usize)
-            == (::std::mem::size_of::<u64>()))
+            == (::std::mem::size_of::<u32>()))
         {
             if ((coord)
                 != ((*std::cell::LazyCell::force_mut(&mut *&raw mut Map_148)).DesiredTacticalCoord))
@@ -8439,7 +8456,7 @@ pub unsafe fn Do_Record_Playback_268() {
         }) as usize)
             == (::std::mem::size_of::<i32>()))
         {
-            sum = 0_u64;
+            sum = 0_u32;
             i = 0;
             'loop_: while ((i)
                 < (unsafe {
@@ -8463,14 +8480,14 @@ pub unsafe fn Do_Record_Playback_268() {
                             })
                             .cast_const()),
                         )
-                    }) as u64);
+                    }) as u32);
                     sum = (sum).wrapping_add(ltgt);
                 }
                 i.postfix_inc();
             }
             (unsafe {
-                let _arg0: *mut c_void = ((&mut sum2 as *mut u64) as *mut c_void);
-                let _arg1: i32 = (::std::mem::size_of::<u64>() as i32);
+                let _arg0: *mut c_void = ((&mut sum2 as *mut u32) as *mut c_void);
+                let _arg1: i32 = (::std::mem::size_of::<u32>() as i32);
                 CCFileClass::Read(
                     &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut RecordFile_138)),
                     _arg0,
@@ -8486,8 +8503,8 @@ pub unsafe fn Do_Record_Playback_268() {
                 'for_body: {
                     if (((unsafe {
                         let _arg0: *mut c_void =
-                            ((&mut tgt as *mut i64) as *mut c_void);
-                        let _arg1: i32 = (::std::mem::size_of::<i64>() as i32);
+                            ((&mut tgt as *mut i32) as *mut c_void);
+                        let _arg1: i32 = (::std::mem::size_of::<i32>() as i32);
                         CCFileClass::Read(
                             &raw mut (*std::cell::LazyCell::force_mut(
                                 &mut *&raw mut RecordFile_138,
@@ -8496,7 +8513,7 @@ pub unsafe fn Do_Record_Playback_268() {
                             _arg1,
                         )
                     }) as usize)
-                        == (::std::mem::size_of::<i64>()))
+                        == (::std::mem::size_of::<i32>()))
                     {
                         obj = (unsafe { As_Object_329(tgt) });
                         if (!(obj).is_null()) && ((sum2) != (sum)) {
@@ -8709,7 +8726,7 @@ cnc_lazy_zeroed!(Debug_Trap_Check_Heap_179, bool);
 cnc_lazy_zeroed!(DesiredFrameRate_203, i32);
 cnc_lazy_zeroed!(EndCountDown_208, i32);
 cnc_lazy_zeroed!(FrameTimer_212, CountDownTimerClass);
-cnc_lazy_zeroed!(Frame_187, u64);
+cnc_lazy_zeroed!(Frame_187, u32);
 cnc_lazy_zeroed!(GAddress_143, IPXAddressClass);
 cnc_lazy_zeroed!(GPacket_141, GPacketStruct);
 cnc_lazy_zeroed!(GPacketlen_142, i32);
@@ -8745,8 +8762,8 @@ cnc_lazy_zeroed!(PlayerLoses_173, bool);
 cnc_lazy_zeroed!(PlayerPtr_157, *mut HouseClass);
 cnc_lazy_zeroed!(PlayerRestarts_174, bool);
 cnc_lazy_zeroed!(PlayerWins_172, bool);
-cnc_lazy_zeroed!(ProcessFrames_207, u64);
-cnc_lazy_zeroed!(ProcessTicks_206, u64);
+cnc_lazy_zeroed!(ProcessFrames_207, u32);
+cnc_lazy_zeroed!(ProcessTicks_206, u32);
 cnc_lazy_zeroed!(ProcessTimer_213, CountDownTimerClass);
 cnc_lazy_zeroed!(RecordFile_138, CCFileClass);
 cnc_lazy_zeroed!(RecordGame_192, bool);
@@ -8763,18 +8780,18 @@ cnc_lazy_zeroed!(SysMemPage_162, GraphicBufferClass);
 cnc_lazy_zeroed!(Theme_149, ThemeClass);
 cnc_lazy_zeroed!(TotalLocks_184, i32);
 cnc_lazy_zeroed!(TrapCheckHeap_205, bool);
-cnc_lazy_zeroed!(TrapCoord_134, u64);
-cnc_lazy_zeroed!(TrapFrame_204, u64);
+cnc_lazy_zeroed!(TrapCoord_134, u32);
+cnc_lazy_zeroed!(TrapFrame_204, u32);
 cnc_lazy_zeroed!(TrapObjType_133, RTTIType);
 cnc_lazy_zeroed!(TrapObject_132, TrapObjectStruct);
 cnc_lazy_zeroed!(TrapThis_135, *mut ObjectClass);
 cnc_lazy_zeroed!(Units_127, UnitHeap);
-cnc_lazy_zeroed!(Views_167, [u64; 4]);
+cnc_lazy_zeroed!(Views_167, [u32; 4]);
 cnc_lazy_zeroed!(VisiblePage_163, GraphicBufferClass);
 cnc_lazy_zeroed!(WWMouse_154, *mut WWMouseClass);
 cnc_lazy_zeroed!(WindowList_166, [[i32; 4]; 9]);
 cnc_lazy_zeroed!(_ShapeBuffer_164, *mut u8);
-cnc_lazy_zeroed!(_ShapeBufferSize_165, u64);
+cnc_lazy_zeroed!(_ShapeBufferSize_165, u32);
 pub static mut AllowVoice_175: std::cell::LazyCell<bool> = std::cell::LazyCell::new(|| true);
 pub static mut GameActive_170: std::cell::LazyCell<bool> = std::cell::LazyCell::new(|| true);
 pub static mut GameInFocus_171: std::cell::LazyCell<bool> = std::cell::LazyCell::new(|| true);
@@ -8832,7 +8849,7 @@ pub unsafe fn cnc_strcat(dst: *mut c_char, src: *const c_char) -> *mut c_char {
     dst
 }
 pub unsafe fn Get_Shape_Header_Data_298(ptr: *mut c_void) -> *mut c_void { ptr }
-pub unsafe fn As_Object_329(target: i64) -> *mut ObjectClass {
+pub unsafe fn As_Object_329(target: i32) -> *mut ObjectClass {
     let cur = std::cell::LazyCell::force_mut(&mut *&raw mut CurrentObject_125);
     for i in 0..(*cur).N {
         let o = (*cur).P[i as usize];
@@ -8893,7 +8910,7 @@ pub unsafe fn GlyphX_Debug_Print_287(_txt: *const c_char) { CNC_Rec_GlyphDebug_P
 pub unsafe fn Get_Build_Frame_Width_294(_shapefile: *const c_void) -> i32 { 0 }
 pub unsafe fn Get_Build_Frame_Height_295(_shapefile: *const c_void) -> i32 { 0 }
 pub unsafe fn Get_Build_Frame_Count_296(_shapefile: *const c_void) -> i32 { 0 }
-pub unsafe fn Build_Frame_297(_shapefile: *const c_void, _shapenum: i32, _buffer: *mut c_void) -> u64 { 0 }
+pub unsafe fn Build_Frame_297(_shapefile: *const c_void, _shapenum: i32, _buffer: *mut c_void) -> u32 { 0 }
 pub unsafe fn Get_Last_Frame_Length_300() -> i32 { 0 }
 pub type VaArg = CrtArg;
 pub unsafe fn Mono_Printf_301(_fmt: *const c_char, _args: Box<[VaArg]>) -> i32 { 0 }
@@ -8905,7 +8922,7 @@ pub unsafe fn Buffer_Frame_To_Page_311(_x: i32, _y: i32, _width: i32, _height: i
 pub unsafe fn Buffer_Frame_To_Page_312(_x: i32, _y: i32, _width: i32, _height: i32, _buffer: *mut c_char, _window: *mut GraphicViewPortClass, _flags: i32, _fadingdata: *const c_void, _scale: i32, _predoffset: i32) {}
 pub unsafe fn Buffer_Frame_To_Page_313(_x: i32, _y: i32, _width: i32, _height: i32, _buffer: *mut c_char, _window: *mut GraphicViewPortClass, _flags: i32, _predoffset: i32) {}
 pub unsafe fn Buffer_Frame_To_Page_314(_x: i32, _y: i32, _width: i32, _height: i32, _buffer: *mut c_char, _window: *mut GraphicViewPortClass, _flags: i32, _ghostdata: *const c_void, _predoffset: i32) {}
-pub unsafe fn GetVolumeInformation_321(_root: *const c_char, _volume_name: *mut c_char, _size: u64, _serial: *mut u64, _max_len: *mut u64, _flags: *mut u64, _fs_name: *mut c_char, _fs_size: u64) -> i32 { 0 }
-pub unsafe fn CreateFile_322(_name: *const c_char, _access: u64, _share: u64, _sec: *mut c_void, _disp: u64, _attr: u64, _tmpl: *mut c_void) -> *mut c_void { (-1_isize) as *mut c_void }
+pub unsafe fn GetVolumeInformation_321(_root: *const c_char, _volume_name: *mut c_char, _size: u32, _serial: *mut u32, _max_len: *mut u32, _flags: *mut u32, _fs_name: *mut c_char, _fs_size: u32) -> i32 { 0 }
+pub unsafe fn CreateFile_322(_name: *const c_char, _access: u32, _share: u32, _sec: *mut c_void, _disp: u32, _attr: u32, _tmpl: *mut c_void) -> *mut c_void { (-1_isize) as *mut c_void }
 pub unsafe fn CloseHandle_323(_h: *mut c_void) -> i32 { 1 }
-pub unsafe fn GetLastError_324() -> u64 { 0 }
+pub unsafe fn GetLastError_324() -> u32 { 0 }

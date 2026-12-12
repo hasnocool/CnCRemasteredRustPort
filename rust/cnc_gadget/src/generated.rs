@@ -136,7 +136,7 @@ impl Default for LinkClass {
         unsafe {
             {
                 let mut __v: LinkClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -257,7 +257,7 @@ pub unsafe fn Delete_List(&mut self) {
             {
                 let mut __p = temp;
                 if !__p.is_null() {
-                    
+
                     ::std::mem::drop(Box::from_raw(__p))
                 }
             };
@@ -509,7 +509,7 @@ unsafe impl<T> Sync for StuckOn_3_SyncCell<T> {}
 unsafe impl<T> Send for StuckOn_3_SyncCell<T> {}
 
 pub unsafe fn __static_init_StuckOn_3() -> StuckOn_3_SyncCell<*mut GadgetClass> {
-    StuckOn_3_SyncCell(unsafe {  std::ptr::null_mut() 
+    StuckOn_3_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -542,7 +542,7 @@ unsafe impl<T> Sync for LastList_1_SyncCell<T> {}
 unsafe impl<T> Send for LastList_1_SyncCell<T> {}
 
 pub unsafe fn __static_init_LastList_1() -> LastList_1_SyncCell<*mut GadgetClass> {
-    LastList_1_SyncCell(unsafe {  std::ptr::null_mut() 
+    LastList_1_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -575,7 +575,7 @@ unsafe impl<T> Sync for Focused_2_SyncCell<T> {}
 unsafe impl<T> Send for Focused_2_SyncCell<T> {}
 
 pub unsafe fn __static_init_Focused_2() -> Focused_2_SyncCell<*mut GadgetClass> {
-    Focused_2_SyncCell(unsafe {  std::ptr::null_mut() 
+    Focused_2_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -608,7 +608,7 @@ unsafe impl<T> Sync for _GreyScheme_10_SyncCell<T> {}
 unsafe impl<T> Send for _GreyScheme_10_SyncCell<T> {}
 
 pub unsafe fn __static_init__GreyScheme_10() -> _GreyScheme_10_SyncCell<RemapControlType> {
-    _GreyScheme_10_SyncCell(unsafe { 
+    _GreyScheme_10_SyncCell(unsafe {
         RemapControlType {
             BrightColor: 15_u8,
             Color: 0_u8,
@@ -623,7 +623,7 @@ pub unsafe fn __static_init__GreyScheme_10() -> _GreyScheme_10_SyncCell<RemapCon
             Underline: 0_u8,
             Bar: 0_u8,
         }
-    
+
     })
 }
 
@@ -656,10 +656,10 @@ unsafe impl<T> Sync for ColorScheme_4_SyncCell<T> {}
 unsafe impl<T> Send for ColorScheme_4_SyncCell<T> {}
 
 pub unsafe fn __static_init_ColorScheme_4() -> ColorScheme_4_SyncCell<*mut RemapControlType> {
-    ColorScheme_4_SyncCell(unsafe { 
+    ColorScheme_4_SyncCell(unsafe {
         (&raw mut (*_GreyScheme_10_get_mut())
             as *mut RemapControlType)
-    
+
     })
 }
 

@@ -6,6 +6,10 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 #[repr(C)]
 #[derive(
     Copy,
@@ -58,10 +62,10 @@ const _: () = assert!(
     Default,
 )]
 pub struct CRITICAL_SECTION {
-    pub EnterCount: i64,
-    pub LeaveCount: i64,
-    pub InitCount: i64,
-    pub DeleteCount: i64,
+    pub EnterCount: i32,
+    pub LeaveCount: i32,
+    pub InitCount: i32,
+    pub DeleteCount: i32,
 }
 #[repr(C)]
 #[derive(
@@ -75,11 +79,11 @@ pub struct CRITICAL_SECTION {
 )]
 #[memberwise(copy_assign)]
 pub struct GraphicBufferClass {
-    pub StubId: i64,
+    pub StubId: i32,
 }
 impl DefaultConstructibleUnsafe for GraphicBufferClass {
     unsafe fn default_constructor(this: *mut Self) {
-        (&raw mut (*this).StubId).write(0_i64);
+        (&raw mut (*this).StubId).write(0);
     }
 }
 impl DestructibleUnsafe for GraphicBufferClass {
@@ -205,10 +209,10 @@ pub static mut DLLForceMouseX_8: std::cell::LazyCell<i32> =
 pub static mut DLLForceMouseY_9: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { -1_i32 });
 pub unsafe fn InitializeCriticalSection_10(mut cs: *mut CRITICAL_SECTION) {
-    (*cs).EnterCount = 0_i64;
-    (*cs).LeaveCount = 0_i64;
-    (*cs).InitCount = 1_i64;
-    (*cs).DeleteCount = 0_i64;
+    (*cs).EnterCount = 0;
+    (*cs).LeaveCount = 0;
+    (*cs).InitCount = 1;
+    (*cs).DeleteCount = 0;
 }
 pub unsafe fn DeleteCriticalSection_11(mut cs: *mut CRITICAL_SECTION) {
     (*cs).DeleteCount.postfix_inc();
@@ -280,6 +284,10 @@ pub unsafe fn CNC_MOUSEWW_W32_TD_EndCalls_25() -> i32 {
 pub unsafe fn CNC_MOUSEWW_W32_TD_KillCalls_26() -> i32 {
     return (*std::cell::LazyCell::force_mut(&mut *&raw mut KillCalls_6));
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 const _: () = assert!(
     ((::std::mem::size_of::<tagPOINT>()) == (8_usize)),
     "sizeof(POINT) == 8"

@@ -169,7 +169,7 @@ def main():
     text = replace_n(text,
         "            MapEditClass {\n",
         "            MapEditClass {\n"
-        "                TacticalCoord: 0_i64,\n"
+        "                TacticalCoord: 0_i32,\n"
         "                ZoneCell: 0_i32,\n"
         "                TacPixelX: 0_i32,\n"
         "                TacPixelY: 0_i32,\n"
@@ -179,7 +179,7 @@ def main():
         "                PendingHouse: (-1_i32),\n"
         "                CurrentCell: 0_i32,\n"
         "                Waypoint: [(-1_i32); 28],\n"
-        "                TotalValue: 0_i64,\n"
+        "                TotalValue: 0_i32,\n"
         "                CarryOverMoney: 0_i32,\n",
         1, "MapEditClass Default fields")
 
@@ -300,8 +300,16 @@ def main():
         2, "What_Am_I upcast")
 
     # COORDINATE (i64) null comparison in Move_Grabbed_Object.
-    text = replace_n(text, "if !((new_coord).is_null()) {",
-                     "if ((new_coord) != 0) {", 1, "new_coord null check")
+    # cnc_long pin: COORDINATE now i32, normalize spells `(new_coord as i64)`; accept either spelling.
+    if text.count("if !((new_coord).is_null()) {") == 1:
+        text = replace_n(text, "if !((new_coord).is_null()) {",
+                         "if ((new_coord) != 0) {", 1, "new_coord null check")
+    else:
+        text = replace_n(text, "if !((new_coord as i64).is_null()) {",
+                         "if ((new_coord) != 0) {", 1, "new_coord null check")
+    # cnc_long pin: `(Default::default() as i32)` cannot infer; shipped spelling infers from target.
+    text = replace_n(text, "new_coord = (Default::default() as i32);",
+                     "new_coord = Default::default();", 2, "new_coord Default fallback")
 
     dst.write_text(text)
     return 0

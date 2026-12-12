@@ -1,4 +1,8 @@
 use std::ffi::{c_char};
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 #[repr(C)]
 #[derive(Copy, Clone, Default)]
 pub struct anon_0 {
@@ -33,45 +37,34 @@ impl Default for COORD_COMPOSITE {
         unsafe { std::mem::zeroed() }
     }
 }
-
-/// The shipped `CELL_COMPOSITE::Sub`: two 7-bit bitfields over one `u16`.
-///
-/// The shipped header spells them `unsigned X : 7; unsigned Y : 7;`, which packs
-/// X into bits 0..6 and Y into bits 7..13. A Rust struct cannot declare a
-/// bitfield, so the pair is packed by hand -- and the harness measures the
-/// consequence of getting it wrong: `XY_Cell(0, 1)` answers 128, not 256.
 #[repr(C)]
 #[derive(Copy, Clone, Default)]
 pub struct anon_2 {
-    /// X in bits 0..6, Y in bits 7..13, and two bits unused.
+    /// Packed bitfields: X bits 0..7, Y bits 7..14.
     pub Bits: u16,
 }
 
 impl anon_2 {
-    /// The X offset, in 0..127.
     #[inline]
-    pub fn x(&self) -> u32 {
-        ((self.Bits) & (0x7fu16)) as u32
+    pub fn get_X(&self) -> u32 {
+        (((self.Bits >> 0) & 0x7fu16) as u32)
     }
 
-    /// The Y offset, in 0..127.
     #[inline]
-    pub fn y(&self) -> u32 {
-        (((self.Bits) >> (7)) & (0x7fu16)) as u32
+    pub fn set_X(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x7fu16) << 0)) | ((((value & 0x7fu32) as u16)) << 0);
     }
 
-    /// Set the X offset, which is a 7-bit field.
     #[inline]
-    pub fn set_x(&mut self, value: u32) {
-        self.Bits = (((self.Bits) & (0xff80u16)) | ((value & 0x7fu32) as u16));
+    pub fn get_Y(&self) -> u32 {
+        (((self.Bits >> 7) & 0x7fu16) as u32)
     }
 
-    /// Set the Y offset, which is a 7-bit field.
     #[inline]
-    pub fn set_y(&mut self, value: u32) {
-        self.Bits = (((self.Bits) & (0x007fu16))
-                     | (((value & 0x7fu32) as u16) << 7));
+    pub fn set_Y(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x7fu16) << 7)) | ((((value & 0x7fu32) as u16)) << 7);
     }
+
 }
 
 #[repr(C)]
@@ -111,7 +104,7 @@ impl Default for TargetClass {
         unsafe {
             {
                 let mut __v: TargetClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -172,8 +165,8 @@ pub unsafe fn XY_Coord_13(mut x: u16, mut y: u16) -> u32 {
 pub unsafe fn XY_Cell_14(mut x: i32, mut y: i32) -> i16 {
     let mut c: CELL_COMPOSITE = <CELL_COMPOSITE>::default();
     c.Cell = 0_i16;
-    c.Sub.set_x(x as u32);
-    c.Sub.set_y(y as u32);
+    c.Sub.set_X( (x as u32));
+    c.Sub.set_Y( (y as u32));
     return (c.Cell);
 }
 pub unsafe fn As_Coord_15(mut target: TargetClass) -> u32 {
@@ -248,10 +241,10 @@ pub unsafe fn Direction_16(mut coord1: u32, mut coord2: u32) -> u8 {
     } as u8);
 }
 pub unsafe fn Direction_17(mut cell1: i16, mut cell2: i16) -> u8 {
-    let mut x1: i32 = (cell_bits(cell2).Sub.x() as i32);
-    let mut y1: i32 = (cell_bits(cell2).Sub.y() as i32);
-    let mut x2: i32 = (cell_bits(cell1).Sub.x() as i32);
-    let mut y2: i32 = (cell_bits(cell1).Sub.y() as i32);
+    let mut x1: i32 = (cell_bits(cell2).Sub.get_X() as i32);
+    let mut y1: i32 = (cell_bits(cell2).Sub.get_Y() as i32);
+    let mut x2: i32 = (cell_bits(cell1).Sub.get_X() as i32);
+    let mut y2: i32 = (cell_bits(cell1).Sub.get_Y() as i32);
     let mut x: i32 = ((x1) - (x2));
     let mut y: i32 = ((y1) - (y2));
     if ((x) == (0)) && ((y) == (0)) {
@@ -355,13 +348,13 @@ unsafe impl<T> Sync for Pixel2Lepton_20_SyncCell<T> {}
 unsafe impl<T> Send for Pixel2Lepton_20_SyncCell<T> {}
 
 unsafe fn __static_init_Pixel2Lepton_20() -> Pixel2Lepton_20_SyncCell<[u8; 24]> {
-    Pixel2Lepton_20_SyncCell(unsafe { 
+    Pixel2Lepton_20_SyncCell(unsafe {
         [
             0_u8, 11_u8, 21_u8, 32_u8, 43_u8, 53_u8, 64_u8, 75_u8, 85_u8, 96_u8, 107_u8, 117_u8,
             128_u8, 139_u8, 149_u8, 160_u8, 171_u8, 181_u8, 192_u8, 203_u8, 213_u8, 224_u8, 235_u8,
             245_u8,
         ]
-    
+
     })
 }
 
@@ -391,8 +384,8 @@ pub unsafe fn Coord_Snap_22(mut coord: u32) -> u32 {
 pub unsafe fn Coord_Cell_23(mut coord: u32) -> i16 {
     let mut cell: CELL_COMPOSITE = <CELL_COMPOSITE>::default();
     cell.Cell = 0_i16;
-    cell.Sub.set_x(coord_bits(coord).Sub.X.Sub.Cell as u32);
-    cell.Sub.set_y(coord_bits(coord).Sub.Y.Sub.Cell as u32);
+    cell.Sub.set_X( (coord_bits(coord).Sub.X.Sub.Cell as u32));
+    cell.Sub.set_Y( (coord_bits(coord).Sub.Y.Sub.Cell as u32));
     return (cell.Cell);
 }
 pub unsafe fn Distance_24(mut target1: TargetClass, mut target2: TargetClass) -> i32 {
@@ -505,7 +498,7 @@ unsafe impl<T> Sync for _MoveSpillage_27_SyncCell<T> {}
 unsafe impl<T> Send for _MoveSpillage_27_SyncCell<T> {}
 
 unsafe fn __static_init__MoveSpillage_27() -> _MoveSpillage_27_SyncCell<[[i16; 5]; 9]> {
-    _MoveSpillage_27_SyncCell(unsafe { 
+    _MoveSpillage_27_SyncCell(unsafe {
         [
             [0_i16, (-128_i32 as i16), 32767_i16, 0_i16, 0_i16],
             [
@@ -535,7 +528,7 @@ unsafe fn __static_init__MoveSpillage_27() -> _MoveSpillage_27_SyncCell<[[i16; 5
             ],
             [0_i16, 32767_i16, 0_i16, 0_i16, 0_i16],
         ]
-    
+
     })
 }
 
@@ -568,7 +561,7 @@ unsafe impl<T> Sync for _manual_28_SyncCell<T> {}
 unsafe impl<T> Send for _manual_28_SyncCell<T> {}
 
 unsafe fn __static_init__manual_28() -> _manual_28_SyncCell<[i16; 10]> {
-    _manual_28_SyncCell(unsafe {  [0_i16; 10] 
+    _manual_28_SyncCell(unsafe {  [0_i16; 10]
     })
 }
 
@@ -601,7 +594,7 @@ unsafe impl<T> Sync for _SpillTable_29_SyncCell<T> {}
 unsafe impl<T> Send for _SpillTable_29_SyncCell<T> {}
 
 unsafe fn __static_init__SpillTable_29() -> _SpillTable_29_SyncCell<[i8; 16]> {
-    _SpillTable_29_SyncCell(unsafe { 
+    _SpillTable_29_SyncCell(unsafe {
     [
         8_i8,
         6_i8,
@@ -653,7 +646,7 @@ unsafe impl<T> Sync for _gigundo_30_SyncCell<T> {}
 unsafe impl<T> Send for _gigundo_30_SyncCell<T> {}
 
 unsafe fn __static_init__gigundo_30() -> _gigundo_30_SyncCell<[i16; 26]> {
-    _gigundo_30_SyncCell(unsafe { 
+    _gigundo_30_SyncCell(unsafe {
     [
         (-(((2) * (128)) - (2)) as i16),
         (-(((2) * (128)) - (1)) as i16),
@@ -788,7 +781,7 @@ unsafe impl<T> Sync for _list_32_SyncCell<T> {}
 unsafe impl<T> Send for _list_32_SyncCell<T> {}
 
 unsafe fn __static_init__list_32() -> _list_32_SyncCell<[i16; 1]> {
-    _list_32_SyncCell(unsafe {  [32767_i16] 
+    _list_32_SyncCell(unsafe {  [32767_i16]
     })
 }
 
@@ -821,7 +814,7 @@ unsafe impl<T> Sync for _spillagelist_33_SyncCell<T> {}
 unsafe impl<T> Send for _spillagelist_33_SyncCell<T> {}
 
 unsafe fn __static_init__spillagelist_33() -> _spillagelist_33_SyncCell<[i16; 128]> {
-    _spillagelist_33_SyncCell(unsafe {  [0_i16; 128] 
+    _spillagelist_33_SyncCell(unsafe {  [0_i16; 128]
     })
 }
 
@@ -859,7 +852,7 @@ pub unsafe fn Coord_Scatter_36(mut coord: u32, mut distance: u32, mut lock: bool
             (distance as u16),
         )
     });
-    if (((newcoord) & (4026531840_u32)) != 0) {
+    if (((newcoord as i64) & (4026531840_i64)) != 0) {
         newcoord = coord;
     }
     if lock {
@@ -925,7 +918,7 @@ unsafe impl<T> Sync for CosTable_39_SyncCell<T> {}
 unsafe impl<T> Send for CosTable_39_SyncCell<T> {}
 
 unsafe fn __static_init_CosTable_39() -> CosTable_39_SyncCell<[u8; 256]> {
-    CosTable_39_SyncCell(unsafe { 
+    CosTable_39_SyncCell(unsafe {
     [
         0_u8, 3_u8, 6_u8, 9_u8, 12_u8, 15_u8, 18_u8, 21_u8, 24_u8, 27_u8, 30_u8, 33_u8, 36_u8,
         39_u8, 42_u8, 45_u8, 48_u8, 51_u8, 54_u8, 57_u8, 59_u8, 62_u8, 65_u8, 67_u8, 70_u8, 73_u8,
@@ -984,7 +977,7 @@ unsafe impl<T> Sync for SinTable_40_SyncCell<T> {}
 unsafe impl<T> Send for SinTable_40_SyncCell<T> {}
 
 unsafe fn __static_init_SinTable_40() -> SinTable_40_SyncCell<[u8; 256]> {
-    SinTable_40_SyncCell(unsafe { 
+    SinTable_40_SyncCell(unsafe {
     [
         127_u8, 126_u8, 126_u8, 126_u8, 126_u8, 126_u8, 125_u8, 125_u8, 124_u8, 123_u8, 123_u8,
         122_u8, 121_u8, 120_u8, 119_u8, 118_u8, 117_u8, 116_u8, 114_u8, 113_u8, 112_u8, 110_u8,
@@ -1043,11 +1036,11 @@ unsafe impl<T> Sync for _cos_table_41_SyncCell<T> {}
 unsafe impl<T> Send for _cos_table_41_SyncCell<T> {}
 
 unsafe fn __static_init__cos_table_41() -> _cos_table_41_SyncCell<*const c_char> {
-    _cos_table_41_SyncCell(unsafe { 
+    _cos_table_41_SyncCell(unsafe {
         ((&(*CosTable_39_get_mut())[(0) as usize] as *const u8)
             as *const u8 as *mut c_char)
             .cast_const()
-    
+
     })
 }
 
@@ -1080,11 +1073,11 @@ unsafe impl<T> Sync for _sin_table_42_SyncCell<T> {}
 unsafe impl<T> Send for _sin_table_42_SyncCell<T> {}
 
 unsafe fn __static_init__sin_table_42() -> _sin_table_42_SyncCell<*const c_char> {
-    _sin_table_42_SyncCell(unsafe { 
+    _sin_table_42_SyncCell(unsafe {
         ((&(*SinTable_40_get_mut())[(0) as usize] as *const u8)
             as *const u8 as *mut c_char)
             .cast_const()
-    
+
     })
 }
 
@@ -1141,7 +1134,7 @@ unsafe impl<T> Sync for CosTable_44_SyncCell<T> {}
 unsafe impl<T> Send for CosTable_44_SyncCell<T> {}
 
 unsafe fn __static_init_CosTable_44() -> CosTable_44_SyncCell<[u8; 256]> {
-    CosTable_44_SyncCell(unsafe { 
+    CosTable_44_SyncCell(unsafe {
     [
         0_u8, 3_u8, 6_u8, 9_u8, 12_u8, 15_u8, 18_u8, 21_u8, 24_u8, 27_u8, 30_u8, 33_u8, 36_u8,
         39_u8, 42_u8, 45_u8, 48_u8, 51_u8, 54_u8, 57_u8, 59_u8, 62_u8, 65_u8, 67_u8, 70_u8, 73_u8,
@@ -1200,7 +1193,7 @@ unsafe impl<T> Sync for SinTable_45_SyncCell<T> {}
 unsafe impl<T> Send for SinTable_45_SyncCell<T> {}
 
 unsafe fn __static_init_SinTable_45() -> SinTable_45_SyncCell<[u8; 256]> {
-    SinTable_45_SyncCell(unsafe { 
+    SinTable_45_SyncCell(unsafe {
     [
         127_u8, 126_u8, 126_u8, 126_u8, 126_u8, 126_u8, 125_u8, 125_u8, 124_u8, 123_u8, 123_u8,
         122_u8, 121_u8, 120_u8, 119_u8, 118_u8, 117_u8, 116_u8, 114_u8, 113_u8, 112_u8, 110_u8,
@@ -1259,11 +1252,11 @@ unsafe impl<T> Sync for _sin_table_46_SyncCell<T> {}
 unsafe impl<T> Send for _sin_table_46_SyncCell<T> {}
 
 unsafe fn __static_init__sin_table_46() -> _sin_table_46_SyncCell<*const c_char> {
-    _sin_table_46_SyncCell(unsafe { 
+    _sin_table_46_SyncCell(unsafe {
         ((&(*SinTable_45_get_mut())[(0) as usize] as *const u8)
             as *const u8 as *mut c_char)
             .cast_const()
-    
+
     })
 }
 
@@ -1296,11 +1289,11 @@ unsafe impl<T> Sync for _cos_table_47_SyncCell<T> {}
 unsafe impl<T> Send for _cos_table_47_SyncCell<T> {}
 
 unsafe fn __static_init__cos_table_47() -> _cos_table_47_SyncCell<*const c_char> {
-    _cos_table_47_SyncCell(unsafe { 
+    _cos_table_47_SyncCell(unsafe {
         ((&(*CosTable_44_get_mut())[(0) as usize] as *const u8)
             as *const u8 as *mut c_char)
             .cast_const()
-    
+
     })
 }
 

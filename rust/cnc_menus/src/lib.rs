@@ -104,7 +104,7 @@ pub fn set_options_volume(volume: i32) {
 
 /// `TickCount`, the loop start value.
 pub fn set_tick_count(value: u64) {
-    unsafe { *generated::cnc_menus_tick_count_mut() = value }
+    unsafe { *generated::cnc_menus_tick_count_mut() = value as u32 }
 }
 
 /// The absolute origin the menu coordinates add.
@@ -157,7 +157,7 @@ pub fn text_id(index: usize) -> i32 {
 
 /// Call `Setup_Menu`. `text` is a C array of NUL pointers, as shipped.
 pub unsafe fn setup_menu(menu: i32, text: *mut *const c_char, field: u64, index: i32, skip: i32) {
-    generated::cnc_menus_impl_setup_menu(menu, text, field, index, skip)
+    generated::cnc_menus_impl_setup_menu(menu, text, field as u32, index, skip)
 }
 
 /// Call `Check_Menu`; `selection` is unused by the shipped body.
@@ -168,7 +168,7 @@ pub unsafe fn check_menu(
     field: i64,
     index: i32,
 ) -> i32 {
-    generated::cnc_menus_impl_check_menu(menu, text, selection, field, index)
+    generated::cnc_menus_impl_check_menu(menu, text, selection, field as i32, index)
 }
 
 /// Call `Do_Menu`.
@@ -178,12 +178,12 @@ pub unsafe fn do_menu(text: *mut *const c_char) -> i32 {
 
 /// Call `Main_Menu`.
 pub unsafe fn main_menu(timeout: u64) -> i32 {
-    generated::cnc_menus_impl_main_menu(timeout)
+    generated::cnc_menus_impl_main_menu(timeout as u32)
 }
 
 /// `Select_To_Entry`, exposed for the direct tests.
 pub unsafe fn select_to_entry(select: i32, bitfield: u64, index: i32) -> i32 {
-    generated::cnc_menus_impl_select(select, bitfield, index)
+    generated::cnc_menus_impl_select(select, bitfield as u32, index)
 }
 
 /// `Coordinates_In_Region`, exposed for the direct tests.

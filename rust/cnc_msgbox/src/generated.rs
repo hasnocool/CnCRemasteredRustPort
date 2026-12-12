@@ -17,7 +17,7 @@ impl Default for GraphicBufferClass {
         unsafe {
             {
                 let mut __v: GraphicBufferClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -166,8 +166,9 @@ pub struct ControlClass {
     pub Prev: *mut GadgetClass,
     pub CNC_Kind: u32,
     pub CNC_ID: u32,
+
     pub ID: u32,
-    pub Peer: *mut GadgetClass,
+    Peer: *mut GadgetClass,
 }
 impl ControlClass {
     pub unsafe fn construct(
@@ -203,8 +204,10 @@ pub struct ToggleClass {
     pub Prev: *mut GadgetClass,
     pub CNC_Kind: u32,
     pub CNC_ID: u32,
+
     pub ID: u32,
-    pub Peer: *mut GadgetClass,
+    Peer: *mut GadgetClass,
+
     pub IsPressed: u32,
     pub IsOn: u32,
     pub IsToggleType: u32,
@@ -251,11 +254,14 @@ pub struct TextButtonClass {
     pub Prev: *mut GadgetClass,
     pub CNC_Kind: u32,
     pub CNC_ID: u32,
+
     pub ID: u32,
-    pub Peer: *mut GadgetClass,
+    Peer: *mut GadgetClass,
+
     pub IsPressed: u32,
     pub IsOn: u32,
     pub IsToggleType: u32,
+
     pub IsBlackBorder: u32,
     pub String: *const c_char,
     pub PrintFlags: u16,
@@ -324,7 +330,7 @@ pub unsafe fn Process_2(
         let mut display: i32 = 0_i32;
         let mut realval: [i32; 5] = [0_i32; 5];
         let mut seen_buff_save: GraphicBufferClass = std::mem::zeroed();
-    GraphicBufferClass::construct_1(&raw mut seen_buff_save, 
+    GraphicBufferClass::construct_1(&raw mut seen_buff_save,
                 (unsafe {
                     GraphicBufferClass::Get_Width(
                         &raw mut (*VisiblePage_2_get_mut()),
@@ -418,7 +424,7 @@ pub unsafe fn Process_2(
             )
         });
         let mut button1: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct(&raw mut button1, 
+    TextButtonClass::construct(&raw mut button1,
                 1_u32,
                 b1txt,
                 ((((256) | (6)) | (16)) as u16),
@@ -433,7 +439,7 @@ pub unsafe fn Process_2(
                 (false as i32)
             );
         let mut button2: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct(&raw mut button2, 
+    TextButtonClass::construct(&raw mut button2,
                 2_u32,
                 b2txt,
                 ((((256) | (6)) | (16)) as u16),
@@ -444,7 +450,7 @@ pub unsafe fn Process_2(
                 (false as i32)
             );
         let mut button3: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct(&raw mut button3, 
+    TextButtonClass::construct(&raw mut button3,
                 3_u32,
                 b3txt,
                 ((((256) | (6)) | (16)) as u16),
@@ -875,13 +881,13 @@ unsafe impl<T> Sync for SeenBuff_1_SyncCell<T> {}
 unsafe impl<T> Send for SeenBuff_1_SyncCell<T> {}
 
 unsafe fn __static_init_SeenBuff_1() -> SeenBuff_1_SyncCell<GraphicBufferClass> {
-    SeenBuff_1_SyncCell(unsafe { 
+    SeenBuff_1_SyncCell(unsafe {
         {
             let mut __v: GraphicBufferClass = std::mem::zeroed();
-            
+
             __v
         }
-    
+
     })
 }
 
@@ -914,13 +920,13 @@ unsafe impl<T> Sync for VisiblePage_2_SyncCell<T> {}
 unsafe impl<T> Send for VisiblePage_2_SyncCell<T> {}
 
 unsafe fn __static_init_VisiblePage_2() -> VisiblePage_2_SyncCell<GraphicBufferClass> {
-    VisiblePage_2_SyncCell(unsafe { 
+    VisiblePage_2_SyncCell(unsafe {
         {
             let mut __v: GraphicBufferClass = std::mem::zeroed();
-            
+
             __v
         }
-    
+
     })
 }
 
@@ -953,7 +959,7 @@ unsafe impl<T> Sync for AllSurfaces_0_SyncCell<T> {}
 unsafe impl<T> Send for AllSurfaces_0_SyncCell<T> {}
 
 unsafe fn __static_init_AllSurfaces_0() -> AllSurfaces_0_SyncCell<SurfaceMonitorClass> {
-    AllSurfaces_0_SyncCell(unsafe {  <SurfaceMonitorClass>::default() 
+    AllSurfaces_0_SyncCell(unsafe {  <SurfaceMonitorClass>::default()
     })
 }
 
@@ -986,7 +992,7 @@ unsafe impl<T> Sync for TheKeyboard_29_SyncCell<T> {}
 unsafe impl<T> Send for TheKeyboard_29_SyncCell<T> {}
 
 unsafe fn __static_init_TheKeyboard_29() -> TheKeyboard_29_SyncCell<KeyboardClass> {
-    TheKeyboard_29_SyncCell(unsafe {  <KeyboardClass>::default() 
+    TheKeyboard_29_SyncCell(unsafe {  <KeyboardClass>::default()
     })
 }
 
@@ -1019,10 +1025,10 @@ unsafe impl<T> Sync for Keyboard_3_SyncCell<T> {}
 unsafe impl<T> Send for Keyboard_3_SyncCell<T> {}
 
 unsafe fn __static_init_Keyboard_3() -> Keyboard_3_SyncCell<*mut KeyboardClass> {
-    Keyboard_3_SyncCell(unsafe { 
+    Keyboard_3_SyncCell(unsafe {
         (&raw mut (*TheKeyboard_29_get_mut())
             as *mut KeyboardClass)
-    
+
     })
 }
 
@@ -1055,7 +1061,7 @@ unsafe impl<T> Sync for StuckOn_7_SyncCell<T> {}
 unsafe impl<T> Send for StuckOn_7_SyncCell<T> {}
 
 unsafe fn __static_init_StuckOn_7() -> StuckOn_7_SyncCell<*mut GadgetClass> {
-    StuckOn_7_SyncCell(unsafe {  std::ptr::null_mut() 
+    StuckOn_7_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -1088,7 +1094,7 @@ unsafe impl<T> Sync for Scheme_30_SyncCell<T> {}
 unsafe impl<T> Send for Scheme_30_SyncCell<T> {}
 
 unsafe fn __static_init_Scheme_30() -> Scheme_30_SyncCell<RemapControlType> {
-    Scheme_30_SyncCell(unsafe {  <RemapControlType>::default() 
+    Scheme_30_SyncCell(unsafe {  <RemapControlType>::default()
     })
 }
 
@@ -1121,10 +1127,10 @@ unsafe impl<T> Sync for ColorScheme_8_SyncCell<T> {}
 unsafe impl<T> Send for ColorScheme_8_SyncCell<T> {}
 
 unsafe fn __static_init_ColorScheme_8() -> ColorScheme_8_SyncCell<*mut RemapControlType> {
-    ColorScheme_8_SyncCell(unsafe { 
+    ColorScheme_8_SyncCell(unsafe {
         (&raw mut (*Scheme_30_get_mut())
             as *mut RemapControlType)
-    
+
     })
 }
 
@@ -1161,7 +1167,7 @@ unsafe impl<T> Sync for FontHeight_4_SyncCell<T> {}
 unsafe impl<T> Send for FontHeight_4_SyncCell<T> {}
 
 unsafe fn __static_init_FontHeight_4() -> FontHeight_4_SyncCell<i32> {
-    FontHeight_4_SyncCell(unsafe {  8 
+    FontHeight_4_SyncCell(unsafe {  8
     })
 }
 
@@ -1194,7 +1200,7 @@ unsafe impl<T> Sync for FontYSpacing_5_SyncCell<T> {}
 unsafe impl<T> Send for FontYSpacing_5_SyncCell<T> {}
 
 unsafe fn __static_init_FontYSpacing_5() -> FontYSpacing_5_SyncCell<i32> {
-    FontYSpacing_5_SyncCell(unsafe {  2 
+    FontYSpacing_5_SyncCell(unsafe {  2
     })
 }
 
@@ -1227,7 +1233,7 @@ unsafe impl<T> Sync for FontXSpacing_6_SyncCell<T> {}
 unsafe impl<T> Send for FontXSpacing_6_SyncCell<T> {}
 
 unsafe fn __static_init_FontXSpacing_6() -> FontXSpacing_6_SyncCell<i32> {
-    FontXSpacing_6_SyncCell(unsafe {  1 
+    FontXSpacing_6_SyncCell(unsafe {  1
     })
 }
 
@@ -1327,7 +1333,7 @@ unsafe impl<T> Sync for Record_32_SyncCell<T> {}
 unsafe impl<T> Send for Record_32_SyncCell<T> {}
 
 unsafe fn __static_init_Record_32() -> Record_32_SyncCell<CNC_MsgBox_Record> {
-    Record_32_SyncCell(unsafe {  <CNC_MsgBox_Record>::default() 
+    Record_32_SyncCell(unsafe {  <CNC_MsgBox_Record>::default()
     })
 }
 
@@ -1360,7 +1366,7 @@ unsafe impl<T> Sync for InputQueue_33_SyncCell<T> {}
 unsafe impl<T> Send for InputQueue_33_SyncCell<T> {}
 
 unsafe fn __static_init_InputQueue_33() -> InputQueue_33_SyncCell<[i32; 16]> {
-    InputQueue_33_SyncCell(unsafe {  [0_i32; 16] 
+    InputQueue_33_SyncCell(unsafe {  [0_i32; 16]
     })
 }
 
@@ -1393,7 +1399,7 @@ unsafe impl<T> Sync for InputHead_34_SyncCell<T> {}
 unsafe impl<T> Send for InputHead_34_SyncCell<T> {}
 
 unsafe fn __static_init_InputHead_34() -> InputHead_34_SyncCell<i32> {
-    InputHead_34_SyncCell(unsafe {  0_i32 
+    InputHead_34_SyncCell(unsafe {  0_i32
     })
 }
 
@@ -1426,7 +1432,7 @@ unsafe impl<T> Sync for InputTail_35_SyncCell<T> {}
 unsafe impl<T> Send for InputTail_35_SyncCell<T> {}
 
 unsafe fn __static_init_InputTail_35() -> InputTail_35_SyncCell<i32> {
-    InputTail_35_SyncCell(unsafe {  0_i32 
+    InputTail_35_SyncCell(unsafe {  0_i32
     })
 }
 

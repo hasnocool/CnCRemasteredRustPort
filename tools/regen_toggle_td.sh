@@ -19,7 +19,7 @@ root="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$root"
 export PATH="$HOME/.cargo/bin:$PATH"
 
-cpp2rust="${CPP2RUST:-/tmp/opencode/cpp2rust/build/cpp2rust/cpp2rust}"
+cpp2rust="${CPP2RUST:-$root/tools/run_cpp2rust.sh}"
 [[ -x "$cpp2rust" ]] || { echo "cpp2rust not found (set CPP2RUST=...)" >&2; exit 1; }
 
 python3 "$root/tools/prepare_toggle_td.py" cpp/extracted/toggle_td
@@ -32,7 +32,7 @@ JSON2
 rm -f toggle.raw.rs
 "$cpp2rust" --model=unsafe --dir=. -o toggle.raw.rs
 cd "$root"
-python3 tools/normalize_cpp2rust.py cpp/extracted/toggle_td/toggle.raw.rs /tmp/cnc_toggle_td.1.rs
+python3 tools/normalize_cpp2rust.py cpp/extracted/toggle_td/toggle.raw.rs /tmp/cnc_toggle_td.1.rs --bitfields cpp/extracted/toggle_td/bitfields.json
 python3 tools/patch_toggle_td_output.py /tmp/cnc_toggle_td.1.rs /tmp/cnc_toggle_td.2.rs
 cp /tmp/cnc_toggle_td.2.rs rust/cnc_toggle_td/src/generated.rs
 mkdir -p rust/cnc_toggle_td/generated

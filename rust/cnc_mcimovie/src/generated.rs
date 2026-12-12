@@ -1,4 +1,8 @@
 use std::ffi::{c_char, c_void};
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 #[repr(C)]
 #[derive(Copy, Clone, Default)]
 pub struct tagPOINT {
@@ -84,7 +88,7 @@ pub struct McimovieStubRecord {
     pub SendCalls: i32,
     pub LastDevice: u32,
     pub LastCommand: u32,
-    pub LastFlags: u64,
+    pub LastFlags: u32,
     pub LastParam: u64,
     pub OpenResult: i32,
     pub OpenDeviceID: u32,
@@ -118,7 +122,7 @@ impl Default for McimovieStubRecord {
                 SendCalls: 0_i32,
                 LastDevice: 0_u32,
                 LastCommand: 0_u32,
-                LastFlags: 0_u64,
+                LastFlags: 0_u32,
                 LastParam: 0_u64,
                 OpenResult: 0_i32,
                 OpenDeviceID: 0_u32,
@@ -160,7 +164,7 @@ unsafe impl<T> Sync for record_0_SyncCell<T> {}
 unsafe impl<T> Send for record_0_SyncCell<T> {}
 
 unsafe fn __static_init_record_0() -> record_0_SyncCell<McimovieStubRecord> {
-    record_0_SyncCell(unsafe {  <McimovieStubRecord>::default() 
+    record_0_SyncCell(unsafe {  <McimovieStubRecord>::default()
     })
 }
 
@@ -192,7 +196,7 @@ pub unsafe fn mciSendCommand(
         .postfix_inc();
     (*record_0_get_mut()).LastDevice = wDeviceID;
     (*record_0_get_mut()).LastCommand = wCommand;
-    (*record_0_get_mut()).LastFlags = dwFlags;
+    (*record_0_get_mut()).LastFlags = (dwFlags as u32);
     (*record_0_get_mut()).LastParam = (dwParam as u64);
     'switch: {
         match { wCommand } {
@@ -359,6 +363,10 @@ pub unsafe fn CNC_MCIMOVIE_ScreenOffset_Set(mut dx: i32, mut dy: i32) {
     (*record_0_get_mut()).ScreenOffX = dx;
     (*record_0_get_mut()).ScreenOffY = dy;
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 const _: () = assert!(
     ((::std::mem::size_of::<tagPOINT>()) == (8_usize)),
     "sizeof(POINT) == 8"

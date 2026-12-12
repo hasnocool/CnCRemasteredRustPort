@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // The closure `TIBERIANDAWN/TDATA.CPP` needs from the object model.
 //
 // TDATA.CPP includes `function.h`, the umbrella that pulls in the whole object
@@ -74,7 +77,7 @@
 
 /* `FUNCTION.H:738`, verbatim: the pixel components become the coordinate's
 ** two lepton halves with the shipped truncating division. */
-#define XYP_COORD(x,y)	(unsigned long)(((x)*ICON_LEPTON_W)/CELL_PIXEL_W + ((((y)*ICON_LEPTON_H)/CELL_PIXEL_H)<<16))
+#define XYP_COORD(x,y)	(cnc_ulong)(((x)*ICON_LEPTON_W)/CELL_PIXEL_W + ((((y)*ICON_LEPTON_H)/CELL_PIXEL_H)<<16))
 
 /* `DEFINES.H:543,557`: the shipped `unsigned long` is four bytes on the
 ** game's 32-bit targets; it is pinned here so the coordinate union's two

@@ -29,7 +29,7 @@ impl Default for TPoint2D {
         unsafe {
             {
                 let mut __v: TPoint2D = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -54,7 +54,7 @@ unsafe impl<T> Sync for _SineTab_0_SyncCell<T> {}
 unsafe impl<T> Send for _SineTab_0_SyncCell<T> {}
 
 unsafe fn __static_init__SineTab_0() -> _SineTab_0_SyncCell<[i32; 256]> {
-    _SineTab_0_SyncCell(unsafe { 
+    _SineTab_0_SyncCell(unsafe {
     [
         0, 6, 12, 18, 25, 31, 37, 43, 49, 56, 62, 68, 74, 80, 86, 92, 97, 103, 109, 115, 120, 126,
         131, 136, 142, 147, 152, 157, 162, 167, 171, 176, 180, 185, 189, 193, 197, 201, 205, 209,
@@ -111,7 +111,7 @@ unsafe impl<T> Sync for _CosineTab_1_SyncCell<T> {}
 unsafe impl<T> Send for _CosineTab_1_SyncCell<T> {}
 
 unsafe fn __static_init__CosineTab_1() -> _CosineTab_1_SyncCell<[i32; 256]> {
-    _CosineTab_1_SyncCell(unsafe { 
+    _CosineTab_1_SyncCell(unsafe {
         [
             256, 255, 255, 255, 254, 254, 253, 252, 251, 249, 248, 246, 244, 243, 241, 238, 236,
             234, 231, 228, 225, 222, 219, 216, 212, 209, 205, 201, 197, 193, 189, 185, 181, 176,
@@ -137,7 +137,7 @@ unsafe fn __static_init__CosineTab_1() -> _CosineTab_1_SyncCell<[i32; 256]> {
             215, 219, 222, 225, 228, 231, 233, 236, 238, 240, 242, 244, 246, 248, 249, 250, 252,
             253, 253, 254, 255, 255, 255,
         ]
-    
+
     })
 }
 

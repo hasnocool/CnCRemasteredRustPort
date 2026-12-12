@@ -1,4 +1,8 @@
 use std::ffi::{c_char, c_void};
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub type BaseTimerEnum = u32;
 pub const BaseTimerEnum_BT_SYSTEM: BaseTimerEnum = 0;
 pub const BaseTimerEnum_BT_USER: BaseTimerEnum = 1;
@@ -15,7 +19,7 @@ impl Default for GraphicBufferClass {
         unsafe {
             {
                 let mut __v: GraphicBufferClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -27,8 +31,8 @@ pub struct Keyboard {}
 #[repr(C)]
 #[derive(Copy, Clone, Default)]
 pub struct CountDownTimerClass {
-    DelayTime: i64,
-    Accumulated: i64,
+    DelayTime: i32,
+    Accumulated: i32,
 }
 #[repr(C)]
 #[derive(Copy, Clone, Default)]
@@ -154,8 +158,9 @@ pub struct ControlClass {
     pub Prev: *mut GadgetClass,
     pub CNC_Kind: u32,
     pub CNC_ID: u32,
+
     pub ID: u32,
-    pub Peer: *mut GadgetClass,
+    Peer: *mut GadgetClass,
 }
 impl ControlClass {
     pub unsafe fn construct(
@@ -191,8 +196,10 @@ pub struct ToggleClass {
     pub Prev: *mut GadgetClass,
     pub CNC_Kind: u32,
     pub CNC_ID: u32,
+
     pub ID: u32,
-    pub Peer: *mut GadgetClass,
+    Peer: *mut GadgetClass,
+
     pub IsPressed: u32,
     pub IsOn: u32,
     pub IsToggleType: u32,
@@ -239,11 +246,14 @@ pub struct TextButtonClass {
     pub Prev: *mut GadgetClass,
     pub CNC_Kind: u32,
     pub CNC_ID: u32,
+
     pub ID: u32,
-    pub Peer: *mut GadgetClass,
+    Peer: *mut GadgetClass,
+
     pub IsPressed: u32,
     pub IsOn: u32,
     pub IsToggleType: u32,
+
     pub IsBlackBorder: u32,
     pub String: *const c_char,
     pub PrintFlags: u16,
@@ -314,7 +324,7 @@ pub unsafe fn Process_2(
         let mut display: i32 = 0_i32;
         let mut realval: [i32; 5] = [0_i32; 5];
         let mut seen_buff_save: GraphicBufferClass = std::mem::zeroed();
-    GraphicBufferClass::construct_1(&raw mut seen_buff_save, 
+    GraphicBufferClass::construct_1(&raw mut seen_buff_save,
                 (unsafe {
                     GraphicBufferClass::Get_Width(
                         &raw mut (*VisiblePage_2_get_mut()),
@@ -450,7 +460,7 @@ pub unsafe fn Process_2(
             )
         });
         let mut button1: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct(&raw mut button1, 
+    TextButtonClass::construct(&raw mut button1,
                 1_u32,
                 b1txt,
                 ((((6) | (16384)) | (16)) as u16),
@@ -465,7 +475,7 @@ pub unsafe fn Process_2(
                 (false as i32)
             );
         let mut button2: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct(&raw mut button2, 
+    TextButtonClass::construct(&raw mut button2,
                 2_u32,
                 b2txt,
                 ((((6) | (16384)) | (16)) as u16),
@@ -476,7 +486,7 @@ pub unsafe fn Process_2(
                 (false as i32)
             );
         let mut button3: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct(&raw mut button3, 
+    TextButtonClass::construct(&raw mut button3,
                 3_u32,
                 b3txt,
                 ((((6) | (16384)) | (16)) as u16),
@@ -685,8 +695,8 @@ pub unsafe fn Process_2(
             let mut timer: CountDownTimerClass = std::mem::zeroed();
     CountDownTimerClass::construct_1(&raw mut timer, BaseTimerEnum_BT_SYSTEM, 0);
             (unsafe { CountDownTimerClass::Start(&raw mut timer) });
-            (unsafe { CountDownTimerClass::Set(&raw mut timer, (((15) * (4)) as i64), 1) });
-            'loop_: while ((unsafe { CountDownTimerClass::Time(&raw mut timer) }) > (0_i64)) {
+            (unsafe { CountDownTimerClass::Set(&raw mut timer, ((15) * (4)), 1) });
+            'loop_: while ((unsafe { CountDownTimerClass::Time(&raw mut timer) }) > (0)) {
                 (unsafe { Call_Back_24() });
             }
             (unsafe { Keyboard::Clear() });
@@ -780,6 +790,14 @@ impl Default for CCMessageBox {
     }
 }
 
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 impl GraphicBufferClass {
 pub unsafe fn construct_1(
         this: *mut Self,
@@ -860,27 +878,27 @@ pub unsafe fn Unlock(this: *mut Self) {}
 }
 impl CountDownTimerClass {
 pub unsafe fn construct_2(this: *mut Self, mut _a0: BaseTimerEnum, mut set: i64, mut _a2: i32) {
-        (&raw mut (*this).DelayTime).write(0_i64);
-        (&raw mut (*this).Accumulated).write(0_i64);
-        (*this).DelayTime = set;
-        (*this).Accumulated = 0_i64;
+        (&raw mut (*this).DelayTime).write(0_i32);
+        (&raw mut (*this).Accumulated).write(0_i32);
+        (*this).DelayTime = (set as i32);
+        (*this).Accumulated = 0;
     }
 pub unsafe fn construct_1(this: *mut Self, mut _a0: BaseTimerEnum, mut _a1: i32) {
-        (&raw mut (*this).DelayTime).write(0_i64);
-        (&raw mut (*this).Accumulated).write(0_i64);
-        (*this).DelayTime = 0_i64;
-        (*this).Accumulated = 0_i64;
+        (&raw mut (*this).DelayTime).write(0_i32);
+        (&raw mut (*this).Accumulated).write(0_i32);
+        (*this).DelayTime = 0;
+        (*this).Accumulated = 0;
     }
-pub unsafe fn Set(this: *mut Self, mut set: i64, mut _a1: i32) -> i64 {
+pub unsafe fn Set(this: *mut Self, mut set: i32, mut _a1: i32) -> i32 {
         (*this).DelayTime = set;
-        (*this).Accumulated = 0_i64;
+        (*this).Accumulated = 0;
         return ((*this).DelayTime);
     }
-pub unsafe fn Start(this: *mut Self) -> i64 {
+pub unsafe fn Start(this: *mut Self) -> i32 {
         return (unsafe { CountDownTimerClass::Time(this) });
     }
-pub unsafe fn Time(this: *mut Self) -> i64 {
-        let mut remaining: i64 = (((*this).DelayTime) - ((*this).Accumulated));
+pub unsafe fn Time(this: *mut Self) -> i32 {
+        let mut remaining: i32 = (((*this).DelayTime) - ((*this).Accumulated));
         (*this).Accumulated.postfix_inc();
         return (remaining);
     }
@@ -897,13 +915,13 @@ unsafe impl<T> Sync for SeenBuff_1_SyncCell<T> {}
 unsafe impl<T> Send for SeenBuff_1_SyncCell<T> {}
 
 unsafe fn __static_init_SeenBuff_1() -> SeenBuff_1_SyncCell<GraphicBufferClass> {
-    SeenBuff_1_SyncCell(unsafe { 
+    SeenBuff_1_SyncCell(unsafe {
         {
             let mut __v: GraphicBufferClass = std::mem::zeroed();
-            
+
             __v
         }
-    
+
     })
 }
 
@@ -936,13 +954,13 @@ unsafe impl<T> Sync for VisiblePage_2_SyncCell<T> {}
 unsafe impl<T> Send for VisiblePage_2_SyncCell<T> {}
 
 unsafe fn __static_init_VisiblePage_2() -> VisiblePage_2_SyncCell<GraphicBufferClass> {
-    VisiblePage_2_SyncCell(unsafe { 
+    VisiblePage_2_SyncCell(unsafe {
         {
             let mut __v: GraphicBufferClass = std::mem::zeroed();
-            
+
             __v
         }
-    
+
     })
 }
 
@@ -975,7 +993,7 @@ unsafe impl<T> Sync for AllSurfaces_0_SyncCell<T> {}
 unsafe impl<T> Send for AllSurfaces_0_SyncCell<T> {}
 
 unsafe fn __static_init_AllSurfaces_0() -> AllSurfaces_0_SyncCell<SurfaceMonitorClass> {
-    AllSurfaces_0_SyncCell(unsafe {  <SurfaceMonitorClass>::default() 
+    AllSurfaces_0_SyncCell(unsafe {  <SurfaceMonitorClass>::default()
     })
 }
 
@@ -1008,7 +1026,7 @@ unsafe impl<T> Sync for StuckOn_6_SyncCell<T> {}
 unsafe impl<T> Send for StuckOn_6_SyncCell<T> {}
 
 unsafe fn __static_init_StuckOn_6() -> StuckOn_6_SyncCell<*mut GadgetClass> {
-    StuckOn_6_SyncCell(unsafe {  std::ptr::null_mut() 
+    StuckOn_6_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -1041,7 +1059,7 @@ unsafe impl<T> Sync for FontHeight_3_SyncCell<T> {}
 unsafe impl<T> Send for FontHeight_3_SyncCell<T> {}
 
 unsafe fn __static_init_FontHeight_3() -> FontHeight_3_SyncCell<i32> {
-    FontHeight_3_SyncCell(unsafe {  8 
+    FontHeight_3_SyncCell(unsafe {  8
     })
 }
 
@@ -1074,7 +1092,7 @@ unsafe impl<T> Sync for FontYSpacing_4_SyncCell<T> {}
 unsafe impl<T> Send for FontYSpacing_4_SyncCell<T> {}
 
 unsafe fn __static_init_FontYSpacing_4() -> FontYSpacing_4_SyncCell<i32> {
-    FontYSpacing_4_SyncCell(unsafe {  2 
+    FontYSpacing_4_SyncCell(unsafe {  2
     })
 }
 
@@ -1107,7 +1125,7 @@ unsafe impl<T> Sync for FontXSpacing_5_SyncCell<T> {}
 unsafe impl<T> Send for FontXSpacing_5_SyncCell<T> {}
 
 unsafe fn __static_init_FontXSpacing_5() -> FontXSpacing_5_SyncCell<i32> {
-    FontXSpacing_5_SyncCell(unsafe {  1 
+    FontXSpacing_5_SyncCell(unsafe {  1
     })
 }
 
@@ -1200,7 +1218,7 @@ unsafe impl<T> Sync for Record_27_SyncCell<T> {}
 unsafe impl<T> Send for Record_27_SyncCell<T> {}
 
 unsafe fn __static_init_Record_27() -> Record_27_SyncCell<CNC_MsgBox_Record> {
-    Record_27_SyncCell(unsafe {  <CNC_MsgBox_Record>::default() 
+    Record_27_SyncCell(unsafe {  <CNC_MsgBox_Record>::default()
     })
 }
 
@@ -1233,7 +1251,7 @@ unsafe impl<T> Sync for InputQueue_28_SyncCell<T> {}
 unsafe impl<T> Send for InputQueue_28_SyncCell<T> {}
 
 unsafe fn __static_init_InputQueue_28() -> InputQueue_28_SyncCell<[i32; 16]> {
-    InputQueue_28_SyncCell(unsafe {  [0_i32; 16] 
+    InputQueue_28_SyncCell(unsafe {  [0_i32; 16]
     })
 }
 
@@ -1266,7 +1284,7 @@ unsafe impl<T> Sync for InputHead_29_SyncCell<T> {}
 unsafe impl<T> Send for InputHead_29_SyncCell<T> {}
 
 unsafe fn __static_init_InputHead_29() -> InputHead_29_SyncCell<i32> {
-    InputHead_29_SyncCell(unsafe {  0_i32 
+    InputHead_29_SyncCell(unsafe {  0_i32
     })
 }
 
@@ -1299,7 +1317,7 @@ unsafe impl<T> Sync for InputTail_30_SyncCell<T> {}
 unsafe impl<T> Send for InputTail_30_SyncCell<T> {}
 
 unsafe fn __static_init_InputTail_30() -> InputTail_30_SyncCell<i32> {
-    InputTail_30_SyncCell(unsafe {  0_i32 
+    InputTail_30_SyncCell(unsafe {  0_i32
     })
 }
 

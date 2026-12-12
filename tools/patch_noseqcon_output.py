@@ -13,7 +13,8 @@ base constructor call, and the two queue services are emitted without ``pub``.
 The post-pass therefore rebuilds the single concrete class the shipped source
 actually is, using the translated bodies unchanged where they exist:
 
-* flatten the six base fields in front of the queue and counters;
+* base fields hoisted by normalize --hierarchy (hoist_only pair in
+  prepare); this pass only makes them (and the counters) `pub`;
 * merge the shipped base constructor with the derived constructor, so
   ``MaxPacketLen`` is set before the ``CommBufferClass`` is sized from it;
 * restore a destructor that frees the queue (its buffers, entry arrays and
@@ -116,23 +117,16 @@ def main() -> int:
     text = text[:base_start] + text[impl_end:]
     text = re.sub(r"\n{3,}", "\n\n", text, count=1)
 
-    # --- flatten the base fields into the derived struct -------------------
+    # --- pub-ify the hoisted base fields in the derived struct ----------
     derived_start, derived_end = struct_span(text, "NonSequencedConnClass")
     derived = text[derived_start:derived_end]
     if "    pub Queue: " not in derived:
         raise SystemExit(
             "patch_noseqcon_td_output: the derived struct lost its queue")
-    base_decls = (
-        "    pub MaxPacketLen: i32,\n"
-        "    pub PacketBuf: *mut c_char,\n"
-        "    pub MagicNum: u16,\n"
-        "    pub RetryDelta: u32,\n"
-        "    pub MaxRetries: u32,\n"
-        "    pub Timeout: u32,\n"
-    )
-    derived = derived.replace("    pub Queue: ", base_decls + "    pub Queue: ", 1)
-    for name in ("NumRecNoAck", "NumRecAck", "NumSendNoAck", "NumSendAck",
-                 "LastSeqID", "LastReadID"):
+    # Base fields already hoisted by normalize --hierarchy; make the
+    # hoisted base fields and the derived counters pub.
+    for name in BASE_FIELDS + ("NumRecNoAck", "NumRecAck", "NumSendNoAck",
+                               "NumSendAck", "LastSeqID", "LastReadID"):
         derived = re.sub(r"\n    (%s: )" % name, r"\n    pub \1", derived)
     text = text[:derived_start] + derived + text[derived_end:]
 

@@ -52,7 +52,7 @@ impl TriggerClass {
         (*this).Action = TriggerClass_ActionType_ACTION_NONE;
         (*this).House = HousesType_HOUSE_NONE;
         (*this).DataCopy = {
-            (*this).Data = 0_i64;
+            (*this).Data = 0_i32;  // cnc_long pin: long -> i32
             (*this).Data
         };
         (*this).Name[0] = ('\\0' as c_char);
@@ -228,8 +228,8 @@ def assert_shape(text: str) -> None:
                       ("Event", "EventType"),
                       ("Action", "TriggerClass_ActionType"),
                       ("House", "HousesType"),
-                      ("Data", "i64"),
-                      ("DataCopy", "i64"),
+                      ("Data", "i32"),
+                      ("DataCopy", "i32"),
                       ("SaveLoadPadding", r"\[u8; 32\]")):
         if not re.search(r"\n\s*(?:pub )?%s:\s*%s," % (field, ty), trigger):
             raise SystemExit(
@@ -293,7 +293,7 @@ def fix_new_and_delete(text: str) -> str:
         r"(\w+) = \{\n"
         r"                let mut __p: \*mut TriggerClass = "
         r"Box::leak\(Box::new\(std::mem::zeroed\(\)\)\);\n"
-        r"                \n"
+        r"\n"
         r"                __p\n"
         r"            \};")
     text, count = pattern.subn(
@@ -326,8 +326,8 @@ def fix_new_and_delete(text: str) -> str:
         text = text.replace(old, new, 1)
 
     # The support `cnc_sprintf` has no `%ld` conversion (it renders the
-    # literal); the shipped `long` is the 32-bit Win32 long, widened to i64
-    # on this host, so `%d` over the same Signed argument is the value.
+    # literal); the shipped `long` is the 32-bit Win32 long, pinned to i32
+    # (cnc_long), so `%d` over the same Signed argument is the value.
     if text.count('c"%s,%s,%ld,%s,%s,%d"') != 1:
         raise SystemExit("patch_trigger_td_output: the Write_INI format moved")
     text = text.replace('c"%s,%s,%ld,%s,%s,%d"', 'c"%s,%s,%d,%s,%s,%d"', 1)

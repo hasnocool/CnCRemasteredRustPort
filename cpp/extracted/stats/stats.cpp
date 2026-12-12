@@ -1,16 +1,21 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 
@@ -147,9 +152,9 @@ enum {
 };
 
 
-extern unsigned long 	PlanetWestwoodGameID;
+extern cnc_ulong 	PlanetWestwoodGameID;
 extern HINSTANCE		ProgramInstance;
-extern unsigned long 	PlanetWestwoodStartTime;
+extern cnc_ulong 	PlanetWestwoodStartTime;
 
 extern "C" char	CPUType;
 
@@ -275,11 +280,11 @@ void Send_Statistics_Packet(void)
 #ifdef WOLAPI_INTEGRATION
 
 		//	Number of players initially in game.
-		stats.Add_Field( FIELD_NUM_INITIAL_PLAYERS, (unsigned long)pWolapi->GameInfoCurrent.iPlayerCount );
+		stats.Add_Field( FIELD_NUM_INITIAL_PLAYERS, (cnc_ulong)pWolapi->GameInfoCurrent.iPlayerCount );
 //debugprint( "Stats: number of initial players is %i\n", pWolapi->GameInfoCurrent.iPlayerCount );
 
 		//	Number of players remaining in game. Not sure of what use this will be statistically...
-		stats.Add_Field( FIELD_NUM_REMAINING_PLAYERS, (unsigned long)Session.Players.Count() );
+		stats.Add_Field( FIELD_NUM_REMAINING_PLAYERS, (cnc_ulong)Session.Players.Count() );
 //debugprint( "Stats: number of remaining players is %i\n", Session.Players.Count() );
 
 		//	Whether or not this was a tournament game.
@@ -295,7 +300,7 @@ void Send_Statistics_Packet(void)
 		/*
 		** Start credits.
 		*/
-		stats.Add_Field(FIELD_START_CREDITS, (unsigned long)Session.Options.Credits);
+		stats.Add_Field(FIELD_START_CREDITS, (cnc_ulong)Session.Options.Credits);
 
 		/*
 		** Bases (On/Off)
@@ -315,7 +320,7 @@ void Send_Statistics_Packet(void)
 		/*
 		** AI Players (On/Off)
 		*/
-		stats.Add_Field(FIELD_AI_PLAYERS, (unsigned long) Session.Options.AIPlayers);
+		stats.Add_Field(FIELD_AI_PLAYERS, (cnc_ulong) Session.Options.AIPlayers);
 
 		/*
 		** Shadow regrowth enabled
@@ -330,12 +335,12 @@ void Send_Statistics_Packet(void)
 		/*
 		** Start unit count
 		*/
-		stats.Add_Field(FIELD_START_UNIT_COUNT, (unsigned long)Session.Options.UnitCount);
+		stats.Add_Field(FIELD_START_UNIT_COUNT, (cnc_ulong)Session.Options.UnitCount);
 
 		/*
 		** Tech level.
 		*/
-		stats.Add_Field(FIELD_TECH_LEVEL, (unsigned long)BuildLevel);
+		stats.Add_Field(FIELD_TECH_LEVEL, (cnc_ulong)BuildLevel);
 
 		/*
 		** Scenario
@@ -366,7 +371,7 @@ void Send_Statistics_Packet(void)
 #endif
 
 			/*
-			** Game completion status.		
+			** Game completion status.
 			**
 			**  Connection lost.
 			**  Player 1 won
@@ -448,7 +453,7 @@ void Send_Statistics_Packet(void)
 				Session.Players[ 1 ]->Address.Get_Address( net, node );
 				sprintf( szIPAddress, "%i.%i.%i.%i", node[0], node[1], node[2], node[3] );
 				stats.Add_Field( FIELD_PLAYER2_IP, (char*)szIPAddress );
-#endif				
+#endif
 #ifdef FIXIT_VERSION_3		//	Stalemate games.
 				if( Scen.bLocalProposesDraw && Scen.bOtherProposesDraw )
 				{
@@ -542,25 +547,25 @@ void Send_Statistics_Packet(void)
 		**
 		** Passed from WChat
 		*/
-		stats.Add_Field (FIELD_START_TIME, (long) PlanetWestwoodStartTime);
+		stats.Add_Field (FIELD_START_TIME, (cnc_long) PlanetWestwoodStartTime);
 
 		/*
 		** Game duration (seconds).
 		*/
-		stats.Add_Field (FIELD_GAME_DURATION, (long) GameEndTime/60);
+		stats.Add_Field (FIELD_GAME_DURATION, (cnc_long) GameEndTime/60);
 
 		/*
 		** Avg. frame rate.
 		*/
 #ifdef FIXIT_IP_CRASH
-		long divisor = GameEndTime / 60;
+		cnc_long divisor = GameEndTime / 60;
 		if (divisor != 0) {
-			stats.Add_Field (FIELD_FRAME_RATE, (long) Frame / (GameEndTime/60) );
+			stats.Add_Field (FIELD_FRAME_RATE, (cnc_long) Frame / (GameEndTime/60) );
 		} else {
 			stats.Add_Field (FIELD_FRAME_RATE, 0l);
 		}
 #else
-		stats.Add_Field (FIELD_FRAME_RATE, (long) Frame / (GameEndTime/60) );
+		stats.Add_Field (FIELD_FRAME_RATE, (cnc_long) Frame / (GameEndTime/60) );
 #endif
 
 
@@ -575,13 +580,13 @@ void Send_Statistics_Packet(void)
 		MEMORYSTATUS	mem_info;
 		mem_info.dwLength=sizeof(mem_info);
 		GlobalMemoryStatus(&mem_info);
-		stats.Add_Field (FIELD_MEMORY, (long)mem_info.dwTotalPhys);
+		stats.Add_Field (FIELD_MEMORY, (cnc_long)mem_info.dwTotalPhys);
 
 		/*
 		** Video memory
 		*/
 		DDCAPS	video_capabilities;
-		long		video_memory;
+		cnc_long		video_memory;
 
 		if (DirectDrawObject){
 			video_capabilities.dwSize = sizeof (video_capabilities);
@@ -589,7 +594,7 @@ void Send_Statistics_Packet(void)
 				video_memory = video_capabilities.dwVidMemTotal;
 				video_memory += 1024*1024 -1;
 				video_memory &= 0xfff00000;
-				stats.Add_Field (FIELD_VIDEO_MEMORY, (long) video_memory);
+				stats.Add_Field (FIELD_VIDEO_MEMORY, (cnc_long) video_memory);
 			}
 		}
 
@@ -819,7 +824,7 @@ void Send_Statistics_Packet(void)
 			** Amount of tiberium turned into credits
 			*/
 			field_player_harvested[3] = '1' + (char)house;
-			stats.Add_Field (field_player_harvested, (unsigned long) player->HarvestedCredits);
+			stats.Add_Field (field_player_harvested, (cnc_ulong) player->HarvestedCredits);
 
 		}
 

@@ -6,6 +6,10 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub type anon_0 = u32;
 pub const anon_0_TPF_6PT_GRAD: anon_0 = 6;
 pub const anon_0_TPF_NOSHADOW: anon_0 = 16;
@@ -354,7 +358,7 @@ impl CCFileClass {
     pub unsafe fn Is_Available(this: *mut Self, mut forced: i32) -> i32 {
         return (unsafe { CNC_File_Is_Available_16(((*this).Name.as_mut_ptr()).cast_const()) });
     }
-    pub unsafe fn Read(this: *mut Self, mut buffer: *mut ::libc::c_void, mut size: i64) -> i64 {
+    pub unsafe fn Read(this: *mut Self, mut buffer: *mut ::libc::c_void, mut size: i32) -> i32 {
         return (unsafe {
             CNC_File_Read_17(((*this).Name.as_mut_ptr()).cast_const(), buffer, size)
         });
@@ -1231,7 +1235,7 @@ pub unsafe fn Expansion_Dialog_34() -> bool {
             (unsafe { CCFileClass::Set_Name(&raw mut file, (buffer.as_mut_ptr()).cast_const()) });
             if ((unsafe { CCFileClass::Is_Available(&raw mut file, (false as i32)) }) != 0) {
                 (unsafe {
-                    CCFileClass::Read(&raw mut file, (sbuffer as *mut ::libc::c_void), 1000_i64)
+                    CCFileClass::Read(&raw mut file, (sbuffer as *mut ::libc::c_void), 1000)
                 });
                 (*sbuffer.offset((1000) as isize)) = ('\r' as libc::c_char);
                 (*sbuffer.offset(((1000) + (1)) as isize)) = ('\n' as libc::c_char);
@@ -1297,7 +1301,7 @@ pub unsafe fn Expansion_Dialog_34() -> bool {
             (unsafe { CCFileClass::Set_Name(&raw mut file, (buffer.as_mut_ptr()).cast_const()) });
             if ((unsafe { CCFileClass::Is_Available(&raw mut file, (false as i32)) }) != 0) {
                 (unsafe {
-                    CCFileClass::Read(&raw mut file, (sbuffer as *mut ::libc::c_void), 1000_i64)
+                    CCFileClass::Read(&raw mut file, (sbuffer as *mut ::libc::c_void), 1000)
                 });
                 (*sbuffer.offset((1000) as isize)) = ('\r' as libc::c_char);
                 (*sbuffer.offset(((1000) + (1)) as isize)) = ('\n' as libc::c_char);

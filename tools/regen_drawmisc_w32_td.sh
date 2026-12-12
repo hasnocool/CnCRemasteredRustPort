@@ -6,6 +6,7 @@ export PATH="$HOME/.cargo/bin:$PATH"
 cpp2rust="${CPP2RUST:-$root/tools/run_cpp2rust.sh}"
 [[ -x "$cpp2rust" ]] || { echo "cpp2rust not found (set CPP2RUST=...)" >&2; exit 1; }
 python3 "$root/tools/prepare_drawmisc_w32_td.py" cpp/extracted/drawmisc_w32_td
+find "$root/cpp/extracted/drawmisc_w32_td" \( -name '*.cpp' -o -name '*.h' -o -name '*.hpp' \) -print0 | xargs -0 -r python3 "$root/tools/cnc_long.py"
 cd cpp/extracted/drawmisc_w32_td
 ROOT="$root" python3 -c "import json,os; root=os.environ.get('ROOT',''); data=[{'directory': root + '/cpp/extracted/drawmisc_w32_td', 'file': 'drawmisc.cpp', 'arguments': ['clang','-x','c++','-std=gnu++14','-fms-extensions','-w','-DTRUE_FALSE_DEFINED','-I.','-isystem', root + '/cpp/win32shim','-c','drawmisc.cpp','-o','drawmisc.o']}]; open('compile_commands.json','w').write(json.dumps(data))"
 "$cpp2rust" --model=unsafe --dir=. -o drawmisc.raw.rs

@@ -17,6 +17,7 @@ includes `building.h`, `unit.h` and `template.h`. This script:
 
 Usage: prepare_cell.py [extracted-dir]
 """
+import json
 import re
 import subprocess
 import sys
@@ -289,6 +290,26 @@ def main() -> int:
     assert_closure(root)
     compile_one(root, "cell.cpp")
     compile_one(root, "cellstub.cpp")
+    # Bitfield manifest for normalize_cpp2rust --bitfields: scan the
+    # extracted headers. Only the Flag union's Occupy bitfields were
+    # hand-packed by patch_cell_output.py (as Flag.Composite bit ops);
+    # the shared pass now lowers them to one Bits word with
+    # get_/set_ accessors. The recorder structs' widened bitfield
+    # fields stay as-is: lib.rs and the harness fixtures spell them.
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import scan_bitfields
+    scanned = []
+    for name in ("cell.h", "cellstub.h"):
+        header = root / name
+        if header.exists():
+            scanned += scan_bitfields.scan(header)
+    flag = [e for e in scanned
+            if e["union_name"] == "Flag" and e["union_field"] == "Occupy"]
+    if len(flag) != 1 or flag[0]["status"] != "ok":
+        raise SystemExit(
+            "prepare_cell: expected one ok Flag/Occupy bitfield entry, "
+            "got %s" % [(e["union_name"], e["status"]) for e in flag])
+    (root / "bitfields.json").write_text(json.dumps(flag, indent=2) + "\n")
     print("prepare_cell: prepared %s" % root)
     return 0
 

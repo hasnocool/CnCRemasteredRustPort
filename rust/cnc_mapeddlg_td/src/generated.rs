@@ -1,4 +1,12 @@
 use std::ffi::{c_char, c_void};
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub unsafe fn XY_Cell(mut x: i32, mut y: i32) -> i32 {
     return ((((x) & (255)) | (((y) & (255)) << (8))) as i32);
 }
@@ -8,29 +16,29 @@ pub unsafe fn Cell_X(mut cell: i32) -> i32 {
 pub unsafe fn Cell_Y(mut cell: i32) -> i32 {
     return (((cell) >> (8)) & (255));
 }
-pub unsafe fn Coord_X(mut coord: i64) -> i16 {
-    return ((((coord) & (65535_i64)) as i16) as i16);
+pub unsafe fn Coord_X(mut coord: i32) -> i16 {
+    return ((((coord) & (65535)) as i16) as i16);
 }
-pub unsafe fn Coord_Y(mut coord: i64) -> i16 {
-    return (((((coord) >> (16)) & (65535_i64)) as i16) as i16);
+pub unsafe fn Coord_Y(mut coord: i32) -> i16 {
+    return (((((coord) >> (16)) & (65535)) as i16) as i16);
 }
-pub unsafe fn Coord_XCell(mut coord: i64) -> i32 {
+pub unsafe fn Coord_XCell(mut coord: i32) -> i32 {
     return (((((unsafe { Coord_X(coord) }) as i32) >> (8)) as u8) as i32);
 }
-pub unsafe fn Coord_YCell(mut coord: i64) -> i32 {
+pub unsafe fn Coord_YCell(mut coord: i32) -> i32 {
     return (((((unsafe { Coord_Y(coord) }) as i32) >> (8)) as u8) as i32);
 }
-pub unsafe fn Coord_Cell(mut coord: i64) -> i32 {
+pub unsafe fn Coord_Cell(mut coord: i32) -> i32 {
     return (unsafe {
         let _x: i32 = (unsafe { Coord_XCell(coord) });
         let _y: i32 = (unsafe { Coord_YCell(coord) });
         XY_Cell(_x, _y)
     });
 }
-pub unsafe fn XY_Coord(mut x: i16, mut y: i16) -> i64 {
-    return (((((y as u16) as i64) << (16)) | ((x as u16) as i64)) as i64);
+pub unsafe fn XY_Coord(mut x: i16, mut y: i16) -> i32 {
+    return (((((y as u16) as i32) << (16)) | ((x as u16) as i32)) as i32);
 }
-pub unsafe fn Cell_Coord(mut cell: i32) -> i64 {
+pub unsafe fn Cell_Coord(mut cell: i32) -> i32 {
     return (unsafe {
         let _x: i16 = ((((unsafe { Cell_X(cell) }) << (8)) + (128)) as i16);
         let _y: i16 = ((((unsafe { Cell_Y(cell) }) << (8)) + (128)) as i16);
@@ -119,7 +127,7 @@ impl Default for GroundInfo {
         unsafe {
             {
                 let mut __v: GroundInfo = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -138,7 +146,7 @@ impl Default for HouseTypeClass {
         unsafe {
             {
                 let mut __v: HouseTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -150,7 +158,7 @@ pub struct HouseClass {
     pub Idx: i32,
     pub Class: *const HouseTypeClass,
     pub IsHuman: bool,
-    pub Credits: i64,
+    pub Credits: i32,
     pub Edge: i32,
 }
 impl HouseClass {
@@ -162,7 +170,7 @@ pub unsafe fn construct_1(this: *mut Self, mut house: i32) {
                 .cast_const(),
         );
         (&raw mut (*this).IsHuman).write(false);
-        (&raw mut (*this).Credits).write(0_i64);
+        (&raw mut (*this).Credits).write(0);
         (&raw mut (*this).Edge).write((anon_13_SOURCE_NONE as i32));
         (*record_20_get_mut())
             .HouseCtorCalls
@@ -189,7 +197,7 @@ impl Default for HouseClass {
         unsafe {
             {
                 let mut __v: HouseClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -227,7 +235,7 @@ impl Default for TeamTypeClass {
         unsafe {
             {
                 let mut __v: TeamTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -252,7 +260,7 @@ pub struct TriggerClass {
     pub IniName: [c_char; 32],
     pub Event: i32,
     pub Action: TriggerClass_ActionType,
-    pub Data: i64,
+    pub Data: i32,
     pub House: i32,
     pub Team: *mut TeamTypeClass,
     pub IsPersistant: TriggerClass_PersistantType,
@@ -455,7 +463,7 @@ impl Default for TriggerClass {
         unsafe {
             {
                 let mut __v: TriggerClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -480,7 +488,7 @@ impl Default for TriggersClass {
         unsafe {
             {
                 let mut __v: TriggersClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -514,7 +522,7 @@ impl Default for DynamicVectorClass_TriggerClass_ptr_ {
             {
                 let mut __v: DynamicVectorClass_TriggerClass_ptr_ =
                     std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -548,7 +556,7 @@ impl Default for DynamicVectorClass_char_ptr_ {
             {
                 let mut __v: DynamicVectorClass_char_ptr_ =
                     std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -565,7 +573,7 @@ impl Default for RemapControlType {
         unsafe {
             {
                 let mut __v: RemapControlType = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -587,7 +595,7 @@ impl Default for ObjectClass {
         unsafe {
             {
                 let mut __v: ObjectClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -603,7 +611,7 @@ impl Default for TerrainTypeClass {
         unsafe {
             {
                 let mut __v: TerrainTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -620,7 +628,7 @@ impl Default for TerrainClass {
         unsafe {
             {
                 let mut __v: TerrainClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -636,7 +644,7 @@ impl Default for TemplateTypeClass {
         unsafe {
             {
                 let mut __v: TemplateTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -692,7 +700,7 @@ impl Default for CellClass {
         unsafe {
             {
                 let mut __v: CellClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -708,7 +716,7 @@ impl Default for CCFileClass {
         unsafe {
             {
                 let mut __v: CCFileClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -785,7 +793,7 @@ impl Default for GadgetClass {
         unsafe {
             {
                 let mut __v: GadgetClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -796,6 +804,7 @@ impl Default for GadgetClass {
 pub struct ControlClass {
     pub Id: i32,
     pub OnOff: i32,
+
     pub X: i32,
     pub Y: i32,
     pub Width: i32,
@@ -806,7 +815,7 @@ impl Default for ControlClass {
         unsafe {
             {
                 let mut __v: ControlClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -817,10 +826,12 @@ impl Default for ControlClass {
 pub struct TextButtonClass {
     pub Id: i32,
     pub OnOff: i32,
+
     pub X: i32,
     pub Y: i32,
     pub Width: i32,
     pub Height: i32,
+
     pub ButtonId: i32,
     pub TextId: i32,
     pub TextHash: i64,
@@ -879,10 +890,12 @@ pub const EditClass_EditType_NUMERIC: EditClass_EditType = 1;
 pub struct EditClass {
     pub Id: i32,
     pub OnOff: i32,
+
     pub X: i32,
     pub Y: i32,
     pub Width: i32,
     pub Height: i32,
+
     pub ButtonId: i32,
     pub Kind: i32,
     pub Buf: *mut c_char,
@@ -940,10 +953,12 @@ pub unsafe fn Get_Text(this: *mut Self) -> *const c_char {
 pub struct ListClass {
     pub Id: i32,
     pub OnOff: i32,
+
     pub X: i32,
     pub Y: i32,
     pub Width: i32,
     pub Height: i32,
+
     pub Items: [*const c_char; 64],
     pub Count_: i32,
     pub SelectedIndex: i32,
@@ -1076,10 +1091,12 @@ impl Default for ListClass {
 pub struct CheckListClass {
     pub Id: i32,
     pub OnOff: i32,
+
     pub X: i32,
     pub Y: i32,
     pub Width: i32,
     pub Height: i32,
+
     pub Items: [*const c_char; 32],
     pub Count_: i32,
     pub SelectedIndex: i32,
@@ -1240,7 +1257,7 @@ impl Default for KeyboardClass {
         unsafe {
             {
                 let mut __v: KeyboardClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1252,7 +1269,7 @@ pub struct MapClass {}
 #[repr(C)]
 #[derive(Copy, Clone)]
 pub struct MouseClass {
-    pub TacticalCoord: i64,
+    pub TacticalCoord: i32,
     pub Scenario: i32,
     pub ScenPlayer: ScenarioPlayerType,
     pub ScenDir: ScenarioDirType,
@@ -1265,7 +1282,7 @@ impl Default for MouseClass {
         unsafe {
             {
                 let mut __v: MouseClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1274,13 +1291,14 @@ impl Default for MouseClass {
 #[repr(C)]
 #[derive(Copy, Clone)]
 pub struct MapEditClass {
-    pub TacticalCoord: i64,
+    pub TacticalCoord: i32,
     pub Scenario: i32,
     pub ScenPlayer: ScenarioPlayerType,
     pub ScenDir: ScenarioDirType,
     pub ScenVar: ScenarioVarType,
     pub ScenarioName: [c_char; 64],
     pub Waypoint: [i32; 28],
+
     pub Changed: i32,
     pub CurTrigger: *mut TriggerClass,
     pub CurTeam: *mut TeamTypeClass,
@@ -1291,7 +1309,7 @@ impl Default for MapEditClass {
         unsafe {
             {
                 let mut __v: MapEditClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1307,7 +1325,7 @@ impl Default for BaseClass {
         unsafe {
             {
                 let mut __v: BaseClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1323,7 +1341,7 @@ impl Default for PaletteClass {
         unsafe {
             {
                 let mut __v: PaletteClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1628,7 +1646,7 @@ unsafe impl<T> Sync for record_20_SyncCell<T> {}
 unsafe impl<T> Send for record_20_SyncCell<T> {}
 
 unsafe fn __static_init_record_20() -> record_20_SyncCell<MapeddlgTdStubRecord> {
-    record_20_SyncCell(unsafe {  <MapeddlgTdStubRecord>::default() 
+    record_20_SyncCell(unsafe {  <MapeddlgTdStubRecord>::default()
     })
 }
 
@@ -1661,13 +1679,13 @@ unsafe impl<T> Sync for HouseTypeTable_19_SyncCell<T> {}
 unsafe impl<T> Send for HouseTypeTable_19_SyncCell<T> {}
 
 unsafe fn __static_init_HouseTypeTable_19() -> HouseTypeTable_19_SyncCell<[HouseTypeClass; 16]> {
-    HouseTypeTable_19_SyncCell(unsafe { 
+    HouseTypeTable_19_SyncCell(unsafe {
         std::array::from_fn::<_, 16, _>(|_| {
             let mut __v: HouseTypeClass = std::mem::zeroed();
-            
+
             __v
         })
-    
+
     })
 }
 
@@ -1700,7 +1718,7 @@ unsafe impl<T> Sync for HousePtrs_21_SyncCell<T> {}
 unsafe impl<T> Send for HousePtrs_21_SyncCell<T> {}
 
 unsafe fn __static_init_HousePtrs_21() -> HousePtrs_21_SyncCell<[*mut HouseClass; 16]> {
-    HousePtrs_21_SyncCell(unsafe {  [std::ptr::null_mut(); 16] 
+    HousePtrs_21_SyncCell(unsafe {  [std::ptr::null_mut(); 16]
     })
 }
 
@@ -1733,13 +1751,13 @@ unsafe impl<T> Sync for HouseTable_39_SyncCell<T> {}
 unsafe impl<T> Send for HouseTable_39_SyncCell<T> {}
 
 unsafe fn __static_init_HouseTable_39() -> HouseTable_39_SyncCell<[HouseClass; 16]> {
-    HouseTable_39_SyncCell(unsafe { 
+    HouseTable_39_SyncCell(unsafe {
         std::array::from_fn::<_, 16, _>(|_| {
             let mut __v: HouseClass = std::mem::zeroed();
-            
+
             __v
         })
-    
+
     })
 }
 
@@ -1772,13 +1790,13 @@ unsafe impl<T> Sync for TriggerTable_40_SyncCell<T> {}
 unsafe impl<T> Send for TriggerTable_40_SyncCell<T> {}
 
 unsafe fn __static_init_TriggerTable_40() -> TriggerTable_40_SyncCell<[TriggerClass; 16]> {
-    TriggerTable_40_SyncCell(unsafe { 
+    TriggerTable_40_SyncCell(unsafe {
         std::array::from_fn::<_, 16, _>(|_| {
             let mut __v: TriggerClass = std::mem::zeroed();
-            
+
             __v
         })
-    
+
     })
 }
 
@@ -1811,13 +1829,13 @@ unsafe impl<T> Sync for TeamTable_41_SyncCell<T> {}
 unsafe impl<T> Send for TeamTable_41_SyncCell<T> {}
 
 unsafe fn __static_init_TeamTable_41() -> TeamTable_41_SyncCell<[TeamTypeClass; 16]> {
-    TeamTable_41_SyncCell(unsafe { 
+    TeamTable_41_SyncCell(unsafe {
         std::array::from_fn::<_, 16, _>(|_| {
             let mut __v: TeamTypeClass = std::mem::zeroed();
-            
+
             __v
         })
-    
+
     })
 }
 
@@ -1850,13 +1868,13 @@ unsafe impl<T> Sync for ObjectTable_42_SyncCell<T> {}
 unsafe impl<T> Send for ObjectTable_42_SyncCell<T> {}
 
 unsafe fn __static_init_ObjectTable_42() -> ObjectTable_42_SyncCell<[ObjectClass; 8]> {
-    ObjectTable_42_SyncCell(unsafe { 
+    ObjectTable_42_SyncCell(unsafe {
         std::array::from_fn::<_, 8, _>(|_| {
             let mut __v: ObjectClass = std::mem::zeroed();
-            
+
             __v
         })
-    
+
     })
 }
 
@@ -1889,13 +1907,13 @@ unsafe impl<T> Sync for TerrainTable_43_SyncCell<T> {}
 unsafe impl<T> Send for TerrainTable_43_SyncCell<T> {}
 
 unsafe fn __static_init_TerrainTable_43() -> TerrainTable_43_SyncCell<[TerrainClass; 8]> {
-    TerrainTable_43_SyncCell(unsafe { 
+    TerrainTable_43_SyncCell(unsafe {
         std::array::from_fn::<_, 8, _>(|_| {
             let mut __v: TerrainClass = std::mem::zeroed();
-            
+
             __v
         })
-    
+
     })
 }
 
@@ -1928,13 +1946,13 @@ unsafe impl<T> Sync for TerrainTypeTable_44_SyncCell<T> {}
 unsafe impl<T> Send for TerrainTypeTable_44_SyncCell<T> {}
 
 unsafe fn __static_init_TerrainTypeTable_44() -> TerrainTypeTable_44_SyncCell<[TerrainTypeClass; 8]> {
-    TerrainTypeTable_44_SyncCell(unsafe { 
+    TerrainTypeTable_44_SyncCell(unsafe {
         std::array::from_fn::<_, 8, _>(|_| {
             let mut __v: TerrainTypeClass = std::mem::zeroed();
-            
+
             __v
         })
-    
+
     })
 }
 
@@ -1967,13 +1985,13 @@ unsafe impl<T> Sync for TemplateTable_45_SyncCell<T> {}
 unsafe impl<T> Send for TemplateTable_45_SyncCell<T> {}
 
 unsafe fn __static_init_TemplateTable_45() -> TemplateTable_45_SyncCell<[TemplateTypeClass; 16]> {
-    TemplateTable_45_SyncCell(unsafe { 
+    TemplateTable_45_SyncCell(unsafe {
         std::array::from_fn::<_, 16, _>(|_| {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
-            
+
             __v
         })
-    
+
     })
 }
 
@@ -2006,13 +2024,13 @@ unsafe impl<T> Sync for KeyboardInstance_46_SyncCell<T> {}
 unsafe impl<T> Send for KeyboardInstance_46_SyncCell<T> {}
 
 unsafe fn __static_init_KeyboardInstance_46() -> KeyboardInstance_46_SyncCell<KeyboardClass> {
-    KeyboardInstance_46_SyncCell(unsafe { 
+    KeyboardInstance_46_SyncCell(unsafe {
         {
             let mut __v: KeyboardClass = std::mem::zeroed();
-            
+
             __v
         }
-    
+
     })
 }
 
@@ -2045,7 +2063,7 @@ unsafe impl<T> Sync for LogicPageInstance_47_SyncCell<T> {}
 unsafe impl<T> Send for LogicPageInstance_47_SyncCell<T> {}
 
 unsafe fn __static_init_LogicPageInstance_47() -> LogicPageInstance_47_SyncCell<GraphicViewPortClass> {
-    LogicPageInstance_47_SyncCell(unsafe {  <GraphicViewPortClass>::default() 
+    LogicPageInstance_47_SyncCell(unsafe {  <GraphicViewPortClass>::default()
     })
 }
 
@@ -2078,7 +2096,7 @@ unsafe impl<T> Sync for messageBox_48_SyncCell<T> {}
 unsafe impl<T> Send for messageBox_48_SyncCell<T> {}
 
 unsafe fn __static_init_messageBox_48() -> messageBox_48_SyncCell<CCMessageBoxClass> {
-    messageBox_48_SyncCell(unsafe {  <CCMessageBoxClass>::default() 
+    messageBox_48_SyncCell(unsafe {  <CCMessageBoxClass>::default()
     })
 }
 
@@ -2111,7 +2129,7 @@ unsafe impl<T> Sync for SeenBuffStorage_49_SyncCell<T> {}
 unsafe impl<T> Send for SeenBuffStorage_49_SyncCell<T> {}
 
 unsafe fn __static_init_SeenBuffStorage_49() -> SeenBuffStorage_49_SyncCell<[c_char; 8]> {
-    SeenBuffStorage_49_SyncCell(unsafe {  [(0 as c_char); 8] 
+    SeenBuffStorage_49_SyncCell(unsafe {  [(0 as c_char); 8]
     })
 }
 
@@ -2144,7 +2162,7 @@ unsafe impl<T> Sync for IniText_50_SyncCell<T> {}
 unsafe impl<T> Send for IniText_50_SyncCell<T> {}
 
 unsafe fn __static_init_IniText_50() -> IniText_50_SyncCell<[c_char; 8192]> {
-    IniText_50_SyncCell(unsafe {  [(0 as c_char); 8192] 
+    IniText_50_SyncCell(unsafe {  [(0 as c_char); 8192]
     })
 }
 
@@ -2177,7 +2195,7 @@ unsafe impl<T> Sync for FileInstance_51_SyncCell<T> {}
 unsafe impl<T> Send for FileInstance_51_SyncCell<T> {}
 
 unsafe fn __static_init_FileInstance_51() -> FileInstance_51_SyncCell<TDFileTag> {
-    FileInstance_51_SyncCell(unsafe {  <TDFileTag>::default() 
+    FileInstance_51_SyncCell(unsafe {  <TDFileTag>::default()
     })
 }
 
@@ -2210,7 +2228,7 @@ unsafe impl<T> Sync for FancyTextBuf_52_SyncCell<T> {}
 unsafe impl<T> Send for FancyTextBuf_52_SyncCell<T> {}
 
 unsafe fn __static_init_FancyTextBuf_52() -> FancyTextBuf_52_SyncCell<[c_char; 64]> {
-    FancyTextBuf_52_SyncCell(unsafe {  [(0 as c_char); 64] 
+    FancyTextBuf_52_SyncCell(unsafe {  [(0 as c_char); 64]
     })
 }
 
@@ -2243,7 +2261,7 @@ unsafe impl<T> Sync for PlayerPtr_22_SyncCell<T> {}
 unsafe impl<T> Send for PlayerPtr_22_SyncCell<T> {}
 
 unsafe fn __static_init_PlayerPtr_22() -> PlayerPtr_22_SyncCell<*mut HouseClass> {
-    PlayerPtr_22_SyncCell(unsafe {  std::ptr::null_mut() 
+    PlayerPtr_22_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -2276,13 +2294,13 @@ unsafe impl<T> Sync for Triggers_23_SyncCell<T> {}
 unsafe impl<T> Send for Triggers_23_SyncCell<T> {}
 
 unsafe fn __static_init_Triggers_23() -> Triggers_23_SyncCell<TriggersClass> {
-    Triggers_23_SyncCell(unsafe { 
+    Triggers_23_SyncCell(unsafe {
         {
             let mut __v: TriggersClass = std::mem::zeroed();
-            
+
             __v
         }
-    
+
     })
 }
 
@@ -2315,13 +2333,13 @@ unsafe impl<T> Sync for CellTable_25_SyncCell<T> {}
 unsafe impl<T> Send for CellTable_25_SyncCell<T> {}
 
 unsafe fn __static_init_CellTable_25() -> CellTable_25_SyncCell<[CellClass; 256]> {
-    CellTable_25_SyncCell(unsafe { 
+    CellTable_25_SyncCell(unsafe {
         std::array::from_fn::<_, 256, _>(|_| {
             let mut __v: CellClass = std::mem::zeroed();
-            
+
             __v
         })
-    
+
     })
 }
 
@@ -2354,14 +2372,14 @@ unsafe impl<T> Sync for HouseTriggers_24_SyncCell<T> {}
 unsafe impl<T> Send for HouseTriggers_24_SyncCell<T> {}
 
 unsafe fn __static_init_HouseTriggers_24() -> HouseTriggers_24_SyncCell<[DynamicVectorClass_TriggerClass_ptr_; 16]> {
-    HouseTriggers_24_SyncCell(unsafe { 
+    HouseTriggers_24_SyncCell(unsafe {
         std::array::from_fn::<_, 16, _>(|_| {
             let mut __v: DynamicVectorClass_TriggerClass_ptr_ =
                 std::mem::zeroed();
-            
+
             __v
         })
-    
+
     })
 }
 
@@ -2394,7 +2412,7 @@ unsafe impl<T> Sync for HiddenPage_28_SyncCell<T> {}
 unsafe impl<T> Send for HiddenPage_28_SyncCell<T> {}
 
 unsafe fn __static_init_HiddenPage_28() -> HiddenPage_28_SyncCell<GraphicBufferClass> {
-    HiddenPage_28_SyncCell(unsafe {  <GraphicBufferClass>::default() 
+    HiddenPage_28_SyncCell(unsafe {  <GraphicBufferClass>::default()
     })
 }
 
@@ -2427,10 +2445,10 @@ unsafe impl<T> Sync for LogicPage_29_SyncCell<T> {}
 unsafe impl<T> Send for LogicPage_29_SyncCell<T> {}
 
 unsafe fn __static_init_LogicPage_29() -> LogicPage_29_SyncCell<*mut GraphicViewPortClass> {
-    LogicPage_29_SyncCell(unsafe { 
+    LogicPage_29_SyncCell(unsafe {
         (&raw mut (*LogicPageInstance_47_get_mut())
             as *mut GraphicViewPortClass)
-    
+
     })
 }
 
@@ -2463,10 +2481,10 @@ unsafe impl<T> Sync for SeenBuff_30_SyncCell<T> {}
 unsafe impl<T> Send for SeenBuff_30_SyncCell<T> {}
 
 unsafe fn __static_init_SeenBuff_30() -> SeenBuff_30_SyncCell<*mut c_void> {
-    SeenBuff_30_SyncCell(unsafe { 
+    SeenBuff_30_SyncCell(unsafe {
         ((*SeenBuffStorage_49_get_mut()).as_mut_ptr()
             as *mut c_void)
-    
+
     })
 }
 
@@ -2499,10 +2517,10 @@ unsafe impl<T> Sync for _Kbd_31_SyncCell<T> {}
 unsafe impl<T> Send for _Kbd_31_SyncCell<T> {}
 
 unsafe fn __static_init__Kbd_31() -> _Kbd_31_SyncCell<*mut KeyboardClass> {
-    _Kbd_31_SyncCell(unsafe { 
+    _Kbd_31_SyncCell(unsafe {
         (&raw mut (*KeyboardInstance_46_get_mut())
             as *mut KeyboardClass)
-    
+
     })
 }
 
@@ -2535,13 +2553,13 @@ unsafe impl<T> Sync for ColorRemaps_53_SyncCell<T> {}
 unsafe impl<T> Send for ColorRemaps_53_SyncCell<T> {}
 
 unsafe fn __static_init_ColorRemaps_53() -> ColorRemaps_53_SyncCell<[RemapControlType; 16]> {
-    ColorRemaps_53_SyncCell(unsafe { 
+    ColorRemaps_53_SyncCell(unsafe {
         std::array::from_fn::<_, 16, _>(|_| {
             let mut __v: RemapControlType = std::mem::zeroed();
-            
+
             __v
         })
-    
+
     })
 }
 
@@ -2574,13 +2592,13 @@ unsafe impl<T> Sync for Ground_15_SyncCell<T> {}
 unsafe impl<T> Send for Ground_15_SyncCell<T> {}
 
 unsafe fn __static_init_Ground_15() -> Ground_15_SyncCell<[GroundInfo; 8]> {
-    Ground_15_SyncCell(unsafe { 
+    Ground_15_SyncCell(unsafe {
         std::array::from_fn::<_, 8, _>(|_| {
             let mut __v: GroundInfo = std::mem::zeroed();
-            
+
             __v
         })
-    
+
     })
 }
 
@@ -2613,13 +2631,13 @@ unsafe impl<T> Sync for GamePalette_38_SyncCell<T> {}
 unsafe impl<T> Send for GamePalette_38_SyncCell<T> {}
 
 unsafe fn __static_init_GamePalette_38() -> GamePalette_38_SyncCell<PaletteClass> {
-    GamePalette_38_SyncCell(unsafe { 
+    GamePalette_38_SyncCell(unsafe {
         {
             let mut __v: PaletteClass = std::mem::zeroed();
-            
+
             __v
         }
-    
+
     })
 }
 
@@ -2652,10 +2670,10 @@ unsafe impl<T> Sync for Base_37_SyncCell<T> {}
 unsafe impl<T> Send for Base_37_SyncCell<T> {}
 
 unsafe fn __static_init_Base_37() -> Base_37_SyncCell<BaseClass> {
-    Base_37_SyncCell(unsafe { 
+    Base_37_SyncCell(unsafe {
     {
         let mut __v: BaseClass = std::mem::zeroed();
-        
+
         __v
     }
 
@@ -2691,7 +2709,7 @@ unsafe impl<T> Sync for Theater_12_SyncCell<T> {}
 unsafe impl<T> Send for Theater_12_SyncCell<T> {}
 
 unsafe fn __static_init_Theater_12() -> Theater_12_SyncCell<i32> {
-    Theater_12_SyncCell(unsafe {  (anon_11_THEATER_TEMPERATE as i32) 
+    Theater_12_SyncCell(unsafe {  (anon_11_THEATER_TEMPERATE as i32)
     })
 }
 
@@ -2724,7 +2742,7 @@ unsafe impl<T> Sync for BuildLevel_16_SyncCell<T> {}
 unsafe impl<T> Send for BuildLevel_16_SyncCell<T> {}
 
 unsafe fn __static_init_BuildLevel_16() -> BuildLevel_16_SyncCell<i32> {
-    BuildLevel_16_SyncCell(unsafe {  0 
+    BuildLevel_16_SyncCell(unsafe {  0
     })
 }
 
@@ -2757,7 +2775,7 @@ unsafe impl<T> Sync for MPlayerLocalID_17_SyncCell<T> {}
 unsafe impl<T> Send for MPlayerLocalID_17_SyncCell<T> {}
 
 unsafe fn __static_init_MPlayerLocalID_17() -> MPlayerLocalID_17_SyncCell<i32> {
-    MPlayerLocalID_17_SyncCell(unsafe {  0 
+    MPlayerLocalID_17_SyncCell(unsafe {  0
     })
 }
 
@@ -2790,7 +2808,7 @@ unsafe impl<T> Sync for MPlayerCount_18_SyncCell<T> {}
 unsafe impl<T> Send for MPlayerCount_18_SyncCell<T> {}
 
 unsafe fn __static_init_MPlayerCount_18() -> MPlayerCount_18_SyncCell<i32> {
-    MPlayerCount_18_SyncCell(unsafe {  0 
+    MPlayerCount_18_SyncCell(unsafe {  0
     })
 }
 
@@ -2823,7 +2841,7 @@ unsafe impl<T> Sync for AllSurfaces_26_SyncCell<T> {}
 unsafe impl<T> Send for AllSurfaces_26_SyncCell<T> {}
 
 unsafe fn __static_init_AllSurfaces_26() -> AllSurfaces_26_SyncCell<SurfacesType> {
-    AllSurfaces_26_SyncCell(unsafe {  <SurfacesType>::default() 
+    AllSurfaces_26_SyncCell(unsafe {  <SurfacesType>::default()
     })
 }
 
@@ -2856,7 +2874,7 @@ unsafe impl<T> Sync for ScenarioInit_32_SyncCell<T> {}
 unsafe impl<T> Send for ScenarioInit_32_SyncCell<T> {}
 
 unsafe fn __static_init_ScenarioInit_32() -> ScenarioInit_32_SyncCell<i32> {
-    ScenarioInit_32_SyncCell(unsafe {  0 
+    ScenarioInit_32_SyncCell(unsafe {  0
     })
 }
 
@@ -2889,7 +2907,7 @@ unsafe impl<T> Sync for MapCellX_33_SyncCell<T> {}
 unsafe impl<T> Send for MapCellX_33_SyncCell<T> {}
 
 unsafe fn __static_init_MapCellX_33() -> MapCellX_33_SyncCell<i32> {
-    MapCellX_33_SyncCell(unsafe {  0 
+    MapCellX_33_SyncCell(unsafe {  0
     })
 }
 
@@ -2922,7 +2940,7 @@ unsafe impl<T> Sync for MapCellY_34_SyncCell<T> {}
 unsafe impl<T> Send for MapCellY_34_SyncCell<T> {}
 
 unsafe fn __static_init_MapCellY_34() -> MapCellY_34_SyncCell<i32> {
-    MapCellY_34_SyncCell(unsafe {  0 
+    MapCellY_34_SyncCell(unsafe {  0
     })
 }
 
@@ -2955,7 +2973,7 @@ unsafe impl<T> Sync for MapCellWidth_35_SyncCell<T> {}
 unsafe impl<T> Send for MapCellWidth_35_SyncCell<T> {}
 
 unsafe fn __static_init_MapCellWidth_35() -> MapCellWidth_35_SyncCell<i32> {
-    MapCellWidth_35_SyncCell(unsafe {  32 
+    MapCellWidth_35_SyncCell(unsafe {  32
     })
 }
 
@@ -2988,7 +3006,7 @@ unsafe impl<T> Sync for MapCellHeight_36_SyncCell<T> {}
 unsafe impl<T> Send for MapCellHeight_36_SyncCell<T> {}
 
 unsafe fn __static_init_MapCellHeight_36() -> MapCellHeight_36_SyncCell<i32> {
-    MapCellHeight_36_SyncCell(unsafe {  32 
+    MapCellHeight_36_SyncCell(unsafe {  32
     })
 }
 
@@ -3088,14 +3106,14 @@ unsafe impl<T> Sync for EventNames_54_SyncCell<T> {}
 unsafe impl<T> Send for EventNames_54_SyncCell<T> {}
 
 unsafe fn __static_init_EventNames_54() -> EventNames_54_SyncCell<[*const c_char; 4]> {
-    EventNames_54_SyncCell(unsafe { 
+    EventNames_54_SyncCell(unsafe {
         [
             c"Event0".as_ptr(),
             c"Credits".as_ptr(),
             c"Time".as_ptr(),
             c"Unused".as_ptr(),
         ]
-    
+
     })
 }
 
@@ -3128,7 +3146,7 @@ unsafe impl<T> Sync for ActionNames_55_SyncCell<T> {}
 unsafe impl<T> Send for ActionNames_55_SyncCell<T> {}
 
 unsafe fn __static_init_ActionNames_55() -> ActionNames_55_SyncCell<[*const c_char; 5]> {
-    ActionNames_55_SyncCell(unsafe { 
+    ActionNames_55_SyncCell(unsafe {
         [
             c"Action0".as_ptr(),
             c"Action1".as_ptr(),
@@ -3136,7 +3154,7 @@ unsafe fn __static_init_ActionNames_55() -> ActionNames_55_SyncCell<[*const c_ch
             c"Action3".as_ptr(),
             c"Action4".as_ptr(),
         ]
-    
+
     })
 }
 
@@ -3292,11 +3310,12 @@ pub unsafe fn Render(this: *mut Self) {
             .RenderCalls
             .postfix_inc();
     }
-pub unsafe fn Set_Tactical_Position(this: *mut Self, mut coord: i64) {
+pub unsafe fn Set_Tactical_Position(this: *mut Self, mut coord: i32) {
         (*record_20_get_mut())
             .SetTacticalCalls
             .postfix_inc();
-        (*record_20_get_mut()).LastTacticalCoord = coord;
+        (*record_20_get_mut()).LastTacticalCoord =
+            (coord as i64);
         (*this).TacticalCoord = coord;
     }
 }
@@ -3709,7 +3728,7 @@ pub unsafe fn New_Scenario(this: *mut Self) -> i32 {
         (unsafe { Flag_Cell((unsafe { Coord_Cell((*this).TacticalCoord) })) });
         (*ScenarioInit_32_get_mut()).postfix_inc();
         (unsafe {
-            let _coord: i64 = (unsafe { Cell_Coord((*this).Waypoint[(26) as usize]) });
+            let _coord: i32 = (unsafe { Cell_Coord((*this).Waypoint[(26) as usize]) });
             MouseClass::Set_Tactical_Position(this as *mut MouseClass, _coord)
         });
         (*ScenarioInit_32_get_mut()).postfix_dec();
@@ -3894,7 +3913,7 @@ pub unsafe fn Pick_Scenario(
         let mut scen_buf: [c_char; 10] = [(0 as c_char); 10];
         let mut commands: *mut ControlClass = std::ptr::null_mut();
         let mut editbtn: EditClass = std::mem::zeroed();
-    EditClass::construct(&raw mut editbtn, 
+    EditClass::construct(&raw mut editbtn,
                 (anon_116_BUTTON_SCENARIO as i32),
                 scen_buf.as_mut_ptr(),
                 5,
@@ -3906,7 +3925,7 @@ pub unsafe fn Pick_Scenario(
                 (EditClass_EditType_NUMERIC as i32)
             );
         let mut varabtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct_2(&raw mut varabtn, 
+    TextButtonClass::construct_2(&raw mut varabtn,
                 (anon_116_BUTTON_VAR_A as i32),
                 c"A".as_ptr(),
                 ((((1) | (8)) | (16)) | (32)),
@@ -3916,7 +3935,7 @@ pub unsafe fn Pick_Scenario(
                 (anon_115_D_VARA_H as i32)
             );
         let mut varbbtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct_2(&raw mut varbbtn, 
+    TextButtonClass::construct_2(&raw mut varbbtn,
                 (anon_116_BUTTON_VAR_B as i32),
                 c"B".as_ptr(),
                 ((((1) | (8)) | (16)) | (32)),
@@ -3926,7 +3945,7 @@ pub unsafe fn Pick_Scenario(
                 (anon_115_D_VARB_H as i32)
             );
         let mut varcbtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct_2(&raw mut varcbtn, 
+    TextButtonClass::construct_2(&raw mut varcbtn,
                 (anon_116_BUTTON_VAR_C as i32),
                 c"C".as_ptr(),
                 ((((1) | (8)) | (16)) | (32)),
@@ -3936,7 +3955,7 @@ pub unsafe fn Pick_Scenario(
                 (anon_115_D_VARC_H as i32)
             );
         let mut vardbtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct_2(&raw mut vardbtn, 
+    TextButtonClass::construct_2(&raw mut vardbtn,
                 (anon_116_BUTTON_VAR_D as i32),
                 c"D".as_ptr(),
                 ((((1) | (8)) | (16)) | (32)),
@@ -3946,7 +3965,7 @@ pub unsafe fn Pick_Scenario(
                 (anon_115_D_VARD_H as i32)
             );
         let mut varlbtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct_2(&raw mut varlbtn, 
+    TextButtonClass::construct_2(&raw mut varlbtn,
                 (anon_116_BUTTON_VAR_L as i32),
                 c"L".as_ptr(),
                 ((((1) | (8)) | (16)) | (32)),
@@ -3956,7 +3975,7 @@ pub unsafe fn Pick_Scenario(
                 (anon_115_D_VARLOSE_H as i32)
             );
         let mut gdibtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct_2(&raw mut gdibtn, 
+    TextButtonClass::construct_2(&raw mut gdibtn,
                 (anon_116_BUTTON_GDI as i32),
                 c"GDI".as_ptr(),
                 ((((1) | (8)) | (16)) | (32)),
@@ -3966,7 +3985,7 @@ pub unsafe fn Pick_Scenario(
                 (anon_115_D_GDI_H as i32)
             );
         let mut nodbtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct_2(&raw mut nodbtn, 
+    TextButtonClass::construct_2(&raw mut nodbtn,
                 (anon_116_BUTTON_NOD as i32),
                 c"NOD".as_ptr(),
                 ((((1) | (8)) | (16)) | (32)),
@@ -3976,7 +3995,7 @@ pub unsafe fn Pick_Scenario(
                 (anon_115_D_NOD_H as i32)
             );
         let mut playermbtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct_2(&raw mut playermbtn, 
+    TextButtonClass::construct_2(&raw mut playermbtn,
                 (anon_116_BUTTON_MPLAYER as i32),
                 c"Multi Player".as_ptr(),
                 ((((1) | (8)) | (16)) | (32)),
@@ -3986,7 +4005,7 @@ pub unsafe fn Pick_Scenario(
                 (anon_115_D_MPLAYER_H as i32)
             );
         let mut eastbtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct_2(&raw mut eastbtn, 
+    TextButtonClass::construct_2(&raw mut eastbtn,
                 (anon_116_BUTTON_EAST as i32),
                 c"East".as_ptr(),
                 ((((1) | (8)) | (16)) | (32)),
@@ -3996,7 +4015,7 @@ pub unsafe fn Pick_Scenario(
                 (anon_115_D_EAST_H as i32)
             );
         let mut westbtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct_2(&raw mut westbtn, 
+    TextButtonClass::construct_2(&raw mut westbtn,
                 (anon_116_BUTTON_WEST as i32),
                 c"West".as_ptr(),
                 ((((1) | (8)) | (16)) | (32)),
@@ -4006,7 +4025,7 @@ pub unsafe fn Pick_Scenario(
                 (anon_115_D_WEST_H as i32)
             );
         let mut okbtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct_1(&raw mut okbtn, 
+    TextButtonClass::construct_1(&raw mut okbtn,
                 (anon_116_BUTTON_OK as i32),
                 100,
                 ((((1) | (8)) | (16)) | (32)),
@@ -4016,7 +4035,7 @@ pub unsafe fn Pick_Scenario(
                 (anon_115_D_OK_H as i32)
             );
         let mut cancelbtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct_1(&raw mut cancelbtn, 
+    TextButtonClass::construct_1(&raw mut cancelbtn,
                 (anon_116_BUTTON_CANCEL as i32),
                 101,
                 ((((1) | (8)) | (16)) | (32)),
@@ -4301,7 +4320,7 @@ pub unsafe fn Size_Map(this: *mut Self, mut x: i32, mut y: i32, mut w: i32, mut 
         let mut occupier: *mut ObjectClass = std::ptr::null_mut();
         let mut commands: *mut ControlClass = std::ptr::null_mut();
         let mut okbtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct_1(&raw mut okbtn, 
+    TextButtonClass::construct_1(&raw mut okbtn,
                 (anon_120_BUTTON_OK as i32),
                 100,
                 ((((1) | (8)) | (16)) | (32)),
@@ -4311,7 +4330,7 @@ pub unsafe fn Size_Map(this: *mut Self, mut x: i32, mut y: i32, mut w: i32, mut 
                 (anon_119_D_OK_H as i32)
             );
         let mut cancelbtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct_1(&raw mut cancelbtn, 
+    TextButtonClass::construct_1(&raw mut cancelbtn,
                 (anon_120_BUTTON_CANCEL as i32),
                 101,
                 ((((1) | (8)) | (16)) | (32)),
@@ -5238,9 +5257,9 @@ pub unsafe fn Scenario_Dialog(this: *mut Self) -> i32 {
         let mut cancel: bool = false;
         let mut theater: i32 = 0_i32;
         let mut orig_theater: i32 = 0_i32;
-        let mut gdi_credits: i64 = 0_i64;
-        let mut nod_credits: i64 = 0_i64;
-        let mut neut_credits: i64 = 0_i64;
+        let mut gdi_credits: i32 = 0_i32;
+        let mut nod_credits: i32 = 0_i32;
+        let mut neut_credits: i32 = 0_i32;
         let mut gdi_edge: i32 = 0_i32;
         let mut nod_edge: i32 = 0_i32;
         let mut level_buf: [c_char; 10] = [(0 as c_char); 10];
@@ -5252,7 +5271,7 @@ pub unsafe fn Scenario_Dialog(this: *mut Self) -> i32 {
         let mut i: i32 = 0_i32;
         let mut commands: *mut ControlClass = std::ptr::null_mut();
         let mut theaterbtn: ListClass = std::mem::zeroed();
-    ListClass::construct(&raw mut theaterbtn, 
+    ListClass::construct(&raw mut theaterbtn,
                 (anon_122_LIST_THEATER as i32),
                 (anon_121_D_THEATER_X as i32),
                 (anon_121_D_THEATER_Y as i32),
@@ -5263,7 +5282,7 @@ pub unsafe fn Scenario_Dialog(this: *mut Self) -> i32 {
                 (unsafe { Hires_Retrieve(c"BTN-DN.SHP".as_ptr(),) })
             );
         let mut leveledt: EditClass = std::mem::zeroed();
-    EditClass::construct(&raw mut leveledt, 
+    EditClass::construct(&raw mut leveledt,
                 (anon_122_TEDIT_GDICRED as i32),
                 level_buf.as_mut_ptr(),
                 4,
@@ -5275,7 +5294,7 @@ pub unsafe fn Scenario_Dialog(this: *mut Self) -> i32 {
                 (EditClass_EditType_NUMERIC as i32)
             );
         let mut gdicred: EditClass = std::mem::zeroed();
-    EditClass::construct(&raw mut gdicred, 
+    EditClass::construct(&raw mut gdicred,
                 (anon_122_TEDIT_GDICRED as i32),
                 gdicred_buf.as_mut_ptr(),
                 8,
@@ -5287,7 +5306,7 @@ pub unsafe fn Scenario_Dialog(this: *mut Self) -> i32 {
                 (EditClass_EditType_NUMERIC as i32)
             );
         let mut nodcred: EditClass = std::mem::zeroed();
-    EditClass::construct(&raw mut nodcred, 
+    EditClass::construct(&raw mut nodcred,
                 (anon_122_TEDIT_NODCRED as i32),
                 nodcred_buf.as_mut_ptr(),
                 8,
@@ -5299,7 +5318,7 @@ pub unsafe fn Scenario_Dialog(this: *mut Self) -> i32 {
                 (EditClass_EditType_NUMERIC as i32)
             );
         let mut neutcred: EditClass = std::mem::zeroed();
-    EditClass::construct(&raw mut neutcred, 
+    EditClass::construct(&raw mut neutcred,
                 (anon_122_TEDIT_NEUTCRED as i32),
                 neutcred_buf.as_mut_ptr(),
                 8,
@@ -5311,7 +5330,7 @@ pub unsafe fn Scenario_Dialog(this: *mut Self) -> i32 {
                 (EditClass_EditType_NUMERIC as i32)
             );
         let mut gdinbtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct_1(&raw mut gdinbtn, 
+    TextButtonClass::construct_1(&raw mut gdinbtn,
                 (anon_122_BUTTON_GDI_N as i32),
                 102,
                 ((((1) | (8)) | (16)) | (32)),
@@ -5321,7 +5340,7 @@ pub unsafe fn Scenario_Dialog(this: *mut Self) -> i32 {
                 (anon_121_D_GDIN_H as i32)
             );
         let mut gdiebtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct_1(&raw mut gdiebtn, 
+    TextButtonClass::construct_1(&raw mut gdiebtn,
                 (anon_122_BUTTON_GDI_E as i32),
                 105,
                 ((((1) | (8)) | (16)) | (32)),
@@ -5331,7 +5350,7 @@ pub unsafe fn Scenario_Dialog(this: *mut Self) -> i32 {
                 (anon_121_D_GDIE_H as i32)
             );
         let mut gdisbtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct_1(&raw mut gdisbtn, 
+    TextButtonClass::construct_1(&raw mut gdisbtn,
                 (anon_122_BUTTON_GDI_S as i32),
                 103,
                 ((((1) | (8)) | (16)) | (32)),
@@ -5341,7 +5360,7 @@ pub unsafe fn Scenario_Dialog(this: *mut Self) -> i32 {
                 (anon_121_D_GDIS_H as i32)
             );
         let mut gdiwbtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct_1(&raw mut gdiwbtn, 
+    TextButtonClass::construct_1(&raw mut gdiwbtn,
                 (anon_122_BUTTON_GDI_W as i32),
                 104,
                 ((((1) | (8)) | (16)) | (32)),
@@ -5351,7 +5370,7 @@ pub unsafe fn Scenario_Dialog(this: *mut Self) -> i32 {
                 (anon_121_D_GDIW_H as i32)
             );
         let mut nodnbtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct_1(&raw mut nodnbtn, 
+    TextButtonClass::construct_1(&raw mut nodnbtn,
                 (anon_122_BUTTON_NOD_N as i32),
                 102,
                 ((((1) | (8)) | (16)) | (32)),
@@ -5361,7 +5380,7 @@ pub unsafe fn Scenario_Dialog(this: *mut Self) -> i32 {
                 (anon_121_D_NODN_H as i32)
             );
         let mut nodebtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct_1(&raw mut nodebtn, 
+    TextButtonClass::construct_1(&raw mut nodebtn,
                 (anon_122_BUTTON_NOD_E as i32),
                 105,
                 ((((1) | (8)) | (16)) | (32)),
@@ -5371,7 +5390,7 @@ pub unsafe fn Scenario_Dialog(this: *mut Self) -> i32 {
                 (anon_121_D_NODE_H as i32)
             );
         let mut nodsbtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct_1(&raw mut nodsbtn, 
+    TextButtonClass::construct_1(&raw mut nodsbtn,
                 (anon_122_BUTTON_NOD_S as i32),
                 103,
                 ((((1) | (8)) | (16)) | (32)),
@@ -5381,7 +5400,7 @@ pub unsafe fn Scenario_Dialog(this: *mut Self) -> i32 {
                 (anon_121_D_NODS_H as i32)
             );
         let mut nodwbtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct_1(&raw mut nodwbtn, 
+    TextButtonClass::construct_1(&raw mut nodwbtn,
                 (anon_122_BUTTON_NOD_W as i32),
                 104,
                 ((((1) | (8)) | (16)) | (32)),
@@ -5391,7 +5410,7 @@ pub unsafe fn Scenario_Dialog(this: *mut Self) -> i32 {
                 (anon_121_D_NODW_H as i32)
             );
         let mut okbtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct_1(&raw mut okbtn, 
+    TextButtonClass::construct_1(&raw mut okbtn,
                 (anon_122_BUTTON_OK as i32),
                 100,
                 ((((1) | (8)) | (16)) | (32)),
@@ -5401,7 +5420,7 @@ pub unsafe fn Scenario_Dialog(this: *mut Self) -> i32 {
                 (anon_121_D_OK_H as i32)
             );
         let mut cancelbtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct_1(&raw mut cancelbtn, 
+    TextButtonClass::construct_1(&raw mut cancelbtn,
                 (anon_122_BUTTON_CANCEL as i32),
                 101,
                 ((((1) | (8)) | (16)) | (32)),
@@ -5422,21 +5441,21 @@ pub unsafe fn Scenario_Dialog(this: *mut Self) -> i32 {
             theater
         };
         if (((*this).ScenPlayer as i32) != (ScenarioPlayerType_SCEN_PLAYER_MPLAYER as i32)) {
-            gdi_credits = (((*(unsafe { HouseClass::As_Pointer((anon_10_HOUSE_GOOD as i32)) }))
-                .Credits)
-                / (1000_i64));
-            nod_credits = (((*(unsafe { HouseClass::As_Pointer((anon_10_HOUSE_BAD as i32)) }))
-                .Credits)
-                / (1000_i64));
-            neut_credits =
-                (((*(unsafe { HouseClass::As_Pointer((anon_10_HOUSE_NEUTRAL as i32)) })).Credits)
-                    / (1000_i64));
+            gdi_credits = ((((*(unsafe { HouseClass::As_Pointer((anon_10_HOUSE_GOOD as i32)) }))
+                .Credits as i64)
+                / (1000_i64)) as i32);
+            nod_credits = ((((*(unsafe { HouseClass::As_Pointer((anon_10_HOUSE_BAD as i32)) }))
+                .Credits as i64)
+                / (1000_i64)) as i32);
+            neut_credits = ((((*(unsafe { HouseClass::As_Pointer((anon_10_HOUSE_NEUTRAL as i32)) }))
+                .Credits as i64)
+                / (1000_i64)) as i32);
             gdi_edge = (*(unsafe { HouseClass::As_Pointer((anon_10_HOUSE_GOOD as i32)) })).Edge;
             nod_edge = (*(unsafe { HouseClass::As_Pointer((anon_10_HOUSE_BAD as i32)) })).Edge;
         } else {
-            gdi_credits = 0_i64;
-            nod_credits = 0_i64;
-            neut_credits = 0_i64;
+            gdi_credits = 0;
+            nod_credits = 0;
+            neut_credits = 0;
             gdi_edge = (anon_13_SOURCE_NONE as i32);
             nod_edge = (anon_13_SOURCE_NONE as i32);
         }
@@ -5755,15 +5774,15 @@ pub unsafe fn Scenario_Dialog(this: *mut Self) -> i32 {
             return (-1_i32);
         }
         if (((*this).ScenPlayer as i32) != (ScenarioPlayerType_SCEN_PLAYER_MPLAYER as i32)) {
-            gdi_credits = (unsafe { atol_122((gdicred_buf.as_mut_ptr()).cast_const()) });
-            nod_credits = (unsafe { atol_122((nodcred_buf.as_mut_ptr()).cast_const()) });
-            neut_credits = (unsafe { atol_122((neutcred_buf.as_mut_ptr()).cast_const()) });
+            gdi_credits = ((unsafe { atol_122((gdicred_buf.as_mut_ptr()).cast_const()) }) as i32);
+            nod_credits = ((unsafe { atol_122((nodcred_buf.as_mut_ptr()).cast_const()) }) as i32);
+            neut_credits = ((unsafe { atol_122((neutcred_buf.as_mut_ptr()).cast_const()) }) as i32);
             (*(unsafe { HouseClass::As_Pointer((anon_10_HOUSE_GOOD as i32)) })).Credits =
-                ((gdi_credits) * (1000_i64));
+                (((gdi_credits as i64) * (1000_i64)) as i32);
             (*(unsafe { HouseClass::As_Pointer((anon_10_HOUSE_BAD as i32)) })).Credits =
-                ((nod_credits) * (1000_i64));
+                (((nod_credits as i64) * (1000_i64)) as i32);
             (*(unsafe { HouseClass::As_Pointer((anon_10_HOUSE_NEUTRAL as i32)) })).Credits =
-                ((neut_credits) * (1000_i64));
+                (((neut_credits as i64) * (1000_i64)) as i32);
             (*(unsafe { HouseClass::As_Pointer((anon_10_HOUSE_GOOD as i32)) })).Edge = gdi_edge;
             (*(unsafe { HouseClass::As_Pointer((anon_10_HOUSE_BAD as i32)) })).Edge = nod_edge;
         }
@@ -5897,7 +5916,7 @@ pub unsafe fn Select_Trigger(this: *mut Self) -> i32 {
         let mut def_idx: i32 = 0_i32;
         let mut commands: *mut ControlClass = std::ptr::null_mut();
         let mut triggerlist: ListClass = std::mem::zeroed();
-    ListClass::construct(&raw mut triggerlist, 
+    ListClass::construct(&raw mut triggerlist,
                 (anon_125_TRIGGER_LIST as i32),
                 (anon_124_D_LIST_X as i32),
                 (anon_124_D_LIST_Y as i32),
@@ -5908,7 +5927,7 @@ pub unsafe fn Select_Trigger(this: *mut Self) -> i32 {
                 (unsafe { Hires_Retrieve(c"BTN-DN.SHP".as_ptr(),) })
             );
         let mut editbtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct_2(&raw mut editbtn, 
+    TextButtonClass::construct_2(&raw mut editbtn,
                 (anon_125_BUTTON_EDIT as i32),
                 c"Edit".as_ptr(),
                 ((((1) | (8)) | (16)) | (32)),
@@ -5918,7 +5937,7 @@ pub unsafe fn Select_Trigger(this: *mut Self) -> i32 {
                 (anon_124_D_EDIT_H as i32)
             );
         let mut newbtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct_2(&raw mut newbtn, 
+    TextButtonClass::construct_2(&raw mut newbtn,
                 (anon_125_BUTTON_NEW as i32),
                 c"New".as_ptr(),
                 ((((1) | (8)) | (16)) | (32)),
@@ -5928,7 +5947,7 @@ pub unsafe fn Select_Trigger(this: *mut Self) -> i32 {
                 (anon_124_D_NEW_H as i32)
             );
         let mut deletebtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct_2(&raw mut deletebtn, 
+    TextButtonClass::construct_2(&raw mut deletebtn,
                 (anon_125_BUTTON_DELETE as i32),
                 c"Delete".as_ptr(),
                 ((((1) | (8)) | (16)) | (32)),
@@ -5938,7 +5957,7 @@ pub unsafe fn Select_Trigger(this: *mut Self) -> i32 {
                 (anon_124_D_DELETE_H as i32)
             );
         let mut okbtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct_1(&raw mut okbtn, 
+    TextButtonClass::construct_1(&raw mut okbtn,
                 (anon_125_BUTTON_OK as i32),
                 100,
                 ((((1) | (8)) | (16)) | (32)),
@@ -6281,7 +6300,7 @@ pub unsafe fn Edit_Trigger(this: *mut Self) -> i32 {
         let mut persistant: TriggerClass_PersistantType = (0 as c_char);
         let mut commands: *mut ControlClass = std::ptr::null_mut();
         let mut eventlist: ListClass = std::mem::zeroed();
-    ListClass::construct(&raw mut eventlist, 
+    ListClass::construct(&raw mut eventlist,
                 (anon_129_EVENT_LIST as i32),
                 (anon_128_D_EVENT_X as i32),
                 (anon_128_D_EVENT_Y as i32),
@@ -6292,7 +6311,7 @@ pub unsafe fn Edit_Trigger(this: *mut Self) -> i32 {
                 (unsafe { Hires_Retrieve(c"BTN-DN.SHP".as_ptr(),) })
             );
         let mut actionlist: ListClass = std::mem::zeroed();
-    ListClass::construct(&raw mut actionlist, 
+    ListClass::construct(&raw mut actionlist,
                 (anon_129_ACTION_LIST as i32),
                 (anon_128_D_ACTION_X as i32),
                 (anon_128_D_ACTION_Y as i32),
@@ -6303,7 +6322,7 @@ pub unsafe fn Edit_Trigger(this: *mut Self) -> i32 {
                 (unsafe { Hires_Retrieve(c"BTN-DN.SHP".as_ptr(),) })
             );
         let mut name_edt: EditClass = std::mem::zeroed();
-    EditClass::construct(&raw mut name_edt, 
+    EditClass::construct(&raw mut name_edt,
                 (anon_129_NAME_EDIT as i32),
                 namebuf.as_mut_ptr(),
                 5,
@@ -6315,7 +6334,7 @@ pub unsafe fn Edit_Trigger(this: *mut Self) -> i32 {
                 (EditClass_EditType_ALPHANUMERIC as i32)
             );
         let mut data_edt: EditClass = std::mem::zeroed();
-    EditClass::construct(&raw mut data_edt, 
+    EditClass::construct(&raw mut data_edt,
                 (anon_129_DATA_EDIT as i32),
                 databuf.as_mut_ptr(),
                 8,
@@ -6327,7 +6346,7 @@ pub unsafe fn Edit_Trigger(this: *mut Self) -> i32 {
                 (EditClass_EditType_ALPHANUMERIC as i32)
             );
         let mut teambtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct_2(&raw mut teambtn, 
+    TextButtonClass::construct_2(&raw mut teambtn,
                 (anon_129_BUTTON_TEAM as i32),
                 c"Team".as_ptr(),
                 ((((1) | (8)) | (16)) | (32)),
@@ -6337,7 +6356,7 @@ pub unsafe fn Edit_Trigger(this: *mut Self) -> i32 {
                 (anon_128_D_TEAM_H as i32)
             );
         let mut gdibtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct_2(&raw mut gdibtn, 
+    TextButtonClass::construct_2(&raw mut gdibtn,
                 (anon_129_BUTTON_GDI as i32),
                 c"GDI".as_ptr(),
                 ((((1) | (8)) | (16)) | (32)),
@@ -6347,7 +6366,7 @@ pub unsafe fn Edit_Trigger(this: *mut Self) -> i32 {
                 (anon_128_D_GDI_H as i32)
             );
         let mut nodbtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct_2(&raw mut nodbtn, 
+    TextButtonClass::construct_2(&raw mut nodbtn,
                 (anon_129_BUTTON_NOD as i32),
                 c"NOD".as_ptr(),
                 ((((1) | (8)) | (16)) | (32)),
@@ -6357,7 +6376,7 @@ pub unsafe fn Edit_Trigger(this: *mut Self) -> i32 {
                 (anon_128_D_NOD_H as i32)
             );
         let mut neutralbtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct_2(&raw mut neutralbtn, 
+    TextButtonClass::construct_2(&raw mut neutralbtn,
                 (anon_129_BUTTON_NEUTRAL as i32),
                 c"Neutral".as_ptr(),
                 ((((1) | (8)) | (16)) | (32)),
@@ -6367,7 +6386,7 @@ pub unsafe fn Edit_Trigger(this: *mut Self) -> i32 {
                 (anon_128_D_NEU_H as i32)
             );
         let mut multi1btn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct_2(&raw mut multi1btn, 
+    TextButtonClass::construct_2(&raw mut multi1btn,
                 (anon_129_BUTTON_MULTI1 as i32),
                 c"M1".as_ptr(),
                 ((((1) | (8)) | (16)) | (32)),
@@ -6377,7 +6396,7 @@ pub unsafe fn Edit_Trigger(this: *mut Self) -> i32 {
                 (anon_128_D_MULTI1_H as i32)
             );
         let mut multi2btn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct_2(&raw mut multi2btn, 
+    TextButtonClass::construct_2(&raw mut multi2btn,
                 (anon_129_BUTTON_MULTI2 as i32),
                 c"M2".as_ptr(),
                 ((((1) | (8)) | (16)) | (32)),
@@ -6387,7 +6406,7 @@ pub unsafe fn Edit_Trigger(this: *mut Self) -> i32 {
                 (anon_128_D_MULTI2_H as i32)
             );
         let mut multi3btn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct_2(&raw mut multi3btn, 
+    TextButtonClass::construct_2(&raw mut multi3btn,
                 (anon_129_BUTTON_MULTI3 as i32),
                 c"M3".as_ptr(),
                 ((((1) | (8)) | (16)) | (32)),
@@ -6397,7 +6416,7 @@ pub unsafe fn Edit_Trigger(this: *mut Self) -> i32 {
                 (anon_128_D_MULTI3_H as i32)
             );
         let mut multi4btn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct_2(&raw mut multi4btn, 
+    TextButtonClass::construct_2(&raw mut multi4btn,
                 (anon_129_BUTTON_MULTI4 as i32),
                 c"M4".as_ptr(),
                 ((((1) | (8)) | (16)) | (32)),
@@ -6407,7 +6426,7 @@ pub unsafe fn Edit_Trigger(this: *mut Self) -> i32 {
                 (anon_128_D_MULTI4_H as i32)
             );
         let mut volatilebtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct_2(&raw mut volatilebtn, 
+    TextButtonClass::construct_2(&raw mut volatilebtn,
                 (anon_129_BUTTON_VOLATILE as i32),
                 c"Volatile".as_ptr(),
                 ((((1) | (8)) | (16)) | (32)),
@@ -6417,7 +6436,7 @@ pub unsafe fn Edit_Trigger(this: *mut Self) -> i32 {
                 (anon_128_D_VOLATILE_H as i32)
             );
         let mut persistbtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct_2(&raw mut persistbtn, 
+    TextButtonClass::construct_2(&raw mut persistbtn,
                 (anon_129_BUTTON_PERSIST as i32),
                 c"Persistant".as_ptr(),
                 ((((1) | (8)) | (16)) | (32)),
@@ -6427,7 +6446,7 @@ pub unsafe fn Edit_Trigger(this: *mut Self) -> i32 {
                 (anon_128_D_PERSIST_H as i32)
             );
         let mut semipersistbtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct_2(&raw mut semipersistbtn, 
+    TextButtonClass::construct_2(&raw mut semipersistbtn,
                 (anon_129_BUTTON_SEMIPERSIST as i32),
                 c"SemiPersistant".as_ptr(),
                 ((((1) | (8)) | (16)) | (32)),
@@ -6437,7 +6456,7 @@ pub unsafe fn Edit_Trigger(this: *mut Self) -> i32 {
                 (anon_128_D_SEMIPERSIST_H as i32)
             );
         let mut okbtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct_1(&raw mut okbtn, 
+    TextButtonClass::construct_1(&raw mut okbtn,
                 (anon_129_BUTTON_OK as i32),
                 100,
                 ((((1) | (8)) | (16)) | (32)),
@@ -6447,7 +6466,7 @@ pub unsafe fn Edit_Trigger(this: *mut Self) -> i32 {
                 (anon_128_D_OK_H as i32)
             );
         let mut cancelbtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct_1(&raw mut cancelbtn, 
+    TextButtonClass::construct_1(&raw mut cancelbtn,
                 (anon_129_BUTTON_CANCEL as i32),
                 101,
                 ((((1) | (8)) | (16)) | (32)),
@@ -6720,7 +6739,7 @@ pub unsafe fn Edit_Trigger(this: *mut Self) -> i32 {
                         {
                             event_idx = (unsafe { ListClass::Current_Index(&raw mut eventlist) });
                             databuf[(0) as usize] = (0 as c_char);
-                            (*(*this).CurTrigger).Data = 0_i64;
+                            (*(*this).CurTrigger).Data = 0;
                             if !(unsafe { TriggerClass::Event_Need_House(event_idx) }) {
                                 (*(*this).CurTrigger).House = (anon_10_HOUSE_NONE as i32);
                             }
@@ -6836,7 +6855,7 @@ pub unsafe fn Edit_Trigger(this: *mut Self) -> i32 {
             }
             if (unsafe { TriggerClass::Event_Need_Data(event_idx) }) {
                 (*(*this).CurTrigger).Data =
-                    (unsafe { atol_122((databuf.as_mut_ptr()).cast_const()) });
+                    ((unsafe { atol_122((databuf.as_mut_ptr()).cast_const()) }) as i32);
             }
             if (unsafe { TriggerClass::Event_Need_House(event_idx) }) {
                 (*(*this).CurTrigger).House = house;
@@ -6878,7 +6897,7 @@ pub unsafe fn Import_Triggers(this: *mut Self) -> i32 {
         let mut i: i32 = 0_i32;
         let mut commands: *mut ControlClass = std::ptr::null_mut();
         let mut triggerlist: CheckListClass = std::mem::zeroed();
-    CheckListClass::construct(&raw mut triggerlist, 
+    CheckListClass::construct(&raw mut triggerlist,
                 (anon_132_TRIGGER_LIST as i32),
                 (anon_131_D_LIST_X as i32),
                 (anon_131_D_LIST_Y as i32),
@@ -6889,7 +6908,7 @@ pub unsafe fn Import_Triggers(this: *mut Self) -> i32 {
                 (unsafe { Hires_Retrieve(c"BTN-DN.SHP".as_ptr(),) })
             );
         let mut okbtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct_1(&raw mut okbtn, 
+    TextButtonClass::construct_1(&raw mut okbtn,
                 (anon_132_BUTTON_OK as i32),
                 100,
                 ((((1) | (8)) | (16)) | (32)),
@@ -6899,7 +6918,7 @@ pub unsafe fn Import_Triggers(this: *mut Self) -> i32 {
                 (anon_131_D_OK_H as i32)
             );
         let mut cancelbtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct_1(&raw mut cancelbtn, 
+    TextButtonClass::construct_1(&raw mut cancelbtn,
                 (anon_132_BUTTON_CANCEL as i32),
                 101,
                 ((((1) | (8)) | (16)) | (32)),
@@ -7187,7 +7206,7 @@ pub unsafe fn Import_Teams(this: *mut Self) -> i32 {
         let mut i: i32 = 0_i32;
         let mut commands: *mut ControlClass = std::ptr::null_mut();
         let mut teamlist: CheckListClass = std::mem::zeroed();
-    CheckListClass::construct(&raw mut teamlist, 
+    CheckListClass::construct(&raw mut teamlist,
                 (anon_136_TEAM_LIST as i32),
                 (anon_135_D_LIST_X as i32),
                 (anon_135_D_LIST_Y as i32),
@@ -7198,7 +7217,7 @@ pub unsafe fn Import_Teams(this: *mut Self) -> i32 {
                 (unsafe { Hires_Retrieve(c"BTN-DN.SHP".as_ptr(),) })
             );
         let mut okbtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct_1(&raw mut okbtn, 
+    TextButtonClass::construct_1(&raw mut okbtn,
                 (anon_136_BUTTON_OK as i32),
                 100,
                 ((((1) | (8)) | (16)) | (32)),
@@ -7208,7 +7227,7 @@ pub unsafe fn Import_Teams(this: *mut Self) -> i32 {
                 (anon_135_D_OK_H as i32)
             );
         let mut cancelbtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct_1(&raw mut cancelbtn, 
+    TextButtonClass::construct_1(&raw mut cancelbtn,
                 (anon_136_BUTTON_CANCEL as i32),
                 101,
                 ((((1) | (8)) | (16)) | (32)),
@@ -7431,7 +7450,7 @@ pub unsafe fn Import_Teams(this: *mut Self) -> i32 {
                     team = {
                         let mut __p: *mut TeamTypeClass =
                             Box::leak(Box::new(std::mem::zeroed()));
-                        
+
                         __p
                     };
                     (unsafe {
@@ -8064,7 +8083,7 @@ pub unsafe fn CNC_MAPEDDLG_TD_House_Set(mut idx: i32, mut field: i32, mut value:
                 break 'switch;
             }
             __v if __v == 2 => {
-                (*h).Credits = value;
+                (*h).Credits = (value as i32);
                 break 'switch;
             }
             __v if __v == 3 => {
@@ -8102,7 +8121,7 @@ pub unsafe fn CNC_MAPEDDLG_TD_Trigger_Set(mut idx: i32, mut field: i32, mut valu
                 break 'switch;
             }
             __v if __v == 2 => {
-                (*t).Data = value;
+                (*t).Data = (value as i32);
                 break 'switch;
             }
             __v if __v == 3 => {
@@ -8270,6 +8289,14 @@ pub unsafe fn CNC_MAPEDDLG_TD_House_Ptr(mut idx: i32) -> *mut HouseClass {
     return (&mut (*HouseTable_39_get_mut())[(idx) as usize]
         as *mut HouseClass);
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 
 pub type anon_115 = u32;
 pub const anon_115_D_DIALOG_W: anon_115 = 400;
@@ -8512,7 +8539,7 @@ unsafe impl<T> Sync for tabs_126_SyncCell<T> {}
 unsafe impl<T> Send for tabs_126_SyncCell<T> {}
 
 unsafe fn __static_init_tabs_126() -> tabs_126_SyncCell<[i32; 4]> {
-    tabs_126_SyncCell(unsafe {  [70, 240, 390, 440] 
+    tabs_126_SyncCell(unsafe {  [70, 240, 390, 440]
     })
 }
 
@@ -8668,7 +8695,7 @@ unsafe impl<T> Sync for tabs_133_SyncCell<T> {}
 unsafe impl<T> Send for tabs_133_SyncCell<T> {}
 
 unsafe fn __static_init_tabs_133() -> tabs_133_SyncCell<[i32; 4]> {
-    tabs_133_SyncCell(unsafe {  [70, 220, 370, 420] 
+    tabs_133_SyncCell(unsafe {  [70, 220, 370, 420]
     })
 }
 
@@ -8727,7 +8754,7 @@ unsafe impl<T> Sync for tabs_137_SyncCell<T> {}
 unsafe impl<T> Send for tabs_137_SyncCell<T> {}
 
 unsafe fn __static_init_tabs_137() -> tabs_137_SyncCell<[i32; 2]> {
-    tabs_137_SyncCell(unsafe {  [120, 180] 
+    tabs_137_SyncCell(unsafe {  [120, 180]
     })
 }
 

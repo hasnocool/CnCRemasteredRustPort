@@ -1,16 +1,19 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 /* $Header: /CounterStrike/UNIT.CPP 1     3/03/97 10:26a Joe_bostic $ */
@@ -737,7 +740,7 @@ void UnitClass::Firing_AI(void)
  * HISTORY:                                                                                    *
  *   05/22/1994 JLB : Created.                                                                 *
  *=============================================================================================*/
-RadioMessageType UnitClass::Receive_Message(RadioClass * from, RadioMessageType message, long & param)
+RadioMessageType UnitClass::Receive_Message(RadioClass * from, RadioMessageType message, cnc_long & param)
 {
 	assert(Units.ID(this) == ID);
 	assert(IsActive);
@@ -858,7 +861,7 @@ RadioMessageType UnitClass::Receive_Message(RadioClass * from, RadioMessageType 
 						if (cell == 0) {
 							Transmit_Message(RADIO_OVER_OUT, from);
 						} else {
-							param = (long)::As_Target(cell);
+							param = (cnc_long)::As_Target(cell);
 							Do_Turn(dir);
 
 							/*
@@ -893,7 +896,7 @@ RadioMessageType UnitClass::Receive_Message(RadioClass * from, RadioMessageType 
 #else
 								if (*this != UNIT_APC || Is_Door_Open()) {
 #endif
-									param = (long)As_Target();
+									param = (cnc_long)As_Target();
 									Transmit_Message(RADIO_TETHER);
 									if (Transmit_Message(RADIO_MOVE_HERE, param, from) != RADIO_ROGER) {
 										Transmit_Message(RADIO_OVER_OUT, from);
@@ -2987,7 +2990,7 @@ int UnitClass::Mission_Harvest(void)
 					Status = FINDHOME;
 				} else {
 					if (!Goto_Tiberium(Rule.TiberiumShortScan / CELL_LEPTON_W) && !Target_Legal(NavCom))	{
-					  	ArchiveTarget = TARGET_NONE;
+						ArchiveTarget = TARGET_NONE;
 						Status = FINDHOME;
 					} else {
 						Status = HARVESTING;
@@ -4490,7 +4493,7 @@ int UnitClass::Offload_Tiberium_Bail(void)
 	if (Tiberium) {
 		Tiberium--;
 
-// MBL 05.15.2020: Note, if the below code is ever reeanbled for some ready, make sure to see fix in 
+// MBL 05.15.2020: Note, if the below code is ever reeanbled for some ready, make sure to see fix in
 // Tiberian Dawn's DriveClass::Offload_Tiberium_Bail() for AI players
 
 #ifdef TOFIX
@@ -5172,12 +5175,12 @@ unsigned int UnitClass::Apply_Temporary_Jamming_Shroud(HouseClass *house_to_appl
 	if (shroud_bits_applied) {
 		Map.Constrained_Look(Coord, 5 * CELL_LEPTON_W, house_to_apply_for);
 	}
-	
+
 	return shroud_bits_applied;
-}	
-	
-	
-			  
+}
+
+
+
 /***********************************************************************************************
  * UnitClass::Unapply_Temporary_Jamming_Shroud -- Remove temporary gap generator shroud effect *
  *                                                                                             *
@@ -5216,7 +5219,7 @@ void UnitClass::Unapply_Temporary_Jamming_Shroud(HouseClass *house_to_unapply_fo
 		}
 		shroud_bits_applied >>= 1;
 	}
-}	
+}
 
 
 
@@ -5226,7 +5229,7 @@ void UnitClass::Unapply_Temporary_Jamming_Shroud(HouseClass *house_to_unapply_fo
 void UnitClass::Shroud_Regen(void)
 {
 	if (Class->IsGapper/*KO && !House->IsPlayerControl*/) {
-		
+
 		int index;
 		int centerx, centery;
 		CELL trycell;
@@ -5274,9 +5277,9 @@ void UnitClass::Shroud_Regen(void)
 			if (House->IsPlayerControl) {
 				Map.Constrained_Look(Coord, 5 * CELL_LEPTON_W, PlayerPtr);
 			}
-		
+
 		} else {
-		
+
 			if (Is_Legacy_Render_Enabled()) {
 				for (int i = 0; i < Session.Players.Count(); i++) {
 					HouseClass *player_house = HouseClass::As_Pointer(Session.Players[i]->Player.ID);

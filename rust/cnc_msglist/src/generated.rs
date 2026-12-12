@@ -205,7 +205,7 @@ impl Default for GadgetClass {
         unsafe {
             {
                 let mut __v: GadgetClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1227,7 +1227,7 @@ unsafe impl<T> Sync for Record_17_SyncCell<T> {}
 unsafe impl<T> Send for Record_17_SyncCell<T> {}
 
 unsafe fn __static_init_Record_17() -> Record_17_SyncCell<CNC_Msg_Record> {
-    Record_17_SyncCell(unsafe {  <CNC_Msg_Record>::default() 
+    Record_17_SyncCell(unsafe {  <CNC_Msg_Record>::default()
     })
 }
 
@@ -1260,7 +1260,7 @@ unsafe impl<T> Sync for TickCount_2_SyncCell<T> {}
 unsafe impl<T> Send for TickCount_2_SyncCell<T> {}
 
 unsafe fn __static_init_TickCount_2() -> TickCount_2_SyncCell<u32> {
-    TickCount_2_SyncCell(unsafe {  0_u32 
+    TickCount_2_SyncCell(unsafe {  0_u32
     })
 }
 
@@ -1293,7 +1293,7 @@ unsafe impl<T> Sync for ColorRemaps_0_SyncCell<T> {}
 unsafe impl<T> Send for ColorRemaps_0_SyncCell<T> {}
 
 unsafe fn __static_init_ColorRemaps_0() -> ColorRemaps_0_SyncCell<[RemapControlType; 11]> {
-    ColorRemaps_0_SyncCell(unsafe {  [<RemapControlType>::default(); 11] 
+    ColorRemaps_0_SyncCell(unsafe {  [<RemapControlType>::default(); 11]
     })
 }
 
@@ -1326,7 +1326,7 @@ unsafe impl<T> Sync for KeyboardInstance_1_SyncCell<T> {}
 unsafe impl<T> Send for KeyboardInstance_1_SyncCell<T> {}
 
 unsafe fn __static_init_KeyboardInstance_1() -> KeyboardInstance_1_SyncCell<KeyboardClass> {
-    KeyboardInstance_1_SyncCell(unsafe {  <KeyboardClass>::default() 
+    KeyboardInstance_1_SyncCell(unsafe {  <KeyboardClass>::default()
     })
 }
 
@@ -1359,7 +1359,7 @@ unsafe impl<T> Sync for SeenBuff_4_SyncCell<T> {}
 unsafe impl<T> Send for SeenBuff_4_SyncCell<T> {}
 
 unsafe fn __static_init_SeenBuff_4() -> SeenBuff_4_SyncCell<GraphicViewPortClass> {
-    SeenBuff_4_SyncCell(unsafe {  <GraphicViewPortClass>::default() 
+    SeenBuff_4_SyncCell(unsafe {  <GraphicViewPortClass>::default()
     })
 }
 
@@ -1392,10 +1392,10 @@ unsafe impl<T> Sync for LogicPage_3_SyncCell<T> {}
 unsafe impl<T> Send for LogicPage_3_SyncCell<T> {}
 
 unsafe fn __static_init_LogicPage_3() -> LogicPage_3_SyncCell<*mut GraphicViewPortClass> {
-    LogicPage_3_SyncCell(unsafe { 
+    LogicPage_3_SyncCell(unsafe {
         (&raw mut (*SeenBuff_4_get_mut())
             as *mut GraphicViewPortClass)
-    
+
     })
 }
 
@@ -1428,7 +1428,7 @@ unsafe impl<T> Sync for Focused_5_SyncCell<T> {}
 unsafe impl<T> Send for Focused_5_SyncCell<T> {}
 
 unsafe fn __static_init_Focused_5() -> Focused_5_SyncCell<*mut GadgetClass> {
-    Focused_5_SyncCell(unsafe {  std::ptr::null_mut() 
+    Focused_5_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 

@@ -300,7 +300,7 @@ pub fn outlist_get(i: i32) -> (i32, i64, i32, i32) {
     unsafe {
         let v = std::cell::LazyCell::force_mut(&mut *&raw mut OutList_136);
         let e = &(*v).P[i as usize];
-        (e.Type as i32, e.Target, e.Mission, e.House)
+        (e.Type as i32, e.Target as i64, e.Mission, e.House)
     }
 }
 
@@ -323,10 +323,10 @@ pub unsafe fn obj_get_group(p: *const c_void) -> i32 {
     (*(p as *const ObjectClass)).Group
 }
 pub unsafe fn obj_set_target(p: *mut c_void, v: i64) {
-    (*(p as *mut ObjectClass)).TargetValue = v;
+    (*(p as *mut ObjectClass)).TargetValue = v as i32;
 }
 pub unsafe fn obj_set_coord(p: *mut c_void, v: u64) {
-    (*(p as *mut ObjectClass)).Coord = v;
+    (*(p as *mut ObjectClass)).Coord = v as u32;
 }
 pub unsafe fn obj_set_house(p: *mut c_void, h: *mut HouseClass) {
     (*(p as *mut ObjectClass)).House = h;
@@ -432,18 +432,18 @@ pub unsafe fn palette_byte_get(which: i32, idx: i32) -> i32 {
 pub fn views_set(i: i32, v: u64) {
     unsafe {
         let views = std::cell::LazyCell::force_mut(&mut *&raw mut Views_167);
-        (*views)[i as usize] = v;
+        (*views)[i as usize] = v as u32;
     }
 }
 pub fn views_get(i: i32) -> u64 {
     unsafe {
         let views = std::cell::LazyCell::force_mut(&mut *&raw mut Views_167);
-        (*views)[i as usize]
+        (*views)[i as usize] as u64
     }
 }
 pub unsafe fn trap_set(ty: RTTIType, coord: u64, this: *mut ObjectClass) {
     *std::cell::LazyCell::force_mut(&mut *&raw mut TrapObjType_133) = ty;
-    *std::cell::LazyCell::force_mut(&mut *&raw mut TrapCoord_134) = coord;
+    *std::cell::LazyCell::force_mut(&mut *&raw mut TrapCoord_134) = coord as u32;
     *std::cell::LazyCell::force_mut(&mut *&raw mut TrapThis_135) = this;
 }
 pub fn trap_ptr_aircraft() -> *mut c_void {
@@ -533,7 +533,7 @@ pub unsafe extern "C" fn cnc_conquer_td_fetch_techno_type(t: i32, id: i32) -> *c
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_conquer_td_disk_space_available() -> u64 {
-    Disk_Space_Available_327()
+    Disk_Space_Available_327() as u64
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_conquer_td_get_cd_index(drive: i32, timeout: i32) -> i32 {
@@ -618,7 +618,12 @@ pub unsafe extern "C" fn cnc_conquer_td_mixfile_handler(
     buffer: *mut c_void,
     nbytes: i64,
 ) -> i64 {
-    MixFileHandler_276(vqa as *mut *mut c_void, action, buffer, nbytes)
+    MixFileHandler_276(
+        vqa as *mut *mut c_void,
+        action as i32,
+        buffer,
+        nbytes as i32,
+    ) as i64
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_conquer_td_trap_object() {
@@ -718,13 +723,13 @@ pub unsafe extern "C" fn cnc_conquer_td_options_set_game_speed(v: i32) {
 #[no_mangle]
 pub unsafe extern "C" fn cnc_conquer_td_map_set_tactical(v: u64) {
     let m = map_ptr();
-    (*m).TacticalCoord = v;
-    (*m).DesiredTacticalCoord = v;
+    (*m).TacticalCoord = v as u32;
+    (*m).DesiredTacticalCoord = v as u32;
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_conquer_td_map_get_tactical() -> u64 {
     let m = map_ptr();
-    (*m).TacticalCoord
+    (*m).TacticalCoord as u64
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_conquer_td_views_set(i: i32, v: u64) {
@@ -756,7 +761,7 @@ pub unsafe extern "C" fn cnc_conquer_td_set_select_game_count(v: i32) {
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_conquer_td_frame_set(v: u64) {
-    unsafe { *std::cell::LazyCell::force_mut(&mut *&raw mut Frame_187) = v }
+    unsafe { *std::cell::LazyCell::force_mut(&mut *&raw mut Frame_187) = v as u32 }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_conquer_td_debug_set(flag: i32, map: i32, check_map: i32) {

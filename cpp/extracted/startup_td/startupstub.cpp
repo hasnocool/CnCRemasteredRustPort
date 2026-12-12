@@ -1,11 +1,14 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // The closure STARTUP.CPP reaches: recorders over scripted inputs.
 // Translated with the unit (see startupstub.h).
 #include "startupstub.h"
 
 StartupStubRecord StubRecord;
-long StubRamFreeValue;
+cnc_long StubRamFreeValue;
 bool StubParseResult;
-long StubDiskFreeValue;
+cnc_long StubDiskFreeValue;
 bool StubConfigAvailable;
 bool StubAudioResult;
 bool StubDDEGameInfo;
@@ -16,7 +19,7 @@ char StubExePath[256];
 bool StubMMXResult;
 void * StubFindWindowResult;
 char StubRawData[8192];
-long StubRawLen;
+cnc_long StubRawLen;
 int StubMessageBoxResult = 1;
 
 NewConfigType NewConfig;
@@ -140,17 +143,17 @@ bool RawFileClass::Is_Available(void)
 	return Available != 0;
 }
 
-long RawFileClass::Size(void)
+cnc_long RawFileClass::Size(void)
 {
 	StubRecord.RawSizeCalls++;
 	return StubRawLen + 1;
 }
 
-long RawFileClass::Read(void * buffer, long size)
+cnc_long RawFileClass::Read(void * buffer, cnc_long size)
 {
 	StubRecord.RawReadCalls++;
 	StubRecord.RawReadLastLen = (int)size;
-	long n = size < StubRawLen ? size : StubRawLen;
+	cnc_long n = size < StubRawLen ? size : StubRawLen;
 	if (buffer && size > 0) {
 		memset(buffer, 0, (size_t)size);
 	}
@@ -160,11 +163,11 @@ long RawFileClass::Read(void * buffer, long size)
 	return n;
 }
 
-long RawFileClass::Write(void const * buffer, long size)
+cnc_long RawFileClass::Write(void const * buffer, cnc_long size)
 {
 	StubRecord.RawWriteCalls++;
 	StubRecord.RawWriteLastLen = (int)size;
-	long n = size < 511 ? size : 511;
+	cnc_long n = size < 511 ? size : 511;
 	if (buffer && n > 0) {
 		memcpy(StubRecord.RawWriteLastText, buffer, (size_t)n);
 	}
@@ -337,7 +340,7 @@ void OptionsClass::Adjust_Variables_For_Resolution(void)
 	StubRecord.OptionsAdjustCalls++;
 }
 
-long Ram_Free(int type)
+cnc_long Ram_Free(int type)
 {
 	(void)type;
 	StubRecord.RamFreeCalls++;
@@ -352,7 +355,7 @@ bool Parse_Command_Line(int argc, char ** argv)
 	return StubParseResult;
 }
 
-long Disk_Space_Available(void)
+cnc_long Disk_Space_Available(void)
 {
 	StubRecord.DiskCalls++;
 	return StubDiskFreeValue;
@@ -605,7 +608,7 @@ void * Load_Alloc_Data(RawFileClass &)
 void Stub_SetRawContent(char const * text)
 {
 	stub_copy(StubRawData, text, sizeof(StubRawData));
-	StubRawLen = (long)strlen(StubRawData);
+	StubRawLen = (cnc_long)strlen(StubRawData);
 }
 
 /* Miniature INI profile scan over a flat text buffer (same algorithm

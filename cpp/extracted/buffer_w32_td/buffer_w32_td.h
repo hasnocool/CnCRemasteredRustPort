@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // Closure TIBERIANDAWN/WIN32LIB/BUFFER.CPP needs, narrowed to the reached slice
 // with shipped spellings (BUFFER.H BufferClass). Fields are public here so
 // the harness can read Buffer/Size/Allocated directly on both sides.
@@ -16,14 +19,14 @@ class GraphicViewPortClass;
 
 class BufferClass {
 	public:
-		BufferClass(void *ptr, long size);
-		BufferClass(long size);
+		BufferClass(void *ptr, cnc_long size);
+		BufferClass(cnc_long size);
 		BufferClass();
 		~BufferClass();
 		void *Get_Buffer(void) { return(Buffer); }
-		long Get_Size(void) { return(Size); }
+		cnc_long Get_Size(void) { return(Size); }
 		void *Buffer;
-		long Size;
+		cnc_long Size;
 		BOOL Allocated;
 	private:
 		BufferClass(BufferClass const &);

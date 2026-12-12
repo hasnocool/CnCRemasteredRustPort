@@ -23,6 +23,7 @@ TechnoClass, TechnoTypeClass.
 Idempotent: every rewrite is guarded and the post state is asserted.
 Usage: prepare_sidebar.py [DIR]
 """
+import json
 import re
 import subprocess
 import sys
@@ -209,6 +210,94 @@ def assert_closure(root: Path) -> None:
             raise SystemExit("prepare_sidebar: stub carries foreign `%s`" % forbidden)
 
 
+def write_bitfield_manifest(root):
+    """Write bitfields.json from the SHIPPED header for normalize.
+
+    This prepare strips `:1` from the extracted header (route()), so the
+    manifest scans the vendored original instead. `SIDEBAR.H` declares:
+
+    * `SidebarClass` two runs: `IsSidebarActive:1`, `IsToRedraw:1`, then
+      (after the gadget members) `IsRepairActive:1`, `IsUpgradeActive:1`,
+      `IsDemolishActive:1`;
+    * nested `StripClass` one run: `IsToRedraw:1`, `IsBuilding:1`,
+      `IsScrollingDown:1`, `IsScrolling:1` -- note the `IsToRedraw` name
+      collision with SidebarClass's own flag (different word, different
+      struct).
+
+    MSVC x86 packs each contiguous same-type run into ONE unsigned
+    allocation unit. The translator lowers each flag to a full `u32`,
+    inflating both structs; the shared `normalize_cpp2rust.py
+    --bitfields` pass lowers each run back to one `Bits_*` word with
+    get_/set_ accessors (the cell/target/coord precedent).
+
+    Strip flags are also written through the column array
+    (`Map.Column[i].IsToRedraw`, `self.Column[i].F` in SidebarClass
+    methods): those chain receivers are declared as `chain_roots` regex
+    data for the StripClass entry, with the `Map` global's accessor name
+    taken from the translator output's return-type scan.
+
+    The manifest is scanned out of the shipped header (the file the
+    harness compiles), so a change to the shipped widths fails here
+    rather than as a silently mis-sized sidebar.
+    """
+    repo = Path(__file__).resolve().parent.parent
+    sys.path.insert(0, str(repo / "tools"))
+    import scan_bitfields
+    original = repo / "CnC_Remastered_Collection/REDALERT/SIDEBAR.H"
+    scanned = scan_bitfields.scan(original)
+    want_sb = ["IsSidebarActive", "IsToRedraw", "IsRepairActive",
+               "IsUpgradeActive", "IsDemolishActive"]
+    want_st = ["IsToRedraw", "IsBuilding", "IsScrollingDown", "IsScrolling"]
+    sb = [e for e in scanned if e.get("struct_name") == "SidebarClass"
+          and [f["name"] for f in e["fields"]] == want_sb]
+    st = [e for e in scanned if e.get("struct_name") == "StripClass"
+          and [f["name"] for f in e["fields"]] == want_st]
+    if len(sb) != 1 or sb[0]["status"] != "ok" or len(st) != 1 or st[0]["status"] != "ok":
+        raise SystemExit(
+            "prepare_sidebar: expected ok SidebarClass/StripClass entries, "
+            "got %s" % [(e.get("struct_name"), e["status"]) for e in sb + st])
+    sb_runs = [[(f["name"], f["width"], f["offset"]) for f in r["fields"]]
+               for r in sb[0].get("runs", [])]
+    if sb_runs != [[("IsSidebarActive", 1, 0), ("IsToRedraw", 1, 1)],
+                   [("IsRepairActive", 1, 0), ("IsUpgradeActive", 1, 1),
+                    ("IsDemolishActive", 1, 2)]]:
+        raise SystemExit(
+            "prepare_sidebar: SidebarClass flag widths moved: %s" % (sb_runs,))
+    st_runs = [[(f["name"], f["width"], f["offset"]) for f in r["fields"]]
+               for r in st[0].get("runs", [])]
+    if st_runs != [[(n, 1, i) for i, n in enumerate(want_st)]]:
+        raise SystemExit(
+            "prepare_sidebar: StripClass flag widths moved: %s" % (st_runs,))
+    entries = [dict(sb[0]), dict(st[0])]
+    # Chain receivers into StripClass elements: the Map global accessor
+    # (normalize creates `Map_NN_get_mut` from the `Map_NN` static in the
+    # translator output) plus the self/this Column[i] forms used inside
+    # SidebarClass methods.
+    raw = repo / "rust/cnc_sidebar/generated/sidebar.raw.rs"
+    acc = None
+    if raw.is_file():
+        raw_text = raw.read_text(errors="replace")
+        m = re.search(r"\bfn\s+(\w+_get_mut)\s*\(\)\s*->\s*[^\{;]*\bMapClass\b",
+                      raw_text)
+        if m:
+            acc = m.group(1)
+        else:
+            m = re.search(r"\bpub\s+static\s+mut\s+(Map_\d+)\s*:", raw_text)
+            if m:
+                acc = m.group(1) + "_get_mut"
+    patterns = []
+    if acc:
+        patterns.append(r"\(\*%s\(\)\)\.Column\s*\[[^\[\]]*\]" % re.escape(acc))
+    patterns += [r"\bself\.Column\s*\[[^\[\]]*\]",
+                 r"\(\*this\)\.Column\s*\[[^\[\]]*\]",
+                 r"(?<![A-Za-z0-9_.])this\.Column\s*\[[^\[\]]*\]"]
+    if "Column[COLUMNS]" not in original.read_text(errors="replace"):
+        raise SystemExit("prepare_sidebar: Column[COLUMNS] not in SIDEBAR.H")
+    entries[1]["chain_roots"] = [{"pattern": pat, "type": "StripClass"}
+                                 for pat in patterns]
+    (root / "bitfields.json").write_text(json.dumps(entries, indent=2) + "\n")
+
+
 def main() -> int:
     root = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT
     if not root.is_dir():
@@ -218,6 +307,7 @@ def main() -> int:
     compile_one(root, "sidebar.cpp")
     compile_one(root, "sidebarstub.cpp")
     assert_closure(root)
+    write_bitfield_manifest(root)
     print("prepare_sidebar: umbrellas routed at sidebarstub.h/sidebarmapstub.h; "
           "0 errors, 2 TUs, %d closure names verified%s"
           % (len(CLOSURE), " (rewritten)" if changed else " (already prepared)"))

@@ -114,7 +114,7 @@ impl TAction {
         unsafe { TActionClass::operator_call(self.raw, house, object, id, cell) }
     }
 
-    pub fn detach(&mut self, target: i64) {
+    pub fn detach(&mut self, target: i32) {
         unsafe { TActionClass::Detach(self.raw, target) }
     }
 
@@ -241,7 +241,7 @@ pub fn snapshot_values(action_ptr: *const TActionClass) -> [i64; SNAPSHOT_LEN] {
         out[58] = r.AssignMissionCalls as i64;
         out[59] = r.AnimCalls as i64;
         out[60] = r.LastAnimType as i64;
-        out[61] = r.LastAnimCoord;
+        out[61] = r.LastAnimCoord as i64;
         out[62] = r.SpringCalls as i64;
         out[63] = r.DetachAllCalls as i64;
         out[64] = r.DoReinforcementsCalls as i64;
@@ -296,7 +296,7 @@ pub unsafe extern "C" fn cnc_taction_call(
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_taction_detach(ptr: *mut c_void, target: i64) {
+pub unsafe extern "C" fn cnc_taction_detach(ptr: *mut c_void, target: i32) {
     if !ptr.is_null() {
         TActionClass::Detach(ptr as *mut TActionClass, target);
     }

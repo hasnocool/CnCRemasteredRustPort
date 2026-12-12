@@ -326,9 +326,9 @@ pub fn stub_sound_calls() -> i32 {
 }
 pub fn stub_set_heap(heap: i64, ram_free: i64, total_ram_free: i64) {
     unsafe {
-        *generated::StubHeapSize_29_get_mut() = heap;
-        *generated::StubRamFree_30_get_mut() = ram_free;
-        *generated::StubTotalRamFree_31_get_mut() = total_ram_free;
+        *generated::StubHeapSize_29_get_mut() = heap as i32;
+        *generated::StubRamFree_30_get_mut() = ram_free as i32;
+        *generated::StubTotalRamFree_31_get_mut() = total_ram_free as i32;
     }
 }
 
@@ -722,16 +722,16 @@ pub fn stub_mono_array0_cursor_calls() -> i32 {
     unsafe { generated::MonoArray_51_get()[0].CursorCalls }
 }
 pub fn stub_mono_array0_last_printf_a() -> i64 {
-    unsafe { generated::MonoArray_51_get()[0].LastPrintfA }
+    unsafe { generated::MonoArray_51_get()[0].LastPrintfA as i64 }
 }
 pub fn stub_mono_array0_last_printf_b() -> i64 {
-    unsafe { generated::MonoArray_51_get()[0].LastPrintfB }
+    unsafe { generated::MonoArray_51_get()[0].LastPrintfB as i64 }
 }
 pub fn stub_mono_array0_last_printf_c() -> i64 {
-    unsafe { generated::MonoArray_51_get()[0].LastPrintfC }
+    unsafe { generated::MonoArray_51_get()[0].LastPrintfC as i64 }
 }
 pub fn stub_mono_array0_last_printf_d() -> i64 {
-    unsafe { generated::MonoArray_51_get()[0].LastPrintfD }
+    unsafe { generated::MonoArray_51_get()[0].LastPrintfD as i64 }
 }
 pub fn stub_mono_current_last_attrib() -> i32 {
     unsafe {

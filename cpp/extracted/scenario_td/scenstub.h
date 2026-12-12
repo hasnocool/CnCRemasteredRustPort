@@ -1,3 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // The closure TIBERIANDAWN/SCENARIO.CPP needs from the object model.
 //
 // TD SCENARIO.CPP is free functions over globals (no ScenarioClass):
@@ -230,7 +235,7 @@ class BuildingListClass {
 
 class UnitTypeClass {
 	public:
-		unsigned long Pre;
+		cnc_ulong Pre;
 		static UnitTypeClass & As_Reference(UnitType type);
 };
 
@@ -327,11 +332,11 @@ extern bool AreThingiesEnabled;
 extern GameType GameToPlay;
 extern bool GameActive;
 extern int RequiredCD;
-extern long EndCountDown;
+extern cnc_long EndCountDown;
 extern int CrateCount;
-extern long CrateTimer;
+extern cnc_long CrateTimer;
 extern bool CrateMaker;
-extern long TutorFlags[2];
+extern cnc_long TutorFlags[2];
 extern StructType SabotagedType;
 extern int CarryOverMoney;
 extern bool InMainLoop;

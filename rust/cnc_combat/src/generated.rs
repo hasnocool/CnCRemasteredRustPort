@@ -11,7 +11,7 @@ unsafe impl<T> Sync for PRECISION_0_SyncCell<T> {}
 unsafe impl<T> Send for PRECISION_0_SyncCell<T> {}
 
 unsafe fn __static_init_PRECISION_0() -> PRECISION_0_SyncCell<u32> {
-    PRECISION_0_SyncCell(unsafe {  (((1) << (16)) as u32) 
+    PRECISION_0_SyncCell(unsafe {  (((1) << (16)) as u32)
     })
 }
 
@@ -184,7 +184,7 @@ impl Default for fixed {
         unsafe {
             {
                 let mut __v: fixed = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -528,7 +528,7 @@ unsafe impl<T> Sync for AdjacentCell_16_SyncCell<T> {}
 unsafe impl<T> Send for AdjacentCell_16_SyncCell<T> {}
 
 unsafe fn __static_init_AdjacentCell_16() -> AdjacentCell_16_SyncCell<[i16; 8]> {
-    AdjacentCell_16_SyncCell(unsafe { 
+    AdjacentCell_16_SyncCell(unsafe {
         [
             (-(128) as i16),
             (-((128) - (1)) as i16),
@@ -539,7 +539,7 @@ unsafe fn __static_init_AdjacentCell_16() -> AdjacentCell_16_SyncCell<[i16; 8]> 
             (-1_i32 as i16),
             (-((128) + (1)) as i16),
         ]
-    
+
     })
 }
 
@@ -693,7 +693,7 @@ impl Default for ObjectClass {
         unsafe {
             {
                 let mut __v: ObjectClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -730,7 +730,7 @@ impl Default for SmudgeClass {
         unsafe {
             {
                 let mut __v: SmudgeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1338,7 +1338,7 @@ unsafe impl<T> Sync for _aplist_31_SyncCell<T> {}
 unsafe impl<T> Send for _aplist_31_SyncCell<T> {}
 
 unsafe fn __static_init__aplist_31() -> _aplist_31_SyncCell<[AnimType; 4]> {
-    _aplist_31_SyncCell(unsafe { 
+    _aplist_31_SyncCell(unsafe {
     [
         AnimType_ANIM_VEH_HIT3,
         AnimType_ANIM_VEH_HIT2,
@@ -1378,7 +1378,7 @@ unsafe impl<T> Sync for _helist_32_SyncCell<T> {}
 unsafe impl<T> Send for _helist_32_SyncCell<T> {}
 
 unsafe fn __static_init__helist_32() -> _helist_32_SyncCell<[AnimType; 4]> {
-    _helist_32_SyncCell(unsafe { 
+    _helist_32_SyncCell(unsafe {
     [
         AnimType_ANIM_VEH_HIT1,
         AnimType_ANIM_VEH_HIT2,
@@ -1418,7 +1418,7 @@ unsafe impl<T> Sync for _firelist_33_SyncCell<T> {}
 unsafe impl<T> Send for _firelist_33_SyncCell<T> {}
 
 unsafe fn __static_init__firelist_33() -> _firelist_33_SyncCell<[AnimType; 3]> {
-    _firelist_33_SyncCell(unsafe { 
+    _firelist_33_SyncCell(unsafe {
     [
         AnimType_ANIM_NAPALM1,
         AnimType_ANIM_NAPALM2,
@@ -1457,13 +1457,13 @@ unsafe impl<T> Sync for _waterlist_34_SyncCell<T> {}
 unsafe impl<T> Send for _waterlist_34_SyncCell<T> {}
 
 unsafe fn __static_init__waterlist_34() -> _waterlist_34_SyncCell<[AnimType; 3]> {
-    _waterlist_34_SyncCell(unsafe { 
+    _waterlist_34_SyncCell(unsafe {
         [
             AnimType_ANIM_WATER_EXP3,
             AnimType_ANIM_WATER_EXP2,
             AnimType_ANIM_WATER_EXP1,
         ]
-    
+
     })
 }
 

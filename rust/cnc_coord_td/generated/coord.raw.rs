@@ -6,6 +6,22 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub type FacingType = libc::c_char;
 pub const FacingType_FACING_NONE: FacingType = -1;
 pub const FacingType_FACING_N: FacingType = 0;
@@ -32,13 +48,13 @@ pub const DirType_DIR_W: DirType = 192;
 pub const DirType_DIR_NW: DirType = 224;
 pub const DirType_DIR_MAX: DirType = 254;
 pub unsafe fn XY_Coord_0(mut x: i32, mut y: i32) -> u32 {
-    return (((((y) as i64) << (16)) | (((x) as i64) & (65535_i64))) as u32);
+    return (((((y) as i32) << (16)) | ((((x) as i64) & (65535_i64)) as i32)) as u32);
 }
 pub unsafe fn Coord_X_1(mut coord: u32) -> i32 {
-    return ((((((coord) as i64) & (65535_i64)) as u16) as i16) as i32);
+    return (((((((coord) as i32) as i64) & (65535_i64)) as u16) as i16) as i32);
 }
 pub unsafe fn Coord_Y_2(mut coord: u32) -> i32 {
-    return (((((coord) as u64) >> (16)) as i16) as i32);
+    return (((((coord) as u32) >> (16)) as i16) as i32);
 }
 pub unsafe fn Coord_XLepton_3(mut coord: u32) -> i16 {
     return ((*((&mut coord as *mut u32) as *mut u8)) as i16);
@@ -49,10 +65,10 @@ pub unsafe fn Coord_YLepton_4(mut coord: u32) -> i16 {
 pub unsafe fn Coord_Snap_5(mut coord: u32) -> u32 {
     return ((((((((*(((&mut coord as *mut u32) as *mut u16).offset((1) as isize))) as i32)
         & (65280))
-        | (128)) as i64)
+        | (128)) as i32)
         << (16))
-        | ((((((*((&mut coord as *mut u32) as *mut u16)) as i32) & (65280)) | (128)) as i64)
-            & (65535_i64))) as u32);
+        | (((((((*((&mut coord as *mut u32) as *mut u16)) as i32) & (65280)) | (128)) as i64)
+            & (65535_i64)) as i32)) as u32);
 }
 pub unsafe fn Fixed_To_Cardinal_6(mut base: u32, mut fixed: u32) -> u32 {
     let mut product: u32 = (base as u32).wrapping_mul((fixed as u32));

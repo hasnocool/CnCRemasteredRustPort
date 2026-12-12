@@ -437,7 +437,7 @@ impl Default for SHAEngine {
         unsafe {
             {
                 let mut __v: SHAEngine = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -459,7 +459,7 @@ impl Default for SHAPipe {
         unsafe {
             {
                 let mut __v: SHAPipe = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -471,7 +471,7 @@ pub unsafe fn Result(this: *mut Self, mut result: *mut c_void) -> i32 {
     }
 unsafe fn Put(&mut self, mut source: *const c_void, slen: i32) -> i32 {
         let chain: *mut Pipe = unsafe { std::ptr::from_mut(self).cast::<Pipe>() };
-        
+
         (unsafe { SHAEngine::Hash(&raw mut self.SHA, source, slen) });
         return (unsafe { Pipe::Put(&mut *chain, source, slen) });
     }
@@ -485,18 +485,22 @@ pub unsafe fn _rotl_sha(mut X: u32, mut n: i32) -> u32 {
     return ((X << (n)) | (X >> (((::std::mem::size_of::<u32>() * 8) as i32 - (n)) as u32)));
 }
 
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 #[repr(C)]
 
 pub struct Buffer {
     BufferPtr: *mut c_void,
-    Size: i64,
+    Size: i32,
     IsAllocated: bool,
 }
 impl Buffer {
     /// `Buffer(void *, long)`: a borrowed pointer with a size. cpp2rust
     /// numbers the constructors per closure and emitted none here, so the
     /// derived `BufferPipe` constructor had nothing to call.
-    pub unsafe fn construct_1(this: *mut Self, buffer: *mut c_void, length: i64) {
+    pub unsafe fn construct_1(this: *mut Self, buffer: *mut c_void, length: i32) {
         (&raw mut (*this).BufferPtr).write(buffer);
         (&raw mut (*this).Size).write(length);
         (&raw mut (*this).IsAllocated).write(false);
@@ -510,7 +514,7 @@ impl Buffer {
     pub unsafe fn Get_Buffer(this: *const Self) -> *mut c_void {
         return ((*this).BufferPtr);
     }
-    pub unsafe fn Get_Size(this: *const Self) -> i64 {
+    pub unsafe fn Get_Size(this: *const Self) -> i32 {
         return ((*this).Size);
     }
     pub unsafe fn Is_Valid(this: *const Self) -> bool {
@@ -532,7 +536,7 @@ pub unsafe fn construct_1(this: *mut Self, buffer: *const Buffer) {
         (&raw mut (*this).Index).write(0);
     }
 pub unsafe fn construct_2(this: *mut Self, mut buffer: *mut c_void, mut length: i32) {
-        Buffer::construct_1(&raw mut (*this).BufferPtr, buffer, (length as i64));
+        Buffer::construct_1(&raw mut (*this).BufferPtr, buffer, length);
         (&raw mut (*this).Index).write(0);
     }
 unsafe fn Is_Valid(this: *mut Self) -> bool {
@@ -544,10 +548,9 @@ unsafe fn Put(&mut self, mut source: *const c_void, slen: i32) -> i32 {
             && ((slen) > (0))
         {
             let mut len: i32 = slen;
-            if ((unsafe { Buffer::Get_Size(&raw const self.BufferPtr) }) != (0_i64)) {
+            if ((unsafe { Buffer::Get_Size(&raw const self.BufferPtr) }) != (0)) {
                 let theoretical_max: i32 =
-                    (((unsafe { Buffer::Get_Size(&raw const self.BufferPtr) })
-                        - (self.Index as i64)) as i32);
+                    ((unsafe { Buffer::Get_Size(&raw const self.BufferPtr) }) - (self.Index));
                 len = if ((slen) < (theoretical_max)) {
                     slen
                 } else {

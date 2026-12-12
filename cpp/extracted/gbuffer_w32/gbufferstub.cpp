@@ -1,27 +1,32 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 #include "gbuffer_w32.h"
 
 static DirectDrawSurfaceStub StubSurface;
 static DirectDrawStub StubDD;
-static long StubLockResult = DD_OK;
-static long StubUnlockResult = DD_OK;
-static long StubBltResult = DD_OK;
+static cnc_long StubLockResult = DD_OK;
+static cnc_long StubUnlockResult = DD_OK;
+static cnc_long StubBltResult = DD_OK;
 static void *StubSurfacePtr = NULL;
-static long StubPitchValue = 0;
+static cnc_long StubPitchValue = 0;
 static int CreateCalls = 0;
-static unsigned long CreateDescFlags = 0;
-static unsigned long CreateDescCaps = 0;
-static unsigned long CreateDescHeight = 0;
-static unsigned long CreateDescWidth = 0;
-static unsigned long CreateDescSize = 0;
+static cnc_ulong CreateDescFlags = 0;
+static cnc_ulong CreateDescCaps = 0;
+static cnc_ulong CreateDescHeight = 0;
+static cnc_ulong CreateDescWidth = 0;
+static cnc_ulong CreateDescSize = 0;
 static int AddCalls = 0;
 static int RemoveCalls = 0;
 static int RestoreCalls = 0;
 static int SurfaceLockCalls = 0;
 static int SurfaceUnlockCalls = 0;
 static int BltCalls = 0;
-static unsigned long BltFlags = 0;
-static long BltDestLeft = 0, BltDestTop = 0, BltDestRight = 0, BltDestBottom = 0;
-static long BltSrcLeft = 0, BltSrcTop = 0, BltSrcRight = 0, BltSrcBottom = 0;
+static cnc_ulong BltFlags = 0;
+static cnc_long BltDestLeft = 0, BltDestTop = 0, BltDestRight = 0, BltDestBottom = 0;
+static cnc_long BltSrcLeft = 0, BltSrcTop = 0, BltSrcRight = 0, BltSrcBottom = 0;
 static int ReleaseCalls = 0;
 static int AttachSurfaceCalls = 0;
 static int BlockCalls = 0;
@@ -139,7 +144,7 @@ void SurfaceMonitorClass::Restore_Surfaces(void) { RestoreCalls++; }
 void SurfaceMonitorClass::Set_Surface_Focus(BOOL in_focus) { InFocus = in_focus; }
 void SurfaceMonitorClass::Release(void) {}
 
-BufferClass::BufferClass(void *buffer, long size)
+BufferClass::BufferClass(void *buffer, cnc_long size)
 {
 	Size = size;
 	if (buffer) {
@@ -151,7 +156,7 @@ BufferClass::BufferClass(void *buffer, long size)
 	}
 }
 
-BufferClass::BufferClass(long size)
+BufferClass::BufferClass(cnc_long size)
 {
 	Size = size;
 	Buffer = new BYTE[Size];
@@ -219,11 +224,11 @@ void CNC_GBUFFER_W32_Reset(void)
 }
 
 void CNC_GBUFFER_W32_SetGameInFocus(int value) { GameInFocus = value != 0; }
-void CNC_GBUFFER_W32_SetLockResult(long value) { StubLockResult = value; }
-void CNC_GBUFFER_W32_SetUnlockResult(long value) { StubUnlockResult = value; }
-void CNC_GBUFFER_W32_SetBltResult(long value) { StubBltResult = value; }
+void CNC_GBUFFER_W32_SetLockResult(cnc_long value) { StubLockResult = value; }
+void CNC_GBUFFER_W32_SetUnlockResult(cnc_long value) { StubUnlockResult = value; }
+void CNC_GBUFFER_W32_SetBltResult(cnc_long value) { StubBltResult = value; }
 void CNC_GBUFFER_W32_SetSurfacePtr(void *ptr) { StubSurfacePtr = ptr; }
-void CNC_GBUFFER_W32_SetPitch(long value) { StubPitchValue = value; }
+void CNC_GBUFFER_W32_SetPitch(cnc_long value) { StubPitchValue = value; }
 int CNC_GBUFFER_W32_CreateCalls(void) { return(CreateCalls); }
 int CNC_GBUFFER_W32_AddCalls(void) { return(AddCalls); }
 int CNC_GBUFFER_W32_RemoveCalls(void) { return(RemoveCalls); }
@@ -231,15 +236,15 @@ int CNC_GBUFFER_W32_RestoreCalls(void) { return(RestoreCalls); }
 int CNC_GBUFFER_W32_SurfaceLockCalls(void) { return(SurfaceLockCalls); }
 int CNC_GBUFFER_W32_SurfaceUnlockCalls(void) { return(SurfaceUnlockCalls); }
 int CNC_GBUFFER_W32_BltCalls(void) { return(BltCalls); }
-unsigned long CNC_GBUFFER_W32_BltFlags(void) { return(BltFlags); }
-long CNC_GBUFFER_W32_BltDestLeft(void) { return(BltDestLeft); }
-long CNC_GBUFFER_W32_BltDestTop(void) { return(BltDestTop); }
-long CNC_GBUFFER_W32_BltDestRight(void) { return(BltDestRight); }
-long CNC_GBUFFER_W32_BltDestBottom(void) { return(BltDestBottom); }
-long CNC_GBUFFER_W32_BltSrcLeft(void) { return(BltSrcLeft); }
-long CNC_GBUFFER_W32_BltSrcTop(void) { return(BltSrcTop); }
-long CNC_GBUFFER_W32_BltSrcRight(void) { return(BltSrcRight); }
-long CNC_GBUFFER_W32_BltSrcBottom(void) { return(BltSrcBottom); }
+cnc_ulong CNC_GBUFFER_W32_BltFlags(void) { return(BltFlags); }
+cnc_long CNC_GBUFFER_W32_BltDestLeft(void) { return(BltDestLeft); }
+cnc_long CNC_GBUFFER_W32_BltDestTop(void) { return(BltDestTop); }
+cnc_long CNC_GBUFFER_W32_BltDestRight(void) { return(BltDestRight); }
+cnc_long CNC_GBUFFER_W32_BltDestBottom(void) { return(BltDestBottom); }
+cnc_long CNC_GBUFFER_W32_BltSrcLeft(void) { return(BltSrcLeft); }
+cnc_long CNC_GBUFFER_W32_BltSrcTop(void) { return(BltSrcTop); }
+cnc_long CNC_GBUFFER_W32_BltSrcRight(void) { return(BltSrcRight); }
+cnc_long CNC_GBUFFER_W32_BltSrcBottom(void) { return(BltSrcBottom); }
 int CNC_GBUFFER_W32_ReleaseCalls(void) { return(ReleaseCalls); }
 int CNC_GBUFFER_W32_AttachSurfaceCalls(void) { return(AttachSurfaceCalls); }
 int CNC_GBUFFER_W32_BlockCalls(void) { return(BlockCalls); }

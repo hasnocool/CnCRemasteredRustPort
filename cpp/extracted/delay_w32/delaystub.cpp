@@ -1,8 +1,11 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 #include "delay.h"
 
-static long StubTick = 1000;
-static long StubTimeCalls = 0;
-static long StubCtorCount = 0;
+static cnc_long StubTick = 1000;
+static cnc_long StubTimeCalls = 0;
+static cnc_long StubCtorCount = 0;
 
 TimerClass::TimerClass(BaseTimerEnum timer, BOOL on)
 {
@@ -13,30 +16,30 @@ TimerClass::TimerClass(BaseTimerEnum timer, BOOL on)
 	if (on) Start();
 }
 
-long TimerClass::Get_Ticks(void)
+cnc_long TimerClass::Get_Ticks(void)
 {
 	return(StubTick++);
 }
 
-long TimerClass::Time(void)
+cnc_long TimerClass::Time(void)
 {
 	StubTimeCalls++;
 	if (Started) {
-		long ticks = Get_Ticks();
+		cnc_long ticks = Get_Ticks();
 		Accumulated += ticks - (Started - 1);
 		Started = ticks + 1;
 	}
 	return(Accumulated);
 }
 
-long TimerClass::Stop(void)
+cnc_long TimerClass::Stop(void)
 {
-	long time = Time();
+	cnc_long time = Time();
 	Started = 0;
 	return(time);
 }
 
-long TimerClass::Start(void)
+cnc_long TimerClass::Start(void)
 {
 	if (!Started) {
 		Started = Get_Ticks() + 1;
@@ -44,7 +47,7 @@ long TimerClass::Start(void)
 	return(Time());
 }
 
-long TimerClass::Set(long value, BOOL start)
+cnc_long TimerClass::Set(cnc_long value, BOOL start)
 {
 	Started = 0;
 	Accumulated = value;
@@ -59,7 +62,7 @@ void CNC_DELAY_W32_Reset(void)
 	StubCtorCount = 0;
 }
 
-void CNC_DELAY_W32_SetTick(long value) { StubTick = value; }
-long CNC_DELAY_W32_Tick(void) { return(StubTick); }
-long CNC_DELAY_W32_TimeCalls(void) { return(StubTimeCalls); }
-long CNC_DELAY_W32_CtorCount(void) { return(StubCtorCount); }
+void CNC_DELAY_W32_SetTick(cnc_long value) { StubTick = value; }
+cnc_long CNC_DELAY_W32_Tick(void) { return(StubTick); }
+cnc_long CNC_DELAY_W32_TimeCalls(void) { return(StubTimeCalls); }
+cnc_long CNC_DELAY_W32_CtorCount(void) { return(StubCtorCount); }

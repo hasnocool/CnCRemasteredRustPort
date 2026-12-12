@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // The closure `COORD.CPP` needs from the object model.
 //
 // `REDALERT/COORD.CPP` is the coordinate system: converting a coordinate to a
@@ -50,7 +53,7 @@ typedef union {
 	} Sub;
 } LEPTON_COMPOSITE;
 
-typedef unsigned long COORDINATE;
+typedef cnc_ulong COORDINATE;
 typedef union {
 	COORDINATE Coord;
 	struct {

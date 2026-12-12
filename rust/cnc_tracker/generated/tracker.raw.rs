@@ -6,14 +6,18 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub type TrackerRTTIType = u32;
 pub const TrackerRTTIType_TRACKER_RTTI_NONE: TrackerRTTIType = 0;
 pub const TrackerRTTIType_TRACKER_RTTI_TRIGGER: TrackerRTTIType = 26;
 pub const TrackerRTTIType_TRACKER_RTTI_TRIGGERTYPE: TrackerRTTIType = 27;
-pub unsafe fn Build_Target_0(mut kind: i32, mut value: i32) -> i64 {
-    let mut target: i64 = 0_i64;
-    target |= (((value as u32) & ((((1_u32) << (24)) as u32).wrapping_sub(1_u32))) as i64);
-    target |= (((kind as u8) as i64) << (24));
+pub unsafe fn Build_Target_0(mut kind: i32, mut value: i32) -> i32 {
+    let mut target: i32 = 0;
+    target |= (((value as u32) & ((((1_u32) << (24)) as u32).wrapping_sub(1_u32))) as i32);
+    target |= (((kind as u8) as i32) << (24));
     return (target);
 }
 #[repr(C)]
@@ -30,7 +34,7 @@ pub struct TrackerRecord {
     pub Calls: i32,
     pub Kind: [i32; 64],
     pub Index: [i32; 64],
-    pub Target: [i64; 64],
+    pub Target: [i32; 64],
     pub All: [i32; 64],
     pub Deletes: i32,
     pub DeleteID: [i32; 8],
@@ -42,7 +46,7 @@ impl Default for TrackerRecord {
                 Calls: 0_i32,
                 Kind: [0_i32; 64],
                 Index: [0_i32; 64],
-                Target: [0_i64; 64],
+                Target: [0_i32; 64],
                 All: [0_i32; 64],
                 Deletes: 0_i32,
                 DeleteID: [0_i32; 8],
@@ -188,7 +192,7 @@ pub struct TriggerTypeCollection {
     pub CountValue: i32,
     pub Objects: [TriggerTypeClass; 4],
 }
-pub unsafe fn Detach_This_From_All_16(mut target: i64, mut all: bool) {
+pub unsafe fn Detach_This_From_All_16(mut target: i32, mut all: bool) {
     let mut index: i32 = 0_i32;
     if (unsafe { Target_Legal_17(target) }) {
         index = 0;

@@ -618,7 +618,7 @@ impl HouseClass {
 }
 
 impl HouseClass {
-    pub unsafe fn Available_Money(_this: *const Self) -> i64 {
+    pub unsafe fn Available_Money(_this: *const Self) -> i32 {
         0
     }
     pub unsafe fn Spend_Money(_this: *mut Self, _money: u32) {}
@@ -1675,7 +1675,7 @@ pub unsafe extern "C" fn cnc_cell_reduce_wall(cell: *mut CellClass, damage: i32)
     CellClass::Reduce_Wall(cell, damage)
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_cell_tiberium_adjust(cell: *mut CellClass, pregame: bool) -> i64 {
+pub unsafe extern "C" fn cnc_cell_tiberium_adjust(cell: *mut CellClass, pregame: bool) -> i32 {
     CellClass::Tiberium_Adjust(cell, pregame)
 }
 #[no_mangle]

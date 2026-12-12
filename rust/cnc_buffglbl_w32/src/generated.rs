@@ -48,7 +48,7 @@ unsafe impl<T> Sync for LogicPage_2_SyncCell<T> {}
 unsafe impl<T> Send for LogicPage_2_SyncCell<T> {}
 
 unsafe fn __static_init_LogicPage_2() -> LogicPage_2_SyncCell<*mut GraphicViewPortClass> {
-    LogicPage_2_SyncCell(unsafe {  std::ptr::null_mut() 
+    LogicPage_2_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -81,7 +81,7 @@ unsafe impl<T> Sync for IconCacheAllowed_3_SyncCell<T> {}
 unsafe impl<T> Send for IconCacheAllowed_3_SyncCell<T> {}
 
 unsafe fn __static_init_IconCacheAllowed_3() -> IconCacheAllowed_3_SyncCell<i32> {
-    IconCacheAllowed_3_SyncCell(unsafe {  1 
+    IconCacheAllowed_3_SyncCell(unsafe {  1
     })
 }
 
@@ -115,7 +115,7 @@ unsafe impl<T> Send for Gbuffer_Focus_Loss_Function_4_SyncCell<T> {}
 
 unsafe fn __static_init_Gbuffer_Focus_Loss_Function_4() -> Gbuffer_Focus_Loss_Function_4_SyncCell<Option<
 unsafe fn()>> {
-    Gbuffer_Focus_Loss_Function_4_SyncCell(unsafe {  None 
+    Gbuffer_Focus_Loss_Function_4_SyncCell(unsafe {  None
     })
 }
 

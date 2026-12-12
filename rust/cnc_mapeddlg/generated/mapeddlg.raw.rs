@@ -6,6 +6,14 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub unsafe fn XY_Cell_0(mut x: i32, mut y: i32) -> i32 {
     return ((((x) & (255)) | (((y) & (255)) << (8))) as i32);
 }
@@ -15,29 +23,29 @@ pub unsafe fn Cell_X_1(mut cell: i32) -> i32 {
 pub unsafe fn Cell_Y_2(mut cell: i32) -> i32 {
     return (((cell) >> (8)) & (255));
 }
-pub unsafe fn Coord_X_3(mut coord: i64) -> i16 {
-    return ((((coord) & (65535_i64)) as i16) as i16);
+pub unsafe fn Coord_X_3(mut coord: i32) -> i16 {
+    return ((((coord) & (65535)) as i16) as i16);
 }
-pub unsafe fn Coord_Y_4(mut coord: i64) -> i16 {
-    return (((((coord) >> (16)) & (65535_i64)) as i16) as i16);
+pub unsafe fn Coord_Y_4(mut coord: i32) -> i16 {
+    return (((((coord) >> (16)) & (65535)) as i16) as i16);
 }
-pub unsafe fn Coord_XCell_5(mut coord: i64) -> i32 {
+pub unsafe fn Coord_XCell_5(mut coord: i32) -> i32 {
     return (((((unsafe { Coord_X_3(coord) }) as i32) >> (8)) as u8) as i32);
 }
-pub unsafe fn Coord_YCell_6(mut coord: i64) -> i32 {
+pub unsafe fn Coord_YCell_6(mut coord: i32) -> i32 {
     return (((((unsafe { Coord_Y_4(coord) }) as i32) >> (8)) as u8) as i32);
 }
-pub unsafe fn Coord_Cell_7(mut coord: i64) -> i32 {
+pub unsafe fn Coord_Cell_7(mut coord: i32) -> i32 {
     return (unsafe {
         let _x: i32 = (unsafe { Coord_XCell_5(coord) });
         let _y: i32 = (unsafe { Coord_YCell_6(coord) });
         XY_Cell_0(_x, _y)
     });
 }
-pub unsafe fn XY_Coord_8(mut x: i16, mut y: i16) -> i64 {
-    return (((((y as u16) as i64) << (16)) | ((x as u16) as i64)) as i64);
+pub unsafe fn XY_Coord_8(mut x: i16, mut y: i16) -> i32 {
+    return (((((y as u16) as i32) << (16)) | ((x as u16) as i32)) as i32);
 }
-pub unsafe fn Cell_Coord_9(mut cell: i32) -> i64 {
+pub unsafe fn Cell_Coord_9(mut cell: i32) -> i32 {
     return (unsafe {
         let _x: i16 = ((((unsafe { Cell_X_1(cell) }) << (8)) + (128)) as i16);
         let _y: i16 = ((((unsafe { Cell_Y_2(cell) }) << (8)) + (128)) as i16);
@@ -199,7 +207,7 @@ pub struct HouseStaticClass {
     pub MaxUnit: i32,
     pub MaxInfantry: i32,
     pub IQ: i32,
-    pub Allies: i64,
+    pub Allies: i32,
 }
 impl DefaultConstructibleUnsafe for HouseStaticClass {
     unsafe fn default_constructor(this: *mut Self) {
@@ -209,7 +217,7 @@ impl DefaultConstructibleUnsafe for HouseStaticClass {
         (&raw mut (*this).MaxUnit).write(0);
         (&raw mut (*this).MaxInfantry).write(0);
         (&raw mut (*this).IQ).write(0);
-        (&raw mut (*this).Allies).write(0_i64);
+        (&raw mut (*this).Allies).write(0);
     }
 }
 impl Default for HouseStaticClass {
@@ -233,7 +241,7 @@ pub struct HouseClass {
     pub Class: *const HouseTypeClass,
     pub IsHuman: bool,
     pub IsPlayerControl: bool,
-    pub Allies: i64,
+    pub Allies: i32,
     pub RemapColor: i32,
     pub Control: HouseStaticClass,
 }
@@ -247,7 +255,7 @@ impl HouseClass {
         );
         (&raw mut (*this).IsHuman).write(false);
         (&raw mut (*this).IsPlayerControl).write(false);
-        (&raw mut (*this).Allies).write(0_i64);
+        (&raw mut (*this).Allies).write(0);
         (&raw mut (*this).RemapColor).write(0);
         DefaultConstructibleUnsafe::default_constructor(&raw mut (*this).Control);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut record_23))
@@ -265,7 +273,7 @@ impl DefaultConstructibleUnsafe for HouseClass {
         (&raw mut (*this).Class).write(std::ptr::null());
         (&raw mut (*this).IsHuman).write(false);
         (&raw mut (*this).IsPlayerControl).write(false);
-        (&raw mut (*this).Allies).write(0_i64);
+        (&raw mut (*this).Allies).write(0);
         (&raw mut (*this).RemapColor).write(0);
         DefaultConstructibleUnsafe::default_constructor(&raw mut (*this).Control);
     }
@@ -1422,11 +1430,11 @@ pub struct MapClass {}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
 pub struct MouseClass {
-    pub TacticalCoord: i64,
+    pub TacticalCoord: i32,
 }
 impl DefaultConstructibleUnsafe for MouseClass {
     unsafe fn default_constructor(this: *mut Self) {
-        (&raw mut (*this).TacticalCoord).write(0_i64);
+        (&raw mut (*this).TacticalCoord).write(0);
     }
 }
 impl Default for MouseClass {
@@ -2018,8 +2026,8 @@ impl TriggerTypeClass {
     }
 }
 impl TriggerTypeClass {
-    pub unsafe fn As_Target(this: *mut Self) -> i64 {
-        return (((2000) + ((*this).Idx)) as i64);
+    pub unsafe fn As_Target(this: *mut Self) -> i32 {
+        return ((2000) + ((*this).Idx));
     }
 }
 impl TriggerTypeClass {
@@ -2638,11 +2646,12 @@ impl MouseClass {
     }
 }
 impl MouseClass {
-    pub unsafe fn Set_Tactical_Position(this: *mut Self, mut coord: i64) {
+    pub unsafe fn Set_Tactical_Position(this: *mut Self, mut coord: i32) {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut record_23))
             .SetTacticalCalls
             .postfix_inc();
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut record_23)).LastTacticalCoord = coord;
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut record_23)).LastTacticalCoord =
+            (coord as i64);
         (*this).TacticalCoord = coord;
     }
 }
@@ -2840,11 +2849,11 @@ pub unsafe fn Flag_Cell_82(mut cell: i32) {
         .postfix_inc();
     (*std::cell::LazyCell::force_mut(&mut *&raw mut record_23)).LastFlagCell = cell;
 }
-pub unsafe fn Detach_This_From_All_83(mut target: i64, mut all: bool) {
+pub unsafe fn Detach_This_From_All_83(mut target: i32, mut all: bool) {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut record_23))
         .DetachAllCalls
         .postfix_inc();
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut record_23)).LastDetachTarget = target;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut record_23)).LastDetachTarget = (target as i64);
 }
 impl WWMessageBoxClass {
     pub unsafe fn Process(this: *mut Self, mut message: *const libc::c_char) {
@@ -3318,7 +3327,7 @@ pub unsafe fn CNC_MAPEDDLG_House_Set_99(mut idx: i32, mut field: i32, mut value:
                 break 'switch;
             }
             __v if __v == 3 => {
-                (*h).Allies = value;
+                (*h).Allies = (value as i32);
                 break 'switch;
             }
             __v if __v == 4 => {
@@ -3363,7 +3372,7 @@ pub unsafe fn CNC_MAPEDDLG_HouseControl_Set_100(mut idx: i32, mut field: i32, mu
                 break 'switch;
             }
             __v if __v == 6 => {
-                (*c).Allies = value;
+                (*c).Allies = (value as i32);
                 break 'switch;
             }
             _ => {
@@ -3559,6 +3568,10 @@ pub unsafe fn CNC_MAPEDDLG_House_Ptr_115(mut idx: i32) -> *mut HouseClass {
     return (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut HouseTable_45))[(idx) as usize]
         as *mut HouseClass);
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 impl CCPtr_TriggerTypeClass_ {
     pub unsafe fn operator_deref(this: *const Self) -> *mut TriggerTypeClass {
         return &mut (*(*this).Ptr);
@@ -3704,7 +3717,7 @@ impl MapEditClass {
             )
         });
         (*(unsafe {
-            let _cell: i32 = ((*this).TacticalCoord as i32);
+            let _cell: i32 = (*this).TacticalCoord;
             MapClass::operator_index(&raw mut (*this), _cell)
         }))
         .IsWaypoint = 1;
@@ -6210,7 +6223,7 @@ impl MapEditClass {
                         .as_ptr(),
                     )
                 });
-                if (((hdata[(house) as usize].Allies)
+                if (((hdata[(house) as usize].Allies as i64)
                     & ((1_i64) << (*std::cell::LazyCell::force_mut(&mut *&raw mut h_39))))
                     != 0)
                 {
@@ -6365,7 +6378,7 @@ impl MapEditClass {
                         (unsafe {
                             let _index: i32 =
                                 (*std::cell::LazyCell::force_mut(&mut *&raw mut h_39));
-                            let _check: bool = ((((*hstatic).Allies)
+                            let _check: bool = ((((*hstatic).Allies as i64)
                                 & ((1_i64)
                                     << (*std::cell::LazyCell::force_mut(&mut *&raw mut h_39))))
                                 != 0);
@@ -6911,11 +6924,15 @@ impl MapEditClass {
                                 (*std::cell::LazyCell::force_mut(&mut *&raw mut h_39)),
                             )
                         }) {
-                            (*hstatic).Allies |=
-                                ((1_i64) << (*std::cell::LazyCell::force_mut(&mut *&raw mut h_39)));
+                            (*hstatic).Allies = (((*hstatic).Allies as i64)
+                                | ((1_i64)
+                                    << (*std::cell::LazyCell::force_mut(&mut *&raw mut h_39))))
+                                as i32;
                         } else {
-                            (*hstatic).Allies &= !((1_i64)
-                                << (*std::cell::LazyCell::force_mut(&mut *&raw mut h_39)));
+                            (*hstatic).Allies = (((*hstatic).Allies as i64)
+                                & !((1_i64)
+                                    << (*std::cell::LazyCell::force_mut(&mut *&raw mut h_39))))
+                                as i32;
                         }
                     }
                     (*std::cell::LazyCell::force_mut(&mut *&raw mut h_39)).postfix_inc();

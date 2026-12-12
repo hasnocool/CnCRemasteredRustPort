@@ -1,3 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 #include "saveload.h"
 MapClass Map;
 LogicClass Logic;
@@ -6,7 +11,7 @@ BaseClass Base;
 HeapStub Houses, TeamTypes, Teams, TriggerTypes, Triggers, Aircraft, Anims, Buildings, Bullets, Infantry, Overlays, Smudges, Templates, Terrains, Units, Factories, Vessels;
 SelectedObjectsType CurrentObject;
 HouseClass *PlayerPtr = 0;
-long Frame = 0;
+cnc_long Frame = 0;
 unsigned BuildLevel = 0;
 bool RunningAsDLL = false;
 int RequiredCD = -2;
@@ -28,7 +33,7 @@ bool IsTanyaDead = false;
 bool SaveTanya = false;
 bool Debug_Unshroud = false;
 int Seed = 0;
-unsigned long GameVersion = 0;
+cnc_ulong GameVersion = 0;
 char FastKey[64] = {0};
 char _staging_buffer[4096] = {0};
 bool DLLSave(Pipe &) { CNC_Record_Call("DLLSave"); return true; }
@@ -168,7 +173,7 @@ extern "C" void CNC_Heap_FailClear(void) {
 	for (int i=0;i<17;i++) { h[i]->FailSave=false; h[i]->FailLoad=false; }
 }
 // ---- in-memory files ----
-struct MemFile { char Name[64]; unsigned char Data[262144]; long Len; bool Used; };
+struct MemFile { char Name[64]; unsigned char Data[262144]; cnc_long Len; bool Used; };
 static MemFile MemFiles[16];
 static int FailOpenFlag = 0;
 static int FailWriteFlag = 0;
@@ -180,23 +185,23 @@ static MemFile *FindFile(const char *name, bool create) {
 	for (int i = 0; i < 16; i++) if (!MemFiles[i].Used) { MemFiles[i].Used = true; MemFiles[i].Len = 0; strncpy(MemFiles[i].Name, name, 63); MemFiles[i].Name[63]='\0'; return &MemFiles[i]; }
 	return 0;
 }
-void CNC_File_Put(const char *name, const unsigned char *data, long len) {
+void CNC_File_Put(const char *name, const unsigned char *data, cnc_long len) {
 	MemFile *f = FindFile(name, true);
 	if (!f) return;
 	if (len > 262144) len = 262144;
 	memcpy(f->Data, data, len); f->Len = len;
 }
-long CNC_File_Get(const char *name, unsigned char *buf, long cap) {
+cnc_long CNC_File_Get(const char *name, unsigned char *buf, cnc_long cap) {
 	MemFile *f = FindFile(name, false);
 	if (!f) return -1;
-	long n = f->Len < cap ? f->Len : cap;
+	cnc_long n = f->Len < cap ? f->Len : cap;
 	memcpy(buf, f->Data, n);
 	return f->Len;
 }
 void CNC_File_ClearAll(void) { for (int i = 0; i < 16; i++) MemFiles[i].Used = false; }
 int CNC_File_Exists(const char *name) { return FindFile(name, false) != 0; }
-long MemFileClass::Seek(long pos, int dir) { if (dir == SEEK_CUR) Pos += pos; else Pos = pos; return Pos; }
-long MemFileClass::Size(void) { MemFile *f = FindFile(Name, false); return f ? f->Len : 0; }
+cnc_long MemFileClass::Seek(cnc_long pos, int dir) { if (dir == SEEK_CUR) Pos += pos; else Pos = pos; return Pos; }
+cnc_long MemFileClass::Size(void) { MemFile *f = FindFile(Name, false); return f ? f->Len : 0; }
 bool MemFileClass::Is_Available(void) { if (FailOpenFlag) return false; return FindFile(Name, false) != 0; }
 void MemFileClass::Close(void) { Pos = 0; }
 int CCFileClass::Get_CD_Drive(void) { CNC_Record_Call("Get_CD_Drive"); return 0; }
@@ -218,7 +223,7 @@ int Straw::Get(void *buf, int size) {
 	if (IsFile) {
 		MemFile *f = FindFile(File->Name, false);
 		if (!f) return 0;
-		long avail = f->Len - File->Pos;
+		cnc_long avail = f->Len - File->Pos;
 		if (avail < 0) avail = 0;
 		int n = size < avail ? size : (int)avail;
 		memcpy(buf, f->Data + File->Pos, n);
@@ -230,8 +235,8 @@ int Straw::Get(void *buf, int size) {
 }
 void SHAPipe::Result(char *digest) { memset(digest, 0, 20); }
 void SHAStraw::Result(char *digest) { memset(digest, 0, 20); }
-unsigned long CNC_SaveVersion(void) {
-	return (unsigned long)(DESCRIP_MAX + 0x01000006 + (
+cnc_ulong CNC_SaveVersion(void) {
+	return (cnc_ulong)(DESCRIP_MAX + 0x01000006 + (
 		sizeof(AircraftClass) + sizeof(AircraftTypeClass) + sizeof(AnimClass) + sizeof(AnimTypeClass) +
 		sizeof(BaseClass) + sizeof(BuildingClass) + sizeof(BuildingTypeClass) + sizeof(BulletClass) +
 		sizeof(BulletTypeClass) + sizeof(CellClass) + sizeof(FactoryClass) + sizeof(HouseClass) +

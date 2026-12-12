@@ -1,4 +1,8 @@
 use std::ffi::{c_char};
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub type RTTIType = u8;
 pub const RTTIType_RTTI_NONE: RTTIType = 0;
 pub const RTTIType_RTTI_AIRCRAFT: RTTIType = 1;
@@ -131,7 +135,7 @@ unsafe impl<T> Sync for PRECISION_1_SyncCell<T> {}
 unsafe impl<T> Send for PRECISION_1_SyncCell<T> {}
 
 unsafe fn __static_init_PRECISION_1() -> PRECISION_1_SyncCell<u32> {
-    PRECISION_1_SyncCell(unsafe {  (((1) << (16)) as u32) 
+    PRECISION_1_SyncCell(unsafe {  (((1) << (16)) as u32)
     })
 }
 
@@ -241,7 +245,7 @@ impl Default for fixed {
         unsafe {
             {
                 let mut __v: fixed = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -730,8 +734,7 @@ pub unsafe fn Is_Recruitable_Mission(mut mission: MissionType) -> bool {
             return (true);
         }
         return (((*std::cell::LazyCell::force_mut(&mut *&raw mut MissionControl_7))
-            [(mission) as usize]
-            .IsRecruitable)
+            [(mission) as usize].get_IsRecruitable())
             != 0);
     }
 }
@@ -739,15 +742,74 @@ pub unsafe fn Is_Recruitable_Mission(mut mission: MissionType) -> bool {
 
 pub struct MissionControlClass {
     pub Mission: MissionType,
-    pub IsNoThreat: u32,
-    pub IsZombie: u32,
-    pub IsRecruitable: u32,
-    pub IsParalyzed: u32,
-    pub IsRetaliate: u32,
-    pub IsScatter: u32,
+    /// Packed bitfields: IsNoThreat bits 0..1, IsZombie bits 1..2, IsRecruitable bits 2..3, IsParalyzed bits 3..4, IsRetaliate bits 4..5, IsScatter bits 5..6.
+    pub Bits: u32,
     pub Rate: fixed,
     pub AARate: fixed,
 }
+impl MissionControlClass {
+    #[inline]
+    pub fn get_IsNoThreat(&self) -> u32 {
+        (((self.Bits >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsNoThreat(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsZombie(&self) -> u32 {
+        (((self.Bits >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsZombie(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsRecruitable(&self) -> u32 {
+        (((self.Bits >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsRecruitable(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsParalyzed(&self) -> u32 {
+        (((self.Bits >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsParalyzed(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+    #[inline]
+    pub fn get_IsRetaliate(&self) -> u32 {
+        (((self.Bits >> 4) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsRetaliate(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 4)) | ((((value & 0x1u32) as u32)) << 4);
+    }
+
+    #[inline]
+    pub fn get_IsScatter(&self) -> u32 {
+        (((self.Bits >> 5) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsScatter(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 5)) | ((((value & 0x1u32) as u32)) << 5);
+    }
+
+}
+
 impl MissionControlClass {
 pub unsafe fn Normal_Delay(this: *const Self) -> i32 {
         return (unsafe { operator_mul_2(((15) * (60)), &(*this).Rate) });
@@ -770,57 +832,57 @@ pub unsafe fn Read_INI(this: *mut Self, ini: *mut CCINIClass) -> bool {
                 std::ptr::null(),
             )
         }) {
-            (*this).IsNoThreat = ((unsafe {
+            (*this).set_IsNoThreat( ((unsafe {
                 let _section: *const c_char =
                     (unsafe { MissionControlClass::Name((this).cast_const()) });
-                let mut _defvalue: bool = ((*this).IsNoThreat != 0);
+                let mut _defvalue: bool = ((*this).get_IsNoThreat() != 0);
                 CCINIClass::Get_Bool(&raw const (*ini), _section, c"NoThreat".as_ptr(), _defvalue)
-            }) as u32);
-            (*this).IsZombie = ((unsafe {
+            }) as u32));
+            (*this).set_IsZombie( ((unsafe {
                 let _section: *const c_char =
                     (unsafe { MissionControlClass::Name((this).cast_const()) });
-                let mut _defvalue: bool = ((*this).IsZombie != 0);
+                let mut _defvalue: bool = ((*this).get_IsZombie() != 0);
                 CCINIClass::Get_Bool(&raw const (*ini), _section, c"Zombie".as_ptr(), _defvalue)
-            }) as u32);
-            (*this).IsRecruitable = ((unsafe {
+            }) as u32));
+            (*this).set_IsRecruitable( ((unsafe {
                 let _section: *const c_char =
                     (unsafe { MissionControlClass::Name((this).cast_const()) });
-                let mut _defvalue: bool = ((*this).IsRecruitable != 0);
+                let mut _defvalue: bool = ((*this).get_IsRecruitable() != 0);
                 CCINIClass::Get_Bool(
                     &raw const (*ini),
                     _section,
                     c"Recruitable".as_ptr(),
                     _defvalue,
                 )
-            }) as u32);
-            (*this).IsParalyzed = ((unsafe {
+            }) as u32));
+            (*this).set_IsParalyzed( ((unsafe {
                 let _section: *const c_char =
                     (unsafe { MissionControlClass::Name((this).cast_const()) });
-                let mut _defvalue: bool = ((*this).IsParalyzed != 0);
+                let mut _defvalue: bool = ((*this).get_IsParalyzed() != 0);
                 CCINIClass::Get_Bool(
                     &raw const (*ini),
                     _section,
                     c"Paralyzed".as_ptr(),
                     _defvalue,
                 )
-            }) as u32);
-            (*this).IsRetaliate = ((unsafe {
+            }) as u32));
+            (*this).set_IsRetaliate( ((unsafe {
                 let _section: *const c_char =
                     (unsafe { MissionControlClass::Name((this).cast_const()) });
-                let mut _defvalue: bool = ((*this).IsRetaliate != 0);
+                let mut _defvalue: bool = ((*this).get_IsRetaliate() != 0);
                 CCINIClass::Get_Bool(
                     &raw const (*ini),
                     _section,
                     c"Retaliate".as_ptr(),
                     _defvalue,
                 )
-            }) as u32);
-            (*this).IsScatter = ((unsafe {
+            }) as u32));
+            (*this).set_IsScatter( ((unsafe {
                 let _section: *const c_char =
                     (unsafe { MissionControlClass::Name((this).cast_const()) });
-                let mut _defvalue: bool = ((*this).IsScatter != 0);
+                let mut _defvalue: bool = ((*this).get_IsScatter() != 0);
                 CCINIClass::Get_Bool(&raw const (*ini), _section, c"Scatter".as_ptr(), _defvalue)
-            }) as u32);
+            }) as u32));
             (unsafe {
                 let mut _rvalue: fixed = std::mem::zeroed();
                 (unsafe {
@@ -948,12 +1010,12 @@ pub static mut MissionControl_7: std::cell::LazyCell<[MissionControlClass; 23]> 
 impl MissionControlClass {
     pub unsafe fn construct(this: *mut Self) {
         (*this).Mission = MissionType_MISSION_NONE;
-        (*this).IsNoThreat = 0;
-        (*this).IsZombie = 0;
-        (*this).IsRecruitable = 1;
-        (*this).IsParalyzed = 0;
-        (*this).IsRetaliate = 1;
-        (*this).IsScatter = 1;
+        (*this).set_IsNoThreat(0);
+        (*this).set_IsZombie(0);
+        (*this).set_IsRecruitable(1);
+        (*this).set_IsParalyzed(0);
+        (*this).set_IsRetaliate(1);
+        (*this).set_IsScatter(1);
         fixed::construct_3(&raw mut (*this).Rate, c".016".as_ptr());
         fixed::construct_3(&raw mut (*this).AARate, c".016".as_ptr());
     }

@@ -6,6 +6,10 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub type HousesType = libc::c_char;
 pub const HousesType_HOUSE_NONE: HousesType = -1;
 pub const HousesType_HOUSE_SPAIN: HousesType = 0;
@@ -273,11 +277,11 @@ impl Default for ObjectClass {
 #[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
 pub struct HouseClass {
     pub Money: i32,
-    pub BScan: u64,
-    pub ActiveBScan: u64,
-    pub ActiveUScan: u64,
-    pub ActiveIScan: u64,
-    pub ActiveVScan: u64,
+    pub BScan: u32,
+    pub ActiveBScan: u32,
+    pub ActiveUScan: u32,
+    pub ActiveIScan: u32,
+    pub ActiveVScan: u32,
     pub IsCivEvacuated: bool,
     pub IsThieved: bool,
     pub IsDiscovered: bool,
@@ -285,8 +289,8 @@ pub struct HouseClass {
     pub JustBuiltUnit: i32,
     pub JustBuiltInfantry: i32,
     pub JustBuiltAircraft: i32,
-    pub BuildingsLost: u64,
-    pub UnitsLost: u64,
+    pub BuildingsLost: u32,
+    pub UnitsLost: u32,
     pub PowerFractionValue: f64,
 }
 impl HouseClass {
@@ -300,11 +304,11 @@ impl HouseClass {
 impl DefaultConstructibleUnsafe for HouseClass {
     unsafe fn default_constructor(this: *mut Self) {
         (&raw mut (*this).Money).write(0);
-        (&raw mut (*this).BScan).write(0_u64);
-        (&raw mut (*this).ActiveBScan).write(0_u64);
-        (&raw mut (*this).ActiveUScan).write(0_u64);
-        (&raw mut (*this).ActiveIScan).write(0_u64);
-        (&raw mut (*this).ActiveVScan).write(0_u64);
+        (&raw mut (*this).BScan).write(0_u32);
+        (&raw mut (*this).ActiveBScan).write(0_u32);
+        (&raw mut (*this).ActiveUScan).write(0_u32);
+        (&raw mut (*this).ActiveIScan).write(0_u32);
+        (&raw mut (*this).ActiveVScan).write(0_u32);
         (&raw mut (*this).IsCivEvacuated).write(false);
         (&raw mut (*this).IsThieved).write(false);
         (&raw mut (*this).IsDiscovered).write(false);
@@ -312,8 +316,8 @@ impl DefaultConstructibleUnsafe for HouseClass {
         (&raw mut (*this).JustBuiltUnit).write(0);
         (&raw mut (*this).JustBuiltInfantry).write(0);
         (&raw mut (*this).JustBuiltAircraft).write(0);
-        (&raw mut (*this).BuildingsLost).write(0_u64);
-        (&raw mut (*this).UnitsLost).write(0_u64);
+        (&raw mut (*this).BuildingsLost).write(0_u32);
+        (&raw mut (*this).UnitsLost).write(0_u32);
         (&raw mut (*this).PowerFractionValue).write(0_f64);
     }
 }
@@ -751,6 +755,14 @@ pub unsafe fn stricmp_13(mut a: *const libc::c_char, mut b: *const libc::c_char)
     }
     return ((((*a) as u8) as i32) - (((*b) as u8) as i32));
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 impl CDTimerClass_FrameTimerClass_ {
     pub unsafe fn construct_2(this: *mut Self, x: *const NoInitClass) {
         (&raw mut (*this).Value_).write(0);
@@ -870,7 +882,7 @@ pub struct anon_14 {
     pub Infantry: i32,
     pub Aircraft: i32,
     pub House: HousesType,
-    pub Value: i64,
+    pub Value: i32,
 }
 impl DefaultConstructibleUnsafe for anon_14 {
     unsafe fn default_constructor(this: *mut Self) {
@@ -879,7 +891,7 @@ impl DefaultConstructibleUnsafe for anon_14 {
         (&raw mut (*this).Infantry).write(0);
         (&raw mut (*this).Aircraft).write(0);
         (&raw mut (*this).House).write(HousesType_HOUSE_NONE);
-        (&raw mut (*this).Value).write(0_i64);
+        (&raw mut (*this).Value).write(0);
     }
 }
 impl Default for anon_14 {
@@ -891,7 +903,7 @@ impl Default for anon_14 {
                 Infantry: 0,
                 Aircraft: 0,
                 House: HousesType_HOUSE_NONE,
-                Value: 0_i64,
+                Value: 0,
             }
         }
     }
@@ -919,7 +931,7 @@ impl TEventClass {
         (&raw mut (*this).Event).write(event);
         DefaultConstructibleUnsafe::default_constructor(&raw mut (*this).Team);
         DefaultConstructibleUnsafe::default_constructor(&raw mut (*this).Data);
-        (*this).Data.Value = 0_i64;
+        (*this).Data.Value = 0;
     }
     pub unsafe fn construct_2(this: *mut Self, x: *const NoInitClass) {
         (&raw mut (*this).Event).write(0_u8);
@@ -932,7 +944,7 @@ impl DefaultConstructibleUnsafe for TEventClass {
         (&raw mut (*this).Event).write(TEventType_TEVENT_NONE);
         DefaultConstructibleUnsafe::default_constructor(&raw mut (*this).Team);
         DefaultConstructibleUnsafe::default_constructor(&raw mut (*this).Data);
-        (*this).Data.Value = 0_i64;
+        (*this).Data.Value = 0;
     }
 }
 impl Default for TEventClass {
@@ -1301,7 +1313,7 @@ impl TEventClass {
             (unsafe {
                 CDTimerClass_FrameTimerClass_::operator_assign_4(
                     &raw mut (*td).Timer,
-                    ((((*this).Data.Value) * (((900) / (10)) as i64)) as i32),
+                    (((*this).Data.Value) * ((900) / (10))),
                 )
             });
         }
@@ -1462,23 +1474,21 @@ impl TEventClass {
                         break 'switch;
                     }
                     __v if __v == (TEventType_TEVENT_CREDITS as i32) => {
-                        if (((unsafe {
+                        if ((unsafe {
                             HouseClass::Available_Money(&raw const (*(hptr).cast_const()))
-                        }) as i64)
-                            < ((*this).Data.Value))
+                        }) < ((*this).Data.Value))
                         {
                             return (false);
                         }
                         break 'switch;
                     }
                     __v if __v == (TEventType_TEVENT_NOFACTORIES as i32) => {
-                        if ((((*hptr).BScan)
-                            & (((((((1_i64) << (StructType_STRUCT_AIRSTRIP as i32))
+                        if ((((*hptr).BScan as i64)
+                            & ((((((1_i64) << (StructType_STRUCT_AIRSTRIP as i32))
                                 | ((1_i64) << (StructType_STRUCT_TENT as i32)))
                                 | ((1_i64) << (StructType_STRUCT_WEAP as i32)))
                                 | ((1_i64) << (StructType_STRUCT_BARRACKS as i32)))
-                                | ((1_i64) << (StructType_STRUCT_CONST as i32)))
-                                as u64))
+                                | ((1_i64) << (StructType_STRUCT_CONST as i32))))
                             != 0)
                         {
                             return (false);
@@ -1496,8 +1506,8 @@ impl TEventClass {
                     }
                     __v if __v == (TEventType_TEVENT_BUILDING_EXISTS as i32) => {
                         if ((((*hptr).ActiveBScan)
-                            & (((1) << ((*this).Data.Structure as i32)) as u64))
-                            == (0_u64))
+                            & (((1) << ((*this).Data.Structure as i32)) as u32))
+                            == (0_u32))
                         {
                             return (false);
                         }
@@ -1533,13 +1543,13 @@ impl TEventClass {
                         break 'switch;
                     }
                     __v if __v == (TEventType_TEVENT_NBUILDINGS_DESTROYED as i32) => {
-                        if ((((*hptr).BuildingsLost as i32) as i64) < ((*this).Data.Value)) {
+                        if (((*hptr).BuildingsLost as i32) < ((*this).Data.Value)) {
                             return (false);
                         }
                         break 'switch;
                     }
                     __v if __v == (TEventType_TEVENT_NUNITS_DESTROYED as i32) => {
-                        if ((((*hptr).UnitsLost as i32) as i64) < ((*this).Data.Value)) {
+                        if (((*hptr).UnitsLost as i32) < ((*this).Data.Value)) {
                             return (false);
                         }
                         break 'switch;
@@ -1651,7 +1661,7 @@ impl TEventClass {
                             std::ptr::null_mut(),
                         )
                     });
-                    (*this).Data.Value = (-1_i32 as i64);
+                    (*this).Data.Value = -1_i32;
                     if !(token).is_null() {
                         if (((unsafe { Event_Needs_25((*this).Event) }) as i32)
                             == (NeedType_NEED_TEAM as i32))
@@ -1670,7 +1680,7 @@ impl TEventClass {
                                 )
                             });
                         } else {
-                            (*this).Data.Value = ((unsafe { atoi_24(token) }) as i64);
+                            (*this).Data.Value = (unsafe { atoi_24(token) });
                         }
                     }
                     break 'switch;
@@ -1695,12 +1705,12 @@ impl TEventClass {
                             }),
                         )
                     });
-                    (*this).Data.Value = ((unsafe {
+                    (*this).Data.Value = (unsafe {
                         atoi_24(
                             (unsafe { strtok_23(std::ptr::null_mut(), c",".as_ptr()) })
                                 .cast_const(),
                         )
-                    }) as i64);
+                    });
                     (unsafe { strtok_23(std::ptr::null_mut(), c",".as_ptr()) });
                     break 'switch;
                 }
@@ -1722,12 +1732,12 @@ impl TEventClass {
                             }),
                         )
                     });
-                    (*this).Data.Value = ((unsafe {
+                    (*this).Data.Value = (unsafe {
                         atoi_24(
                             (unsafe { strtok_23(std::ptr::null_mut(), c",".as_ptr()) })
                                 .cast_const(),
                         )
-                    }) as i64);
+                    });
                     break 'switch;
                 }
             }

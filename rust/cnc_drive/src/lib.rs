@@ -815,7 +815,7 @@ impl FootOutList {
             r.OutListAdd_LastType = (*event).Type as i32;
             r.OutListAdd_LastHouse = (*event).House as i32;
             r.OutListAdd_LastCoord = (*event).Coord;
-            r.OutListAdd_LastData = (*event).Data;
+            r.OutListAdd_LastData = (*event).Data as i64;
         }
     }
 }

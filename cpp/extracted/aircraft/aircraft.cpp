@@ -1,16 +1,19 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 /* $Header: /CounterStrike/AIRCRAFT.CPP 1     3/03/97 10:24a Joe_bostic $ */
@@ -929,7 +932,7 @@ void AircraftClass::AI(void)
 	/*
 	**	Perform sighting every so often as controlled by the sight timer.
 	*/
-	//if (IsOwnedByPlayer && Class->SightRange && SightTimer == 0) {  // Changed to facilitate client/server multiplayer. ST - 8/2/2019 2:29PM	
+	//if (IsOwnedByPlayer && Class->SightRange && SightTimer == 0) {  // Changed to facilitate client/server multiplayer. ST - 8/2/2019 2:29PM
 	if (House->IsHuman && Class->SightRange && SightTimer == 0) {
 		Look();
 		SightTimer = TICKS_PER_SECOND;
@@ -1518,15 +1521,15 @@ BulletClass * AircraftClass::Fire_At(TARGET target, int which)
 	**	ground instead of normal weapon fire.
 	*/
 	if (Class->PrimaryWeapon != NULL && Class->PrimaryWeapon->IsCamera) {
-		
+
 		if (Session.Type != GAME_GLYPHX_MULTIPLAYER) {
 
 			if (House->Is_Ally(PlayerPtr)) {
 				Map.Sight_From(Coord_Cell(Center_Coord()), 9, House, false);
 			}
-			
+
 		} else {
-		
+
 			for (int i = 0; i < Session.Players.Count(); i++) {
 				HousesType house_type = Session.Players[i]->Player.ID;
 				HouseClass *house = HouseClass::As_Pointer(house_type);
@@ -1536,7 +1539,7 @@ BulletClass * AircraftClass::Fire_At(TARGET target, int which)
 				}
 			}
 		}
-		
+
 		Ammo = 0;
 		Arm = Rearm_Delay(IsSecondShot);
 		return(0);
@@ -2716,7 +2719,7 @@ TARGET AircraftClass::New_LZ(TARGET oldlz) const
  * HISTORY:                                                                                    *
  *   06/19/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
-RadioMessageType AircraftClass::Receive_Message(RadioClass * from, RadioMessageType message, long & param)
+RadioMessageType AircraftClass::Receive_Message(RadioClass * from, RadioMessageType message, cnc_long & param)
 {
 	assert(Aircraft.ID(this) == ID);
 	assert(IsActive);
@@ -2822,7 +2825,7 @@ RadioMessageType AircraftClass::Receive_Message(RadioClass * from, RadioMessageT
 						if (cell == 0) {
 							Transmit_Message(RADIO_OVER_OUT, from);
 						} else {
-							param = (long)::As_Target(cell);
+							param = (cnc_long)::As_Target(cell);
 
 							/*
 							**	Tell the potential passenger where it should go. If the passenger is
@@ -2830,7 +2833,7 @@ RadioMessageType AircraftClass::Receive_Message(RadioClass * from, RadioMessageT
 							**	directly.
 							*/
 							if (Transmit_Message(RADIO_MOVE_HERE, param, from) == RADIO_YEA_NOW_WHAT) {
-								param = (long)As_Target();
+								param = (cnc_long)As_Target();
 								Transmit_Message(RADIO_TETHER);
 								if (Transmit_Message(RADIO_MOVE_HERE, param, from) != RADIO_ROGER) {
 									Transmit_Message(RADIO_OVER_OUT, from);
@@ -3438,8 +3441,8 @@ static int const LANDING = 7;
 
 #ifdef FIXIT_CARRIER	//	checked - ajw 9/28/98
  if (Is_Target_Vessel(NavCom) && !In_Radio_Contact()) {
- 	Enter_Idle_Mode();
- 	break;
+	Enter_Idle_Mode();
+	break;
  }
 #endif
 						if (distance < 0x0010) {

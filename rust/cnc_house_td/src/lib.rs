@@ -413,8 +413,8 @@ impl TeamTypeClass {
     }
     pub unsafe fn Suggested_New_Team(
         _house: *mut HouseClass,
-        _uscan: u64,
-        _iscan: u64,
+        _uscan: u32,
+        _iscan: u32,
         _alertcheck: bool,
     ) -> *const TeamTypeClass {
         std::ptr::null()
@@ -549,9 +549,9 @@ impl MapClass {
 impl RegionClass {
     pub unsafe fn Adjust_Threat(this: *mut Self, threat: i32, negative: bool) {
         if negative {
-            (*this).Threat -= threat as i64;
+            (*this).Threat -= threat;
         } else {
-            (*this).Threat += threat as i64;
+            (*this).Threat += threat;
         }
     }
 }
@@ -884,27 +884,27 @@ pub unsafe extern "C" fn cnc_house_td_to_house(house: *const House) -> i32 {
 
 #[no_mangle]
 pub unsafe extern "C" fn cnc_house_td_set_tiberium(house: *mut House, value: i64) {
-    (*house).raw.Tiberium = value;
+    (*house).raw.Tiberium = value as i32;
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_house_td_get_tiberium(house: *const House) -> i64 {
-    (*house).raw.Tiberium
+    (*house).raw.Tiberium as i64
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_house_td_set_credits(house: *mut House, value: i64) {
-    (*house).raw.Credits = value;
+    (*house).raw.Credits = value as i32;
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_house_td_get_credits(house: *const House) -> i64 {
-    (*house).raw.Credits
+    (*house).raw.Credits as i64
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_house_td_set_capacity(house: *mut House, value: i64) {
-    (*house).raw.Capacity = value;
+    (*house).raw.Capacity = value as i32;
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_house_td_get_capacity(house: *const House) -> i64 {
-    (*house).raw.Capacity
+    (*house).raw.Capacity as i64
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_house_td_set_power(house: *mut House, value: i32) {
@@ -962,7 +962,7 @@ pub unsafe extern "C" fn cnc_house_td_get_is_to_win(house: *const House) -> u32 
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_house_td_get_borrowed_delay(house: *const House) -> i64 {
-    (*house).raw.BorrowedTime.DelayTime
+    (*house).raw.BorrowedTime.DelayTime as i64
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_house_td_get_actlike(house: *const House) -> i32 {
@@ -974,11 +974,11 @@ pub unsafe extern "C" fn cnc_house_td_get_remap_color(house: *const House) -> i3
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_house_td_get_initial_credits(house: *const House) -> i64 {
-    (*house).raw.InitialCredits
+    (*house).raw.InitialCredits as i64
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_house_td_get_visible_current(house: *const House) -> i64 {
-    (*house).raw.VisibleCredits.Current
+    (*house).raw.VisibleCredits.Current as i64
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_house_td_get_remap_table_nonnull(house: *const House) -> i32 {
@@ -994,11 +994,11 @@ pub unsafe extern "C" fn cnc_house_td_get_cur_buildings(house: *const House) -> 
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_house_td_get_bscan(house: *const House) -> u64 {
-    (*house).raw.BScan
+    (*house).raw.BScan as u64
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_house_td_available_money(house: *const House) -> i64 {
-    HouseClass::Available_Money(&raw const (*house).raw)
+    HouseClass::Available_Money(&raw const (*house).raw) as i64
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_house_td_spend_money(house: *mut House, money: u32) {
@@ -1166,7 +1166,7 @@ pub unsafe extern "C" fn cnc_house_td_set_building_type(
     e.Type = struct_type as StructType;
     e.Level = level as u8;
     e.Cost = cost;
-    e.Pre = pre;
+    e.Pre = pre as i32;
     e.IsBuildable = buildable as u32;
     e.Scenario = scenario as u8;
     e.Ownable = ownable as u16;

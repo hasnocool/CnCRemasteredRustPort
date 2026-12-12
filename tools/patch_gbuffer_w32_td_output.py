@@ -126,6 +126,42 @@ def main():
     old_ggb = "((this) == (unsafe { GraphicViewPortClass::Get_Graphic_Buffer(this as *mut GraphicViewPortClass) }))"
     assert text.count(old_ggb) == 2, "Get_Graphic_Buffer comparisons"
     text = text.replace(old_ggb, "((this) == ((unsafe { GraphicViewPortClass::Get_Graphic_Buffer(this as *mut GraphicViewPortClass) }) as *mut GraphicViewPortClass))")
+    assert text.count("(*this).Offset = (Default::default() as i32);") == 2, "Offset default assignments"
+    text = text.replace("(*this).Offset = (Default::default() as i32);", "(*this).Offset = 0;")
+    assert text.count("    pub Offset: i32,\n    pub Width: i32,") == 1, "VP Offset field"
+    text = text.replace("    pub Offset: i32,\n    pub Width: i32,", "    pub Offset: i64,\n    pub Width: i32,")
+    assert text.count("    pub Pitch: i32,\n    pub GraphicBuff:") == 1, "VP Pitch field"
+    text = text.replace("    pub Pitch: i32,\n    pub GraphicBuff:", "    pub Pitch: i64,\n    pub GraphicBuff:")
+    assert text.count("    pub Size: i32,\n    pub Allocated: i32,") == 1, "Buffer Size field"
+    text = text.replace("    pub Size: i32,\n    pub Allocated: i32,", "    pub Size: i64,\n    pub Allocated: i32,")
+    assert text.count("pub unsafe fn Get_Offset(this: *mut Self) -> i32 {") == 1, "Get_Offset sig"
+    text = text.replace("pub unsafe fn Get_Offset(this: *mut Self) -> i32 {", "pub unsafe fn Get_Offset(this: *mut Self) -> i64 {")
+    assert text.count("pub unsafe fn Get_Pitch(this: *mut Self) -> i32 {") == 1, "Get_Pitch sig"
+    text = text.replace("pub unsafe fn Get_Pitch(this: *mut Self) -> i32 {", "pub unsafe fn Get_Pitch(this: *mut Self) -> i64 {")
+    assert text.count("pub unsafe fn Get_Size(this: *mut Self) -> i32 {") == 1, "Get_Size sig"
+    text = text.replace("pub unsafe fn Get_Size(this: *mut Self) -> i32 {", "pub unsafe fn Get_Size(this: *mut Self) -> i64 {")
+    assert text.count("(&raw mut (*this).Offset).write(0_i32);") == 1, "VP Offset write"
+    text = text.replace("(&raw mut (*this).Offset).write(0_i32);", "(&raw mut (*this).Offset).write(0_i64);")
+    assert text.count("(&raw mut (*this).Pitch).write(0_i32);") == 1, "VP Pitch write"
+    text = text.replace("(&raw mut (*this).Pitch).write(0_i32);", "(&raw mut (*this).Pitch).write(0_i64);")
+    assert text.count("(&raw mut (*this).Size).write(0_i32);") == 2, "Buffer Size writes"
+    text = text.replace("(&raw mut (*this).Size).write(0_i32);", "(&raw mut (*this).Size).write(0_i64);")
+    assert text.count("(*this).Size = size;") == 3, "Size assignments"
+    text = text.replace("(*this).Size = size;", "(*this).Size = size as i64;")
+    assert text.count("(*this).Size = ((w) * (h));") == 1, "Size product"
+    text = text.replace("(*this).Size = ((w) * (h));", "(*this).Size = ((w) * (h)) as i64;")
+    assert text.count("(*this).Offset = ((*this).Buffer as i32).clone();") == 1, "Offset buffer"
+    text = text.replace("(*this).Offset = ((*this).Buffer as i32).clone();", "(*this).Offset = ((*this).Buffer as i64).clone();")
+    assert text.count("((*this).VideoSurfaceDescription.lpSurface as u32) as i32") == 1, "Lock Offset"
+    text = text.replace("((*this).VideoSurfaceDescription.lpSurface as u32) as i32", "((*this).VideoSurfaceDescription.lpSurface as u64) as i64")
+    assert text.count("(*this).Pitch = ((*this).VideoSurfaceDescription.lPitch as i32);") == 1, "Lock Pitch"
+    text = text.replace("(*this).Pitch = ((*this).VideoSurfaceDescription.lPitch as i32);", "(*this).Pitch = ((*this).VideoSurfaceDescription.lPitch as i64);")
+    assert text.count("(*this).Pitch -= (*this).Width;") == 1, "Pitch subtract"
+    text = text.replace("(*this).Pitch -= (*this).Width;", "(*this).Pitch -= (*this).Width as i64;")
+    attach_pat = r"\(\*this\)\.Offset = \(\(\(unsafe \{ GraphicViewPortClass::Get_Offset.*?\+ \(x\)\);"
+    assert re.search(attach_pat, text, re.S), "Attach Offset calc"
+    attach_new = "(*this).Offset = (unsafe { GraphicViewPortClass::Get_Offset(&raw mut (*(gbuffer as *mut GraphicViewPortClass))) }) + (((unsafe { GraphicViewPortClass::Get_Width(&raw mut (*(gbuffer as *mut GraphicViewPortClass))) }) as i64) + (unsafe { GraphicViewPortClass::Get_Pitch(&raw mut (*(gbuffer as *mut GraphicViewPortClass))) })) * (y as i64) + (x as i64);"
+    text = re.sub(attach_pat, attach_new, text, count=1, flags=re.S)
     text = text.rstrip() + "\n" + POSTLUDE
     dst.write_text(text)
     return 0

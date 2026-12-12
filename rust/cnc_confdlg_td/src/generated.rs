@@ -165,7 +165,7 @@ impl Default for GadgetClass {
         unsafe {
             {
                 let mut __v: GadgetClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -343,7 +343,7 @@ impl Default for ConfirmationClass {
         unsafe {
             {
                 let mut __v: ConfirmationClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -403,7 +403,7 @@ pub unsafe fn Process_2(this: *mut Self, mut string: *const c_char) -> bool {
             (30_u32)
         }) as i32);
         let mut yesbtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct(&raw mut yesbtn, 
+    TextButtonClass::construct(&raw mut yesbtn,
                 (ConfirmationClass_ConfirmationClassEnum_BUTTON_YES as u32),
                 1,
                 ((((6) | (512)) | (16)) as u16),
@@ -414,7 +414,7 @@ pub unsafe fn Process_2(this: *mut Self, mut string: *const c_char) -> bool {
                 (false as i32)
             );
         let mut nobtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct(&raw mut nobtn, 
+    TextButtonClass::construct(&raw mut nobtn,
                 (ConfirmationClass_ConfirmationClassEnum_BUTTON_NO as u32),
                 2,
                 ((((6) | (512)) | (16)) as u16),
@@ -430,7 +430,7 @@ pub unsafe fn Process_2(this: *mut Self, mut string: *const c_char) -> bool {
         buttons[(1) as usize] = (&mut nobtn as *mut TextButtonClass);
         (unsafe { TextButtonClass::Turn_On(&raw mut (*buttons[(curbutton) as usize])) });
         let mut dialog: GadgetClass = std::mem::zeroed();
-    GadgetClass::construct_1(&raw mut dialog, 
+    GadgetClass::construct_1(&raw mut dialog,
                 x,
                 y,
                 width,
@@ -440,7 +440,7 @@ pub unsafe fn Process_2(this: *mut Self, mut string: *const c_char) -> bool {
             );
         (unsafe { GadgetClass::Add_Tail(&raw mut dialog, &mut yesbtn as *mut TextButtonClass as *mut GadgetClass) });
         let mut background: ControlClass = std::mem::zeroed();
-    ControlClass::construct(&raw mut background, 
+    ControlClass::construct(&raw mut background,
                 (ConfirmationClass_ConfirmationClassEnum_BUTTON_NO as u32),
                 0,
                 0,

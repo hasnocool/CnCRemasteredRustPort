@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
@@ -89,14 +92,14 @@ This structure is used for calling DPMI function 0x300, Call-Real-Mode-
 Interrupt.  It passes register values to & from the interrupt handler.
 ---------------------------------------------------------------------------*/
 typedef struct {
-	long edi;
-	long esi;
-	long ebp;
-	long Reserved;
-	long ebx;
-	long edx;
-	long ecx;
-	long eax;
+	cnc_long edi;
+	cnc_long esi;
+	cnc_long ebp;
+	cnc_long Reserved;
+	cnc_long ebx;
+	cnc_long edx;
+	cnc_long ecx;
+	cnc_long eax;
 	short Flags;
 	short es;
 	short ds;

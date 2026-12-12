@@ -1,4 +1,20 @@
 use std::ffi::{c_char, c_void};
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub type MemoryFlagType = u32;
 pub const MemoryFlagType_MEM_NORMAL: MemoryFlagType = 0;
 pub const MemoryFlagType_MEM_NEW: MemoryFlagType = 1;
@@ -17,17 +33,17 @@ impl<T> std::ops::Deref for MinRam_2_SyncCell<T> {
 unsafe impl<T> Sync for MinRam_2_SyncCell<T> {}
 unsafe impl<T> Send for MinRam_2_SyncCell<T> {}
 
-unsafe fn __static_init_MinRam_2() -> MinRam_2_SyncCell<u64> {
-    MinRam_2_SyncCell(unsafe {  0_u64 
+unsafe fn __static_init_MinRam_2() -> MinRam_2_SyncCell<u32> {
+    MinRam_2_SyncCell(unsafe {  0_u32
     })
 }
 
 /// The static, initialised exactly once.
-pub static MinRam_2: std::sync::OnceLock<MinRam_2_SyncCell<u64>> = std::sync::OnceLock::new();
+pub static MinRam_2: std::sync::OnceLock<MinRam_2_SyncCell<u32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn MinRam_2_get() -> &'static u64 {
+pub unsafe fn MinRam_2_get() -> &'static u32 {
     &MinRam_2.get_or_init(|| unsafe { __static_init_MinRam_2() }).0
 }
 
@@ -35,9 +51,9 @@ pub unsafe fn MinRam_2_get() -> &'static u64 {
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn MinRam_2_get_mut() -> &'static mut u64 {
+pub unsafe fn MinRam_2_get_mut() -> &'static mut u32 {
     let cell = MinRam_2.get_or_init(|| unsafe { __static_init_MinRam_2() });
-    &mut (*(cell as *const MinRam_2_SyncCell<u64> as *mut MinRam_2_SyncCell<u64>)).0
+    &mut (*(cell as *const MinRam_2_SyncCell<u32> as *mut MinRam_2_SyncCell<u32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
@@ -50,17 +66,17 @@ impl<T> std::ops::Deref for MaxRam_3_SyncCell<T> {
 unsafe impl<T> Sync for MaxRam_3_SyncCell<T> {}
 unsafe impl<T> Send for MaxRam_3_SyncCell<T> {}
 
-unsafe fn __static_init_MaxRam_3() -> MaxRam_3_SyncCell<u64> {
-    MaxRam_3_SyncCell(unsafe {  0_u64 
+unsafe fn __static_init_MaxRam_3() -> MaxRam_3_SyncCell<u32> {
+    MaxRam_3_SyncCell(unsafe {  0_u32
     })
 }
 
 /// The static, initialised exactly once.
-pub static MaxRam_3: std::sync::OnceLock<MaxRam_3_SyncCell<u64>> = std::sync::OnceLock::new();
+pub static MaxRam_3: std::sync::OnceLock<MaxRam_3_SyncCell<u32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn MaxRam_3_get() -> &'static u64 {
+pub unsafe fn MaxRam_3_get() -> &'static u32 {
     &MaxRam_3.get_or_init(|| unsafe { __static_init_MaxRam_3() }).0
 }
 
@@ -68,9 +84,9 @@ pub unsafe fn MaxRam_3_get() -> &'static u64 {
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn MaxRam_3_get_mut() -> &'static mut u64 {
+pub unsafe fn MaxRam_3_get_mut() -> &'static mut u32 {
     let cell = MaxRam_3.get_or_init(|| unsafe { __static_init_MaxRam_3() });
-    &mut (*(cell as *const MaxRam_3_SyncCell<u64> as *mut MaxRam_3_SyncCell<u64>)).0
+    &mut (*(cell as *const MaxRam_3_SyncCell<u32> as *mut MaxRam_3_SyncCell<u32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
@@ -83,17 +99,17 @@ impl<T> std::ops::Deref for TotalRam_4_SyncCell<T> {
 unsafe impl<T> Sync for TotalRam_4_SyncCell<T> {}
 unsafe impl<T> Send for TotalRam_4_SyncCell<T> {}
 
-unsafe fn __static_init_TotalRam_4() -> TotalRam_4_SyncCell<u64> {
-    TotalRam_4_SyncCell(unsafe {  0_u64 
+unsafe fn __static_init_TotalRam_4() -> TotalRam_4_SyncCell<u32> {
+    TotalRam_4_SyncCell(unsafe {  0_u32
     })
 }
 
 /// The static, initialised exactly once.
-pub static TotalRam_4: std::sync::OnceLock<TotalRam_4_SyncCell<u64>> = std::sync::OnceLock::new();
+pub static TotalRam_4: std::sync::OnceLock<TotalRam_4_SyncCell<u32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn TotalRam_4_get() -> &'static u64 {
+pub unsafe fn TotalRam_4_get() -> &'static u32 {
     &TotalRam_4.get_or_init(|| unsafe { __static_init_TotalRam_4() }).0
 }
 
@@ -101,9 +117,9 @@ pub unsafe fn TotalRam_4_get() -> &'static u64 {
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn TotalRam_4_get_mut() -> &'static mut u64 {
+pub unsafe fn TotalRam_4_get_mut() -> &'static mut u32 {
     let cell = TotalRam_4.get_or_init(|| unsafe { __static_init_TotalRam_4() });
-    &mut (*(cell as *const TotalRam_4_SyncCell<u64> as *mut TotalRam_4_SyncCell<u64>)).0
+    &mut (*(cell as *const TotalRam_4_SyncCell<u32> as *mut TotalRam_4_SyncCell<u32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
@@ -116,17 +132,17 @@ impl<T> std::ops::Deref for Memory_Calls_5_SyncCell<T> {
 unsafe impl<T> Sync for Memory_Calls_5_SyncCell<T> {}
 unsafe impl<T> Send for Memory_Calls_5_SyncCell<T> {}
 
-unsafe fn __static_init_Memory_Calls_5() -> Memory_Calls_5_SyncCell<u64> {
-    Memory_Calls_5_SyncCell(unsafe {  0_u64 
+unsafe fn __static_init_Memory_Calls_5() -> Memory_Calls_5_SyncCell<u32> {
+    Memory_Calls_5_SyncCell(unsafe {  0_u32
     })
 }
 
 /// The static, initialised exactly once.
-pub static Memory_Calls_5: std::sync::OnceLock<Memory_Calls_5_SyncCell<u64>> = std::sync::OnceLock::new();
+pub static Memory_Calls_5: std::sync::OnceLock<Memory_Calls_5_SyncCell<u32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn Memory_Calls_5_get() -> &'static u64 {
+pub unsafe fn Memory_Calls_5_get() -> &'static u32 {
     &Memory_Calls_5.get_or_init(|| unsafe { __static_init_Memory_Calls_5() }).0
 }
 
@@ -134,9 +150,9 @@ pub unsafe fn Memory_Calls_5_get() -> &'static u64 {
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn Memory_Calls_5_get_mut() -> &'static mut u64 {
+pub unsafe fn Memory_Calls_5_get_mut() -> &'static mut u32 {
     let cell = Memory_Calls_5.get_or_init(|| unsafe { __static_init_Memory_Calls_5() });
-    &mut (*(cell as *const Memory_Calls_5_SyncCell<u64> as *mut Memory_Calls_5_SyncCell<u64>)).0
+    &mut (*(cell as *const Memory_Calls_5_SyncCell<u32> as *mut Memory_Calls_5_SyncCell<u32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
@@ -151,7 +167,7 @@ unsafe impl<T> Send for Memory_Error_0_SyncCell<T> {}
 
 unsafe fn __static_init_Memory_Error_0() -> Memory_Error_0_SyncCell<Option<
 unsafe fn()>> {
-    Memory_Error_0_SyncCell(unsafe {  None 
+    Memory_Error_0_SyncCell(unsafe {  None
     })
 }
 
@@ -190,7 +206,7 @@ unsafe impl<T> Send for Memory_Error_Exit_1_SyncCell<T> {}
 
 unsafe fn __static_init_Memory_Error_Exit_1() -> Memory_Error_Exit_1_SyncCell<Option<
 unsafe fn(*mut c_char)>> {
-    Memory_Error_Exit_1_SyncCell(unsafe {  None 
+    Memory_Error_Exit_1_SyncCell(unsafe {  None
     })
 }
 
@@ -216,9 +232,17 @@ unsafe fn(*mut c_char)> {
 unsafe fn(*mut c_char)>> as *mut Memory_Error_Exit_1_SyncCell<Option<
 unsafe fn(*mut c_char)>>)).0
 }
-pub unsafe fn DPMI_Lock(mut _a0: *const c_void, _a1: i64) {}
-pub unsafe fn DPMI_Unlock(mut _a0: *const c_void, _a1: i64) {}
-pub unsafe fn Alloc(mut bytes_to_alloc: u64, mut flags: MemoryFlagType) -> *mut c_void {
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+pub unsafe fn DPMI_Lock(mut _a0: *const c_void, _a1: i32) {}
+pub unsafe fn DPMI_Unlock(mut _a0: *const c_void, _a1: i32) {}
+pub unsafe fn Alloc(mut bytes_to_alloc: u32, mut flags: MemoryFlagType) -> *mut c_void {
     let mut mem_ptr: *mut c_void = std::ptr::null_mut();
     mem_ptr = malloc_unsafe((bytes_to_alloc as usize));
     if (!(!(mem_ptr).is_null()))
@@ -246,12 +270,12 @@ pub unsafe fn Free(mut pointer: *const c_void) {
 }
 pub unsafe fn Resize_Alloc(
     mut original_ptr: *mut c_void,
-    mut new_size_in_bytes: u64,
+    mut new_size_in_bytes: u32,
 ) -> *mut c_void {
-    let mut temp: *mut u64 = std::ptr::null_mut();
-    temp = (original_ptr as *mut u64);
+    let mut temp: *mut u32 = std::ptr::null_mut();
+    temp = (original_ptr as *mut u32);
     temp = ((realloc_unsafe((temp as *mut c_void), (new_size_in_bytes as usize)))
-        as *mut u64);
+        as *mut u32);
     if (temp).is_null() {
         if !((*Memory_Error_0_get_mut()).is_none()) {
             (unsafe {
@@ -262,18 +286,18 @@ pub unsafe fn Resize_Alloc(
     }
     return ((temp) as *mut c_void);
 }
-pub unsafe fn Ram_Free(mut _a0: MemoryFlagType) -> i64 {
-    return ((((64) * (1024)) * (1024)) as i64);
+pub unsafe fn Ram_Free(mut _a0: MemoryFlagType) -> i32 {
+    return (((64) * (1024)) * (1024));
 }
-pub unsafe fn Heap_Size(mut _a0: MemoryFlagType) -> i64 {
+pub unsafe fn Heap_Size(mut _a0: MemoryFlagType) -> i32 {
     if !((*TotalRam_4_get_mut()) != 0) {
         (*TotalRam_4_get_mut()) =
-            ((unsafe { Total_Ram_Free(MemoryFlagType_MEM_NORMAL) }) as u64);
+            ((unsafe { Total_Ram_Free(MemoryFlagType_MEM_NORMAL) }) as u32);
     }
-    return ((*TotalRam_4_get_mut()) as i64);
+    return ((*TotalRam_4_get_mut()) as i32);
 }
-pub unsafe fn Total_Ram_Free(mut _a0: MemoryFlagType) -> i64 {
-    return ((((64) * (1024)) * (1024)) as i64);
+pub unsafe fn Total_Ram_Free(mut _a0: MemoryFlagType) -> i32 {
+    return (((64) * (1024)) * (1024));
 }
 pub unsafe fn __cpp2rust_init_globals() {
     *MinRam_2_get();

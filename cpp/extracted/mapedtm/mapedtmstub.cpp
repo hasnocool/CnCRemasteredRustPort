@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // mapedtmstub.cpp -- recorder definitions for REDALERT/MAPEDTM.CPP
 // closure. Translated with the unit; lib.rs mirrors the record
 // accessors.
@@ -25,7 +28,7 @@ KeyboardClass *Keyboard = &KeyboardInstance;
 int WindowList[16][4];
 int WinW = 640;
 int WinH = 400;
-long TickCount = 0;
+cnc_long TickCount = 0;
 
 static long long hash_cstr(const char *s)
 {
@@ -59,7 +62,7 @@ bool TeamTypeClass::Edit(void)
 	return record.EditResult != 0;
 }
 
-long TeamTypeClass::As_Target(void) { return 1000 + Idx; }
+cnc_long TeamTypeClass::As_Target(void) { return 1000 + Idx; }
 
 void TechnoTypeClass::Display(int x, int y, int window, HousesType house) const
 {
@@ -277,7 +280,7 @@ void Flag_To_Redraw(bool redraw)
 	record.FlagRedrawCalls++;
 }
 
-void Detach_This_From_All(long target, bool all)
+void Detach_This_From_All(cnc_long target, bool all)
 {
 	(void)all;
 	record.DetachAllCalls++;
@@ -340,7 +343,7 @@ void CNC_MAPEDTM_Input_Clear(void)
 	record.InputSeqLen = 0;
 	record.InputPos = 0;
 }
-void CNC_MAPEDTM_Tick_Set(long value)
+void CNC_MAPEDTM_Tick_Set(cnc_long value)
 {
 	record.TickValue = value;
 	TickCount = value;

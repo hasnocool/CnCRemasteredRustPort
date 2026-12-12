@@ -183,7 +183,7 @@ impl RadioClass {
     pub unsafe fn Transmit_Message_15(
         _this: *mut Self,
         _message: RadioMessageType,
-        _param: *mut i64,
+        _param: *mut i32,
         _to: *mut RadioClass,
     ) -> RadioMessageType {
         RadioMessageType_RADIO_ROGER
@@ -191,7 +191,7 @@ impl RadioClass {
     pub unsafe fn Transmit_Message_16(
         _this: *mut Self,
         _message: RadioMessageType,
-        _param: *mut i64,
+        _param: *mut i32,
     ) -> RadioMessageType {
         RadioMessageType_RADIO_ROGER
     }
@@ -301,7 +301,7 @@ impl TechnoClass {
         this: *mut Self,
         _from: *mut RadioClass,
         message: RadioMessageType,
-        _param: *mut i64,
+        _param: *mut i32,
     ) -> RadioMessageType {
         (*this).LastMessage = message;
         RadioMessageType_RADIO_ROGER
@@ -355,7 +355,7 @@ impl FootClass {
         this: *mut Self,
         _from: *mut RadioClass,
         message: RadioMessageType,
-        _param: *mut i64,
+        _param: *mut i32,
     ) -> RadioMessageType {
         (*this).LastMessage = message;
         RadioMessageType_RADIO_ROGER
@@ -574,7 +574,7 @@ impl HouseClass {
         std::ptr::null()
     }
     pub unsafe fn Tracking_Add(_this: *mut Self, _techno: *mut TechnoClass) {}
-    pub unsafe fn Available_Money(_this: *const Self) -> i64 {
+    pub unsafe fn Available_Money(_this: *const Self) -> i32 {
         0
     }
     pub unsafe fn Spend_Money(_this: *mut Self, _money: u32) {}
@@ -776,7 +776,7 @@ impl AircraftClass {
         _this: *mut Self,
         _from: *mut RadioClass,
         _message: RadioMessageType,
-        _param: *mut i64,
+        _param: *mut i32,
     ) -> RadioMessageType {
         RadioMessageType_RADIO_ROGER
     }
@@ -964,7 +964,12 @@ impl Vessel {
         // the shipped constructor copies from `Vessels.ID(this)`.
         vessel.raw.ID = -1;
         // Shipped `VesselClass::operator new` calls `Set_Active`.
-        vessel.raw.IsActive = 1;
+        // IsActive lives on the AbstractClass base flattened at
+        // offset 0 of VesselClass; call its setter through the cast.
+        AbstractClass::set_IsActive(
+            &mut *(&raw mut vessel.raw as *mut AbstractClass),
+            1,
+        );
         vessel
     }
 }
@@ -1023,7 +1028,7 @@ pub unsafe extern "C" fn cnc_vessel_get_ammo(vessel: *const Vessel) -> i32 {
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_vessel_get_is_cloakable(vessel: *const Vessel) -> u32 {
-    (*vessel).raw.IsCloakable
+    TechnoClass::get_IsCloakable(&*(&raw const (*vessel).raw as *const TechnoClass))
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_vessel_get_strength(vessel: *const Vessel) -> i32 {
@@ -1031,15 +1036,15 @@ pub unsafe extern "C" fn cnc_vessel_get_strength(vessel: *const Vessel) -> i32 {
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_vessel_get_is_second_shot(vessel: *const Vessel) -> u32 {
-    (*vessel).raw.IsSecondShot
+    TechnoClass::get_IsSecondShot(&*(&raw const (*vessel).raw as *const TechnoClass))
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_vessel_get_is_to_self_repair(vessel: *const Vessel) -> u32 {
-    (*vessel).raw.IsToSelfRepair
+    (*vessel).raw.get_IsToSelfRepair()
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_vessel_get_is_self_repairing(vessel: *const Vessel) -> u32 {
-    (*vessel).raw.IsSelfRepairing
+    (*vessel).raw.get_IsSelfRepairing()
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_vessel_pip_count(vessel: *const Vessel) -> i32 {
@@ -1078,7 +1083,7 @@ pub unsafe extern "C" fn cnc_vessel_is_allowed_to_recloak(vessel: *const Vessel)
     (*vessel).raw.Is_Allowed_To_Recloak()
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_vessel_set_pulse_delay(vessel: *mut Vessel, delay: u64) {
+pub unsafe extern "C" fn cnc_vessel_set_pulse_delay(vessel: *mut Vessel, delay: u32) {
     (*vessel).raw.PulseCountDown.DelayTime = delay;
     (*vessel).raw.PulseCountDown.Started = 0;
     (*vessel).raw.PulseCountDown.WasStarted = false;

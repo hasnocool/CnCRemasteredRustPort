@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // The out-of-unit state the overlay closure carries, plus the shipped INI
 // scanner and the concrete pool storage.
 #include "overlay.h"
@@ -223,7 +226,7 @@ GroundType const Ground[LAND_COUNT] = {
 /* `GLOBALS.CPP`'s reached globals. */
 bool GameActive = false;
 int ScenarioInit = 0;
-long ShapeBufferSize = 65536;
+cnc_long ShapeBufferSize = 65536;
 GameType GameToPlay = GAME_NORMAL;
 int CrateCount = 0;
 SpecialClass Special;

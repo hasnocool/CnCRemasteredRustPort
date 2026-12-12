@@ -1,16 +1,21 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 /* $Header:   F:\projects\c&c\vcs\code\nulldlg.cpv   1.9   16 Oct 1995 16:52:12   JOE_BOSTIC  $ */
@@ -172,7 +177,7 @@ void Shutdown_Modem( void )
  *=========================================================================*/
 void Modem_Signoff( void )
 {
-	unsigned long starttime;
+	cnc_ulong starttime;
 	EventClass event;
 
 	if (!PlaybackGame) {
@@ -223,7 +228,7 @@ int Test_Null_Modem( void )
 	KeyNumType input;
 
 	int retval;
-	unsigned long starttime;
+	cnc_ulong starttime;
 	int packetlen;
 
 	int x,y,width,height;					// dialog dimensions
@@ -569,8 +574,8 @@ static int Reconnect_Null_Modem( void )
 	KeyNumType input;
 
 	int retval;
-	unsigned long starttime;
-	unsigned long lastmsgtime;
+	cnc_ulong starttime;
+	cnc_ulong lastmsgtime;
 	int packetlen;
 
 	int x,y,width,height;					// dialog dimensions
@@ -1199,7 +1204,7 @@ Debug_Smart_Print = true;
 					if (process) {
 						buttons[curbutton]->IsPressed = false;
 						buttons[curbutton]->Flag_To_Redraw();
-  					}
+					}
 
 					display = REDRAW_ALL;
 					break;
@@ -1714,7 +1719,7 @@ static int Com_Settings_Dialog( SerialSettingsType *settings )
 	int d_baudlist_w = 80 *factor;
 	int d_baudlist_h = 35 *factor;
 	int d_baudlist_x = d_dialog_x + ((d_dialog_w * 5) / 6) - (d_baudlist_w / 2);
- 		 d_baudlist_x -= 32;
+		 d_baudlist_x -= 32;
 	//int d_baudlist_x = d_portlist_x + d_portlist_w + 20 * factor;
 	int d_baudlist_y = d_portlist_y;
 
@@ -3263,18 +3268,18 @@ int Com_Scenario_Dialog(void)
 	int i;
 	int version;
 	char txt[80];
-	unsigned long starttime;
-	unsigned long timingtime;
-	unsigned long lastmsgtime;
-	unsigned long lastredrawtime;
-	unsigned long transmittime = 0;
-	unsigned long theirresponsetime;
+	cnc_ulong starttime;
+	cnc_ulong timingtime;
+	cnc_ulong lastmsgtime;
+	cnc_ulong lastredrawtime;
+	cnc_ulong transmittime = 0;
+	cnc_ulong theirresponsetime;
 	int packetlen;
 	static int first_time = 1;
 	bool oppscorescreen = false;
 	bool gameoptions = false;
 	EventClass *event;					// event ptr
-	unsigned long msg_timeout = 1200;	// init to 20 seconds
+	cnc_ulong msg_timeout = 1200;	// init to 20 seconds
 
 	int					message_length;
 	int					sent_so_far;
@@ -4024,7 +4029,7 @@ int Com_Scenario_Dialog(void)
 				If 'input' returned 3, it means send the current message.
 				...............................................................*/
 				else if (i==3) {
-					long actual_message_size;
+					cnc_long actual_message_size;
 					char *the_string;
 
 					sent_so_far = 0;
@@ -4656,16 +4661,16 @@ int Com_Show_Scenario_Dialog(void)
 	int i;
 	int version;
 	char txt[80];
-	unsigned long starttime;
-	unsigned long timingtime;
-	unsigned long lastmsgtime;
-	unsigned long lastredrawtime;
-	unsigned long transmittime = 0;
+	cnc_ulong starttime;
+	cnc_ulong timingtime;
+	cnc_ulong lastmsgtime;
+	cnc_ulong lastredrawtime;
+	cnc_ulong transmittime = 0;
 	int packetlen;
 	bool oppscorescreen = false;
 	bool gameoptions = false;
 	EventClass *event;					// event ptr
-	unsigned long msg_timeout = 1200;	// init to 20 seconds
+	cnc_ulong msg_timeout = 1200;	// init to 20 seconds
 
 	int					message_length;
 	int					sent_so_far;
@@ -5209,7 +5214,7 @@ int Com_Show_Scenario_Dialog(void)
 							If 'input' returned 3, it means send the current message.
 							...............................................................*/
 							if (i==3) {
-								long actual_message_size;
+								cnc_long actual_message_size;
 								char *the_string;
 
 								sent_so_far = 0;
@@ -7171,17 +7176,17 @@ int Com_Fake_Scenario_Dialog(void)
 	int rc;
 	int recsignedoff = false;
 	int version;
-	unsigned long starttime;
-	unsigned long timingtime;
-	unsigned long lastmsgtime;
-	unsigned long lastredrawtime;
-	unsigned long transmittime = 0;
-	unsigned long theirresponsetime;
+	cnc_ulong starttime;
+	cnc_ulong timingtime;
+	cnc_ulong lastmsgtime;
+	cnc_ulong lastredrawtime;
+	cnc_ulong transmittime = 0;
+	cnc_ulong theirresponsetime;
 	int packetlen;
 	bool oppscorescreen = false;
 	bool gameoptions = false;
 	EventClass *event;					// event ptr
-	unsigned long msg_timeout = 60*60;	// init to 60 seconds
+	cnc_ulong msg_timeout = 60*60;	// init to 60 seconds
 
 	int 	factor 		= (SeenBuff.Get_Width() == 320) ? 1 : 2;
 
@@ -7689,16 +7694,16 @@ int Com_Show_Fake_Scenario_Dialog(void)
 	int recsignedoff = 0;
 	int i;
 	int version;
-	unsigned long starttime;
-	unsigned long timingtime;
-	unsigned long lastmsgtime;
-	unsigned long lastredrawtime;
-	unsigned long transmittime = 0;
+	cnc_ulong starttime;
+	cnc_ulong timingtime;
+	cnc_ulong lastmsgtime;
+	cnc_ulong lastredrawtime;
+	cnc_ulong transmittime = 0;
 	int packetlen;
 	bool oppscorescreen = false;
 	bool gameoptions = false;
 	EventClass *event;					// event ptr
-	unsigned long msg_timeout = 60*60;	// init to 60 seconds
+	cnc_ulong msg_timeout = 60*60;	// init to 60 seconds
 
 
 	int 	factor 		= (SeenBuff.Get_Width() == 320) ? 1 : 2;

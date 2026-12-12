@@ -26,10 +26,12 @@ This pass asserts the shipped shape **before** it rewrites anything:
 
 Then it:
 
-  * restores the shipped 24/8-bit `TARGET_COMPOSITE` packing and the
-    7/7-bit `CELL_COMPOSITE` packing, which cpp2rust widened to plain
-    `u32` fields, and rewrites the coordinate helpers' composite reads
-    (cpp2rust dropped the casts) as the shipped bit extractions;
+  * asserts the shipped 24/8-bit `TARGET_COMPOSITE` packing and the
+    7/7-bit `CELL_COMPOSITE` packing arrived lowered by the shared
+    normalize pass (`--bitfields`): one `Bits` word per composite with
+    `get_`/`set_` accessors, and rewrites the coordinate helpers'
+    composite reads (cpp2rust dropped the casts) as the shipped bit
+    extractions;
   * flattens the `AbstractClass` prefix into `ObjectClass`, the
     `ObjectClass` prefix into the techno and plain object kinds, the
     `AbstractTypeClass` prefix into the type classes, and gives
@@ -157,17 +159,29 @@ def assert_shape(text: str) -> None:
                 "patch_target_output: %s is %s, the shipped value is %d"
                 % (name, seen, value))
 
-    # The composite accesses cpp2rust emitted: the packed fields it widened
-    # to plain u32s, and the dropped casts in the helpers.
+    # The composite accesses the shared bitfield pass emitted: one
+    # Bits word per composite (TARGET_COMPOSITE and CELL_COMPOSITE)
+    # with get_/set_ accessors, and the dropped casts in the helpers.
+    if text.count("    pub Bits: u32,") != 2:
+        raise SystemExit(
+            "patch_target_output: Bits word count %d, expected 2 "
+            "(TARGET_COMPOSITE and CELL_COMPOSITE)"
+            % text.count("    pub Bits: u32,"))
     for needle, why in (
-            ("pub struct anon_0 {", "the TARGET_COMPOSITE packing is missing"),
-            ("pub Sub: anon_0,", "the TARGET_COMPOSITE packing is missing"),
-            ("(a).Sub.Exponent", "Target_Kind lost the exponent read"),
-            ("(a).Sub.Mantissa", "Target_Value lost the mantissa read"),
+            ("pub fn get_Mantissa(&self)", "TARGET_COMPOSITE lost get_Mantissa"),
+            ("pub fn set_Mantissa(&mut self", "TARGET_COMPOSITE lost set_Mantissa"),
+            ("pub fn get_Exponent(&self)", "TARGET_COMPOSITE lost get_Exponent"),
+            ("pub fn set_Exponent(&mut self", "TARGET_COMPOSITE lost set_Exponent"),
+            ("pub fn get_X(&self)", "CELL_COMPOSITE lost get_X"),
+            ("pub fn set_X(&mut self", "CELL_COMPOSITE lost set_X"),
+            ("pub fn get_Y(&self)", "CELL_COMPOSITE lost get_Y"),
+            ("pub fn set_Y(&mut self", "CELL_COMPOSITE lost set_Y"),
+            ("(a).Sub.get_Exponent()", "Target_Kind lost the exponent read"),
+            ("(a).Sub.get_Mantissa()", "Target_Value lost the mantissa read"),
             ("(coord).Sub.X.Raw", "Coord_X lost the composite read"),
             ("(coord).Sub.Y.Raw", "Coord_Y lost the composite read"),
-            ("(cell).Sub.X", "Cell_X/Cell_Coord lost the composite read"),
-            ("(cell).Sub.Y", "Cell_Y lost the composite read")):
+            ("(cell).Sub.get_X()", "Cell_X/Cell_Coord lost the composite read"),
+            ("(cell).Sub.get_Y()", "Cell_Y lost the composite read")):
         if needle not in text:
             raise SystemExit("patch_target_output: " + why)
 
@@ -291,95 +305,13 @@ def fix_helpers(text: str) -> str:
         "pub unsafe fn Coord_Cell_36(mut coord: u32) -> i16 {\n"
         "    let mut cell: CELL_COMPOSITE = <CELL_COMPOSITE>::default();\n"
         "    cell.Cell = 0_i16;\n"
-        "    cell.Sub = ((cell.Sub & 0x3F80) | ((((coord & 0x0000FFFF) >> 8) & 0x7F) as u16));\n"
-        "    cell.Sub = ((cell.Sub & 0x007F) | (((((coord >> 24) & 0x000000FF) & 0x7F) as u16) << 7));\n"
+        "    cell.Sub.set_X( ((((coord & 0x0000FFFF) >> 8) & 0x7F) as u32));\n"
+        "    cell.Sub.set_Y( ((((coord >> 24) & 0x000000FF) & 0x7F) as u32));\n"
         "    return (cell.Cell);\n"
         "}")
     return text
 
 
-def fix_composites(text: str) -> str:
-    # `TARGET_COMPOSITE` (`DEFINES.H:592-602`): one 32-bit word, mantissa
-    # low, exponent high. cpp2rust widened the bitfields to two u32 fields;
-    # restore the packed word and rewrite the field accesses as the shipped
-    # extractions and insertions.
-    old_target = (
-        "#[repr(C)]\n"
-        "#[derive(Copy, Clone, Default)]\n"
-        "pub struct anon_0 {\n"
-        "    pub Mantissa: u32,\n"
-        "    pub Exponent: u32,\n"
-        "}\n"
-        "#[repr(C)]\n"
-        "#[derive(Copy, Clone)]\n"
-        "pub union TARGET_COMPOSITE {\n"
-        "    pub Target: i32,\n"
-        "    pub Sub: anon_0,\n"
-        "}\n")
-    new_target = (
-        "#[repr(C)]\n"
-        "#[derive(Copy, Clone)]\n"
-        "pub union TARGET_COMPOSITE {\n"
-        "    pub Target: i32,\n"
-        "    pub Sub: u32,\n"
-        "}\n")
-    if text.count(old_target) != 1:
-        raise SystemExit(
-            "patch_target_output: the raw TARGET_COMPOSITE shape is missing")
-    text = text.replace(old_target, new_target, 1)
-
-    # `CELL_COMPOSITE` (`DEFINES.H:559-575`): one 16-bit word, X low.
-    old_cell = (
-        "#[repr(C)]\n"
-        "#[derive(Copy, Clone, Default)]\n"
-        "pub struct anon_4 {\n"
-        "    pub X: u32,\n"
-        "    pub Y: u32,\n"
-        "}\n"
-        "#[repr(C)]\n"
-        "#[derive(Copy, Clone)]\n"
-        "pub union CELL_COMPOSITE {\n"
-        "    pub Cell: i16,\n"
-        "    pub Sub: anon_4,\n"
-        "}\n")
-    new_cell = (
-        "#[repr(C)]\n"
-        "#[derive(Copy, Clone)]\n"
-        "pub union CELL_COMPOSITE {\n"
-        "    pub Cell: i16,\n"
-        "    pub Sub: u16,\n"
-        "}\n")
-    if text.count(old_cell) != 1:
-        raise SystemExit(
-            "patch_target_output: the raw CELL_COMPOSITE shape is missing")
-    text = text.replace(old_cell, new_cell, 1)
-
-    write_exp = re.compile(r"^([ \t]*)(.+)\.Sub\.Exponent = (.+);$", re.M)
-    text, n_exp = write_exp.subn(
-        r"\1\2.Sub = ((\2.Sub & 0x00FFFFFF) | (((\3) & 0xFF) << 24));", text)
-    if n_exp != 10:
-        raise SystemExit(
-            "patch_target_output: %d exponent writes, the shipped packing "
-            "has 10" % n_exp)
-    write_man = re.compile(r"^([ \t]*)(.+)\.Sub\.Mantissa = (.+);$", re.M)
-    text, n_man = write_man.subn(
-        r"\1\2.Sub = ((\2.Sub & 0xFF000000) | ((\3) & 0x00FFFFFF));", text)
-    if n_man != 7:
-        raise SystemExit(
-            "patch_target_output: %d mantissa writes, the shipped packing "
-            "has 7" % n_man)
-
-    for old, new, count in (
-            ("(*this).Target.Sub.Exponent",
-             "(((*this).Target.Sub >> 24) & 0xFF)", 3),
-            ("(*this).Target.Sub.Mantissa",
-             "(((*this).Target.Sub) & 0x00FFFFFF)", 2)):
-        if text.count(old) != count:
-            raise SystemExit(
-                "patch_target_output: `%s` occurs %d times, expected %d"
-                % (old, text.count(old), count))
-        text = text.replace(old, new)
-    return text
 
 
 def flatten_derived(text: str) -> str:
@@ -615,7 +547,6 @@ def main() -> int:
     text = source.read_text()
     assert_shape(text)
     text = fix_helpers(text)
-    text = fix_composites(text)
     text = flatten_derived(text)
     text = fix_upcasts(text)
     text = append_raft(text)

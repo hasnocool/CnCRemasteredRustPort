@@ -1,4 +1,8 @@
 use std::ffi::{c_char, c_void};
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub type anon_0 = u32;
 pub const anon_0_TPF_6PT_GRAD: anon_0 = 6;
 pub const anon_0_TPF_NOSHADOW: anon_0 = 16;
@@ -356,7 +360,7 @@ impl CCFileClass {
     pub unsafe fn Is_Available(this: *mut Self, mut forced: i32) -> i32 {
         return (unsafe { crate::file_is_available(((*this).Name.as_mut_ptr()).cast_const()) });
     }
-    pub unsafe fn Read(this: *mut Self, mut buffer: *mut c_void, mut size: i64) -> i64 {
+    pub unsafe fn Read(this: *mut Self, mut buffer: *mut c_void, mut size: i32) -> i32 {
         return (unsafe {
             crate::file_read(((*this).Name.as_mut_ptr()).cast_const(), buffer, size)
         });
@@ -367,7 +371,7 @@ impl Default for CCFileClass {
         unsafe {
             {
                 let mut __v: CCFileClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -387,7 +391,7 @@ impl Default for ScenarioClass {
         unsafe {
             {
                 let mut __v: ScenarioClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -426,7 +430,7 @@ impl Default for DynamicVectorClass_const_char_ptr_ {
             {
                 let mut __v: DynamicVectorClass_const_char_ptr_ =
                     std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -580,7 +584,7 @@ impl Default for GadgetClass {
         unsafe {
             {
                 let mut __v: GadgetClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -809,7 +813,7 @@ pub unsafe fn construct(
         );
         (&raw mut (*this).TextFlags).write(0_u16);
         (&raw mut (*this).Tabs).write(std::ptr::null());
-        
+
         (&raw mut (*this).LineHeight).write(0_i32);
         (&raw mut (*this).LineCount).write(0_i32);
         (&raw mut (*this).IsScrollActive).write(0_u32);
@@ -1037,7 +1041,7 @@ unsafe impl<T> Sync for ExpandNames_28_SyncCell<T> {}
 unsafe impl<T> Send for ExpandNames_28_SyncCell<T> {}
 
 unsafe fn __static_init_ExpandNames_28() -> ExpandNames_28_SyncCell<[*const c_char; 17]> {
-    ExpandNames_28_SyncCell(unsafe { 
+    ExpandNames_28_SyncCell(unsafe {
         [
             c"SCG20EA".as_ptr(),
             c"SCG21EA".as_ptr(),
@@ -1057,7 +1061,7 @@ unsafe fn __static_init_ExpandNames_28() -> ExpandNames_28_SyncCell<[*const c_ch
             c"SCU38EA".as_ptr(),
             std::ptr::null(),
         ]
-    
+
     })
 }
 
@@ -1090,7 +1094,7 @@ unsafe impl<T> Sync for TestNames2_29_SyncCell<T> {}
 unsafe impl<T> Send for TestNames2_29_SyncCell<T> {}
 
 unsafe fn __static_init_TestNames2_29() -> TestNames2_29_SyncCell<[*const c_char; 18]> {
-    TestNames2_29_SyncCell(unsafe { 
+    TestNames2_29_SyncCell(unsafe {
         [
             c"SCG01EA".as_ptr(),
             c"SCG02EA".as_ptr(),
@@ -1111,7 +1115,7 @@ unsafe fn __static_init_TestNames2_29() -> TestNames2_29_SyncCell<[*const c_char
             c"SCU09EA".as_ptr(),
             std::ptr::null(),
         ]
-    
+
     })
 }
 
@@ -1332,7 +1336,7 @@ unsafe fn Get_Item(&self, mut index: i32) -> *const c_char {
 pub unsafe fn Expansion_Dialog_31() -> bool {
     let mut buttons: *mut GadgetClass = std::ptr::null_mut();
     let mut ok: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct(&raw mut ok, 
+    TextButtonClass::construct(&raw mut ok,
             200_u32,
             37,
             ((((anon_0_TPF_CENTER as i32) | (anon_0_TPF_6PT_GRAD as i32))
@@ -1344,7 +1348,7 @@ pub unsafe fn Expansion_Dialog_31() -> bool {
             (false as i32)
         );
     let mut cancel: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct(&raw mut cancel, 
+    TextButtonClass::construct(&raw mut cancel,
             201_u32,
             27,
             ((((anon_0_TPF_CENTER as i32) | (anon_0_TPF_6PT_GRAD as i32))
@@ -1356,7 +1360,7 @@ pub unsafe fn Expansion_Dialog_31() -> bool {
             (false as i32)
         );
     let mut list: EListClass = std::mem::zeroed();
-    EListClass::construct(&raw mut list, 
+    EListClass::construct(&raw mut list,
             202,
             ((((640) - (560)) / (2)) + (35)),
             ((((400) - (300)) / (2)) + (30)),
@@ -1426,7 +1430,7 @@ pub unsafe fn Expansion_Dialog_31() -> bool {
                                     CCFileClass::Read(
                                         &raw mut file,
                                         (sbuffer as *mut c_void),
-                                        2000_i64,
+                                        2000,
                                     )
                                 });
                                 (*sbuffer.offset((2000) as isize)) = ('\r' as c_char);
@@ -1469,7 +1473,7 @@ pub unsafe fn Expansion_Dialog_31() -> bool {
                                     CCFileClass::Read(
                                         &raw mut file,
                                         (sbuffer as *mut c_void),
-                                        2000_i64,
+                                        2000,
                                     )
                                 });
                                 (*sbuffer.offset((2000) as isize)) = ('\r' as c_char);

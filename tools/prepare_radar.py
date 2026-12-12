@@ -19,6 +19,7 @@ The extraction adaptations are asserted too: the umbrella is routed at
 `radar.h`, `display.h` at `radarstub.h`, and the collapsed `MapClass`
 stub is present.
 """
+import json
 import re
 import sys
 from pathlib import Path
@@ -31,6 +32,64 @@ def require(text, pattern, what):
     if not re.search(pattern, text):
         print("MISSING: %s" % what, file=sys.stderr)
         raise SystemExit(1)
+
+
+def write_bitfield_manifest(root):
+    """Write bitfields.json from the module header for normalize.
+
+    `RADAR.H` declares `RadarClass`'s ten flag members in three contiguous
+    `unsigned` runs (6 + 1 + 3, separated by plain members). MSVC x86 packs
+    each contiguous same-type run into ONE unsigned allocation unit, so
+    each run shares a single 32-bit word. The translator lowers each flag
+    to a full `u32`, inflating `RadarClass` (and its flattened copy in
+    `MapClass`); the shared `normalize_cpp2rust.py --bitfields` pass lowers
+    each run back to one `Bits_*` word with get_/set_ accessors (the
+    cell/target/coord precedent), restoring the shipped layout.
+
+    `MapClass : public RadarClass` is emitted by the translator as a small
+    stub struct and re-flattened by patch_radar_output.py, which copies
+    the (now packed) RadarClass body into MapClass. The manifest therefore
+    declares `pack_copies` with `copy_impls`: normalize rewrites MapClass
+    impl-block sites to the same accessors, and the patch MUST add the
+    packed fields + accessors to MapClass (its guards fail otherwise).
+    The `Map_20_get_mut()` global accessor (named in
+    patch_radar_output.py) is declared as a `call_returns` receiver.
+
+    The manifest is scanned out of the module's own header (the same file
+    the harness compiles), so a change to the shipped widths fails here
+    rather than as a silently mis-sized radar.
+    """
+    sys.path.insert(0, str(REPO / "tools"))
+    import scan_bitfields
+    scanned = scan_bitfields.scan(root / "radar.h")
+    want = ["IsToRedraw", "RadarCursorRedraw", "DoesRadarExist",
+            "IsRadarActive", "IsRadarActivating", "IsRadarDeactivating",
+            "IsPulseActive", "IsZoomed", "IsPlayerNames", "IsHouseSpy"]
+    radar = [e for e in scanned
+             if e.get("struct_name") == "RadarClass"
+             and [f["name"] for f in e["fields"]] == want]
+    if len(radar) != 1 or radar[0]["status"] != "ok":
+        raise SystemExit(
+            "prepare_radar: expected one ok RadarClass bitfield entry, "
+            "got %s" % [(e.get("struct_name"), e["status"]) for e in radar])
+    run_shapes = [[(f["name"], f["width"]) for f in r["fields"]]
+                  for r in radar[0].get("runs", [])]
+    if run_shapes != [[(n, 1) for n in want[:6]],
+                      [("IsPulseActive", 1)],
+                      [(n, 1) for n in want[7:]]]:
+        raise SystemExit(
+            "prepare_radar: RadarClass flag widths moved: %s" % (run_shapes,))
+    entry = dict(radar[0])
+    entry["pack_copies"] = True
+    header = (root / "radar.h").read_text()
+    copies = re.findall(r"class\s+(\w+)\s*:\s*public\s+RadarClass\b", header)
+    if copies:
+        entry["copy_impls"] = copies
+    patch_text = (REPO / "tools" / "patch_radar_output.py").read_text()
+    acc = re.search(r"\b(\w+_get_mut)\(\)", patch_text)
+    if acc:
+        entry["call_returns"] = {acc.group(1): "RadarClass"}
+    (root / "bitfields.json").write_text(json.dumps([entry], indent=2) + "\n")
 
 
 def main():
@@ -79,6 +138,7 @@ def main():
     require(header, r"void Mark_Radar\(int x1", "the Mark_Radar declaration")
     require(stub, r"class DisplayClass \{", "the DisplayClass closure")
     require(stub, r"EV_FancyText", "the recorder seam")
+    write_bitfield_manifest(REPO / "cpp" / "extracted" / "radar")
     print("prepare_radar: the RA constants are pinned and the extraction is prepared")
 
 

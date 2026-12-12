@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // Recorder leaves + PCX file/buffer stubs for WINSTUB.CPP. Translated
 // with the unit (the rulesstub.cpp precedent).
 #include "winstubstub.h"
@@ -99,7 +102,7 @@ GraphicViewPortClass::GraphicViewPortClass(void)
 void GraphicViewPortClass::Clear(void) { ClearCalls++; }
 int GraphicViewPortClass::Get_LockCount(void) { return LockCount; }
 
-GraphicBufferClass::GraphicBufferClass(int width, int height, char *buffer, long size)
+GraphicBufferClass::GraphicBufferClass(int width, int height, char *buffer, cnc_long size)
 	: Width(width), Height(height), Buffer((unsigned char *)buffer), Size(size), Owned(false) {
 	if (!Buffer) {
 		Buffer = new unsigned char[size > 0 ? size : 1];
@@ -151,7 +154,7 @@ int CCFileClass::Read(void *buf, int len) {
 	Pos += n;
 	return n;
 }
-int CCFileClass::Seek(long offset, int whence) {
+int CCFileClass::Seek(cnc_long offset, int whence) {
 	if (whence == SEEK_END) Pos = Len + (int)offset;
 	else if (whence == SEEK_SET) Pos = (int)offset;
 	else Pos += (int)offset;

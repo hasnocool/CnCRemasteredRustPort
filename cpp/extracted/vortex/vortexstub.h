@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // Stub closure for REDALERT/VORTEX.CPP (cnc_vortex): the reached
 // slice of the object model -- coordinate helpers (INLINE.H
 // formulas), the Map/Cell/Object tables, GraphicBuffer/ViewPort
@@ -24,8 +27,8 @@
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 #endif
 
-typedef long TARGET;
-typedef long COORDINATE;
+typedef cnc_long TARGET;
+typedef cnc_long COORDINATE;
 typedef signed short LEPTON;
 typedef signed short CELL;
 
@@ -63,7 +66,7 @@ typedef signed short CELL;
 
 inline COORDINATE XY_Coord(LEPTON x, LEPTON y)
 {
-	return (COORDINATE)(((long)(unsigned short)y << 16) | (unsigned short)x);
+	return (COORDINATE)(((cnc_long)(unsigned short)y << 16) | (unsigned short)x);
 }
 inline LEPTON Coord_X(COORDINATE coord) { return (LEPTON)(short)(coord & 0xFFFF); }
 inline LEPTON Coord_Y(COORDINATE coord) { return (LEPTON)(short)((coord >> 16) & 0xFFFF); }
@@ -226,8 +229,8 @@ class CCFileClass {
 		CCFileClass(char const *filename);
 		CCFileClass(void);
 		bool Is_Available(void);
-		long Read(void *buffer, long size);
-		long Write(void const *buffer, long size);
+		cnc_long Read(void *buffer, cnc_long size);
+		cnc_long Write(void const *buffer, cnc_long size);
 		char FileName[256];
 };
 
@@ -377,7 +380,7 @@ struct VortexStubRecord {
 	int SoundCalls;
 	int LastSound;
 	int LastSoundCoord;
-	long LutFill[64];
+	cnc_long LutFill[64];
 	int LutFillLen;
 	int FileReadCalls;
 	int FileWriteCalls;

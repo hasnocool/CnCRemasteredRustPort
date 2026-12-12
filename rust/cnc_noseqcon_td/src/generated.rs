@@ -524,6 +524,7 @@ pub struct NonSequencedConnClass {
     pub RetryDelta: u32,
     pub MaxRetries: u32,
     pub Timeout: u32,
+
     pub Queue: *mut CommBufferClass,
     pub NumRecNoAck: u32,
     pub NumRecAck: u32,
@@ -555,7 +556,7 @@ pub unsafe fn construct(
         (*this).MaxRetries = max_retries;
         (*this).Timeout = timeout;
         (*this).PacketBuf = ({ let mut __v: ::std::vec::Vec<c_char> = ::std::vec::from_elem((0 as c_char), (0..((*this).MaxPacketLen as usize)).count()); let __p = __v.as_mut_ptr(); ::std::mem::forget(__v); __p });
-    
+
         (&raw mut (*this).Queue).write(std::ptr::null_mut());
         (&raw mut (*this).NumRecNoAck).write(0_u32);
         (&raw mut (*this).NumRecAck).write(0_u32);

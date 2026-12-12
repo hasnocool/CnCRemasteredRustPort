@@ -130,15 +130,15 @@ impl Toggle {
     }
 
     pub fn is_pressed(&self) -> bool {
-        self.raw.IsPressed != 0
+        self.raw.get_IsPressed() != 0
     }
 
     pub fn is_on(&self) -> bool {
-        self.raw.IsOn != 0
+        self.raw.get_IsOn() != 0
     }
 
     pub fn is_toggle_type(&self) -> bool {
-        self.raw.IsToggleType != 0
+        self.raw.get_IsToggleType() != 0
     }
 
     pub fn is_to_repaint(&self) -> bool {
@@ -154,15 +154,15 @@ impl Toggle {
     }
 
     pub fn set_pressed(&mut self, pressed: bool) {
-        self.raw.IsPressed = pressed as u32;
+        self.raw.set_IsPressed(pressed as u32);
     }
 
     pub fn set_on(&mut self, on: bool) {
-        self.raw.IsOn = on as u32;
+        self.raw.set_IsOn(on as u32);
     }
 
     pub fn set_toggle_type(&mut self, toggle_type: bool) {
-        self.raw.IsToggleType = toggle_type as u32;
+        self.raw.set_IsToggleType(toggle_type as u32);
     }
 
     pub fn set_to_repaint(&mut self, repaint: bool) {

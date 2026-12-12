@@ -63,7 +63,33 @@ def derive_cpp(text: str) -> str:
     return text
 
 
+WIDTH_PINS = (
+    "typedef uint32_t WPARAM;",
+    "typedef int32_t LPARAM;",
+    "typedef void *DLGPROC;",
+    'static_assert(sizeof(WPARAM) == 4, "WPARAM must be Win32 32-bit");',
+    'static_assert(sizeof(LPARAM) == 4, "LPARAM must be Win32 32-bit");',
+    'static_assert(sizeof(DLGPROC) == sizeof(void *), "DLGPROC must be pointer-sized");',
+)
+
+
+def check_winstub_widths(root: Path):
+    """Win32 width pins in the stub header: WPARAM (UINT_PTR) and LPARAM
+    (LONG_PTR) are 32-bit on Win32; DLGPROC is pointer-sized. Fail loudly
+    if the header drifted back to the host's 64-bit widths."""
+    header = root / "winstubstub.h"
+    text = header.read_text()
+    for pin in WIDTH_PINS:
+        if pin not in text:
+            raise SystemExit(f"prepare_winstub_td: {header} lost the Win32 width pin {pin!r}")
+    for bad in ("typedef uintptr_t WPARAM;", "typedef intptr_t LPARAM;",
+                "typedef intptr_t DLGPROC;"):
+        if bad in text:
+            raise SystemExit(f"prepare_winstub_td: {header} still carries the 64-bit {bad!r}")
+
+
 def compile_check(root: Path):
+    check_winstub_widths(root)
     for src in ("winstubstub.cpp", "winstub.cpp"):
         cmd = [
             "clang++", "-x", "c++", "-std=gnu++14", "-fms-extensions", "-w",

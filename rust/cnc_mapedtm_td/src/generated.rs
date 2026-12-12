@@ -1,4 +1,12 @@
 use std::ffi::{c_char, c_void};
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub type HousesType = c_char;
 pub const HousesType_HOUSE_NONE: HousesType = -1;
 pub const HousesType_HOUSE_GOOD: HousesType = 0;
@@ -54,7 +62,7 @@ impl Default for RemapControlType {
         unsafe {
             {
                 let mut __v: RemapControlType = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -77,7 +85,7 @@ impl Default for ObjectTypeClass {
         unsafe {
             {
                 let mut __v: ObjectTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -109,7 +117,7 @@ impl Default for HouseTypeClass {
         unsafe {
             {
                 let mut __v: HouseTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -149,7 +157,7 @@ impl Default for TeamTypeClass {
         unsafe {
             {
                 let mut __v: TeamTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -174,7 +182,7 @@ impl Default for TeamTypesClass {
         unsafe {
             {
                 let mut __v: TeamTypesClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -231,7 +239,7 @@ impl Default for GadgetClass {
         unsafe {
             {
                 let mut __v: GadgetClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -242,6 +250,7 @@ impl Default for GadgetClass {
 pub struct ListClass {
     pub Id: i32,
     pub OnOff: i32,
+
     pub Items: [*const c_char; 64],
     pub Count_: i32,
     pub SelectedIndex: i32,
@@ -368,6 +377,7 @@ impl Default for ListClass {
 pub struct TextButtonClass {
     pub Id: i32,
     pub OnOff: i32,
+
     pub ButtonId: i32,
     pub TextId: i32,
     pub TextHash: i64,
@@ -448,6 +458,7 @@ pub const EditClass_EditType_NUMERIC: EditClass_EditType = 1;
 pub struct EditClass {
     pub Id: i32,
     pub OnOff: i32,
+
     pub ButtonId: i32,
     pub Kind: i32,
     pub MaxLen: i32,
@@ -501,7 +512,7 @@ impl Default for GraphicBufferClass {
         unsafe {
             {
                 let mut __v: GraphicBufferClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -521,7 +532,7 @@ impl Default for KeyboardClass {
         unsafe {
             {
                 let mut __v: KeyboardClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -551,7 +562,7 @@ impl Default for ObjectClass {
         unsafe {
             {
                 let mut __v: ObjectClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -568,7 +579,7 @@ impl Default for MapEditClass {
         unsafe {
             {
                 let mut __v: MapEditClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -770,7 +781,7 @@ unsafe impl<T> Sync for record_4_SyncCell<T> {}
 unsafe impl<T> Send for record_4_SyncCell<T> {}
 
 unsafe fn __static_init_record_4() -> record_4_SyncCell<MapedtmTdStubRecord> {
-    record_4_SyncCell(unsafe {  <MapedtmTdStubRecord>::default() 
+    record_4_SyncCell(unsafe {  <MapedtmTdStubRecord>::default()
     })
 }
 
@@ -803,13 +814,13 @@ unsafe impl<T> Sync for TeamTable_15_SyncCell<T> {}
 unsafe impl<T> Send for TeamTable_15_SyncCell<T> {}
 
 unsafe fn __static_init_TeamTable_15() -> TeamTable_15_SyncCell<[TeamTypeClass; 64]> {
-    TeamTable_15_SyncCell(unsafe { 
+    TeamTable_15_SyncCell(unsafe {
         std::array::from_fn::<_, 64, _>(|_| {
             let mut __v: TeamTypeClass = std::mem::zeroed();
-            
+
             __v
         })
-    
+
     })
 }
 
@@ -842,7 +853,7 @@ unsafe impl<T> Sync for TypeTable_16_SyncCell<T> {}
 unsafe impl<T> Send for TypeTable_16_SyncCell<T> {}
 
 unsafe fn __static_init_TypeTable_16() -> TypeTable_16_SyncCell<[TechnoTypeClass; 64]> {
-    TypeTable_16_SyncCell(unsafe {  [<TechnoTypeClass>::default(); 64] 
+    TypeTable_16_SyncCell(unsafe {  [<TechnoTypeClass>::default(); 64]
     })
 }
 
@@ -875,13 +886,13 @@ unsafe impl<T> Sync for HouseTable_17_SyncCell<T> {}
 unsafe impl<T> Send for HouseTable_17_SyncCell<T> {}
 
 unsafe fn __static_init_HouseTable_17() -> HouseTable_17_SyncCell<[HouseTypeClass; 16]> {
-    HouseTable_17_SyncCell(unsafe { 
+    HouseTable_17_SyncCell(unsafe {
         std::array::from_fn::<_, 16, _>(|_| {
             let mut __v: HouseTypeClass = std::mem::zeroed();
-            
+
             __v
         })
-    
+
     })
 }
 
@@ -914,13 +925,13 @@ unsafe impl<T> Sync for KeyboardInstance_18_SyncCell<T> {}
 unsafe impl<T> Send for KeyboardInstance_18_SyncCell<T> {}
 
 unsafe fn __static_init_KeyboardInstance_18() -> KeyboardInstance_18_SyncCell<KeyboardClass> {
-    KeyboardInstance_18_SyncCell(unsafe { 
+    KeyboardInstance_18_SyncCell(unsafe {
         {
             let mut __v: KeyboardClass = std::mem::zeroed();
-            
+
             __v
         }
-    
+
     })
 }
 
@@ -953,7 +964,7 @@ unsafe impl<T> Sync for LogicPageInstance_19_SyncCell<T> {}
 unsafe impl<T> Send for LogicPageInstance_19_SyncCell<T> {}
 
 unsafe fn __static_init_LogicPageInstance_19() -> LogicPageInstance_19_SyncCell<GraphicViewPortClass> {
-    LogicPageInstance_19_SyncCell(unsafe {  <GraphicViewPortClass>::default() 
+    LogicPageInstance_19_SyncCell(unsafe {  <GraphicViewPortClass>::default()
     })
 }
 
@@ -986,7 +997,7 @@ unsafe impl<T> Sync for messageBox_20_SyncCell<T> {}
 unsafe impl<T> Send for messageBox_20_SyncCell<T> {}
 
 unsafe fn __static_init_messageBox_20() -> messageBox_20_SyncCell<CCMessageBoxClass> {
-    messageBox_20_SyncCell(unsafe {  <CCMessageBoxClass>::default() 
+    messageBox_20_SyncCell(unsafe {  <CCMessageBoxClass>::default()
     })
 }
 
@@ -1019,13 +1030,13 @@ unsafe impl<T> Sync for GreenInstance_21_SyncCell<T> {}
 unsafe impl<T> Send for GreenInstance_21_SyncCell<T> {}
 
 unsafe fn __static_init_GreenInstance_21() -> GreenInstance_21_SyncCell<RemapControlType> {
-    GreenInstance_21_SyncCell(unsafe { 
+    GreenInstance_21_SyncCell(unsafe {
         {
             let mut __v: RemapControlType = std::mem::zeroed();
-            
+
             __v
         }
-    
+
     })
 }
 
@@ -1058,13 +1069,13 @@ unsafe impl<T> Sync for TanInstance_22_SyncCell<T> {}
 unsafe impl<T> Send for TanInstance_22_SyncCell<T> {}
 
 unsafe fn __static_init_TanInstance_22() -> TanInstance_22_SyncCell<RemapControlType> {
-    TanInstance_22_SyncCell(unsafe { 
+    TanInstance_22_SyncCell(unsafe {
         {
             let mut __v: RemapControlType = std::mem::zeroed();
-            
+
             __v
         }
-    
+
     })
 }
 
@@ -1097,7 +1108,7 @@ unsafe impl<T> Sync for SeenBuffStorage_23_SyncCell<T> {}
 unsafe impl<T> Send for SeenBuffStorage_23_SyncCell<T> {}
 
 unsafe fn __static_init_SeenBuffStorage_23() -> SeenBuffStorage_23_SyncCell<[c_char; 8]> {
-    SeenBuffStorage_23_SyncCell(unsafe {  [(0 as c_char); 8] 
+    SeenBuffStorage_23_SyncCell(unsafe {  [(0 as c_char); 8]
     })
 }
 
@@ -1130,13 +1141,13 @@ unsafe impl<T> Sync for TeamTypes_3_SyncCell<T> {}
 unsafe impl<T> Send for TeamTypes_3_SyncCell<T> {}
 
 unsafe fn __static_init_TeamTypes_3() -> TeamTypes_3_SyncCell<TeamTypesClass> {
-    TeamTypes_3_SyncCell(unsafe { 
+    TeamTypes_3_SyncCell(unsafe {
         {
             let mut __v: TeamTypesClass = std::mem::zeroed();
-            
+
             __v
         }
-    
+
     })
 }
 
@@ -1169,13 +1180,13 @@ unsafe impl<T> Sync for HiddenPage_6_SyncCell<T> {}
 unsafe impl<T> Send for HiddenPage_6_SyncCell<T> {}
 
 unsafe fn __static_init_HiddenPage_6() -> HiddenPage_6_SyncCell<GraphicBufferClass> {
-    HiddenPage_6_SyncCell(unsafe { 
+    HiddenPage_6_SyncCell(unsafe {
         {
             let mut __v: GraphicBufferClass = std::mem::zeroed();
-            
+
             __v
         }
-    
+
     })
 }
 
@@ -1208,10 +1219,10 @@ unsafe impl<T> Sync for LogicPage_7_SyncCell<T> {}
 unsafe impl<T> Send for LogicPage_7_SyncCell<T> {}
 
 unsafe fn __static_init_LogicPage_7() -> LogicPage_7_SyncCell<*mut GraphicViewPortClass> {
-    LogicPage_7_SyncCell(unsafe { 
+    LogicPage_7_SyncCell(unsafe {
         (&raw mut (*LogicPageInstance_19_get_mut())
             as *mut GraphicViewPortClass)
-    
+
     })
 }
 
@@ -1244,10 +1255,10 @@ unsafe impl<T> Sync for SeenBuff_8_SyncCell<T> {}
 unsafe impl<T> Send for SeenBuff_8_SyncCell<T> {}
 
 unsafe fn __static_init_SeenBuff_8() -> SeenBuff_8_SyncCell<*mut c_void> {
-    SeenBuff_8_SyncCell(unsafe { 
+    SeenBuff_8_SyncCell(unsafe {
         ((*SeenBuffStorage_23_get_mut()).as_mut_ptr()
             as *mut c_void)
-    
+
     })
 }
 
@@ -1280,10 +1291,10 @@ unsafe impl<T> Sync for Keyboard_9_SyncCell<T> {}
 unsafe impl<T> Send for Keyboard_9_SyncCell<T> {}
 
 unsafe fn __static_init_Keyboard_9() -> Keyboard_9_SyncCell<*mut KeyboardClass> {
-    Keyboard_9_SyncCell(unsafe { 
+    Keyboard_9_SyncCell(unsafe {
         (&raw mut (*KeyboardInstance_18_get_mut())
             as *mut KeyboardClass)
-    
+
     })
 }
 
@@ -1316,10 +1327,10 @@ unsafe impl<T> Sync for CC_GREEN_1_SyncCell<T> {}
 unsafe impl<T> Send for CC_GREEN_1_SyncCell<T> {}
 
 unsafe fn __static_init_CC_GREEN_1() -> CC_GREEN_1_SyncCell<*mut RemapControlType> {
-    CC_GREEN_1_SyncCell(unsafe { 
+    CC_GREEN_1_SyncCell(unsafe {
         (&raw mut (*GreenInstance_21_get_mut())
             as *mut RemapControlType)
-    
+
     })
 }
 
@@ -1352,10 +1363,10 @@ unsafe impl<T> Sync for CC_TAN_2_SyncCell<T> {}
 unsafe impl<T> Send for CC_TAN_2_SyncCell<T> {}
 
 unsafe fn __static_init_CC_TAN_2() -> CC_TAN_2_SyncCell<*mut RemapControlType> {
-    CC_TAN_2_SyncCell(unsafe { 
+    CC_TAN_2_SyncCell(unsafe {
         (&raw mut (*TanInstance_22_get_mut())
             as *mut RemapControlType)
-    
+
     })
 }
 
@@ -1388,7 +1399,7 @@ unsafe impl<T> Sync for TickCount_10_SyncCell<T> {}
 unsafe impl<T> Send for TickCount_10_SyncCell<T> {}
 
 unsafe fn __static_init_TickCount_10() -> TickCount_10_SyncCell<TickCountClass> {
-    TickCount_10_SyncCell(unsafe {  <TickCountClass>::default() 
+    TickCount_10_SyncCell(unsafe {  <TickCountClass>::default()
     })
 }
 
@@ -1421,7 +1432,7 @@ unsafe impl<T> Sync for AllSurfaces_11_SyncCell<T> {}
 unsafe impl<T> Send for AllSurfaces_11_SyncCell<T> {}
 
 unsafe fn __static_init_AllSurfaces_11() -> AllSurfaces_11_SyncCell<SurfacesType> {
-    AllSurfaces_11_SyncCell(unsafe {  <SurfacesType>::default() 
+    AllSurfaces_11_SyncCell(unsafe {  <SurfacesType>::default()
     })
 }
 
@@ -1454,7 +1465,7 @@ unsafe impl<T> Sync for ScenPlayer_0_SyncCell<T> {}
 unsafe impl<T> Send for ScenPlayer_0_SyncCell<T> {}
 
 unsafe fn __static_init_ScenPlayer_0() -> ScenPlayer_0_SyncCell<ScenarioPlayerType> {
-    ScenPlayer_0_SyncCell(unsafe {  ScenarioPlayerType_SCEN_PLAYER_GDI 
+    ScenPlayer_0_SyncCell(unsafe {  ScenarioPlayerType_SCEN_PLAYER_GDI
     })
 }
 
@@ -1487,7 +1498,7 @@ unsafe impl<T> Sync for WindowList_12_SyncCell<T> {}
 unsafe impl<T> Send for WindowList_12_SyncCell<T> {}
 
 unsafe fn __static_init_WindowList_12() -> WindowList_12_SyncCell<[[i32; 4]; 16]> {
-    WindowList_12_SyncCell(unsafe {  [[0_i32; 4]; 16] 
+    WindowList_12_SyncCell(unsafe {  [[0_i32; 4]; 16]
     })
 }
 
@@ -1520,7 +1531,7 @@ unsafe impl<T> Sync for WinW_13_SyncCell<T> {}
 unsafe impl<T> Send for WinW_13_SyncCell<T> {}
 
 unsafe fn __static_init_WinW_13() -> WinW_13_SyncCell<i32> {
-    WinW_13_SyncCell(unsafe {  640 
+    WinW_13_SyncCell(unsafe {  640
     })
 }
 
@@ -1553,7 +1564,7 @@ unsafe impl<T> Sync for WinH_14_SyncCell<T> {}
 unsafe impl<T> Send for WinH_14_SyncCell<T> {}
 
 unsafe fn __static_init_WinH_14() -> WinH_14_SyncCell<i32> {
-    WinH_14_SyncCell(unsafe {  400 
+    WinH_14_SyncCell(unsafe {  400
     })
 }
 
@@ -1720,7 +1731,7 @@ unsafe impl<T> Sync for TMissions_25_SyncCell<T> {}
 unsafe impl<T> Send for TMissions_25_SyncCell<T> {}
 
 unsafe fn __static_init_TMissions_25() -> TMissions_25_SyncCell<[*const c_char; 12]> {
-    TMissions_25_SyncCell(unsafe { 
+    TMissions_25_SyncCell(unsafe {
         [
             c"Attack Base".as_ptr(),
             c"Attack Units".as_ptr(),
@@ -1735,7 +1746,7 @@ unsafe fn __static_init_TMissions_25() -> TMissions_25_SyncCell<[*const c_char; 
             c"Attack Tarcom".as_ptr(),
             c"Unload".as_ptr(),
         ]
-    
+
     })
 }
 
@@ -1814,8 +1825,8 @@ impl MouseClass {
     }
 }
 impl TickCountClass {
-    pub unsafe fn Time(this: *mut Self) -> i64 {
-        return (*record_4_get_mut()).TickValue;
+    pub unsafe fn Time(this: *mut Self) -> i32 {
+        return ((*record_4_get_mut()).TickValue as i32);
     }
 }
 impl GraphicViewPortClass {
@@ -2102,7 +2113,7 @@ pub unsafe fn Select_Team(this: *mut Self, mut caption: *const c_char) -> i32 {
         let mut txt: [c_char; 10] = [(0 as c_char); 10];
         let mut commands: *mut GadgetClass = std::ptr::null_mut();
         let mut teamlist: ListClass = std::mem::zeroed();
-    ListClass::construct(&raw mut teamlist, 
+    ListClass::construct(&raw mut teamlist,
                 (anon_62_TEAM_LIST as i32),
                 (anon_61_D_LIST_X as i32),
                 (anon_61_D_LIST_Y as i32),
@@ -2113,7 +2124,7 @@ pub unsafe fn Select_Team(this: *mut Self, mut caption: *const c_char) -> i32 {
                 (unsafe { Hires_Retrieve(c"BTN-DN.SHP".as_ptr(),) })
             );
         let mut editbtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct_2(&raw mut editbtn, 
+    TextButtonClass::construct_2(&raw mut editbtn,
                 (anon_62_BUTTON_EDIT as i32),
                 c"Edit".as_ptr(),
                 ((((1) | (4)) | (8)) | (16)),
@@ -2123,7 +2134,7 @@ pub unsafe fn Select_Team(this: *mut Self, mut caption: *const c_char) -> i32 {
                 (anon_61_D_EDIT_H as i32)
             );
         let mut newbtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct_2(&raw mut newbtn, 
+    TextButtonClass::construct_2(&raw mut newbtn,
                 (anon_62_BUTTON_NEW as i32),
                 c"New".as_ptr(),
                 ((((1) | (4)) | (8)) | (16)),
@@ -2133,7 +2144,7 @@ pub unsafe fn Select_Team(this: *mut Self, mut caption: *const c_char) -> i32 {
                 (anon_61_D_NEW_H as i32)
             );
         let mut deletebtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct_2(&raw mut deletebtn, 
+    TextButtonClass::construct_2(&raw mut deletebtn,
                 (anon_62_BUTTON_DELETE as i32),
                 c"Delete".as_ptr(),
                 ((((1) | (4)) | (8)) | (16)),
@@ -2143,7 +2154,7 @@ pub unsafe fn Select_Team(this: *mut Self, mut caption: *const c_char) -> i32 {
                 (anon_61_D_DELETE_H as i32)
             );
         let mut okbtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct_1(&raw mut okbtn, 
+    TextButtonClass::construct_1(&raw mut okbtn,
                 (anon_62_BUTTON_OK as i32),
                 100,
                 ((((1) | (4)) | (8)) | (16)),
@@ -2453,7 +2464,7 @@ pub unsafe fn Edit_Team(this: *mut Self) -> i32 {
         let mut j: i32 = 0_i32;
         let mut commands: *mut GadgetClass = std::ptr::null_mut();
         let mut name_edt: EditClass = std::mem::zeroed();
-    EditClass::construct(&raw mut name_edt, 
+    EditClass::construct(&raw mut name_edt,
                 (anon_68_BUTTON_NAME as i32),
                 name_buf.as_mut_ptr(),
                 8,
@@ -2465,7 +2476,7 @@ pub unsafe fn Edit_Team(this: *mut Self) -> i32 {
                 (EditClass_EditType_ALPHANUMERIC as i32)
             );
         let mut recr_edt: EditClass = std::mem::zeroed();
-    EditClass::construct(&raw mut recr_edt, 
+    EditClass::construct(&raw mut recr_edt,
                 (anon_68_BUTTON_RECRUIT as i32),
                 recr_buf.as_mut_ptr(),
                 3,
@@ -2477,7 +2488,7 @@ pub unsafe fn Edit_Team(this: *mut Self) -> i32 {
                 (EditClass_EditType_NUMERIC as i32)
             );
         let mut maxnum_edt: EditClass = std::mem::zeroed();
-    EditClass::construct(&raw mut maxnum_edt, 
+    EditClass::construct(&raw mut maxnum_edt,
                 (anon_68_BUTTON_MAXNUM as i32),
                 maxnum_buf.as_mut_ptr(),
                 3,
@@ -2489,7 +2500,7 @@ pub unsafe fn Edit_Team(this: *mut Self) -> i32 {
                 (EditClass_EditType_NUMERIC as i32)
             );
         let mut initnum_edt: EditClass = std::mem::zeroed();
-    EditClass::construct(&raw mut initnum_edt, 
+    EditClass::construct(&raw mut initnum_edt,
                 (anon_68_BUTTON_INITNUM as i32),
                 initnum_buf.as_mut_ptr(),
                 3,
@@ -2501,7 +2512,7 @@ pub unsafe fn Edit_Team(this: *mut Self) -> i32 {
                 (EditClass_EditType_NUMERIC as i32)
             );
         let mut fear_edt: EditClass = std::mem::zeroed();
-    EditClass::construct(&raw mut fear_edt, 
+    EditClass::construct(&raw mut fear_edt,
                 (anon_68_BUTTON_FEAR as i32),
                 fear_buf.as_mut_ptr(),
                 3,
@@ -2513,7 +2524,7 @@ pub unsafe fn Edit_Team(this: *mut Self) -> i32 {
                 (EditClass_EditType_NUMERIC as i32)
             );
         let mut gdibtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct_2(&raw mut gdibtn, 
+    TextButtonClass::construct_2(&raw mut gdibtn,
                 (anon_68_BUTTON_GDI as i32),
                 c"GDI".as_ptr(),
                 ((((1) | (4)) | (8)) | (16)),
@@ -2523,7 +2534,7 @@ pub unsafe fn Edit_Team(this: *mut Self) -> i32 {
                 (anon_67_D_GDI_H as i32)
             );
         let mut nodbtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct_2(&raw mut nodbtn, 
+    TextButtonClass::construct_2(&raw mut nodbtn,
                 (anon_68_BUTTON_NOD as i32),
                 c"NOD".as_ptr(),
                 ((((1) | (4)) | (8)) | (16)),
@@ -2533,7 +2544,7 @@ pub unsafe fn Edit_Team(this: *mut Self) -> i32 {
                 (anon_67_D_NOD_H as i32)
             );
         let mut neubtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct_2(&raw mut neubtn, 
+    TextButtonClass::construct_2(&raw mut neubtn,
                 (anon_68_BUTTON_NEU as i32),
                 c"NEUTRAL".as_ptr(),
                 ((((1) | (4)) | (8)) | (16)),
@@ -2543,7 +2554,7 @@ pub unsafe fn Edit_Team(this: *mut Self) -> i32 {
                 (anon_67_D_NEU_H as i32)
             );
         let mut multi1btn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct_2(&raw mut multi1btn, 
+    TextButtonClass::construct_2(&raw mut multi1btn,
                 (anon_68_BUTTON_MULTI1 as i32),
                 c"M1".as_ptr(),
                 ((((1) | (4)) | (8)) | (16)),
@@ -2553,7 +2564,7 @@ pub unsafe fn Edit_Team(this: *mut Self) -> i32 {
                 (anon_67_D_MULTI1_H as i32)
             );
         let mut multi2btn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct_2(&raw mut multi2btn, 
+    TextButtonClass::construct_2(&raw mut multi2btn,
                 (anon_68_BUTTON_MULTI2 as i32),
                 c"M2".as_ptr(),
                 ((((1) | (4)) | (8)) | (16)),
@@ -2563,7 +2574,7 @@ pub unsafe fn Edit_Team(this: *mut Self) -> i32 {
                 (anon_67_D_MULTI2_H as i32)
             );
         let mut multi3btn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct_2(&raw mut multi3btn, 
+    TextButtonClass::construct_2(&raw mut multi3btn,
                 (anon_68_BUTTON_MULTI3 as i32),
                 c"M3".as_ptr(),
                 ((((1) | (4)) | (8)) | (16)),
@@ -2573,7 +2584,7 @@ pub unsafe fn Edit_Team(this: *mut Self) -> i32 {
                 (anon_67_D_MULTI3_H as i32)
             );
         let mut multi4btn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct_2(&raw mut multi4btn, 
+    TextButtonClass::construct_2(&raw mut multi4btn,
                 (anon_68_BUTTON_MULTI4 as i32),
                 c"M4".as_ptr(),
                 ((((1) | (4)) | (8)) | (16)),
@@ -2583,7 +2594,7 @@ pub unsafe fn Edit_Team(this: *mut Self) -> i32 {
                 (anon_67_D_MULTI4_H as i32)
             );
         let mut roundbtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct_2(&raw mut roundbtn, 
+    TextButtonClass::construct_2(&raw mut roundbtn,
                 (anon_68_BUTTON_ROUNDABOUT as i32),
                 c"Roundabout".as_ptr(),
                 ((((1) | (4)) | (8)) | (16)),
@@ -2593,7 +2604,7 @@ pub unsafe fn Edit_Team(this: *mut Self) -> i32 {
                 (anon_67_D_ROUNDABOUT_H as i32)
             );
         let mut learnbtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct_2(&raw mut learnbtn, 
+    TextButtonClass::construct_2(&raw mut learnbtn,
                 (anon_68_BUTTON_LEARNING as i32),
                 c"Learning".as_ptr(),
                 ((((1) | (4)) | (8)) | (16)),
@@ -2603,7 +2614,7 @@ pub unsafe fn Edit_Team(this: *mut Self) -> i32 {
                 (anon_67_D_LEARNING_H as i32)
             );
         let mut suicidebtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct_2(&raw mut suicidebtn, 
+    TextButtonClass::construct_2(&raw mut suicidebtn,
                 (anon_68_BUTTON_SUICIDE as i32),
                 c"Suicide".as_ptr(),
                 ((((1) | (4)) | (8)) | (16)),
@@ -2613,7 +2624,7 @@ pub unsafe fn Edit_Team(this: *mut Self) -> i32 {
                 (anon_67_D_SUICIDE_H as i32)
             );
         let mut autocreatebtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct_2(&raw mut autocreatebtn, 
+    TextButtonClass::construct_2(&raw mut autocreatebtn,
                 (anon_68_BUTTON_AUTO as i32),
                 c"Autocreate".as_ptr(),
                 ((((1) | (4)) | (8)) | (16)),
@@ -2623,7 +2634,7 @@ pub unsafe fn Edit_Team(this: *mut Self) -> i32 {
                 (anon_67_D_AUTOCREATE_H as i32)
             );
         let mut mercbtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct_2(&raw mut mercbtn, 
+    TextButtonClass::construct_2(&raw mut mercbtn,
                 (anon_68_BUTTON_MERCENARY as i32),
                 c"Mercenary".as_ptr(),
                 ((((1) | (4)) | (8)) | (16)),
@@ -2633,7 +2644,7 @@ pub unsafe fn Edit_Team(this: *mut Self) -> i32 {
                 (anon_67_D_MERCENARY_H as i32)
             );
         let mut prebuiltbtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct_2(&raw mut prebuiltbtn, 
+    TextButtonClass::construct_2(&raw mut prebuiltbtn,
                 (anon_68_BUTTON_PREBUILT as i32),
                 c"Prebuild".as_ptr(),
                 ((((1) | (4)) | (8)) | (16)),
@@ -2643,7 +2654,7 @@ pub unsafe fn Edit_Team(this: *mut Self) -> i32 {
                 (anon_67_D_PREBUILT_H as i32)
             );
         let mut reinforcebtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct_2(&raw mut reinforcebtn, 
+    TextButtonClass::construct_2(&raw mut reinforcebtn,
                 (anon_68_BUTTON_REINFORCE as i32),
                 c"Reinforce".as_ptr(),
                 ((((1) | (4)) | (8)) | (16)),
@@ -2653,7 +2664,7 @@ pub unsafe fn Edit_Team(this: *mut Self) -> i32 {
                 (anon_67_D_REINFORCE_H as i32)
             );
         let mut missionlist1: ListClass = std::mem::zeroed();
-    ListClass::construct(&raw mut missionlist1, 
+    ListClass::construct(&raw mut missionlist1,
                 (anon_68_BUTTON_MISSION1 as i32),
                 (anon_67_D_MISSION1_X as i32),
                 (anon_67_D_MISSION1_Y as i32),
@@ -2664,7 +2675,7 @@ pub unsafe fn Edit_Team(this: *mut Self) -> i32 {
                 (unsafe { Hires_Retrieve(c"BTN-DN.SHP".as_ptr(),) })
             );
         let mut missionlist2: ListClass = std::mem::zeroed();
-    ListClass::construct(&raw mut missionlist2, 
+    ListClass::construct(&raw mut missionlist2,
                 (anon_68_BUTTON_MISSION2 as i32),
                 (anon_67_D_MISSION2_X as i32),
                 (anon_67_D_MISSION2_Y as i32),
@@ -2675,7 +2686,7 @@ pub unsafe fn Edit_Team(this: *mut Self) -> i32 {
                 (unsafe { Hires_Retrieve(c"BTN-DN.SHP".as_ptr(),) })
             );
         let mut addbtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct_2(&raw mut addbtn, 
+    TextButtonClass::construct_2(&raw mut addbtn,
                 (anon_68_BUTTON_ADD as i32),
                 c"Add >>".as_ptr(),
                 ((((1) | (4)) | (8)) | (16)),
@@ -2685,7 +2696,7 @@ pub unsafe fn Edit_Team(this: *mut Self) -> i32 {
                 (anon_67_D_ADD_H as i32)
             );
         let mut insertbtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct_2(&raw mut insertbtn, 
+    TextButtonClass::construct_2(&raw mut insertbtn,
                 (anon_68_BUTTON_INSERT as i32),
                 c"Insert".as_ptr(),
                 ((((1) | (4)) | (8)) | (16)),
@@ -2695,7 +2706,7 @@ pub unsafe fn Edit_Team(this: *mut Self) -> i32 {
                 (anon_67_D_INSERT_H as i32)
             );
         let mut delbtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct_2(&raw mut delbtn, 
+    TextButtonClass::construct_2(&raw mut delbtn,
                 (anon_68_BUTTON_DEL as i32),
                 c"Delete".as_ptr(),
                 ((((1) | (4)) | (8)) | (16)),
@@ -2705,7 +2716,7 @@ pub unsafe fn Edit_Team(this: *mut Self) -> i32 {
                 (anon_67_D_DEL_H as i32)
             );
         let mut arg_edt: EditClass = std::mem::zeroed();
-    EditClass::construct(&raw mut arg_edt, 
+    EditClass::construct(&raw mut arg_edt,
                 (anon_68_BUTTON_ARG as i32),
                 arg_buf.as_mut_ptr(),
                 4,
@@ -2717,7 +2728,7 @@ pub unsafe fn Edit_Team(this: *mut Self) -> i32 {
                 (EditClass_EditType_ALPHANUMERIC as i32)
             );
         let mut membersbtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct_2(&raw mut membersbtn, 
+    TextButtonClass::construct_2(&raw mut membersbtn,
                 (anon_68_BUTTON_MEMBERS as i32),
                 c"Members".as_ptr(),
                 ((((1) | (4)) | (8)) | (16)),
@@ -2727,7 +2738,7 @@ pub unsafe fn Edit_Team(this: *mut Self) -> i32 {
                 (anon_67_D_MEMBERS_H as i32)
             );
         let mut okbtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct_1(&raw mut okbtn, 
+    TextButtonClass::construct_1(&raw mut okbtn,
                 (anon_68_BUTTON_OK as i32),
                 100,
                 ((((1) | (4)) | (8)) | (16)),
@@ -2737,7 +2748,7 @@ pub unsafe fn Edit_Team(this: *mut Self) -> i32 {
                 (anon_67_D_OK_H as i32)
             );
         let mut cancelbtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct_1(&raw mut cancelbtn, 
+    TextButtonClass::construct_1(&raw mut cancelbtn,
                 (anon_68_BUTTON_CANCEL as i32),
                 101,
                 ((((1) | (4)) | (8)) | (16)),
@@ -3358,12 +3369,12 @@ pub unsafe fn Team_Members(this: *mut Self, mut house: HousesType) -> i32 {
         let mut j: i32 = 0_i32;
         let mut lheld: i32 = 0;
         let mut rheld: i32 = 0;
-        let mut tdelay: [i64; 3] = [5_i64, 20_i64, 0_i64];
+        let mut tdelay: [i32; 3] = [5, 20, 0];
         let mut tindex: i32 = 0;
-        let mut heldtime: i64 = 0_i64;
+        let mut heldtime: i32 = 0_i32;
         let mut commands: *mut GadgetClass = std::ptr::null_mut();
         let mut okbtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct_1(&raw mut okbtn, 
+    TextButtonClass::construct_1(&raw mut okbtn,
                 (anon_72_BUTTON_OK as i32),
                 100,
                 ((((1) | (4)) | (8)) | (16)),
@@ -3373,1344 +3384,4 @@ pub unsafe fn Team_Members(this: *mut Self, mut house: HousesType) -> i32 {
                 (anon_71_D_OK_H as i32)
             );
         let mut cancelbtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct_1(&raw mut cancelbtn, 
-                (anon_72_BUTTON_CANCEL as i32),
-                101,
-                ((((1) | (4)) | (8)) | (16)),
-                (anon_71_D_CANCEL_X as i32),
-                (anon_71_D_CANCEL_Y as i32),
-                (anon_71_D_CANCEL_W as i32),
-                (anon_71_D_CANCEL_H as i32)
-            );
-        teamclass = Box::leak(
-            (0..((((20) + (5)) + (22)) as usize))
-                .map(|_| std::ptr::null::<TechnoTypeClass>())
-                .collect::<Box<[*const TechnoTypeClass]>>(),
-        ).as_mut_ptr();
-        teamcount = ({ let mut __v: ::std::vec::Vec<i32> = ::std::vec::from_elem(0_i32, (0..((((20) + (5)) + (22)) as usize)).count()); let __p = __v.as_mut_ptr(); ::std::mem::forget(__v); __p });
-        i = 0;
-        i_id = 0;
-        'loop_: while ((i_id) < (20)) {
-            'for_body: {
-                if (unsafe {
-                    MapEditClass::Verify_House(
-                        this,
-                        house,
-                        (unsafe { InfantryTypeClass::As_Reference(i_id) }) as *const ObjectTypeClass,
-                    )
-                }) {
-                    (*teamclass.offset((i) as isize)) =
-                        (unsafe { InfantryTypeClass::As_Reference(i_id) });
-                    i.postfix_inc();
-                }
-            }
-            i_id.postfix_inc();
-        }
-        a_id = 0;
-        'loop_: while ((a_id) < (5)) {
-            'for_body: {
-                if (unsafe {
-                    MapEditClass::Verify_House(
-                        this,
-                        house,
-                        (unsafe { AircraftTypeClass::As_Reference(a_id) }) as *const ObjectTypeClass,
-                    )
-                }) {
-                    (*teamclass.offset((i) as isize)) =
-                        (unsafe { AircraftTypeClass::As_Reference(a_id) });
-                    i.postfix_inc();
-                }
-            }
-            a_id.postfix_inc();
-        }
-        u_id = 0;
-        'loop_: while ((u_id) < (22)) {
-            'for_body: {
-                if (unsafe {
-                    MapEditClass::Verify_House(
-                        this,
-                        house,
-                        (unsafe { UnitTypeClass::As_Reference(u_id) }) as *const ObjectTypeClass,
-                    )
-                }) {
-                    (*teamclass.offset((i) as isize)) =
-                        (unsafe { UnitTypeClass::As_Reference(u_id) });
-                    i.postfix_inc();
-                }
-            }
-            u_id.postfix_inc();
-        }
-        maxclasses = i;
-        j = 0;
-        'loop_: while ((j) < (maxclasses)) {
-            'for_body: {
-                (*teamcount.offset((j) as isize)) = 0;
-            }
-            j.postfix_inc();
-        }
-        i = 0;
-        'loop_: while ((i) < ((*(*this).CurTeam).ClassCount)) {
-            'for_body: {
-                j = 0;
-                'loop__7: while ((j) < (maxclasses)) {
-                    'for_body_5: {
-                        if (((*(*this).CurTeam).Class[(i) as usize])
-                            == (*teamclass.offset((j) as isize)))
-                        {
-                            (*teamcount.offset((j) as isize)) =
-                                (*(*this).CurTeam).DesiredNum[(i) as usize];
-                            break 'loop__7;
-                        }
-                    }
-                    j.postfix_inc();
-                }
-            }
-            i.postfix_inc();
-        }
-        numclasses = (*(*this).CurTeam).ClassCount;
-        numcols = (((anon_71_D_DIALOG_W as i32) - (16)) / (anon_71_D_PICTURE_W as i32));
-        numrows = ((((maxclasses) + (numcols)) - (1)) / (numcols));
-        dlg_h = (((((((((anon_71_D_MARGIN as i32) + (anon_71_D_TXT6_H as i32))
-            + (anon_71_D_MARGIN as i32))
-            + ((numrows) * (anon_71_D_ROW_H as i32)))
-            + (anon_71_D_MARGIN as i32))
-            + (anon_71_D_TXT6_H as i32))
-            + (anon_71_D_MARGIN as i32))
-            + (anon_71_D_OK_H as i32))
-            + (anon_71_D_MARGIN as i32));
-        if ((dlg_h) > (400)) {
-            dlg_h = 400;
-        }
-        dlg_y = (((400) - (dlg_h)) / (2));
-        dlg_picture_top = ((((dlg_y) + (anon_71_D_MARGIN as i32)) + (anon_71_D_TXT6_H as i32))
-            + (anon_71_D_MARGIN as i32));
-        msg_y = ((((((dlg_y) + (anon_71_D_MARGIN as i32)) + (anon_71_D_TXT6_H as i32))
-            + (anon_71_D_MARGIN as i32))
-            + ((numrows) * (anon_71_D_ROW_H as i32)))
-            + (anon_71_D_MARGIN as i32));
-        okbtn.Y = ((((dlg_y) + (dlg_h)) - (anon_71_D_MARGIN as i32)) - (anon_71_D_OK_H as i32));
-        cancelbtn.Y =
-            ((((dlg_y) + (dlg_h)) - (anon_71_D_MARGIN as i32)) - (anon_71_D_CANCEL_H as i32));
-        (unsafe {
-            Set_Logic_Page((*SeenBuff_8_get_mut()))
-        });
-        if ((((((house as i32) != (HousesType_HOUSE_GOOD as i32))
-            && ((house as i32) != (HousesType_HOUSE_BAD as i32)))
-            && ((house as i32) != (HousesType_HOUSE_MULTI1 as i32)))
-            && ((house as i32) != (HousesType_HOUSE_MULTI2 as i32)))
-            && ((house as i32) != (HousesType_HOUSE_MULTI3 as i32)))
-            && ((house as i32) != (HousesType_HOUSE_MULTI4 as i32))
-        {
-            if (((*ScenPlayer_0_get_mut()) as i32)
-                == (ScenarioPlayerType_SCEN_PLAYER_MPLAYER as i32))
-            {
-                house = HousesType_HOUSE_MULTI1;
-            } else {
-                house = HousesType_HOUSE_GOOD;
-            }
-        }
-        commands = (&raw mut okbtn as *mut GadgetClass);
-        (unsafe { GadgetClass::Add_Tail(&raw mut cancelbtn as *mut GadgetClass, &mut (*commands)) });
-        display = RedrawType_REDRAW_ALL;
-        process = true;
-        'loop_: while process {
-            if (*AllSurfaces_11_get_mut()).SurfacesRestored {
-                (*AllSurfaces_11_get_mut()).SurfacesRestored =
-                    false;
-                display = RedrawType_REDRAW_ALL;
-            }
-            (unsafe { Call_Back() });
-            if (display != 0) {
-                (unsafe { Hide_Mouse() });
-                if ((display as i32) >= (RedrawType_REDRAW_BACKGROUND as i32)) {
-                    (unsafe {
-                        Dialog_Box(
-                            (anon_71_D_DIALOG_X as i32),
-                            dlg_y,
-                            (anon_71_D_DIALOG_W as i32),
-                            dlg_h,
-                        )
-                    });
-                    (unsafe {
-                        Draw_Caption(
-                            0,
-                            (anon_71_D_DIALOG_X as i32),
-                            dlg_y,
-                            (anon_71_D_DIALOG_W as i32),
-                        )
-                    });
-                    (unsafe {
-                        Fancy_Text_Print_31(
-                            c"Team Members".as_ptr(),
-                            (anon_71_D_DIALOG_CX as i32),
-                            ((dlg_y) + (anon_71_D_MARGIN as i32)),
-                            (*CC_GREEN_1_get_mut()),
-                            0,
-                            ((((1) | (4)) | (8)) | (16)),
-                        )
-                    });
-                    i = 0;
-                    'loop__8: while ((i) < (maxclasses)) {
-                        'for_body: {
-                            (unsafe {
-                                let _ptr: *const TechnoTypeClass =
-                                    (*teamclass.offset((i) as isize));
-                                let _index: i32 = i;
-                                let _quant: i32 = (*teamcount.offset((i) as isize));
-                                MapEditClass::Draw_Member(
-                                    this,
-                                    _ptr,
-                                    _index,
-                                    _quant,
-                                    house,
-                                    ((anon_71_D_DIALOG_X as i32) + (16)),
-                                    dlg_picture_top,
-                                )
-                            });
-                        }
-                        i.postfix_inc();
-                    }
-                    if ((curclass as u32) < (maxclasses as u32)) {
-                        (unsafe {
-                            Fancy_Text_Print_30(
-                                (unsafe {
-                                    ObjectTypeClass::Full_Name(
-                                        (&raw const (*(*teamclass.offset((curclass) as isize))) as *const ObjectTypeClass),
-                                    )
-                                }),
-                                ((anon_71_D_DIALOG_X as i32) + ((anon_71_D_DIALOG_W as i32) / (2))),
-                                msg_y,
-                                (*CC_TAN_2_get_mut()),
-                                0,
-                                ((((1) | (4)) | (8)) | (16)),
-                            )
-                        });
-                    }
-                }
-                if ((display as i32) >= (RedrawType_REDRAW_BUTTONS as i32)) {
-                    (unsafe { GadgetClass::Draw_All(&raw mut (*commands)) });
-                }
-                (unsafe { Show_Mouse() });
-                display = RedrawType_REDRAW_NONE;
-            }
-            input = (unsafe { GadgetClass::Input(&raw mut (*commands)) });
-            'switch: {
-                match { input } {
-                    __v if __v == (513) => {
-                        if ((curclass) >= (0)) && ((curclass) < (maxclasses)) {
-                            lheld = 1;
-                            tindex = 2;
-                            heldtime = 0_i64;
-                        }
-                        break 'switch;
-                    }
-                    __v if __v == (514) => {
-                        if ((curclass) >= (0)) && ((curclass) < (maxclasses)) {
-                            rheld = 1;
-                            tindex = 2;
-                            heldtime = 0_i64;
-                        }
-                        break 'switch;
-                    }
-                    __v if __v == ((513) | (16384)) => {
-                        lheld = 0;
-                        break 'switch;
-                    }
-                    __v if __v == ((514) | (16384)) => {
-                        rheld = 0;
-                        break 'switch;
-                    }
-                    __v if __v == ((anon_72_BUTTON_OK as i32) | (32768)) => {
-                        process = false;
-                        break 'switch;
-                    }
-                    __v if __v == ((anon_72_BUTTON_CANCEL as i32) | (32768)) => {
-                        cancel = true;
-                        process = false;
-                        break 'switch;
-                    }
-                    _ => {
-                        i = (((((unsafe { Get_Mouse_X() }) - (16))
-                            - (anon_71_D_DIALOG_X as i32))
-                            / (anon_71_D_PICTURE_W as i32))
-                            + ((((unsafe { Get_Mouse_Y() }) - (dlg_picture_top))
-                                / (anon_71_D_ROW_H as i32))
-                                * (numcols)));
-                        if ((i) != (curclass)) {
-                            curclass = i;
-                            (unsafe { Hide_Mouse() });
-                            (unsafe {
-                                let _y1: i32 = msg_y;
-                                let _y2: i32 = ((msg_y) + (anon_71_D_TXT6_H as i32));
-                                GraphicViewPortClass::Fill_Rect(
-                                    &raw mut (*(*LogicPage_7_get_mut())),
-                                    ((anon_71_D_DIALOG_X as i32) + (8)),
-                                    _y1,
-                                    (((anon_71_D_DIALOG_X as i32) + (anon_71_D_DIALOG_W as i32))
-                                        - (9)),
-                                    _y2,
-                                    0,
-                                )
-                            });
-                            if ((curclass as u32) < (maxclasses as u32)) {
-                                (unsafe {
-                                    Fancy_Text_Print_30(
-                                        (unsafe {
-                                            ObjectTypeClass::Full_Name(
-                                                (&raw const (*(*teamclass
-                                                    .offset((curclass) as isize))) as *const ObjectTypeClass),
-                                            )
-                                        }),
-                                        ((anon_71_D_DIALOG_X as i32)
-                                            + ((anon_71_D_DIALOG_W as i32) / (2))),
-                                        msg_y,
-                                        (*CC_GREEN_1_get_mut()),
-                                        0,
-                                        ((((1) | (4)) | (8)) | (16)),
-                                    )
-                                });
-                            }
-                            lheld = 0;
-                            rheld = 0;
-                            (unsafe { Show_Mouse() });
-                        }
-                        break 'switch;
-                    }
-                }
-            };
-            if (lheld != 0) {
-                if (((unsafe {
-                    TickCountClass::Time(
-                        &raw mut (*TickCount_10_get_mut()),
-                    )
-                }) - (heldtime))
-                    > (tdelay[(tindex) as usize]))
-                {
-                    heldtime = (unsafe {
-                        TickCountClass::Time(
-                            &raw mut (*TickCount_10_get_mut()),
-                        )
-                    });
-                    if (tindex != 0) {
-                        tindex.postfix_dec();
-                    }
-                    if ((*teamcount.offset((curclass) as isize)) == (0)) {
-                        if ((numclasses)
-                            == (TeamTypeClass_TeamTypeClassEnums_MAX_TEAM_CLASSCOUNT as i32))
-                        {
-                            continue 'loop_;
-                        }
-                        numclasses.postfix_inc();
-                    }
-                    (*teamcount.offset((curclass) as isize)).postfix_inc();
-                    (unsafe {
-                        let _ptr: *const TechnoTypeClass = (*teamclass.offset((curclass) as isize));
-                        let _index: i32 = curclass;
-                        let _quant: i32 = (*teamcount.offset((curclass) as isize));
-                        MapEditClass::Draw_Member(
-                            this,
-                            _ptr,
-                            _index,
-                            _quant,
-                            house,
-                            ((anon_71_D_DIALOG_X as i32) + (16)),
-                            dlg_picture_top,
-                        )
-                    });
-                }
-            } else {
-                if (rheld != 0) {
-                    if (((unsafe {
-                        TickCountClass::Time(
-                            &raw mut (*TickCount_10_get_mut()),
-                        )
-                    }) - (heldtime))
-                        > (tdelay[(tindex) as usize]))
-                    {
-                        if (tindex != 0) {
-                            tindex.postfix_dec();
-                        }
-                        heldtime = (unsafe {
-                            TickCountClass::Time(
-                                &raw mut (*TickCount_10_get_mut()),
-                            )
-                        });
-                        if ((*teamcount.offset((curclass) as isize)) > (0)) {
-                            (*teamcount.offset((curclass) as isize)).postfix_dec();
-                            if ((*teamcount.offset((curclass) as isize)) == (0)) {
-                                numclasses.postfix_dec();
-                            }
-                        }
-                        (unsafe {
-                            let _ptr: *const TechnoTypeClass =
-                                (*teamclass.offset((curclass) as isize));
-                            let _index: i32 = curclass;
-                            let _quant: i32 = (*teamcount.offset((curclass) as isize));
-                            MapEditClass::Draw_Member(
-                                this,
-                                _ptr,
-                                _index,
-                                _quant,
-                                house,
-                                ((anon_71_D_DIALOG_X as i32) + (16)),
-                                dlg_picture_top,
-                            )
-                        });
-                    }
-                }
-            }
-        }
-        if !(cancel) {
-            (*(*this).CurTeam).ClassCount = numclasses;
-            i = 0;
-            j = 0;
-            'loop_: while ((j) < (maxclasses)) {
-                'for_body: {
-                    if ((*teamcount.offset((j) as isize)) > (0)) {
-                        (*(*this).CurTeam).DesiredNum[(i) as usize] =
-                            (*teamcount.offset((j) as isize));
-                        (*(*this).CurTeam).Class[(i) as usize] = (*teamclass.offset((j) as isize));
-                        i.postfix_inc();
-                    }
-                }
-                j.postfix_inc();
-            }
-        }
-        (unsafe {
-            GraphicBufferClass::Clear(
-                &raw mut (*HiddenPage_6_get_mut()),
-            )
-        });
-        (unsafe { Flag_To_Redraw(true) });
-        (unsafe { MouseClass::Render(this as *mut MouseClass) });
-        {
-            let mut __p = teamclass;
-            if !__p.is_null() {
-                ::std::mem::drop(Box::from_raw(::std::slice::from_raw_parts_mut(
-                    __p,
-                    cnc_malloc_usable_size(__p as *mut c_void)
-                        / ::std::mem::size_of::<*const TechnoTypeClass>(),
-                )))
-            }
-        };
-        {
-            let mut __p = teamcount;
-            if !__p.is_null() {
-                ::std::mem::drop(Box::from_raw(::std::slice::from_raw_parts_mut(
-                    __p,
-                    cnc_malloc_usable_size(__p as *mut c_void)
-                        / ::std::mem::size_of::<i32>(),
-                )))
-            }
-        };
-        if cancel {
-            return (-1_i32);
-        }
-        return (0);
-    }
-pub unsafe fn Draw_Member(
-        this: *mut Self,
-        mut ptr: *const TechnoTypeClass,
-        mut index: i32,
-        mut quant: i32,
-        mut house: HousesType,
-        mut pic_x: i32,
-        mut pic_y: i32,
-    ) {
-        let mut numcols: i32 =
-            (((anon_71_D_DIALOG_W as i32) - (32)) / (anon_71_D_PICTURE_W as i32));
-        let mut col: i32 = ((index) % (numcols));
-        let mut row: i32 = ((index) / (numcols));
-        let mut x: i32 = ((pic_x) + ((col) * (anon_71_D_PICTURE_W as i32)));
-        let mut y: i32 = ((pic_y) + ((row) * (anon_71_D_ROW_H as i32)));
-        (*WindowList_12_get_mut())[(7) as usize]
-            [(0) as usize] = 0;
-        (*WindowList_12_get_mut())[(7) as usize]
-            [(1) as usize] = 0;
-        (*WindowList_12_get_mut())[(7) as usize]
-            [(2) as usize] = ((640) / (8));
-        (*WindowList_12_get_mut())[(7) as usize]
-            [(3) as usize] = 400;
-        (unsafe { Change_Window(7) });
-        (unsafe { Hide_Mouse() });
-        (unsafe {
-            Draw_Box(
-                x,
-                y,
-                (anon_71_D_PICTURE_W as i32),
-                (anon_71_D_PICTURE_H as i32),
-                1,
-                true,
-            )
-        });
-        (unsafe {
-            TechnoTypeClass::Display(
-                &raw const (*ptr),
-                ((x) + ((anon_71_D_PICTURE_W as i32) / (2))),
-                ((y) + ((anon_71_D_PICTURE_H as i32) / (2))),
-                7,
-                house,
-            )
-        });
-        if ((quant) > (0)) {
-            (unsafe {
-                Fancy_Text_Print_32(
-                    c"%d".as_ptr(),
-                    ((x) + (1)),
-                    (((y) + (anon_71_D_PICTURE_H as i32)) - (16)),
-                    (*CC_GREEN_1_get_mut()),
-                    0,
-                    (((4) | (8)) | (32)),
-                    quant,
-                )
-            });
-        }
-        (unsafe { Show_Mouse() });
-    }
-pub unsafe fn Build_Mission_List(
-        this: *mut Self,
-        mut missioncount: i32,
-        mut missions: *mut TeamMissionTag,
-        mut missionbuf: *mut [c_char; 20],
-        mut list: *mut ListClass,
-    ) {
-        'loop_: while ((unsafe { ListClass::Count(&raw mut (*list)) }) != 0) {
-            (unsafe {
-                let _item: *const c_char =
-                    (unsafe { ListClass::Get_Item(&raw mut (*list), 0) });
-                ListClass::Remove_Item(&raw mut (*list), _item)
-            });
-        }
-        {
-            let mut i: i32 = 0;
-            'loop_: while ((i) < (missioncount)) {
-                'for_body: {
-                    if (((*missions.offset((i) as isize)).Mission as i32)
-                        == (TeamMissionType_TMISSION_MOVE as i32))
-                        || (((*missions.offset((i) as isize)).Mission as i32)
-                            == (TeamMissionType_TMISSION_UNLOAD as i32))
-                    {
-                        (unsafe {
-                            cnc_sprintf(
-                                (*missionbuf.offset((i) as isize)).as_mut_ptr(),
-                                c"%s\t%c".as_ptr(),
-                                Box::new([
-                                    CrtArg::Str((unsafe { TeamTypeClass::Name_From_Mission(
-                                            (*missions.offset((i) as isize)).Mission,
-                                        ) })),
-                                    (((*missions.offset((i) as isize)).Argument)
-                                        + (('A' as c_char) as i32))
-                                        .into(),
-                                ]),
-                            )
-                        });
-                    } else {
-                        (unsafe {
-                            cnc_sprintf(
-                                (*missionbuf.offset((i) as isize)).as_mut_ptr(),
-                                c"%s\t%d".as_ptr(),
-                                Box::new([
-                                    CrtArg::Str((unsafe { TeamTypeClass::Name_From_Mission(
-                                            (*missions.offset((i) as isize)).Mission,
-                                        ) })),
-                                    ((*missions.offset((i) as isize)).Argument).into(),
-                                ]),
-                            )
-                        });
-                    }
-                    (unsafe {
-                        ListClass::Add_Item(
-                            &raw mut (*list),
-                            ((*missionbuf.offset((i) as isize)).as_mut_ptr()).cast_const(),
-                        )
-                    });
-                }
-                i.postfix_inc();
-            }
-        }
-    }
-}
-
-pub unsafe fn CNC_MAPEDTM_TD_Record_Get() -> *mut MapedtmTdStubRecord {
-    return (&raw mut (*record_4_get_mut())
-        as *mut MapedtmTdStubRecord);
-}
-pub unsafe fn CNC_MAPEDTM_TD_Record_Reset() {
-    {
-        let mut byte_0 = ((&raw mut (*record_4_get_mut())
-            as *mut MapedtmTdStubRecord) as *mut c_void) as *mut u8;
-        for offset in 0..::std::mem::size_of::<MapedtmTdStubRecord>() {
-            *byte_0.offset(offset as isize) = 0 as u8;
-        }
-        ((&raw mut (*record_4_get_mut())
-            as *mut MapedtmTdStubRecord) as *mut c_void)
-    };
-    {
-        let mut byte_0 = ((*TeamTable_15_get_mut()).as_mut_ptr()
-            as *mut c_void) as *mut u8;
-        for offset in 0..::std::mem::size_of::<[TeamTypeClass; 64]>() {
-            *byte_0.offset(offset as isize) = 0 as u8;
-        }
-        ((*TeamTable_15_get_mut()).as_mut_ptr()
-            as *mut c_void)
-    };
-    {
-        let mut byte_0 = ((*TypeTable_16_get_mut()).as_mut_ptr()
-            as *mut c_void) as *mut u8;
-        for offset in 0..::std::mem::size_of::<[TechnoTypeClass; 64]>() {
-            *byte_0.offset(offset as isize) = 0 as u8;
-        }
-        ((*TypeTable_16_get_mut()).as_mut_ptr()
-            as *mut c_void)
-    };
-    {
-        let mut byte_0 = ((*HouseTable_17_get_mut()).as_mut_ptr()
-            as *mut c_void) as *mut u8;
-        for offset in 0..::std::mem::size_of::<[HouseTypeClass; 16]>() {
-            *byte_0.offset(offset as isize) = 0 as u8;
-        }
-        ((*HouseTable_17_get_mut()).as_mut_ptr()
-            as *mut c_void)
-    };
-    {
-        let mut byte_0 =
-            ((&raw mut (*KeyboardInstance_18_get_mut())
-                as *mut KeyboardClass) as *mut c_void) as *mut u8;
-        for offset in 0..::std::mem::size_of::<KeyboardClass>() {
-            *byte_0.offset(offset as isize) = 0 as u8;
-        }
-        ((&raw mut (*KeyboardInstance_18_get_mut())
-            as *mut KeyboardClass) as *mut c_void)
-    };
-    {
-        let mut byte_0 = ((*WindowList_12_get_mut()).as_mut_ptr()
-            as *mut c_void) as *mut u8;
-        for offset in 0..::std::mem::size_of::<[[i32; 4]; 16]>() {
-            *byte_0.offset(offset as isize) = 0 as u8;
-        }
-        ((*WindowList_12_get_mut()).as_mut_ptr()
-            as *mut c_void)
-    };
-    {
-        let mut i: i32 = 0;
-        'loop_: while ((i) < (64)) {
-            'for_body: {
-                (*TeamTable_15_get_mut())[(i) as usize]
-                    .IsActive = true;
-                (*TeamTable_15_get_mut())[(i) as usize]
-                    .RecruitPriority = 7;
-                (*TeamTable_15_get_mut())[(i) as usize]
-                    .IsPrebuilt = true;
-                (*TeamTable_15_get_mut())[(i) as usize]
-                    .IsReinforcable = true;
-                (*TeamTable_15_get_mut())[(i) as usize]
-                    .House = HousesType_HOUSE_NONE;
-            }
-            i.postfix_inc();
-        }
-    }
-    {
-        let mut i: i32 = 0;
-        'loop_: while ((i) < (64)) {
-            'for_body: {
-                (*TypeTable_16_get_mut())[(i) as usize].Idx =
-                    i;
-            }
-            i.postfix_inc();
-        }
-    }
-    {
-        let mut suffixes: [*const c_char; 12] = [
-            c"".as_ptr(),
-            c"GDI".as_ptr(),
-            c"NOD".as_ptr(),
-            c"NEU".as_ptr(),
-            c"JP".as_ptr(),
-            c"M1".as_ptr(),
-            c"M2".as_ptr(),
-            c"M3".as_ptr(),
-            c"M4".as_ptr(),
-            c"M5".as_ptr(),
-            c"M6".as_ptr(),
-            c"".as_ptr(),
-        ];
-        {
-            let mut i: i32 = 0;
-            'loop_: while ((i) < (12)) {
-                'for_body: {
-                    (unsafe {
-                        cnc_sprintf((*HouseTable_17_get_mut())
-                                [(i) as usize]
-                                .Suffix
-                                .as_mut_ptr() as *mut c_char, c"%s".as_ptr(), Box::new([CrtArg::Str((suffixes[(i) as usize]))]))
-                    });
-                }
-                i.postfix_inc();
-            }
-        }
-    }
-    (*TeamTypes_3_get_mut()).Count_ = 0;
-    {
-        let mut i: i32 = 0;
-        'loop_: while ((i) < (64)) {
-            'for_body: {
-                (*TeamTypes_3_get_mut()).Items[(i) as usize] =
-                    std::ptr::null_mut();
-            }
-            i.postfix_inc();
-        }
-    }
-    (*WinW_13_get_mut()) = 640;
-    (*WinH_14_get_mut()) = 400;
-    (*record_4_get_mut()).TickValue = 0_i64;
-    (*record_4_get_mut()).VerifyHouseResult = 1;
-    (*record_4_get_mut()).TeamListIndex = -1_i32;
-    (*record_4_get_mut()).Mission1Index = -1_i32;
-    (*record_4_get_mut()).Mission2Index = -1_i32;
-    (*record_4_get_mut()).LastRemoveIdx = -1_i32;
-    (*AllSurfaces_11_get_mut()).SurfacesRestored = false;
-    (*ScenPlayer_0_get_mut()) =
-        ScenarioPlayerType_SCEN_PLAYER_GDI;
-}
-pub unsafe fn CNC_MAPEDTM_TD_NewFails_Set(mut value: i32) {
-    (*record_4_get_mut()).NewTeamFails = value;
-}
-pub unsafe fn CNC_MAPEDTM_TD_Input_Set(mut index: i32, mut keynum: i32) {
-    if ((index) >= (0)) && ((index) < (32)) {
-        (*record_4_get_mut()).InputSeq[(index) as usize] =
-            keynum;
-        if (((index) + (1))
-            > ((*record_4_get_mut()).InputSeqLen))
-        {
-            (*record_4_get_mut()).InputSeqLen =
-                ((index) + (1));
-        }
-    }
-}
-pub unsafe fn CNC_MAPEDTM_TD_Input_Clear() {
-    (*record_4_get_mut()).InputSeqLen = 0;
-    (*record_4_get_mut()).InputPos = 0;
-}
-pub unsafe fn CNC_MAPEDTM_TD_Tick_Set(mut value: i64) {
-    (*record_4_get_mut()).TickValue = value;
-}
-pub unsafe fn CNC_MAPEDTM_TD_Mouse_Set(mut x: i32, mut y: i32) {
-    (*KeyboardInstance_18_get_mut()).MouseQX = x;
-    (*KeyboardInstance_18_get_mut()).MouseQY = y;
-}
-pub unsafe fn CNC_MAPEDTM_TD_Win_Set(mut w: i32, mut h: i32) {
-    (*WinW_13_get_mut()) = w;
-    (*WinH_14_get_mut()) = h;
-}
-pub unsafe fn CNC_MAPEDTM_TD_VerifyHouse_Set(mut result: i32) {
-    (*record_4_get_mut()).VerifyHouseResult = result;
-}
-pub unsafe fn CNC_MAPEDTM_TD_ListIndex_Set(mut which: i32, mut idx: i32) {
-    if ((which) == (0)) {
-        (*record_4_get_mut()).TeamListIndex = idx;
-    } else if ((which) == (1)) {
-        (*record_4_get_mut()).Mission1Index = idx;
-    } else if ((which) == (2)) {
-        (*record_4_get_mut()).Mission2Index = idx;
-    }
-}
-pub unsafe fn CNC_MAPEDTM_TD_Surfaces_Set(mut value: i32) {
-    (*AllSurfaces_11_get_mut()).SurfacesRestored =
-        ((value) != (0));
-}
-pub unsafe fn CNC_MAPEDTM_TD_ScenPlayer_Set(mut value: i32) {
-    (*ScenPlayer_0_get_mut()) =
-        ((value) as ScenarioPlayerType);
-}
-pub unsafe fn team_register(mut idx: i32) {
-    if (((idx) + (1)) > ((*TeamTypes_3_get_mut()).Count_)) {
-        (*TeamTypes_3_get_mut()).Count_ = ((idx) + (1));
-        (*TeamTypes_3_get_mut()).Items[(idx) as usize] =
-            (&mut (*TeamTable_15_get_mut())[(idx) as usize]
-                as *mut TeamTypeClass);
-    }
-}
-pub unsafe fn CNC_MAPEDTM_TD_Team_Set(mut idx: i32, mut field: i32, mut value: i64) {
-    let mut t: *mut TeamTypeClass =
-        (&mut (*TeamTable_15_get_mut())[(idx) as usize]
-            as *mut TeamTypeClass);
-    'switch: {
-        match { field } {
-            __v if __v == 0 => {
-                (*t).IsActive = ((value) != (0_i64));
-                break 'switch;
-            }
-            __v if __v == 1 => {
-                (*t).ClassCount = (value as i32);
-                break 'switch;
-            }
-            __v if __v == 2 => {
-                (*t).Class[(0) as usize] =
-                    (&mut (*TypeTable_16_get_mut())
-                        [(value) as usize] as *mut TechnoTypeClass)
-                        .cast_const();
-                break 'switch;
-            }
-            __v if __v == 3 => {
-                (*t).DesiredNum[(0) as usize] = (value as i32);
-                break 'switch;
-            }
-            __v if __v == 4 => {
-                (*t).Class[(1) as usize] =
-                    (&mut (*TypeTable_16_get_mut())
-                        [(value) as usize] as *mut TechnoTypeClass)
-                        .cast_const();
-                break 'switch;
-            }
-            __v if __v == 5 => {
-                (*t).DesiredNum[(1) as usize] = (value as i32);
-                break 'switch;
-            }
-            __v if __v == 6 => {
-                (*t).Class[(2) as usize] =
-                    (&mut (*TypeTable_16_get_mut())
-                        [(value) as usize] as *mut TechnoTypeClass)
-                        .cast_const();
-                break 'switch;
-            }
-            __v if __v == 7 => {
-                (*t).DesiredNum[(2) as usize] = (value as i32);
-                break 'switch;
-            }
-            __v if __v == 8 => {
-                (*t).Class[(3) as usize] =
-                    (&mut (*TypeTable_16_get_mut())
-                        [(value) as usize] as *mut TechnoTypeClass)
-                        .cast_const();
-                break 'switch;
-            }
-            __v if __v == 9 => {
-                (*t).DesiredNum[(3) as usize] = (value as i32);
-                break 'switch;
-            }
-            __v if __v == 10 => {
-                (*t).Class[(4) as usize] =
-                    (&mut (*TypeTable_16_get_mut())
-                        [(value) as usize] as *mut TechnoTypeClass)
-                        .cast_const();
-                break 'switch;
-            }
-            __v if __v == 11 => {
-                (*t).DesiredNum[(4) as usize] = (value as i32);
-                break 'switch;
-            }
-            __v if __v == 12 => {
-                (*t).RecruitPriority = (value as i32);
-                break 'switch;
-            }
-            __v if __v == 13 => {
-                (*t).MaxAllowed = (value as i32);
-                break 'switch;
-            }
-            __v if __v == 14 => {
-                (*t).InitNum = (value as i32);
-                break 'switch;
-            }
-            __v if __v == 15 => {
-                (*t).Fear = (value as i32);
-                break 'switch;
-            }
-            __v if __v == 16 => {
-                (*t).House = ((value) as HousesType);
-                break 'switch;
-            }
-            __v if __v == 17 => {
-                (*t).MissionCount = (value as i32);
-                break 'switch;
-            }
-            __v if __v == 18 => {
-                (*t).IsRoundAbout = ((value) != (0_i64));
-                break 'switch;
-            }
-            __v if __v == 19 => {
-                (*t).IsLearning = ((value) != (0_i64));
-                break 'switch;
-            }
-            __v if __v == 20 => {
-                (*t).IsSuicide = ((value) != (0_i64));
-                break 'switch;
-            }
-            __v if __v == 21 => {
-                (*t).IsAutocreate = ((value) != (0_i64));
-                break 'switch;
-            }
-            __v if __v == 22 => {
-                (*t).IsMercenary = ((value) != (0_i64));
-                break 'switch;
-            }
-            __v if __v == 23 => {
-                (*t).IsPrebuilt = ((value) != (0_i64));
-                break 'switch;
-            }
-            __v if __v == 24 => {
-                (*t).IsReinforcable = ((value) != (0_i64));
-                break 'switch;
-            }
-            _ => {
-                let mut mi: i32 = (((field) - (25)) / (2));
-                if ((mi) >= (0)) && ((mi) < (20)) {
-                    if ((((field) - (25)) % (2)) == (0)) {
-                        (*t).MissionList[(mi) as usize].Mission = ((value) as TeamMissionType);
-                    } else {
-                        (*t).MissionList[(mi) as usize].Argument = (value as i32);
-                    }
-                }
-                break 'switch;
-            }
-        }
-    };
-    (unsafe { team_register(idx) });
-}
-pub unsafe fn CNC_MAPEDTM_TD_TeamName_Set(mut idx: i32, mut name: *const c_char) {
-    if !(name).is_null() {
-        (unsafe {
-            cnc_sprintf((*TeamTable_15_get_mut())[(idx) as usize]
-                    .IniName
-                    .as_mut_ptr() as *mut c_char, c"%s".as_ptr(), Box::new([CrtArg::Str((name))]))
-        });
-    }
-    (unsafe { team_register(idx) });
-}
-pub unsafe fn CNC_MAPEDTM_TD_Team_Get(mut idx: i32, mut field: i32) -> i64 {
-    let mut t: *mut TeamTypeClass =
-        (&mut (*TeamTable_15_get_mut())[(idx) as usize]
-            as *mut TeamTypeClass);
-    'switch: {
-        match { field } {
-            __v if __v == 0 => {
-                return (if (*t).IsActive { 1 } else { 0 } as i64);
-            }
-            __v if __v == 1 => {
-                return ((*t).ClassCount as i64);
-            }
-            __v if __v == 2 => {
-                return (if !((*t).Class[(0) as usize]).is_null() {
-                    (*(*t).Class[(0) as usize]).Idx
-                } else {
-                    -1_i32
-                } as i64);
-            }
-            __v if __v == 3 => {
-                return ((*t).DesiredNum[(0) as usize] as i64);
-            }
-            __v if __v == 4 => {
-                return (if !((*t).Class[(1) as usize]).is_null() {
-                    (*(*t).Class[(1) as usize]).Idx
-                } else {
-                    -1_i32
-                } as i64);
-            }
-            __v if __v == 5 => {
-                return ((*t).DesiredNum[(1) as usize] as i64);
-            }
-            __v if __v == 6 => {
-                return (if !((*t).Class[(2) as usize]).is_null() {
-                    (*(*t).Class[(2) as usize]).Idx
-                } else {
-                    -1_i32
-                } as i64);
-            }
-            __v if __v == 7 => {
-                return ((*t).DesiredNum[(2) as usize] as i64);
-            }
-            __v if __v == 8 => {
-                return (if !((*t).Class[(3) as usize]).is_null() {
-                    (*(*t).Class[(3) as usize]).Idx
-                } else {
-                    -1_i32
-                } as i64);
-            }
-            __v if __v == 9 => {
-                return ((*t).DesiredNum[(3) as usize] as i64);
-            }
-            __v if __v == 10 => {
-                return (if !((*t).Class[(4) as usize]).is_null() {
-                    (*(*t).Class[(4) as usize]).Idx
-                } else {
-                    -1_i32
-                } as i64);
-            }
-            __v if __v == 11 => {
-                return ((*t).DesiredNum[(4) as usize] as i64);
-            }
-            __v if __v == 12 => {
-                return ((*t).RecruitPriority as i64);
-            }
-            __v if __v == 13 => {
-                return ((*t).MaxAllowed as i64);
-            }
-            __v if __v == 14 => {
-                return ((*t).InitNum as i64);
-            }
-            __v if __v == 15 => {
-                return ((*t).Fear as i64);
-            }
-            __v if __v == 16 => {
-                return (((*t).House as i32) as i64);
-            }
-            __v if __v == 17 => {
-                return ((*t).MissionCount as i64);
-            }
-            __v if __v == 18 => {
-                return (if (*t).IsRoundAbout { 1 } else { 0 } as i64);
-            }
-            __v if __v == 19 => {
-                return (if (*t).IsLearning { 1 } else { 0 } as i64);
-            }
-            __v if __v == 20 => {
-                return (if (*t).IsSuicide { 1 } else { 0 } as i64);
-            }
-            __v if __v == 21 => {
-                return (if (*t).IsAutocreate { 1 } else { 0 } as i64);
-            }
-            __v if __v == 22 => {
-                return (if (*t).IsMercenary { 1 } else { 0 } as i64);
-            }
-            __v if __v == 23 => {
-                return (if (*t).IsPrebuilt { 1 } else { 0 } as i64);
-            }
-            __v if __v == 24 => {
-                return (if (*t).IsReinforcable { 1 } else { 0 } as i64);
-            }
-            _ => {
-                let mut mi: i32 = (((field) - (25)) / (2));
-                if ((mi) >= (0)) && ((mi) < (20)) {
-                    if ((((field) - (25)) % (2)) == (0)) {
-                        return (((*t).MissionList[(mi) as usize].Mission as i32) as i64);
-                    }
-                    return ((*t).MissionList[(mi) as usize].Argument as i64);
-                }
-                return 0_i64;
-            }
-        }
-    };
-    panic!("ub: non-void function does not return a value")
-}
-pub unsafe fn CNC_MAPEDTM_TD_Team_Ptr(mut idx: i32) -> *mut TeamTypeClass {
-    return (&mut (*TeamTable_15_get_mut())[(idx) as usize]
-        as *mut TeamTypeClass);
-}
-pub unsafe fn CNC_MAPEDTM_TD_TypeName_Set(mut global_idx: i32, mut name: *const c_char) {
-    if ((!(name).is_null()) && ((global_idx) >= (0))) && ((global_idx) < (64)) {
-        (unsafe {
-            cnc_sprintf((*TypeTable_16_get_mut())
-                    [(global_idx) as usize]
-                    .IniName
-                    .as_mut_ptr() as *mut c_char, c"%s".as_ptr(), Box::new([CrtArg::Str((name))]))
-        });
-        (*TypeTable_16_get_mut())[(global_idx) as usize]
-            .Name = global_idx;
-    }
-}
-
-pub type anon_61 = u32;
-pub const anon_61_D_DIALOG_W: anon_61 = 528;
-pub const anon_61_D_DIALOG_H: anon_61 = 290;
-pub const anon_61_D_DIALOG_X: anon_61 = 56;
-pub const anon_61_D_DIALOG_Y: anon_61 = 55;
-pub const anon_61_D_DIALOG_CX: anon_61 = 320;
-pub const anon_61_D_TXT8_H: anon_61 = 22;
-pub const anon_61_D_MARGIN: anon_61 = 14;
-pub const anon_61_D_LIST_W: anon_61 = 500;
-pub const anon_61_D_LIST_H: anon_61 = 208;
-pub const anon_61_D_LIST_X: anon_61 = 70;
-pub const anon_61_D_LIST_Y: anon_61 = 91;
-pub const anon_61_D_EDIT_W: anon_61 = 90;
-pub const anon_61_D_EDIT_H: anon_61 = 18;
-pub const anon_61_D_EDIT_X: anon_61 = 77;
-pub const anon_61_D_EDIT_Y: anon_61 = 313;
-pub const anon_61_D_NEW_W: anon_61 = 90;
-pub const anon_61_D_NEW_H: anon_61 = 18;
-pub const anon_61_D_NEW_X: anon_61 = 209;
-pub const anon_61_D_NEW_Y: anon_61 = 313;
-pub const anon_61_D_DELETE_W: anon_61 = 90;
-pub const anon_61_D_DELETE_H: anon_61 = 18;
-pub const anon_61_D_DELETE_X: anon_61 = 341;
-pub const anon_61_D_DELETE_Y: anon_61 = 313;
-pub const anon_61_D_OK_W: anon_61 = 90;
-pub const anon_61_D_OK_H: anon_61 = 18;
-pub const anon_61_D_OK_X: anon_61 = 473;
-pub const anon_61_D_OK_Y: anon_61 = 313;
-pub const anon_61_TEAMTXT_LEN: anon_61 = 43;
-pub type anon_62 = u32;
-pub const anon_62_TEAM_LIST: anon_62 = 100;
-pub const anon_62_BUTTON_EDIT: anon_62 = 101;
-pub const anon_62_BUTTON_NEW: anon_62 = 102;
-pub const anon_62_BUTTON_DELETE: anon_62 = 103;
-pub const anon_62_BUTTON_OK: anon_62 = 104;
-pub type RedrawType = u32;
-pub const RedrawType_REDRAW_NONE: RedrawType = 0;
-pub const RedrawType_REDRAW_BUTTONS: RedrawType = 1;
-pub const RedrawType_REDRAW_BACKGROUND: RedrawType = 2;
-pub const RedrawType_REDRAW_ALL: RedrawType = 2;
-/// `Send + Sync` wrapper for a lowered C++ static's value. See
-/// `fix_static_lazy_cells`.
-#[allow(non_camel_case_types)]
-struct tabs_63_SyncCell<T>(T);
-impl<T> std::ops::Deref for tabs_63_SyncCell<T> {
-    type Target = T;
-    fn deref(&self) -> &T { &self.0 }
-}
-unsafe impl<T> Sync for tabs_63_SyncCell<T> {}
-unsafe impl<T> Send for tabs_63_SyncCell<T> {}
-
-unsafe fn __static_init_tabs_63() -> tabs_63_SyncCell<[i32; 2]> {
-    tabs_63_SyncCell(unsafe {  [120, 180] 
-    })
-}
-
-/// The static, initialised exactly once.
-pub static tabs_63: std::sync::OnceLock<tabs_63_SyncCell<[i32; 2]>> = std::sync::OnceLock::new();
-
-/// Accessor: hands out `&T` so every read site keeps its shape.
-#[allow(non_snake_case)]
-pub unsafe fn tabs_63_get() -> &'static [i32; 2] {
-    &tabs_63.get_or_init(|| unsafe { __static_init_tabs_63() }).0
-}
-
-/// `&mut` accessor for the sites cpp2rust lowered through
-/// `LazyCell::force_mut`. See the note on the cast in
-/// `fix_static_lazy_cells`.
-#[allow(non_snake_case)]
-pub unsafe fn tabs_63_get_mut() -> &'static mut [i32; 2] {
-    let cell = tabs_63.get_or_init(|| unsafe { __static_init_tabs_63() });
-    &mut (*(cell as *const tabs_63_SyncCell<[i32; 2]> as *mut tabs_63_SyncCell<[i32; 2]>)).0
-}
-
-pub type anon_67 = u32;
-pub const anon_67_D_DIALOG_W: anon_67 = 516;
-pub const anon_67_D_DIALOG_H: anon_67 = 376;
-pub const anon_67_D_DIALOG_X: anon_67 = 62;
-pub const anon_67_D_DIALOG_Y: anon_67 = 12;
-pub const anon_67_D_DIALOG_CX: anon_67 = 320;
-pub const anon_67_D_TXT8_H: anon_67 = 22;
-pub const anon_67_D_MARGIN: anon_67 = 14;
-pub const anon_67_D_NAME_W: anon_67 = 120;
-pub const anon_67_D_NAME_H: anon_67 = 18;
-pub const anon_67_D_NAME_X: anon_67 = 176;
-pub const anon_67_D_NAME_Y: anon_67 = 48;
-pub const anon_67_D_PRIORITY_W: anon_67 = 120;
-pub const anon_67_D_PRIORITY_H: anon_67 = 18;
-pub const anon_67_D_PRIORITY_X: anon_67 = 176;
-pub const anon_67_D_PRIORITY_Y: anon_67 = 66;
-pub const anon_67_D_MAXNUM_W: anon_67 = 120;
-pub const anon_67_D_MAXNUM_H: anon_67 = 18;
-pub const anon_67_D_MAXNUM_X: anon_67 = 176;
-pub const anon_67_D_MAXNUM_Y: anon_67 = 84;
-pub const anon_67_D_INITNUM_W: anon_67 = 120;
-pub const anon_67_D_INITNUM_H: anon_67 = 18;
-pub const anon_67_D_INITNUM_X: anon_67 = 176;
-pub const anon_67_D_INITNUM_Y: anon_67 = 102;
-pub const anon_67_D_FEAR_W: anon_67 = 120;
-pub const anon_67_D_FEAR_H: anon_67 = 18;
-pub const anon_67_D_FEAR_X: anon_67 = 176;
-pub const anon_67_D_FEAR_Y: anon_67 = 120;
-pub const anon_67_D_GDI_W: anon_67 = 100;
-pub const anon_67_D_GDI_H: anon_67 = 18;
-pub const anon_67_D_GDI_X: anon_67 = 310;
-pub const anon_67_D_GDI_Y: anon_67 = 75;
-pub const anon_67_D_NOD_W: anon_67 = 100;
-pub const anon_67_D_NOD_H: anon_67 = 18;
-pub const anon_67_D_NOD_X: anon_67 = 310;
-pub const anon_67_D_NOD_Y: anon_67 = 93;
-pub const anon_67_D_NEU_W: anon_67 = 100;
-pub const anon_67_D_NEU_H: anon_67 = 18;
-pub const anon_67_D_NEU_X: anon_67 = 310;
-pub const anon_67_D_NEU_Y: anon_67 = 111;
-pub const anon_67_D_MULTI1_W: anon_67 = 50;
-pub const anon_67_D_MULTI1_H: anon_67 = 18;
-pub const anon_67_D_MULTI1_X: anon_67 = 310;
-pub const anon_67_D_MULTI1_Y: anon_67 = 75;
-pub const anon_67_D_MULTI2_W: anon_67 = 50;
-pub const anon_67_D_MULTI2_H: anon_67 = 18;
-pub const anon_67_D_MULTI2_X: anon_67 = 360;
-pub const anon_67_D_MULTI2_Y: anon_67 = 75;
-pub const anon_67_D_MULTI3_W: anon_67 = 50;
-pub const anon_67_D_MULTI3_H: anon_67 = 18;
-pub const anon_67_D_MULTI3_X: anon_67 = 310;
-pub const anon_67_D_MULTI3_Y: anon_67 = 93;
-pub const anon_67_D_MULTI4_W: anon_67 = 50;
-pub const anon_67_D_MULTI4_H: anon_67 = 18;
-pub const anon_67_D_MULTI4_X: anon_67 = 360;
-pub const anon_67_D_MULTI4_Y: anon_67 = 93;
-pub const anon_67_D_ROUNDABOUT_W: anon_67 = 130;
-pub const anon_67_D_ROUNDABOUT_H: anon_67 = 18;
-pub const anon_67_D_ROUNDABOUT_X: anon_67 = 434;
-pub const anon_67_D_ROUNDABOUT_Y: anon_67 = 38;
-pub const anon_67_D_LEARNING_W: anon_67 = 130;
-pub const anon_67_D_LEARNING_H: anon_67 = 18;
-pub const anon_67_D_LEARNING_X: anon_67 = 434;
-pub const anon_67_D_LEARNING_Y: anon_67 = 56;
-pub const anon_67_D_SUICIDE_W: anon_67 = 130;
-pub const anon_67_D_SUICIDE_H: anon_67 = 18;
-pub const anon_67_D_SUICIDE_X: anon_67 = 434;
-pub const anon_67_D_SUICIDE_Y: anon_67 = 74;
-pub const anon_67_D_AUTOCREATE_W: anon_67 = 130;
-pub const anon_67_D_AUTOCREATE_H: anon_67 = 18;
-pub const anon_67_D_AUTOCREATE_X: anon_67 = 434;
-pub const anon_67_D_AUTOCREATE_Y: anon_67 = 92;
-pub const anon_67_D_MERCENARY_W: anon_67 = 130;
-pub const anon_67_D_MERCENARY_H: anon_67 = 18;
-pub const anon_67_D_MERCENARY_X: anon_67 = 434;
-pub const anon_67_D_MERCENARY_Y: anon_67 = 110;
-pub const anon_67_D_PREBUILT_W: anon_67 = 130;
-pub const anon_67_D_PREBUILT_H: anon_67 = 18;
-pub const anon_67_D_PREBUILT_X: anon_67 = 434;
-pub const anon_67_D_PREBUILT_Y: anon_67 = 128;
-pub const anon_67_D_REINFORCE_W: anon_67 = 130;
-pub const anon_67_D_REINFORCE_H: anon_67 = 18;
-pub const anon_67_D_REINFORCE_X: anon_67 = 434;
-pub const anon_67_D_REINFORCE_Y: anon_67 = 146;
-pub const anon_67_D_MISSION1_W: anon_67 = 180;
-pub const anon_67_D_MISSION1_H: anon_67 = 128;
-pub const anon_67_D_MISSION1_X: anon_67 = 76;
-pub const anon_67_D_MISSION1_Y: anon_67 = 178;
-pub const anon_67_D_MISSION2_W: anon_67 = 180;
-pub const anon_67_D_MISSION2_H: anon_67 = 128;
-pub const anon_67_D_MISSION2_X: anon_67 = 384;
-pub const anon_67_D_MISSION2_Y: anon_67 = 178;
-pub const anon_67_D_ADD_W: anon_67 = 100;
-pub const anon_67_D_ADD_H: anon_67 = 18;
-pub const anon_67_D_ADD_X: anon_67 = 270;
-pub const anon_67_D_ADD_Y: anon_67 = 196;
-pub const anon_67_D_INSERT_W: anon_67 = 100;
-pub const anon_67_D_INSERT_H: anon_67 = 18;
-pub const anon_67_D_INSERT_X: anon_67 = 270;
-pub const anon_67_D_INSERT_Y: anon_67 = 214;
-pub const anon_67_D_DEL_W: anon_67 = 100;
-pub const anon_67_D_DEL_H: anon_67 = 18;
-pub const anon_67_D_DEL_X: anon_67 = 270;
-pub const anon_67_D_DEL_Y: anon_67 = 232;
-pub const anon_67_D_ARG_W: anon_67 = 100;
-pub const anon_67_D_ARG_H: anon_67 = 18;
-pub const anon_67_D_ARG_X: anon_67 = 270;
-pub const anon_67_D_ARG_Y: anon_67 = 250;
-pub const anon_67_D_MEMBERS_W: anon_67 = 100;
-pub const anon_67_D_MEMBERS_H: anon_67 = 18;
-pub const anon_67_D_MEMBERS_X: anon_67 = 98;
-pub const anon_67_D_MEMBERS_Y: anon_67 = 356;
-pub const anon_67_D_CANCEL_W: anon_67 = 100;
-pub const anon_67_D_CANCEL_H: anon_67 = 18;
-pub const anon_67_D_CANCEL_X: anon_67 = 270;
-pub const anon_67_D_CANCEL_Y: anon_67 = 356;
-pub const anon_67_D_OK_W: anon_67 = 100;
-pub const anon_67_D_OK_H: anon_67 = 18;
-pub const anon_67_D_OK_X: anon_67 = 442;
-pub const anon_67_D_OK_Y: anon_67 = 356;
-pub type anon_68 = u32;
-pub const anon_68_BUTTON_NAME: anon_68 = 100;
-pub const anon_68_BUTTON_RECRUIT: anon_68 = 101;
-pub const anon_68_BUTTON_MAXNUM: anon_68 = 102;
-pub const anon_68_BUTTON_INITNUM: anon_68 = 103;
-pub const anon_68_BUTTON_FEAR: anon_68 = 104;
-pub const anon_68_BUTTON_GDI: anon_68 = 105;
-pub const anon_68_BUTTON_NOD: anon_68 = 106;
-pub const anon_68_BUTTON_NEU: anon_68 = 107;
-pub const anon_68_BUTTON_JP: anon_68 = 108;
-pub const anon_68_BUTTON_MULTI1: anon_68 = 109;
-pub const anon_68_BUTTON_MULTI2: anon_68 = 110;
-pub const anon_68_BUTTON_MULTI3: anon_68 = 111;
-pub const anon_68_BUTTON_MULTI4: anon_68 = 112;
-pub const anon_68_BUTTON_MULTI5: anon_68 = 113;
-pub const anon_68_BUTTON_MULTI6: anon_68 = 114;
-pub const anon_68_BUTTON_ROUNDABOUT: anon_68 = 115;
-pub const anon_68_BUTTON_LEARNING: anon_68 = 116;
-pub const anon_68_BUTTON_SUICIDE: anon_68 = 117;
-pub const anon_68_BUTTON_AUTO: anon_68 = 118;
-pub const anon_68_BUTTON_MERCENARY: anon_68 = 119;
-pub const anon_68_BUTTON_PREBUILT: anon_68 = 120;
-pub const anon_68_BUTTON_REINFORCE: anon_68 = 121;
-pub const anon_68_BUTTON_MISSION1: anon_68 = 122;
-pub const anon_68_BUTTON_MISSION2: anon_68 = 123;
-pub const anon_68_BUTTON_ADD: anon_68 = 124;
-pub const anon_68_BUTTON_INSERT: anon_68 = 125;
-pub const anon_68_BUTTON_DEL: anon_68 = 126;
-pub const anon_68_BUTTON_ARG: anon_68 = 127;
-pub const anon_68_BUTTON_MEMBERS: anon_68 = 128;
-pub const anon_68_BUTTON_OK: anon_68 = 129;
-pub const anon_68_BUTTON_CANCEL: anon_68 = 130;
-/// `Send + Sync` wrapper for a lowered C++ static's value. See
-/// `fix_static_lazy_cells`.
-#[allow(non_camel_case_types)]
-struct tabs_69_SyncCell<T>(T);
-impl<T> std::ops::Deref for tabs_69_SyncCell<T> {
-    type Target = T;
-    fn deref(&self) -> &T { &self.0 }
-}
-unsafe impl<T> Sync for tabs_69_SyncCell<T> {}
-unsafe impl<T> Send for tabs_69_SyncCell<T> {}
-
-unsafe fn __static_init_tabs_69() -> tabs_69_SyncCell<[i32; 2]> {
-    tabs_69_SyncCell(unsafe {  [130, 180] 
-    })
-}
-
-/// The static, initialised exactly once.
-pub static tabs_69: std::sync::OnceLock<tabs_69_SyncCell<[i32; 2]>> = std::sync::OnceLock::new();
-
-/// Accessor: hands out `&T` so every read site keeps its shape.
-#[allow(non_snake_case)]
-pub unsafe fn tabs_69_get() -> &'static [i32; 2] {
-    &tabs_69.get_or_init(|| unsafe { __static_init_tabs_69() }).0
-}
-
-/// `&mut` accessor for the sites cpp2rust lowered through
-/// `LazyCell::force_mut`. See the note on the cast in
-/// `fix_static_lazy_cells`.
-#[allow(non_snake_case)]
-pub unsafe fn tabs_69_get_mut() -> &'static mut [i32; 2] {
-    let cell = tabs_69.get_or_init(|| unsafe { __static_init_tabs_69() });
-    &mut (*(cell as *const tabs_69_SyncCell<[i32; 2]> as *mut tabs_69_SyncCell<[i32; 2]>)).0
-}
-pub type anon_71 = u32;
-pub const anon_71_D_DIALOG_W: anon_71 = 608;
-pub const anon_71_D_DIALOG_X: anon_71 = 16;
-pub const anon_71_D_DIALOG_CX: anon_71 = 320;
-pub const anon_71_D_TXT6_H: anon_71 = 14;
-pub const anon_71_D_MARGIN: anon_71 = 14;
-pub const anon_71_D_PICTURE_W: anon_71 = 64;
-pub const anon_71_D_PICTURE_H: anon_71 = 48;
-pub const anon_71_D_ROW_H: anon_71 = 54;
-pub const anon_71_D_OK_W: anon_71 = 100;
-pub const anon_71_D_OK_H: anon_71 = 18;
-pub const anon_71_D_OK_X: anon_71 = 210;
-pub const anon_71_D_OK_Y: anon_71 = 0;
-pub const anon_71_D_CANCEL_W: anon_71 = 100;
-pub const anon_71_D_CANCEL_H: anon_71 = 18;
-pub const anon_71_D_CANCEL_X: anon_71 = 330;
-pub const anon_71_D_CANCEL_Y: anon_71 = 0;
-
-pub type anon_72 = u32;
-pub const anon_72_BUTTON_OK: anon_72 = 100;
-pub const anon_72_BUTTON_CANCEL: anon_72 = 101;
-
-pub unsafe fn __cpp2rust_init_globals() {
-    *record_4_get();
-    *TeamTable_15_get();
-    *TypeTable_16_get();
-    *HouseTable_17_get();
-    *KeyboardInstance_18_get();
-    *LogicPageInstance_19_get();
-    *messageBox_20_get();
-    *GreenInstance_21_get();
-    *TanInstance_22_get();
-    *SeenBuffStorage_23_get();
-    *TeamTypes_3_get();
-    *HiddenPage_6_get();
-    *LogicPage_7_get();
-    *SeenBuff_8_get();
-    *Keyboard_9_get();
-    *CC_GREEN_1_get();
-    *CC_TAN_2_get();
-    *TickCount_10_get();
-    *AllSurfaces_11_get();
-    *ScenPlayer_0_get();
-    *WindowList_12_get();
-    *WinW_13_get();
-    *WinH_14_get();
-}
+    TextButtonClass::construct_1(&raw mut cancel

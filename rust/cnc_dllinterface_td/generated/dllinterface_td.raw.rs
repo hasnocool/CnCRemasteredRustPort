@@ -6,6 +6,14 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub type KindType = u8;
 pub const KindType_KIND_NONE: KindType = 0;
 pub const KindType_KIND_CELL: KindType = 1;
@@ -2243,13 +2251,13 @@ pub unsafe fn XY_Cell_8(mut x: i32, mut y: i32) -> i16 {
     return ((((y) << (6)) | (x)) as i16);
 }
 pub unsafe fn XY_Coord_9(mut x: i32, mut y: i32) -> u32 {
-    return (((((y) as u16) as u64) | ((((x) as u16) as u64) << (16))) as u32);
+    return (((((y) as u16) as u32) | ((((x) as u16) as u32) << (16))) as u32);
 }
 pub unsafe fn Coord_X_10(mut coord: u32) -> i32 {
     return ((((coord) as u16) as i16) as i32);
 }
 pub unsafe fn Coord_Y_11(mut coord: u32) -> i32 {
-    return ((((((coord) as u64) >> (16)) as u16) as i16) as i32);
+    return ((((((coord) as u32) >> (16)) as u16) as i16) as i32);
 }
 pub unsafe fn Cell_X_12(mut cell: i16) -> i32 {
     return (((cell as u32) & (63_u32)) as i32);
@@ -2258,13 +2266,13 @@ pub unsafe fn Cell_Y_13(mut cell: i16) -> i32 {
     return (((cell as u32) >> (6)) as i32);
 }
 pub unsafe fn Cell_Coord_14(mut cell: i16) -> u32 {
-    return ((((((((cell as i32) & (4032)) << (2)) | (128)) as u16) as u64)
-        | ((((((((cell as i32) & (63)) << (1)) + (1)) << (7)) as u16) as u64) << (16)))
+    return ((((((((cell as i32) & (4032)) << (2)) | (128)) as u16) as u32)
+        | ((((((((cell as i32) & (63)) << (1)) + (1)) << (7)) as u16) as u32) << (16)))
         as u32);
 }
 pub unsafe fn XYPixel_Coord_15(mut x: i32, mut y: i32) -> u32 {
-    return ((((((((y as i64) * (256_i64)) / (24_i64)) as i32) as u16) as u64)
-        | (((((((x as i64) * (256_i64)) / (24_i64)) as i32) as u16) as u64) << (16)))
+    return ((((((((y as i32) * (256 as i32)) / (24 as i32)) as i32) as u16) as u32)
+        | (((((((x as i32) * (256 as i32)) / (24 as i32)) as i32) as u16) as u32) << (16)))
         as u32);
 }
 pub unsafe fn Dir_Facing_16(mut facing: DirType) -> i32 {
@@ -2378,9 +2386,9 @@ pub unsafe fn Build_MPlayerID_80(mut c_idx: i32, mut htype: i32) -> u16 {
 pub unsafe fn Coord_Add_82(mut coord1: u32, mut coord2: u32) -> u32 {
     return (((((((*(((&mut coord1 as *mut u32) as *mut i16).offset((1) as isize))) as i32)
         + ((*(((&mut coord2 as *mut u32) as *mut i16).offset((1) as isize))) as i32))
-        as u16) as u64)
+        as u16) as u32)
         | ((((((*((&mut coord1 as *mut u32) as *mut i16)) as i32)
-            + ((*((&mut coord2 as *mut u32) as *mut i16)) as i32)) as u16) as u64)
+            + ((*((&mut coord2 as *mut u32) as *mut i16)) as i32)) as u16) as u32)
             << (16))) as u32);
 }
 #[repr(C)]
@@ -5721,6 +5729,18 @@ pub unsafe fn Write_PCX_File_244(
     (*std::cell::LazyCell::force_mut(&mut *&raw mut Stub_WritePCXCount_236)).postfix_inc();
     return false;
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 impl DynamicVectorClass_ObjectClass_ptr_ {
     pub unsafe fn operator_index_2(this: *mut Self, mut index: i32) -> *mut *mut ObjectClass {
         if ((index) < (0)) || ((index) >= ((*this).Count_)) {
@@ -6293,7 +6313,7 @@ pub unsafe fn CNC_Get_Visible_Page_284(
         return false;
     }
     let mut raw_buffer: *mut u8 = (unsafe { GraphicBufferClass::Get_Buffer(&raw mut (*gbuffer)) });
-    let mut raw_size: i64 = ((unsafe { GraphicBufferClass::Get_Size(&raw mut (*gbuffer)) }) as i64);
+    let mut raw_size: i32 = (unsafe { GraphicBufferClass::Get_Size(&raw mut (*gbuffer)) });
     if (((raw_buffer).is_null())
         || ((unsafe { GraphicBufferClass::Get_Width(&raw mut (*gbuffer)) }) < (view_port_width)))
         || ((unsafe { GraphicBufferClass::Get_Height(&raw mut (*gbuffer)) }) < (view_port_height))
@@ -6787,7 +6807,7 @@ pub unsafe fn GlyphX_Assign_Houses_289() {
                     (0),
                     ((*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerMax_35)) - (1)),
                     (c"dllinterface_td.cpp".as_ptr()).cast_mut(),
-                    897,
+                    900,
                 )
             });
             if house_used[(j) as usize] {
@@ -8296,14 +8316,14 @@ impl DLLExportClass {
         mut efficiency: u32,
         mut build_level: u32,
     ) -> u32 {
-        let mut total: i64 = ((((((leadership).wrapping_mul(40_u32))
+        let mut total: i32 = ((((((leadership).wrapping_mul(40_u32))
             .wrapping_add(((4600) as u32)))
         .wrapping_add(((efficiency).wrapping_mul(14_u32))))
-        .wrapping_div(100_u32)) as i64);
+        .wrapping_div(100_u32)) as i32);
         if !(total != 0) {
             total.postfix_inc();
         }
-        total *= (((build_level).wrapping_add(1_u32)) as i64);
+        total = ((total as u32).wrapping_mul(((build_level).wrapping_add(1_u32)))) as i32;
         return (total as u32);
     }
 }
@@ -15477,7 +15497,7 @@ impl DLLExportClass {
                                                             OverlayClass::construct_1(
                                                                 __p,
                                                                 (unsafe {
-                                                                    Random_Picky_249 ( ( OverlayType_OVERLAY_TIBERIUM1 ) , ( OverlayType_OVERLAY_TIBERIUM12 ) , ( c"dllinterface_td.cpp" .as_ptr() ) .cast_mut() , 7309 , )
+                                                                    Random_Picky_249 ( ( OverlayType_OVERLAY_TIBERIUM1 ) , ( OverlayType_OVERLAY_TIBERIUM12 ) , ( c"dllinterface_td.cpp" .as_ptr() ) .cast_mut() , 7312 , )
                                                                 }),
                                                                 (unsafe {
                                                                     CellClass::Cell_Number(

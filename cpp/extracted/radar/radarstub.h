@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // The closure `radar.cpp` needs from the object model -- the Red Alert
 // copy.
 //
@@ -388,7 +391,7 @@ struct CNC_Radar_Record {
 	int MouseStateCalls;
 	int Overflow;
 	int DelayCalls;
-	long DelayTotal;
+	cnc_long DelayTotal;
 	int CallbackCalls;
 	int EventsCount;
 	CNC_Radar_Event Events[8192];

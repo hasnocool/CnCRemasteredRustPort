@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // The closure `expand.cpp` needs from the object model -- the Tiberian Dawn
 // copy.
 //
@@ -259,7 +262,7 @@ void CNC_Expand_Push(int kind, int a, int b, int c, int d, int e, int f,
 /* The scripted inputs. `expandstub.cpp` (C++) and the crate (Rust) implement
 ** them; the harness sets the same scripts on both sides. */
 int CNC_File_Is_Available(char const *name);
-long CNC_File_Read(char const *name, void *buffer, long size);
+cnc_long CNC_File_Read(char const *name, void *buffer, cnc_long size);
 KeyNumType CNC_Next_Input(void);
 int CNC_Expand_LineHeight(void);
 int CNC_Expand_Font_Height(void);
@@ -440,7 +443,7 @@ class CCFileClass {
 			return(CNC_File_Is_Available(Name));
 		}
 
-		long Read(void *buffer, long size)
+		cnc_long Read(void *buffer, cnc_long size)
 		{
 			return(CNC_File_Read(Name, buffer, size));
 		}

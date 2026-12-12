@@ -39,10 +39,13 @@ What this pre-pass does, deterministically from the pristine source:
 
 Usage: prepare_dllinterface_td.py [DIR]
 """
+import json
 import re
 import subprocess
 import sys
 from pathlib import Path
+
+from class_hierarchy import scan_hierarchy
 
 REPO = Path(__file__).resolve().parent.parent
 DEFAULT = REPO / "cpp" / "extracted" / "dllinterface_td"
@@ -139,6 +142,45 @@ def compile_all(root):
                   file=sys.stderr)
             raise SystemExit(1)
 
+HOIST_ONLY_PAIRS = [
+    ("TechnoClass", "ObjectClass"),
+    ("FootClass", "TechnoClass"),
+    ("InfantryClass", "FootClass"),
+    ("UnitClass", "FootClass"),
+    ("AircraftClass", "FootClass"),
+    ("BuildingClass", "TechnoClass"),
+    ("AnimClass", "ObjectClass"),
+    ("BulletClass", "ObjectClass"),
+    ("OverlayClass", "ObjectClass"),
+    ("SmudgeClass", "ObjectClass"),
+    ("TerrainClass", "ObjectClass"),
+    ("TechnoTypeClass", "ObjectTypeClass"),
+    ("FootTypeClass", "TechnoTypeClass"),
+    ("InfantryTypeClass", "FootTypeClass"),
+    ("UnitTypeClass", "FootTypeClass"),
+    ("BuildingTypeClass", "TechnoTypeClass"),
+    ("AircraftTypeClass", "TechnoTypeClass"),
+    ("OverlayTypeClass", "ObjectTypeClass"),
+    ("SmudgeTypeClass", "ObjectTypeClass"),
+    ("BulletTypeClass", "ObjectTypeClass"),
+    ("TemplateTypeClass", "ObjectTypeClass"),
+]
+
+
+def write_hierarchy(root: Path) -> None:
+    """Write hierarchy.json from the module headers for normalize."""
+    texts = {
+        "dllinterface_td.h": (root / "dllinterface_td.h").read_text(),
+        "dllinterfacestub_td.h": (root / "dllinterfacestub_td.h").read_text(),
+    }
+    manifest = scan_hierarchy(texts, hoist_only_pairs=HOIST_ONLY_PAIRS)
+    keep = set(HOIST_ONLY_PAIRS)
+    manifest["pairs"] = [
+        p for p in manifest["pairs"]
+        if (p["derived"], p["base"]) in keep]
+    (root / "hierarchy.json").write_text(
+        json.dumps(manifest, indent=2) + "\n")
+
 
 def main():
     root = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT
@@ -164,6 +206,7 @@ def main():
         require(on_disk, re.escape(member), member)
 
     compile_all(root)
+    write_hierarchy(root)
     print("prepare_dllinterface_td: OK (%s)" % root)
     return 0
 

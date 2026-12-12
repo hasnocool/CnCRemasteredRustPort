@@ -411,6 +411,34 @@ impl AbstractTypeClass {
                 | ((1_i64) << (HousesType_HOUSE_MULTI8 as i32)))) as i32);
     }
 }
+impl AbstractClass {
+    unsafe fn Name(&self) -> *const libc::c_char {
+        return (c"").as_ptr();
+    }
+}
+impl AbstractClass {
+    unsafe fn Owner(&self) -> HousesType {
+        return HousesType_HOUSE_NONE;
+    }
+}
+impl AbstractClass {
+    unsafe fn Center_Coord(&self) -> u32 {
+        return self.Coord;
+    }
+}
+impl AbstractClass {
+    unsafe fn Target_Coord(&self) -> u32 {
+        return self.Coord;
+    }
+}
+impl AbstractClass {
+    unsafe fn Can_Enter_Cell(&self, _a0: i16, _a1: FacingType) -> MoveType {
+        return MoveType_MOVE_OK;
+    }
+}
+impl AbstractClass {
+    unsafe fn AI(&mut self) {}
+}
 impl BuildingTypeClass {
     pub unsafe fn Width(this: *const Self) -> i32 {
         return ((*std::cell::LazyCell::force_mut(&mut *&raw mut width_12))

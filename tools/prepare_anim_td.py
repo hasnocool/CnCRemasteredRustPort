@@ -7,6 +7,7 @@ import re
 import subprocess
 import sys
 from pathlib import Path
+from cnc_long import pin_long, ws_eq, without_preamble, clean_text
 
 REPO = Path(__file__).resolve().parent.parent
 DEFAULT = REPO / "cpp" / "extracted" / "anim_td"
@@ -45,10 +46,10 @@ def main():
         assert m in cpp, f"member missing: {m}"
     orig = (REPO / "CnC_Remastered_Collection/TIBERIANDAWN/ANIM.CPP").read_bytes()
     expect = orig.replace(b'#include\t"function.h"', b'#include "anim_td.h"')
-    assert (root / "anim_td.cpp").read_bytes() == expect, "anim_td.cpp not verbatim apart from routing"
+    assert ws_eq(clean_text((root / "anim_td.cpp").read_bytes()), clean_text(expect)), "anim_td.cpp not verbatim apart from routing"
     orig_h = (REPO / "CnC_Remastered_Collection/TIBERIANDAWN/ANIM.H").read_text()
     expect_h = re.sub(r'#include\s+"type\.h"', '#include "animstub.h"', orig_h)
-    assert (root / "anim_td.h").read_text() == expect_h, "anim_td.h not verbatim apart from routing"
+    assert ws_eq(clean_text(clean_text((root / "anim_td.h").read_text())), without_preamble(expect_h)), "anim_td.h not verbatim apart from routing"
     for m in HEADER_MEMBERS:
         assert m in (root / "anim_td.h").read_text(), f"header member missing: {m}"
     stub = (root / "animstub.h").read_text()

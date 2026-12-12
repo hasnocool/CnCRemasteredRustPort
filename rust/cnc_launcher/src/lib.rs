@@ -17,9 +17,13 @@
 //! Labels are verbatim: RA expansion strings from `WOLSTRNG.CPP`,
 //! TD strings from `TIBERIANDAWN/CONQUER.H`.
 //!
-//! Actions that would launch the actual game host are not wired to a
-//! host yet; they record an honest status message instead of faking
-//! success.
+//! Actions that would launch the actual game host go through the
+//! [`GameHost`] seam (`set_host`); without a host, or for actions the
+//! host does not implement, they record an honest status message
+//! instead of faking success. [`host::InstallHost`] backs the seam
+//! with a user-supplied C&C Remastered install for scenario maps.
+
+pub mod host;
 
 /// Which game the launcher is hosting menus for.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -265,6 +269,37 @@ pub const TITLE_TICKS: u32 = 100;
 pub const HOST_NOT_WIRED: &str =
     "Game host not wired yet - launcher only mirrors the original menu flow.";
 
+/// A scenario map discovered under a game install's `CNCDATA` tree.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Scenario {
+    /// Display name (the scenario file stem, e.g. `SCG72EA`).
+    pub name: String,
+    /// Filesystem path of the scenario `.INI`.
+    pub path: std::path::PathBuf,
+}
+
+/// Game host seam: the launcher asks a host to do the real work behind
+/// menu actions. Every method returns a human-readable outcome string
+/// for the status line; the default implementations keep the honest
+/// `HOST_NOT_WIRED` behavior, so a partial host only overrides what it
+/// can actually do.
+pub trait GameHost: Send + Sync + std::fmt::Debug {
+    /// Scenarios offered by Load Mission, in display order.
+    fn scenarios(&self, _game: Game) -> Vec<Scenario> {
+        Vec::new()
+    }
+
+    /// Start a new game (campaign/skirmish runtime).
+    fn start_new_game(&self, _game: Game, _difficulty: u8, _side: SideId) -> String {
+        HOST_NOT_WIRED.to_string()
+    }
+
+    /// Load a scenario map; the outcome describes what was loaded.
+    fn load_scenario(&self, _scenario: &Scenario) -> String {
+        HOST_NOT_WIRED.to_string()
+    }
+}
+
 /// Launcher state machine.
 #[derive(Debug, Clone)]
 pub struct Launcher {
@@ -277,6 +312,13 @@ pub struct Launcher {
     /// Last action outcome, shown in the UI status line.
     pub status: String,
     pub should_quit: bool,
+    /// Game host behind menu actions; `None` keeps the honest
+    /// not-wired status messages.
+    pub host: Option<std::sync::Arc<dyn GameHost>>,
+    /// Scenarios discovered for the current Load Mission visit.
+    pub load_scenarios: Vec<Scenario>,
+    /// Selected index into `load_scenarios`.
+    pub scenario: Option<usize>,
     title_ticks: u32,
     /// When true the title page does not auto-advance (screenshots).
     freeze_title: bool,
@@ -298,9 +340,18 @@ impl Launcher {
             mp_kind: None,
             status: String::new(),
             should_quit: false,
+            host: None,
+            load_scenarios: Vec::new(),
+            scenario: None,
             title_ticks: 0,
             freeze_title: false,
         }
+    }
+
+    /// Attach a game host. Menu actions that the host implements will
+    /// call into it; the rest keep the honest not-wired status.
+    pub fn set_host(&mut self, host: std::sync::Arc<dyn GameHost>) {
+        self.host = Some(host);
     }
 
     /// Build a launcher parked on a named screen (screenshot mode).
@@ -335,7 +386,10 @@ impl Launcher {
                 });
                 Screen::Expansion(g)
             }
-            "load" => Screen::Load(g),
+            "load" => {
+                l.enter_load(g);
+                Screen::Load(g)
+            }
             "multiplayer" => {
                 l.mp_kind = Some(MpKind::Skirmish);
                 Screen::Multiplayer(g)
@@ -390,7 +444,7 @@ impl Launcher {
                 self.screen = Screen::Multiplayer(game);
             }
             MenuAction::LoadMission => {
-                self.screen = Screen::Load(game);
+                self.enter_load(game);
             }
             MenuAction::MultiplayerGame => {
                 self.mp_kind = None;
@@ -420,19 +474,45 @@ impl Launcher {
         self.side = Some(side);
     }
 
-    /// Side pick OK: would start a new game. Records the honest
-    /// not-wired status and returns to the main menu.
+    /// Enter the Load Mission screen, discovering scenarios through the
+    /// attached host (empty list when no host or no install is found).
+    fn enter_load(&mut self, game: Game) {
+        self.load_scenarios = self
+            .host
+            .as_ref()
+            .map(|h| h.scenarios(game))
+            .unwrap_or_default();
+        self.scenario = None;
+        self.screen = Screen::Load(game);
+    }
+
+    /// Select a scenario in the Load Mission list. No-op out of range.
+    pub fn choose_scenario(&mut self, index: usize) {
+        if index < self.load_scenarios.len() {
+            self.scenario = Some(index);
+        }
+    }
+
+    /// Side pick OK: asks the host to start a new game when one is
+    /// attached; without a host (or for actions the host does not
+    /// implement) the honest not-wired status is recorded. Returns to
+    /// the main menu either way.
     pub fn confirm_side(&mut self) {
         if let Screen::SidePick(game) = self.screen {
             let side = self.side.map(|s| s.label()).unwrap_or("-");
-            self.status = format!(
-                "New game: {} - {} - difficulty {} ({}). {}",
+            let mut status = format!(
+                "New game: {} - {} - difficulty {} ({})",
                 game.display_name(),
                 side,
                 self.difficulty_level,
-                difficulty_label(self.difficulty_level),
-                HOST_NOT_WIRED
+                difficulty_label(self.difficulty_level)
             );
+            if let (Some(host), Some(side)) = (&self.host, self.side) {
+                status.push_str(&format!(". {}", host.start_new_game(game, self.difficulty_level, side)));
+            } else {
+                status.push_str(&format!(". {HOST_NOT_WIRED}"));
+            }
+            self.status = status;
             self.screen = Screen::MainMenu(game);
         }
     }
@@ -450,10 +530,20 @@ impl Launcher {
         }
     }
 
-    /// Load OK: would open the chosen save. No saves are scanned yet.
+    /// Load OK: asks the host to load the selected scenario. With no
+    /// host, no scenarios, or no selection the status stays honest.
     pub fn confirm_load(&mut self) {
         if let Screen::Load(game) = self.screen {
-            self.status = format!("Load Mission: no saved games scanned yet. {HOST_NOT_WIRED}");
+            self.status = match (&self.host, self.scenario) {
+                (Some(host), Some(index)) => {
+                    let scenario = &self.load_scenarios[index];
+                    format!("Load Mission: {}", host.load_scenario(scenario))
+                }
+                (Some(_), None) if !self.load_scenarios.is_empty() => {
+                    "Load Mission: select a scenario first.".to_string()
+                }
+                _ => format!("Load Mission: no scenario maps found. {HOST_NOT_WIRED}"),
+            };
             self.screen = Screen::MainMenu(game);
         }
     }

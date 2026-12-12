@@ -6,6 +6,26 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub type HousesType = libc::c_char;
 pub const HousesType_HOUSE_NONE: HousesType = -1;
 pub const HousesType_HOUSE_GOOD: HousesType = 0;
@@ -128,19 +148,19 @@ pub unsafe fn Fixed_To_Cardinal_9(mut base: u32, mut fixed: u32) -> u32 {
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
 pub struct TimerClass {
-    pub Accumulated: i64,
-    pub StartedTick: i64,
+    pub Accumulated: i32,
+    pub StartedTick: i32,
     pub StartedFlag: i32,
 }
 impl TimerClass {
-    pub unsafe fn Reset(this: *mut Self, mut start: i32) -> i64 {
-        return (unsafe { TimerClass::Set(this, 0_i64, start) });
+    pub unsafe fn Reset(this: *mut Self, mut start: i32) -> i32 {
+        return (unsafe { TimerClass::Set(this, 0, start) });
     }
 }
 impl DefaultConstructibleUnsafe for TimerClass {
     unsafe fn default_constructor(this: *mut Self) {
-        (&raw mut (*this).Accumulated).write(0_i64);
-        (&raw mut (*this).StartedTick).write(0_i64);
+        (&raw mut (*this).Accumulated).write(0);
+        (&raw mut (*this).StartedTick).write(0);
         (&raw mut (*this).StartedFlag).write(0);
     }
 }
@@ -158,21 +178,21 @@ impl Default for TimerClass {
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
 pub struct CountDownTimerClass {
-    pub DelayTime: i64,
-    pub Accumulated: i64,
-    pub StartedTick: i64,
+    pub DelayTime: i32,
+    pub Accumulated: i32,
+    pub StartedTick: i32,
     pub StartedFlag: i32,
 }
 impl CountDownTimerClass {
-    pub unsafe fn Reset(this: *mut Self, mut start: i32) -> i64 {
-        return (unsafe { CountDownTimerClass::Set(this, 0_i64, start) });
+    pub unsafe fn Reset(this: *mut Self, mut start: i32) -> i32 {
+        return (unsafe { CountDownTimerClass::Set(this, 0, start) });
     }
 }
 impl DefaultConstructibleUnsafe for CountDownTimerClass {
     unsafe fn default_constructor(this: *mut Self) {
-        (&raw mut (*this).DelayTime).write(0_i64);
-        (&raw mut (*this).Accumulated).write(0_i64);
-        (&raw mut (*this).StartedTick).write(0_i64);
+        (&raw mut (*this).DelayTime).write(0);
+        (&raw mut (*this).Accumulated).write(0);
+        (&raw mut (*this).StartedTick).write(0);
         (&raw mut (*this).StartedFlag).write(0);
     }
 }
@@ -232,7 +252,7 @@ impl DestructibleUnsafe for GraphicBufferClass {
 #[memberwise(copy_assign)]
 pub struct FileClass {
     pub CNC_OpenMode: i32,
-    pub CNC_Pos: i64,
+    pub CNC_Pos: i32,
     pub CNC_Name: [libc::c_char; 64],
 }
 impl DestructibleUnsafe for FileClass {
@@ -275,8 +295,8 @@ pub struct HouseClass {
     pub UnitsLost: u32,
     pub BuildingsLost: u32,
     pub HarvestedCredits: u32,
-    pub InitialCredits: i64,
-    pub CNC_AvailableMoney: i64,
+    pub InitialCredits: i32,
+    pub CNC_AvailableMoney: i32,
 }
 #[repr(C)]
 #[derive(
@@ -500,7 +520,7 @@ pub struct ScoreClass {
     pub NHarvested: i32,
     pub GHarvested: i32,
     pub CHarvested: i32,
-    pub ElapsedTime: u64,
+    pub ElapsedTime: u32,
     ChangingGun: *mut u8,
 }
 impl ScoreClass {
@@ -563,7 +583,7 @@ impl ScoreAnimClass {
         });
         (*this).XPos = x;
         (*this).YPos = y;
-        (unsafe { CountDownTimerClass::Set(&raw mut (*this).Timer, 0_i64, 1) });
+        (unsafe { CountDownTimerClass::Set(&raw mut (*this).Timer, 0, 1) });
         (unsafe { CountDownTimerClass::Start(&raw mut (*this).Timer) });
         (*this).DataPtr = data;
     }
@@ -1298,13 +1318,13 @@ impl ScoreClass {
                     [(house) as usize])
                     .cast_const(),
                 std::ptr::null_mut(),
-                0_i64,
+                0_i32,
                 (((0) | (2)) as i32),
                 (*std::cell::LazyCell::force_mut(&mut *&raw mut Palette_18)),
             )
         });
         let mut minutes: u32 = ((((*this).ElapsedTime)
-            .wrapping_div(((((60) * (60)) as i64) as u64))) as u32)
+            .wrapping_div(((((60) * (60)) as i32) as u32))) as u32)
             .wrapping_add(1_u32);
         let mut leadership: u32 = 0_u32;
         let mut index: i32 = 0_i32;
@@ -1372,14 +1392,14 @@ impl ScoreClass {
             leadership = 100_u32;
         }
         let mut gharv: i32 = (*this).GHarvested;
-        let mut init: i32 = ((*(*std::cell::LazyCell::force_mut(&mut *&raw mut PlayerPtr_23)))
-            .InitialCredits as i32);
-        let mut cred: i32 = ((unsafe {
+        let mut init: i32 =
+            (*(*std::cell::LazyCell::force_mut(&mut *&raw mut PlayerPtr_23))).InitialCredits;
+        let mut cred: i32 = (unsafe {
             HouseClass::Available_Money(
                 &raw const (*(*std::cell::LazyCell::force_mut(&mut *&raw mut PlayerPtr_23))
                     .cast_const()),
             )
-        }) as i32);
+        });
         let mut efficiency: u32 = (unsafe {
             let _base: u32 = (((if ((house) == (HousesType_HOUSE_GOOD as i32)) {
                 (*this).GHarvested
@@ -1407,15 +1427,16 @@ impl ScoreClass {
         if ((efficiency) > (100_u32)) {
             efficiency = 100_u32;
         }
-        let mut total: i64 = ((((((leadership).wrapping_mul(40_u32))
+        let mut total: i32 = ((((((leadership).wrapping_mul(40_u32))
             .wrapping_add(((4600) as u32)))
         .wrapping_add(((efficiency).wrapping_mul(14_u32))))
-        .wrapping_div(100_u32)) as i64);
+        .wrapping_div(100_u32)) as i32);
         if !(total != 0) {
             total.postfix_inc();
         }
-        total *= (((*std::cell::LazyCell::force_mut(&mut *&raw mut BuildLevel_3))
-            .wrapping_add(1_u32)) as i64);
+        total = ((total as u32).wrapping_mul(
+            ((*std::cell::LazyCell::force_mut(&mut *&raw mut BuildLevel_3)).wrapping_add(1_u32)),
+        )) as i32;
         if ((house) == (HousesType_HOUSE_GOOD as i32)) {
             yellowptr = (unsafe { MixFileClass::Retrieve(c"BAR3YLW.SHP".as_ptr()) });
             redptr = (unsafe { MixFileClass::Retrieve(c"BAR3RED.SHP".as_ptr()) });
@@ -1617,11 +1638,11 @@ impl ScoreClass {
             )
         });
         (unsafe { Call_Back_Delay_86(13) });
-        max = ((if ((leadership as i64) > (efficiency as i64)) {
-            (leadership as i64)
+        max = (if ((leadership as i32) > (efficiency as i32)) {
+            (leadership as i32)
         } else {
-            (efficiency as i64)
-        }) as i32);
+            (efficiency as i32)
+        });
         let mut scorecounter: i32 = 0;
         (unsafe { Keyboard::Clear() });
         (unsafe {
@@ -1705,12 +1726,12 @@ impl ScoreClass {
                             this,
                             (c"%3d".as_ptr()).cast_mut(),
                             scorecounter,
-                            (total as i32),
+                            total,
                             264,
                             50,
                         )
                     });
-                    scorecounter = ((scorecounter as i64) + ((total) / (100_i64))) as i32;
+                    scorecounter += ((total) / (100));
                 }
                 (unsafe { ScoreClass::Print_Minutes(this, (minutes as i32)) });
                 (unsafe { Call_Back_Delay_86(1) });
@@ -1736,8 +1757,8 @@ impl ScoreClass {
             i.postfix_inc();
         }
         (unsafe {
-            let _percent: i32 = (total as i32);
-            let _max: i32 = (total as i32);
+            let _percent: i32 = total;
+            let _max: i32 = total;
             ScoreClass::Count_Up_Print(this, (c"%3d".as_ptr()).cast_mut(), _percent, _max, 264, 50)
         });
         (unsafe { Call_Back_Delay_86(60) });
@@ -2042,7 +2063,7 @@ impl ScoreClass {
                     (unsafe {
                         file.Write(
                             ((&mut hallfame[(i) as usize] as *mut Fame) as *const ::libc::c_void),
-                            (::std::mem::size_of::<Fame>() as i64),
+                            (::std::mem::size_of::<Fame>() as i32),
                         )
                     });
                 }
@@ -2057,20 +2078,20 @@ impl ScoreClass {
                 (unsafe {
                     file.Read(
                         ((&mut hallfame[(i) as usize] as *mut Fame) as *mut ::libc::c_void),
-                        (::std::mem::size_of::<Fame>() as i64),
+                        (::std::mem::size_of::<Fame>() as i32),
                     )
                 });
             }
             i.postfix_inc();
         }
         (unsafe { file.Close() });
-        if ((hallfame[((7) - (1)) as usize].score as i64) >= (total)) {
+        if ((hallfame[((7) - (1)) as usize].score) >= (total)) {
             hallfame[((7) - (1)) as usize].score = 0;
         }
         index = 0;
         'loop_: while ((index) < (7)) {
             'for_body: {
-                if ((total) > (hallfame[(index) as usize].score as i64)) {
+                if ((total) > (hallfame[(index) as usize].score)) {
                     if ((index) < ((7) - (1))) {
                         i = ((7) - (1));
                         'loop_: while ((i) > (index)) {
@@ -2080,7 +2101,7 @@ impl ScoreClass {
                             i.postfix_dec();
                         }
                     }
-                    hallfame[(index) as usize].score = (total as i32);
+                    hallfame[(index) as usize].score = total;
                     hallfame[(index) as usize].level =
                         ((*std::cell::LazyCell::force_mut(&mut *&raw mut Scenario_4)) as i32);
                     {
@@ -2216,7 +2237,7 @@ impl ScoreClass {
                     (unsafe {
                         file.Write(
                             ((&mut hallfame[(i) as usize] as *mut Fame) as *const ::libc::c_void),
-                            (::std::mem::size_of::<Fame>() as i64),
+                            (::std::mem::size_of::<Fame>() as i32),
                         )
                     });
                 }
@@ -2416,9 +2437,9 @@ static mut _bldgny_71: std::cell::LazyCell<[i32; 2]> =
 pub unsafe fn Cycle_Wait_Click_91() {
     let mut counter: i32 = 0;
     let mut minclicks: i32 = 20;
-    let mut timingtime: u64 = ((unsafe {
+    let mut timingtime: u32 = ((unsafe {
         TimerClass::Time(&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut TickCount_11)))
-    }) as u64);
+    }) as u32);
     (unsafe { Keyboard::Clear() });
     'loop_: while (minclicks != 0)
         || ((!(unsafe { Check_Key_89() }))
@@ -3501,12 +3522,12 @@ impl ScoreClass {
                 __p
             })
         });
-        min = (((unsafe {
+        min = ((unsafe {
             HouseClass::Available_Money(
                 &raw const (*(*std::cell::LazyCell::force_mut(&mut *&raw mut PlayerPtr_23))
                     .cast_const()),
             )
-        }) / (100_i64)) as i32);
+        }) / (100));
         i = -50_i32;
         (unsafe {
             let _x: i32 = ((2)
@@ -3533,7 +3554,7 @@ impl ScoreClass {
         });
         let mut __do_while = true;
         'loop_: while __do_while
-            || ((i as i64)
+            || ((i)
                 < (unsafe {
                     HouseClass::Available_Money(
                         &raw const (*(*std::cell::LazyCell::force_mut(
@@ -3550,8 +3571,8 @@ impl ScoreClass {
                     &raw const (*(*std::cell::LazyCell::force_mut(&mut *&raw mut PlayerPtr_23))
                         .cast_const()),
                 )
-            }) - (i as i64))
-                > (100_i64))
+            }) - (i))
+                > (100))
             {
                 add += 15;
             }
@@ -3560,8 +3581,8 @@ impl ScoreClass {
                     &raw const (*(*std::cell::LazyCell::force_mut(&mut *&raw mut PlayerPtr_23))
                         .cast_const()),
                 )
-            }) - (i as i64))
-                > (1000_i64))
+            }) - (i))
+                > (1000))
             {
                 add += 30;
             }
@@ -3582,28 +3603,28 @@ impl ScoreClass {
                     this,
                     (c"%d".as_ptr()).cast_mut(),
                     i,
-                    ((unsafe {
+                    (unsafe {
                         HouseClass::Available_Money(
                             &raw const (*(*std::cell::LazyCell::force_mut(
                                 &mut *&raw mut PlayerPtr_23,
                             ))
                             .cast_const()),
                         )
-                    }) as i32),
+                    }),
                     _xpos,
                     _ypos,
                 )
             });
             (unsafe { Call_Back_Delay_86(2) });
             if (unsafe { Check_Key_89() }) {
-                i = (((unsafe {
+                i = ((unsafe {
                     HouseClass::Available_Money(
                         &raw const (*(*std::cell::LazyCell::force_mut(
                             &mut *&raw mut PlayerPtr_23,
                         ))
                         .cast_const()),
                     )
-                }) - (5_i64)) as i32);
+                }) - (5));
                 (unsafe { Keyboard::Clear() });
             }
         }
@@ -4018,7 +4039,7 @@ pub unsafe fn Animate_Cursor_109(mut pos: i32, mut ypos: i32) {
         (unsafe {
             CountDownTimerClass::Set(
                 &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut _timer_113)),
-                5_i64,
+                5,
                 1,
             )
         });
@@ -4325,7 +4346,7 @@ pub unsafe fn Call_Back_Delay_86(mut time: i32) {
     if ((*std::cell::LazyCell::force_mut(&mut *&raw mut ControlQ_51)) != 0) {
         time = 0;
     }
-    (unsafe { CountDownTimerClass::Set(&raw mut cd, (time as i64), 1) });
+    (unsafe { CountDownTimerClass::Set(&raw mut cd, time, 1) });
     (*std::cell::LazyCell::force_mut(&mut *&raw mut StreamLowImpact_58)) = (true as i32);
     let mut __do_while = true;
     'loop_: while __do_while || ((unsafe { CountDownTimerClass::Time(&raw mut cd) }) != 0) {
@@ -4471,7 +4492,7 @@ pub unsafe fn Multi_Score_Presentation_118() {
         Open_Animation_76(
             c"MLTIPLYR.WSA".as_ptr(),
             std::ptr::null_mut(),
-            0_i64,
+            0_i32,
             (((0) | (2)) as i32),
             (*std::cell::LazyCell::force_mut(&mut *&raw mut Palette_18)),
         )
@@ -4864,7 +4885,7 @@ unsafe impl ScoreAnimClass for MultiStagePrintClass {
         }
         (*std::cell::LazyCell::force_mut(&mut *&raw mut StillUpdating_40)) = true;
         if !((unsafe { CountDownTimerClass::Time(&raw mut self.Timer) }) != 0) {
-            (unsafe { CountDownTimerClass::Set(&raw mut self.Timer, 1_i64, 1) });
+            (unsafe { CountDownTimerClass::Set(&raw mut self.Timer, 1, 1) });
             {
                 let wibble: i32 = 0;
                 'loop_: while ((wibble) < (10)) {
@@ -5057,7 +5078,7 @@ unsafe impl ScoreAnimClass for MultiStagePrintClass {
         }
         (*std::cell::LazyCell::force_mut(&mut *&raw mut StillUpdating_40)) = true;
         if !((unsafe { CountDownTimerClass::Time(&raw mut self.Timer) }) != 0) {
-            (unsafe { CountDownTimerClass::Set(&raw mut self.Timer, 1_i64, 1) });
+            (unsafe { CountDownTimerClass::Set(&raw mut self.Timer, 1, 1) });
             {
                 let wibble: i32 = 0;
                 'loop_: while ((wibble) < (10)) {
@@ -5208,7 +5229,7 @@ unsafe impl ScoreAnimClass for ScoreCredsClass {
         let oldpage: *mut GraphicViewPortClass = std::ptr::null_mut();
         if !((unsafe { CountDownTimerClass::Time(&raw mut self.Timer) }) != 0) {
             (unsafe {
-                let _value: i64 = (self.TimerReset as i64);
+                let _value: i32 = self.TimerReset;
                 CountDownTimerClass::Set(&raw mut self.Timer, _value, 1)
             });
             if ((*self.Stage.prefix_inc()) >= (self.MaxStage)) {
@@ -5276,7 +5297,7 @@ unsafe impl ScoreAnimClass for ScoreCredsClass {
         let oldpage: *mut GraphicViewPortClass = std::ptr::null_mut();
         if !((unsafe { CountDownTimerClass::Time(&raw mut self.Timer) }) != 0) {
             (unsafe {
-                let _value: i64 = (self.TimerReset as i64);
+                let _value: i32 = self.TimerReset;
                 CountDownTimerClass::Set(&raw mut self.Timer, _value, 1)
             });
             if ((*self.Stage.prefix_inc()) >= (self.MaxStage)) {
@@ -5390,7 +5411,7 @@ unsafe impl ScoreAnimClass for ScorePrintClass {
         }
         (*std::cell::LazyCell::force_mut(&mut *&raw mut StillUpdating_40)) = true;
         if !((unsafe { CountDownTimerClass::Time(&raw mut self.Timer) }) != 0) {
-            (unsafe { CountDownTimerClass::Set(&raw mut self.Timer, 1_i64, 1) });
+            (unsafe { CountDownTimerClass::Set(&raw mut self.Timer, 1, 1) });
             let pos: i32 = ((self.XPos) + ((self.Stage) * (6)));
             if (self.Stage != 0) {
                 (*std::cell::LazyCell::force_mut(&mut *&raw mut localstr_37))[(0) as usize] =
@@ -5562,7 +5583,7 @@ unsafe impl ScoreAnimClass for ScorePrintClass {
         }
         (*std::cell::LazyCell::force_mut(&mut *&raw mut StillUpdating_40)) = true;
         if !((unsafe { CountDownTimerClass::Time(&raw mut self.Timer) }) != 0) {
-            (unsafe { CountDownTimerClass::Set(&raw mut self.Timer, 1_i64, 1) });
+            (unsafe { CountDownTimerClass::Set(&raw mut self.Timer, 1, 1) });
             let pos: i32 = ((self.XPos) + ((self.Stage) * (6)));
             if (self.Stage != 0) {
                 (*std::cell::LazyCell::force_mut(&mut *&raw mut localstr_37))[(0) as usize] =
@@ -5690,7 +5711,7 @@ unsafe impl ScoreAnimClass for ScorePrintClass {
 unsafe impl ScoreAnimClass for ScoreScaleClass {
     unsafe fn Update(&mut self) {
         if !((unsafe { CountDownTimerClass::Time(&raw mut self.Timer) }) != 0) {
-            (unsafe { CountDownTimerClass::Set(&raw mut self.Timer, 1_i64, 1) });
+            (unsafe { CountDownTimerClass::Set(&raw mut self.Timer, 1, 1) });
             if ((self.Stage) != (5)) {
                 (unsafe {
                     let _sx: i32 = (((*std::cell::LazyCell::force_mut(&mut *&raw mut _destx_46))
@@ -5824,7 +5845,7 @@ unsafe impl ScoreAnimClass for ScoreScaleClass {
     }
     unsafe fn Update(&mut self) {
         if !((unsafe { CountDownTimerClass::Time(&raw mut self.Timer) }) != 0) {
-            (unsafe { CountDownTimerClass::Set(&raw mut self.Timer, 1_i64, 1) });
+            (unsafe { CountDownTimerClass::Set(&raw mut self.Timer, 1, 1) });
             if ((self.Stage) != (5)) {
                 (unsafe {
                     let _sx: i32 = (((*std::cell::LazyCell::force_mut(&mut *&raw mut _destx_46))
@@ -5962,7 +5983,7 @@ unsafe impl ScoreAnimClass for ScoreTimeClass {
         let oldpage: *mut GraphicViewPortClass = std::ptr::null_mut();
         if !((unsafe { CountDownTimerClass::Time(&raw mut self.Timer) }) != 0) {
             (unsafe {
-                let _value: i64 = (self.TimerReset as i64);
+                let _value: i32 = self.TimerReset;
                 CountDownTimerClass::Set(&raw mut self.Timer, _value, 1)
             });
             if ((*self.Stage.prefix_inc()) >= (self.MaxStage)) {
@@ -5997,7 +6018,7 @@ unsafe impl ScoreAnimClass for ScoreTimeClass {
         let oldpage: *mut GraphicViewPortClass = std::ptr::null_mut();
         if !((unsafe { CountDownTimerClass::Time(&raw mut self.Timer) }) != 0) {
             (unsafe {
-                let _value: i64 = (self.TimerReset as i64);
+                let _value: i32 = self.TimerReset;
                 CountDownTimerClass::Set(&raw mut self.Timer, _value, 1)
             });
             if ((*self.Stage.prefix_inc()) >= (self.MaxStage)) {

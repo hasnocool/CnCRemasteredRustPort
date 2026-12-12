@@ -111,24 +111,22 @@ fn protocol_constants_and_sizes() {
     assert_eq!(HousesType_HOUSE_GOOD, 0);
     assert_eq!(HousesType_HOUSE_BAD, 1);
     // GlobalPacketType: Command + Name + the shipped union overlay
-    // sized by its largest member (ScenarioInfo, 56 bytes) = 72
-    // bytes on this ABI, harness-verified.
-    assert_eq!(std::mem::size_of::<GlobalPacketType>(), 72);
-    assert_eq!(std::mem::size_of::<IPXAddressClass>(), 10);
+    // sized by its largest member (ScenarioInfo, 56 bytes) = 68
+    // bytes with Win32 `long` pinned to 32 bits, harness-verified.
+    assert_eq!(std::mem::size_of::<GlobalPacketType>(), 68);
     // NodeNameType (SESSION.H:230): Name + Address + the union
-    // overlay sized by Game (IsOpen + LastTime + Version = 24
-    // bytes on this ABI) = 48 bytes, harness-verified. Game,
+    // bytes on this ABI) = 36 bytes with `long` pinned to 32 bits, harness-verified. Game,
     // Player and Chat all start at the union offset.
-    assert_eq!(std::mem::size_of::<NodeNameType>(), 48);
+    assert_eq!(std::mem::size_of::<NodeNameType>(), 36);
     assert_eq!(std::mem::offset_of!(NodeNameType, Address), 12);
     assert_eq!(std::mem::offset_of!(NodeNameType, U), 24);
     assert_eq!(std::mem::offset_of!(NodeNameType, U.Game), 24);
-    assert_eq!(std::mem::offset_of!(NodeNameType, U.Game.LastTime), 32);
-    assert_eq!(std::mem::offset_of!(NodeNameType, U.Game.Version), 40);
+    assert_eq!(std::mem::offset_of!(NodeNameType, U.Game.LastTime), 28);
+    assert_eq!(std::mem::offset_of!(NodeNameType, U.Game.Version), 32);
     assert_eq!(std::mem::offset_of!(NodeNameType, U.Player), 24);
     assert_eq!(std::mem::offset_of!(NodeNameType, U.Player.Color), 25);
     assert_eq!(std::mem::offset_of!(NodeNameType, U.Chat), 24);
-    assert_eq!(std::mem::offset_of!(NodeNameType, U.Chat.LastChance), 32);
+    assert_eq!(std::mem::offset_of!(NodeNameType, U.Chat.LastChance), 28);
     // Overlay: Player.House and Game.IsOpen share offset 0.
     let mut node = NodeNameType::default();
     unsafe {

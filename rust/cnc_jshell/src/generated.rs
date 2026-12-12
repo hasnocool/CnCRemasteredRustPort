@@ -95,7 +95,7 @@ impl Default for RGBClass {
         unsafe {
             {
                 let mut __v: RGBClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -148,7 +148,7 @@ impl Default for PaletteClass {
         unsafe {
             {
                 let mut __v: PaletteClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -177,7 +177,7 @@ impl Default for BufferClass {
         unsafe {
             {
                 let mut __v: BufferClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -253,7 +253,7 @@ impl Default for FileClass {
         unsafe {
             {
                 let mut __v: FileClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -267,6 +267,7 @@ pub struct CCFileClass {
     pub Position: i32,
     pub OpenFlag: i32,
     pub Rights: i32,
+
     pub Name: [c_char; 64],
 }
 impl CCFileClass {
@@ -290,7 +291,7 @@ impl Default for CCFileClass {
         unsafe {
             {
                 let mut __v: CCFileClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -363,7 +364,7 @@ unsafe impl<T> Sync for _icon_9_SyncCell<T> {}
 unsafe impl<T> Send for _icon_9_SyncCell<T> {}
 
 unsafe fn __static_init__icon_9() -> _icon_9_SyncCell<[u8; 9]> {
-    _icon_9_SyncCell(unsafe {  [0_u8; 9] 
+    _icon_9_SyncCell(unsafe {  [0_u8; 9]
     })
 }
 

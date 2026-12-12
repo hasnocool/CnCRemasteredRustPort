@@ -1,4 +1,12 @@
 use std::ffi::{c_void};
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub type MemoryFlagType = u32;
 pub const MemoryFlagType_MEM_NORMAL: MemoryFlagType = 0;
 pub const MemoryFlagType_MEM_NEW: MemoryFlagType = 1;
@@ -18,7 +26,7 @@ unsafe impl<T> Sync for AllocCount_0_SyncCell<T> {}
 unsafe impl<T> Send for AllocCount_0_SyncCell<T> {}
 
 unsafe fn __static_init_AllocCount_0() -> AllocCount_0_SyncCell<i32> {
-    AllocCount_0_SyncCell(unsafe {  0 
+    AllocCount_0_SyncCell(unsafe {  0
     })
 }
 
@@ -51,7 +59,7 @@ unsafe impl<T> Sync for FreeCount_1_SyncCell<T> {}
 unsafe impl<T> Send for FreeCount_1_SyncCell<T> {}
 
 unsafe fn __static_init_FreeCount_1() -> FreeCount_1_SyncCell<i32> {
-    FreeCount_1_SyncCell(unsafe {  0 
+    FreeCount_1_SyncCell(unsafe {  0
     })
 }
 
@@ -83,17 +91,17 @@ impl<T> std::ops::Deref for LastAllocSize_2_SyncCell<T> {
 unsafe impl<T> Sync for LastAllocSize_2_SyncCell<T> {}
 unsafe impl<T> Send for LastAllocSize_2_SyncCell<T> {}
 
-unsafe fn __static_init_LastAllocSize_2() -> LastAllocSize_2_SyncCell<u64> {
-    LastAllocSize_2_SyncCell(unsafe {  0_u64 
+unsafe fn __static_init_LastAllocSize_2() -> LastAllocSize_2_SyncCell<u32> {
+    LastAllocSize_2_SyncCell(unsafe {  0_u32
     })
 }
 
 /// The static, initialised exactly once.
-pub static LastAllocSize_2: std::sync::OnceLock<LastAllocSize_2_SyncCell<u64>> = std::sync::OnceLock::new();
+pub static LastAllocSize_2: std::sync::OnceLock<LastAllocSize_2_SyncCell<u32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn LastAllocSize_2_get() -> &'static u64 {
+pub unsafe fn LastAllocSize_2_get() -> &'static u32 {
     &LastAllocSize_2.get_or_init(|| unsafe { __static_init_LastAllocSize_2() }).0
 }
 
@@ -101,9 +109,9 @@ pub unsafe fn LastAllocSize_2_get() -> &'static u64 {
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn LastAllocSize_2_get_mut() -> &'static mut u64 {
+pub unsafe fn LastAllocSize_2_get_mut() -> &'static mut u32 {
     let cell = LastAllocSize_2.get_or_init(|| unsafe { __static_init_LastAllocSize_2() });
-    &mut (*(cell as *const LastAllocSize_2_SyncCell<u64> as *mut LastAllocSize_2_SyncCell<u64>)).0
+    &mut (*(cell as *const LastAllocSize_2_SyncCell<u32> as *mut LastAllocSize_2_SyncCell<u32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
@@ -117,7 +125,7 @@ unsafe impl<T> Sync for LastAllocFlags_3_SyncCell<T> {}
 unsafe impl<T> Send for LastAllocFlags_3_SyncCell<T> {}
 
 unsafe fn __static_init_LastAllocFlags_3() -> LastAllocFlags_3_SyncCell<i32> {
-    LastAllocFlags_3_SyncCell(unsafe {  0 
+    LastAllocFlags_3_SyncCell(unsafe {  0
     })
 }
 
@@ -150,7 +158,7 @@ unsafe impl<T> Sync for LastAllocPtr_4_SyncCell<T> {}
 unsafe impl<T> Send for LastAllocPtr_4_SyncCell<T> {}
 
 unsafe fn __static_init_LastAllocPtr_4() -> LastAllocPtr_4_SyncCell<*mut c_void> {
-    LastAllocPtr_4_SyncCell(unsafe {  std::ptr::null_mut() 
+    LastAllocPtr_4_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -183,7 +191,7 @@ unsafe impl<T> Sync for LastFreePtr_5_SyncCell<T> {}
 unsafe impl<T> Send for LastFreePtr_5_SyncCell<T> {}
 
 unsafe fn __static_init_LastFreePtr_5() -> LastFreePtr_5_SyncCell<*mut c_void> {
-    LastFreePtr_5_SyncCell(unsafe {  std::ptr::null_mut() 
+    LastFreePtr_5_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -204,12 +212,12 @@ pub unsafe fn LastFreePtr_5_get_mut() -> &'static mut *mut c_void {
     let cell = LastFreePtr_5.get_or_init(|| unsafe { __static_init_LastFreePtr_5() });
     &mut (*(cell as *const LastFreePtr_5_SyncCell<*mut c_void> as *mut LastFreePtr_5_SyncCell<*mut c_void>)).0
 }
-pub unsafe fn Alloc(mut bytes_to_alloc: u64, mut flags: MemoryFlagType) -> *mut c_void {
+pub unsafe fn Alloc(mut bytes_to_alloc: u32, mut flags: MemoryFlagType) -> *mut c_void {
     let mut p: *mut c_void = malloc_unsafe(
         (if (bytes_to_alloc != 0) {
             bytes_to_alloc
         } else {
-            1_u64
+            1_u32
         } as usize),
     );
     (*AllocCount_0_get_mut()).postfix_inc();
@@ -227,7 +235,7 @@ pub unsafe fn Free(mut pointer: *const c_void) {
 pub unsafe fn CNC_NEWDEL_W32_TD_Reset() {
     (*AllocCount_0_get_mut()) = 0;
     (*FreeCount_1_get_mut()) = 0;
-    (*LastAllocSize_2_get_mut()) = 0_u64;
+    (*LastAllocSize_2_get_mut()) = 0_u32;
     (*LastAllocFlags_3_get_mut()) = 0;
     (*LastAllocPtr_4_get_mut()) = std::ptr::null_mut();
     (*LastFreePtr_5_get_mut()) = std::ptr::null_mut();
@@ -238,7 +246,7 @@ pub unsafe fn CNC_NEWDEL_W32_TD_AllocCount() -> i32 {
 pub unsafe fn CNC_NEWDEL_W32_TD_FreeCount() -> i32 {
     return (*FreeCount_1_get_mut());
 }
-pub unsafe fn CNC_NEWDEL_W32_TD_LastAllocSize() -> u64 {
+pub unsafe fn CNC_NEWDEL_W32_TD_LastAllocSize() -> u32 {
     return (*LastAllocSize_2_get_mut());
 }
 pub unsafe fn CNC_NEWDEL_W32_TD_LastAllocFlags() -> i32 {
@@ -250,11 +258,19 @@ pub unsafe fn CNC_NEWDEL_W32_TD_LastAllocPtr() -> *mut c_void {
 pub unsafe fn CNC_NEWDEL_W32_TD_LastFreePtr() -> *mut c_void {
     return (*LastFreePtr_5_get_mut());
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub unsafe fn operator_new(mut size: usize) -> *mut c_void {
-    return (unsafe { Alloc((size as u64), MemoryFlagType_MEM_NEW) });
+    return (unsafe { Alloc((size as u32), MemoryFlagType_MEM_NEW) });
 }
 pub unsafe fn operator_new_arr(mut size: usize) -> *mut c_void {
-    return (unsafe { Alloc((size as u64), MemoryFlagType_MEM_NEW) });
+    return (unsafe { Alloc((size as u32), MemoryFlagType_MEM_NEW) });
 }
 pub unsafe fn operator_delete(mut ptr: *mut c_void) {
     (unsafe { Free((ptr).cast_const()) });

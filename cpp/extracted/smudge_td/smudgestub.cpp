@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // The out-of-unit state the smudge closure carries, plus the shipped INI
 // scanner and the concrete pool storage. This TU is the harness's second
 // source and is translated with the unit.
@@ -386,7 +389,7 @@ bool GameActive = false;
 int ScenarioInit = 0;
 GameType GameToPlay = GAME_NORMAL;
 int CrateCount = 0;
-long ShapeBufferSize = 65536;
+cnc_long ShapeBufferSize = 65536;
 
 SmudgeHeapClass Smudges;
 MapClass Map;

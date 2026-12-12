@@ -22,6 +22,7 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from cnc_long import ws_eq
 
 REPO = Path(__file__).resolve().parent.parent
 DEFAULT = REPO / "cpp" / "extracted" / "turret_td"
@@ -81,7 +82,7 @@ def extract(root: Path) -> bool:
             raise SystemExit("prepare_turret_td: %s is %d bytes, expected %d"
                              % (vendor_name, len(data), want_bytes))
         dst = root / local_name
-        if not dst.exists() or dst.read_bytes() != data:
+        if not ws_eq(not dst.exists() or dst.read_bytes(), data):
             # Route first in memory check: a routed copy differs from vendor
             # only by the include lines route() manages; rewrite from vendor
             # whenever the routed result would differ.

@@ -1,16 +1,21 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 /* $Header:   F:\projects\c&c\vcs\code\netdlg.cpv   2.17   16 Oct 1995 16:52:26   JOE_BOSTIC  $ */
@@ -879,7 +884,7 @@ static int Net_Join_Dialog(void)
 	unsigned char min_id;					// for sorting player ID's
 	unsigned char id;							// connection ID
 	char * item;
-	unsigned long starttime;
+	cnc_ulong starttime;
 
 	NodeNameType *who;
 
@@ -1542,11 +1547,11 @@ static int Net_Join_Dialog(void)
 						If 'input' returned 3, it means send the current message.
 						...............................................................*/
 						if (i==3) {
-							long actual_message_size;
+							cnc_long actual_message_size;
 							char *the_string;
 
 							sent_so_far = 0;
- 							magic_number = MESSAGE_HEAD_MAGIC_NUMBER;
+							magic_number = MESSAGE_HEAD_MAGIC_NUMBER;
 							message_length = strlen(Messages.Get_Edit_Buf());
 							crc = (unsigned short)
 									(Calculate_CRC(Messages.Get_Edit_Buf(),message_length) &0xffff);
@@ -1901,7 +1906,7 @@ static int Net_Join_Dialog(void)
 		a chance to get to the other system.  If he doesn't get our ACK, he'll
 		be waiting the whole time we load MIX files.
 		---------------------------------------------------------------------*/
-		i = MAX(Ipx.Global_Response_Time() * 2, (unsigned long)60);
+		i = MAX(Ipx.Global_Response_Time() * 2, (cnc_ulong)60);
 		starttime = TickCount.Time();
 		while (TickCount.Time() - starttime < (unsigned)i) {
 			Ipx.Service();
@@ -2814,14 +2819,14 @@ static int Net_New_Dialog(void)
 	int old_cred;								// old value in credits buffer
 	int transmit;								// 1 = re-transmit new game options
 
-	long ok_timer = 0;						// for timing OK button
+	cnc_long ok_timer = 0;						// for timing OK button
 	int index;									// index for rejecting a player
 	int rc;
 	int i,j;
 	char *item;
 	int tabs[] = {77*factor};						// tabs for player list box
 
-	long ping_timer = 0;						// for sending Ping packets
+	cnc_long ping_timer = 0;						// for sending Ping packets
 
 	unsigned char tmp_id[MAX_PLAYERS];	// temp storage for sorting player ID's
 	int min_index;								// for sorting player ID's
@@ -3372,7 +3377,7 @@ static int Net_New_Dialog(void)
 				an OK; force a wait longer than 1 second (to give all players
 				a chance to know about this new guy)
 				...............................................................*/
-				i = MAX(Ipx.Global_Response_Time() * 2, (unsigned long)60);
+				i = MAX(Ipx.Global_Response_Time() * 2, (cnc_ulong)60);
 				while (TickCount.Time() - ok_timer < i)
 					Ipx.Service();
 
@@ -3508,11 +3513,11 @@ static int Net_New_Dialog(void)
 				If 'input' returned 3, it means send the current message.
 				...............................................................*/
 				else if (i==3) {
-					long actual_message_size;
+					cnc_long actual_message_size;
 					char *the_string;
 
 					sent_so_far = 0;
- 					magic_number = MESSAGE_HEAD_MAGIC_NUMBER;
+					magic_number = MESSAGE_HEAD_MAGIC_NUMBER;
 					message_length = strlen(Messages.Get_Edit_Buf());
 					crc = (unsigned short)
 							(Calculate_CRC(Messages.Get_Edit_Buf(), message_length) &0xffff);
@@ -3670,7 +3675,7 @@ static int Net_New_Dialog(void)
 		- Divide global channel's response time by 8 (2 to convert to 1-way
 		  value, 4 more to convert from ticks to frames)
 		.....................................................................*/
-		MPlayerMaxAhead = MAX( (Ipx.Global_Response_Time() / 8), (unsigned long)2);
+		MPlayerMaxAhead = MAX( (Ipx.Global_Response_Time() / 8), (cnc_ulong)2);
 
 		/*.....................................................................
 		Send all players the NET_GO packet.  Wait until all ACK's have been
@@ -3974,17 +3979,17 @@ static JoinEventType Get_NewGame_Responses(ColorListClass *playerlist)
  * HISTORY:                                                                *
  *   06/29/1995 BRR : Created.                                             *
  *=========================================================================*/
-unsigned long Compute_Name_CRC(char *name)
+cnc_ulong Compute_Name_CRC(char *name)
 {
 	char buf[80];
-	unsigned long crc = 0L;
+	cnc_ulong crc = 0L;
 	int i;
 
 	strcpy (buf, name);
 	strupr (buf);
 
 	for (i = 0; i < (int)strlen(buf); i++) {
-		Add_CRC (&crc, (unsigned long)buf[i]);
+		Add_CRC (&crc, (cnc_ulong)buf[i]);
 	}
 
 	return (crc);
@@ -4010,7 +4015,7 @@ unsigned long Compute_Name_CRC(char *name)
  *   07/08/1995 BRR : Created.                                             *
  *=========================================================================*/
 void Net_Reconnect_Dialog(int reconn, int fresh, int oldest_index,
-	unsigned long timeval)
+	cnc_ulong timeval)
 {
 	static int x,y,w,h;
 	int id;
@@ -4230,13 +4235,13 @@ static int Net_Fake_New_Dialog(void)
 	int old_cred;								// old value in credits buffer
 	int transmit;								// 1 = re-transmit new game options
 
-	long ok_timer = 0;						// for timing OK button
+	cnc_long ok_timer = 0;						// for timing OK button
 	int rc;
 	int i,j;
 	char *item;
 	int tabs[] = {77*factor};				// tabs for player list box
 
-	long ping_timer = 0;						// for sending Ping packets
+	cnc_long ping_timer = 0;						// for sending Ping packets
 
 	unsigned char tmp_id[MAX_PLAYERS];	// temp storage for sorting player ID's
 	int min_index;								// for sorting player ID's
@@ -4503,7 +4508,7 @@ CCDebugString ("C&C95 - Join timer expired\n");
 					an OK; force a wait longer than 2 seconds (to give all players
 					a chance to know about this new guy)
 					...............................................................*/
-					i = MAX(Ipx.Global_Response_Time() * 2, (unsigned long)120);
+					i = MAX(Ipx.Global_Response_Time() * 2, (cnc_ulong)120);
 					while (TickCount.Time() - ok_timer < i)
 						Ipx.Service();
 
@@ -4610,7 +4615,7 @@ CCDebugString ("C&C95 - Exited process loop\n");
 		- Divide global channel's response time by 8 (2 to convert to 1-way
 		  value, 4 more to convert from ticks to frames)
 		.....................................................................*/
-		MPlayerMaxAhead = MAX( (Ipx.Global_Response_Time() / 8), (unsigned long)2);
+		MPlayerMaxAhead = MAX( (Ipx.Global_Response_Time() / 8), (cnc_ulong)2);
 
 		/*.....................................................................
 		Send all players the NET_GO packet.  Wait until all ACK's have been
@@ -4843,7 +4848,7 @@ static int Net_Fake_Join_Dialog(void)
 	unsigned char min_id;					// for sorting player ID's
 	unsigned char id;							// connection ID
 	char * item;
-	unsigned long starttime;
+	cnc_ulong starttime;
 
 	NodeNameType *who;
 
@@ -5392,7 +5397,7 @@ CCDebugString ("C&C95 - Received 'GO' packet\n");
 		a chance to get to the other system.  If he doesn't get our ACK, he'll
 		be waiting the whole time we load MIX files.
 		---------------------------------------------------------------------*/
-		i = MAX(Ipx.Global_Response_Time() * 2, (unsigned long)120);
+		i = MAX(Ipx.Global_Response_Time() * 2, (cnc_ulong)120);
 		starttime = TickCount.Time();
 		while (TickCount.Time() - starttime < (unsigned)i) {
 			Ipx.Service();

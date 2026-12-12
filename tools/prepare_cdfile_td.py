@@ -22,10 +22,13 @@ What it does, idempotently:
 
 Usage: prepare_cdfile_td.py [DIR]
 """
+import json
 import re
 import subprocess
 import sys
 from pathlib import Path
+
+from class_hierarchy import scan_hierarchy
 
 REPO = Path(__file__).resolve().parent.parent
 DEFAULT = REPO / "cpp" / "extracted" / "cdfile_td"
@@ -60,6 +63,26 @@ def compile_errors(root):
                        "-fsyntax-only", str(root / "cdfile.cpp")],
         capture_output=True, text=True)
     return sum(1 for line in out.stderr.splitlines() if ": error:" in line)
+
+
+HOIST_ONLY_PAIRS = [
+    ("CDFileClass", "RawFileClass"),
+]
+
+
+def write_hierarchy(root: Path) -> None:
+    """Write hierarchy.json from the module headers for normalize."""
+    texts = {
+        "cdfile.h": (root / "cdfile.h").read_text(),
+        "cdfilestub.h": (root / "cdfilestub.h").read_text(),
+    }
+    manifest = scan_hierarchy(texts, hoist_only_pairs=HOIST_ONLY_PAIRS)
+    keep = set(HOIST_ONLY_PAIRS)
+    manifest["pairs"] = [
+        p for p in manifest["pairs"]
+        if (p["derived"], p["base"]) in keep]
+    (root / "hierarchy.json").write_text(
+        json.dumps(manifest, indent=2) + "\n")
 
 
 def main():
@@ -109,6 +132,7 @@ def main():
     if errors:
         raise SystemExit("prepare_cdfile_td: the extraction still has %d "
                          "compile errors" % errors)
+    write_hierarchy(root)
     print("prepare_cdfile_td: function.h and rawfile.h routed at the POSIX base "
           "stub, cdfile.h de-virtualised, `long` pinned to 32 bits")
     return 0

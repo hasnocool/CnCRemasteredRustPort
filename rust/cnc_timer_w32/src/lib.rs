@@ -52,19 +52,19 @@ pub fn new_timer(timer: BaseTimerEnum, on: i32) -> *mut TimerClass {
     }
     p
 }
-pub fn timer_time(this: *mut TimerClass) -> i64 {
+pub fn timer_time(this: *mut TimerClass) -> i32 {
     unsafe { TimerClass::Time(this) }
 }
-pub fn timer_set(this: *mut TimerClass, value: i64, start: i32) -> i64 {
+pub fn timer_set(this: *mut TimerClass, value: i32, start: i32) -> i32 {
     unsafe { TimerClass::Set(this, value, start) }
 }
-pub fn timer_start(this: *mut TimerClass) -> i64 {
+pub fn timer_start(this: *mut TimerClass) -> i32 {
     unsafe { TimerClass::Start(this) }
 }
-pub fn timer_stop(this: *mut TimerClass) -> i64 {
+pub fn timer_stop(this: *mut TimerClass) -> i32 {
     unsafe { TimerClass::Stop(this) }
 }
-pub fn timer_reset(this: *mut TimerClass, start: i32) -> i64 {
+pub fn timer_reset(this: *mut TimerClass, start: i32) -> i32 {
     unsafe { TimerClass::Reset(this, start) }
 }
 pub fn recorder_reset() {
@@ -107,35 +107,35 @@ pub extern "C" fn cnc_timer_w32_new(timer: u32, on: i32) -> *mut TimerClass {
     new_timer(timer, on)
 }
 #[no_mangle]
-pub extern "C" fn cnc_timer_w32_time(this: *mut TimerClass) -> i64 {
+pub extern "C" fn cnc_timer_w32_time(this: *mut TimerClass) -> i32 {
     if this.is_null() {
         return 0;
     }
     timer_time(this)
 }
 #[no_mangle]
-pub extern "C" fn cnc_timer_w32_set(this: *mut TimerClass, value: i64, start: i32) -> i64 {
+pub extern "C" fn cnc_timer_w32_set(this: *mut TimerClass, value: i32, start: i32) -> i32 {
     if this.is_null() {
         return 0;
     }
     timer_set(this, value, start)
 }
 #[no_mangle]
-pub extern "C" fn cnc_timer_w32_start(this: *mut TimerClass) -> i64 {
+pub extern "C" fn cnc_timer_w32_start(this: *mut TimerClass) -> i32 {
     if this.is_null() {
         return 0;
     }
     timer_start(this)
 }
 #[no_mangle]
-pub extern "C" fn cnc_timer_w32_stop(this: *mut TimerClass) -> i64 {
+pub extern "C" fn cnc_timer_w32_stop(this: *mut TimerClass) -> i32 {
     if this.is_null() {
         return 0;
     }
     timer_stop(this)
 }
 #[no_mangle]
-pub extern "C" fn cnc_timer_w32_reset_obj(this: *mut TimerClass, start: i32) -> i64 {
+pub extern "C" fn cnc_timer_w32_reset_obj(this: *mut TimerClass, start: i32) -> i32 {
     if this.is_null() {
         return 0;
     }

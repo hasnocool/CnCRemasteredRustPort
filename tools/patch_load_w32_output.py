@@ -8,8 +8,8 @@
   * malloc_unsafe/free_unsafe wrappers over cnc_malloc/cnc_free;
   * the `&c"wb"`/`&c"rb"` casts cpp2rust emits for string literals (drop
     the invalid cast, keep the CStr literal);
-  * `(Default::default() as u64)` for the shipped NULL initializers
-    (ambiguous type inference: spell 0u64);
+  * `(Default::default() as u32)` for the shipped NULL initializers
+    (cnc_ulong pinned to u32; ambiguous type inference: spell 0u32);
   * stable names for the suffixed unit and stub functions.
 """
 import re, sys
@@ -46,10 +46,11 @@ def main():
     assert text.count('(&c"rb" as *const [c_char; 3])') == 1, "rb cast"
     text = text.replace('(&c"wb" as *const [c_char; 3])', 'c"wb"')
     text = text.replace('(&c"rb" as *const [c_char; 3])', 'c"rb"')
-    assert text.count("(Default::default() as u64)") == 1, "uncomp_size init"
-    assert text.count("((Default::default()) as u64)") == 1, "null return"
-    text = text.replace("(Default::default() as u64)", "0u64")
-    text = text.replace("((Default::default()) as u64)", "0u64")
+    # cnc_long pin: cnc_ulong -> u32, so NULL inits are `as u32` (was u64 pre-pin).
+    assert text.count("(Default::default() as u32)") == 1, "uncomp_size init"
+    assert text.count("((Default::default()) as u32)") == 1, "null return"
+    text = text.replace("(Default::default() as u32)", "0u32")
+    text = text.replace("((Default::default()) as u32)", "0u32")
     text = text.rstrip() + "\n" + POSTLUDE
     dst.write_text(text)
     return 0

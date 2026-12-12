@@ -195,7 +195,7 @@ BUFFERPIPE_NEW = """        let mut bpipe: BufferPipe = std::mem::zeroed();
 # `bpipe,` and the 4-space second line `construct_call` emits).
 BUFFERPIPE_NORMALIZED = (
     "        let mut bpipe: BufferPipe = std::mem::zeroed();\n"
-    "    BufferPipe::construct(&raw mut bpipe, \n"
+    "    BufferPipe::construct(&raw mut bpipe,\n"
     "                ((*_staging_buffer_81_get_mut()).as_mut_ptr()\n"
     "                    as *mut c_void),\n"
     "                (::std::mem::size_of::<[c_char; 32000]>() as i32)\n"

@@ -6,6 +6,10 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub type RTTIType = u8;
 pub const RTTIType_RTTI_NONE: RTTIType = 0;
 pub const RTTIType_RTTI_AIRCRAFT: RTTIType = 1;
@@ -754,17 +758,17 @@ impl LogicClass {
                 &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut Scen_7)).MissionTimer,
             )
         }) {
-            let mut secs: i64 = (((unsafe {
+            let mut secs: i32 = (((unsafe {
                 CDTimerClass_FrameTimerClass_::to_u32(
                     &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut Scen_7))
                         .MissionTimer,
                 )
             })
-            .wrapping_div(15_u32)) as i64);
-            let mut mins: i64 = ((secs) / (60_i64));
-            let mut hours: i64 = ((mins) / (60_i64));
-            secs %= 60_i64;
-            mins %= 60_i64;
+            .wrapping_div(15_u32)) as i32);
+            let mut mins: i32 = ((secs) / (60));
+            let mut hours: i32 = ((mins) / (60));
+            secs %= 60;
+            mins %= 60;
             let mut vox: VoxType = VoxType_VOX_NONE;
             if ((unsafe {
                 CDTimerClass_FrameTimerClass_::to_u32(

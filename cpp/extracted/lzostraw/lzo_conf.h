@@ -1,16 +1,19 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 /* lzo_conf.h -- main internal configuration file for the the LZO library
@@ -93,7 +96,7 @@
 #if (UINT_MAX >= 0xffffffffL)
    typedef ptrdiff_t        lzo_ptrdiff_t;
 #else
-   typedef long             lzo_ptrdiff_t;
+   typedef cnc_long             lzo_ptrdiff_t;
 #endif
 
 
@@ -242,7 +245,7 @@
  * This is fully portable, and compression can be faster as well.
  * A reason NOT to be deterministic is when the block size is
  * very small (e.g. 8kB) or the dictionary is big, because
- * then the initialization of the dictionary becomes a relevant 
+ * then the initialization of the dictionary becomes a relevant
  * magnitude for compression speed.
  */
 #define LZO_DETERMINISTIC
@@ -252,7 +255,7 @@
 //
 ************************************************************************/
 
-#if 0 
+#if 0
 /* This line causes problems on some architectures */
 #define LZO_CHECK_MPOS_DET(m_pos,m_off,in,ip,max_offset) \
 	(BOUNDS_CHECKING_OFF_IN_EXPR( \

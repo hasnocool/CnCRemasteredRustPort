@@ -21,7 +21,7 @@ unsafe impl<T> Sync for PRECISION_0_SyncCell<T> {}
 unsafe impl<T> Send for PRECISION_0_SyncCell<T> {}
 
 unsafe fn __static_init_PRECISION_0() -> PRECISION_0_SyncCell<u32> {
-    PRECISION_0_SyncCell(unsafe {  (((1) << (16)) as u32) 
+    PRECISION_0_SyncCell(unsafe {  (((1) << (16)) as u32)
     })
 }
 
@@ -190,7 +190,7 @@ impl Default for fixed {
         unsafe {
             {
                 let mut __v: fixed = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -458,7 +458,7 @@ impl Default for OptionsClass {
         unsafe {
             {
                 let mut __v: OptionsClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -474,7 +474,7 @@ impl Default for SessionClass {
         unsafe {
             {
                 let mut __v: SessionClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -503,7 +503,7 @@ impl Default for GraphicViewPortClass {
         unsafe {
             {
                 let mut __v: GraphicViewPortClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -652,7 +652,7 @@ impl Default for GadgetClass {
         unsafe {
             {
                 let mut __v: GadgetClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1081,7 +1081,7 @@ impl Default for VisualControlsClass {
         unsafe {
             {
                 let mut __v: VisualControlsClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1116,7 +1116,7 @@ impl VisualControlsClass {
             crate::rec_set_logic_page(&mut (*crate::seen_buff()))
         });
         let mut optionsbtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct(&raw mut optionsbtn, 
+    TextButtonClass::construct(&raw mut optionsbtn,
                 (VisualControlsClass_VisualControlEnums_BUTTON_OPTIONS as u32),
                 23,
                 ((((256) | (6)) | (16)) as u16),
@@ -1127,7 +1127,7 @@ impl VisualControlsClass {
                 (false as i32)
             );
         let mut resetbtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct(&raw mut resetbtn, 
+    TextButtonClass::construct(&raw mut resetbtn,
                 (VisualControlsClass_VisualControlEnums_BUTTON_RESET as u32),
                 158,
                 ((((256) | (6)) | (16)) as u16),
@@ -1141,7 +1141,7 @@ impl VisualControlsClass {
         resetbtn.X = ((option_x) + ((17) * (1)));
         (unsafe { GadgetClass::Add_Tail(&raw mut resetbtn as *mut TextButtonClass as *mut GadgetClass, &mut optionsbtn as *mut TextButtonClass as *mut GadgetClass) });
         let mut brightness: SliderClass = std::mem::zeroed();
-    SliderClass::construct(&raw mut brightness, 
+    SliderClass::construct(&raw mut brightness,
                 (VisualControlsClass_VisualControlEnums_BUTTON_BRIGHTNESS as u32),
                 slider_x,
                 ((slider_y) + ((slider_y_spacing) * (0))),
@@ -1174,7 +1174,7 @@ impl VisualControlsClass {
         };
         (unsafe { GadgetClass::Add_Tail(&raw mut brightness as *mut SliderClass as *mut GadgetClass, &mut optionsbtn as *mut TextButtonClass as *mut GadgetClass) });
         let mut color: SliderClass = std::mem::zeroed();
-    SliderClass::construct(&raw mut color, 
+    SliderClass::construct(&raw mut color,
                 (VisualControlsClass_VisualControlEnums_BUTTON_COLOR as u32),
                 slider_x,
                 ((slider_y) + ((slider_y_spacing) * (1))),
@@ -1207,7 +1207,7 @@ impl VisualControlsClass {
         };
         (unsafe { GadgetClass::Add_Tail(&raw mut color as *mut SliderClass as *mut GadgetClass, &mut optionsbtn as *mut TextButtonClass as *mut GadgetClass) });
         let mut contrast: SliderClass = std::mem::zeroed();
-    SliderClass::construct(&raw mut contrast, 
+    SliderClass::construct(&raw mut contrast,
                 (VisualControlsClass_VisualControlEnums_BUTTON_CONTRAST as u32),
                 slider_x,
                 ((slider_y) + ((slider_y_spacing) * (2))),
@@ -1240,7 +1240,7 @@ impl VisualControlsClass {
         };
         (unsafe { GadgetClass::Add_Tail(&raw mut contrast as *mut SliderClass as *mut GadgetClass, &mut optionsbtn as *mut TextButtonClass as *mut GadgetClass) });
         let mut tint: SliderClass = std::mem::zeroed();
-    SliderClass::construct(&raw mut tint, 
+    SliderClass::construct(&raw mut tint,
                 (VisualControlsClass_VisualControlEnums_BUTTON_TINT as u32),
                 slider_x,
                 ((slider_y) + ((slider_y_spacing) * (3))),
@@ -1273,7 +1273,7 @@ impl VisualControlsClass {
         };
         (unsafe { GadgetClass::Add_Tail(&raw mut tint as *mut SliderClass as *mut GadgetClass, &mut optionsbtn as *mut TextButtonClass as *mut GadgetClass) });
         let mut dialog: GadgetClass = std::mem::zeroed();
-    GadgetClass::construct_1(&raw mut dialog, 
+    GadgetClass::construct_1(&raw mut dialog,
                 option_x,
                 option_y,
                 option_width,
@@ -1283,7 +1283,7 @@ impl VisualControlsClass {
             );
         (unsafe { GadgetClass::Add_Tail(&raw mut dialog, &mut optionsbtn as *mut TextButtonClass as *mut GadgetClass) });
         let mut background: ControlClass = std::mem::zeroed();
-    ControlClass::construct(&raw mut background, 
+    ControlClass::construct(&raw mut background,
                 (VisualControlsClass_VisualControlEnums_BUTTON_OPTIONS as u32),
                 0,
                 0,
@@ -1753,7 +1753,7 @@ unsafe impl<T> Sync for _titles_26_SyncCell<T> {}
 unsafe impl<T> Send for _titles_26_SyncCell<T> {}
 
 unsafe fn __static_init__titles_26() -> _titles_26_SyncCell<[i32; 4]> {
-    _titles_26_SyncCell(unsafe {  [51, 58, 55, 54] 
+    _titles_26_SyncCell(unsafe {  [51, 58, 55, 54]
     })
 }
 

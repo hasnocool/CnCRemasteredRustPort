@@ -30,7 +30,7 @@ bool cnc_smudge_mark(void *object, uint8_t mark);
 void cnc_smudge_disown(void *object, int16_t cell);
 void cnc_smudge_read_ini(char *buffer);
 void cnc_smudge_write_ini(char *buffer);
-int64_t cnc_smudge_shape_buffer_size(void);
+int32_t cnc_smudge_shape_buffer_size(void);
 int cnc_smudge_cell_snapshot(int index, void *out);
 int cnc_smudge_object_snapshot(const void *object, void *out);
 }

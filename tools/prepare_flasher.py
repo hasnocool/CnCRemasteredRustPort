@@ -29,6 +29,7 @@ Idempotent: it rewrites the checked-in extraction in place and asserts that no
 
 Usage: prepare_flasher.py [DIR]
 """
+import json
 import re
 import subprocess
 import sys
@@ -106,6 +107,24 @@ def main():
         if marker not in live:
             raise SystemExit(
                 "prepare_flasher: %r is missing from the source" % marker)
+    # Bitfield manifest for normalize_cpp2rust --bitfields: scan the headers
+    # this extraction compiles against. FlasherClass's FlashCount/IsBlushing
+    # run (followed by the plain FlashCountPerPlayer array) is lowered from
+    # this manifest by the normalize pass, run-splitting the mixed struct.
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import scan_bitfields
+    manifest = []
+    for name in ("flasher.h", "flasherstub.h"):
+        header = root / name
+        if header.exists():
+            manifest += scan_bitfields.scan(header)
+    ok = [e for e in manifest
+          if e["struct_name"] == "FlasherClass" and e["status"] == "ok"]
+    if len(ok) != 1:
+        raise SystemExit(
+            "prepare_flasher: expected one ok FlasherClass bitfield entry, "
+            "got %d" % len(ok))
+    (root / "bitfields.json").write_text(json.dumps(manifest, indent=2) + "\n")
     print("prepare_flasher: function.h routed at the closure stub (HOUSE_COUNT "
           "and NoInitClass), the module's own logic untouched")
     return 0

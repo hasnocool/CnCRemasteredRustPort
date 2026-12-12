@@ -27,6 +27,12 @@ STUB_NAMES = [
 ]
 def main():
     root = (Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT).resolve()
+    # Pinned: Win32 `long` -> cnc_long/cnc_ulong in place (idempotent),
+    # so the verbatim comparison below runs on pinned forms.
+    from cnc_long import pin_long, pin_long_file
+    for f in sorted(root.rglob("*")):
+        if f.suffix in (".cpp", ".h", ".hpp") and f.is_file():
+            pin_long_file(f)
     cpp = (root / "display_td.cpp").read_text()
     h = (root / "display_td.h").read_text()
     stub_h = (root / "displaystub.h").read_text()
@@ -52,7 +58,8 @@ def main():
                    ("Mem_Copy(GamePalette, OriginalPalette, 768);", "Mem_Copy(GamePalette, OriginalPalette, 256);")):
         assert expect.count(_o) == 2, f"palette UB site {_o}"
         expect = expect.replace(_o, _n)
-    assert cpp == expect, "cpp not verbatim apart from routing + UB guard"
+    # Pinned: compare against the pinned shipped form (typedefs injected).
+    assert cpp == pin_long(expect), "cpp not verbatim apart from routing + UB guard + pinning"
     for u in ("function.h", "map.h", "layer.h"):
         assert u not in h, f"umbrella survives in header: {u}"
     assert '#include "displaystub.h"' in h and '#include "displaymapstub.h"' in h, "stub includes missing"

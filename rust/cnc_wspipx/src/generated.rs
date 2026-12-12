@@ -1,4 +1,12 @@
 use std::ffi::{c_char, c_void};
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 #[repr(C)]
 #[derive(Copy, Clone, Default)]
 pub struct sockaddr {
@@ -22,7 +30,7 @@ pub struct _IPX_ADDRESS_DATA {
     pub wan: u8,
     pub status: u8,
     pub maxpkt: i32,
-    pub linkspeed: u64,
+    pub linkspeed: u32,
 }
 pub type tProtocolEnum = u32;
 pub const tProtocolEnum_PROTOCOL_NONE: tProtocolEnum = 0;
@@ -77,7 +85,7 @@ impl Default for IPXAddressClass {
         unsafe {
             {
                 let mut __v: IPXAddressClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -115,7 +123,7 @@ impl Default for DynamicVectorClass_tWinsockBufferType_ptr_ {
             {
                 let mut __v: DynamicVectorClass_tWinsockBufferType_ptr_ =
                     std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -135,7 +143,7 @@ impl Default for WinsockInterfaceClass {
         unsafe {
             {
                 let mut __v: WinsockInterfaceClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -239,7 +247,7 @@ unsafe impl<T> Sync for record_0_SyncCell<T> {}
 unsafe impl<T> Send for record_0_SyncCell<T> {}
 
 unsafe fn __static_init_record_0() -> record_0_SyncCell<WspipxStubRecord> {
-    record_0_SyncCell(unsafe {  <WspipxStubRecord>::default() 
+    record_0_SyncCell(unsafe {  <WspipxStubRecord>::default()
     })
 }
 
@@ -671,6 +679,26 @@ pub unsafe fn CNC_WSPIPX_SendTo_Set(mut result: i32) {
 pub unsafe fn CNC_WSPIPX_Init_Set(mut result: i32) {
     (*record_0_get_mut()).InitResult = result;
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 impl DynamicVectorClass_tWinsockBufferType_ptr_ {
     pub unsafe fn Count(this: *const Self) -> i32 {
         return (*this).Count_;
@@ -881,12 +909,12 @@ pub unsafe fn Open_Socket(this: *mut Self, mut socketnum: u32) -> bool {
             (unsafe { cnc_wspipx_closesocket((*this).Socket) });
             return (false);
         }
-        let mut optval: u64 = (true as u64);
+        let mut optval: u32 = (true as u32);
         let mut packet_type: i32 = 4;
         if ((unsafe {
             let _optval: *const c_char =
-                ((&mut optval as *mut u64) as *mut c_char).cast_const();
-            let _optlen: i32 = (::std::mem::size_of::<u64>() as i32);
+                ((&mut optval as *mut u32) as *mut c_char).cast_const();
+            let _optlen: i32 = (::std::mem::size_of::<u32>() as i32);
             cnc_wspipx_setsockopt((*this).Socket, 65535, 32, _optval, _optlen)
         }) == (-1_i32))
         {
@@ -943,8 +971,8 @@ pub unsafe fn Message_Handler(
         mut _a0: *mut c_void,
         mut message: u32,
         mut _a2: u32,
-        mut lParam: i64,
-    ) -> i64 {
+        mut lParam: i32,
+    ) -> i32 {
         let mut addr_len: i32 = 0_i32;
         let mut rc: i32 = 0_i32;
         let mut addr: SOCKADDR_IPX = <SOCKADDR_IPX>::default();
@@ -952,18 +980,18 @@ pub unsafe fn Message_Handler(
         let mut netnum: [u8; 4] = <[u8; 4]>::default();
         let mut nodenum: [u8; 6] = <[u8; 6]>::default();
         if ((message) != (((1024) + (115)) as u32)) {
-            return ((1) as i64);
+            return (1);
         }
         'switch: {
-            match { (((lParam) >> (16)) & (65535_i64)) } {
-                __v if __v == 1_i64 => {
-                    rc = (((lParam) & (65535_i64)) as i32);
+            match { (((lParam) >> (16)) & (65535)) } {
+                __v if __v == 1 => {
+                    rc = ((lParam) & (65535));
                     if ((rc) != (0)) {
                         (unsafe {
                             let _socket: u32 = (*this).Socket;
                             WinsockInterfaceClass::Clear_Socket_Error(this as *mut WinsockInterfaceClass, _socket)
                         });
-                        return ((0) as i64);
+                        return (0);
                     }
                     addr_len = (::std::mem::size_of::<SOCKADDR_IPX>() as i32);
                     rc = (unsafe {
@@ -987,7 +1015,7 @@ pub unsafe fn Message_Handler(
                                 WinsockInterfaceClass::Clear_Socket_Error(this as *mut WinsockInterfaceClass, _socket)
                             });
                         }
-                        return ((0) as i64);
+                        return (0);
                     }
                     if (rc != 0) {
                         {
@@ -1055,7 +1083,7 @@ pub unsafe fn Message_Handler(
                                 diff
                             } != 0))
                         {
-                            return ((0) as i64);
+                            return (0);
                         }
                         packet = (Box::leak(Box::new(<tWinsockBufferType>::default()))
                             as *mut tWinsockBufferType);
@@ -1088,16 +1116,16 @@ pub unsafe fn Message_Handler(
                             )
                         });
                     }
-                    return ((0) as i64);
+                    return (0);
                 }
-                __v if __v == 2_i64 => {
-                    rc = (((lParam) & (65535_i64)) as i32);
+                __v if __v == 2 => {
+                    rc = ((lParam) & (65535));
                     if ((rc) != (0)) {
                         (unsafe {
                             let _socket: u32 = (*this).Socket;
                             WinsockInterfaceClass::Clear_Socket_Error(this as *mut WinsockInterfaceClass, _socket)
                         });
-                        return ((0) as i64);
+                        return (0);
                     }
                     'loop_: while ((unsafe {
                         DynamicVectorClass_tWinsockBufferType_ptr_::Count(
@@ -1217,12 +1245,12 @@ pub unsafe fn Message_Handler(
                             }
                         };
                     }
-                    return ((0) as i64);
+                    return (0);
                 }
                 _ => {}
             }
         };
-        return ((0) as i64);
+        return (0);
     }
 }
 impl Default for IPXInterfaceClass {
@@ -1230,12 +1258,24 @@ impl Default for IPXInterfaceClass {
         unsafe {
             {
                 let mut __v: IPXInterfaceClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
     }
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 
 pub unsafe fn __cpp2rust_init_globals() {
     *record_0_get();

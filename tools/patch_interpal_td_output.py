@@ -127,7 +127,7 @@ def assert_shipped_values(text: str) -> None:
             "the shipped Tiberian Dawn value -- its body is `#if (0)`'d out "
             "and must translate to an empty body")
     # The initialiser of the flag is the shipped FALSE.
-    require(text, "InterpolationPaletteChanged_3_SyncCell(unsafe {  0 \n    })",
+    require(text, "InterpolationPaletteChanged_3_SyncCell(unsafe {  0\n    })",
             "the flag initialiser", "the shipped `= FALSE` definition")
 
 

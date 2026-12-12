@@ -290,7 +290,7 @@ impl Default for TeamTypeClass {
         unsafe {
             {
                 let mut __v: TeamTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -308,7 +308,7 @@ unsafe impl<T> Sync for CAPACITY_9_SyncCell<T> {}
 unsafe impl<T> Send for CAPACITY_9_SyncCell<T> {}
 
 unsafe fn __static_init_CAPACITY_9() -> CAPACITY_9_SyncCell<i32> {
-    CAPACITY_9_SyncCell(unsafe {  64 
+    CAPACITY_9_SyncCell(unsafe {  64
     })
 }
 
@@ -403,7 +403,7 @@ impl Default for TeamHeap {
         unsafe {
             {
                 let mut __v: TeamHeap = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -422,7 +422,7 @@ unsafe impl<T> Sync for CAPACITY_11_SyncCell<T> {}
 unsafe impl<T> Send for CAPACITY_11_SyncCell<T> {}
 
 unsafe fn __static_init_CAPACITY_11() -> CAPACITY_11_SyncCell<i32> {
-    CAPACITY_11_SyncCell(unsafe {  64 
+    CAPACITY_11_SyncCell(unsafe {  64
     })
 }
 
@@ -551,7 +551,7 @@ impl Default for TriggerHeap {
         unsafe {
             {
                 let mut __v: TriggerHeap = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -566,24 +566,24 @@ pub unsafe fn Heap_For_14(mut _a0: *mut TriggerTypeClass) -> *mut TriggerHeap {
 #[repr(C)]
 #[derive(Copy, Clone)]
 pub struct CCPtr_TeamTypeClass_ {
-    Stored: i64,
+    Stored: i32,
 }
 impl CCPtr_TeamTypeClass_ {
     pub unsafe fn construct_1(this: *mut Self, _a0: *const NoInitClass) {
-        (&raw mut (*this).Stored).write((-1_i32 as i64));
+        (&raw mut (*this).Stored).write(-1_i32);
     }
     pub unsafe fn construct_2(this: *mut Self, mut ptr: *mut TeamTypeClass) {
         (&raw mut (*this).Stored).write(if !((ptr).is_null()) {
             ((unsafe {
                 let _pointer: *const TeamTypeClass = (ptr).cast_const();
                 TeamHeap::ID(&raw const (*(unsafe { Heap_For_13(ptr) })), _pointer)
-            }) as i64)
+            }) as i32)
         } else {
-            (-1_i32 as i64)
+            -1_i32
         });
     }
     pub unsafe fn to_pmutTeamTypeClass(this: *const Self) -> *mut TeamTypeClass {
-        if (((*this).Stored) < (0_i64)) {
+        if (((*this).Stored) < (0)) {
             return std::ptr::null_mut();
         }
         return (unsafe {
@@ -593,10 +593,10 @@ impl CCPtr_TeamTypeClass_ {
             )
         });
     }
-    pub unsafe fn Set_Raw(this: *mut Self, mut value: i64) {
+    pub unsafe fn Set_Raw(this: *mut Self, mut value: i32) {
         (*this).Stored = value;
     }
-    pub unsafe fn Raw(this: *const Self) -> i64 {
+    pub unsafe fn Raw(this: *const Self) -> i32 {
         return ((*this).Stored);
     }
 }
@@ -605,7 +605,7 @@ impl Default for CCPtr_TeamTypeClass_ {
         unsafe {
             {
                 let mut __v: CCPtr_TeamTypeClass_ = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -614,24 +614,24 @@ impl Default for CCPtr_TeamTypeClass_ {
 #[repr(C)]
 #[derive(Copy, Clone)]
 pub struct CCPtr_TriggerTypeClass_ {
-    Stored: i64,
+    Stored: usize,
 }
 impl CCPtr_TriggerTypeClass_ {
     pub unsafe fn construct_1(this: *mut Self, _a0: *const NoInitClass) {
-        (&raw mut (*this).Stored).write((-1_i32 as i64));
+        (&raw mut (*this).Stored).write(usize::MAX);
     }
     pub unsafe fn construct_2(this: *mut Self, mut ptr: *mut TriggerTypeClass) {
         (&raw mut (*this).Stored).write(if !((ptr).is_null()) {
             ((unsafe {
                 let _pointer: *const TriggerTypeClass = (ptr).cast_const();
                 TriggerHeap::ID(&raw const (*(unsafe { Heap_For_14(ptr) })), _pointer)
-            }) as i64)
+            }) as usize)
         } else {
-            (-1_i32 as i64)
+            usize::MAX
         });
     }
     pub unsafe fn to_pmutTriggerTypeClass(this: *const Self) -> *mut TriggerTypeClass {
-        if (((*this).Stored) < (0_i64)) {
+        if (((*this).Stored) == (usize::MAX)) {
             return std::ptr::null_mut();
         }
         return (unsafe {
@@ -641,10 +641,10 @@ impl CCPtr_TriggerTypeClass_ {
             )
         });
     }
-    pub unsafe fn Raw(this: *const Self) -> i64 {
+    pub unsafe fn Raw(this: *const Self) -> usize {
         return ((*this).Stored);
     }
-    pub unsafe fn Set_Raw(this: *mut Self, mut value: i64) {
+    pub unsafe fn Set_Raw(this: *mut Self, mut value: usize) {
         (*this).Stored = value;
     }
 }
@@ -653,7 +653,7 @@ impl Default for CCPtr_TriggerTypeClass_ {
         unsafe {
             {
                 let mut __v: CCPtr_TriggerTypeClass_ = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -662,7 +662,7 @@ impl Default for CCPtr_TriggerTypeClass_ {
 #[repr(C)]
 #[derive(Copy, Clone)]
 pub union anon_15 {
-    pub Value: i64,
+    pub Value: i32,
 }
 impl Default for anon_15 {
     fn default() -> Self {
@@ -681,7 +681,7 @@ impl TEventClass {
         (&raw mut (*this).Event).write(TEventType_TEVENT_NONE);
         CCPtr_TeamTypeClass_::construct_1(&raw mut (*this).Team, x);
         (&raw mut (*this).Data).write(<anon_15>::default());
-        (*this).Data.Value = 0_i64;
+        (*this).Data.Value = 0;
     }
     pub unsafe fn Read_INI(this: *mut Self) {
         let mut token: *const c_char = std::ptr::null();
@@ -701,17 +701,17 @@ impl TEventClass {
                         CCPtr_TeamTypeClass_::construct_2(&raw mut __v, std::ptr::null_mut());
                         __v
                     };
-                    (*this).Data.Value = (-1_i32 as i64);
+                    (*this).Data.Value = -1_i32;
                     if !(token).is_null() {
                         if (((*this).Event as i32) == (TEventType_TEVENT_LEAVES_MAP as i32)) {
                             (unsafe {
                                 CCPtr_TeamTypeClass_::Set_Raw(
                                     &raw mut (*this).Team,
-                                    ((unsafe { cnc_atoi(token) }) as i64),
+                                    (unsafe { cnc_atoi(token) }),
                                 )
                             });
                         } else {
-                            (*this).Data.Value = ((unsafe { cnc_atoi(token) }) as i64);
+                            (*this).Data.Value = (unsafe { cnc_atoi(token) });
                         }
                     }
                     break 'switch;
@@ -738,12 +738,12 @@ impl TEventClass {
                         );
                         __v
                     };
-                    (*this).Data.Value = ((unsafe {
+                    (*this).Data.Value = (unsafe {
                         cnc_atoi(
                             (unsafe { strtok_16(std::ptr::null_mut(), c",".as_ptr()) })
                                 .cast_const(),
                         )
-                    }) as i64);
+                    });
                     (unsafe { strtok_16(std::ptr::null_mut(), c",".as_ptr()) });
                     break 'switch;
                 }
@@ -757,20 +757,20 @@ impl TEventClass {
                     (unsafe {
                         CCPtr_TeamTypeClass_::Set_Raw(
                             &raw mut (*this).Team,
-                            ((unsafe {
+                            (unsafe {
                                 cnc_atoi(
                                     (unsafe { strtok_16(std::ptr::null_mut(), c",".as_ptr()) })
                                         .cast_const(),
                                 )
-                            }) as i64),
+                            }),
                         )
                     });
-                    (*this).Data.Value = ((unsafe {
+                    (*this).Data.Value = (unsafe {
                         cnc_atoi(
                             (unsafe { strtok_16(std::ptr::null_mut(), c",".as_ptr()) })
                                 .cast_const(),
                         )
-                    }) as i64);
+                    });
                     break 'switch;
                 }
             }
@@ -806,7 +806,7 @@ impl Default for TEventClass {
         unsafe {
             {
                 let mut __v: TEventClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -930,7 +930,7 @@ pub unsafe fn Attaches_To_19(mut event: TEventType) -> AttachType {
 #[repr(C)]
 #[derive(Copy, Clone)]
 pub union anon_20 {
-    pub Value: i64,
+    pub Value: i32,
 }
 impl Default for anon_20 {
     fn default() -> Self {
@@ -951,7 +951,7 @@ impl TActionClass {
         CCPtr_TeamTypeClass_::construct_1(&raw mut (*this).Team, x);
         CCPtr_TriggerTypeClass_::construct_1(&raw mut (*this).Trigger, x);
         (&raw mut (*this).Data).write(<anon_20>::default());
-        (*this).Data.Value = (-1_i32 as i64);
+        (*this).Data.Value = -1_i32;
     }
     pub unsafe fn Detach(this: *mut Self, mut target: i32) {
         if (unsafe { Is_Target_TeamType_6(target) })
@@ -1016,15 +1016,15 @@ impl TActionClass {
                             ((cnc_strdup(
                                 (unsafe { strtok_16(std::ptr::null_mut(), c",".as_ptr()) })
                                     .cast_const(),
-                            )) as i64),
+                            )) as usize),
                         )
                     });
-                    (*this).Data.Value = ((unsafe {
+                    (*this).Data.Value = (unsafe {
                         cnc_atoi(
                             (unsafe { strtok_16(std::ptr::null_mut(), c",".as_ptr()) })
                                 .cast_const(),
                         )
-                    }) as i64);
+                    });
                     break 'switch;
                 }
                 _ => {
@@ -1037,12 +1037,12 @@ impl TActionClass {
                     (unsafe {
                         CCPtr_TeamTypeClass_::Set_Raw(
                             &raw mut (*this).Team,
-                            ((unsafe {
+                            (unsafe {
                                 cnc_atoi(
                                     (unsafe { strtok_16(std::ptr::null_mut(), c",".as_ptr()) })
                                         .cast_const(),
                                 )
-                            }) as i64),
+                            }),
                         )
                     });
                     (unsafe {
@@ -1053,15 +1053,15 @@ impl TActionClass {
                                     (unsafe { strtok_16(std::ptr::null_mut(), c",".as_ptr()) })
                                         .cast_const(),
                                 )
-                            }) as i64),
+                            }) as usize),
                         )
                     });
-                    (*this).Data.Value = ((unsafe {
+                    (*this).Data.Value = (unsafe {
                         cnc_atoi(
                             (unsafe { strtok_16(std::ptr::null_mut(), c",".as_ptr()) })
                                 .cast_const(),
                         )
-                    }) as i64);
+                    });
                     break 'switch;
                 }
             }
@@ -1111,7 +1111,7 @@ impl Default for TActionClass {
         unsafe {
             {
                 let mut __v: TActionClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1129,7 +1129,7 @@ unsafe impl<T> Sync for CAPACITY_21_SyncCell<T> {}
 unsafe impl<T> Send for CAPACITY_21_SyncCell<T> {}
 
 unsafe fn __static_init_CAPACITY_21() -> CAPACITY_21_SyncCell<i32> {
-    CAPACITY_21_SyncCell(unsafe {  64 
+    CAPACITY_21_SyncCell(unsafe {  64
     })
 }
 
@@ -1359,7 +1359,7 @@ impl Default for CCINIClass {
         unsafe {
             {
                 let mut __v: CCINIClass = std::mem::zeroed();
-                
+
                 __v
             }
         }

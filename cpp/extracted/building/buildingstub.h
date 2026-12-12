@@ -1,3 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // The closure `house.cpp` needs from the object model -- the Tiberian Dawn
 // copy.
 //
@@ -18,7 +23,7 @@
 #define BUILDINGSTUB_H
 
 #include <assert.h>
-extern long Frame;
+extern cnc_long Frame;
 #define HOUSEF_GOOD (1L << HOUSE_GOOD)
 #define HOUSEF_BAD (1L << HOUSE_BAD)
 #define REFRESH_EOL 0x7FFF
@@ -1360,7 +1365,7 @@ typedef enum WeaponType : char {
 #ifdef PETROGLYPH_EXAMPLE_MOD
 	WEAPON_NUKE_LOB,
 #endif PETROGLYPH_EXAMPLE_MOD
-			
+
 	WEAPON_COUNT
 } WeaponType;
 
@@ -1653,7 +1658,7 @@ typedef enum VocType : char{
 #ifdef PETROGLYPH_EXAMPLE_MOD
 	VOC_NUKE_LOB,		// Modded unit firing sound
 #endif
-			
+
 	VOC_COUNT,
 	VOC_BUILD_SELECT=VOC_TARGET,
 	VOC_FIRST=0
@@ -2012,8 +2017,8 @@ class CCPtr
 		bool operator != (CCPtr<T> const & rvalue) const { return(Ptr != rvalue.Ptr); }
 		bool operator == (T * rvalue) const { return(Ptr == rvalue); }
 		bool operator != (T * rvalue) const { return(Ptr != rvalue); }
-		long Raw(void) const { return((long)(uintptr_t)Ptr); }
-		void Set_Raw(long value) { Ptr = (T *)(uintptr_t)value; }
+		cnc_long Raw(void) const { return((cnc_long)(uintptr_t)Ptr); }
+		void Set_Raw(cnc_long value) { Ptr = (T *)(uintptr_t)value; }
 		static void Set_Heap(void * heap) { (void)heap; }
 	private:
 		T * Ptr;
@@ -2038,7 +2043,7 @@ class FrameTimerClass
 template<class T>
 class CDTimerClass {
 	public:
-		CDTimerClass(unsigned long set=0)
+		CDTimerClass(cnc_ulong set=0)
 			: DelayTime((uint32_t)set)
 			, Started((uint32_t)(int)Timer())
 			, WasStarted(false)
@@ -2066,7 +2071,7 @@ class CDTimerClass {
 			return (remain);
 		}
 
-		operator unsigned long(void) const {return (Value());}
+		operator cnc_ulong(void) const {return (Value());}
 
 		void Stop(void)
 		{
@@ -2147,27 +2152,27 @@ class ObjectTypeClass;
 class AbstractTypeClass;
 class AbstractClass;
 
-extern long Frame;
+extern cnc_long Frame;
 
 /* `FTIMER.H:43-87`, verbatim bodies against the shipped frame clock. */
 class TCountDownTimerClass {
 	public:
-		TCountDownTimerClass(long set=0) { Set(set); };
+		TCountDownTimerClass(cnc_long set=0) { Set(set); };
 		~TCountDownTimerClass(void) {}
-		operator long(void) const {return Time();};
-		void Set(long set) { Started = Frame; DelayTime = set; };
+		operator cnc_long(void) const {return Time();};
+		void Set(cnc_long set) { Started = Frame; DelayTime = set; };
 		void Clear(void) { Started = -1; DelayTime = 0; };
-		long Get_Start(void) const { return(Started); };
-		long Get_Delay(void) const { return(DelayTime); };
+		cnc_long Get_Start(void) const { return(Started); };
+		cnc_long Get_Delay(void) const { return(DelayTime); };
 		bool Active(void) const { return(Started != -1); };
 		int Expired(void) const {return (Time() == 0);};
-		long Time(void) const {
-			long remain = DelayTime - (Frame-Started);
+		cnc_long Time(void) const {
+			cnc_long remain = DelayTime - (Frame-Started);
 			if (remain < 0) remain = 0;
 			return(remain);
 		};
-		long Started;
-		long DelayTime;
+		cnc_long Started;
+		cnc_long DelayTime;
 };
 
 /* `SUPER.H:40-85`, narrowed to the reached surface. */
@@ -2208,8 +2213,8 @@ class CreditClass {
 		void Update(bool forced=false, bool redraw=false);
 		void Graphic_Logic(bool forced=false);
 		void AI(bool forced=false, HouseClass *player_ptr = 0, bool logic_only = false);
-		long Credits;
-		long Current;
+		cnc_long Credits;
+		cnc_long Current;
 		unsigned IsToRedraw:1;
 		unsigned IsUp:1;
 		unsigned IsAudible:1;
@@ -2221,7 +2226,7 @@ class CreditClass {
 class RegionClass {
 	public:
 		RegionClass(void) : Threat(0) {};
-		long Threat;
+		cnc_long Threat;
 		void Clear(void) { Threat = 0; };
 		void Adjust_Threat(int threat, bool negative);
 };
@@ -2362,7 +2367,7 @@ class HouseStaticClass {
 		unsigned MaxInfantry;
 		unsigned MaxVessel;
 		unsigned MaxAircraft;
-		long InitialCredits;
+		cnc_long InitialCredits;
 		SourceType Edge;
 };
 
@@ -2426,21 +2431,21 @@ class HouseClass {
 		CDTimerClass<FrameTimerClass> RepairTimer;
 		CDTimerClass<FrameTimerClass> AlertTime;
 		CDTimerClass<FrameTimerClass> BorrowedTime;
-		unsigned long BScan;
-		unsigned long ActiveBScan;
-		unsigned long OldBScan;
-		unsigned long UScan;
-		unsigned long ActiveUScan;
-		unsigned long OldUScan;
-		unsigned long IScan;
-		unsigned long ActiveIScan;
-		unsigned long OldIScan;
-		unsigned long AScan;
-		unsigned long ActiveAScan;
-		unsigned long OldAScan;
-		unsigned long VScan;
-		unsigned long ActiveVScan;
-		unsigned long OldVScan;
+		cnc_ulong BScan;
+		cnc_ulong ActiveBScan;
+		cnc_ulong OldBScan;
+		cnc_ulong UScan;
+		cnc_ulong ActiveUScan;
+		cnc_ulong OldUScan;
+		cnc_ulong IScan;
+		cnc_ulong ActiveIScan;
+		cnc_ulong OldIScan;
+		cnc_ulong AScan;
+		cnc_ulong ActiveAScan;
+		cnc_ulong OldAScan;
+		cnc_ulong VScan;
+		cnc_ulong ActiveVScan;
+		cnc_ulong OldVScan;
 		unsigned CreditsSpent;
 		unsigned HarvestedCredits;
 		int StolenBuildingsCredits;
@@ -2449,9 +2454,9 @@ class HouseClass {
 		unsigned CurInfantry;
 		unsigned CurVessels;
 		unsigned CurAircraft;
-		long Tiberium;
-		long Credits;
-		long Capacity;
+		cnc_long Tiberium;
+		cnc_long Credits;
+		cnc_long Capacity;
 		UnitTrackerClass * AircraftTotals;
 		UnitTrackerClass * InfantryTotals;
 		UnitTrackerClass * UnitTotals;
@@ -2494,7 +2499,7 @@ class HouseClass {
 		int PointTotal;
 		HousesType Enemy;
 		CELL NukeDest;
-		long Available_Money(void) const;
+		cnc_long Available_Money(void) const;
 		void Spend_Money(unsigned money);
 		void Refund_Money(unsigned money);
 		void Harvested(unsigned tiberium);
@@ -2593,13 +2598,13 @@ class RadioClass : public MissionClass {
 		RadioClass(NoInitClass const & x) : MissionClass(x), LastMessage((RadioMessageType)0), Radio(0), LParam(0) {};
 		bool In_Radio_Contact(void) const { return(Radio != 0); };
 		TechnoClass * Contact_With_Whom(void) const { return((TechnoClass *)Radio); };
-		RadioMessageType Receive_Message(RadioClass * from, RadioMessageType message, long & param);
-		RadioMessageType Transmit_Message(RadioMessageType message, long & param, RadioClass * to = 0);
+		RadioMessageType Receive_Message(RadioClass * from, RadioMessageType message, cnc_long & param);
+		RadioMessageType Transmit_Message(RadioMessageType message, cnc_long & param, RadioClass * to = 0);
 		RadioMessageType Transmit_Message(RadioMessageType message) { return(Transmit_Message(message, LParam, 0)); }
 		RadioMessageType Transmit_Message(RadioMessageType message, RadioClass * to);
 		RadioMessageType LastMessage;
 		RadioClass * Radio;
-		long LParam;
+		cnc_long LParam;
 };
 
 /* `TECHNO.H:51`, de-virtualised and flattened over its Radio/Mission/Object
@@ -2824,7 +2829,7 @@ class InfantryClass : public FootClass {
 		unsigned IsStoked:1;
 		unsigned IsProne:1;
 		unsigned IsBoxing:1;
-		long StopDriverFrame;
+		cnc_long StopDriverFrame;
 		unsigned char Fear;
 		unsigned char SaveLoadPadding[32];
 };
@@ -2849,7 +2854,7 @@ class AircraftClass : public FootClass {
 		int Height;
 		TCountDownTimerClass SightTimer;
 		char AttacksRemaining;
-		long ReinforcementStart;
+		cnc_long ReinforcementStart;
 		unsigned SpeedAccum;
 		MPHType SpeedAdd;
 		unsigned char SaveLoadPadding[28];
@@ -3103,7 +3108,7 @@ class TechnoTypeClass : public ObjectTypeClass {
 		int Cost;
 		unsigned char Scenario;
 		unsigned char Level;
-		long Pre;
+		cnc_long Pre;
 		int Risk;
 		int Reward;
 		MPHType MaxSpeed;
@@ -3122,7 +3127,7 @@ class TechnoTypeClass : public ObjectTypeClass {
 		unsigned IsJammer:1;
 		MZoneType MZone;
 		int MaxPassengers;
-		long Prerequisite;
+		cnc_long Prerequisite;
 		SpeedType Speed;
 		int Rotation;
 		int ROT;
@@ -3162,7 +3167,7 @@ class BuildingTypeClass : public TechnoTypeClass {
 		int Adjacent;
 		short const *ExitList;
 		StructType Type;
-		unsigned long CanEnter;
+		cnc_ulong CanEnter;
 		DirType StartFace;
 		unsigned Capacity;
 		int Power;
@@ -3313,7 +3318,7 @@ class HouseTypeClass {
 class TeamTypeClass : public AbstractTypeClass {
 	public:
 		static TeamTypeClass *As_Pointer(char *name);
-		static TeamTypeClass const * Suggested_New_Team(HouseClass * house, unsigned long uscan, unsigned long iscan, bool alertcheck);
+		static TeamTypeClass const * Suggested_New_Team(HouseClass * house, cnc_ulong uscan, cnc_ulong iscan, bool alertcheck);
 		TeamClass * Create_One_Of(void) const;
 		void Destroy_All_Of(void) const;
 		unsigned IsActive:1;
@@ -3346,7 +3351,7 @@ class UnitTrackerClass {
 		void Increment_Unit_Total(int id, int total);
 	void Increment_Unit_Total(int id) { (void)id; }
 		void Increment_Captured_Unit_Total(int id, int total);
-		long *UnitTotals;
+		cnc_long *UnitTotals;
 		int UnitCount;
 		int InNetworkFormat;
 };
@@ -3567,7 +3572,7 @@ class MapClass : public SidebarClass, public PowerClass, public RadarClass {
 		int MapCellY;
 		int MapCellWidth;
 		int MapCellHeight;
-		long TotalValue;
+		cnc_long TotalValue;
 		int XSize;
 		int YSize;
 		int Size;
@@ -3669,8 +3674,8 @@ class SessionClass {
 class ScenarioClass {
 	public:
 		ScenarioClass(void) : Scenario(0), FadeTimer(0) {};
-		long Scenario;
-		long FadeTimer;
+		cnc_long Scenario;
+		cnc_long FadeTimer;
 		int Waypoint[26];
 };
 

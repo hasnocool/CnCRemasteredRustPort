@@ -28,6 +28,7 @@ What this pre-pass does, idempotently:
 
 Idempotent: every rewrite is guarded and the post state is asserted.
 """
+import json
 import re
 import subprocess
 import sys
@@ -136,6 +137,23 @@ def main() -> int:
     route_umbrella(root)
     route_stub(root)
     assert_post_state(root)
+    # Bitfield manifest for normalize_cpp2rust --bitfields: scan the headers
+    # this extraction compiles against. ToggleClass's three 1-bit fields are
+    # lowered from this manifest by the normalize pass.
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import scan_bitfields
+    manifest = []
+    for name in ("toggle.h", "togglestub.h"):
+        header = root / name
+        if header.exists():
+            manifest += scan_bitfields.scan(header)
+    ok = [e for e in manifest
+          if e["struct_name"] == "ToggleClass" and e["status"] == "ok"]
+    if len(ok) != 1:
+        raise SystemExit(
+            "prepare_toggle: expected one ok ToggleClass bitfield entry, "
+            "got %d" % len(ok))
+    (root / "bitfields.json").write_text(json.dumps(manifest, indent=2) + "\n")
     print("prepare_toggle: %s is prepared (0 compile errors)" % root)
     return 0
 

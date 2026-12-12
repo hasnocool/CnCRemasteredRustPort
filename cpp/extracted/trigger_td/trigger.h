@@ -1,16 +1,19 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 /* $Header:   F:\projects\c&c\vcs\code\trigger.h_v   2.15   16 Oct 1995 16:46:32   JOE_BOSTIC  $ */
@@ -129,7 +132,7 @@ class TriggerClass {
 		*/
 		bool  Spring(EventType event, ObjectClass * object);	// object-based
 		bool  Spring(EventType event, CELL cell);						// cell-based
-		bool  Spring(EventType event, HousesType house, long data=0); // house-based
+		bool  Spring(EventType event, HousesType house, cnc_long data=0); // house-based
 		bool  Remove(void);
 
 		/*
@@ -241,8 +244,8 @@ class TriggerClass {
 		**	generate the trigger. For time-based triggers, this is the number
 		**	of minutes that must elapse.
 		*/
-		long Data;
-		long DataCopy;
+		cnc_long Data;
+		cnc_long DataCopy;
 
 	private:
 

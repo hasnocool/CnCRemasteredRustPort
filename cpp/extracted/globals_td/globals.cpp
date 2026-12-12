@@ -1,16 +1,21 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 /* $Header:   F:\projects\c&c\vcs\code\globals.cpv   2.17   16 Oct 1995 16:52:22   JOE_BOSTIC  $ */
@@ -171,7 +176,7 @@ bool CrateMaker = false;
 **	upward at the rate of one per game logic process. The target rate is 15
 **	per second. This value is saved and restored with the saved game.
 */
-long Frame = 0;
+cnc_long Frame = 0;
 
 
 /***************************************************************************
@@ -204,7 +209,7 @@ void * SpeechBuffer;
 ** This accumulates into a useful value that contributes to a
 **	histogram of game performance.
 */
-long SpareTicks;
+cnc_long SpareTicks;
 
 
 /***************************************************************************
@@ -300,7 +305,7 @@ CreditClass CreditDisplay;
 **	has been displayed. Once the message has been displayed, it will not be
 **	displayed again.
 */
-long TutorFlags[2];
+cnc_long TutorFlags[2];
 
 
 /**************************************************************************
@@ -344,7 +349,7 @@ unsigned BuildLevel = 3;				// Buildable level (1 = simplest)
 ** This value is computed every time a new scenario is loaded; it's a
 ** CRC of the INI and binary map files.
 */
-unsigned long ScenarioCRC;
+cnc_ulong ScenarioCRC;
 
 
 /***************************************************************************
@@ -365,7 +370,7 @@ bool GameActive;
 **	a long, but the value wasn't supplied to a function. This is used
 **	specifically for the default reference value. As such, it is not stable.
 */
-long LParam;
+cnc_long LParam;
 
 
 #ifdef SCENARIO_EDITOR
@@ -591,14 +596,14 @@ int MPlayerCountMax[2] = {50,12};
 MPlayerMaxAhead is the number of frames ahead of this one to execute a given
 packet.  It's set by the RESPONSE_TIME event.
 ---------------------------------------------------------------------------*/
-unsigned long MPlayerMaxAhead = 3;
+cnc_ulong MPlayerMaxAhead = 3;
 
 
 /*---------------------------------------------------------------------------
 'FrameSendRate' is the # frames between data packets
 'FrameRateDelay' is the time ticks to wait between frames, for smoothing.
 ---------------------------------------------------------------------------*/
-unsigned long FrameSendRate;
+cnc_ulong FrameSendRate;
 
 
 /***************************************************************************
@@ -801,7 +806,7 @@ char *SerialPacketNames[] = {
 /***************************************************************************
 **	These variables are just to help find sync bugs.
 */
-long TrapFrame = 0x7fffffff;				// frame to start trapping object values at
+cnc_long TrapFrame = 0x7fffffff;				// frame to start trapping object values at
 RTTIType TrapObjType = RTTI_NONE;		// type of object to trap
 TrapObjectType TrapObject = {NULL};		// ptr to object being trapped
 COORDINATE TrapCoord = 0;							// COORD of object to trap
@@ -901,7 +906,7 @@ int MetaSize = ((546 - sizeof(CommHeaderType)) / sizeof(EventClass) ) * sizeof(E
 ** multiplayer games.
 */
 int Seed = 0;
-long *RandSeedPtr;
+cnc_long *RandSeedPtr;
 
 
 /***************************************************************************

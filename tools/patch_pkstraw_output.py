@@ -31,7 +31,7 @@ import re
 import sys
 from pathlib import Path
 
-IMPL_STRAW_OPEN = re.compile(r"impl Straw \n(\s*pub unsafe fn Get_From_4)")
+IMPL_STRAW_OPEN = re.compile(r"impl Straw\n(\s*pub unsafe fn Get_From_4)")
 
 
 def restore_base_impl(text: str) -> str:

@@ -659,7 +659,7 @@ pub unsafe fn next_input() -> i32 {
 /// Run the shipped `Main_Menu`. `timeout` is shipped-but-unused: the timeout
 /// check is inside `#if (0)` (`MENUS.CPP:742-747`).
 pub fn main_menu(timeout: u64) -> i32 {
-    unsafe { Main_Menu_21(timeout) }
+    unsafe { Main_Menu_21(timeout as u32) }
 }
 
 #[no_mangle]

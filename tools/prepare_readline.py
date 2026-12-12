@@ -18,10 +18,12 @@ Idempotent: a checked-in extraction that is already fixed is left as-is.
 
 Usage: prepare_readline.py [DIR]
 """
+import json
 import re
 import subprocess
 import sys
 from pathlib import Path
+from class_hierarchy import scan_hierarchy
 
 DEFAULT = Path(__file__).resolve().parent.parent / "cpp" / "extracted" / "readline"
 ROOT = Path(__file__).resolve().parent.parent
@@ -35,6 +37,23 @@ def strip_comments(text: str) -> str:
     text = re.sub(r"/\*.*?\*/", "", text, flags=re.S)
     return re.sub(r"//[^\n]*", "", text)
 
+
+HOIST_ONLY_PAIRS = [
+    ('FileStraw', 'Straw'),
+]
+def write_hierarchy(root):
+    """Write hierarchy.json from the module headers for normalize."""
+    texts = {
+        "xstraw.h": (root / "xstraw.h").read_text(),
+        "straw.h": (root / "straw.h").read_text(),
+    }
+    manifest = scan_hierarchy(texts, hoist_only_pairs=HOIST_ONLY_PAIRS)
+    keep = set(HOIST_ONLY_PAIRS)
+    manifest["pairs"] = [
+        p for p in manifest["pairs"]
+        if (p["derived"], p["base"]) in keep]
+    (root / "hierarchy.json").write_text(
+        json.dumps(manifest, indent=2) + "\n")
 
 def main() -> int:
     root = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT
@@ -121,6 +140,7 @@ def main() -> int:
                   file=sys.stderr)
             return 1
 
+    write_hierarchy(root)
     print("prepare_readline: closure is exactly "
           "{strtrimcpp, Read_Line(Straw&), Read_Line(FileClass&)} via FileStraw; "
           "both translation units compile with 0 errors")

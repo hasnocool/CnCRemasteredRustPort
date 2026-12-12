@@ -202,16 +202,6 @@ def assert_shape(text: str) -> None:
             "patch_loaddlg_td_output: expected exactly one cnc_sprintf call")
 
 
-def flatten_structs(text: str) -> str:
-    text = replace_struct(text, "GraphicBufferClass", VIEWPORT_FIELDS)
-    text = replace_struct(text, "ControlClass", CONTROL_FIELDS)
-    text = replace_struct(text, "ToggleClass", TOGGLE_FIELDS)
-    text = replace_struct(text, "TextButtonClass", TEXTBUTTON_FIELDS)
-    text = replace_struct(text, "EditClass", EDIT_FIELDS)
-    text = replace_struct(text, "ListClass", LIST_FIELDS)
-    return text
-
-
 def restore_base_constructors(text: str) -> str:
     # `ControlClass::construct` -> the shipped GadgetClass initialiser.
     text = replace_once(
@@ -385,7 +375,6 @@ def main() -> int:
     source = Path(sys.argv[1])
     text = source.read_text()
     assert_shape(text)
-    text = flatten_structs(text)
     text = restore_base_constructors(text)
     text = flatten_calls(text)
     text = route_sprintf(text)

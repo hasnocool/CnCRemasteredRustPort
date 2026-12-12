@@ -6,6 +6,14 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub type RTTIType = u8;
 pub const RTTIType_RTTI_NONE: RTTIType = 0;
 pub const RTTIType_RTTI_INFANTRY: RTTIType = 1;
@@ -660,7 +668,7 @@ pub struct TechnoTypeClass {
     pub Cost: i32,
     pub Scenario: u8,
     pub Level: u8,
-    pub Pre: i64,
+    pub Pre: i32,
     pub Risk: i32,
     pub Reward: i32,
     pub MaxSpeed: MPHType,
@@ -676,7 +684,7 @@ impl TechnoTypeClass {
         mut name: i32,
         mut ininame: *const libc::c_char,
         mut level: u8,
-        mut pre: i64,
+        mut pre: i32,
         mut is_leader: bool,
         mut is_scanner: bool,
         mut is_nominal: bool,
@@ -721,7 +729,7 @@ impl TechnoTypeClass {
         (&raw mut (*this).Cost).write(0_i32);
         (&raw mut (*this).Scenario).write(0_u8);
         (&raw mut (*this).Level).write(0_u8);
-        (&raw mut (*this).Pre).write(0_i64);
+        (&raw mut (*this).Pre).write(0_i32);
         (&raw mut (*this).Risk).write(0_i32);
         (&raw mut (*this).Reward).write(0_i32);
         (&raw mut (*this).MaxSpeed).write(0_u8);
@@ -800,7 +808,7 @@ impl InfantryTypeClass {
         mut name: i32,
         mut ininame: *const libc::c_char,
         mut level: u8,
-        mut pre: i64,
+        mut pre: i32,
         mut is_female: bool,
         mut is_leader: bool,
         mut is_crawling: bool,
@@ -913,7 +921,7 @@ pub static mut E1_24: std::cell::LazyCell<InfantryTypeClass> =
                 101,
                 c"E1".as_ptr(),
                 1_u8,
-                0_i64,
+                0_i32,
                 false,
                 true,
                 true,
@@ -998,7 +1006,7 @@ pub static mut E2_26: std::cell::LazyCell<InfantryTypeClass> =
                 102,
                 c"E2".as_ptr(),
                 1_u8,
-                0_i64,
+                0_i32,
                 false,
                 true,
                 true,
@@ -1082,7 +1090,7 @@ pub static mut E3_28: std::cell::LazyCell<InfantryTypeClass> =
                 103,
                 c"E3".as_ptr(),
                 2_u8,
-                0_i64,
+                0_i32,
                 false,
                 true,
                 true,
@@ -1167,7 +1175,7 @@ pub static mut E4_30: std::cell::LazyCell<InfantryTypeClass> =
                 104,
                 c"E4".as_ptr(),
                 1_u8,
-                0_i64,
+                0_i32,
                 false,
                 true,
                 true,
@@ -1251,7 +1259,7 @@ pub static mut E5_32: std::cell::LazyCell<InfantryTypeClass> =
                 105,
                 c"E5".as_ptr(),
                 7_u8,
-                ((1_i64) << (StructType_STRUCT_EYE as i32)),
+                (((1_i64) << (StructType_STRUCT_EYE as i32)) as i32),
                 false,
                 true,
                 true,
@@ -1335,7 +1343,7 @@ pub static mut E7_34: std::cell::LazyCell<InfantryTypeClass> =
                 599,
                 c"E6".as_ptr(),
                 3_u8,
-                0_i64,
+                0_i32,
                 false,
                 false,
                 false,
@@ -1420,7 +1428,7 @@ pub static mut Commando_36: std::cell::LazyCell<InfantryTypeClass> =
                 106,
                 c"RMBO".as_ptr(),
                 7_u8,
-                ((1_i64) << (StructType_STRUCT_EYE as i32)),
+                (((1_i64) << (StructType_STRUCT_EYE as i32)) as i32),
                 false,
                 true,
                 true,
@@ -1505,7 +1513,7 @@ pub static mut C1_38: std::cell::LazyCell<InfantryTypeClass> =
                 218,
                 c"C1".as_ptr(),
                 99_u8,
-                0_i64,
+                0_i32,
                 false,
                 true,
                 false,
@@ -1591,7 +1599,7 @@ pub static mut C2_40: std::cell::LazyCell<InfantryTypeClass> =
                 219,
                 c"C2".as_ptr(),
                 99_u8,
-                0_i64,
+                0_i32,
                 false,
                 false,
                 false,
@@ -1677,7 +1685,7 @@ pub static mut C3_42: std::cell::LazyCell<InfantryTypeClass> =
                 220,
                 c"C3".as_ptr(),
                 99_u8,
-                0_i64,
+                0_i32,
                 true,
                 false,
                 false,
@@ -1763,7 +1771,7 @@ pub static mut C4_44: std::cell::LazyCell<InfantryTypeClass> =
                 221,
                 c"C4".as_ptr(),
                 99_u8,
-                0_i64,
+                0_i32,
                 true,
                 false,
                 false,
@@ -1849,7 +1857,7 @@ pub static mut C5_46: std::cell::LazyCell<InfantryTypeClass> =
                 222,
                 c"C5".as_ptr(),
                 99_u8,
-                0_i64,
+                0_i32,
                 false,
                 false,
                 false,
@@ -1935,7 +1943,7 @@ pub static mut C6_48: std::cell::LazyCell<InfantryTypeClass> =
                 223,
                 c"C6".as_ptr(),
                 99_u8,
-                0_i64,
+                0_i32,
                 false,
                 false,
                 false,
@@ -2021,7 +2029,7 @@ pub static mut C7_50: std::cell::LazyCell<InfantryTypeClass> =
                 224,
                 c"C7".as_ptr(),
                 99_u8,
-                0_i64,
+                0_i32,
                 false,
                 true,
                 false,
@@ -2107,7 +2115,7 @@ pub static mut C8_52: std::cell::LazyCell<InfantryTypeClass> =
                 225,
                 c"C8".as_ptr(),
                 99_u8,
-                0_i64,
+                0_i32,
                 false,
                 false,
                 false,
@@ -2193,7 +2201,7 @@ pub static mut C9_54: std::cell::LazyCell<InfantryTypeClass> =
                 226,
                 c"C9".as_ptr(),
                 99_u8,
-                0_i64,
+                0_i32,
                 false,
                 false,
                 false,
@@ -2279,7 +2287,7 @@ pub static mut C10_56: std::cell::LazyCell<InfantryTypeClass> =
                 643,
                 c"C10".as_ptr(),
                 99_u8,
-                0_i64,
+                0_i32,
                 false,
                 false,
                 false,
@@ -2365,7 +2373,7 @@ pub static mut Moebius_58: std::cell::LazyCell<InfantryTypeClass> =
                 227,
                 c"MOEBIUS".as_ptr(),
                 99_u8,
-                0_i64,
+                0_i32,
                 false,
                 false,
                 false,
@@ -2451,7 +2459,7 @@ pub static mut Delphi_60: std::cell::LazyCell<InfantryTypeClass> =
                 655,
                 c"DELPHI".as_ptr(),
                 99_u8,
-                0_i64,
+                0_i32,
                 false,
                 false,
                 false,
@@ -2536,7 +2544,7 @@ pub static mut DrChan_62: std::cell::LazyCell<InfantryTypeClass> =
                 672,
                 c"CHAN".as_ptr(),
                 99_u8,
-                0_i64,
+                0_i32,
                 false,
                 false,
                 false,
@@ -2891,6 +2899,10 @@ impl InfantryTypeClass {
         return (35);
     }
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 impl InfantryClass {
     pub unsafe fn construct(this: *mut Self, mut type_: InfantryType, mut house: HousesType) {
         (&raw mut (*this).Type).write(type_);

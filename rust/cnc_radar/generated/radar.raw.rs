@@ -6,6 +6,10 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub type ColorType = u32;
 pub const ColorType_TBLACK: ColorType = 0;
 pub const ColorType_PURPLE: ColorType = 1;
@@ -256,7 +260,7 @@ pub struct CNC_Radar_Record {
     pub MouseStateCalls: i32,
     pub Overflow: i32,
     pub DelayCalls: i32,
-    pub DelayTotal: i64,
+    pub DelayTotal: i32,
     pub CallbackCalls: i32,
     pub EventsCount: i32,
     pub Events: [CNC_Radar_Event; 8192],
@@ -268,7 +272,7 @@ impl Default for CNC_Radar_Record {
                 MouseStateCalls: 0_i32,
                 Overflow: 0_i32,
                 DelayCalls: 0_i32,
-                DelayTotal: 0_i64,
+                DelayTotal: 0_i32,
                 CallbackCalls: 0_i32,
                 EventsCount: 0_i32,
                 Events: [<CNC_Radar_Event>::default(); 8192],
@@ -3297,6 +3301,10 @@ impl RadarClass {
         (unsafe { DisplayClass::Flag_Cell((self as *mut RadarClass), cell) });
     }
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 impl GraphicViewPortClass {
     pub unsafe fn construct_2(this: *mut Self, mut w: i32, mut h: i32) {
         (&raw mut (*this).Width).write(w);

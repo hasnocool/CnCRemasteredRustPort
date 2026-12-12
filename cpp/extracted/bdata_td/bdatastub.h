@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // The closure `TIBERIANDAWN/BDATA.CPP` needs from the object model.
 //
 // Measured with `tools/measure_units.py --defines shipped
@@ -254,7 +257,7 @@ typedef enum UnitType : char{
 
 #ifdef PETROGLYPH_EXAMPLE_MOD
 	UNIT_NUKE_TANK,			// Mammoth with a nuke
-#endif			
+#endif
 
 	UNIT_COUNT,
 	UNIT_FIRST=0
@@ -326,7 +329,7 @@ typedef enum WeaponType : char {
 #ifdef PETROGLYPH_EXAMPLE_MOD
 	WEAPON_NUKE_LOB,
 #endif PETROGLYPH_EXAMPLE_MOD
-			
+
 	WEAPON_COUNT
 } WeaponType;
 
@@ -503,7 +506,7 @@ typedef enum LandType : unsigned char {
 #define CELL_PIXEL_H ICON_PIXEL_H
 
 /* `FUNCTION.H:738`. */
-#define XYP_COORD(x,y) (unsigned long)(((x)*ICON_LEPTON_W)/CELL_PIXEL_W + ((((y)*ICON_LEPTON_H)/CELL_PIXEL_H)<<16))
+#define XYP_COORD(x,y) (cnc_ulong)(((x)*ICON_LEPTON_W)/CELL_PIXEL_W + ((((y)*ICON_LEPTON_H)/CELL_PIXEL_H)<<16))
 
 /* `DEFINES.H:2006-2009`. */
 typedef struct {

@@ -1,16 +1,21 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 /***************************************************************************
@@ -50,9 +55,9 @@
 int Misc;
 
 
-void *  Load_Icon_Set(char const *filename, void *iconsetptr, long buffsize);
+void *  Load_Icon_Set(char const *filename, void *iconsetptr, cnc_long buffsize);
 void  Free_Icon_Set(void const *iconset);
-long  Get_Icon_Set_Size(void const *iconset);
+cnc_long  Get_Icon_Set_Size(void const *iconset);
 int  Get_Icon_Set_Width(void const *iconset);
 int  Get_Icon_Set_Height(void const *iconset);
 void *  Get_Icon_Set_Icondata(void const *iconset);
@@ -106,22 +111,22 @@ void *  Get_Icon_Set_Map(void const *iconset);
  *   07/15/1991 JLB : Load and uncompress onto the same buffer.            *
  *   09/15/1993 JLB : Added EMS support.                                   *
  *=========================================================================*/
-void *  Load_Icon_Set(char const *filename, void *iconsetptr, long buffsize)
+void *  Load_Icon_Set(char const *filename, void *iconsetptr, cnc_long buffsize)
 {
 	int	fh;				// File handle of iconset.
 	int	bytespericon;	// The number of bytes per icon.
-	unsigned long	icons=0;			// Number of icons loaded.
-	unsigned long	size;				// Size of the icon chunk (raw).
+	cnc_ulong	icons=0;			// Number of icons loaded.
+	cnc_ulong	size;				// Size of the icon chunk (raw).
 
-	unsigned long	transsize;
+	cnc_ulong	transsize;
 	void	*transptr=NULL;
 
-	unsigned long	mapsize;				// Icon map chunk size.
+	cnc_ulong	mapsize;				// Icon map chunk size.
 	void	*mapptr=NULL;		// Icon map pointer.
 	void	*returnptr=NULL;	// Iconset pointer returned by routine.
 	BOOL	allocated=FALSE;	// Was the iconset block allocated?
 	IControl_Type	*idata=NULL;	// Icon data loaded.
-	long	id;				// ID of file openned.
+	cnc_long	id;				// ID of file openned.
 	struct {
 		char	Width;		// Width of icon in bytes.
 		char	Height;		// Height of icon in bytes.
@@ -136,7 +141,7 @@ void *  Load_Icon_Set(char const *filename, void *iconsetptr, long buffsize)
 	*/
 	fh = Open_Iff_File(filename);
 	if (fh != WW_ERROR) {
-		Read_File(fh, &id, sizeof(long));
+		Read_File(fh, &id, sizeof(cnc_long));
 		if (id == FORM_ICON) {
 
 			/*
@@ -164,7 +169,7 @@ void *  Load_Icon_Set(char const *filename, void *iconsetptr, long buffsize)
 				allocated = (iconsetptr != NULL);
 			}
 
-			if (iconsetptr && (size+transsize+mapsize+sizeof(IControl_Type)) <= (unsigned long)buffsize) {
+			if (iconsetptr && (size+transsize+mapsize+sizeof(IControl_Type)) <= (cnc_ulong)buffsize) {
 
 				idata = (IControl_Type *)iconsetptr;
 
@@ -176,16 +181,16 @@ void *  Load_Icon_Set(char const *filename, void *iconsetptr, long buffsize)
 				idata->Width = (short)(((short)sinf.Width)<<3);
 				idata->Height = (short)(((short)sinf.Height)<<3);
 				idata->Allocated = (short)allocated;
-				idata->Icons = (long)iconsetptr + sizeof(IControl_Type);
+				idata->Icons = (cnc_long)iconsetptr + sizeof(IControl_Type);
 				idata->Map = idata->Icons + size;
 					idata->TransFlag = sizeof(IControl_Type) + size + mapsize;
 				idata->Size = buffsize;
 
 					{
-						long	val;
+						cnc_long	val;
 
 						val = Read_Iff_Chunk(fh, FORM_SSET, Add_Long_To_Pointer(iconsetptr, sizeof(IControl_Type)), size);
-						icons = (int)(val/(long)bytespericon);
+						icons = (int)(val/(cnc_long)bytespericon);
 						idata = (IControl_Type *)iconsetptr;
 					}
 
@@ -199,7 +204,7 @@ void *  Load_Icon_Set(char const *filename, void *iconsetptr, long buffsize)
 				**	raw icon data because it might have been compressed and thus need any
 				**	extra space to perform an overlapped decompression.
 				*/
-					if ((unsigned long)buffsize > size + transsize + mapsize + sizeof(IControl_Type)) {
+					if ((cnc_ulong)buffsize > size + transsize + mapsize + sizeof(IControl_Type)) {
 						buffsize = size + transsize + mapsize + sizeof(IControl_Type);
 					}
 
@@ -254,10 +259,10 @@ void  Free_Icon_Set(void const *iconset)
 }
 
 
-long  Get_Icon_Set_Size(void const *iconset)
+cnc_long  Get_Icon_Set_Size(void const *iconset)
 {
 	IControl_Type	*icontrol;
-	long				size=0;
+	cnc_long				size=0;
 
 	icontrol = (IControl_Type *)iconset;
 	if (icontrol) {

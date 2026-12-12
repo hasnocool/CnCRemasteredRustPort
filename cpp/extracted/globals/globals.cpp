@@ -1,16 +1,21 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 /* $Header: /counterstrike/GLOBALS.CPP 2     3/10/97 6:22p Steve_tall $ */
@@ -34,7 +39,7 @@
 #include "globalsstub.h"
 
 bool IsVQ640 = false;
-unsigned long GameVersion = 0;
+cnc_ulong GameVersion = 0;
 bool Debug_MotionCapture = false;
 bool Debug_Rotate = false;				// Rotation algorithm control.
 bool Debug_Quiet = false;
@@ -153,7 +158,7 @@ bool AntsEnabled = false;
 bool NewUnitsEnabled = false;
 bool SecretUnitsEnabled = false;
 int MTankDistance = 15;
-bool OverrideNewUnitsEnabled = false;	 // ST - 12/13/2019 12:21PM	
+bool OverrideNewUnitsEnabled = false;	 // ST - 12/13/2019 12:21PM
 #ifdef FIXIT_CARRIER	//	checked - ajw 9/28/98
 int CarrierLaunchDelay = 60;
 #endif
@@ -343,7 +348,7 @@ bool AllowVoice = true;
 **	upward at the rate of one per game logic process. The target rate is 15
 **	per second. This value is saved and restored with the saved game.
 */
-long Frame = 0;
+cnc_long Frame = 0;
 
 
 /***************************************************************************
@@ -384,11 +389,11 @@ Buffer * TheaterBuffer;
 ** This accumulates into a useful value that contributes to a
 **	histogram of game performance.
 */
-long SpareTicks;
-long PathCount;			// Number of findpaths called.
-long CellCount;			// Number of cells redrawn.
-long TargetScan;			// Number of target scans.
-long SidebarRedraws;		// Number of sidebar redraws.
+cnc_long SpareTicks;
+cnc_long PathCount;			// Number of findpaths called.
+cnc_long CellCount;			// Number of cells redrawn.
+cnc_long TargetScan;			// Number of target scans.
+cnc_long SidebarRedraws;		// Number of sidebar redraws.
 
 
 /***************************************************************************
@@ -500,7 +505,7 @@ bool GameActive;
 **	a long, but the value wasn't supplied to a function. This is used
 **	specifically for the default reference value. As such, it is not stable.
 */
-long LParam;
+cnc_long LParam;
 
 
 #ifdef SCENARIO_EDITOR
@@ -590,7 +595,7 @@ CarryoverClass * Carryover;
 ** This value is computed every time a new scenario is loaded; it's a
 ** CRC of the INI and binary map files.
 */
-unsigned long ScenarioCRC;
+cnc_ulong ScenarioCRC;
 
 
 /***************************************************************************
@@ -616,7 +621,7 @@ int NewMaxAheadFrame2;
 #ifdef FIXIT_VERSION_3
 bool	bAftermathMultiplayer;		//	Is multiplayer game being played with Aftermath rules?
 #else
-unsigned long 	PlayingAgainstVersion;		// Negotiated version number
+cnc_ulong 	PlayingAgainstVersion;		// Negotiated version number
 bool				Version107InMix;				// Is there a v1.07 in the game
 #endif
 
@@ -770,8 +775,8 @@ int MouseInstalled;
 // Variables for helping track how much time goes bye in routines
 //
 int LogLevel = 0;
-unsigned long LogLevelTime[ MAX_LOG_LEVEL ] = { 0 };
-unsigned long LogLastTime = 0;
+cnc_ulong LogLevelTime[ MAX_LOG_LEVEL ] = { 0 };
+cnc_ulong LogLastTime = 0;
 bool LogDump_Print = false;		// true = print the Log time Stuff
 
 

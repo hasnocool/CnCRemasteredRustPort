@@ -34,7 +34,7 @@ CLOSURE = (
 )
 
 STUB_NAMES = (
-    "typedef long TARGET;",
+    "typedef cnc_long TARGET;",
     "class TrackerCollection",
     "class TrackerMapClass",
     "class TrackerVortexClass",
@@ -161,8 +161,8 @@ def assert_closure(root: Path) -> None:
     for needle, why in RTTI:
         if needle not in stub_h:
             raise SystemExit("prepare_tracker: " + why)
-    if "typedef long TARGET;" not in stub_h:
-        raise SystemExit("prepare_tracker: TARGET is not DEFINES.H's long")
+    if "typedef cnc_long TARGET;" not in stub_h:
+        raise SystemExit("prepare_tracker: TARGET is not DEFINES.H's cnc_long")
     if "ChronalVortex.Detach(target, all)" in source:
         raise SystemExit("prepare_tracker: the one-argument vortex call changed arity")
 

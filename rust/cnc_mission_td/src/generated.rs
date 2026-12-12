@@ -1,4 +1,8 @@
 use std::ffi::{c_char};
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub type MissionType = i8;
 pub const MissionType_MISSION_NONE: MissionType = -1;
 pub const MissionType_MISSION_SLEEP: MissionType = 0;
@@ -89,7 +93,7 @@ impl Default for ObjectClass {
         unsafe {
             {
                 let mut __v: ObjectClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -404,7 +408,7 @@ unsafe impl<T> Sync for Missions_1_SyncCell<T> {}
 unsafe impl<T> Send for Missions_1_SyncCell<T> {}
 
 unsafe fn __static_init_Missions_1() -> Missions_1_SyncCell<[*const c_char; 22]> {
-    Missions_1_SyncCell(unsafe { 
+    Missions_1_SyncCell(unsafe {
         [
             c"Sleep".as_ptr(),
             c"Attack".as_ptr(),
@@ -429,7 +433,7 @@ unsafe fn __static_init_Missions_1() -> Missions_1_SyncCell<[*const c_char; 22]>
             c"Rescue".as_ptr(),
             c"Missile".as_ptr(),
         ]
-    
+
     })
 }
 

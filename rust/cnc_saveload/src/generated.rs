@@ -1,4 +1,20 @@
 use std::ffi::{c_char, c_void};
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub unsafe fn stricmp_0(mut a: *const c_char, mut b: *const c_char) -> i32 {
     if (!(!(a).is_null())) || (!(!(b).is_null())) {
         return if ((a) == (b)) {
@@ -203,13 +219,13 @@ pub const StructType_STRUCT_BARBWIRE_WALL: StructType = 63;
 pub const StructType_STRUCT_WOOD_WALL: StructType = 64;
 pub const StructType_STRUCT_COUNT: StructType = 65;
 pub const StructType_STRUCT_FIRST: StructType = 0;
-pub unsafe fn Build_Target_2(mut kind: RTTIType, mut value: i32) -> i64 {
-    return ((((kind as u32) << (24)) | (value as u32)) as i64);
+pub unsafe fn Build_Target_2(mut kind: RTTIType, mut value: i32) -> i32 {
+    return ((((kind as u32) << (24)) | (value as u32)) as i32);
 }
-pub unsafe fn Target_Kind_3(mut a: i64) -> RTTIType {
+pub unsafe fn Target_Kind_3(mut a: i32) -> RTTIType {
     return ((((a as u32) >> (24)) & (255_u32)) as RTTIType);
 }
-pub unsafe fn Target_Value_4(mut a: i64) -> u32 {
+pub unsafe fn Target_Value_4(mut a: i32) -> u32 {
     return ((a as u32) & (16777215_u32));
 }
 pub type GameType = i32;
@@ -267,12 +283,12 @@ pub struct NoInitClass {}
 #[derive(Copy, Clone)]
 pub struct MemFileClass {
     pub Name: [c_char; 64],
-    pub Pos: i64,
+    pub Pos: i32,
 }
 impl MemFileClass {
     pub unsafe fn construct_1(this: *mut Self, mut name: *const c_char) {
         (&raw mut (*this).Name).write([(0 as c_char); 64]);
-        (&raw mut (*this).Pos).write(0_i64);
+        (&raw mut (*this).Pos).write(0);
         (unsafe {
             cnc_strncpy(
                 (*this).Name.as_mut_ptr(),
@@ -292,7 +308,7 @@ impl Default for MemFileClass {
         unsafe {
             {
                 let mut __v: MemFileClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -302,7 +318,7 @@ impl Default for MemFileClass {
 #[derive(Copy, Clone)]
 pub struct BufferIOFileClass {
     pub Name: [c_char; 64],
-    pub Pos: i64,
+    pub Pos: i32,
 }
 impl BufferIOFileClass {
     pub unsafe fn construct_1(this: *mut Self, mut name: *const c_char) { MemFileClass::construct_1(this as *mut MemFileClass, name); }
@@ -312,7 +328,7 @@ impl Default for BufferIOFileClass {
         unsafe {
             {
                 let mut __v: BufferIOFileClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -322,7 +338,7 @@ impl Default for BufferIOFileClass {
 #[derive(Copy, Clone)]
 pub struct RawFileClass {
     pub Name: [c_char; 64],
-    pub Pos: i64,
+    pub Pos: i32,
 }
 impl RawFileClass {
     pub unsafe fn construct_1(this: *mut Self, mut name: *const c_char) { MemFileClass::construct_1(this as *mut MemFileClass, name); }
@@ -332,7 +348,7 @@ impl Default for RawFileClass {
         unsafe {
             {
                 let mut __v: RawFileClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -342,7 +358,7 @@ impl Default for RawFileClass {
 #[derive(Copy, Clone)]
 pub struct CCFileClass {
     pub Name: [c_char; 64],
-    pub Pos: i64,
+    pub Pos: i32,
 }
 impl CCFileClass {
     pub unsafe fn construct_1(this: *mut Self, mut name: *const c_char) { MemFileClass::construct_1(this as *mut MemFileClass, name); }
@@ -352,7 +368,7 @@ impl Default for CCFileClass {
         unsafe {
             {
                 let mut __v: CCFileClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -377,7 +393,7 @@ impl Default for Pipe {
         unsafe {
             {
                 let mut __v: Pipe = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -455,7 +471,7 @@ impl Default for Straw {
         unsafe {
             {
                 let mut __v: Straw = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -522,7 +538,7 @@ impl Default for ObjectTypeClass {
         unsafe {
             {
                 let mut __v: ObjectTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -531,12 +547,12 @@ impl Default for ObjectTypeClass {
 #[repr(C)]
 #[derive(Copy, Clone)]
 pub struct ObjectClass {
-    pub ITarget: i64,
+    pub ITarget: i32,
     pub IOType: *mut ObjectTypeClass,
     pub Pad: [c_char; 48],
 }
 impl ObjectClass {
-    pub unsafe fn As_Target(this: *const Self) -> i64 {
+    pub unsafe fn As_Target(this: *const Self) -> i32 {
         return (*this).ITarget;
     }
     pub unsafe fn Class_Of(this: *const Self) -> *mut ObjectTypeClass {
@@ -548,7 +564,7 @@ impl Default for ObjectClass {
         unsafe {
             {
                 let mut __v: ObjectClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -572,7 +588,7 @@ impl Default for TechnoTypeClass {
         unsafe {
             {
                 let mut __v: TechnoTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -594,7 +610,7 @@ impl Default for InfantryTypeClass {
         unsafe {
             {
                 let mut __v: InfantryTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -616,7 +632,7 @@ impl Default for UnitTypeClass {
         unsafe {
             {
                 let mut __v: UnitTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -638,7 +654,7 @@ impl Default for AircraftTypeClass {
         unsafe {
             {
                 let mut __v: AircraftTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -660,7 +676,7 @@ impl Default for BuildingTypeClass {
         unsafe {
             {
                 let mut __v: BuildingTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -678,7 +694,7 @@ impl Default for HouseTypeClass {
         unsafe {
             {
                 let mut __v: HouseTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -703,7 +719,7 @@ impl Default for HouseClass {
         unsafe {
             {
                 let mut __v: HouseClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -719,7 +735,7 @@ impl Default for AircraftClass {
         unsafe {
             {
                 let mut __v: AircraftClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -735,7 +751,7 @@ impl Default for AnimClass {
         unsafe {
             {
                 let mut __v: AnimClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -751,7 +767,7 @@ impl Default for AnimTypeClass {
         unsafe {
             {
                 let mut __v: AnimTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -767,7 +783,7 @@ impl Default for BuildingClass {
         unsafe {
             {
                 let mut __v: BuildingClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -783,7 +799,7 @@ impl Default for BulletClass {
         unsafe {
             {
                 let mut __v: BulletClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -799,7 +815,7 @@ impl Default for BulletTypeClass {
         unsafe {
             {
                 let mut __v: BulletTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -815,7 +831,7 @@ impl Default for InfantryClass {
         unsafe {
             {
                 let mut __v: InfantryClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -831,7 +847,7 @@ impl Default for OverlayClass {
         unsafe {
             {
                 let mut __v: OverlayClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -847,7 +863,7 @@ impl Default for OverlayTypeClass {
         unsafe {
             {
                 let mut __v: OverlayTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -863,7 +879,7 @@ impl Default for SmudgeClass {
         unsafe {
             {
                 let mut __v: SmudgeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -879,7 +895,7 @@ impl Default for SmudgeTypeClass {
         unsafe {
             {
                 let mut __v: SmudgeTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -895,7 +911,7 @@ impl Default for TemplateClass {
         unsafe {
             {
                 let mut __v: TemplateClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -911,7 +927,7 @@ impl Default for TemplateTypeClass {
         unsafe {
             {
                 let mut __v: TemplateTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -927,7 +943,7 @@ impl Default for TerrainClass {
         unsafe {
             {
                 let mut __v: TerrainClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -943,7 +959,7 @@ impl Default for TerrainTypeClass {
         unsafe {
             {
                 let mut __v: TerrainTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -959,7 +975,7 @@ impl Default for UnitClass {
         unsafe {
             {
                 let mut __v: UnitClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -975,7 +991,7 @@ impl Default for MouseClass {
         unsafe {
             {
                 let mut __v: MouseClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -991,7 +1007,7 @@ impl Default for CellClass {
         unsafe {
             {
                 let mut __v: CellClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1007,7 +1023,7 @@ impl Default for FactoryClass {
         unsafe {
             {
                 let mut __v: FactoryClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1023,7 +1039,7 @@ impl Default for VesselClass {
         unsafe {
             {
                 let mut __v: VesselClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1039,7 +1055,7 @@ impl Default for TriggerTypeClass {
         unsafe {
             {
                 let mut __v: TriggerTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1055,7 +1071,7 @@ impl Default for ChronalVortexClassBase {
         unsafe {
             {
                 let mut __v: ChronalVortexClassBase = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1073,7 +1089,7 @@ impl Default for TeamTypeClass {
         unsafe {
             {
                 let mut __v: TeamTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1091,7 +1107,7 @@ impl Default for TeamClass {
         unsafe {
             {
                 let mut __v: TeamClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1100,11 +1116,11 @@ impl Default for TeamClass {
 #[repr(C)]
 #[derive(Copy, Clone)]
 pub struct TriggerClass {
-    pub ITarget: i64,
+    pub ITarget: i32,
     pub Pad: [c_char; 60],
 }
 impl TriggerClass {
-    pub unsafe fn As_Target(this: *const Self) -> i64 {
+    pub unsafe fn As_Target(this: *const Self) -> i32 {
         return (*this).ITarget;
     }
 }
@@ -1113,7 +1129,7 @@ impl Default for TriggerClass {
         unsafe {
             {
                 let mut __v: TriggerClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1129,7 +1145,7 @@ impl Default for ChronalVortexClass {
         unsafe {
             {
                 let mut __v: ChronalVortexClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1149,7 +1165,7 @@ impl Default for ScenarioClass {
         unsafe {
             {
                 let mut __v: ScenarioClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1165,7 +1181,7 @@ impl Default for LayerClass {
         unsafe {
             {
                 let mut __v: LayerClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1184,7 +1200,7 @@ impl Default for MapClass {
         unsafe {
             {
                 let mut __v: MapClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1203,7 +1219,7 @@ impl Default for HeapStub {
         unsafe {
             {
                 let mut __v: HeapStub = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1219,7 +1235,7 @@ impl Default for LogicClass {
         unsafe {
             {
                 let mut __v: LogicClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1240,7 +1256,7 @@ impl Default for ScoreClass {
         unsafe {
             {
                 let mut __v: ScoreClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1256,7 +1272,7 @@ impl Default for BaseClass {
         unsafe {
             {
                 let mut __v: BaseClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1288,7 +1304,7 @@ impl Default for DynamicVectorClass_ObjectClass_ptr_ {
             {
                 let mut __v: DynamicVectorClass_ObjectClass_ptr_ =
                     std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1314,7 +1330,7 @@ impl Default for DynamicVectorClass_PlayerClass_ptr_ {
             {
                 let mut __v: DynamicVectorClass_PlayerClass_ptr_ =
                     std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1340,7 +1356,7 @@ impl Default for DynamicVectorClass_ScenarioDescClass_ptr_ {
             {
                 let mut __v: DynamicVectorClass_ScenarioDescClass_ptr_ =
                     std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1397,7 +1413,7 @@ impl Default for PlayerClass {
         unsafe {
             {
                 let mut __v: PlayerClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1426,7 +1442,7 @@ impl Default for ScenarioDescClass {
         unsafe {
             {
                 let mut __v: ScenarioDescClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1444,7 +1460,7 @@ impl Default for GameOptionsType {
         unsafe {
             {
                 let mut __v: GameOptionsType = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1458,7 +1474,7 @@ impl Default for CCINIClass {
         unsafe {
             {
                 let mut __v: CCINIClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1473,7 +1489,7 @@ pub struct SessionClass {
     pub LoadGame: bool,
     pub Options: GameOptionsType,
     pub ScenarioFileName: [c_char; 512],
-    pub ScenarioFileLength: i64,
+    pub ScenarioFileLength: i32,
     pub ScenarioDigest: [c_char; 20],
     pub ScenarioIsOfficial: bool,
     pub Players: DynamicVectorClass_PlayerClass_ptr_,
@@ -1484,7 +1500,7 @@ impl Default for SessionClass {
         unsafe {
             {
                 let mut __v: SessionClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1501,7 +1517,7 @@ impl Default for SpecialClass {
         unsafe {
             {
                 let mut __v: SpecialClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1517,7 +1533,7 @@ impl Default for GameOptionsClass {
         unsafe {
             {
                 let mut __v: GameOptionsClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1534,7 +1550,7 @@ impl Default for RuleClass {
         unsafe {
             {
                 let mut __v: RuleClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1548,7 +1564,7 @@ impl Default for ThemeClass {
         unsafe {
             {
                 let mut __v: ThemeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1569,7 +1585,7 @@ impl Default for CarryoverClass {
         unsafe {
             {
                 let mut __v: CarryoverClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1781,7 +1797,7 @@ pub unsafe fn Put_All_62(pipe: *mut Pipe, mut save_net: i32) {
             }))
         {
             'for_body: {
-                let mut target: i64 = (unsafe {
+                let mut target: i32 = (unsafe {
                     TriggerClass::As_Target(
                         &raw const (*(*(unsafe {
                             DynamicVectorClass_TriggerClass_ptr_::operator_index_3(
@@ -1796,8 +1812,8 @@ pub unsafe fn Put_All_62(pipe: *mut Pipe, mut save_net: i32) {
                 });
                 (unsafe {
                     let _buf: *const c_void =
-                        ((&mut target as *mut i64) as *const c_void);
-                    let _size: i32 = (::std::mem::size_of::<i64>() as i32);
+                        ((&mut target as *mut i32) as *const c_void);
+                    let _size: i32 = (::std::mem::size_of::<i32>() as i32);
                     Pipe::Put(&raw mut (*pipe), _buf, _size)
                 });
             }
@@ -1826,7 +1842,7 @@ pub unsafe fn Put_All_62(pipe: *mut Pipe, mut save_net: i32) {
         }))
     {
         'for_body: {
-            let mut target: i64 = (unsafe {
+            let mut target: i32 = (unsafe {
                 TriggerClass::As_Target(
                     &raw const (*(*(unsafe {
                         DynamicVectorClass_TriggerClass_ptr_::operator_index_3(
@@ -1841,8 +1857,8 @@ pub unsafe fn Put_All_62(pipe: *mut Pipe, mut save_net: i32) {
             });
             (unsafe {
                 let _buf: *const c_void =
-                    ((&mut target as *mut i64) as *const c_void);
-                let _size: i32 = (::std::mem::size_of::<i64>() as i32);
+                    ((&mut target as *mut i32) as *const c_void);
+                let _size: i32 = (::std::mem::size_of::<i32>() as i32);
                 Pipe::Put(&raw mut (*pipe), _buf, _size)
             });
         }
@@ -1879,7 +1895,7 @@ pub unsafe fn Put_All_62(pipe: *mut Pipe, mut save_net: i32) {
                     }))
                 {
                     'for_body_2: {
-                        let mut target: i64 = (unsafe {
+                        let mut target: i32 = (unsafe {
                             TriggerClass::As_Target(
                                 &raw const (*(*(unsafe {
                                     DynamicVectorClass_TriggerClass_ptr_::operator_index_3(
@@ -1894,8 +1910,8 @@ pub unsafe fn Put_All_62(pipe: *mut Pipe, mut save_net: i32) {
                         });
                         (unsafe {
                             let _buf: *const c_void =
-                                ((&mut target as *mut i64) as *const c_void);
-                            let _size: i32 = (::std::mem::size_of::<i64>() as i32);
+                                ((&mut target as *mut i32) as *const c_void);
+                            let _size: i32 = (::std::mem::size_of::<i32>() as i32);
                             Pipe::Put(&raw mut (*pipe), _buf, _size)
                         });
                     }
@@ -2021,7 +2037,7 @@ unsafe impl<T> Sync for NowSavingGame_61_SyncCell<T> {}
 unsafe impl<T> Send for NowSavingGame_61_SyncCell<T> {}
 
 unsafe fn __static_init_NowSavingGame_61() -> NowSavingGame_61_SyncCell<bool> {
-    NowSavingGame_61_SyncCell(unsafe {  false 
+    NowSavingGame_61_SyncCell(unsafe {  false
     })
 }
 
@@ -2099,7 +2115,7 @@ pub unsafe fn Save_Game_69(
         let _size: i32 = (::std::mem::size_of::<HousesType>() as i32);
         Pipe::Put(&raw mut fpipe, _buf, _size)
     });
-    let mut version: u64 = (((((44) + (16777222)) as usize).wrapping_add(
+    let mut version: u32 = (((((44) + (16777222)) as usize).wrapping_add(
         (((((((((((((((((((((((((((((((((((::std::mem::size_of::<AircraftClass>() as usize)
             .wrapping_add((::std::mem::size_of::<AircraftTypeClass>() as usize))
             as usize)
@@ -2163,14 +2179,13 @@ pub unsafe fn Save_Game_69(
             .wrapping_add((::std::mem::size_of::<ScenarioClass>() as usize)) as usize)
             .wrapping_add((::std::mem::size_of::<ChronalVortexClass>() as usize)))
             as usize),
-    )) as u64);
+    )) as u32);
     (unsafe {
-        let _buf: *const c_void = ((&mut version as *mut u64) as *const c_void);
-        let _size: i32 = (::std::mem::size_of::<u64>() as i32);
+        let _buf: *const c_void = ((&mut version as *mut u32) as *const c_void);
+        let _size: i32 = (::std::mem::size_of::<u32>() as i32);
         Pipe::Put(&raw mut fpipe, _buf, _size)
     });
-    let mut pos: i32 =
-        ((unsafe { MemFileClass::Seek(&raw mut file as *mut MemFileClass, 0_i64, 1) }) as i32);
+    let mut pos: i32 = (unsafe { MemFileClass::Seek(&raw mut file as *mut MemFileClass, 0, 1) });
     let mut digest: [c_char; 20] = [(0 as c_char); 20];
     (unsafe {
         let _buf: *const c_void = (digest.as_mut_ptr() as *const c_void);
@@ -2193,7 +2208,7 @@ pub unsafe fn Save_Game_69(
     (unsafe { Pipe::Put_To(&raw mut pipe, &mut bpipe) });
     (unsafe { Put_All_62(&mut pipe, save_net) });
     (unsafe { Pipe::Flush(&raw mut pipe) });
-    (unsafe { MemFileClass::Seek(&raw mut file as *mut MemFileClass, (pos as i64), 0) });
+    (unsafe { MemFileClass::Seek(&raw mut file as *mut MemFileClass, pos, 0) });
     (unsafe { SHA_Pipe_Result(&raw mut sha, digest.as_mut_ptr()) });
     (unsafe {
         let _buf: *const c_void = (digest.as_mut_ptr() as *const c_void);
@@ -2265,17 +2280,17 @@ pub unsafe fn Load_Game_74(mut file_name: *const c_char) -> bool {
     {
         return (false);
     }
-    let mut version: u64 = 0_u64;
+    let mut version: u32 = 0_u32;
     if (((unsafe {
-        let _buf: *mut c_void = ((&mut version as *mut u64) as *mut c_void);
-        let _size: i32 = (::std::mem::size_of::<u64>() as i32);
+        let _buf: *mut c_void = ((&mut version as *mut u32) as *mut c_void);
+        let _size: i32 = (::std::mem::size_of::<u32>() as i32);
         Straw::Get(&raw mut fstraw, _buf, _size)
     }) as usize)
-        != (::std::mem::size_of::<u64>()))
+        != (::std::mem::size_of::<u32>()))
     {
         return (false);
     }
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut GameVersion_59)) = version;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut GameVersion_59)) = version as u64;
     if ((version as usize)
         != ((((44) + (16777222)) as usize).wrapping_add(
             (((((((((((((((((((((((((((((((((((::std::mem::size_of::<AircraftClass>() as usize)
@@ -2355,7 +2370,7 @@ pub unsafe fn Load_Game_74(mut file_name: *const c_char) -> bool {
         let _size: i32 = (::std::mem::size_of::<[c_char; 20]>() as i32);
         Straw::Get(&raw mut fstraw, _buf, _size)
     });
-    let mut pos: i64 = (unsafe { MemFileClass::Seek(&raw mut file as *mut MemFileClass, 0_i64, 1) });
+    let mut pos: i32 = (unsafe { MemFileClass::Seek(&raw mut file as *mut MemFileClass, 0, 1) });
     let mut sha: Straw = Straw::default();
     (unsafe { Straw::Get_From_4(&raw mut sha, &mut fstraw) });
     'loop_: while true {
@@ -2419,7 +2434,7 @@ pub unsafe fn Load_Game_74(mut file_name: *const c_char) -> bool {
     });
     if (load_net != 0) {
         let mut scenario_file: CCFileClass = std::mem::zeroed();
-    CCFileClass::construct_1(&raw mut scenario_file, 
+    CCFileClass::construct_1(&raw mut scenario_file,
                 ((*std::cell::LazyCell::force_mut(&mut *&raw mut Scen_43))
                     .ScenarioName
                     .as_mut_ptr())
@@ -2586,10 +2601,10 @@ pub unsafe fn Load_Game_74(mut file_name: *const c_char) -> bool {
     index = 0;
     'loop_: while ((index) < (count)) {
         'for_body: {
-            let mut target: i64 = 0_i64;
+            let mut target: i32 = 0_i32;
             (unsafe {
-                let _buf: *mut c_void = ((&mut target as *mut i64) as *mut c_void);
-                let _size: i32 = (::std::mem::size_of::<i64>() as i32);
+                let _buf: *mut c_void = ((&mut target as *mut i32) as *mut c_void);
+                let _size: i32 = (::std::mem::size_of::<i32>() as i32);
                 Straw::Get(&raw mut straw, _buf, _size)
             });
             (unsafe {
@@ -2615,10 +2630,10 @@ pub unsafe fn Load_Game_74(mut file_name: *const c_char) -> bool {
     index = 0;
     'loop_: while ((index) < (count)) {
         'for_body: {
-            let mut target: i64 = 0_i64;
+            let mut target: i32 = 0_i32;
             (unsafe {
-                let _buf: *mut c_void = ((&mut target as *mut i64) as *mut c_void);
-                let _size: i32 = (::std::mem::size_of::<i64>() as i32);
+                let _buf: *mut c_void = ((&mut target as *mut i32) as *mut c_void);
+                let _size: i32 = (::std::mem::size_of::<i32>() as i32);
                 Straw::Get(&raw mut straw, _buf, _size)
             });
             (unsafe {
@@ -2650,11 +2665,11 @@ pub unsafe fn Load_Game_74(mut file_name: *const c_char) -> bool {
                 index = 0;
                 'loop__3: while ((index) < (count)) {
                     'for_body_3: {
-                        let mut target: i64 = 0_i64;
+                        let mut target: i32 = 0_i32;
                         (unsafe {
                             let _buf: *mut c_void =
-                                ((&mut target as *mut i64) as *mut c_void);
-                            let _size: i32 = (::std::mem::size_of::<i64>() as i32);
+                                ((&mut target as *mut i32) as *mut c_void);
+                            let _size: i32 = (::std::mem::size_of::<i32>() as i32);
                             Straw::Get(&raw mut straw, _buf, _size)
                         });
                         (unsafe {
@@ -2740,7 +2755,7 @@ pub unsafe fn Load_Game_74(mut file_name: *const c_char) -> bool {
     'loop_: while (carry_count != 0) {
         let mut cptr: *mut CarryoverClass = {
             let mut __p: *mut CarryoverClass = Box::leak(Box::new(std::mem::zeroed()));
-            
+
             __p
         };
         assert!(!((cptr).is_null()));
@@ -2831,7 +2846,7 @@ pub unsafe fn Load_Game_74(mut file_name: *const c_char) -> bool {
     } else {
         if (load_net != 0) {
             let mut scenario_file: CCFileClass = std::mem::zeroed();
-    CCFileClass::construct_1(&raw mut scenario_file, 
+    CCFileClass::construct_1(&raw mut scenario_file,
                     ((*std::cell::LazyCell::force_mut(&mut *&raw mut Scen_43))
                         .ScenarioName
                         .as_mut_ptr())
@@ -3141,9 +3156,9 @@ pub unsafe fn Save_Misc_Values_64(file: *mut Pipe) -> bool {
     });
     (unsafe {
         let _buf: *const c_void =
-            ((&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_37)) as *mut i64)
+            ((&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_37)) as *mut i32)
                 as *const c_void);
-        let _size: i32 = (::std::mem::size_of::<i64>() as i32);
+        let _size: i32 = (::std::mem::size_of::<i32>() as i32);
         Pipe::Put(&raw mut (*file), _buf, _size)
     });
     i = 0;
@@ -3218,9 +3233,9 @@ pub unsafe fn Load_Misc_Values_82(file: *mut Straw) -> bool {
         (unsafe { HouseClass::As_Pointer(((x) as HousesType)) });
     (unsafe {
         let _buf: *mut c_void =
-            ((&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_37)) as *mut i64)
+            ((&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_37)) as *mut i32)
                 as *mut c_void);
-        let _size: i32 = (::std::mem::size_of::<i64>() as i32);
+        let _size: i32 = (::std::mem::size_of::<i32>() as i32);
         Straw::Get(&raw mut (*file), _buf, _size)
     });
     {
@@ -3682,7 +3697,7 @@ pub unsafe fn Decode_All_Pointers_72() {
                                             &raw mut (*selection),
                                             j,
                                         )
-                                    })) as i64),
+                                    })) as i32),
                                 )
                             });
                             assert!(
@@ -3745,7 +3760,7 @@ pub unsafe fn Get_Savefile_Info_89(
     mut housep: *mut HousesType,
 ) -> bool {
     let mut name: [c_char; 512] = [(0 as c_char); 512];
-    let mut version: u64 = 0_u64;
+    let mut version: u32 = 0_u32;
     let mut descr_buf: [c_char; 44] = [(0 as c_char); 44];
     (unsafe {
         cnc_sprintf(
@@ -3794,11 +3809,11 @@ pub unsafe fn Get_Savefile_Info_89(
         return (false);
     }
     if (((unsafe {
-        let _buf: *mut c_void = ((&mut version as *mut u64) as *mut c_void);
-        let _size: i32 = (::std::mem::size_of::<u64>() as i32);
+        let _buf: *mut c_void = ((&mut version as *mut u32) as *mut c_void);
+        let _size: i32 = (::std::mem::size_of::<u32>() as i32);
         Straw::Get(&raw mut straw, _buf, _size)
     }) as usize)
-        != (::std::mem::size_of::<u64>()))
+        != (::std::mem::size_of::<u32>()))
     {
         return (false);
     }
@@ -4104,13 +4119,13 @@ pub unsafe fn CNC_File_ClearAll() {
     for f in files.iter_mut() { f.Used = false; f.Len = 0; }
 }
 impl MemFileClass {
-    pub unsafe fn Seek(this: *mut Self, pos: i64, dir: i32) -> i64 {
+    pub unsafe fn Seek(this: *mut Self, pos: i32, dir: i32) -> i32 {
         if dir == 1 { (*this).Pos += pos; } else { (*this).Pos = pos; }
         (*this).Pos
     }
-    pub unsafe fn Size(this: *mut Self) -> i64 {
+    pub unsafe fn Size(this: *mut Self) -> i32 {
         let f = cnc_mem_find((*this).Name.as_ptr(), false);
-        if f.is_null() { 0 } else { (*f).Len }
+        if f.is_null() { 0 } else { (*f).Len as i32 }
     }
     pub unsafe fn Is_Available(this: *mut Self) -> bool {
         if CNC_FAIL_OPEN != 0 { return false; }
@@ -4137,11 +4152,10 @@ impl Pipe {
             if file.is_null() { return 0; }
             let f = cnc_mem_find((*file).Name.as_ptr(), true);
             if f.is_null() { return 0; }
-            if (*file).Pos + (size as i64) > 262144 { return 0; }
-            std::ptr::copy_nonoverlapping(buf as *const u8, (*f).Data.as_mut_ptr().cast::<u8>().add((*file).Pos as usize), size as usize);
-            (*file).Pos += size as i64;
-            if (*file).Pos > (*f).Len { (*f).Len = (*file).Pos; }
-            return size;
+            if (*file).Pos + size > 262144 { return 0; }
+            std::ptr::copy_nonoverlapping(buf as *const u8, ((*f).Data.as_mut_ptr() as *mut u8).add((*file).Pos as usize), size as usize);
+            (*file).Pos += size;
+            if (*file).Pos as i64 > (*f).Len { (*f).Len = (*file).Pos as i64; }
         }
         if !(*this).Next.is_null() { return Pipe::Put((*this).Next, buf, size); }
         size
@@ -4154,10 +4168,10 @@ impl Straw {
             if file.is_null() { return 0; }
             let f = cnc_mem_find((*file).Name.as_ptr(), false);
             if f.is_null() { return 0; }
-            let avail = ((*f).Len - (*file).Pos).max(0);
+            let avail = ((*f).Len - (*file).Pos as i64).max(0);
             let n = (size as i64).min(avail) as usize;
-            std::ptr::copy_nonoverlapping((*f).Data.as_ptr().cast::<u8>().add((*file).Pos as usize), buf as *mut u8, n);
-            (*file).Pos += n as i64;
+            std::ptr::copy_nonoverlapping(((*f).Data.as_ptr() as *const u8).add((*file).Pos as usize), buf as *mut u8, n);
+            (*file).Pos += n as i32;
             return n as i32;
         }
         if !(*this).Next.is_null() { return Straw::Get((*this).Next, buf, size); }
@@ -4294,14 +4308,14 @@ impl ObjectTypeClass {
 }
 pub static mut CNC_AS_OBJ: std::cell::LazyCell<ObjectClass> =
     std::cell::LazyCell::new(|| ObjectClass::default());
-pub unsafe fn As_Object_88(target: i64) -> *mut ObjectClass {
+pub unsafe fn As_Object_88(target: i32) -> *mut ObjectClass {
     let o = std::cell::LazyCell::force_mut(&mut *&raw mut CNC_AS_OBJ);
     o.ITarget = target;
     &raw mut *o
 }
 pub static mut CNC_AS_TRIG: std::cell::LazyCell<TriggerClass> =
     std::cell::LazyCell::new(|| TriggerClass::default());
-pub unsafe fn As_Trigger_81(target: i64) -> *mut TriggerClass {
+pub unsafe fn As_Trigger_81(target: i32) -> *mut TriggerClass {
     let o = std::cell::LazyCell::force_mut(&mut *&raw mut CNC_AS_TRIG);
     o.ITarget = target;
     &raw mut *o

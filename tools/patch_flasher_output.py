@@ -76,6 +76,18 @@ def main() -> int:
                 "patch_flasher_output: the method `%s` is missing" % method)
 
     assert_house_count(text)
+    # The bitfield pass lowers `FlashCount` to a packed `Bits` word with
+    # get_/set_ accessors, but it does not rewrite the chained
+    # `FlashCount.postfix_dec()` site in `Process` (the decrement is guarded
+    # by a non-zero check, so wrapping_sub cannot underflow here).
+    dec = "(*this).FlashCount.postfix_dec();"
+    if text.count(dec) != 1:
+        raise SystemExit(
+            "patch_flasher_output: expected one FlashCount postfix_dec site, "
+            "found %d" % text.count(dec))
+    text = text.replace(
+        dec,
+        "(*this).set_FlashCount((*this).get_FlashCount().wrapping_sub(1));", 1)
 
     # The no-argument constructor, unless the translation already has one.
     if "fn construct(" not in text:

@@ -87,9 +87,13 @@ def compile_check(root: Path, name: str) -> None:
 def main() -> int:
     root = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT
     root.mkdir(parents=True, exist_ok=True)
-    header = derive_header(PRISTINE_H.read_text())
+    from cnc_long import pin_long, pin_long_file
+    for f in sorted(root.rglob("*")):
+        if f.suffix in (".cpp", ".h", ".hpp") and f.is_file():
+            pin_long_file(f)
+    header = pin_long(derive_header(PRISTINE_H.read_text()))
     (root / "internet.h").write_text(header)
-    text = derive_cpp(PRISTINE_CPP.read_text())
+    text = pin_long(derive_cpp(PRISTINE_CPP.read_text()))
     for member in MEMBERS:
         if member not in text:
             raise SystemExit(f"prepare_internet: missing body {member!r}")

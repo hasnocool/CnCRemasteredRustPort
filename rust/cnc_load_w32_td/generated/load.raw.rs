@@ -6,6 +6,22 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub type MemoryFlagType = u32;
 pub const MemoryFlagType_MEM_NORMAL: MemoryFlagType = 0;
 pub const MemoryFlagType_MEM_NEW: MemoryFlagType = 1;
@@ -33,7 +49,7 @@ pub const CompressionType_LCW: CompressionType = 4;
 pub struct CompHeaderType {
     pub Method: libc::c_char,
     pub pad: libc::c_char,
-    pub Size: i64,
+    pub Size: i32,
     pub Skip: i16,
 }
 #[repr(C)]
@@ -45,16 +61,16 @@ pub struct CompHeaderType {
     MoveAssignableUnsafe,
     SwappableUnsafe,
 )]
-#[cpp_from(i64, construct_1, value)]
+#[cpp_from(i32, construct_1, value)]
 pub struct BufferClass {
     pub Buffer: *mut ::libc::c_void,
-    pub Size: i64,
+    pub Size: i32,
     pub Allocated: i32,
 }
 impl BufferClass {
-    pub unsafe fn construct_2(this: *mut Self, mut buffer: *mut ::libc::c_void, mut size: i64) {
+    pub unsafe fn construct_2(this: *mut Self, mut buffer: *mut ::libc::c_void, mut size: i32) {
         (&raw mut (*this).Buffer).write(std::ptr::null_mut());
-        (&raw mut (*this).Size).write(0_i64);
+        (&raw mut (*this).Size).write(0_i32);
         (&raw mut (*this).Allocated).write(0_i32);
         (*this).Size = size;
         if !(buffer).is_null() {
@@ -69,9 +85,9 @@ impl BufferClass {
             (*this).Allocated = 1;
         }
     }
-    pub unsafe fn construct_1(this: *mut Self, mut size: i64) {
+    pub unsafe fn construct_1(this: *mut Self, mut size: i32) {
         (&raw mut (*this).Buffer).write(std::ptr::null_mut());
-        (&raw mut (*this).Size).write(0_i64);
+        (&raw mut (*this).Size).write(0_i32);
         (&raw mut (*this).Allocated).write(0_i32);
         (*this).Size = size;
         (*this).Buffer = (Box::leak(
@@ -84,23 +100,23 @@ impl BufferClass {
     pub unsafe fn Get_Buffer(this: *mut Self) -> *mut ::libc::c_void {
         return ((*this).Buffer);
     }
-    pub unsafe fn Get_Size(this: *mut Self) -> i64 {
+    pub unsafe fn Get_Size(this: *mut Self) -> i32 {
         return ((*this).Size);
     }
 }
 impl DefaultConstructibleUnsafe for BufferClass {
     unsafe fn default_constructor(this: *mut Self) {
         (&raw mut (*this).Buffer).write(std::ptr::null_mut());
-        (&raw mut (*this).Size).write(0_i64);
+        (&raw mut (*this).Size).write(0_i32);
         (&raw mut (*this).Allocated).write(0_i32);
         (*this).Buffer = std::ptr::null_mut();
-        (*this).Size = 0_i64;
+        (*this).Size = 0;
         (*this).Allocated = 0;
     }
 }
 pub unsafe fn Add_Long_To_Pointer_0(
     mut ptr: *const ::libc::c_void,
-    mut size: i64,
+    mut size: i32,
 ) -> *mut ::libc::c_void {
     return (((ptr as *const libc::c_char).offset((size) as isize)) as *mut ::libc::c_void);
 }
@@ -168,76 +184,78 @@ pub unsafe fn Close_File_6(mut handle: i32) {
             std::ptr::null_mut();
     }
 }
-pub unsafe fn Read_File_7(mut handle: i32, mut buf: *mut ::libc::c_void, mut bytes: u64) -> i64 {
+pub unsafe fn Read_File_7(mut handle: i32, mut buf: *mut ::libc::c_void, mut bytes: u32) -> i32 {
     if (((handle) < (0)) || ((handle) >= (16)))
         || (!(!((*std::cell::LazyCell::force_mut(&mut *&raw mut Files_1))[(handle) as usize])
             .is_null()))
     {
-        return ((0) as i64);
+        return (0);
     }
     return ((libcc2rs::fread_unsafe(
         buf,
         1_usize,
         (bytes as usize),
         (*std::cell::LazyCell::force_mut(&mut *&raw mut Files_1))[(handle) as usize],
-    )) as i64);
+    )) as i32);
 }
-pub unsafe fn Write_File_8(mut handle: i32, mut buf: *const ::libc::c_void, mut bytes: u64) -> i64 {
+pub unsafe fn Write_File_8(mut handle: i32, mut buf: *const ::libc::c_void, mut bytes: u32) -> i32 {
     if (((handle) < (0)) || ((handle) >= (16)))
         || (!(!((*std::cell::LazyCell::force_mut(&mut *&raw mut Files_1))[(handle) as usize])
             .is_null()))
     {
-        return ((0) as i64);
+        return (0);
     }
     return ((libcc2rs::fwrite_unsafe(
         buf,
         1_usize,
         (bytes as usize),
         (*std::cell::LazyCell::force_mut(&mut *&raw mut Files_1))[(handle) as usize],
-    )) as i64);
+    )) as i32);
 }
-pub unsafe fn Seek_File_9(mut handle: i32, mut offset: i64, mut starting: i32) -> u64 {
+pub unsafe fn Seek_File_9(mut handle: i32, mut offset: i32, mut starting: i32) -> u32 {
     if (((handle) < (0)) || ((handle) >= (16)))
         || (!(!((*std::cell::LazyCell::force_mut(&mut *&raw mut Files_1))[(handle) as usize])
             .is_null()))
     {
-        return ((0) as u64);
+        return ((0) as u32);
     }
     libc::fseek(
         (*std::cell::LazyCell::force_mut(&mut *&raw mut Files_1))[(handle) as usize],
-        offset as ::libc::c_long,
+        (offset as i64) as ::libc::c_long,
         starting,
     );
     return ((libc::ftell(
         (*std::cell::LazyCell::force_mut(&mut *&raw mut Files_1))[(handle) as usize],
-    ) as i64) as u64);
+    ) as i64) as u32);
 }
-pub unsafe fn File_Size_10(mut handle: i32) -> u64 {
-    let mut pos: i64 = 0_i64;
-    let mut size: i64 = 0_i64;
+pub unsafe fn File_Size_10(mut handle: i32) -> u32 {
+    let mut pos: i32 = 0_i32;
+    let mut size: i32 = 0_i32;
     if (((handle) < (0)) || ((handle) >= (16)))
         || (!(!((*std::cell::LazyCell::force_mut(&mut *&raw mut Files_1))[(handle) as usize])
             .is_null()))
     {
-        return ((0) as u64);
+        return ((0) as u32);
     }
-    pos = libc::ftell((*std::cell::LazyCell::force_mut(&mut *&raw mut Files_1))[(handle) as usize])
-        as i64;
+    pos =
+        ((libc::ftell((*std::cell::LazyCell::force_mut(&mut *&raw mut Files_1))[(handle) as usize])
+            as i64) as i32);
     libc::fseek(
         (*std::cell::LazyCell::force_mut(&mut *&raw mut Files_1))[(handle) as usize],
         0_i64 as ::libc::c_long,
         ::libc::SEEK_END,
     );
-    size = libc::ftell((*std::cell::LazyCell::force_mut(&mut *&raw mut Files_1))[(handle) as usize])
-        as i64;
+    size =
+        ((libc::ftell((*std::cell::LazyCell::force_mut(&mut *&raw mut Files_1))[(handle) as usize])
+            as i64) as i32);
     libc::fseek(
         (*std::cell::LazyCell::force_mut(&mut *&raw mut Files_1))[(handle) as usize],
-        pos as ::libc::c_long,
+        (pos as i64) as ::libc::c_long,
         ::libc::SEEK_SET,
     );
-    return (size as u64);
+    return (size as u32);
 }
-pub unsafe fn Alloc_11(mut bytes_to_alloc: u64, mut flags: MemoryFlagType) -> *mut ::libc::c_void {
+pub unsafe fn Alloc_11(mut bytes_to_alloc: u32, mut flags: MemoryFlagType) -> *mut ::libc::c_void {
     let mut p: *mut ::libc::c_void = libcc2rs::malloc_unsafe((bytes_to_alloc as usize));
     if (!(p).is_null()) && (((flags as i32) & (MemoryFlagType_MEM_CLEAR as i32)) != 0) {
         {
@@ -256,12 +274,13 @@ pub unsafe fn Free_12(mut pointer: *const ::libc::c_void) {
 pub unsafe fn Mem_Copy_13(
     mut source: *const ::libc::c_void,
     mut dest: *mut ::libc::c_void,
-    mut length: u64,
+    mut length: u32,
 ) {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut MemCopyCalls_3)).postfix_inc();
     {
-        if (length as usize) != 0 {
-            ::std::ptr::copy_nonoverlapping(source, dest, (length as usize))
+        let mut __tmp_0 = { (length as usize) };
+        if __tmp_0 != 0 {
+            ::std::ptr::copy_nonoverlapping(source, dest, __tmp_0)
         }
         dest
     };
@@ -269,13 +288,14 @@ pub unsafe fn Mem_Copy_13(
 pub unsafe fn LCW_Uncompress_14(
     mut source: *mut ::libc::c_void,
     mut dest: *mut ::libc::c_void,
-    mut length: u64,
-) -> u64 {
+    mut length: u32,
+) -> u32 {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut LCWCalls_2)).postfix_inc();
     {
-        let mut __tmp_0 = { (source).cast_const() };
-        if (length as usize) != 0 {
-            ::std::ptr::copy_nonoverlapping(__tmp_0, dest, (length as usize))
+        let mut __tmp_1 = { (source).cast_const() };
+        let mut __tmp_2 = { (length as usize) };
+        if __tmp_2 != 0 {
+            ::std::ptr::copy_nonoverlapping(__tmp_1, dest, __tmp_2)
         }
         dest
     };
@@ -310,25 +330,41 @@ pub unsafe fn CNC_LOAD_W32_TD_MemCopyCalls_17() -> i32 {
 pub unsafe fn CNC_LOAD_W32_TD_OpenCalls_18() -> i32 {
     return (*std::cell::LazyCell::force_mut(&mut *&raw mut OpenCalls_4));
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub unsafe fn Load_Data_19(
     mut name: *const libc::c_char,
     mut ptr: *mut ::libc::c_void,
-    mut size: u64,
-) -> u64 {
+    mut size: u32,
+) -> u32 {
     let mut fd: i32 = 0_i32;
     fd = (unsafe { Open_File_5(name, 1) });
-    size = ((unsafe { Read_File_7(fd, ptr, size) }) as u64);
+    size = ((unsafe { Read_File_7(fd, ptr, size) }) as u32);
     (unsafe { Close_File_6(fd) });
     return (size);
 }
 pub unsafe fn Write_Data_20(
     mut name: *const libc::c_char,
     mut ptr: *mut ::libc::c_void,
-    mut size: u64,
-) -> u64 {
+    mut size: u32,
+) -> u32 {
     let mut fd: i32 = 0_i32;
     fd = (unsafe { Open_File_5(name, 2) });
-    size = ((unsafe { Write_File_8(fd, (ptr).cast_const(), size) }) as u64);
+    size = ((unsafe { Write_File_8(fd, (ptr).cast_const(), size) }) as u32);
     (unsafe { Close_File_6(fd) });
     return (size);
 }
@@ -337,7 +373,7 @@ pub unsafe fn Load_Alloc_Data_21(
     mut flags: MemoryFlagType,
 ) -> *mut ::libc::c_void {
     let mut fd: i32 = 0_i32;
-    let mut size: u64 = 0_u64;
+    let mut size: u32 = 0_u32;
     let mut buffer: *mut ::libc::c_void = std::ptr::null_mut();
     fd = (unsafe { Open_File_5(name, 1) });
     size = (unsafe { File_Size_10(fd) });
@@ -353,7 +389,7 @@ pub unsafe fn Load_Uncompress_22(
     uncomp_buff: *mut BufferClass,
     dest_buff: *mut BufferClass,
     mut reserved_data: *mut ::libc::c_void,
-) -> u64 {
+) -> u32 {
     let mut fd: i32 = 0_i32;
     let mut isize: u32 = 0_u32;
     let mut skipsize: u32 = 0_u32;
@@ -365,38 +401,38 @@ pub unsafe fn Load_Uncompress_22(
         Read_File_7(
             fd,
             (((&mut isize as *mut u32) as *mut libc::c_char) as *mut ::libc::c_void),
-            2_u64,
+            2_u32,
         )
     });
-    (unsafe { Read_File_7(fd, uncomp_ptr, 8_u64) });
+    (unsafe { Read_File_7(fd, uncomp_ptr, 8_u32) });
     isize = (isize).wrapping_sub(8_u32);
     skipsize = ((*((uncomp_ptr as *mut i16).offset((3) as isize))) as u32);
     if (!(reserved_data).is_null()) && (skipsize != 0) {
-        (unsafe { Read_File_7(fd, reserved_data, (skipsize as u64)) });
+        (unsafe { Read_File_7(fd, reserved_data, (skipsize as u32)) });
     } else {
-        (unsafe { Seek_File_9(fd, (skipsize as i64), ::libc::SEEK_CUR) });
+        (unsafe { Seek_File_9(fd, (skipsize as i32), ::libc::SEEK_CUR) });
     }
     (*((uncomp_ptr as *mut i16).offset((3) as isize))) = 0_i16;
     isize = (isize).wrapping_sub(skipsize);
     newuncomp_ptr = ((unsafe {
         let _ptr: *const ::libc::c_void =
             (unsafe { BufferClass::Get_Buffer(&raw mut (*uncomp_buff)) }).cast_const();
-        let _size: i64 = ((unsafe { BufferClass::Get_Size(&raw mut (*uncomp_buff)) })
-            - ((isize as i64) + (8_i64)));
+        let _size: i32 = ((((unsafe { BufferClass::Get_Size(&raw mut (*uncomp_buff)) }) as i64)
+            - ((isize as i64) + (8_i64))) as i32);
         Add_Long_To_Pointer_0(_ptr, _size)
     }) as *mut libc::c_char);
     (unsafe {
         Mem_Copy_13(
             (uncomp_ptr).cast_const(),
             (newuncomp_ptr as *mut ::libc::c_void),
-            8_u64,
+            8_u32,
         )
     });
     (unsafe {
         Read_File_7(
             fd,
             (newuncomp_ptr.offset((8) as isize) as *mut ::libc::c_void),
-            (isize as u64),
+            (isize as u32),
         )
     });
     (unsafe { Close_File_6(fd) });
@@ -410,20 +446,20 @@ pub unsafe fn Load_Uncompress_22(
 pub unsafe fn Uncompress_Data_23(
     mut src: *const ::libc::c_void,
     mut dst: *mut ::libc::c_void,
-) -> u64 {
+) -> u32 {
     let mut skip: u32 = 0_u32;
     let mut method: CompressionType = 0_u32;
-    let mut uncomp_size: u64 = (Default::default() as u64);
+    let mut uncomp_size: u32 = (Default::default() as u32);
     if (!(!(src).is_null())) || (!(!(dst).is_null())) {
-        return ((Default::default()) as u64);
+        return ((Default::default()) as u32);
     }
-    uncomp_size = ((*(src as *mut CompHeaderType)).Size as u64);
+    uncomp_size = ((*(src as *mut CompHeaderType)).Size as u32);
     skip = ((*(src as *mut CompHeaderType)).Skip as u32);
     method = (((*(src as *mut CompHeaderType)).Method) as CompressionType);
     src = (unsafe {
         Add_Long_To_Pointer_0(
             (src as *mut ::libc::c_void).cast_const(),
-            ((::std::mem::size_of::<CompHeaderType>() as i64) + (skip as i64)),
+            ((::std::mem::size_of::<CompHeaderType>() as i32) + (skip as i32)),
         )
     })
     .cast_const();

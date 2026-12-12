@@ -1,3 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // The definitions the `bullet` closure needs, and only those.
 #include "anim.h"
 
@@ -301,7 +306,7 @@ TARGET As_Target(COORDINATE coord)
 	return(Build_Target(RTTI_CELL, ((y << 12) | x) ));
 }
 
-void CC_Draw_Shape(ObjectClass const * object, void const * shapefile, int shapenum, int x, int y, WindowNumberType window, ShapeFlags_Type flags, void const * fadingdata, void const * ghostdata, DirType rotation, long virtualscale, int width, int height)
+void CC_Draw_Shape(ObjectClass const * object, void const * shapefile, int shapenum, int x, int y, WindowNumberType window, ShapeFlags_Type flags, void const * fadingdata, void const * ghostdata, DirType rotation, cnc_long virtualscale, int width, int height)
 {
 	(void)rotation;
 	(void)virtualscale;
@@ -433,8 +438,8 @@ int Get_Build_Frame_Height(void const * shape)
 }
 
 int FileTimeCalls = 0;
-unsigned long FileTimeLowFixture = 0;
-unsigned long FileTimeHighFixture = 0;
+cnc_ulong FileTimeLowFixture = 0;
+cnc_ulong FileTimeHighFixture = 0;
 void GetSystemTimeAsFileTime(FILETIME * ft)
 {
 	FileTimeCalls++;

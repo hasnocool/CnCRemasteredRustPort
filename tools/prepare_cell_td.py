@@ -21,6 +21,7 @@ object model, plus `SidebarGlyphx.h`. `CELL.H` includes `building.h`,
 
 Usage: prepare_cell_td.py [extracted-dir]
 """
+import json
 import re
 import subprocess
 import sys
@@ -61,7 +62,7 @@ MEMBERS = (
     "void CellClass::Incoming(COORDINATE threat, bool forced, bool nokidding)",
     "CellClass const * CellClass::Adjacent_Cell(FacingType face) const",
     "void CellClass::Adjust_Threat(HousesType house, int threat_value)",
-    "long CellClass::Tiberium_Adjust(bool pregame)",
+    "cnc_long CellClass::Tiberium_Adjust(bool pregame)",
     "bool CellClass::Goodie_Check(FootClass * object, bool check_steel)",
     "bool CellClass::Flag_Place(HousesType house)",
     "bool CellClass::Flag_Remove(void)",
@@ -287,9 +288,36 @@ def main() -> int:
         print("prepare_cell_td: %s is not a directory" % root, file=sys.stderr)
         return 1
     route(root)
+    # Pin Win32 long widths (32-bit) before the shipped-body asserts:
+    # route() is in-place (no vendor re-extract), so a pinned extraction
+    # must stay pinned or the asserts and the compile disagree.
+    from cnc_long import pin_long_file
+    for f in sorted(root.rglob("*")):
+        if f.suffix in (".cpp", ".h", ".hpp") and f.is_file():
+            pin_long_file(f)
     assert_closure(root)
     compile_one(root, "cell.cpp")
     compile_one(root, "cellstub.cpp")
+    # Bitfield manifest for normalize_cpp2rust --bitfields: scan the
+    # extracted headers. Only the Flag union's Occupy bitfields were
+    # hand-packed by patch_cell_td_output.py (as Flag.Composite bit
+    # ops); the shared pass now lowers them to one Bits word with
+    # get_/set_ accessors. The recorder structs' widened bitfield
+    # fields stay as-is: lib.rs and the harness fixtures spell them.
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import scan_bitfields
+    scanned = []
+    for name in ("cell.h", "cellstub.h"):
+        header = root / name
+        if header.exists():
+            scanned += scan_bitfields.scan(header)
+    flag = [e for e in scanned
+            if e["union_name"] == "Flag" and e["union_field"] == "Occupy"]
+    if len(flag) != 1 or flag[0]["status"] != "ok":
+        raise SystemExit(
+            "prepare_cell_td: expected one ok Flag/Occupy bitfield "
+            "entry, got %s" % [(e["union_name"], e["status"]) for e in flag])
+    (root / "bitfields.json").write_text(json.dumps(flag, indent=2) + "\n")
     print("prepare_cell_td: prepared %s" % root)
     return 0
 

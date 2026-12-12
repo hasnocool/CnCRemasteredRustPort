@@ -12,9 +12,29 @@
 // phrases and the 13 save keys in order.
 #include "options.h"
 
+#include <cstddef>
 #include <cstdint>
 #include <cstdio>
 #include <cstring>
+
+// The shipped MSVC layout of `OptionsClass`. `OPTIONS.H:88-92` puts five
+// `unsigned ...:1` flags after the six `unsigned char` settings that end
+// at offset 13. MSVC allocates that run in a 4-byte `unsigned` unit on the
+// next 4-byte boundary, so the flag word sits at offset 16 and the struct
+// is 20 bytes. clang's default (non-MSVC) bitfield layout would pack the
+// word at offset 14 and give 16 -- that is not the shipped layout, so the
+// harness is compiled with `-mms-bitfields` and these assertions pin the
+// MSVC shape the game actually used.
+static_assert(offsetof(OptionsClass, GameSpeed) == 0,
+	"GameSpeed is not the shipped first member");
+static_assert(offsetof(OptionsClass, ScrollRate) == 4,
+	"ScrollRate is not the shipped second member");
+static_assert(offsetof(OptionsClass, Brightness) == 8,
+	"Brightness is not the shipped third member");
+static_assert(offsetof(OptionsClass, Tint) == 13,
+	"Tint is not the shipped eighth member");
+static_assert(sizeof(OptionsClass) == 20,
+	"OptionsClass is not the shipped 8 + 6 bytes + flag word shape");
 
 struct CNC_Options_TD_Record {
 	int ScoreVolCalls;
@@ -54,6 +74,8 @@ int CNC_Options_TD_Slow_Palette(void);
 struct RustOptions;
 
 extern "C" {
+size_t cnc_options_td_struct_size(void);
+size_t cnc_options_td_field_offset(int field);
 RustOptions *cnc_options_td_create(void);
 void cnc_options_td_destroy(RustOptions *options);
 CNC_Options_TD_Record cnc_options_td_record(void);
@@ -193,6 +215,40 @@ void compare_record(char const *what)
 	RECORD_FIELD(ObfuscateCalls);
 	RECORD_FIELD(LastObfuscate);
 #undef RECORD_FIELD
+}
+
+void scenario_layout()
+{
+	// The five `OPTIONS.H:88-92` flags share one packed `Bits: u32` word.
+	// The translator would otherwise give each flag its own `u32`,
+	// inflating the struct by 16 bytes and shifting every field after the
+	// flags off its shipped offset, which the value-only comparisons
+	// cannot see. The C++ side is the reference for both the size and the
+	// offsets; the static_asserts above pin the shipped MSVC shape.
+	expect_int("sizeof OptionsClass", (long long)sizeof(OptionsClass),
+		(long long)cnc_options_td_struct_size());
+
+	static char const *const names[] = {
+		"GameSpeed", "ScrollRate", "Brightness", "Volume", "ScoreVolume",
+		"Contrast", "Color", "Tint", "Bits",
+	};
+	size_t const cpp_offsets[] = {
+		offsetof(OptionsClass, GameSpeed),
+		offsetof(OptionsClass, ScrollRate),
+		offsetof(OptionsClass, Brightness),
+		offsetof(OptionsClass, Volume),
+		offsetof(OptionsClass, ScoreVolume),
+		offsetof(OptionsClass, Contrast),
+		offsetof(OptionsClass, Color),
+		offsetof(OptionsClass, Tint),
+		// The C++ flags are bitfields, so `offsetof` does not apply;
+		// their allocation unit is the word that follows `Tint`.
+		offsetof(OptionsClass, Tint) + 3,
+	};
+	for (int i = 0; i < (int)(sizeof names / sizeof names[0]); ++i) {
+		expect_int(names[i], (long long)cnc_options_td_field_offset(i),
+			(long long)cpp_offsets[i]);
+	}
 }
 
 void scenario_defaults()
@@ -426,6 +482,7 @@ void scenario_set()
 
 int main()
 {
+	scenario_layout();
 	scenario_defaults();
 	scenario_settings();
 	scenario_conversions();

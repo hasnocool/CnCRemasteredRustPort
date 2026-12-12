@@ -14,8 +14,10 @@ strip what is unused and map the remainder onto `std`:
 `zero_init()` is replaced with `std::mem::zeroed()`, which has the same
 semantics for the generated `#[repr(C)]` types.
 
-Usage: normalize_cpp2rust.py RAW.rs OUT.rs
+Usage: normalize_cpp2rust.py RAW.rs OUT.rs [--hierarchy MANIFEST.json]
 """
+import argparse
+import json
 import re
 import sys
 from pathlib import Path
@@ -401,7 +403,7 @@ def strip_inheritance_markers(text: str) -> str:
     `impl Derived`. The base/derived pairs are collected on the way through so
     the caller can also hoist the base's fields.
     """
-    pairs = set(re.findall(r"unsafe impl (\w+) for (\w+) \{", text))
+    pairs = list(dict.fromkeys(re.findall(r"unsafe impl (\w+) for (\w+) \{", text)))
     text = re.sub(r"unsafe impl (\w+) for (\w+) \{", r"impl \2 {", text)
     text = re.sub(r"^[ \t]*impl \w+ \{\}[ \t]*\n", "", text, flags=re.MULTILINE)
     text = INHERITANCE_MARKER_RE.sub("", text)
@@ -798,7 +800,7 @@ def strip_runtime_macros(text: str) -> str:
     return text
 
 
-def hoist_base_fields(text: str, pairs: set) -> str:
+def hoist_base_fields(text: str, pairs) -> str:
     """Copy a base class's fields into every derived struct.
 
     cpp2rust drops a base class's data members from a derived struct -- the
@@ -811,22 +813,30 @@ def hoist_base_fields(text: str, pairs: set) -> str:
     fields are hoisted into another struct that lacks them. Only names the
     derived struct does not already declare are copied, so a derived class that
     shadows one keeps its own.
+
+    Fixpoint: a base that is itself derived gains its own base's fields when
+    hoisted, so a single pass leaves grandchildren short. Recompute the
+    structs from the updated text each iteration until nothing is added,
+    capped at chain depth + 1 iterations; exceeding the cap means a cycle.
+    A field arriving from two bases with different type lines is a diamond
+    conflict and raises; the same line from two bases dedupes to one copy.
+    A missing base struct raises rather than silently skipping the hoist.
     """
-    structs = {}
-    for match in re.finditer(r"pub struct (\w+) \{", text):
-        name = match.group(1)
-        brace = match.end() - 1
-        depth = 0
-        for i in range(brace, len(text)):
-            if text[i] == "{":
-                depth += 1
-            elif text[i] == "}":
-                depth -= 1
-                if depth == 0:
-                    structs[name] = text[brace + 1:i]
-                    break
-    if len(structs) < 2:
-        return text
+    def parse_structs(body_text: str) -> dict:
+        structs = {}
+        for match in re.finditer(r"pub struct (\w+) \{", body_text):
+            name = match.group(1)
+            brace = match.end() - 1
+            depth = 0
+            for i in range(brace, len(body_text)):
+                if body_text[i] == "{":
+                    depth += 1
+                elif body_text[i] == "}":
+                    depth -= 1
+                    if depth == 0:
+                        structs[name] = body_text[brace + 1:i]
+                        break
+        return structs
 
     def names(body: str) -> set:
         return set(re.findall(r"^\s*(?:pub\s+)?(\w+)\s*:", body, re.M))
@@ -840,31 +850,254 @@ def hoist_base_fields(text: str, pairs: set) -> str:
         return out
 
     # Only an actual base contributes fields: `pairs` holds the
-    # (base, derived) relationships cpp2rust emitted.
+    # (base, derived) relationships cpp2rust emitted, in first-seen order.
     bases_of = {}
     for base, derived in pairs:
-        bases_of.setdefault(derived, []).append(base)
+        lst = bases_of.setdefault(derived, [])
+        if base not in lst:
+            lst.append(base)
+    if not bases_of:
+        return text
 
-    for derived, base_names in bases_of.items():
-        if derived not in structs:
-            continue
-        derived_body = structs[derived]
-        have = names(derived_body)
-        added = set()
-        additions = []
-        for base in base_names:
-            for field, line in field_lines(structs[base]).items():
-                if field not in have and field not in added:
-                    added.add(field)
-                    additions.append(line)
-        if not additions:
-            continue
-        # Insert the hoisted fields right after the derived struct's opening
-        # brace, so no existing text is rewritten.
-        marker = f"pub struct {derived} {{"
-        at = text.index(marker) + len(marker)
-        text = text[:at] + "\n    " + ",\n    ".join(additions) + ",\n" + text[at:]
+    def chain_depth(name: str, visiting: frozenset) -> int:
+        if name in visiting:
+            raise ValueError(
+                f"hoist_base_fields: inheritance cycle involving {name!r}"
+            )
+        bases = bases_of.get(name, [])
+        if not bases:
+            return 0
+        return 1 + max(
+            chain_depth(b, visiting | {name}) for b in bases
+        )
+
+    cap = max(chain_depth(d, frozenset()) for d in bases_of) + 1
+
+    for _iteration in range(cap):
+        structs = parse_structs(text)
+        if len(structs) < 2 and bases_of:
+            # Still validate bases below; fall through with what we have.
+            pass
+        total_added = 0
+        for derived, base_names in bases_of.items():
+            for base in base_names:
+                if base not in structs:
+                    raise ValueError(
+                        f"hoist_base_fields: missing base struct {base!r} "
+                        f"for derived {derived!r}"
+                    )
+            if derived not in structs:
+                continue
+            have = names(structs[derived])
+            # Collect every base's fields first so a diamond conflict is
+            # caught even after the field was hoisted in an earlier pass.
+            from_bases = {}
+            for base in base_names:
+                for field, line in field_lines(structs[base]).items():
+                    if field in from_bases and from_bases[field] != line:
+                        raise ValueError(
+                            f"hoist_base_fields: diamond conflict for field "
+                            f"{field!r} in derived {derived!r}: "
+                            f"{from_bases[field]!r} vs {line!r} (base {base!r})"
+                        )
+                    from_bases[field] = line
+            additions = [
+                line for field, line in from_bases.items() if field not in have
+            ]
+            if not additions:
+                continue
+            total_added += len(additions)
+            # Insert the hoisted fields right after the derived struct's
+            # opening brace, so no existing text is rewritten. Base fields
+            # land at the top, ahead of the derived struct's own fields.
+            marker = f"pub struct {derived} {{"
+            at = text.index(marker) + len(marker)
+            text = text[:at] + "\n    " + ",\n    ".join(additions) + ",\n" + text[at:]
+        if total_added == 0:
+            return text
+    raise ValueError(
+        "hoist_base_fields: exceeded fixpoint cap "
+        f"({cap} iterations); inheritance cycle suspected"
+    )
+
+# Constructors cpp2rust lowers under these names are never cloned onto a
+# derived type: a derived constructor is its own, and cloning the base's
+# would silently replace it.
+REBIND_SKIP_PREFIXES = ("construct", "new", "from_raw", "default_constructor")
+
+
+def _inherent_impl_blocks(text: str):
+    """(type_name, start, end, brace) for each inherent `impl T { ... }`."""
+    blocks = []
+    pattern = re.compile(r"^[ \t]*impl\s+(?:<[^>]*>\s+)?(\w+)\s*\{", re.MULTILINE)
+    for match in pattern.finditer(text):
+        brace = text.find("{", match.start())
+        blocks.append((match.group(1), match.start(),
+                       find_block_end(text, brace), brace))
+    return blocks
+
+
+def _self_impl_blocks(text: str, name: str):
+    """(start, end) of every impl block whose Self type is `name`.
+
+    Covers inherent `impl name { ... }` and trait impls
+    `impl Trait for name { ... }` / `unsafe impl Trait for name { ... }`
+    (the translator lowers virtual overrides into trait impls, and their
+    bodies reference the struct's fields exactly like inherent methods).
+    """
+    blocks = []
+    for pattern in (re.compile(r"^[ \t]*impl\s+(?:<[^>]*>\s+)?(\w+)\s*\{",
+                               re.MULTILINE),
+                    re.compile(r"^[ \t]*(?:unsafe\s+)?impl\s+(?:<[^>]*>\s+)?"
+                               r"[\w:<>]+\s+for\s+(\w+)\s*\{", re.MULTILINE)):
+        for match in pattern.finditer(text):
+            if match.group(1) != name:
+                continue
+            brace = text.find("{", match.start())
+            blocks.append((match.start(), find_block_end(text, brace)))
+    return sorted(set(blocks))
+
+
+def rebind_methods(text: str, pairs) -> str:
+    """Clone base methods onto derived types for concrete hierarchy pairs.
+
+    cpp2rust drops a non-virtual base's methods from the derived type (the
+    marker impl carries no overrides), so a derived-typed call lowered as
+    `Base::Method(&raw mut (*d))` has no `Derived` method to land on. For
+    each (base, derived) pair, clone every inherent base method the derived
+    impl does not already define (overrides win; constructors are skipped),
+    then rewrite qualified calls to cloned methods from `Base::Name(` to
+    `Derived::Name(`.
+
+    The call rewrite is global for cloned names: a call genuinely made on a
+    base-typed receiver through the same qualified spelling would be
+    rebound too. That is the documented risk of this pass; it is opt-in via
+    `--hierarchy`, and the cloned method body is identical either way, so
+    the only breakage is a receiver whose type is exactly the base.
+    """
+    pairs = [(b, d) for b, d in pairs if b != d]
+    cloned_calls = []
+    for _iteration in range(len(pairs) + 1):
+        changed = False
+        for base, derived in pairs:
+            base_members = {}
+            derived_have = set()
+            derived_block = None
+            for type_name, start, end, brace in _inherent_impl_blocks(text):
+                if type_name not in (base, derived):
+                    continue
+                members = split_impl_members(text[brace + 1:end - 1])
+                if type_name == base:
+                    for member_name, member_text in members:
+                        base_members[member_name] = member_text
+                else:
+                    derived_have.update(n for n, _ in members)
+                    if derived_block is None:
+                        derived_block = (start, end)
+            clones = [
+                (n, t) for n, t in base_members.items()
+                if n not in derived_have
+                and not n.startswith(REBIND_SKIP_PREFIXES)
+                and not n.startswith("__")
+            ]
+            if not clones:
+                continue
+            joined = "\n".join(t.rstrip() for _, t in clones)
+            if derived_block is not None:
+                at = derived_block[1] - 1
+                text = text[:at] + joined + "\n" + text[at:]
+            else:
+                struct = re.search(rf"pub struct {re.escape(derived)} \{{", text)
+                if not struct:
+                    continue
+                at = find_block_end(text, struct.end() - 1)
+                text = (text[:at] + f"\nimpl {derived} {{\n{joined}\n}}\n"
+                        + text[at:])
+            cloned_calls.extend((base, derived, n) for n, _ in clones)
+            changed = True
+        if not changed:
+            break
+    for base, derived, name in dict.fromkeys(cloned_calls):
+        text = re.sub(rf"\b{re.escape(base)}::{re.escape(name)}\(",
+                      f"{derived}::{name}(", text)
     return text
+
+
+def add_repr_c_to_unions(text: str) -> str:
+    """Insert `#[repr(C)]` before any `pub union` lacking it (idempotent)."""
+    out, last = [], 0
+    for match in re.finditer(r"(?m)^[ \t]*pub union\b", text):
+        before = text[:match.start()].rstrip()
+        # Already attributed if the nearest preceding attribute is repr(C),
+        # allowing other attributes between it and the union.
+        tail = before.rsplit("\n", 1)[-1] if before else ""
+        if "#[repr(C)]" in tail or before.endswith("#[repr(C)]"):
+            continue
+        # Walk back over attribute lines looking for repr(C).
+        attributed = False
+        for line in reversed(before.splitlines()):
+            stripped = line.strip()
+            if stripped.startswith("#["):
+                if "#[repr(C)]" in stripped:
+                    attributed = True
+                continue
+            break
+        if attributed:
+            continue
+        indent = re.match(r"[ \t]*", text[match.start():]).group(0)
+        out.append(text[last:match.start()])
+        out.append(f"{indent}#[repr(C)]\n")
+        last = match.start()
+    out.append(text[last:])
+    return "".join(out)
+
+
+def warn_dropped_virtuals(text: str) -> None:
+    """Warn (stderr, never fail) about called-but-undefined methods.
+
+    Virtuals cpp2rust drops leave call sites (`(*this).X(`, `self.X(`,
+    `Type::X(`) with no definition in any impl block. Normalize runs before
+    per-module patch appendices supply those definitions, so this is a
+    warning only.
+    """
+    defined = set()
+    for match in re.finditer(r"\bimpl\s+(?:\w+\s+for\s+)?(\w+)\s*\{", text):
+        brace = match.end() - 1
+        depth = 0
+        end = len(text)
+        for i in range(brace, len(text)):
+            if text[i] == "{":
+                depth += 1
+            elif text[i] == "}":
+                depth -= 1
+                if depth == 0:
+                    end = i
+                    break
+        body = text[brace + 1:end]
+        defined.update(
+            re.findall(
+                r"(?:pub\s+)?(?:unsafe\s+)?(?:extern\s+\"[^\"]*\"\s+)?fn\s+(\w+)\s*\(",
+                body,
+            )
+        )
+    called = []
+    patterns = (
+        r"\(\*this\)\.(\w+)\s*\(",
+        r"\bself\.(\w+)\s*\(",
+        r"\b[A-Z]\w*::(\w+)\s*\(",
+    )
+    for pattern in patterns:
+        for name in re.findall(pattern, text):
+            if name not in defined and name not in called:
+                called.append(name)
+    if called:
+        print(
+            "warning: normalize_cpp2rust: called-but-undefined methods "
+            "(dropped virtuals?): " + ", ".join(called),
+            file=sys.stderr,
+        )
+
+
 def _skip_quoted(text: str, i: int) -> int:
     """Index just past the string, char literal or label starting at `i`.
 
@@ -1577,8 +1810,1009 @@ def uniqueify_shadowed_labels(text: str) -> str:
         )
     return new_text
 
+# --- Manifest-driven bitfield lowering (--bitfields) -----------------------
+# Ported from /tmp/bitfield-proto/normalize_bitfields.py, extended with
+# mixed-struct run-splitting. Union-anon structs (coord's CELL_COMPOSITE)
+# rewrite `.Sub.F` sites globally; plain/mixed structs rewrite `.F` sites
+# only inside the target type's inherent impl blocks (a bare `.F` is not
+# type-attributable textually -- e.g. BuildingClass.IsActive is a plain
+# field sharing AbstractClass's bitfield name) and fail loud on any
+# terminal `.F` outside them. Each run becomes one in-place Bits word
+# (storage = the run type's unsigned counterpart, one MSVC container).
+BF_RECV = r"(?:[A-Za-z_]\w*(?:\s*\([^()]*\))?|\([^()]*\)(?:\.[A-Za-z_]\w*)*)"
+BF_OPS = r"(?:\|=|&=|\+=|-=|\^=|<<=|>>=)"
 
-def normalize(text: str) -> str:
+
+def _bf_struct_present(text, entry):
+    if entry.get("union_name") and re.search(
+            r"pub union %s \{" % re.escape(entry["union_name"]), text):
+        return True
+    if entry.get("struct_name") and re.search(
+            r"pub struct %s \{" % re.escape(entry["struct_name"]), text):
+        return True
+    return False
+
+
+def _bf_find_struct(text, entry):
+    if entry.get("union_name") and entry.get("union_field"):
+        m = re.search(r"pub union %s \{([^}]*)\}"
+                      % re.escape(entry["union_name"]), text, re.S)
+        if m:
+            fm = re.search(r"pub %s:\s*([A-Za-z_]\w*)"
+                           % re.escape(entry["union_field"]), m.group(1))
+            if fm:
+                return fm.group(1), "union-linkage"
+    if entry.get("struct_name") and re.search(
+            r"pub struct %s \{" % re.escape(entry["struct_name"]), text):
+        return entry["struct_name"], "struct-name"
+    names = [f["name"] for f in entry["fields"]]
+    hits = []
+    for m in re.finditer(r"pub struct ([A-Za-z_]\w*) \{([^}]*)\}", text, re.S):
+        fnames = re.findall(r"(?:pub\s+)?([A-Za-z_]\w*):", m.group(2))
+        if fnames == names or set(names) <= set(fnames):
+            hits.append(m.group(1))
+    if len(hits) == 1:
+        return hits[0], "field-match"
+    return None, "ambiguous:%s" % hits
+
+
+def _bf_struct_span(text, name):
+    m = re.search(r"pub struct %s \{" % re.escape(name), text)
+    if not m:
+        return None
+    start = m.start()
+    lines_start = text.rfind("\n", 0, start) + 1
+    need = 0
+    while True:
+        prev_end = lines_start - 1
+        if prev_end <= 0:
+            break
+        prev_start = text.rfind("\n", 0, prev_end) + 1
+        prev = text[prev_start:prev_end].strip()
+        if need > 0 or prev.startswith("#[") or prev.endswith(")]"):
+            need -= (prev.count("[") + prev.count("(")
+                     - prev.count("]") - prev.count(")"))
+            if need < 0:
+                need = 0
+            lines_start = prev_start
+        else:
+            break
+    depth = 0
+    i = m.end() - 1
+    while i < len(text):
+        if text[i] == "{":
+            depth += 1
+        elif text[i] == "}":
+            depth -= 1
+            if depth == 0:
+                return (lines_start, i + 1)
+        i += 1
+    return None
+
+
+def _bf_accessors(run, bits_field, raw_types):
+    st = run["storage"]
+    sbits = int(st[1:])
+    signed_st = "i" + st[1:]
+    out = []
+    for f in run["fields"]:
+        mask = (1 << f["width"]) - 1
+        if f["cpp_type"].strip() == "bool":
+            out += ["    #[inline]",
+                    "    pub fn get_%s(&self) -> bool {" % f["name"],
+                    "        ((self.%s >> %d) & 0x%x%s) != 0"
+                    % (bits_field, f["offset"], mask, st),
+                    "    }", ""]
+            out += ["    #[inline]",
+                    "    pub fn set_%s(&mut self, value: bool) {" % f["name"],
+                    "        self.%s = (self.%s & !((0x%x%s) << %d)) | "
+                    "(((value as %s) & 0x%x%s) << %d);"
+                    % (bits_field, bits_field, mask, st, f["offset"],
+                       st, mask, st, f["offset"]),
+                    "    }", ""]
+            continue
+        rt = raw_types.get(f["name"], "u32")
+        if f["signed"]:
+            sh = sbits - f["width"]
+            out += ["    #[inline]",
+                    "    pub fn get_%s(&self) -> %s {" % (f["name"], rt),
+                    "        ((((self.%s >> %d) & 0x%x%s) as %s) << %d >> %d) as %s"
+                    % (bits_field, f["offset"], mask, st, signed_st, sh, sh, rt),
+                    "    }", ""]
+        else:
+            out += ["    #[inline]",
+                    "    pub fn get_%s(&self) -> %s {" % (f["name"], rt),
+                    "        (((self.%s >> %d) & 0x%x%s) as %s)"
+                    % (bits_field, f["offset"], mask, st, rt),
+                    "    }", ""]
+        out += ["    #[inline]",
+                "    pub fn set_%s(&mut self, value: %s) {" % (f["name"], rt),
+                "        self.%s = (self.%s & !((0x%x%s) << %d)) | "
+                "((((value & 0x%x%s) as %s)) << %d);"
+                % (bits_field, bits_field, mask, st, f["offset"],
+                   mask, rt, st, f["offset"]),
+                "    }", ""]
+    return out
+
+
+def _bf_scan_rhs(seg, i):
+    """Index of the `;` ending the expression starting at `i`, balanced
+    over (), {} and [] (string literals skipped); -1 if unbalanced.
+
+    A `[^;]*` capture truncates at the first `;` inside a multi-statement
+    unsafe block used as an assignment RHS (`x.F = ((unsafe { let ...
+    }); ...}) as u32);`), mangling the statement -- scan instead.
+    """
+    dp = db = dk = 0
+    j = i
+    while j < len(seg):
+        c = seg[j]
+        if c == '"':
+            j += 1
+            while j < len(seg):
+                if seg[j] == "\\":
+                    j += 2
+                    continue
+                if seg[j] == '"':
+                    break
+                j += 1
+        elif c == "(":
+            dp += 1
+        elif c == ")":
+            dp -= 1
+            if dp < 0:
+                return -1
+        elif c == "{":
+            db += 1
+        elif c == "}":
+            if db == 0:
+                return -1
+            db -= 1
+        elif c == "[":
+            dk += 1
+        elif c == "]":
+            dk -= 1
+            if dk < 0:
+                return -1
+        elif c == ";" and dp == 0 and db == 0 and dk == 0:
+            return j
+        j += 1
+    return -1
+
+
+def _bf_assign_pass(seg, recv_re, mid, alt, counts, count_double_eval=False):
+    """Rewrite plain/compound assignments for one receiver pattern.
+
+    `recv_re` is the receiver regex (without a capture group); the match's
+    receiver text is reused verbatim in the setter call.
+    """
+    pat = re.compile(r"(?P<recv>%s)%s\s*\.\s*(?P<field>%s)\s*"
+                     r"(?P<op>\|=|&=|\+=|-=|\^=|<<=|>>=|=(?![=>]))"
+                     % (recv_re, mid, alt))
+    out = []
+    pos = 0
+    for m in pat.finditer(seg):
+        if m.start() < pos:
+            continue
+        end = _bf_scan_rhs(seg, m.end())
+        if end < 0:
+            continue
+        rhs = seg[m.end():end]
+        recv = m.group("recv")
+        field = m.group("field")
+        op = m.group("op")
+        if op == "=":
+            counts["assign"] += 1
+            repl = "%s%s.set_%s(%s);" % (recv, mid, field, rhs)
+        else:
+            counts["compound_assign"] += 1
+            if count_double_eval and "(" in recv:
+                counts["compound_assign_call_recv_double_eval"] += 1
+            repl = "%s%s.set_%s(%s%s.get_%s() %s %s);" % (
+                recv, mid, field, recv, mid, field, op[:-1], rhs)
+        out.append(seg[pos:m.start()])
+        out.append(repl)
+        pos = end + 1
+    out.append(seg[pos:])
+    return "".join(out)
+
+
+def _bf_rewrite_sites(seg, fields, mid, counts, fails, whole, base,
+                      extra_recv=None, defer_res=(), cast_name=None):
+    """Rewrite bitfield sites in `seg` (a slice of `whole` at offset `base`).
+
+    `mid` is ".Sub" for union-anon structs, "" for plain/mixed structs.
+    `extra_recv` is an optional additional receiver regex (attributed
+    no-arg accessor calls like `(*Map_20_get_mut())` whose return type is
+    this packed struct), folded into recv_re for this segment.
+    """
+    alt = "|".join(re.escape(f) for f in fields)
+    path = re.escape(mid) if mid else ""
+    recv_re = ("(?:%s|%s)" % (BF_RECV, extra_recv)) if extra_recv else BF_RECV
+
+    def line_of(pos):
+        return whole[:base + pos].count("\n") + 1
+
+    def write_repl(m):
+        counts["raw_write"] += 1
+        return "%s%s.set_%s(%s);" % (m.group("recv"), mid,
+                                     m.group("field"), m.group("rhs"))
+
+    seg = re.sub(r"\(\s*&raw\s+(?:mut|const)\s+(?P<recv>%s)%s\.(?P<field>%s)"
+                 r"\s*\)\.write\((?P<rhs>[^;]*)\);"
+                 % (recv_re, path, alt), write_repl, seg)
+
+    def raw_read_repl(m):
+        counts["raw_read"] += 1
+        return "%s%s.get_%s()" % (m.group("recv"), mid, m.group("field"))
+
+    seg = re.sub(r"\(\s*&raw\s+(?:const|mut)\s+(?P<recv>%s)%s\.(?P<field>%s)"
+                 r"\s*\)\.read\(\)" % (recv_re, path, alt), raw_read_repl, seg)
+    for fname in fields:
+        for m in re.finditer(r"&\s*(?:raw\s+(?:const|mut)\s+|mut\s+)?%s%s\.%s\b"
+                             % (recv_re, path, re.escape(fname)), seg):
+            fails.append("address-of-bitfield line %d: %s"
+                         % (line_of(m.start()), m.group(0).strip()[:100]))
+        for m in re.finditer(r"%s%s\.%s\s*(?:\+\+|--)"
+                             % (recv_re, path, re.escape(fname)), seg):
+            fails.append("post-inc-dec-bitfield line %d: %s"
+                         % (line_of(m.start()), m.group(0).strip()[:100]))
+        for m in re.finditer(r"(?:\+\+|--)\s*%s%s\.%s\b"
+                             % (recv_re, path, re.escape(fname)), seg):
+            fails.append("pre-inc-dec-bitfield line %d: %s"
+                         % (line_of(m.start()), m.group(0).strip()[:100]))
+    counts["chained_nonbitfield_left"] += len(
+        re.findall(r"%s\.(?:%s)\." % (path, alt), seg))
+
+    def chained(m):
+        # `RECV.F = { RECV.G = v; RECV.G };` -- cpp2rust's spelling of a
+        # C++ chained assignment `obj.F = obj.G = v`. The generic assign
+        # rewrite below cannot span the inner `;`, and matching up to it
+        # would mangle the outer assignment, so lower the whole shape to
+        # two setter statements first.
+        counts["assign"] += 2
+        counts["read"] += 1
+        line_start = seg.rfind("\n", 0, m.start()) + 1
+        indent = seg[line_start:m.start()]
+        if indent.strip():
+            indent = ""
+        return ("%s%s.set_%s(%s);\n%s%s%s.set_%s(%s%s.get_%s());"
+                % (m.group("recv"), mid, m.group("inner"),
+                   m.group("rhs").strip(), indent,
+                   m.group("recv"), mid, m.group("outer"),
+                   m.group("recv"), mid, m.group("inner")))
+
+    seg = re.sub(r"(?P<recv>%s)(?P<mid>%s)\.(?P<outer>%s)\s*=\s*"
+                 r"\{\s*(?P=recv)(?P=mid)\.(?P<inner>%s)\s*=\s*"
+                 r"(?P<rhs>[^;]*?)\s*;\s*(?P=recv)(?P=mid)\.(?P=inner)\s*"
+                 r"\}\s*;"
+                 % (recv_re, path, alt, alt), chained, seg)
+
+    def postfix(m):
+        # `RECV.F.postfix_inc()` (cpp2rust's spelling of `RECV.F++`):
+        # lower to a block yielding the old value, like C++.
+        counts["assign"] += 1
+        counts["read"] += 1
+        op = "wrapping_add" if m.group("postop") == "inc" else "wrapping_sub"
+        r = "%s%s" % (m.group("recv"), mid)
+        return ("{ let __bf_old = %s.get_%s(); %s.set_%s(__bf_old.%s(1)); "
+                "__bf_old }" % (r, m.group("field"), r, m.group("field"), op))
+
+    seg = re.sub(r"(?P<recv>%s)%s\.(?P<field>%s)\.postfix_(?P<postop>inc|dec)\(\)"
+                 % (recv_re, path, alt), postfix, seg)
+
+    seg = _bf_assign_pass(seg, recv_re, path, alt, counts,
+                          count_double_eval=True)
+
+    def read(m):
+        counts["read"] += 1
+        return "%s%s.get_%s()" % (m.group("recv"), mid, m.group("field"))
+
+    seg = re.sub(r"(?P<recv>%s)%s\.(?P<field>%s)\b(?!\s*\.)(?!\s*\()"
+                 r"(?!\s*(?:%s|=(?![=>])))" % (recv_re, path, alt, BF_OPS),
+                 read, seg)
+    for m in re.finditer(r"%s\.(%s)\b(?!\s*\.)" % (path, alt), seg):
+        # Deferred receivers (manifest chain_roots of another entry) are
+        # rewritten by the attributed pass for that entry, after this
+        # segment scan -- do not fail them here.
+        window = seg[max(0, m.start() - 260):m.start()]
+        if any(re.search(pat + r"\s*$", window) for pat in defer_res):
+            continue
+        # Cast receivers of this entry's struct are rewritten by the
+        # attributed pass (the cast declares the type).
+        if cast_name and re.search(
+                r"\(\*\([^()]*\bas\s+\*(?:mut|const)\s+%s\b[^()]*\)\)\s*$"
+                % re.escape(cast_name), window):
+            continue
+        fails.append("residual-bitfield-access line %d: %s"
+                     % (line_of(m.start()),
+                        seg[m.start():m.start() + 80].strip()[:100]))
+    return seg
+
+
+def _bf_bits_name(runs, run, word_name=None):
+    if len(runs) == 1:
+        # A manifest-declared word name lets two packed ancestors coexist
+        # in flattened derived structs (foot: AbstractClass's word must
+        # not collide with FootClass's `Bits`).
+        return word_name or "Bits"
+    return "Bits_" + run["fields"][0]["name"]
+
+
+def _bf_gen_packed(entry, name, runs, raw_types):
+    run = runs[0]
+    st = entry.get("storage") or run["storage"]
+    out = ["#[repr(C)]", "#[derive(Copy, Clone, Default)]",
+           "pub struct %s {" % name,
+           "    /// Packed bitfields: %s." % ", ".join(
+               "%s bits %d..%d" % (f["name"], f["offset"],
+                                   f["offset"] + f["width"])
+               for f in run["fields"]),
+           "    pub Bits: %s," % st, "}", "", "impl %s {" % name]
+    out += _bf_accessors({**run, "storage": st}, "Bits", raw_types)
+    out.append("}")
+    return "\n".join(out) + "\n"
+
+
+def _bf_replace_runs(block, runs, fails, name, word_name=None):
+    lines = block.split("\n")
+    for run in runs:
+        bits = _bf_bits_name(runs, run, word_name)
+        idxs = []
+        # cpp2rust emits a field `pub` only when the C++ member is public
+        # (PowerClass.IsActive is private, IsToRedraw public), so `pub` is
+        # optional here. The replacement Bits word is `pub` iff any field
+        # in the run was `pub`, else private -- preserving the widest
+        # visibility the run's fields had.
+        any_pub = False
+        for f in run["fields"]:
+            found = []
+            for i, l in enumerate(lines):
+                if l is None:
+                    continue
+                m = re.match(r"\s*(pub\s+)?%s\s*:" % re.escape(f["name"]), l)
+                if m:
+                    found.append((i, bool(m.group(1))))
+            if len(found) != 1:
+                fails.append("bitfield field line for %s.%s not found "
+                             "exactly once (%d)" % (name, f["name"], len(found)))
+                return None
+            idxs.append(found[0][0])
+            any_pub = any_pub or found[0][1]
+        first = min(idxs)
+        indent = re.match(r"\s*", lines[first]).group(0)
+        comment = (indent + "/// Packed bitfields: %s." % ", ".join(
+            "%s bits %d..%d" % (f["name"], f["offset"], f["offset"] + f["width"])
+            for f in run["fields"]))
+        vis = "pub " if any_pub else ""
+        lines[first] = comment + "\n" + indent + "%s%s: %s," % (vis, bits, run["storage"])
+        for i in idxs:
+            if i != first:
+                lines[i] = None
+    return "\n".join(l for l in lines if l is not None)
+
+
+def _bf_gen_impl(name, runs, raw_types, word_name=None):
+    out = ["impl %s {" % name]
+    for run in runs:
+        out += _bf_accessors(run, _bf_bits_name(runs, run, word_name), raw_types)
+    out.append("}")
+    return "\n".join(out) + "\n"
+
+
+def _bf_fn_spans(text):
+    """(start, end, params) for every fn item with a body in `text`."""
+    spans = []
+    for m in re.finditer(r"(?:pub\s+)?(?:unsafe\s+)?fn\s+\w+\s*\(", text):
+        depth = 0
+        j = m.end() - 1
+        while j < len(text):
+            if text[j] == "(":
+                depth += 1
+            elif text[j] == ")":
+                depth -= 1
+                if depth == 0:
+                    break
+            j += 1
+        if j >= len(text):
+            continue
+        params = text[m.end():j]
+        k = text.find("{", j)
+        if k < 0 or ";" in text[j:k]:
+            continue
+        depth = 0
+        e = k
+        while e < len(text):
+            if text[e] == "{":
+                depth += 1
+            elif text[e] == "}":
+                depth -= 1
+                if depth == 0:
+                    break
+            e += 1
+        if e >= len(text):
+            continue
+        spans.append((m.start(), e + 1, params))
+    return spans
+
+
+def _bf_typed_decls(seg, params, name):
+    """All (ident, type) parameter/`let`/cast-assignment declarations."""
+    decls = []
+    plist = []
+    cur = ""
+    depth = 0
+    for ch in params:
+        if ch in "([{":
+            depth += 1
+        elif ch in ")]}":
+            depth -= 1
+        if ch == "," and depth == 0:
+            plist.append(cur)
+            cur = ""
+        else:
+            cur += ch
+    if cur.strip():
+        plist.append(cur)
+    for p in plist:
+        mm = re.match(r"\s*(?:mut\s+)?(\w+)\s*:\s*(.+)$", p, re.S)
+        if mm:
+            decls.append((mm.group(1), mm.group(2)))
+    for mm in re.finditer(r"let\s+(?:mut\s+)?(\w+)\s*:\s*([^=;\n]+?)\s*=", seg):
+        decls.append((mm.group(1), mm.group(2)))
+    # Cast assignments (`event = (buf as *mut EventClass);`) also type the
+    # identifier for the rest of the function.
+    for mm in re.finditer(r"(?<![\w.])(\w+)\s*=\s*[^;]{0,200}?\bas\s+"
+                          r"\*(?:mut|const)\s+%s\b" % re.escape(name), seg, re.S):
+        decls.append((mm.group(1), "*mut " + name))
+    return decls
+
+
+def _bf_typed_bindings(seg, params, name):
+    """Identifiers in `seg` whose parameter/`let` type names `name`.
+
+    An identifier also declared with a conflicting pointer/class type in
+    the same function is dropped (ambiguous attribution fails loud
+    downstream instead of being guessed).
+    """
+    bound = set()
+    conflict = set()
+    for ident, ty in _bf_typed_decls(seg, params, name):
+        if re.search(r"\b%s\b" % re.escape(name), ty):
+            bound.add(ident)
+        elif "Class" in ty or "*mut" in ty or "*const" in ty:
+            conflict.add(ident)
+    return bound - conflict
+
+
+def _bf_all_typed(seg, params, name):
+    """ident -> declared type text, for the residual-scan exemption."""
+    typed = {}
+    for ident, ty in _bf_typed_decls(seg, params, name):
+        typed.setdefault(ident, ty)
+    return typed
+
+
+def _bf_call_group_receivers(seg, call_names):
+    """Outermost `(*...)` groups in `seg` wrapping an attributed call.
+
+    Queue-shaped receivers: `(*(unsafe { QueueClass_...::First(...) }))`.
+    The call's own signature may be patch-defined (invisible here), so the
+    attribution comes from the manifest's `call_returns` map instead.
+    """
+    groups = []
+    i = 0
+    while True:
+        m = re.search(r"\(\s*\*", seg[i:])
+        if not m:
+            break
+        i += m.start()
+        depth = 0
+        j = i
+        while j < len(seg):
+            if seg[j] == "(":
+                depth += 1
+            elif seg[j] == ")":
+                depth -= 1
+                if depth == 0:
+                    break
+            j += 1
+        if j < len(seg) and depth == 0:
+            inner = seg[i:j + 1]
+            if any(re.search(r"\b%s\s*\(" % re.escape(cn), inner)
+                   for cn in call_names):
+                groups.append((i, j + 1, inner))
+            i = j + 1
+        else:
+            i += 2
+    groups.sort(key=lambda g: (-(g[1] - g[0]), g[0]))
+    kept = []
+    for g in groups:
+        if any(k[0] <= g[0] and g[1] <= k[1] for k in kept):
+            continue
+        kept.append(g)
+    return [g[2] for g in kept]
+
+
+def _bf_rewrite_receiver(seg, recv, alt, counts, recv_is_regex=False):
+    """Rewrite `.F` sites for one receiver in `seg`.
+
+    `recv` is an exact receiver text, or a regex when `recv_is_regex`
+    (manifest-declared indexed globals, whose index expression varies per
+    site); replacements use the matched receiver text either way.
+    """
+    if recv_is_regex:
+        R = "(?P<recv>%s)" % recv
+        R2 = "(?P=recv)"
+
+        def recv_of(m):
+            return m.group("recv")
+    else:
+        R = re.escape(recv)
+        if not recv.startswith("("):
+            # Bare identifiers must not match the tail of a longer name.
+            R = r"(?<![A-Za-z0-9_])" + R
+        R2 = R
+
+        def recv_of(_m, _recv=recv):
+            return _recv
+
+    def write_repl(m):
+        counts["raw_write"] += 1
+        return "%s.set_%s(%s);" % (recv_of(m), m.group("field"), m.group("rhs"))
+
+    seg = re.sub(r"\(\s*&raw\s+(?:mut|const)\s+%s\s*\.\s*(?P<field>%s)"
+                 r"\s*\)\.write\((?P<rhs>[^;]*)\);" % (R, alt),
+                 write_repl, seg)
+
+    def raw_read_repl(m):
+        counts["raw_read"] += 1
+        return "%s.get_%s()" % (recv_of(m), m.group("field"))
+
+    seg = re.sub(r"\(\s*&raw\s+(?:const|mut)\s+%s\s*\.\s*(?P<field>%s)"
+                 r"\s*\)\.read\(\)" % (R, alt), raw_read_repl, seg)
+
+    def chained(m):
+        counts["assign"] += 2
+        counts["read"] += 1
+        return ("%s.set_%s(%s); %s.set_%s(%s.get_%s());"
+                % (recv_of(m), m.group("inner"), m.group("rhs").strip(),
+                   recv_of(m), m.group("outer"), recv_of(m), m.group("inner")))
+
+    seg = re.sub(r"%s\s*\.\s*(?P<outer>%s)\s*=\s*"
+                 r"\{\s*%s\s*\.\s*(?P<inner>%s)\s*=\s*"
+                 r"(?P<rhs>[^;]*?)\s*;\s*%s\s*\.\s*(?P=inner)\s*\}\s*;"
+                 % (R, alt, R2, alt, R2), chained, seg)
+
+    def postfix_r(m):
+        counts["assign"] += 1
+        counts["read"] += 1
+        op = "wrapping_add" if m.group("postop") == "inc" else "wrapping_sub"
+        r = recv_of(m)
+        return ("{ let __bf_old = %s.get_%s(); %s.set_%s(__bf_old.%s(1)); "
+                "__bf_old }" % (r, m.group("field"), r, m.group("field"), op))
+
+    seg = re.sub(r"%s\s*\.\s*(?P<field>%s)\s*\.\s*postfix_(?P<postop>inc|dec)\(\)"
+                 % (R, alt), postfix_r, seg)
+
+    seg = _bf_assign_pass(seg, recv if recv_is_regex else R, "", alt, counts)
+
+    def read(m):
+        counts["read"] += 1
+        return "%s.get_%s()" % (recv_of(m), m.group("field"))
+
+    seg = re.sub(r"%s\s*\.\s*(?P<field>%s)\b(?!\s*\.)(?!\s*\()"
+                 r"(?!\s*(?:%s|=(?![=>])))" % (R, alt, BF_OPS),
+                 read, seg)
+    return seg
+
+
+def _bf_attributed_rewrites(text, name, fields, counts, entry):
+    alt = "|".join(re.escape(f) for f in fields)
+    # The resolved generated name may differ from the manifest's C++ name
+    # (StripClass -> SidebarClass_StripClass): accept either spelling in
+    # manifest type fields.
+    type_names = {name, entry.get("struct_name")} - {None}
+    call_returns = entry.get("call_returns") or {}
+    call_names = [cn for cn, ret in call_returns.items() if ret in type_names]
+    # Manifest-declared indexed globals of the target type
+    # (`MissionControl_7[i].F`): the static is patch-defined, so its
+    # element type is declared data, matched numeric-suffix-insensitively.
+    indexed_res = []
+    for static_base, ty in (entry.get("indexed_roots") or {}).items():
+        if ty not in type_names:
+            continue
+        esc = re.escape(static_base)
+        indexed_res.append(
+            r"\(\*std::cell::LazyCell::force_mut\(&mut \*&raw mut %s"
+            r"(?:_\d+)?\)\)\s*\[[^\[\]]*\]" % esc)
+        indexed_res.append(
+            r"(?<![A-Za-z0-9_])%s(?:_\d+)?\s*\[[^\[\]]*\]" % esc)
+    # Method short names of the packed struct and any manifest copy impls,
+    # for `this: *mut Self` free-standing method attribution.
+    method_names = set()
+    for owner in [name] + list(entry.get("copy_impls") or []):
+        for (s, e) in _self_impl_blocks(text, owner):
+            for fm in re.finditer(r"\bfn\s+(\w+)\s*\(", text[s:e]):
+                method_names.add(fm.group(1))
+    # Counter-evidence: method names owned by OTHER structs (e.g.
+    # DisplayClass clones accessing DisplayClass::IsToRedraw, a different
+    # field with the same name). A free fn whose name belongs to another
+    # struct is never bound to the packed receiver.
+    method_names_other = set()
+    packed_owners = {name} | set(entry.get("copy_impls") or [])
+    for owner in re.findall(r"\bimpl\s+(\w+)\s*\{", text):
+        if owner in packed_owners:
+            continue
+        for (s, e) in _self_impl_blocks(text, owner):
+            for fm in re.finditer(r"\bfn\s+(\w+)\s*\(", text[s:e]):
+                method_names_other.add(fm.group(1))
+    for (s, e, params) in reversed(_bf_fn_spans(text)):
+        seg = text[s:e]
+        idents = _bf_typed_bindings(seg, params, name)        # Free-standing methods (`pub unsafe fn Radar_Activate(this:
+        # *mut Self, ...)`, `unsafe fn AI(&mut self, ...)`) carry no type
+        # name, but their short name is a method of the packed struct (or
+        # of a manifest copy impl), or the body accesses packed fields
+        # through the receiver: bind it from that evidence.
+        head = re.match(r"(?:#\[[^\]]*\]\s*)*(?:pub\s+)?(?:unsafe\s+)?fn\s+(\w+)",
+                        seg.lstrip())
+        recv_access = re.search(
+            r"(?:\(\*this\)|\(\*self\)|\bthis|\bself)\s*\.\s*(?:%s)\b" % alt, seg)
+        if (head and "this" not in idents
+                and re.search(r"\bthis\s*:\s*\*mut\s+Self\b", params)
+                and head.group(1) not in method_names_other
+                and (head.group(1) in method_names or recv_access)):
+            idents.add("this")
+        if ("self" not in idents
+                and re.search(r"&\s*(?:mut\s+)?self\b", params)
+                and recv_access
+                and (head is None or head.group(1) not in method_names_other)):
+            idents.add("self")
+        for ident in sorted(idents):
+            seg = _bf_rewrite_receiver(seg, "(*%s)" % ident, alt, counts)
+            seg = _bf_rewrite_receiver(seg, ident, alt, counts)
+        if call_names:
+            for recv in _bf_call_group_receivers(seg, call_names):
+                seg = _bf_rewrite_receiver(seg, recv, alt, counts)
+        for recv_re in indexed_res:
+            seg = _bf_rewrite_receiver(seg, recv_re, alt, counts,
+                                       recv_is_regex=True)
+        # Manifest-declared field-chain receivers of the target type
+        # (`(*Map_44_get_mut()).Column[i].F`): the pattern is data from
+        # prepare (evidence in the module headers), matched as a regex.
+        for cr in entry.get("chain_roots") or []:
+            if cr.get("type") in type_names:
+                seg = _bf_rewrite_receiver(seg, cr["pattern"], alt, counts,
+                                           recv_is_regex=True)
+        # Cast receivers: the cast itself declares the type
+        # (`(*(object as *mut TechnoClass)).F`).
+        for tn in type_names:
+            seg = _bf_rewrite_receiver(
+                seg,
+                r"\(\*\([^()]*\bas\s+\*(?:mut|const)\s+%s\b[^()]*\)\)"
+                % re.escape(tn), alt, counts, recv_is_regex=True)
+        text = text[:s] + seg + text[e:]
+    return text
+
+
+_BF_CHAIN_KEYWORDS = {"unsafe", "mut", "const", "raw", "std", "cell",
+                      "LazyCell", "force_mut", "self", "this", "ptr",
+                      "null_mut", "cast_const", "as"}
+
+
+def _bf_other_typed_site(text, pos, name, spans, typed_cache, other_roots,
+                         packed_names=(), other_methods=()):
+    """True when the `.F` site at `pos` sits on a provably other-typed
+    receiver: a same-function typed binding to a different class, or a
+    manifest-declared other global root (numeric-suffix-insensitive, for
+    patch-defined statics like queue's `PlayerPtr_11`). Sites bound to any
+    packed copy (`packed_names`) are never exempt -- they should have
+    been rewritten by that copy's attributed pass.
+    """
+    typed = {}
+    for idx, (s, e, params) in enumerate(spans):
+        if s <= pos < e:
+            if idx not in typed_cache:
+                typed_cache[idx] = _bf_all_typed(text[s:e], params, name)
+            typed = typed_cache[idx]
+            # A free-standing method of another struct (its name is owned
+            # by a non-packed impl) accesses its own same-named field.
+            head = re.match(r"(?:#\[[^\]]*\]\s*)*(?:pub\s+)?(?:unsafe\s+)?fn\s+(\w+)",
+                            text[s:e].lstrip())
+            if head and head.group(1) in other_methods:
+                return True
+            break
+    start = pos
+    limit = max(0, pos - 240)
+    chain_chars = set("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
+                      "0123456789_.*()[]: \t\n&")
+    # Walk back over the receiver chain. Commas are only crossed inside
+    # parentheses (call arguments), never at depth 0, so the walk stays
+    # within the receiver expression.
+    depth = 0
+    while start > limit:
+        ch = text[start - 1]
+        if ch == ")":
+            depth += 1
+        elif ch == "(":
+            depth -= 1
+            if depth < 0:
+                break
+        elif ch == ",":
+            if depth == 0:
+                break
+        elif ch not in chain_chars:
+            break
+        start -= 1
+    chain = text[start:pos]
+    for ident in re.findall(r"[A-Za-z_]\w*", chain):
+        if ident in _BF_CHAIN_KEYWORDS or ident == name:
+            continue
+        ty = typed.get(ident)
+        if ty and "Class" in ty and not re.search(r"\b%s\b" % re.escape(name), ty):
+            if not any(re.search(r"\b%s\b" % re.escape(pn), ty)
+                       for pn in packed_names):
+                return True
+            continue
+        base = re.sub(r"_\d+$", "", ident)
+        if base in other_roots and other_roots[base] != name:
+            return True
+    return False
+
+
+def _bf_fn_return_types(text):
+    """Map fn short name -> declared return-type text, from signatures."""
+    out = {}
+    for m in re.finditer(r"\bfn\s+(\w+)\s*\((?:[^()]|\([^()]*\))*\)"
+                         r"\s*(?:->\s*([^\{;]+?))?\s*[\{;]", text, re.S):
+        out[m.group(1)] = (m.group(2) or "").strip()
+    return out
+
+
+def _bf_fold_literal(lit, runs, word_name):
+    """Fold integer-literal packed-field inits in one struct literal into
+    word inits. Returns (text, ok); ok=False leaves the literal untouched
+    (the caller's literal scan then fails loud)."""
+    for run in runs:
+        word = _bf_bits_name(runs, run, word_name)
+        if re.search(r"\n\s*%s\s*:" % re.escape(word), lit):
+            return lit, False
+        combined = 0
+        spans = []
+        for f in run["fields"]:
+            m = re.search(r"^([ \t]*)%s\s*:\s*([^,\n]+),[ \t]*$" % re.escape(f["name"]),
+                          lit, re.M)
+            if not m:
+                continue
+            expr = m.group(2).strip()
+            im = re.fullmatch(r"(0x[0-9a-fA-F_]+|\d+)(?:_u32|_u64|_u16|_u8|_i32|_i64)?", expr)
+            if not im:
+                return lit, False
+            val = int(im.group(1).replace("_", ""), 0)
+            mask = (1 << f["width"]) - 1
+            combined |= (val & mask) << f["offset"]
+            spans.append(m)
+        if not spans:
+            continue
+        storage = run.get("storage") or "u32"
+        indent = spans[0].group(1)
+        insert_at = spans[0].start()
+        # remove from the end so earlier spans stay valid
+        for m in reversed(spans):
+            lit = lit[:m.start()] + lit[m.end():]
+        lit = (lit[:insert_at] + "%s%s: %d_%s,\n" % (indent, word, combined, storage)
+               + lit[insert_at:])
+    return lit, True
+
+
+def _bf_fix_literals(text, name, runs, word_name):
+    """Fold packed-field integer literal inits in `name` literals."""
+    span = _bf_struct_span(text, name)
+    out = []
+    pos = 0
+    changed = False
+    for m in re.finditer(r"\b%s\s*\{" % re.escape(name), text):
+        if span and span[0] <= m.start() < span[1]:
+            continue
+        depth = 0
+        j = m.end() - 1
+        while j < len(text):
+            if text[j] == "{":
+                depth += 1
+            elif text[j] == "}":
+                depth -= 1
+                if depth == 0:
+                    break
+            j += 1
+        if j >= len(text):
+            continue
+        lit = text[m.start():j + 1]
+        new_lit, ok = _bf_fold_literal(lit, runs, word_name)
+        if ok and new_lit != lit:
+            out.append(text[pos:m.start()])
+            out.append(new_lit)
+            pos = j + 1
+            changed = True
+    if not changed:
+        return text
+    out.append(text[pos:])
+    return "".join(out)
+
+
+def _bf_process(text, entry, counts, fails, defer_res=()):
+    label = entry.get("union_name") or entry.get("struct_name") or "?"
+    if entry.get("status") != "ok":
+        if _bf_struct_present(text, entry):
+            fails.append("manifest-%s for %s" % (entry.get("status"), label))
+        return text
+    name, how = _bf_find_struct(text, entry)
+    if not name:
+        if _bf_struct_present(text, entry):
+            fails.append("struct-not-found/ambiguous (%s) for %s" % (how, label))
+        return text
+    span = _bf_struct_span(text, name)
+    if not span:
+        fails.append("struct-block-not-found %s" % name)
+        return text
+    block = text[span[0]:span[1]]
+    raw_types = dict(re.findall(r"(?:pub\s+)?([A-Za-z_]\w*):\s*([A-Za-z_]\w*)", block))
+    runs = entry.get("runs") or [{
+        "storage": entry.get("storage"), "cpp_type": entry["fields"][0]["cpp_type"],
+        "fields": entry["fields"]}]
+    fields = [f["name"] for f in entry["fields"]]
+    if not entry.get("union_name"):
+        text = _bf_fix_literals(text, name, runs, entry.get("word_name"))
+        span = _bf_struct_span(text, name)
+        if not span:
+            fails.append("struct-block-not-found %s" % name)
+            return text
+    body = text[:span[0]] + text[span[1]:]
+    for m in re.finditer(r"\b%s\s*\{[^}]*\b(?:%s)\s*:"
+                         % (re.escape(name), "|".join(fields)), body):
+        fails.append("struct-literal-bitfield line %d: %s"
+                     % (body[:m.start()].count("\n") + 1,
+                        m.group(0).strip()[:100]))
+    if entry.get("union_name") and entry.get("union_field"):
+        mid = "." + entry["union_field"]
+        text = (text[:span[0]] + _bf_gen_packed(entry, name, runs, raw_types)
+                + text[span[1]:])
+        return _bf_rewrite_sites(text, fields, mid, counts, fails, text, 0,
+                                  defer_res=defer_res, cast_name=name)
+    # Packed copies (gated by the manifest): cpp2rust flattens inheritance,
+    # so a derived struct (MapClass : RadarClass) carries its own copy of
+    # the run fields. Pack every such copy identically, with accessors on
+    # each packed struct. Off by default -- modules whose patches already
+    # rename hoisted duplicates (foot) must not double-pack.
+    packed_names = [name]
+    if entry.get("pack_copies"):
+        for cand in re.findall(r"pub struct (\w+) \{", text):
+            if cand == name or cand in packed_names:
+                continue
+            cspan = _bf_struct_span(text, cand)
+            if not cspan:
+                continue
+            cblock = text[cspan[0]:cspan[1]]
+            if all(len(re.findall(r"\n\s*(?:pub\s+)?%s\s*:"
+                                  % re.escape(f["name"]), cblock)) == 1
+                   for run in runs for f in run["fields"]):
+                packed_names.append(cand)
+    # Attributed accessor calls (declared in the manifest, plus any fn
+    # whose declared return type names a packed struct): their
+    # `(*NAME_get_mut())` receivers rewrite in impl segments too, not only
+    # in the attributed pass.
+    merged_calls = dict(entry.get("call_returns") or {})
+    if entry.get("pack_copies"):
+        for fnname, rettype in _bf_fn_return_types(text).items():
+            for pn in packed_names:
+                if re.search(r"\b%s\b" % re.escape(pn), rettype):
+                    merged_calls.setdefault(fnname, pn)
+
+    def extra_for(*tnames):
+        names = [cn for cn, ret in merged_calls.items() if ret in tnames]
+        if not names:
+            return None
+        return r"\(\*\s*(?:%s)\s*\(\s*\)\)" % "|".join(
+            re.escape(n) for n in names)
+
+    for tname in packed_names:
+        tspan = _bf_struct_span(text, tname)
+        tblock = text[tspan[0]:tspan[1]]
+        traw = dict(re.findall(r"(?:pub\s+)?([A-Za-z_]\w*):\s*([A-Za-z_]\w*)",
+                               tblock))
+        new_block = _bf_replace_runs(tblock, runs, fails, tname,
+                                     entry.get("word_name"))
+        if new_block is None:
+            return text
+        text = text[:tspan[0]] + new_block + text[tspan[1]:]
+        text = _bf_fix_literals(text, tname, runs, entry.get("word_name"))
+        # Any literal that could not be folded (non-literal initializers)
+        # still fails loud here.
+        _body = text[:_bf_struct_span(text, tname)[0]] + text[_bf_struct_span(text, tname)[1]:]
+        for _m in re.finditer(r"\b%s\s*\{[^}]*\b(?:%s)\s*:"
+                              % (re.escape(tname), "|".join(fields)), _body):
+            fails.append("struct-literal-bitfield line %d: %s"
+                         % (_body[:_m.start()].count("\n") + 1,
+                            _m.group(0).strip()[:100]))
+        impls_t = _self_impl_blocks(text, tname)
+        for (s, e) in reversed(impls_t):
+            seg = _bf_rewrite_sites(text[s:e], fields, "", counts, fails,
+                                    text, s, extra_recv=extra_for(tname),
+                                    defer_res=defer_res, cast_name=tname)
+            text = text[:s] + seg + text[e:]
+        span2 = _bf_struct_span(text, tname)
+        text = (text[:span2[1]] + "\n" + _bf_gen_impl(
+                    tname, runs, traw, entry.get("word_name"))
+                + text[span2[1]:])
+    # Sites outside the impl blocks whose receiver is typed by a parameter
+    # or `let` declaration in the same function (`let mut event: *mut
+    # EventClass`, `diff: *mut DifficultyClass`): rewrite those receivers
+    # only. Anything not attributable this way still fails loud below --
+    # a bare `.F` is never guessed at. With packed copies, also attribute
+    # calls by their declared return type (global accessors like
+    # `Map_20_get_mut() -> &'static mut MapClass`).
+    entry2 = dict(entry)
+    entry2["call_returns"] = merged_calls
+    for pn in packed_names:
+        text = _bf_attributed_rewrites(text, pn, fields, counts, entry2)
+    # Copy impls (patch-synthesized structs, e.g. radar's MapClass): rewrite
+    # this/self sites inside their impl blocks to the same accessors. The
+    # patch MUST add the packed fields + accessors for the copy or its own
+    # guards fail -- normalize only rewrites the sites.
+    copy_impls = list(entry.get("copy_impls") or []) if entry.get("pack_copies") else []
+    for cn in copy_impls:
+        for (s, e) in reversed(_self_impl_blocks(text, cn)):
+            seg = _bf_rewrite_sites(text[s:e], fields, "", counts, fails,
+                                    text, s, extra_recv=extra_for(cn, name),
+                                    defer_res=defer_res, cast_name=name)
+            text = text[:s] + seg + text[e:]
+    impls = []
+    for pn in packed_names + copy_impls:
+        impls += _self_impl_blocks(text, pn)
+    alt = "|".join(re.escape(f) for f in fields)
+    other_roots = entry.get("other_roots") or {}
+    spans = _bf_fn_spans(text)
+    typed_cache = {}
+    # Method names owned by non-packed structs: their same-named fields
+    # (DisplayClass::IsToRedraw) must not fail the scan -- see
+    # _bf_attributed_rewrites for the binding-side counter-evidence.
+    other_methods = set()
+    packed_owners = set(packed_names) | set(copy_impls)
+    for owner in re.findall(r"\bimpl\s+(\w+)\s*\{", text):
+        if owner in packed_owners:
+            continue
+        for (s, e) in _self_impl_blocks(text, owner):
+            for fm in re.finditer(r"\bfn\s+(\w+)\s*\(", text[s:e]):
+                other_methods.add(fm.group(1))
+    for m in re.finditer(r"\.(%s)\b(?!\s*\.)" % alt, text):
+        if any(s <= m.start() < e for s, e in impls):
+            continue
+        if _bf_other_typed_site(text, m.start(), name, spans, typed_cache,
+                                other_roots, packed_names + copy_impls,
+                                other_methods):
+            continue
+        fails.append("residual-bitfield-access outside impl %s line %d: %s"
+                     % (name, text[:m.start()].count("\n") + 1,
+                        text[m.start():m.start() + 80].strip()[:100]))
+    return text
+
+
+def apply_bitfields(text, manifest):
+    counts = {"assign": 0, "compound_assign": 0,
+              "compound_assign_call_recv_double_eval": 0, "read": 0,
+              "raw_write": 0, "raw_read": 0, "chained_nonbitfield_left": 0}
+    fails = []
+    defer_res = tuple(cr["pattern"]
+                      for e in manifest for cr in (e.get("chain_roots") or []))
+    for entry in manifest:
+        text = _bf_process(text, entry, counts, fails, defer_res=defer_res)
+    if fails:
+        raise SystemExit("normalize_cpp2rust: bitfield pass failed:\n"
+                         + "\n".join("  - " + f for f in fails))
+    print("normalize_cpp2rust: bitfields: %s" % counts, file=sys.stderr)
+    return text
+
+
+def normalize(text: str, hierarchy=None, bitfields=None) -> str:
     text = PRELUDE_RE.sub("", text, count=1)
     text = text.replace("::libc::c_void", "c_void").replace("::libc::c_char", "c_char")
     text = text.replace("libc::c_void", "c_void").replace("libc::c_char", "c_char")
@@ -1592,7 +2826,41 @@ def normalize(text: str) -> str:
     text = split_top_level_decls(text)
     text = join_pub_item(text)
     text = merge_same_type_impls(text)
-    text = hoist_base_fields(text, inheritance_pairs)
+    # Hierarchy manifest (optional): concrete pairs join the marker pairs
+    # for the field hoist and feed method rebinding; hoist-only pairs join
+    # the hoist but are excluded from rebinding (no method cloning, no
+    # qualified-call rewrite); pure-virtual pairs are skipped with a
+    # warning -- a pure interface has no struct to hoist from, and treating
+    # it as concrete crashed on the missing base.
+    # A concrete/hoist-only pair whose derived struct is absent belongs to
+    # another TU and is skipped; a present derived with a missing base
+    # still fails loud in hoist_base_fields.
+    hoist_pairs = list(inheritance_pairs)
+    rebind_pairs = []
+    if hierarchy:
+        for pair in hierarchy.get("pairs", []):
+            base, derived = pair.get("base"), pair.get("derived")
+            if not base or not derived:
+                continue
+            if pair.get("kind") == "pure_virtual":
+                if (base, derived) in hoist_pairs:
+                    hoist_pairs.remove((base, derived))
+                if (base, derived) in inheritance_pairs or re.search(
+                        rf"pub struct {re.escape(derived)} \{{", text):
+                    print(
+                        "warning: normalize_cpp2rust: skipping hoist for "
+                        f"pure-virtual base {base!r} of {derived!r}",
+                        file=sys.stderr)
+                continue
+            if (base, derived) not in hoist_pairs and re.search(
+                    rf"pub struct {re.escape(derived)} \{{", text):
+                hoist_pairs.append((base, derived))
+            if pair.get("kind") == "hoist_only":
+                continue
+            rebind_pairs.append((base, derived))
+    text = hoist_base_fields(text, hoist_pairs)
+    if rebind_pairs:
+        text = rebind_methods(text, rebind_pairs)
     text = strip_goto_block(text)
     text = resolve_numbered_definitions(text)
     text = strip_comparison_helpers(text)
@@ -1615,6 +2883,13 @@ def normalize(text: str) -> str:
     text = strip_runtime_macros(text)
     text = strip_libc_calls(text)
     text = re.sub(r"<[^<>]+>::zero_init\(\)", "std::mem::zeroed()", text)
+    # Manifest-driven bitfield lowering (scan_bitfields.py output): packed
+    # Bits word + get_/set_ accessors, use sites rewritten, fail-loud on
+    # address-of/inc-dec/struct-literal/residual sites. Runs late so every
+    # other pass has left sites in their final textual shape.
+    if bitfields:
+        text = apply_bitfields(text, bitfields)
+    text = add_repr_c_to_unions(text)
     # Final pass: unique-ify shadowed labels (see uniqueify_shadowed_labels).
     text = uniqueify_shadowed_labels(text)
 
@@ -1623,15 +2898,33 @@ def normalize(text: str) -> str:
     prefix = f"use std::ffi::{{{', '.join(imports)}}};\n" if imports else ""
     text = prefix + text.lstrip()
     text = re.sub(r"\n{3,}", "\n\n", text)
+    warn_dropped_virtuals(text)
     return text
 
 
 def main() -> int:
-    if len(sys.argv) != 3:
-        print(__doc__)
-        return 2
-    src, dst = Path(sys.argv[1]), Path(sys.argv[2])
-    dst.write_text(normalize(src.read_text()))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("src")
+    parser.add_argument("dst")
+    parser.add_argument("--hierarchy", metavar="PATH",
+                        help="class hierarchy manifest JSON (class_hierarchy.py)")
+    parser.add_argument("--bitfields", metavar="PATH",
+                        help="bitfield manifest JSON (scan_bitfields.py)")
+    args = parser.parse_args()
+    hierarchy = None
+    if args.hierarchy:
+        hierarchy = json.loads(Path(args.hierarchy).read_text())
+    bitfields = None
+    if args.bitfields:
+        bitfields = json.loads(Path(args.bitfields).read_text())
+    src, dst = Path(args.src), Path(args.dst)
+    # Final-output choke point: strip trailing whitespace from every line so
+    # emitted artifacts (e.g. SyncCell lazy-static bodies carrying the source
+    # line's indent) never reintroduce `git diff --check` failures.
+    text = "\n".join(line.rstrip() for line in
+                     normalize(src.read_text(), hierarchy, bitfields)
+                     .split("\n"))
+    dst.write_text(text)
     print(f"{src.name} -> {dst} ({dst.stat().st_size} bytes)")
     return 0
 

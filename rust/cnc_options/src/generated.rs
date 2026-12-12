@@ -11,7 +11,7 @@ unsafe impl<T> Sync for PRECISION_0_SyncCell<T> {}
 unsafe impl<T> Send for PRECISION_0_SyncCell<T> {}
 
 pub unsafe fn __static_init_PRECISION_0() -> PRECISION_0_SyncCell<u32> {
-    PRECISION_0_SyncCell(unsafe {  (((1) << (16)) as u32) 
+    PRECISION_0_SyncCell(unsafe {  (((1) << (16)) as u32)
     })
 }
 
@@ -695,7 +695,7 @@ impl Default for fixed {
         unsafe {
             {
                 let mut __v: fixed = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -772,7 +772,7 @@ impl Default for HSVClass {
         unsafe {
             {
                 let mut __v: HSVClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -864,7 +864,7 @@ impl Default for RGBClass {
         unsafe {
             {
                 let mut __v: RGBClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -925,7 +925,7 @@ impl Default for PaletteClass {
         unsafe {
             {
                 let mut __v: PaletteClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1232,13 +1232,13 @@ unsafe impl<T> Sync for OriginalPalette_42_SyncCell<T> {}
 unsafe impl<T> Send for OriginalPalette_42_SyncCell<T> {}
 
 pub unsafe fn __static_init_OriginalPalette_42() -> OriginalPalette_42_SyncCell<PaletteClass> {
-    OriginalPalette_42_SyncCell(unsafe { 
+    OriginalPalette_42_SyncCell(unsafe {
         {
             let mut __v: PaletteClass = std::mem::zeroed();
-            
+
             __v
         }
-    
+
     })
 }
 
@@ -1271,13 +1271,13 @@ unsafe impl<T> Sync for InGamePalette_43_SyncCell<T> {}
 unsafe impl<T> Send for InGamePalette_43_SyncCell<T> {}
 
 pub unsafe fn __static_init_InGamePalette_43() -> InGamePalette_43_SyncCell<PaletteClass> {
-    InGamePalette_43_SyncCell(unsafe { 
+    InGamePalette_43_SyncCell(unsafe {
         {
             let mut __v: PaletteClass = std::mem::zeroed();
-            
+
             __v
         }
-    
+
     })
 }
 
@@ -1310,13 +1310,13 @@ unsafe impl<T> Sync for CCPalette_44_SyncCell<T> {}
 unsafe impl<T> Send for CCPalette_44_SyncCell<T> {}
 
 pub unsafe fn __static_init_CCPalette_44() -> CCPalette_44_SyncCell<PaletteClass> {
-    CCPalette_44_SyncCell(unsafe { 
+    CCPalette_44_SyncCell(unsafe {
         {
             let mut __v: PaletteClass = std::mem::zeroed();
-            
+
             __v
         }
-    
+
     })
 }
 
@@ -1388,7 +1388,7 @@ unsafe impl<T> Sync for Theme_48_SyncCell<T> {}
 unsafe impl<T> Send for Theme_48_SyncCell<T> {}
 
 pub unsafe fn __static_init_Theme_48() -> Theme_48_SyncCell<ThemeClass> {
-    Theme_48_SyncCell(unsafe {  <ThemeClass>::default() 
+    Theme_48_SyncCell(unsafe {  <ThemeClass>::default()
     })
 }
 
@@ -1408,6 +1408,32 @@ pub unsafe fn Theme_48_get() -> &'static ThemeClass {
 pub unsafe fn Theme_48_get_mut() -> &'static mut ThemeClass {
     let cell = Theme_48.get_or_init(|| unsafe { __static_init_Theme_48() });
     &mut (*(cell as *const Theme_48_SyncCell<ThemeClass> as *mut Theme_48_SyncCell<ThemeClass>)).0
+}
+pub type GameType = u32;
+pub const GameType_GAME_NORMAL: GameType = 0;
+pub const GameType_GAME_MODEM: GameType = 1;
+pub const GameType_GAME_NULL_MODEM: GameType = 2;
+pub const GameType_GAME_IPX: GameType = 3;
+pub const GameType_GAME_INTERNET: GameType = 4;
+pub const GameType_GAME_SKIRMISH: GameType = 5;
+pub const GameType_GAME_TEN: GameType = 6;
+pub const GameType_GAME_MPATH: GameType = 7;
+pub const GameType_GAME_GLYPHX_MULTIPLAYER: GameType = 8;
+#[repr(C)]
+#[derive(Copy, Clone)]
+pub struct SessionClass {
+    pub Type: GameType,
+}
+impl Default for SessionClass {
+    fn default() -> Self {
+        unsafe {
+            {
+                let mut __v: SessionClass = std::mem::zeroed();
+
+                __v
+            }
+        }
+    }
 }
 #[repr(C)]
 #[derive(Copy, Clone)]
@@ -1441,7 +1467,7 @@ impl Default for CCFileClass {
         unsafe {
             {
                 let mut __v: CCFileClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1455,13 +1481,13 @@ impl Default for INIClass {
         unsafe {
             {
                 let mut __v: INIClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
     }
 }
-pub unsafe fn Fixed_Raw_49(mut value: *mut fixed) -> u32 {
+pub unsafe fn Fixed_Raw_50(mut value: *mut fixed) -> u32 {
     let mut raw_: u32 = 0_u32;
     {
         let mut __tmp_25 = { ((&mut raw_ as *mut u32) as *mut c_void) };
@@ -1473,7 +1499,7 @@ pub unsafe fn Fixed_Raw_49(mut value: *mut fixed) -> u32 {
     };
     return (raw_);
 }
-pub unsafe fn Fixed_From_Raw_50(__return: *mut fixed, mut raw_: u32) {
+pub unsafe fn Fixed_From_Raw_51(__return: *mut fixed, mut raw_: u32) {
     let mut value: fixed = std::mem::zeroed();
     {
         let mut __tmp_27 = { ((&mut value as *mut fixed) as *mut c_void) };
@@ -1513,7 +1539,7 @@ pub unsafe fn Get_Fixed(
             ({
                 let mut __v: fixed = std::mem::zeroed();
                 (unsafe {
-                    Fixed_From_Raw_50(
+                    Fixed_From_Raw_51(
                         &raw mut __v,
                         (unsafe {
                             crate::ini_get_fixed_bits(
@@ -1522,7 +1548,7 @@ pub unsafe fn Get_Fixed(
                                 (unsafe {
                                     let mut _value: fixed = std::mem::zeroed();
                                     std::ptr::copy(def, &raw mut _value, 1);;
-                                    Fixed_Raw_49(&mut _value)
+                                    Fixed_Raw_50(&mut _value)
                                 }),
                             )
                         }),
@@ -1562,7 +1588,7 @@ pub unsafe fn Put_Fixed(
                 (unsafe {
                     let mut _value: fixed = std::mem::zeroed();
                     std::ptr::copy(value, &raw mut _value, 1);;
-                    Fixed_Raw_49(&mut _value)
+                    Fixed_Raw_50(&mut _value)
                 }),
             )
         });
@@ -1577,9 +1603,9 @@ pub unsafe fn Put_Bool(
     }
 }
 
-pub type anon_64 = u32;
-pub const anon_64_MAX_SCROLL_SETTING: anon_64 = 7;
-pub const anon_64_MAX_SPEED_SETTING: anon_64 = 7;
+pub type anon_65 = u32;
+pub const anon_65_MAX_SCROLL_SETTING: anon_65 = 7;
+pub const anon_65_MAX_SPEED_SETTING: anon_65 = 7;
 #[repr(C)]
 
 pub struct OptionsClass {
@@ -1587,14 +1613,13 @@ pub struct OptionsClass {
     pub ScrollRate: i32,
     pub Volume: fixed,
     pub ScoreVolume: fixed,
+    pub MultiScoreVolume: fixed,
     pub Brightness: fixed,
     pub Tint: fixed,
     pub Saturation: fixed,
     pub Contrast: fixed,
-    pub AutoScroll: u32,
-    pub IsScoreRepeat: u32,
-    pub IsScoreShuffle: u32,
-    pub IsPaletteScroll: u32,
+    /// Packed bitfields: AutoScroll bits 0..1, IsScoreRepeat bits 1..2, IsScoreShuffle bits 2..3, IsPaletteScroll bits 3..4.
+    pub Bits: u32,
     pub KeyForceMove1: KeyNumType,
     pub KeyForceMove2: KeyNumType,
     pub KeyForceAttack1: KeyNumType,
@@ -1645,12 +1670,55 @@ pub struct OptionsClass {
     pub KeyTeam9: KeyNumType,
     pub KeyTeam10: KeyNumType,
 }
+impl OptionsClass {
+    #[inline]
+    pub fn get_AutoScroll(&self) -> u32 {
+        (((self.Bits >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_AutoScroll(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsScoreRepeat(&self) -> u32 {
+        (((self.Bits >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsScoreRepeat(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsScoreShuffle(&self) -> u32 {
+        (((self.Bits >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsScoreShuffle(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsPaletteScroll(&self) -> u32 {
+        (((self.Bits >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsPaletteScroll(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+}
+
 impl Default for OptionsClass {
     fn default() -> Self {
         unsafe {
             {
                 let mut __v: OptionsClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1659,35 +1727,35 @@ impl Default for OptionsClass {
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct HotkeyName_65_SyncCell<T>(T);
-impl<T> std::ops::Deref for HotkeyName_65_SyncCell<T> {
+struct HotkeyName_66_SyncCell<T>(T);
+impl<T> std::ops::Deref for HotkeyName_66_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for HotkeyName_65_SyncCell<T> {}
-unsafe impl<T> Send for HotkeyName_65_SyncCell<T> {}
+unsafe impl<T> Sync for HotkeyName_66_SyncCell<T> {}
+unsafe impl<T> Send for HotkeyName_66_SyncCell<T> {}
 
-pub unsafe fn __static_init_HotkeyName_65() -> HotkeyName_65_SyncCell<*const c_char> {
-    HotkeyName_65_SyncCell(unsafe {  c"DOSHotkeys".as_ptr() 
+pub unsafe fn __static_init_HotkeyName_66() -> HotkeyName_66_SyncCell<*const c_char> {
+    HotkeyName_66_SyncCell(unsafe {  c"DOSHotkeys".as_ptr()
     })
 }
 
 /// The static, initialised exactly once.
-pub static HotkeyName_65: std::sync::OnceLock<HotkeyName_65_SyncCell<*const c_char>> = std::sync::OnceLock::new();
+pub static HotkeyName_66: std::sync::OnceLock<HotkeyName_66_SyncCell<*const c_char>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn HotkeyName_65_get() -> &'static *const c_char {
-    &HotkeyName_65.get_or_init(|| unsafe { __static_init_HotkeyName_65() }).0
+pub unsafe fn HotkeyName_66_get() -> &'static *const c_char {
+    &HotkeyName_66.get_or_init(|| unsafe { __static_init_HotkeyName_66() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn HotkeyName_65_get_mut() -> &'static mut *const c_char {
-    let cell = HotkeyName_65.get_or_init(|| unsafe { __static_init_HotkeyName_65() });
-    &mut (*(cell as *const HotkeyName_65_SyncCell<*const c_char> as *mut HotkeyName_65_SyncCell<*const c_char>)).0
+pub unsafe fn HotkeyName_66_get_mut() -> &'static mut *const c_char {
+    let cell = HotkeyName_66.get_or_init(|| unsafe { __static_init_HotkeyName_66() });
+    &mut (*(cell as *const HotkeyName_66_SyncCell<*const c_char> as *mut HotkeyName_66_SyncCell<*const c_char>)).0
 }
 impl OptionsClass {
 pub unsafe fn One_Time(this: *mut Self) {
@@ -1699,10 +1767,10 @@ pub unsafe fn One_Time(this: *mut Self) {
     }
 pub unsafe fn Process(this: *mut Self) {}
 pub unsafe fn Set_Shuffle(this: *mut Self, mut on: i32) {
-        (*this).IsScoreShuffle = (on as u32);
+        (*this).set_IsScoreShuffle( (on as u32));
     }
 pub unsafe fn Set_Repeat(this: *mut Self, mut on: i32) {
-        (*this).IsScoreRepeat = (on as u32);
+        (*this).set_IsScoreRepeat( (on as u32));
     }
 pub unsafe fn Set_Score_Volume(this: *mut Self, volume: *mut fixed, mut feedback: bool) {
         (unsafe {
@@ -1978,14 +2046,14 @@ pub unsafe fn Adjust_Palette(
                             let _rgb: *const RGBClass = &(*(unsafe {
                                 PaletteClass::operator_index_4(&raw const (*oldpal), (index as u32))
                             }));
-                            
+
                                 (*(unsafe {
                                     PaletteClass::operator_index_3(
                                         &raw mut (*newpal),
                                         (index as u32),
                                     )
                                 })) = *_rgb
-                            
+
                         });
                     } else {
                         let mut hsv: HSVClass = (unsafe {
@@ -2052,14 +2120,14 @@ pub unsafe fn Adjust_Palette(
                                         }),
                                     )
                                 });
-                                
+
                                     (*(unsafe {
                                         PaletteClass::operator_index_3(
                                             &raw mut (*newpal),
                                             (index as u32),
                                         )
                                     })) = _rgb
-                                
+
                             })
                         };
                     }
@@ -2076,7 +2144,7 @@ pub unsafe fn Load_Settings(this: *mut Self) {
         (*this).GameSpeed = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*OPTIONS_69_get_mut()),
+                (*OPTIONS_70_get_mut()),
                 c"GameSpeed".as_ptr(),
                 ((*this).GameSpeed as i32),
             )
@@ -2084,7 +2152,7 @@ pub unsafe fn Load_Settings(this: *mut Self) {
         (*this).ScrollRate = (unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*OPTIONS_69_get_mut()),
+                (*OPTIONS_70_get_mut()),
                 c"ScrollRate".as_ptr(),
                 (*this).ScrollRate,
             )
@@ -2098,7 +2166,7 @@ pub unsafe fn Load_Settings(this: *mut Self) {
                     INIClass::Get_Fixed(
                         &raw mut ini,
                         &raw mut __v,
-                        (*OPTIONS_69_get_mut()),
+                        (*OPTIONS_70_get_mut()),
                         c"Brightness".as_ptr(),
                         &mut _def,
                     )
@@ -2116,7 +2184,7 @@ pub unsafe fn Load_Settings(this: *mut Self) {
                     INIClass::Get_Fixed(
                         &raw mut ini,
                         &raw mut __v,
-                        (*OPTIONS_69_get_mut()),
+                        (*OPTIONS_70_get_mut()),
                         c"Volume".as_ptr(),
                         &mut _def,
                     )
@@ -2134,7 +2202,7 @@ pub unsafe fn Load_Settings(this: *mut Self) {
                     INIClass::Get_Fixed(
                         &raw mut ini,
                         &raw mut __v,
-                        (*OPTIONS_69_get_mut()),
+                        (*OPTIONS_70_get_mut()),
                         c"ScoreVolume".as_ptr(),
                         &mut _def,
                     )
@@ -2142,6 +2210,21 @@ pub unsafe fn Load_Settings(this: *mut Self) {
                 __v
             };
             OptionsClass::Set_Score_Volume(this, &mut _volume, false)
+        });
+        (unsafe {
+            let mut _arg0: fixed = std::mem::zeroed();
+            (unsafe {
+                let mut _def: fixed = std::mem::zeroed();
+                std::ptr::write(&raw mut _def, (*this).MultiScoreVolume);;
+                INIClass::Get_Fixed(
+                    &raw mut ini,
+                    &raw mut _arg0,
+                    (*OPTIONS_70_get_mut()),
+                    c"MultiplayerScoreVolume".as_ptr(),
+                    &mut _def,
+                )
+            });
+            (*this).MultiScoreVolume = _arg0;
         });
         (unsafe {
             let mut _contrast: fixed = {
@@ -2152,7 +2235,7 @@ pub unsafe fn Load_Settings(this: *mut Self) {
                     INIClass::Get_Fixed(
                         &raw mut ini,
                         &raw mut __v,
-                        (*OPTIONS_69_get_mut()),
+                        (*OPTIONS_70_get_mut()),
                         c"Contrast".as_ptr(),
                         &mut _def,
                     )
@@ -2170,7 +2253,7 @@ pub unsafe fn Load_Settings(this: *mut Self) {
                     INIClass::Get_Fixed(
                         &raw mut ini,
                         &raw mut __v,
-                        (*OPTIONS_69_get_mut()),
+                        (*OPTIONS_70_get_mut()),
                         c"Color".as_ptr(),
                         &mut _def,
                     )
@@ -2188,7 +2271,7 @@ pub unsafe fn Load_Settings(this: *mut Self) {
                     INIClass::Get_Fixed(
                         &raw mut ini,
                         &raw mut __v,
-                        (*OPTIONS_69_get_mut()),
+                        (*OPTIONS_70_get_mut()),
                         c"Tint".as_ptr(),
                         &mut _def,
                     )
@@ -2197,21 +2280,21 @@ pub unsafe fn Load_Settings(this: *mut Self) {
             };
             OptionsClass::Set_Tint(this, &mut _tint)
         });
-        (*this).AutoScroll = ((unsafe {
+        (*this).set_AutoScroll( ((unsafe {
             INIClass::Get_Bool(
                 &raw mut ini,
-                (*OPTIONS_69_get_mut()),
+                (*OPTIONS_70_get_mut()),
                 c"AutoScroll".as_ptr(),
-                ((*this).AutoScroll as i32),
+                ((*this).get_AutoScroll() as i32),
             )
-        }) as u32);
+        }) as u32));
         (unsafe {
             let _on: i32 = (unsafe {
                 INIClass::Get_Bool(
                     &raw mut ini,
-                    (*OPTIONS_69_get_mut()),
+                    (*OPTIONS_70_get_mut()),
                     c"IsScoreRepeat".as_ptr(),
-                    ((*this).IsScoreRepeat as i32),
+                    ((*this).get_IsScoreRepeat() as i32),
                 )
             });
             OptionsClass::Set_Repeat(this, _on)
@@ -2220,9 +2303,9 @@ pub unsafe fn Load_Settings(this: *mut Self) {
             let _on: i32 = (unsafe {
                 INIClass::Get_Bool(
                     &raw mut ini,
-                    (*OPTIONS_69_get_mut()),
+                    (*OPTIONS_70_get_mut()),
                     c"IsScoreShuffle".as_ptr(),
-                    ((*this).IsScoreShuffle as i32),
+                    ((*this).get_IsScoreShuffle() as i32),
                 )
             });
             OptionsClass::Set_Shuffle(this, _on)
@@ -2230,23 +2313,23 @@ pub unsafe fn Load_Settings(this: *mut Self) {
         (*crate::slow_palette_mut()) = (unsafe {
             INIClass::Get_Bool(
                 &raw mut ini,
-                (*OPTIONS_69_get_mut()),
+                (*OPTIONS_70_get_mut()),
                 c"SlowPalette".as_ptr(),
                 (*crate::slow_palette_mut()),
             )
         });
-        (*this).IsPaletteScroll = ((unsafe {
+        (*this).set_IsPaletteScroll( ((unsafe {
             INIClass::Get_Bool(
                 &raw mut ini,
-                (*OPTIONS_69_get_mut()),
+                (*OPTIONS_70_get_mut()),
                 c"PaletteScroll".as_ptr(),
-                ((*this).IsPaletteScroll as i32),
+                ((*this).get_IsPaletteScroll() as i32),
             )
-        }) as u32);
+        }) as u32));
         (*this).KeyForceMove1 = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeyForceMove1".as_ptr(),
                 ((*this).KeyForceMove1 as i32),
             )
@@ -2254,7 +2337,7 @@ pub unsafe fn Load_Settings(this: *mut Self) {
         (*this).KeyForceMove2 = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeyForceMove2".as_ptr(),
                 ((*this).KeyForceMove2 as i32),
             )
@@ -2262,7 +2345,7 @@ pub unsafe fn Load_Settings(this: *mut Self) {
         (*this).KeyForceAttack1 = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeyForceAttack1".as_ptr(),
                 ((*this).KeyForceAttack1 as i32),
             )
@@ -2270,7 +2353,7 @@ pub unsafe fn Load_Settings(this: *mut Self) {
         (*this).KeyForceAttack2 = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeyForceAttack2".as_ptr(),
                 ((*this).KeyForceAttack2 as i32),
             )
@@ -2278,7 +2361,7 @@ pub unsafe fn Load_Settings(this: *mut Self) {
         (*this).KeySelect1 = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeySelect1".as_ptr(),
                 ((*this).KeySelect1 as i32),
             )
@@ -2286,7 +2369,7 @@ pub unsafe fn Load_Settings(this: *mut Self) {
         (*this).KeySelect2 = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeySelect2".as_ptr(),
                 ((*this).KeySelect2 as i32),
             )
@@ -2294,7 +2377,7 @@ pub unsafe fn Load_Settings(this: *mut Self) {
         (*this).KeyScatter = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeyScatter".as_ptr(),
                 ((*this).KeyScatter as i32),
             )
@@ -2302,7 +2385,7 @@ pub unsafe fn Load_Settings(this: *mut Self) {
         (*this).KeyStop = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeyStop".as_ptr(),
                 ((*this).KeyStop as i32),
             )
@@ -2310,7 +2393,7 @@ pub unsafe fn Load_Settings(this: *mut Self) {
         (*this).KeyGuard = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeyGuard".as_ptr(),
                 ((*this).KeyGuard as i32),
             )
@@ -2318,7 +2401,7 @@ pub unsafe fn Load_Settings(this: *mut Self) {
         (*this).KeyNext = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeyNext".as_ptr(),
                 ((*this).KeyNext as i32),
             )
@@ -2326,7 +2409,7 @@ pub unsafe fn Load_Settings(this: *mut Self) {
         (*this).KeyPrevious = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeyPrevious".as_ptr(),
                 ((*this).KeyPrevious as i32),
             )
@@ -2334,7 +2417,7 @@ pub unsafe fn Load_Settings(this: *mut Self) {
         (*this).KeyFormation = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeyFormation".as_ptr(),
                 ((*this).KeyFormation as i32),
             )
@@ -2342,7 +2425,7 @@ pub unsafe fn Load_Settings(this: *mut Self) {
         (*this).KeyHome1 = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeyHome1".as_ptr(),
                 ((*this).KeyHome1 as i32),
             )
@@ -2350,7 +2433,7 @@ pub unsafe fn Load_Settings(this: *mut Self) {
         (*this).KeyHome2 = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeyHome2".as_ptr(),
                 ((*this).KeyHome2 as i32),
             )
@@ -2358,7 +2441,7 @@ pub unsafe fn Load_Settings(this: *mut Self) {
         (*this).KeyBase = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeyBase".as_ptr(),
                 ((*this).KeyBase as i32),
             )
@@ -2366,7 +2449,7 @@ pub unsafe fn Load_Settings(this: *mut Self) {
         (*this).KeyResign = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeyResign".as_ptr(),
                 ((*this).KeyResign as i32),
             )
@@ -2374,7 +2457,7 @@ pub unsafe fn Load_Settings(this: *mut Self) {
         (*this).KeyAlliance = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeyAlliance".as_ptr(),
                 ((*this).KeyAlliance as i32),
             )
@@ -2382,7 +2465,7 @@ pub unsafe fn Load_Settings(this: *mut Self) {
         (*this).KeyBookmark1 = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeyBookmark1".as_ptr(),
                 ((*this).KeyBookmark1 as i32),
             )
@@ -2390,7 +2473,7 @@ pub unsafe fn Load_Settings(this: *mut Self) {
         (*this).KeyBookmark2 = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeyBookmark2".as_ptr(),
                 ((*this).KeyBookmark2 as i32),
             )
@@ -2398,7 +2481,7 @@ pub unsafe fn Load_Settings(this: *mut Self) {
         (*this).KeyBookmark3 = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeyBookmark3".as_ptr(),
                 ((*this).KeyBookmark3 as i32),
             )
@@ -2406,7 +2489,7 @@ pub unsafe fn Load_Settings(this: *mut Self) {
         (*this).KeyBookmark4 = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeyBookmark4".as_ptr(),
                 ((*this).KeyBookmark4 as i32),
             )
@@ -2414,7 +2497,7 @@ pub unsafe fn Load_Settings(this: *mut Self) {
         (*this).KeySelectView = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeySelectView".as_ptr(),
                 ((*this).KeySelectView as i32),
             )
@@ -2422,7 +2505,7 @@ pub unsafe fn Load_Settings(this: *mut Self) {
         (*this).KeyRepair = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeyRepairToggle".as_ptr(),
                 ((*this).KeyRepair as i32),
             )
@@ -2430,7 +2513,7 @@ pub unsafe fn Load_Settings(this: *mut Self) {
         (*this).KeyRepairOn = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeyRepairOn".as_ptr(),
                 ((*this).KeyRepairOn as i32),
             )
@@ -2438,7 +2521,7 @@ pub unsafe fn Load_Settings(this: *mut Self) {
         (*this).KeyRepairOff = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeyRepairOff".as_ptr(),
                 ((*this).KeyRepairOff as i32),
             )
@@ -2446,7 +2529,7 @@ pub unsafe fn Load_Settings(this: *mut Self) {
         (*this).KeySell = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeySellToggle".as_ptr(),
                 ((*this).KeySell as i32),
             )
@@ -2454,7 +2537,7 @@ pub unsafe fn Load_Settings(this: *mut Self) {
         (*this).KeySellOn = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeySellOn".as_ptr(),
                 ((*this).KeySellOn as i32),
             )
@@ -2462,7 +2545,7 @@ pub unsafe fn Load_Settings(this: *mut Self) {
         (*this).KeySellOff = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeySellOff".as_ptr(),
                 ((*this).KeySellOff as i32),
             )
@@ -2470,7 +2553,7 @@ pub unsafe fn Load_Settings(this: *mut Self) {
         (*this).KeyMap = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeyMapToggle".as_ptr(),
                 ((*this).KeyMap as i32),
             )
@@ -2478,7 +2561,7 @@ pub unsafe fn Load_Settings(this: *mut Self) {
         (*this).KeySidebarUp = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeySidebarUp".as_ptr(),
                 ((*this).KeySidebarUp as i32),
             )
@@ -2486,7 +2569,7 @@ pub unsafe fn Load_Settings(this: *mut Self) {
         (*this).KeySidebarDown = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeySidebarDown".as_ptr(),
                 ((*this).KeySidebarDown as i32),
             )
@@ -2494,7 +2577,7 @@ pub unsafe fn Load_Settings(this: *mut Self) {
         (*this).KeyOption1 = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeyOption1".as_ptr(),
                 ((*this).KeyOption1 as i32),
             )
@@ -2502,7 +2585,7 @@ pub unsafe fn Load_Settings(this: *mut Self) {
         (*this).KeyOption2 = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeyOption2".as_ptr(),
                 ((*this).KeyOption2 as i32),
             )
@@ -2510,7 +2593,7 @@ pub unsafe fn Load_Settings(this: *mut Self) {
         (*this).KeyScrollLeft = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeyScrollLeft".as_ptr(),
                 ((*this).KeyScrollLeft as i32),
             )
@@ -2518,7 +2601,7 @@ pub unsafe fn Load_Settings(this: *mut Self) {
         (*this).KeyScrollRight = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeyScrollRight".as_ptr(),
                 ((*this).KeyScrollRight as i32),
             )
@@ -2526,7 +2609,7 @@ pub unsafe fn Load_Settings(this: *mut Self) {
         (*this).KeyScrollUp = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeyScrollUp".as_ptr(),
                 ((*this).KeyScrollUp as i32),
             )
@@ -2534,7 +2617,7 @@ pub unsafe fn Load_Settings(this: *mut Self) {
         (*this).KeyScrollDown = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeyScrollDown".as_ptr(),
                 ((*this).KeyScrollDown as i32),
             )
@@ -2542,7 +2625,7 @@ pub unsafe fn Load_Settings(this: *mut Self) {
         (*this).KeyQueueMove1 = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeyQueueMove1".as_ptr(),
                 ((*this).KeyQueueMove1 as i32),
             )
@@ -2550,7 +2633,7 @@ pub unsafe fn Load_Settings(this: *mut Self) {
         (*this).KeyQueueMove2 = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeyQueueMove2".as_ptr(),
                 ((*this).KeyQueueMove2 as i32),
             )
@@ -2558,7 +2641,7 @@ pub unsafe fn Load_Settings(this: *mut Self) {
         (*this).KeyTeam1 = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeyTeam1".as_ptr(),
                 ((*this).KeyTeam1 as i32),
             )
@@ -2566,7 +2649,7 @@ pub unsafe fn Load_Settings(this: *mut Self) {
         (*this).KeyTeam2 = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeyTeam2".as_ptr(),
                 ((*this).KeyTeam2 as i32),
             )
@@ -2574,7 +2657,7 @@ pub unsafe fn Load_Settings(this: *mut Self) {
         (*this).KeyTeam3 = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeyTeam3".as_ptr(),
                 ((*this).KeyTeam3 as i32),
             )
@@ -2582,7 +2665,7 @@ pub unsafe fn Load_Settings(this: *mut Self) {
         (*this).KeyTeam4 = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeyTeam4".as_ptr(),
                 ((*this).KeyTeam4 as i32),
             )
@@ -2590,7 +2673,7 @@ pub unsafe fn Load_Settings(this: *mut Self) {
         (*this).KeyTeam5 = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeyTeam5".as_ptr(),
                 ((*this).KeyTeam5 as i32),
             )
@@ -2598,7 +2681,7 @@ pub unsafe fn Load_Settings(this: *mut Self) {
         (*this).KeyTeam6 = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeyTeam6".as_ptr(),
                 ((*this).KeyTeam6 as i32),
             )
@@ -2606,7 +2689,7 @@ pub unsafe fn Load_Settings(this: *mut Self) {
         (*this).KeyTeam7 = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeyTeam7".as_ptr(),
                 ((*this).KeyTeam7 as i32),
             )
@@ -2614,7 +2697,7 @@ pub unsafe fn Load_Settings(this: *mut Self) {
         (*this).KeyTeam8 = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeyTeam8".as_ptr(),
                 ((*this).KeyTeam8 as i32),
             )
@@ -2622,7 +2705,7 @@ pub unsafe fn Load_Settings(this: *mut Self) {
         (*this).KeyTeam9 = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeyTeam9".as_ptr(),
                 ((*this).KeyTeam9 as i32),
             )
@@ -2630,7 +2713,7 @@ pub unsafe fn Load_Settings(this: *mut Self) {
         (*this).KeyTeam10 = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeyTeam10".as_ptr(),
                 ((*this).KeyTeam10 as i32),
             )
@@ -2646,7 +2729,7 @@ pub unsafe fn Save_Settings(this: *mut Self) {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*OPTIONS_70_get_mut()),
+                (*OPTIONS_71_get_mut()),
                 c"GameSpeed".as_ptr(),
                 ((*this).GameSpeed as i32),
             )
@@ -2654,7 +2737,7 @@ pub unsafe fn Save_Settings(this: *mut Self) {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*OPTIONS_70_get_mut()),
+                (*OPTIONS_71_get_mut()),
                 c"ScrollRate".as_ptr(),
                 (*this).ScrollRate,
             )
@@ -2664,7 +2747,7 @@ pub unsafe fn Save_Settings(this: *mut Self) {
             std::ptr::write(&raw mut _value, (*this).Brightness);;
             INIClass::Put_Fixed(
                 &raw mut ini,
-                (*OPTIONS_70_get_mut()),
+                (*OPTIONS_71_get_mut()),
                 c"Brightness".as_ptr(),
                 &mut _value,
             )
@@ -2674,18 +2757,32 @@ pub unsafe fn Save_Settings(this: *mut Self) {
             std::ptr::write(&raw mut _value, (*this).Volume);;
             INIClass::Put_Fixed(
                 &raw mut ini,
-                (*OPTIONS_70_get_mut()),
+                (*OPTIONS_71_get_mut()),
                 c"Volume".as_ptr(),
                 &mut _value,
             )
         });
+        if (((*Session_49_get_mut()).Type as i32)
+            == (GameType_GAME_NORMAL as i32))
+        {
+            (unsafe {
+                let mut _value: fixed = std::mem::zeroed();
+                std::ptr::write(&raw mut _value, (*this).ScoreVolume);;
+                INIClass::Put_Fixed(
+                    &raw mut ini,
+                    (*OPTIONS_71_get_mut()),
+                    c"ScoreVolume".as_ptr(),
+                    &mut _value,
+                )
+            });
+        }
         (unsafe {
             let mut _value: fixed = std::mem::zeroed();
-            std::ptr::write(&raw mut _value, (*this).ScoreVolume);;
+            std::ptr::write(&raw mut _value, (*this).MultiScoreVolume);;
             INIClass::Put_Fixed(
                 &raw mut ini,
-                (*OPTIONS_70_get_mut()),
-                c"ScoreVolume".as_ptr(),
+                (*OPTIONS_71_get_mut()),
+                c"MultiplayerScoreVolume".as_ptr(),
                 &mut _value,
             )
         });
@@ -2694,7 +2791,7 @@ pub unsafe fn Save_Settings(this: *mut Self) {
             std::ptr::write(&raw mut _value, (*this).Contrast);;
             INIClass::Put_Fixed(
                 &raw mut ini,
-                (*OPTIONS_70_get_mut()),
+                (*OPTIONS_71_get_mut()),
                 c"Contrast".as_ptr(),
                 &mut _value,
             )
@@ -2704,7 +2801,7 @@ pub unsafe fn Save_Settings(this: *mut Self) {
             std::ptr::write(&raw mut _value, (*this).Saturation);;
             INIClass::Put_Fixed(
                 &raw mut ini,
-                (*OPTIONS_70_get_mut()),
+                (*OPTIONS_71_get_mut()),
                 c"Color".as_ptr(),
                 &mut _value,
             )
@@ -2714,7 +2811,7 @@ pub unsafe fn Save_Settings(this: *mut Self) {
             std::ptr::write(&raw mut _value, (*this).Tint);;
             INIClass::Put_Fixed(
                 &raw mut ini,
-                (*OPTIONS_70_get_mut()),
+                (*OPTIONS_71_get_mut()),
                 c"Tint".as_ptr(),
                 &mut _value,
             )
@@ -2722,39 +2819,39 @@ pub unsafe fn Save_Settings(this: *mut Self) {
         (unsafe {
             INIClass::Put_Bool(
                 &raw mut ini,
-                (*OPTIONS_70_get_mut()),
+                (*OPTIONS_71_get_mut()),
                 c"AutoScroll".as_ptr(),
-                ((*this).AutoScroll as i32),
+                ((*this).get_AutoScroll() as i32),
             )
         });
         (unsafe {
             INIClass::Put_Bool(
                 &raw mut ini,
-                (*OPTIONS_70_get_mut()),
+                (*OPTIONS_71_get_mut()),
                 c"IsScoreRepeat".as_ptr(),
-                ((*this).IsScoreRepeat as i32),
+                ((*this).get_IsScoreRepeat() as i32),
             )
         });
         (unsafe {
             INIClass::Put_Bool(
                 &raw mut ini,
-                (*OPTIONS_70_get_mut()),
+                (*OPTIONS_71_get_mut()),
                 c"IsScoreShuffle".as_ptr(),
-                ((*this).IsScoreShuffle as i32),
+                ((*this).get_IsScoreShuffle() as i32),
             )
         });
         (unsafe {
             INIClass::Put_Bool(
                 &raw mut ini,
-                (*OPTIONS_70_get_mut()),
+                (*OPTIONS_71_get_mut()),
                 c"PaletteScroll".as_ptr(),
-                ((*this).IsPaletteScroll as i32),
+                ((*this).get_IsPaletteScroll() as i32),
             )
         });
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeyForceMove1".as_ptr(),
                 ((*this).KeyForceMove1 as i32),
             )
@@ -2762,7 +2859,7 @@ pub unsafe fn Save_Settings(this: *mut Self) {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeyForceMove2".as_ptr(),
                 ((*this).KeyForceMove2 as i32),
             )
@@ -2770,7 +2867,7 @@ pub unsafe fn Save_Settings(this: *mut Self) {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeyForceAttack1".as_ptr(),
                 ((*this).KeyForceAttack1 as i32),
             )
@@ -2778,7 +2875,7 @@ pub unsafe fn Save_Settings(this: *mut Self) {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeyForceAttack2".as_ptr(),
                 ((*this).KeyForceAttack2 as i32),
             )
@@ -2786,7 +2883,7 @@ pub unsafe fn Save_Settings(this: *mut Self) {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeySelect1".as_ptr(),
                 ((*this).KeySelect1 as i32),
             )
@@ -2794,7 +2891,7 @@ pub unsafe fn Save_Settings(this: *mut Self) {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeySelect2".as_ptr(),
                 ((*this).KeySelect2 as i32),
             )
@@ -2802,7 +2899,7 @@ pub unsafe fn Save_Settings(this: *mut Self) {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeyScatter".as_ptr(),
                 ((*this).KeyScatter as i32),
             )
@@ -2810,7 +2907,7 @@ pub unsafe fn Save_Settings(this: *mut Self) {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeyStop".as_ptr(),
                 ((*this).KeyStop as i32),
             )
@@ -2818,7 +2915,7 @@ pub unsafe fn Save_Settings(this: *mut Self) {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeyGuard".as_ptr(),
                 ((*this).KeyGuard as i32),
             )
@@ -2826,7 +2923,7 @@ pub unsafe fn Save_Settings(this: *mut Self) {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeyNext".as_ptr(),
                 ((*this).KeyNext as i32),
             )
@@ -2834,7 +2931,7 @@ pub unsafe fn Save_Settings(this: *mut Self) {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeyPrevious".as_ptr(),
                 ((*this).KeyPrevious as i32),
             )
@@ -2842,7 +2939,7 @@ pub unsafe fn Save_Settings(this: *mut Self) {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeyFormation".as_ptr(),
                 ((*this).KeyFormation as i32),
             )
@@ -2850,7 +2947,7 @@ pub unsafe fn Save_Settings(this: *mut Self) {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeyHome1".as_ptr(),
                 ((*this).KeyHome1 as i32),
             )
@@ -2858,7 +2955,7 @@ pub unsafe fn Save_Settings(this: *mut Self) {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeyHome2".as_ptr(),
                 ((*this).KeyHome2 as i32),
             )
@@ -2866,7 +2963,7 @@ pub unsafe fn Save_Settings(this: *mut Self) {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeyBase".as_ptr(),
                 ((*this).KeyBase as i32),
             )
@@ -2874,7 +2971,7 @@ pub unsafe fn Save_Settings(this: *mut Self) {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeyResign".as_ptr(),
                 ((*this).KeyResign as i32),
             )
@@ -2882,7 +2979,7 @@ pub unsafe fn Save_Settings(this: *mut Self) {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeyAlliance".as_ptr(),
                 ((*this).KeyAlliance as i32),
             )
@@ -2890,7 +2987,7 @@ pub unsafe fn Save_Settings(this: *mut Self) {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeyBookmark1".as_ptr(),
                 ((*this).KeyBookmark1 as i32),
             )
@@ -2898,7 +2995,7 @@ pub unsafe fn Save_Settings(this: *mut Self) {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeyBookmark2".as_ptr(),
                 ((*this).KeyBookmark2 as i32),
             )
@@ -2906,7 +3003,7 @@ pub unsafe fn Save_Settings(this: *mut Self) {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeyBookmark3".as_ptr(),
                 ((*this).KeyBookmark3 as i32),
             )
@@ -2914,7 +3011,7 @@ pub unsafe fn Save_Settings(this: *mut Self) {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeyBookmark4".as_ptr(),
                 ((*this).KeyBookmark4 as i32),
             )
@@ -2922,7 +3019,7 @@ pub unsafe fn Save_Settings(this: *mut Self) {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeySelectView".as_ptr(),
                 ((*this).KeySelectView as i32),
             )
@@ -2930,7 +3027,7 @@ pub unsafe fn Save_Settings(this: *mut Self) {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeyRepairToggle".as_ptr(),
                 ((*this).KeyRepair as i32),
             )
@@ -2938,7 +3035,7 @@ pub unsafe fn Save_Settings(this: *mut Self) {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeyRepairOn".as_ptr(),
                 ((*this).KeyRepairOn as i32),
             )
@@ -2946,7 +3043,7 @@ pub unsafe fn Save_Settings(this: *mut Self) {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeyRepairOff".as_ptr(),
                 ((*this).KeyRepairOff as i32),
             )
@@ -2954,7 +3051,7 @@ pub unsafe fn Save_Settings(this: *mut Self) {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeySellToggle".as_ptr(),
                 ((*this).KeySell as i32),
             )
@@ -2962,7 +3059,7 @@ pub unsafe fn Save_Settings(this: *mut Self) {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeySellOn".as_ptr(),
                 ((*this).KeySellOn as i32),
             )
@@ -2970,7 +3067,7 @@ pub unsafe fn Save_Settings(this: *mut Self) {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeySellOff".as_ptr(),
                 ((*this).KeySellOff as i32),
             )
@@ -2978,7 +3075,7 @@ pub unsafe fn Save_Settings(this: *mut Self) {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeyMapToggle".as_ptr(),
                 ((*this).KeyMap as i32),
             )
@@ -2986,7 +3083,7 @@ pub unsafe fn Save_Settings(this: *mut Self) {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeySidebarUp".as_ptr(),
                 ((*this).KeySidebarUp as i32),
             )
@@ -2994,7 +3091,7 @@ pub unsafe fn Save_Settings(this: *mut Self) {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeySidebarDown".as_ptr(),
                 ((*this).KeySidebarDown as i32),
             )
@@ -3002,7 +3099,7 @@ pub unsafe fn Save_Settings(this: *mut Self) {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeyOption1".as_ptr(),
                 ((*this).KeyOption1 as i32),
             )
@@ -3010,7 +3107,7 @@ pub unsafe fn Save_Settings(this: *mut Self) {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeyOption2".as_ptr(),
                 ((*this).KeyOption2 as i32),
             )
@@ -3018,7 +3115,7 @@ pub unsafe fn Save_Settings(this: *mut Self) {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeyScrollLeft".as_ptr(),
                 ((*this).KeyScrollLeft as i32),
             )
@@ -3026,7 +3123,7 @@ pub unsafe fn Save_Settings(this: *mut Self) {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeyScrollRight".as_ptr(),
                 ((*this).KeyScrollRight as i32),
             )
@@ -3034,7 +3131,7 @@ pub unsafe fn Save_Settings(this: *mut Self) {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeyScrollUp".as_ptr(),
                 ((*this).KeyScrollUp as i32),
             )
@@ -3042,7 +3139,7 @@ pub unsafe fn Save_Settings(this: *mut Self) {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeyScrollDown".as_ptr(),
                 ((*this).KeyScrollDown as i32),
             )
@@ -3050,7 +3147,7 @@ pub unsafe fn Save_Settings(this: *mut Self) {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeyQueueMove1".as_ptr(),
                 ((*this).KeyQueueMove1 as i32),
             )
@@ -3058,7 +3155,7 @@ pub unsafe fn Save_Settings(this: *mut Self) {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeyQueueMove2".as_ptr(),
                 ((*this).KeyQueueMove2 as i32),
             )
@@ -3066,7 +3163,7 @@ pub unsafe fn Save_Settings(this: *mut Self) {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeyTeam1".as_ptr(),
                 ((*this).KeyTeam1 as i32),
             )
@@ -3074,7 +3171,7 @@ pub unsafe fn Save_Settings(this: *mut Self) {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeyTeam2".as_ptr(),
                 ((*this).KeyTeam2 as i32),
             )
@@ -3082,7 +3179,7 @@ pub unsafe fn Save_Settings(this: *mut Self) {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeyTeam3".as_ptr(),
                 ((*this).KeyTeam3 as i32),
             )
@@ -3090,7 +3187,7 @@ pub unsafe fn Save_Settings(this: *mut Self) {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeyTeam4".as_ptr(),
                 ((*this).KeyTeam4 as i32),
             )
@@ -3098,7 +3195,7 @@ pub unsafe fn Save_Settings(this: *mut Self) {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeyTeam5".as_ptr(),
                 ((*this).KeyTeam5 as i32),
             )
@@ -3106,7 +3203,7 @@ pub unsafe fn Save_Settings(this: *mut Self) {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeyTeam6".as_ptr(),
                 ((*this).KeyTeam6 as i32),
             )
@@ -3114,7 +3211,7 @@ pub unsafe fn Save_Settings(this: *mut Self) {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeyTeam7".as_ptr(),
                 ((*this).KeyTeam7 as i32),
             )
@@ -3122,7 +3219,7 @@ pub unsafe fn Save_Settings(this: *mut Self) {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeyTeam8".as_ptr(),
                 ((*this).KeyTeam8 as i32),
             )
@@ -3130,7 +3227,7 @@ pub unsafe fn Save_Settings(this: *mut Self) {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeyTeam9".as_ptr(),
                 ((*this).KeyTeam9 as i32),
             )
@@ -3138,7 +3235,7 @@ pub unsafe fn Save_Settings(this: *mut Self) {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*HotkeyName_65_get_mut()),
+                (*HotkeyName_66_get_mut()),
                 c"KeyTeam10".as_ptr(),
                 ((*this).KeyTeam10 as i32),
             )
@@ -3177,18 +3274,18 @@ pub unsafe fn Set(this: *mut Self) {
             OptionsClass::Set_Score_Volume(this, &mut _volume, false)
         });
         (unsafe {
-            let _on: i32 = ((*this).IsScoreRepeat as i32);
+            let _on: i32 = ((*this).get_IsScoreRepeat() as i32);
             OptionsClass::Set_Repeat(this, _on)
         });
         (unsafe {
-            let _on: i32 = ((*this).IsScoreShuffle as i32);
+            let _on: i32 = ((*this).get_IsScoreShuffle() as i32);
             OptionsClass::Set_Shuffle(this, _on)
         });
     }
 pub unsafe fn Normalize_Delay(this: *const Self, mut delay: i32) -> i32 {
         if (delay != 0) {
             if ((delay) < (5)) {
-                delay = (*_adjust_71_get_mut())
+                delay = (*_adjust_72_get_mut())
                     [((delay) - (1)) as usize][((*this).GameSpeed) as usize];
             } else {
                 delay = (((((delay) * (8)) as u32)
@@ -3218,7 +3315,7 @@ pub unsafe fn Fixup_Palette(this: *const Self) {
                 &mut _contrast,
             )
         });
-        
+
             (*CCPalette_44_get_mut()) =
                 (*InGamePalette_43_get_mut())
         ;
@@ -3234,40 +3331,6 @@ pub unsafe fn Normalize_Volume(this: *const Self, mut volume: i32) -> i32 {
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct OPTIONS_69_SyncCell<T>(T);
-impl<T> std::ops::Deref for OPTIONS_69_SyncCell<T> {
-    type Target = T;
-    fn deref(&self) -> &T { &self.0 }
-}
-unsafe impl<T> Sync for OPTIONS_69_SyncCell<T> {}
-unsafe impl<T> Send for OPTIONS_69_SyncCell<T> {}
-
-pub unsafe fn __static_init_OPTIONS_69() -> OPTIONS_69_SyncCell<*const c_char> {
-    OPTIONS_69_SyncCell(unsafe {  c"Options".as_ptr() 
-    })
-}
-
-/// The static, initialised exactly once.
-pub static OPTIONS_69: std::sync::OnceLock<OPTIONS_69_SyncCell<*const c_char>> = std::sync::OnceLock::new();
-
-/// Accessor: hands out `&T` so every read site keeps its shape.
-#[allow(non_snake_case)]
-pub unsafe fn OPTIONS_69_get() -> &'static *const c_char {
-    &OPTIONS_69.get_or_init(|| unsafe { __static_init_OPTIONS_69() }).0
-}
-
-/// `&mut` accessor for the sites cpp2rust lowered through
-/// `LazyCell::force_mut`. See the note on the cast in
-/// `fix_static_lazy_cells`.
-#[allow(non_snake_case)]
-pub unsafe fn OPTIONS_69_get_mut() -> &'static mut *const c_char {
-    let cell = OPTIONS_69.get_or_init(|| unsafe { __static_init_OPTIONS_69() });
-    &mut (*(cell as *const OPTIONS_69_SyncCell<*const c_char> as *mut OPTIONS_69_SyncCell<*const c_char>)).0
-}
-
-/// `Send + Sync` wrapper for a lowered C++ static's value. See
-/// `fix_static_lazy_cells`.
-#[allow(non_camel_case_types)]
 struct OPTIONS_70_SyncCell<T>(T);
 impl<T> std::ops::Deref for OPTIONS_70_SyncCell<T> {
     type Target = T;
@@ -3277,7 +3340,7 @@ unsafe impl<T> Sync for OPTIONS_70_SyncCell<T> {}
 unsafe impl<T> Send for OPTIONS_70_SyncCell<T> {}
 
 pub unsafe fn __static_init_OPTIONS_70() -> OPTIONS_70_SyncCell<*const c_char> {
-    OPTIONS_70_SyncCell(unsafe {  c"Options".as_ptr() 
+    OPTIONS_70_SyncCell(unsafe {  c"Options".as_ptr()
     })
 }
 
@@ -3302,16 +3365,50 @@ pub unsafe fn OPTIONS_70_get_mut() -> &'static mut *const c_char {
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
-struct _adjust_71_SyncCell<T>(T);
-impl<T> std::ops::Deref for _adjust_71_SyncCell<T> {
+struct OPTIONS_71_SyncCell<T>(T);
+impl<T> std::ops::Deref for OPTIONS_71_SyncCell<T> {
     type Target = T;
     fn deref(&self) -> &T { &self.0 }
 }
-unsafe impl<T> Sync for _adjust_71_SyncCell<T> {}
-unsafe impl<T> Send for _adjust_71_SyncCell<T> {}
+unsafe impl<T> Sync for OPTIONS_71_SyncCell<T> {}
+unsafe impl<T> Send for OPTIONS_71_SyncCell<T> {}
 
-pub unsafe fn __static_init__adjust_71() -> _adjust_71_SyncCell<[[i32; 8]; 4]> {
-    _adjust_71_SyncCell(unsafe { 
+pub unsafe fn __static_init_OPTIONS_71() -> OPTIONS_71_SyncCell<*const c_char> {
+    OPTIONS_71_SyncCell(unsafe {  c"Options".as_ptr()
+    })
+}
+
+/// The static, initialised exactly once.
+pub static OPTIONS_71: std::sync::OnceLock<OPTIONS_71_SyncCell<*const c_char>> = std::sync::OnceLock::new();
+
+/// Accessor: hands out `&T` so every read site keeps its shape.
+#[allow(non_snake_case)]
+pub unsafe fn OPTIONS_71_get() -> &'static *const c_char {
+    &OPTIONS_71.get_or_init(|| unsafe { __static_init_OPTIONS_71() }).0
+}
+
+/// `&mut` accessor for the sites cpp2rust lowered through
+/// `LazyCell::force_mut`. See the note on the cast in
+/// `fix_static_lazy_cells`.
+#[allow(non_snake_case)]
+pub unsafe fn OPTIONS_71_get_mut() -> &'static mut *const c_char {
+    let cell = OPTIONS_71.get_or_init(|| unsafe { __static_init_OPTIONS_71() });
+    &mut (*(cell as *const OPTIONS_71_SyncCell<*const c_char> as *mut OPTIONS_71_SyncCell<*const c_char>)).0
+}
+
+/// `Send + Sync` wrapper for a lowered C++ static's value. See
+/// `fix_static_lazy_cells`.
+#[allow(non_camel_case_types)]
+struct _adjust_72_SyncCell<T>(T);
+impl<T> std::ops::Deref for _adjust_72_SyncCell<T> {
+    type Target = T;
+    fn deref(&self) -> &T { &self.0 }
+}
+unsafe impl<T> Sync for _adjust_72_SyncCell<T> {}
+unsafe impl<T> Send for _adjust_72_SyncCell<T> {}
+
+pub unsafe fn __static_init__adjust_72() -> _adjust_72_SyncCell<[[i32; 8]; 4]> {
+    _adjust_72_SyncCell(unsafe {
     [
         [2, 2, 1, 1, 1, 1, 1, 1],
         [3, 3, 3, 2, 2, 2, 1, 1],
@@ -3323,21 +3420,21 @@ pub unsafe fn __static_init__adjust_71() -> _adjust_71_SyncCell<[[i32; 8]; 4]> {
 }
 
 /// The static, initialised exactly once.
-pub static _adjust_71: std::sync::OnceLock<_adjust_71_SyncCell<[[i32; 8]; 4]>> = std::sync::OnceLock::new();
+pub static _adjust_72: std::sync::OnceLock<_adjust_72_SyncCell<[[i32; 8]; 4]>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn _adjust_71_get() -> &'static [[i32; 8]; 4] {
-    &_adjust_71.get_or_init(|| unsafe { __static_init__adjust_71() }).0
+pub unsafe fn _adjust_72_get() -> &'static [[i32; 8]; 4] {
+    &_adjust_72.get_or_init(|| unsafe { __static_init__adjust_72() }).0
 }
 
 /// `&mut` accessor for the sites cpp2rust lowered through
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn _adjust_71_get_mut() -> &'static mut [[i32; 8]; 4] {
-    let cell = _adjust_71.get_or_init(|| unsafe { __static_init__adjust_71() });
-    &mut (*(cell as *const _adjust_71_SyncCell<[[i32; 8]; 4]> as *mut _adjust_71_SyncCell<[[i32; 8]; 4]>)).0
+pub unsafe fn _adjust_72_get_mut() -> &'static mut [[i32; 8]; 4] {
+    let cell = _adjust_72.get_or_init(|| unsafe { __static_init__adjust_72() });
+    &mut (*(cell as *const _adjust_72_SyncCell<[[i32; 8]; 4]> as *mut _adjust_72_SyncCell<[[i32; 8]; 4]>)).0
 }
 
 
@@ -3350,14 +3447,15 @@ impl OptionsClass {
         (*this).ScrollRate = 3;
         (*this).Volume = crate::fixed_from_raw(26214);
         (*this).ScoreVolume = crate::fixed_from_raw(16384);
+        (*this).MultiScoreVolume = crate::fixed_from_raw(0);
         (*this).Brightness = *crate::fixed_1_2();
         (*this).Tint = *crate::fixed_1_2();
         (*this).Saturation = *crate::fixed_1_2();
         (*this).Contrast = *crate::fixed_1_2();
-        (*this).AutoScroll = (true as u32);
-        (*this).IsScoreRepeat = (false as u32);
-        (*this).IsScoreShuffle = (false as u32);
-        (*this).IsPaletteScroll = (true as u32);
+        (*this).set_AutoScroll(true as u32);
+        (*this).set_IsScoreRepeat(false as u32);
+        (*this).set_IsScoreShuffle(false as u32);
+        (*this).set_IsPaletteScroll(true as u32);
         (*this).KeyForceMove1 = 18_u32;
         (*this).KeyForceMove2 = 18_u32;
         (*this).KeyForceAttack1 = 17_u32;
@@ -3416,5 +3514,43 @@ pub unsafe fn __cpp2rust_init_globals() {
     *InGamePalette_43_get();
     *CCPalette_44_get();
     *Theme_48_get();
-    *HotkeyName_65_get();
+    *HotkeyName_66_get();
+}
+
+// ---- session object storage (patch-restored extern) ----
+#[allow(non_camel_case_types)]
+struct Session_49_SyncCell<T>(T);
+impl<T> std::ops::Deref for Session_49_SyncCell<T> {
+    type Target = T;
+    fn deref(&self) -> &T {
+        &self.0
+    }
+}
+unsafe impl<T> Sync for Session_49_SyncCell<T> {}
+unsafe impl<T> Send for Session_49_SyncCell<T> {}
+
+pub unsafe fn __static_init_Session_49() -> Session_49_SyncCell<SessionClass> {
+    Session_49_SyncCell(unsafe {
+        {
+            let mut __v: SessionClass = std::mem::zeroed();
+            __v.Type = GameType_GAME_NORMAL;
+            __v
+        }
+    })
+}
+
+pub static Session_49: std::sync::OnceLock<Session_49_SyncCell<SessionClass>> =
+    std::sync::OnceLock::new();
+
+#[allow(non_snake_case)]
+pub unsafe fn Session_49_get() -> &'static SessionClass {
+    &Session_49.get_or_init(|| unsafe { __static_init_Session_49() }).0
+}
+
+#[allow(non_snake_case)]
+pub unsafe fn Session_49_get_mut() -> &'static mut SessionClass {
+    let cell = Session_49.get_or_init(|| unsafe { __static_init_Session_49() });
+    &mut (*(cell as *const Session_49_SyncCell<SessionClass>
+        as *mut Session_49_SyncCell<SessionClass>))
+        .0
 }

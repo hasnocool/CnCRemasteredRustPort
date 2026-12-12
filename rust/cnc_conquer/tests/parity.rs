@@ -276,7 +276,7 @@ fn fetch_techno_type_shipped() {
 fn misc_pure_shipped() {
     let _g = lock();
     reset();
-    assert_eq!(unsafe { Disk_Space_Available_239() }, 0x7fff_ffffu64);
+    assert_eq!(unsafe { Disk_Space_Available_239() }, 0x7fff_ffffu32);
     let key = unsafe { Game_Registry_Key_246() };
     assert_eq!(
         unsafe { std::ffi::CStr::from_ptr(key) }.to_str().unwrap(),

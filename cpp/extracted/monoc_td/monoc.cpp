@@ -1,16 +1,19 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 /* $Header:   F:\projects\c&c\vcs\code\monoc.cpv   2.13   16 Oct 1995 16:50:36   JOE_BOSTIC  $ */
@@ -331,8 +334,8 @@ void MonoClass::Scroll(int lines)
 
 	if (!Enabled || lines <= 0) return;
 
-	memmove( (void*)((long)MonoSegment + Offset(0, 0)),
-				(void*)((long)MonoSegment + Offset(0, lines)),
+	memmove( (void*)((cnc_long)MonoSegment + Offset(0, 0)),
+				(void*)((cnc_long)MonoSegment + Offset(0, lines)),
 				(LINES-lines)*COLUMNS*sizeof(CellType));
 
 //	DOSSegmentClass::Copy(MonoSegment, Offset(0, lines), MonoSegment, Offset(0, 0), (LINES-lines)*COLUMNS*sizeof(CellType));
@@ -579,7 +582,7 @@ void MonoClass::Print(int text)
  *=============================================================================================*/
 MonoClass & MonoClass::operator = (MonoClass const & src)
 {
-	memcpy((void*)((long)MonoSegment + src.Offset(0, 0)), (void*)((long)MonoSegment + Offset(0, 0)), SIZE_OF_PAGE);
+	memcpy((void*)((cnc_long)MonoSegment + src.Offset(0, 0)), (void*)((cnc_long)MonoSegment + Offset(0, 0)), SIZE_OF_PAGE);
 //	DOSSegmentClass::Copy(MonoSegment, src.Offset(0, 0), MonoSegment, Offset(0,0), SIZE_OF_PAGE);
 	Set_Cursor(src.X, src.Y);
 	return(*this);
@@ -620,8 +623,8 @@ void MonoClass::View(void)
 		char temp[SIZE_OF_PAGE];
 
 		memcpy(&temp[0], MonoSegment, SIZE_OF_PAGE);
-		memcpy(MonoSegment, (void*)((long)MonoSegment + Offset(0, 0)), SIZE_OF_PAGE);
-		memcpy((void*)((long)MonoSegment + Offset(0, 0)), &temp[0], SIZE_OF_PAGE);
+		memcpy(MonoSegment, (void*)((cnc_long)MonoSegment + Offset(0, 0)), SIZE_OF_PAGE);
+		memcpy((void*)((cnc_long)MonoSegment + Offset(0, 0)), &temp[0], SIZE_OF_PAGE);
 
 //		DOSSegmentClass::Swap(MonoSegment, Offset(0, 0), MonoSegment, 0, SIZE_OF_PAGE);
 		displace->Page = Page;
@@ -632,7 +635,7 @@ void MonoClass::View(void)
 		**	Just copy the new page over since the display page is not assigned
 		**	to a real monochrome page object.
 		*/
-		memcpy(MonoSegment, (void*)((long)MonoSegment + Offset(0, 0)), SIZE_OF_PAGE);
+		memcpy(MonoSegment, (void*)((cnc_long)MonoSegment + Offset(0, 0)), SIZE_OF_PAGE);
 //		DOSSegmentClass::Copy(MonoSegment, Offset(0, 0), MonoSegment, 0, SIZE_OF_PAGE);
 	}
 	PageUsage[Page] = displace;

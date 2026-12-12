@@ -104,7 +104,7 @@ impl Default for DynamicVectorClass_const_char_ptr_ {
             {
                 let mut __v: DynamicVectorClass_const_char_ptr_ =
                     std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -153,7 +153,7 @@ impl Default for DynamicVectorClass_RemapControlType_ptr_ {
             {
                 let mut __v: DynamicVectorClass_RemapControlType_ptr_ =
                     std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -261,7 +261,7 @@ pub unsafe fn construct(
         (&raw mut (*this).Tabs).write(std::ptr::null());
         (*this).List =
             <DynamicVectorClass_const_char_ptr_ as Default>::default();
-        
+
         (&raw mut (*this).LineHeight).write(0_i32);
         (&raw mut (*this).LineCount).write(0_i32);
         (&raw mut (*this).IsScrollActive).write(0_u32);

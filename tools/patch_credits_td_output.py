@@ -41,8 +41,8 @@ import sys
 from pathlib import Path
 
 FIELDS = (
-    ("Credits", "i64"),
-    ("Current", "i64"),
+    ("Credits", "i32"),
+    ("Current", "i32"),
     ("IsToRedraw", "u32"),
     ("IsUp", "u32"),
     ("IsAudible", "u32"),
@@ -56,8 +56,8 @@ CONSTRUCT_IMPL = """impl CreditClass {
         (*this).IsToRedraw = (false as u32);
         (*this).IsUp = (false as u32);
         (*this).IsAudible = (false as u32);
-        (*this).Credits = 0_i64;
-        (*this).Current = 0_i64;
+        (*this).Credits = 0_i32;
+        (*this).Current = 0_i32;
         (*this).Countdown = 0;
     }
 }
@@ -156,9 +156,9 @@ def assert_shape(text: str) -> None:
 
     for needle, why in (
             ("adder >>= 5;", "the shipped shift is missing"),
-            ("Bound_9((adder as i32), 1_i32, ((71) + (72)))",
+            ("Bound_9(adder, 1_i32, ((71) + (72)))",
              "the shipped Bound(1, 71+72) is missing"),
-            ("MAX_2((*this).Credits, 0_i64)",
+            ("MAX_2((*this).Credits, 0)",
              "the shipped zero floor is missing"),
             ("ABS_1(adder)", "the shipped magnitude step is missing"),
             ("if ((((*this).Current) - (adder)) != ((*this).Current)) {",
@@ -212,8 +212,8 @@ def main() -> int:
         "Sound_Effect_7(VocType_VOC_DOWN, VolType_VOL_1, 1, 0_i16)",
         "crate::rec_sound_effect(VocType_VOC_DOWN as i32, VolType_VOL_1 as i32, 1)")
     text = text.replace(
-        "Bound_9((adder as i32), 1_i32, ((71) + (72)))",
-        "crate::bound((adder as i32), 1_i32, ((71) + (72)))")
+        "Bound_9(adder, 1_i32, ((71) + (72)))",
+        "crate::bound(adder, 1_i32, ((71) + (72)))")
 
     for leftover in ("Sound_Effect_7", "Fancy_Text_Print_8", "TabClass::Draw_Credits_Tab",
                      "DisplayClass::Flag_To_Redraw", "Get_Resolution_Factor_6",

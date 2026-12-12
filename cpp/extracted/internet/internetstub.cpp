@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 #include "internetstub.h"
 
 SessionClass Session;
@@ -61,9 +64,9 @@ int RawFileClass::Is_Available(int forced)
 	return (record.RawAvailable);
 }
 
-long RawFileClass::Read(void *buffer, long size)
+cnc_long RawFileClass::Read(void *buffer, cnc_long size)
 {
-	long n = size;
+	cnc_long n = size;
 	record.RawReadCalls++;
 	if (n > record.RawFillLen) {
 		n = record.RawFillLen;
@@ -74,7 +77,7 @@ long RawFileClass::Read(void *buffer, long size)
 	return (n);
 }
 
-long RawFileClass::Size(void)
+cnc_long RawFileClass::Size(void)
 {
 	record.RawSizeCalls++;
 	return (record.RawSizeVal);
@@ -101,9 +104,9 @@ int CCFileClass::Is_Available(int forced)
 	return (record.CCFileAvailable);
 }
 
-long CCFileClass::Read(void *buffer, long size)
+cnc_long CCFileClass::Read(void *buffer, cnc_long size)
 {
-	long n = size;
+	cnc_long n = size;
 	record.CCFileReadCalls++;
 	if (n > record.CCFileFillLen) {
 		n = record.CCFileFillLen;

@@ -154,7 +154,7 @@ unsafe impl<T> Sync for BigShapeBufferLength_3_SyncCell<T> {}
 unsafe impl<T> Send for BigShapeBufferLength_3_SyncCell<T> {}
 
 unsafe fn __static_init_BigShapeBufferLength_3() -> BigShapeBufferLength_3_SyncCell<u32> {
-    BigShapeBufferLength_3_SyncCell(unsafe {  8000000_u32 
+    BigShapeBufferLength_3_SyncCell(unsafe {  8000000_u32
     })
 }
 
@@ -187,7 +187,7 @@ unsafe impl<T> Sync for TheaterShapeBufferLength_4_SyncCell<T> {}
 unsafe impl<T> Send for TheaterShapeBufferLength_4_SyncCell<T> {}
 
 unsafe fn __static_init_TheaterShapeBufferLength_4() -> TheaterShapeBufferLength_4_SyncCell<u32> {
-    TheaterShapeBufferLength_4_SyncCell(unsafe {  4000000_u32 
+    TheaterShapeBufferLength_4_SyncCell(unsafe {  4000000_u32
     })
 }
 
@@ -220,7 +220,7 @@ unsafe impl<T> Sync for BigShapeBufferStart_5_SyncCell<T> {}
 unsafe impl<T> Send for BigShapeBufferStart_5_SyncCell<T> {}
 
 unsafe fn __static_init_BigShapeBufferStart_5() -> BigShapeBufferStart_5_SyncCell<*mut c_char> {
-    BigShapeBufferStart_5_SyncCell(unsafe {  std::ptr::null_mut() 
+    BigShapeBufferStart_5_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -253,7 +253,7 @@ unsafe impl<T> Sync for TheaterShapeBufferStart_6_SyncCell<T> {}
 unsafe impl<T> Send for TheaterShapeBufferStart_6_SyncCell<T> {}
 
 unsafe fn __static_init_TheaterShapeBufferStart_6() -> TheaterShapeBufferStart_6_SyncCell<*mut c_char> {
-    TheaterShapeBufferStart_6_SyncCell(unsafe {  std::ptr::null_mut() 
+    TheaterShapeBufferStart_6_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -286,7 +286,7 @@ unsafe impl<T> Sync for UseBigShapeBuffer_7_SyncCell<T> {}
 unsafe impl<T> Send for UseBigShapeBuffer_7_SyncCell<T> {}
 
 unsafe fn __static_init_UseBigShapeBuffer_7() -> UseBigShapeBuffer_7_SyncCell<i32> {
-    UseBigShapeBuffer_7_SyncCell(unsafe {  0 
+    UseBigShapeBuffer_7_SyncCell(unsafe {  0
     })
 }
 
@@ -319,7 +319,7 @@ unsafe impl<T> Sync for IsTheaterShape_8_SyncCell<T> {}
 unsafe impl<T> Send for IsTheaterShape_8_SyncCell<T> {}
 
 unsafe fn __static_init_IsTheaterShape_8() -> IsTheaterShape_8_SyncCell<bool> {
-    IsTheaterShape_8_SyncCell(unsafe {  false 
+    IsTheaterShape_8_SyncCell(unsafe {  false
     })
 }
 
@@ -352,7 +352,7 @@ unsafe impl<T> Sync for OriginalUseBigShapeBuffer_17_SyncCell<T> {}
 unsafe impl<T> Send for OriginalUseBigShapeBuffer_17_SyncCell<T> {}
 
 unsafe fn __static_init_OriginalUseBigShapeBuffer_17() -> OriginalUseBigShapeBuffer_17_SyncCell<bool> {
-    OriginalUseBigShapeBuffer_17_SyncCell(unsafe {  false 
+    OriginalUseBigShapeBuffer_17_SyncCell(unsafe {  false
     })
 }
 
@@ -385,7 +385,7 @@ unsafe impl<T> Sync for BigShapeBufferPtr_9_SyncCell<T> {}
 unsafe impl<T> Send for BigShapeBufferPtr_9_SyncCell<T> {}
 
 unsafe fn __static_init_BigShapeBufferPtr_9() -> BigShapeBufferPtr_9_SyncCell<*mut c_char> {
-    BigShapeBufferPtr_9_SyncCell(unsafe {  std::ptr::null_mut() 
+    BigShapeBufferPtr_9_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -418,7 +418,7 @@ unsafe impl<T> Sync for TotalBigShapes_10_SyncCell<T> {}
 unsafe impl<T> Send for TotalBigShapes_10_SyncCell<T> {}
 
 unsafe fn __static_init_TotalBigShapes_10() -> TotalBigShapes_10_SyncCell<i32> {
-    TotalBigShapes_10_SyncCell(unsafe {  0 
+    TotalBigShapes_10_SyncCell(unsafe {  0
     })
 }
 
@@ -451,7 +451,7 @@ unsafe impl<T> Sync for ReallocShapeBufferFlag_11_SyncCell<T> {}
 unsafe impl<T> Send for ReallocShapeBufferFlag_11_SyncCell<T> {}
 
 unsafe fn __static_init_ReallocShapeBufferFlag_11() -> ReallocShapeBufferFlag_11_SyncCell<i32> {
-    ReallocShapeBufferFlag_11_SyncCell(unsafe {  0 
+    ReallocShapeBufferFlag_11_SyncCell(unsafe {  0
     })
 }
 
@@ -484,7 +484,7 @@ unsafe impl<T> Sync for TheaterShapeBufferPtr_12_SyncCell<T> {}
 unsafe impl<T> Send for TheaterShapeBufferPtr_12_SyncCell<T> {}
 
 unsafe fn __static_init_TheaterShapeBufferPtr_12() -> TheaterShapeBufferPtr_12_SyncCell<*mut c_char> {
-    TheaterShapeBufferPtr_12_SyncCell(unsafe {  std::ptr::null_mut() 
+    TheaterShapeBufferPtr_12_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -517,7 +517,7 @@ unsafe impl<T> Sync for TotalTheaterShapes_13_SyncCell<T> {}
 unsafe impl<T> Send for TotalTheaterShapes_13_SyncCell<T> {}
 
 unsafe fn __static_init_TotalTheaterShapes_13() -> TotalTheaterShapes_13_SyncCell<i32> {
-    TotalTheaterShapes_13_SyncCell(unsafe {  0 
+    TotalTheaterShapes_13_SyncCell(unsafe {  0
     })
 }
 
@@ -550,7 +550,7 @@ unsafe impl<T> Sync for KeyFrameSlots_14_SyncCell<T> {}
 unsafe impl<T> Send for KeyFrameSlots_14_SyncCell<T> {}
 
 unsafe fn __static_init_KeyFrameSlots_14() -> KeyFrameSlots_14_SyncCell<[*mut *mut c_char; 1500]> {
-    KeyFrameSlots_14_SyncCell(unsafe {  [std::ptr::null_mut(); 1500] 
+    KeyFrameSlots_14_SyncCell(unsafe {  [std::ptr::null_mut(); 1500]
     })
 }
 
@@ -583,7 +583,7 @@ unsafe impl<T> Sync for TotalSlotsUsed_15_SyncCell<T> {}
 unsafe impl<T> Send for TotalSlotsUsed_15_SyncCell<T> {}
 
 unsafe fn __static_init_TotalSlotsUsed_15() -> TotalSlotsUsed_15_SyncCell<i32> {
-    TotalSlotsUsed_15_SyncCell(unsafe {  0 
+    TotalSlotsUsed_15_SyncCell(unsafe {  0
     })
 }
 
@@ -616,7 +616,7 @@ unsafe impl<T> Sync for TheaterSlotsUsed_16_SyncCell<T> {}
 unsafe impl<T> Send for TheaterSlotsUsed_16_SyncCell<T> {}
 
 unsafe fn __static_init_TheaterSlotsUsed_16() -> TheaterSlotsUsed_16_SyncCell<i32> {
-    TheaterSlotsUsed_16_SyncCell(unsafe {  1000 
+    TheaterSlotsUsed_16_SyncCell(unsafe {  1000
     })
 }
 
@@ -649,7 +649,7 @@ unsafe impl<T> Sync for Length_18_SyncCell<T> {}
 unsafe impl<T> Send for Length_18_SyncCell<T> {}
 
 unsafe fn __static_init_Length_18() -> Length_18_SyncCell<i32> {
-    Length_18_SyncCell(unsafe {  0_i32 
+    Length_18_SyncCell(unsafe {  0_i32
     })
 }
 

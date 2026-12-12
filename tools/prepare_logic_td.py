@@ -98,7 +98,7 @@ STUB_NAMES = (
     "extern GameType GameToPlay;",
     "extern bool CrateMaker;",
     "extern MapClass Map;",
-    "extern long Frame;",
+    "extern cnc_long Frame;",
     "extern TCountDownTimerClass CrateTimer;",
     "GAME_NORMAL = 0",
     "HOUSE_GOOD = 0",

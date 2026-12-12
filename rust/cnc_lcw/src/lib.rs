@@ -77,5 +77,5 @@ pub unsafe extern "C" fn cnc_lcw_uncomp(
     dest: *mut c_void,
     _length: u32,
 ) -> i32 {
-    generated::LCW_Uncomp_0(source, dest, u64::from(_length))
+    generated::LCW_Uncomp_0(source, dest, _length)
 }

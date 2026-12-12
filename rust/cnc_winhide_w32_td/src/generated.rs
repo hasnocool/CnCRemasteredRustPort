@@ -20,7 +20,7 @@ unsafe impl<T> Sync for WindowList_0_SyncCell<T> {}
 unsafe impl<T> Send for WindowList_0_SyncCell<T> {}
 
 unsafe fn __static_init_WindowList_0() -> WindowList_0_SyncCell<[[i32; 9]; 16]> {
-    WindowList_0_SyncCell(unsafe {  [[0_i32; 9]; 16] 
+    WindowList_0_SyncCell(unsafe {  [[0_i32; 9]; 16]
     })
 }
 

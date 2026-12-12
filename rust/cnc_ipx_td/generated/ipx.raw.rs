@@ -6,6 +6,10 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 #[repr(C)]
 #[derive(
     Copy,
@@ -80,14 +84,14 @@ pub struct ECB {
     Default,
 )]
 pub struct RMIType {
-    pub edi: i64,
-    pub esi: i64,
-    pub ebp: i64,
-    pub Reserved: i64,
-    pub ebx: i64,
-    pub edx: i64,
-    pub ecx: i64,
-    pub eax: i64,
+    pub edi: i32,
+    pub esi: i32,
+    pub ebp: i32,
+    pub Reserved: i32,
+    pub ebx: i32,
+    pub edx: i32,
+    pub ecx: i32,
+    pub eax: i32,
     pub Flags: i16,
     pub es: i16,
     pub ds: i16,
@@ -116,6 +120,14 @@ pub unsafe fn CNC_IPX_Initialise_Reset_6() {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut initialise_result_1)) = 0;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut initialise_calls_2)) = 0;
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub unsafe fn IPX_SPX_Installed_7() -> i32 {
     return (unsafe { IPX_Initialise_3() });
 }

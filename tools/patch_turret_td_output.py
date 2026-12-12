@@ -20,9 +20,9 @@ import sys
 from pathlib import Path
 
 TURRET_CONSTRUCT_OLD = """unsafe fn construct_1(this: *mut Self, mut classid: UnitType, mut house: HousesType) {
-        TCountDownTimerClass::construct(&raw mut (*this).Reload, 0_i64);
-        
-        (unsafe { TCountDownTimerClass::operator_assign_3(&raw mut (*this).Reload, 0_i64) });
+        TCountDownTimerClass::construct(&raw mut (*this).Reload, 0);
+
+        (unsafe { TCountDownTimerClass::operator_assign_3(&raw mut (*this).Reload, 0) });
     }"""
 
 TURRET_CONSTRUCT_NEW = """pub unsafe fn construct_1(this: *mut Self, mut classid: UnitType, mut house: HousesType) {
@@ -30,15 +30,15 @@ TURRET_CONSTRUCT_NEW = """pub unsafe fn construct_1(this: *mut Self, mut classid
         // DriveClass(classid, house)` + body `Reload = 0;` (TURRET.CPP).
         DriveClass::construct_1(this as *mut DriveClass, classid, house);
         FacingClass::construct(&raw mut (*this).SecondaryFacing);
-        TCountDownTimerClass::construct(&raw mut (*this).Reload, 0_i64);
-        (unsafe { TCountDownTimerClass::operator_assign_3(&raw mut (*this).Reload, 0_i64) });
+        TCountDownTimerClass::construct(&raw mut (*this).Reload, 0_i32);
+        (unsafe { TCountDownTimerClass::operator_assign_3(&raw mut (*this).Reload, 0_i32) });
     }
     pub unsafe fn construct(this: *mut Self) {
         // The shipped `TurretClass(void)` is empty and implicitly
         // default-constructs the base and both members.
         DriveClass::construct(this as *mut DriveClass);
         FacingClass::construct(&raw mut (*this).SecondaryFacing);
-        TCountDownTimerClass::construct(&raw mut (*this).Reload, 0_i64);
+        TCountDownTimerClass::construct(&raw mut (*this).Reload, 0_i32);
     }"""
 
 FACING_DEFAULT = """    // `FACING.CPP`'s default constructor: both facings DIR_N. The normaliser

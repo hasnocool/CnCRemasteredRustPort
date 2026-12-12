@@ -6,6 +6,14 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub unsafe trait FileClass {
     unsafe fn File_Name(&self) -> *const libc::c_char;
     unsafe fn Set_Name(&mut self, filename: *const libc::c_char) -> *const libc::c_char;
@@ -15,15 +23,15 @@ pub unsafe trait FileClass {
     unsafe fn Is_Open(&self) -> i32;
     unsafe fn Open_8(&mut self, filename: *const libc::c_char, rights: i32) -> i32;
     unsafe fn Open_9(&mut self, rights: i32) -> i32;
-    unsafe fn Read(&mut self, buffer: *mut ::libc::c_void, size: i64) -> i64;
-    unsafe fn Seek(&mut self, pos: i64, dir: i32) -> i64;
-    unsafe fn Size(&mut self) -> i64;
-    unsafe fn Write(&mut self, buffer: *const ::libc::c_void, size: i64) -> i64;
+    unsafe fn Read(&mut self, buffer: *mut ::libc::c_void, size: i32) -> i32;
+    unsafe fn Seek(&mut self, pos: i32, dir: i32) -> i32;
+    unsafe fn Size(&mut self) -> i32;
+    unsafe fn Write(&mut self, buffer: *const ::libc::c_void, size: i32) -> i32;
     unsafe fn Close(&mut self);
-    unsafe fn Get_Date_Time(&mut self) -> u64 {
-        return ((0) as u64);
+    unsafe fn Get_Date_Time(&mut self) -> u32 {
+        return ((0) as u32);
     }
-    unsafe fn Set_Date_Time(&mut self, _a0: u64) -> bool {
+    unsafe fn Set_Date_Time(&mut self, _a0: u32) -> bool {
         return (false);
     }
     unsafe fn Error(&mut self, error: i32, canretry: i32, filename: *const libc::c_char);
@@ -48,6 +56,14 @@ impl DefaultConstructibleUnsafe for Straw {
         (&raw mut (*this).ChainFrom).write(std::ptr::null_mut());
     }
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 #[repr(C)]
 #[derive(
     FnPtrArg,
@@ -75,6 +91,14 @@ impl FileStraw {
         return (!(((*this).File).is_null()));
     }
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub unsafe fn strtrimcpp_0(mut buffer: *mut libc::c_char) {
     if !(buffer).is_null() {
         let mut source: *mut libc::c_char = buffer;
@@ -144,6 +168,14 @@ pub unsafe fn Read_Line_4(
     (unsafe { strtrimcpp_0(buffer) });
     return ((libc::strlen((buffer).cast_const())) as i32);
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 impl DestructibleUnsafe for FileStraw {
     unsafe fn destroy(this: *mut Self) {
         if (unsafe { FileStraw::Valid_File(this) }) && ((*this).HasOpened) {
@@ -182,7 +214,7 @@ unsafe impl Straw for FileStraw {
                     return (0);
                 }
             }
-            return ((unsafe { (*self.File).Read(source, (slen as i64)) }) as i32);
+            return (unsafe { (*self.File).Read(source, slen) });
         }
         return (0);
     }

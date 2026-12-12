@@ -6,6 +6,18 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub unsafe fn Init_Lrotl_0(mut x: u32, mut n: i32) -> u32 {
     return (((x) << (n)) | ((x) >> ((32) - (n))));
 }
@@ -736,24 +748,24 @@ impl Default for GraphicBufferClass {
 #[derive(
     Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, TriviallyCopyableUnsafe,
 )]
-#[cpp_from(i64, construct_1, value)]
+#[cpp_from(i32, construct_1, value)]
 pub struct Buffer {
-    pub BufferSize: i64,
+    pub BufferSize: i32,
 }
 impl Buffer {
-    pub unsafe fn construct_1(this: *mut Self, mut size: i64) {
+    pub unsafe fn construct_1(this: *mut Self, mut size: i32) {
         (&raw mut (*this).BufferSize).write(size);
     }
 }
 impl DefaultConstructibleUnsafe for Buffer {
     unsafe fn default_constructor(this: *mut Self) {
-        (&raw mut (*this).BufferSize).write(0_i64);
+        (&raw mut (*this).BufferSize).write(0);
     }
 }
 impl DefaultConstructibleUnsafe for Buffer {
     unsafe fn default_constructor(this: *mut Self) {
         unsafe {
-            Buffer::construct_1(this, 0_i64);
+            Buffer::construct_1(this, 0);
         }
     }
 }
@@ -762,7 +774,7 @@ impl Default for Buffer {
         unsafe {
             {
                 let mut __v: Buffer = <Buffer>::zero_init();
-                Buffer::construct_1(&raw mut __v, 0_i64);
+                Buffer::construct_1(&raw mut __v, 0);
                 __v
             }
         }
@@ -798,15 +810,15 @@ impl Default for CDFileClass {
 #[cpp_from(*const libc::c_char , construct_1, value)]
 pub struct CCFileClass {
     pub Data: [u8; 8192],
-    pub DataLen: i64,
-    pub Pos: i64,
+    pub DataLen: i32,
+    pub Pos: i32,
     pub NameBuf: [libc::c_char; 260],
 }
 impl CCFileClass {
     pub unsafe fn construct_1(this: *mut Self, mut filename: *const libc::c_char) {
         (&raw mut (*this).Data).write([0_u8; 8192]);
-        (&raw mut (*this).DataLen).write(0_i64);
-        (&raw mut (*this).Pos).write(0_i64);
+        (&raw mut (*this).DataLen).write(0);
+        (&raw mut (*this).Pos).write(0);
         (&raw mut (*this).NameBuf).write([(0 as libc::c_char); 260]);
         {
             let mut __tmp_7 = { ((*this).Data.as_mut_ptr() as *mut ::libc::c_void) };
@@ -839,16 +851,16 @@ impl CCFileClass {
         };
     }
     pub unsafe fn Open(this: *mut Self, mut rights: i32) -> i32 {
-        (*this).Pos = 0_i64;
+        (*this).Pos = 0;
         return 1;
     }
-    pub unsafe fn Read(this: *mut Self, mut buffer: *mut ::libc::c_void, mut size: i64) -> i64 {
-        let mut n: i64 = size;
+    pub unsafe fn Read(this: *mut Self, mut buffer: *mut ::libc::c_void, mut size: i32) -> i32 {
+        let mut n: i32 = size;
         if ((((*this).Pos) + (n)) > ((*this).DataLen)) {
             n = (((*this).DataLen) - ((*this).Pos));
         }
-        if ((n) < (0_i64)) {
-            n = 0_i64;
+        if ((n) < (0)) {
+            n = 0;
         }
         {
             let mut __tmp_8 = {
@@ -863,13 +875,13 @@ impl CCFileClass {
         (*this).Pos += n;
         return n;
     }
-    pub unsafe fn Write(this: *mut Self, mut buffer: *const ::libc::c_void, mut size: i64) -> i64 {
-        let mut n: i64 = size;
-        if ((((*this).Pos) + (n)) > (::std::mem::size_of::<[u8; 8192]>() as i64)) {
-            n = ((::std::mem::size_of::<[u8; 8192]>() as i64) - ((*this).Pos));
+    pub unsafe fn Write(this: *mut Self, mut buffer: *const ::libc::c_void, mut size: i32) -> i32 {
+        let mut n: i32 = size;
+        if ((((*this).Pos) + (n)) > (::std::mem::size_of::<[u8; 8192]>() as i32)) {
+            n = ((::std::mem::size_of::<[u8; 8192]>() as i32) - ((*this).Pos));
         }
-        if ((n) < (0_i64)) {
-            n = 0_i64;
+        if ((n) < (0)) {
+            n = 0;
         }
         {
             let mut __tmp_10 = {
@@ -887,7 +899,7 @@ impl CCFileClass {
         }
         return n;
     }
-    pub unsafe fn Size(this: *mut Self) -> i64 {
+    pub unsafe fn Size(this: *mut Self) -> i32 {
         return (*this).DataLen;
     }
     pub unsafe fn Close(this: *mut Self) {}
@@ -895,8 +907,8 @@ impl CCFileClass {
 impl DefaultConstructibleUnsafe for CCFileClass {
     unsafe fn default_constructor(this: *mut Self) {
         (&raw mut (*this).Data).write([0_u8; 8192]);
-        (&raw mut (*this).DataLen).write(0_i64);
-        (&raw mut (*this).Pos).write(0_i64);
+        (&raw mut (*this).DataLen).write(0);
+        (&raw mut (*this).Pos).write(0);
         (&raw mut (*this).NameBuf).write([(0 as libc::c_char); 260]);
         {
             let mut __tmp_12 = { ((*this).Data.as_mut_ptr() as *mut ::libc::c_void) };
@@ -932,14 +944,14 @@ impl Default for CCFileClass {
 )]
 pub struct RAMFileClass {
     pub Data: [u8; 8192],
-    pub DataLen: i64,
-    pub Pos: i64,
+    pub DataLen: i32,
+    pub Pos: i32,
 }
 impl RAMFileClass {
-    pub unsafe fn construct(this: *mut Self, mut data: *const ::libc::c_void, mut size: i64) {
+    pub unsafe fn construct(this: *mut Self, mut data: *const ::libc::c_void, mut size: i32) {
         (&raw mut (*this).Data).write([0_u8; 8192]);
-        (&raw mut (*this).DataLen).write(0_i64);
-        (&raw mut (*this).Pos).write(0_i64);
+        (&raw mut (*this).DataLen).write(0);
+        (&raw mut (*this).Pos).write(0);
         {
             let mut __tmp_13 = { ((*this).Data.as_mut_ptr() as *mut ::libc::c_void) };
             let byte_0 = __tmp_13 as *mut u8;
@@ -948,11 +960,11 @@ impl RAMFileClass {
             }
             __tmp_13
         };
-        if (!(data).is_null()) && ((size) > (0_i64)) {
-            let mut n: i64 = if ((size) < (::std::mem::size_of::<[u8; 8192]>() as i64)) {
+        if (!(data).is_null()) && ((size) > (0)) {
+            let mut n: i32 = if ((size) < (::std::mem::size_of::<[u8; 8192]>() as i32)) {
                 size
             } else {
-                (::std::mem::size_of::<[u8; 8192]>() as i64)
+                (::std::mem::size_of::<[u8; 8192]>() as i32)
             };
             {
                 let mut __tmp_14 = { ((*this).Data.as_mut_ptr() as *mut ::libc::c_void) };
@@ -965,13 +977,13 @@ impl RAMFileClass {
             (*this).DataLen = n;
         }
     }
-    pub unsafe fn Read(this: *mut Self, mut buffer: *mut ::libc::c_void, mut size: i64) -> i64 {
-        let mut n: i64 = size;
+    pub unsafe fn Read(this: *mut Self, mut buffer: *mut ::libc::c_void, mut size: i32) -> i32 {
+        let mut n: i32 = size;
         if ((((*this).Pos) + (n)) > ((*this).DataLen)) {
             n = (((*this).DataLen) - ((*this).Pos));
         }
-        if ((n) < (0_i64)) {
-            n = 0_i64;
+        if ((n) < (0)) {
+            n = 0;
         }
         {
             let mut __tmp_16 = {
@@ -986,7 +998,7 @@ impl RAMFileClass {
         (*this).Pos += n;
         return n;
     }
-    pub unsafe fn Size(this: *mut Self) -> i64 {
+    pub unsafe fn Size(this: *mut Self) -> i32 {
         return (*this).DataLen;
     }
 }
@@ -1009,14 +1021,14 @@ impl Default for RAMFileClass {
 #[cpp_from(*const libc::c_char , construct, value)]
 pub struct RawFileClass {
     pub Data: [u8; 8192],
-    pub DataLen: i64,
-    pub Pos: i64,
+    pub DataLen: i32,
+    pub Pos: i32,
 }
 impl RawFileClass {
     pub unsafe fn construct(this: *mut Self, mut filename: *const libc::c_char) {
         (&raw mut (*this).Data).write([0_u8; 8192]);
-        (&raw mut (*this).DataLen).write(0_i64);
-        (&raw mut (*this).Pos).write(0_i64);
+        (&raw mut (*this).DataLen).write(0);
+        (&raw mut (*this).Pos).write(0);
         {
             let mut __tmp_18 = { ((*this).Data.as_mut_ptr() as *mut ::libc::c_void) };
             let byte_0 = __tmp_18 as *mut u8;
@@ -1029,13 +1041,13 @@ impl RawFileClass {
     pub unsafe fn Is_Available(this: *mut Self) -> i32 {
         return 0;
     }
-    pub unsafe fn Read(this: *mut Self, mut buffer: *mut ::libc::c_void, mut size: i64) -> i64 {
-        let mut n: i64 = size;
+    pub unsafe fn Read(this: *mut Self, mut buffer: *mut ::libc::c_void, mut size: i32) -> i32 {
+        let mut n: i32 = size;
         if ((((*this).Pos) + (n)) > ((*this).DataLen)) {
             n = (((*this).DataLen) - ((*this).Pos));
         }
-        if ((n) < (0_i64)) {
-            n = 0_i64;
+        if ((n) < (0)) {
+            n = 0;
         }
         {
             let mut __tmp_19 = {
@@ -1050,7 +1062,7 @@ impl RawFileClass {
         (*this).Pos += n;
         return n;
     }
-    pub unsafe fn Size(this: *mut Self) -> i64 {
+    pub unsafe fn Size(this: *mut Self) -> i32 {
         return (*this).DataLen;
     }
 }
@@ -1590,7 +1602,7 @@ impl SessionClass {
         let mut v: i32 = ((*this).Type as i32);
         (unsafe {
             let _buffer: *const ::libc::c_void = ((&mut v as *mut i32) as *const ::libc::c_void);
-            let _size: i64 = (::std::mem::size_of::<i32>() as i64);
+            let _size: i32 = (::std::mem::size_of::<i32>() as i32);
             CCFileClass::Write(&raw mut (*file), _buffer, _size)
         });
     }
@@ -1598,7 +1610,7 @@ impl SessionClass {
         let mut v: i32 = 0;
         (unsafe {
             let _buffer: *mut ::libc::c_void = ((&mut v as *mut i32) as *mut ::libc::c_void);
-            let _size: i64 = (::std::mem::size_of::<i32>() as i64);
+            let _size: i32 = (::std::mem::size_of::<i32>() as i32);
             CCFileClass::Read(&raw mut (*file), _buffer, _size)
         });
         (*this).Type = ((v) as GameType);
@@ -1701,7 +1713,7 @@ pub struct ScenarioClass {
     pub CarryOverMoney: i32,
     pub ScenarioName: [libc::c_char; 32],
     pub Scenario: i32,
-    pub RandomNumber: i64,
+    pub RandomNumber: i32,
 }
 impl ScenarioClass {
     pub unsafe fn Set_Scenario_Name(this: *mut Self, mut name: *const libc::c_char) {
@@ -1728,7 +1740,7 @@ impl DefaultConstructibleUnsafe for ScenarioClass {
         (&raw mut (*this).CarryOverMoney).write(0);
         (&raw mut (*this).ScenarioName).write([(0 as libc::c_char); 32]);
         (&raw mut (*this).Scenario).write(0);
-        (&raw mut (*this).RandomNumber).write(0_i64);
+        (&raw mut (*this).RandomNumber).write(0);
         (*this).ScenarioName[(0) as usize] = (0 as libc::c_char);
     }
 }
@@ -2613,23 +2625,23 @@ pub struct SYSTEMTIME {
 pub struct StubRandomClass {
     pub ByteCount: i32,
     pub BitCount: i32,
-    pub Accum: i64,
+    pub Accum: i32,
 }
 impl StubRandomClass {
     pub unsafe fn Seed_Byte(this: *mut Self, mut v: i32) {
         (*this).ByteCount.postfix_inc();
-        (*this).Accum += (v as i64);
+        (*this).Accum += v;
     }
     pub unsafe fn Seed_Bit(this: *mut Self, mut v: i32) {
         (*this).BitCount.postfix_inc();
-        (*this).Accum += (v as i64);
+        (*this).Accum += v;
     }
 }
 impl DefaultConstructibleUnsafe for StubRandomClass {
     unsafe fn default_constructor(this: *mut Self) {
         (&raw mut (*this).ByteCount).write(0);
         (&raw mut (*this).BitCount).write(0);
-        (&raw mut (*this).Accum).write(0_i64);
+        (&raw mut (*this).Accum).write(0);
     }
 }
 impl Default for StubRandomClass {
@@ -2783,15 +2795,15 @@ impl CCMessageBox {
     Default,
 )]
 pub struct MEMORYSTATUS {
-    pub dwLength: u64,
-    pub dwMemoryLoad: u64,
-    pub dwTotalPhys: u64,
-    pub dwAvailPhys: u64,
-    pub dwTotalPageFile: u64,
-    pub dwAvailPageFile: u64,
-    pub dwTotalVirtual: u64,
-    pub dwAvailVirtual: u64,
-    pub dwAvailExtendedVirtual: u64,
+    pub dwLength: u32,
+    pub dwMemoryLoad: u32,
+    pub dwTotalPhys: u32,
+    pub dwAvailPhys: u32,
+    pub dwTotalPageFile: u32,
+    pub dwAvailPageFile: u32,
+    pub dwTotalVirtual: u32,
+    pub dwAvailVirtual: u32,
+    pub dwAvailExtendedVirtual: u32,
 }
 pub static mut StubRecord_22: std::cell::LazyCell<InitStubRecord> =
     std::cell::LazyCell::new(|| unsafe { <InitStubRecord>::default() });
@@ -3345,7 +3357,7 @@ pub static mut IsTanyaDead_141: std::cell::LazyCell<bool> =
 pub static mut SaveTanya_142: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { false });
 pub static mut BuildLevel_143: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
-pub static mut Seed_144: std::cell::LazyCell<i64> = std::cell::LazyCell::new(|| unsafe { 0_i64 });
+pub static mut Seed_144: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut CustomSeed_145: std::cell::LazyCell<u16> =
     std::cell::LazyCell::new(|| unsafe { 0_u16 });
 pub static mut Whom_146: std::cell::LazyCell<HousesType> =
@@ -3496,39 +3508,39 @@ pub unsafe fn FindClose_232(mut handle: *mut ::libc::c_void) -> i32 {
 pub unsafe fn RegOpenKeyEx_233(
     mut key: *mut ::libc::c_void,
     mut subkey: *const libc::c_char,
-    mut options: u64,
-    mut sam: u64,
+    mut options: u32,
+    mut sam: u32,
     mut result: *mut *mut ::libc::c_void,
-) -> i64 {
+) -> i32 {
     if !((*std::cell::LazyCell::force_mut(&mut *&raw mut StubRecord_22)).RegInstalled) {
-        return 1_i64;
+        return 1;
     }
     if !(result).is_null() {
         (*result) = (1_i64 as *mut ::libc::c_void);
     }
-    return 0_i64;
+    return 0;
 }
 pub unsafe fn RegQueryValueEx_234(
     mut key: *mut ::libc::c_void,
     mut name: *const libc::c_char,
-    mut reserved: *mut u64,
-    mut type_: *mut u64,
+    mut reserved: *mut u32,
+    mut type_: *mut u32,
     mut data: *mut u8,
-    mut size: *mut u64,
-) -> i64 {
+    mut size: *mut u32,
+) -> i32 {
     if !((*std::cell::LazyCell::force_mut(&mut *&raw mut StubRecord_22)).RegInstalled) {
-        return 1_i64;
+        return 1;
     }
     if ((!(data).is_null()) && (!(size).is_null()))
-        && (((*size) as usize) >= (::std::mem::size_of::<u64>()))
+        && (((*size) as usize) >= (::std::mem::size_of::<u32>()))
     {
-        (*(data as *mut u64)) =
-            ((*std::cell::LazyCell::force_mut(&mut *&raw mut StubRecord_22)).RegValue as u64);
+        (*(data as *mut u32)) =
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut StubRecord_22)).RegValue;
     }
-    return 0_i64;
+    return 0;
 }
-pub unsafe fn RegCloseKey_235(mut key: *mut ::libc::c_void) -> i64 {
-    return 0_i64;
+pub unsafe fn RegCloseKey_235(mut key: *mut ::libc::c_void) -> i32 {
+    return 0;
 }
 pub unsafe fn Hide_Mouse_236() {}
 pub unsafe fn Show_Mouse_237() {}
@@ -3558,7 +3570,7 @@ pub unsafe fn Fancy_Text_Print_242(
 ) {
 }
 pub unsafe fn Set_Font_243(mut font: *const libc::c_char) {}
-pub unsafe fn Set_Shape_Buffer_244(mut buffer: *mut u8, mut size: i64) {}
+pub unsafe fn Set_Shape_Buffer_244(mut buffer: *mut u8, mut size: i32) {}
 pub unsafe fn Play_Movie_245(mut movie: VQType, mut theme: ThemeType, mut captions: bool) {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut StubRecord_22))
         .PlayMovie
@@ -3706,10 +3718,10 @@ pub static mut PlaybackGame_176: std::cell::LazyCell<i32> =
 pub static mut RecordGame_177: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut AllowAttract_178: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0 });
-pub static mut FrameSendRate_179: std::cell::LazyCell<u64> =
-    std::cell::LazyCell::new(|| unsafe { 0_u64 });
-pub static mut MPlayerMaxAhead_180: std::cell::LazyCell<u64> =
-    std::cell::LazyCell::new(|| unsafe { 0_u64 });
+pub static mut FrameSendRate_179: std::cell::LazyCell<u32> =
+    std::cell::LazyCell::new(|| unsafe { 0_u32 });
+pub static mut MPlayerMaxAhead_180: std::cell::LazyCell<u32> =
+    std::cell::LazyCell::new(|| unsafe { 0_u32 });
 pub static mut VersionText_181: std::cell::LazyCell<[libc::c_char; 16]> =
     std::cell::LazyCell::new(|| unsafe { [(0 as libc::c_char); 16] });
 pub static mut Green12FontPtr_182: std::cell::LazyCell<*const ::libc::c_void> =
@@ -3803,8 +3815,8 @@ pub unsafe fn Load_Uncompress_284(
     uncomp_buff: *mut GraphicBufferClass,
     dest_buff: *mut GraphicBufferClass,
     mut reserved_data: *mut ::libc::c_void,
-) -> i64 {
-    return ((0) as i64);
+) -> i32 {
+    return (0);
 }
 pub unsafe fn Load_Alloc_Data_285(mut file: CCFileClass) -> *mut ::libc::c_void {
     return (libcc2rs::malloc_unsafe(64_usize));
@@ -3860,8 +3872,8 @@ pub unsafe fn Play_Movie_292(mut name: *const libc::c_char) {
         .PlayMovie
         .postfix_inc();
 }
-pub unsafe fn timeGetTime_293() -> u64 {
-    return ((0) as u64);
+pub unsafe fn timeGetTime_293() -> u32 {
+    return ((0) as u32);
 }
 pub unsafe fn Wait_Vert_Blank_294() {}
 pub unsafe fn WWDOS_Shutdown_295() {}
@@ -3945,15 +3957,15 @@ impl MonoClass {
 }
 pub unsafe fn GlobalMemoryStatus_302(mut status: *mut MEMORYSTATUS) {
     if !(status).is_null() {
-        (*status).dwLength = (::std::mem::size_of::<MEMORYSTATUS>() as u64);
-        (*status).dwMemoryLoad = 0_u64;
-        (*status).dwTotalPhys = ((((64) * (1024)) * (1024)) as u64);
+        (*status).dwLength = (::std::mem::size_of::<MEMORYSTATUS>() as u32);
+        (*status).dwMemoryLoad = 0_u32;
+        (*status).dwTotalPhys = ((((64) * (1024)) * (1024)) as u32);
         (*status).dwAvailPhys = (*status).dwTotalPhys;
-        (*status).dwTotalPageFile = 0_u64;
-        (*status).dwAvailPageFile = 0_u64;
-        (*status).dwTotalVirtual = 0_u64;
-        (*status).dwAvailVirtual = 0_u64;
-        (*status).dwAvailExtendedVirtual = 0_u64;
+        (*status).dwTotalPageFile = 0_u32;
+        (*status).dwAvailPageFile = 0_u32;
+        (*status).dwTotalVirtual = 0_u32;
+        (*status).dwAvailVirtual = 0_u32;
+        (*status).dwAvailExtendedVirtual = 0_u32;
     }
 }
 impl MixFileClass {
@@ -3985,6 +3997,10 @@ pub unsafe fn Calculate_CRC_303(mut buffer: *mut ::libc::c_void, mut len: i32) -
 }
 pub static mut SimRandIndex_304: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0 });
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub static mut hCCLibrary_305: std::cell::LazyCell<*mut ::libc::c_void> =
     std::cell::LazyCell::new(|| unsafe { std::ptr::null_mut() });
 pub unsafe fn Init_Game_306(mut _a0: i32, mut _a1: *mut *mut libc::c_char) -> bool {
@@ -4116,7 +4132,7 @@ pub unsafe fn Init_Game_306(mut _a0: i32, mut _a1: *mut *mut libc::c_char) -> bo
     (unsafe {
         Set_Shape_Buffer_244(
             Box::leak((0..131072_usize).map(|_| 0_u8).collect::<Box<[u8]>>()).as_mut_ptr(),
-            131072_i64,
+            131072_i32,
         )
     });
     (unsafe { CCDebugString_279(c"C&C95 - About to register CCLOCAL.MIX\n".as_ptr()) });
@@ -4328,7 +4344,7 @@ pub unsafe fn Init_Game_306(mut _a0: i32, mut _a1: *mut *mut libc::c_char) -> bo
             &raw mut palfile,
             ((*std::cell::LazyCell::force_mut(&mut *&raw mut GamePalette_30))
                 as *mut ::libc::c_void),
-            768_i64,
+            768_i32,
         )
     });
     if !(*std::cell::LazyCell::force_mut(&mut *&raw mut MouseInstalled_137)) {
@@ -4812,7 +4828,7 @@ pub unsafe fn Uninit_Game_312() {
             )))
         }
     };
-    (unsafe { Set_Shape_Buffer_244(std::ptr::null_mut(), 0_i64) });
+    (unsafe { Set_Shape_Buffer_244(std::ptr::null_mut(), 0) });
     {
         let __p = (*std::cell::LazyCell::force_mut(&mut *&raw mut BlackPalette_29));
         if !__p.is_null() {
@@ -4873,13 +4889,13 @@ pub unsafe fn Select_Game_315(mut fade: bool) -> bool {
     object_unsafe!(count, CountDownTimerClass);
     let mut cd_index: i32 = 0_i32;
     let mut mem_info: MEMORYSTATUS = <MEMORYSTATUS>::default();
-    mem_info.dwLength = (::std::mem::size_of::<MEMORYSTATUS>() as u64);
+    mem_info.dwLength = (::std::mem::size_of::<MEMORYSTATUS>() as u32);
     (unsafe { GlobalMemoryStatus_302((&mut mem_info as *mut MEMORYSTATUS)) });
     (unsafe {
         DDEClass::Enable(&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut DDEServer_77)))
     });
     if ((*std::cell::LazyCell::force_mut(&mut *&raw mut Special_66)).IsFromInstall != 0) {
-        if ((mem_info.dwTotalPhys) < ((((12) * (1024)) * (1024)) as u64)) {
+        if ((mem_info.dwTotalPhys) < ((((12) * (1024)) * (1024)) as u32)) {
             (unsafe {
                 GraphicBufferClass::Clear(
                     &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut VisiblePage_36)),
@@ -4929,7 +4945,7 @@ pub unsafe fn Select_Game_315(mut fade: bool) -> bool {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut CommProtocol_175)) =
         CommProtocolType_COMM_PROTOCOL_SINGLE_NO_COMP;
     if !((*std::cell::LazyCell::force_mut(&mut *&raw mut Special_66)).IsFromWChat != 0) {
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut FrameSendRate_179)) = 3_u64;
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut FrameSendRate_179)) = 3_u32;
     }
     (*std::cell::LazyCell::force_mut(&mut *&raw mut ProcessTicks_124)) = 0;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut ProcessFrames_125)) = 0;
@@ -5101,7 +5117,7 @@ pub unsafe fn Select_Game_315(mut fade: bool) -> bool {
                 }
             }
             if ((*std::cell::LazyCell::force_mut(&mut *&raw mut Special_66)).IsFromInstall != 0)
-                && ((mem_info.dwTotalPhys) >= ((((12) * (1024)) * (1024)) as u64))
+                && ((mem_info.dwTotalPhys) >= ((((12) * (1024)) * (1024)) as u32))
             {
                 selection = (anon_316_SEL_START_NEW_GAME as i32);
                 (unsafe {
@@ -5872,13 +5888,12 @@ pub unsafe fn Select_Game_315(mut fade: bool) -> bool {
         == (GameType_GAME_NORMAL as i32))
         && (!((*std::cell::LazyCell::force_mut(&mut *&raw mut PlaybackGame_176)) != 0))
     {
-        (unsafe { srand_319(((unsafe { timeGetTime_293() }) as u32)) });
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut Seed_144)) =
-            ((unsafe { rand_320() }) as i64);
+        (unsafe { srand_319((unsafe { timeGetTime_293() })) });
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut Seed_144)) = (unsafe { rand_320() });
     }
     if (((*std::cell::LazyCell::force_mut(&mut *&raw mut CustomSeed_145)) as i32) != (0)) {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut Seed_144)) =
-            ((*std::cell::LazyCell::force_mut(&mut *&raw mut CustomSeed_145)) as i64);
+            ((*std::cell::LazyCell::force_mut(&mut *&raw mut CustomSeed_145)) as i32);
     }
     if ((*std::cell::LazyCell::force_mut(&mut *&raw mut RecordGame_177)) != 0) {
         if ((unsafe {
@@ -5895,7 +5910,7 @@ pub unsafe fn Select_Game_315(mut fade: bool) -> bool {
     }
     (unsafe { srand_319(((*std::cell::LazyCell::force_mut(&mut *&raw mut Seed_144)) as u32)) });
     (*std::cell::LazyCell::force_mut(&mut *&raw mut RandNumb_273)) =
-        ((*std::cell::LazyCell::force_mut(&mut *&raw mut Seed_144)) as i32);
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut Seed_144));
     (*std::cell::LazyCell::force_mut(&mut *&raw mut SimRandIndex_304)) = 0;
     if !(gameloaded) {
         if (*std::cell::LazyCell::force_mut(&mut *&raw mut Debug_Map_130)) {
@@ -6439,7 +6454,7 @@ pub unsafe fn Version_Number_318() -> i32 {
     if ((unsafe { RawFileClass::Is_Available(&raw mut file) }) != 0) {
         (unsafe {
             let _buffer: *mut ::libc::c_void = (version.as_mut_ptr() as *mut ::libc::c_void);
-            let _size: i64 = (::std::mem::size_of::<[libc::c_char; 16]>() as i64);
+            let _size: i32 = (::std::mem::size_of::<[libc::c_char; 16]>() as i32);
             RawFileClass::Read(&raw mut file, _buffer, _size)
         });
     }
@@ -6462,7 +6477,7 @@ pub unsafe fn Save_Recording_Values_321() {
         let _buffer: *const ::libc::c_void =
             ((&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut GameToPlay_173))
                 as *mut GameType) as *const ::libc::c_void);
-        let _size: i64 = (::std::mem::size_of::<GameType>() as i64);
+        let _size: i32 = (::std::mem::size_of::<GameType>() as i32);
         CCFileClass::Write(
             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut RecordFile_168)),
             _buffer,
@@ -6473,7 +6488,7 @@ pub unsafe fn Save_Recording_Values_321() {
         let _buffer: *const ::libc::c_void =
             ((&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut ModemGameToPlay_174))
                 as *mut ModemGameType) as *const ::libc::c_void);
-        let _size: i64 = (::std::mem::size_of::<ModemGameType>() as i64);
+        let _size: i32 = (::std::mem::size_of::<ModemGameType>() as i32);
         CCFileClass::Write(
             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut RecordFile_168)),
             _buffer,
@@ -6484,7 +6499,7 @@ pub unsafe fn Save_Recording_Values_321() {
         let _buffer: *const ::libc::c_void = ((&raw mut (*std::cell::LazyCell::force_mut(
             &mut *&raw mut BuildLevel_143,
         )) as *mut i32) as *const ::libc::c_void);
-        let _size: i64 = (::std::mem::size_of::<i32>() as i64);
+        let _size: i32 = (::std::mem::size_of::<i32>() as i32);
         CCFileClass::Write(
             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut RecordFile_168)),
             _buffer,
@@ -6495,7 +6510,7 @@ pub unsafe fn Save_Recording_Values_321() {
         let _buffer: *const ::libc::c_void =
             ((*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerName_184)).as_mut_ptr()
                 as *const ::libc::c_void);
-        let _size: i64 = (::std::mem::size_of::<[libc::c_char; 12]>() as i64);
+        let _size: i32 = (::std::mem::size_of::<[libc::c_char; 12]>() as i32);
         CCFileClass::Write(
             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut RecordFile_168)),
             _buffer,
@@ -6506,7 +6521,7 @@ pub unsafe fn Save_Recording_Values_321() {
         let _buffer: *const ::libc::c_void =
             ((&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerPrefColor_188))
                 as *mut i32) as *const ::libc::c_void);
-        let _size: i64 = (::std::mem::size_of::<i32>() as i64);
+        let _size: i32 = (::std::mem::size_of::<i32>() as i32);
         CCFileClass::Write(
             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut RecordFile_168)),
             _buffer,
@@ -6517,7 +6532,7 @@ pub unsafe fn Save_Recording_Values_321() {
         let _buffer: *const ::libc::c_void =
             ((&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerColorIdx_189))
                 as *mut i32) as *const ::libc::c_void);
-        let _size: i64 = (::std::mem::size_of::<i32>() as i64);
+        let _size: i32 = (::std::mem::size_of::<i32>() as i32);
         CCFileClass::Write(
             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut RecordFile_168)),
             _buffer,
@@ -6528,7 +6543,7 @@ pub unsafe fn Save_Recording_Values_321() {
         let _buffer: *const ::libc::c_void =
             ((&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerHouse_190))
                 as *mut HousesType) as *const ::libc::c_void);
-        let _size: i64 = (::std::mem::size_of::<HousesType>() as i64);
+        let _size: i32 = (::std::mem::size_of::<HousesType>() as i32);
         CCFileClass::Write(
             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut RecordFile_168)),
             _buffer,
@@ -6539,7 +6554,7 @@ pub unsafe fn Save_Recording_Values_321() {
         let _buffer: *const ::libc::c_void =
             ((&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerLocalID_191))
                 as *mut u8) as *const ::libc::c_void);
-        let _size: i64 = (::std::mem::size_of::<u8>() as i64);
+        let _size: i32 = (::std::mem::size_of::<u8>() as i32);
         CCFileClass::Write(
             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut RecordFile_168)),
             _buffer,
@@ -6550,7 +6565,7 @@ pub unsafe fn Save_Recording_Values_321() {
         let _buffer: *const ::libc::c_void =
             ((&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerCount_192))
                 as *mut i32) as *const ::libc::c_void);
-        let _size: i64 = (::std::mem::size_of::<i32>() as i64);
+        let _size: i32 = (::std::mem::size_of::<i32>() as i32);
         CCFileClass::Write(
             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut RecordFile_168)),
             _buffer,
@@ -6561,7 +6576,7 @@ pub unsafe fn Save_Recording_Values_321() {
         let _buffer: *const ::libc::c_void =
             ((&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerBases_193))
                 as *mut i32) as *const ::libc::c_void);
-        let _size: i64 = (::std::mem::size_of::<i32>() as i64);
+        let _size: i32 = (::std::mem::size_of::<i32>() as i32);
         CCFileClass::Write(
             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut RecordFile_168)),
             _buffer,
@@ -6572,7 +6587,7 @@ pub unsafe fn Save_Recording_Values_321() {
         let _buffer: *const ::libc::c_void =
             ((&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerCredits_194))
                 as *mut i32) as *const ::libc::c_void);
-        let _size: i64 = (::std::mem::size_of::<i32>() as i64);
+        let _size: i32 = (::std::mem::size_of::<i32>() as i32);
         CCFileClass::Write(
             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut RecordFile_168)),
             _buffer,
@@ -6583,7 +6598,7 @@ pub unsafe fn Save_Recording_Values_321() {
         let _buffer: *const ::libc::c_void =
             ((&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerTiberium_195))
                 as *mut i32) as *const ::libc::c_void);
-        let _size: i64 = (::std::mem::size_of::<i32>() as i64);
+        let _size: i32 = (::std::mem::size_of::<i32>() as i32);
         CCFileClass::Write(
             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut RecordFile_168)),
             _buffer,
@@ -6594,7 +6609,7 @@ pub unsafe fn Save_Recording_Values_321() {
         let _buffer: *const ::libc::c_void =
             ((&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerGoodies_196))
                 as *mut i32) as *const ::libc::c_void);
-        let _size: i64 = (::std::mem::size_of::<i32>() as i64);
+        let _size: i32 = (::std::mem::size_of::<i32>() as i32);
         CCFileClass::Write(
             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut RecordFile_168)),
             _buffer,
@@ -6605,7 +6620,7 @@ pub unsafe fn Save_Recording_Values_321() {
         let _buffer: *const ::libc::c_void =
             ((&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerGhosts_197))
                 as *mut i32) as *const ::libc::c_void);
-        let _size: i64 = (::std::mem::size_of::<i32>() as i64);
+        let _size: i32 = (::std::mem::size_of::<i32>() as i32);
         CCFileClass::Write(
             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut RecordFile_168)),
             _buffer,
@@ -6616,7 +6631,7 @@ pub unsafe fn Save_Recording_Values_321() {
         let _buffer: *const ::libc::c_void =
             ((&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerUnitCount_199))
                 as *mut i32) as *const ::libc::c_void);
-        let _size: i64 = (::std::mem::size_of::<i32>() as i64);
+        let _size: i32 = (::std::mem::size_of::<i32>() as i32);
         CCFileClass::Write(
             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut RecordFile_168)),
             _buffer,
@@ -6627,7 +6642,7 @@ pub unsafe fn Save_Recording_Values_321() {
         let _buffer: *const ::libc::c_void =
             ((*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerID_202)).as_mut_ptr()
                 as *const ::libc::c_void);
-        let _size: i64 = (::std::mem::size_of::<[u8; 6]>() as i64);
+        let _size: i32 = (::std::mem::size_of::<[u8; 6]>() as i32);
         CCFileClass::Write(
             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut RecordFile_168)),
             _buffer,
@@ -6638,7 +6653,7 @@ pub unsafe fn Save_Recording_Values_321() {
         let _buffer: *const ::libc::c_void =
             ((*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerHouses_203)).as_mut_ptr()
                 as *const ::libc::c_void);
-        let _size: i64 = (::std::mem::size_of::<[HousesType; 6]>() as i64);
+        let _size: i32 = (::std::mem::size_of::<[HousesType; 6]>() as i32);
         CCFileClass::Write(
             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut RecordFile_168)),
             _buffer,
@@ -6647,9 +6662,9 @@ pub unsafe fn Save_Recording_Values_321() {
     });
     (unsafe {
         let _buffer: *const ::libc::c_void =
-            ((&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Seed_144)) as *mut i64)
+            ((&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Seed_144)) as *mut i32)
                 as *const ::libc::c_void);
-        let _size: i64 = (::std::mem::size_of::<i64>() as i64);
+        let _size: i32 = (::std::mem::size_of::<i32>() as i32);
         CCFileClass::Write(
             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut RecordFile_168)),
             _buffer,
@@ -6660,7 +6675,7 @@ pub unsafe fn Save_Recording_Values_321() {
         let _buffer: *const ::libc::c_void =
             ((&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Scenario_171)) as *mut u32)
                 as *const ::libc::c_void);
-        let _size: i64 = (::std::mem::size_of::<u32>() as i64);
+        let _size: i32 = (::std::mem::size_of::<u32>() as i32);
         CCFileClass::Write(
             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut RecordFile_168)),
             _buffer,
@@ -6671,7 +6686,7 @@ pub unsafe fn Save_Recording_Values_321() {
         let _buffer: *const ::libc::c_void =
             ((&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut ScenPlayer_169))
                 as *mut ScenarioPlayerType) as *const ::libc::c_void);
-        let _size: i64 = (::std::mem::size_of::<ScenarioPlayerType>() as i64);
+        let _size: i32 = (::std::mem::size_of::<ScenarioPlayerType>() as i32);
         CCFileClass::Write(
             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut RecordFile_168)),
             _buffer,
@@ -6682,7 +6697,7 @@ pub unsafe fn Save_Recording_Values_321() {
         let _buffer: *const ::libc::c_void =
             ((&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut ScenDir_170))
                 as *mut ScenarioDirType) as *const ::libc::c_void);
-        let _size: i64 = (::std::mem::size_of::<ScenarioDirType>() as i64);
+        let _size: i32 = (::std::mem::size_of::<ScenarioDirType>() as i32);
         CCFileClass::Write(
             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut RecordFile_168)),
             _buffer,
@@ -6693,7 +6708,7 @@ pub unsafe fn Save_Recording_Values_321() {
         let _buffer: *const ::libc::c_void =
             ((&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Whom_146))
                 as *mut HousesType) as *const ::libc::c_void);
-        let _size: i64 = (::std::mem::size_of::<HousesType>() as i64);
+        let _size: i32 = (::std::mem::size_of::<HousesType>() as i32);
         CCFileClass::Write(
             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut RecordFile_168)),
             _buffer,
@@ -6705,7 +6720,7 @@ pub unsafe fn Save_Recording_Values_321() {
             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut RecordFile_168)),
             ((&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Special_66))
                 as *mut SpecialClass) as *const ::libc::c_void),
-            (::std::mem::size_of::<SpecialClass>() as i64),
+            (::std::mem::size_of::<SpecialClass>() as i32),
         )
     });
     (unsafe {
@@ -6713,14 +6728,14 @@ pub unsafe fn Save_Recording_Values_321() {
             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut RecordFile_168)),
             ((&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Options_68))
                 as *mut GameOptionsClass) as *const ::libc::c_void),
-            (::std::mem::size_of::<GameOptionsClass>() as i64),
+            (::std::mem::size_of::<GameOptionsClass>() as i32),
         )
     });
     (unsafe {
         let _buffer: *const ::libc::c_void =
             ((&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut FrameSendRate_179))
-                as *mut u64) as *const ::libc::c_void);
-        let _size: i64 = (::std::mem::size_of::<u64>() as i64);
+                as *mut u32) as *const ::libc::c_void);
+        let _size: i32 = (::std::mem::size_of::<u32>() as i32);
         CCFileClass::Write(
             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut RecordFile_168)),
             _buffer,
@@ -6731,7 +6746,7 @@ pub unsafe fn Save_Recording_Values_321() {
         let _buffer: *const ::libc::c_void =
             ((&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut CommProtocol_175))
                 as *mut CommProtocolType) as *const ::libc::c_void);
-        let _size: i64 = (::std::mem::size_of::<CommProtocolType>() as i64);
+        let _size: i32 = (::std::mem::size_of::<CommProtocolType>() as i32);
         CCFileClass::Write(
             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut RecordFile_168)),
             _buffer,
@@ -6752,7 +6767,7 @@ pub unsafe fn Load_Recording_Values_317() {
         let _buffer: *mut ::libc::c_void =
             ((&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut GameToPlay_173))
                 as *mut GameType) as *mut ::libc::c_void);
-        let _size: i64 = (::std::mem::size_of::<GameType>() as i64);
+        let _size: i32 = (::std::mem::size_of::<GameType>() as i32);
         CCFileClass::Read(
             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut RecordFile_168)),
             _buffer,
@@ -6763,7 +6778,7 @@ pub unsafe fn Load_Recording_Values_317() {
         let _buffer: *mut ::libc::c_void =
             ((&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut ModemGameToPlay_174))
                 as *mut ModemGameType) as *mut ::libc::c_void);
-        let _size: i64 = (::std::mem::size_of::<ModemGameType>() as i64);
+        let _size: i32 = (::std::mem::size_of::<ModemGameType>() as i32);
         CCFileClass::Read(
             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut RecordFile_168)),
             _buffer,
@@ -6774,7 +6789,7 @@ pub unsafe fn Load_Recording_Values_317() {
         let _buffer: *mut ::libc::c_void = ((&raw mut (*std::cell::LazyCell::force_mut(
             &mut *&raw mut BuildLevel_143,
         )) as *mut i32) as *mut ::libc::c_void);
-        let _size: i64 = (::std::mem::size_of::<i32>() as i64);
+        let _size: i32 = (::std::mem::size_of::<i32>() as i32);
         CCFileClass::Read(
             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut RecordFile_168)),
             _buffer,
@@ -6785,7 +6800,7 @@ pub unsafe fn Load_Recording_Values_317() {
         let _buffer: *mut ::libc::c_void =
             ((*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerName_184)).as_mut_ptr()
                 as *mut ::libc::c_void);
-        let _size: i64 = (::std::mem::size_of::<[libc::c_char; 12]>() as i64);
+        let _size: i32 = (::std::mem::size_of::<[libc::c_char; 12]>() as i32);
         CCFileClass::Read(
             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut RecordFile_168)),
             _buffer,
@@ -6796,7 +6811,7 @@ pub unsafe fn Load_Recording_Values_317() {
         let _buffer: *mut ::libc::c_void =
             ((&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerPrefColor_188))
                 as *mut i32) as *mut ::libc::c_void);
-        let _size: i64 = (::std::mem::size_of::<i32>() as i64);
+        let _size: i32 = (::std::mem::size_of::<i32>() as i32);
         CCFileClass::Read(
             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut RecordFile_168)),
             _buffer,
@@ -6807,7 +6822,7 @@ pub unsafe fn Load_Recording_Values_317() {
         let _buffer: *mut ::libc::c_void =
             ((&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerColorIdx_189))
                 as *mut i32) as *mut ::libc::c_void);
-        let _size: i64 = (::std::mem::size_of::<i32>() as i64);
+        let _size: i32 = (::std::mem::size_of::<i32>() as i32);
         CCFileClass::Read(
             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut RecordFile_168)),
             _buffer,
@@ -6818,7 +6833,7 @@ pub unsafe fn Load_Recording_Values_317() {
         let _buffer: *mut ::libc::c_void =
             ((&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerHouse_190))
                 as *mut HousesType) as *mut ::libc::c_void);
-        let _size: i64 = (::std::mem::size_of::<HousesType>() as i64);
+        let _size: i32 = (::std::mem::size_of::<HousesType>() as i32);
         CCFileClass::Read(
             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut RecordFile_168)),
             _buffer,
@@ -6829,7 +6844,7 @@ pub unsafe fn Load_Recording_Values_317() {
         let _buffer: *mut ::libc::c_void =
             ((&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerLocalID_191))
                 as *mut u8) as *mut ::libc::c_void);
-        let _size: i64 = (::std::mem::size_of::<u8>() as i64);
+        let _size: i32 = (::std::mem::size_of::<u8>() as i32);
         CCFileClass::Read(
             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut RecordFile_168)),
             _buffer,
@@ -6840,7 +6855,7 @@ pub unsafe fn Load_Recording_Values_317() {
         let _buffer: *mut ::libc::c_void =
             ((&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerCount_192))
                 as *mut i32) as *mut ::libc::c_void);
-        let _size: i64 = (::std::mem::size_of::<i32>() as i64);
+        let _size: i32 = (::std::mem::size_of::<i32>() as i32);
         CCFileClass::Read(
             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut RecordFile_168)),
             _buffer,
@@ -6851,7 +6866,7 @@ pub unsafe fn Load_Recording_Values_317() {
         let _buffer: *mut ::libc::c_void =
             ((&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerBases_193))
                 as *mut i32) as *mut ::libc::c_void);
-        let _size: i64 = (::std::mem::size_of::<i32>() as i64);
+        let _size: i32 = (::std::mem::size_of::<i32>() as i32);
         CCFileClass::Read(
             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut RecordFile_168)),
             _buffer,
@@ -6862,7 +6877,7 @@ pub unsafe fn Load_Recording_Values_317() {
         let _buffer: *mut ::libc::c_void =
             ((&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerCredits_194))
                 as *mut i32) as *mut ::libc::c_void);
-        let _size: i64 = (::std::mem::size_of::<i32>() as i64);
+        let _size: i32 = (::std::mem::size_of::<i32>() as i32);
         CCFileClass::Read(
             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut RecordFile_168)),
             _buffer,
@@ -6873,7 +6888,7 @@ pub unsafe fn Load_Recording_Values_317() {
         let _buffer: *mut ::libc::c_void =
             ((&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerTiberium_195))
                 as *mut i32) as *mut ::libc::c_void);
-        let _size: i64 = (::std::mem::size_of::<i32>() as i64);
+        let _size: i32 = (::std::mem::size_of::<i32>() as i32);
         CCFileClass::Read(
             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut RecordFile_168)),
             _buffer,
@@ -6884,7 +6899,7 @@ pub unsafe fn Load_Recording_Values_317() {
         let _buffer: *mut ::libc::c_void =
             ((&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerGoodies_196))
                 as *mut i32) as *mut ::libc::c_void);
-        let _size: i64 = (::std::mem::size_of::<i32>() as i64);
+        let _size: i32 = (::std::mem::size_of::<i32>() as i32);
         CCFileClass::Read(
             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut RecordFile_168)),
             _buffer,
@@ -6895,7 +6910,7 @@ pub unsafe fn Load_Recording_Values_317() {
         let _buffer: *mut ::libc::c_void =
             ((&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerGhosts_197))
                 as *mut i32) as *mut ::libc::c_void);
-        let _size: i64 = (::std::mem::size_of::<i32>() as i64);
+        let _size: i32 = (::std::mem::size_of::<i32>() as i32);
         CCFileClass::Read(
             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut RecordFile_168)),
             _buffer,
@@ -6906,7 +6921,7 @@ pub unsafe fn Load_Recording_Values_317() {
         let _buffer: *mut ::libc::c_void =
             ((&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerUnitCount_199))
                 as *mut i32) as *mut ::libc::c_void);
-        let _size: i64 = (::std::mem::size_of::<i32>() as i64);
+        let _size: i32 = (::std::mem::size_of::<i32>() as i32);
         CCFileClass::Read(
             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut RecordFile_168)),
             _buffer,
@@ -6917,7 +6932,7 @@ pub unsafe fn Load_Recording_Values_317() {
         let _buffer: *mut ::libc::c_void =
             ((*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerID_202)).as_mut_ptr()
                 as *mut ::libc::c_void);
-        let _size: i64 = (::std::mem::size_of::<[u8; 6]>() as i64);
+        let _size: i32 = (::std::mem::size_of::<[u8; 6]>() as i32);
         CCFileClass::Read(
             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut RecordFile_168)),
             _buffer,
@@ -6928,7 +6943,7 @@ pub unsafe fn Load_Recording_Values_317() {
         let _buffer: *mut ::libc::c_void =
             ((*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerHouses_203)).as_mut_ptr()
                 as *mut ::libc::c_void);
-        let _size: i64 = (::std::mem::size_of::<[HousesType; 6]>() as i64);
+        let _size: i32 = (::std::mem::size_of::<[HousesType; 6]>() as i32);
         CCFileClass::Read(
             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut RecordFile_168)),
             _buffer,
@@ -6937,9 +6952,9 @@ pub unsafe fn Load_Recording_Values_317() {
     });
     (unsafe {
         let _buffer: *mut ::libc::c_void =
-            ((&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Seed_144)) as *mut i64)
+            ((&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Seed_144)) as *mut i32)
                 as *mut ::libc::c_void);
-        let _size: i64 = (::std::mem::size_of::<i64>() as i64);
+        let _size: i32 = (::std::mem::size_of::<i32>() as i32);
         CCFileClass::Read(
             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut RecordFile_168)),
             _buffer,
@@ -6950,7 +6965,7 @@ pub unsafe fn Load_Recording_Values_317() {
         let _buffer: *mut ::libc::c_void =
             ((&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Scenario_171)) as *mut u32)
                 as *mut ::libc::c_void);
-        let _size: i64 = (::std::mem::size_of::<u32>() as i64);
+        let _size: i32 = (::std::mem::size_of::<u32>() as i32);
         CCFileClass::Read(
             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut RecordFile_168)),
             _buffer,
@@ -6961,7 +6976,7 @@ pub unsafe fn Load_Recording_Values_317() {
         let _buffer: *mut ::libc::c_void =
             ((&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut ScenPlayer_169))
                 as *mut ScenarioPlayerType) as *mut ::libc::c_void);
-        let _size: i64 = (::std::mem::size_of::<ScenarioPlayerType>() as i64);
+        let _size: i32 = (::std::mem::size_of::<ScenarioPlayerType>() as i32);
         CCFileClass::Read(
             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut RecordFile_168)),
             _buffer,
@@ -6972,7 +6987,7 @@ pub unsafe fn Load_Recording_Values_317() {
         let _buffer: *mut ::libc::c_void =
             ((&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut ScenDir_170))
                 as *mut ScenarioDirType) as *mut ::libc::c_void);
-        let _size: i64 = (::std::mem::size_of::<ScenarioDirType>() as i64);
+        let _size: i32 = (::std::mem::size_of::<ScenarioDirType>() as i32);
         CCFileClass::Read(
             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut RecordFile_168)),
             _buffer,
@@ -6983,7 +6998,7 @@ pub unsafe fn Load_Recording_Values_317() {
         let _buffer: *mut ::libc::c_void =
             ((&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Whom_146))
                 as *mut HousesType) as *mut ::libc::c_void);
-        let _size: i64 = (::std::mem::size_of::<HousesType>() as i64);
+        let _size: i32 = (::std::mem::size_of::<HousesType>() as i32);
         CCFileClass::Read(
             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut RecordFile_168)),
             _buffer,
@@ -6995,7 +7010,7 @@ pub unsafe fn Load_Recording_Values_317() {
             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut RecordFile_168)),
             ((&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Special_66))
                 as *mut SpecialClass) as *mut ::libc::c_void),
-            (::std::mem::size_of::<SpecialClass>() as i64),
+            (::std::mem::size_of::<SpecialClass>() as i32),
         )
     });
     (unsafe {
@@ -7003,14 +7018,14 @@ pub unsafe fn Load_Recording_Values_317() {
             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut RecordFile_168)),
             ((&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Options_68))
                 as *mut GameOptionsClass) as *mut ::libc::c_void),
-            (::std::mem::size_of::<GameOptionsClass>() as i64),
+            (::std::mem::size_of::<GameOptionsClass>() as i32),
         )
     });
     (unsafe {
         let _buffer: *mut ::libc::c_void =
             ((&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut FrameSendRate_179))
-                as *mut u64) as *mut ::libc::c_void);
-        let _size: i64 = (::std::mem::size_of::<u64>() as i64);
+                as *mut u32) as *mut ::libc::c_void);
+        let _size: i32 = (::std::mem::size_of::<u32>() as i32);
         CCFileClass::Read(
             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut RecordFile_168)),
             _buffer,
@@ -7021,7 +7036,7 @@ pub unsafe fn Load_Recording_Values_317() {
         let _buffer: *mut ::libc::c_void =
             ((&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut CommProtocol_175))
                 as *mut CommProtocolType) as *mut ::libc::c_void);
-        let _size: i64 = (::std::mem::size_of::<CommProtocolType>() as i64);
+        let _size: i32 = (::std::mem::size_of::<CommProtocolType>() as i32);
         CCFileClass::Read(
             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut RecordFile_168)),
             _buffer,

@@ -123,7 +123,7 @@ unsafe fn snapshot_of(building: *const BuildingTypeClass) -> [i64; SNAPSHOT_LEN]
     out[24] = b.Cost as i64;
     out[25] = b.Scenario as i64;
     out[26] = b.Level as i64;
-    out[27] = b.Pre;
+    out[27] = b.Pre as i64;
     out[28] = b.Risk as i64;
     out[29] = b.Reward as i64;
     out[30] = b.MaxSpeed as i64;

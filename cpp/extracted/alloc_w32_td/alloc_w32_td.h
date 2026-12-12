@@ -1,3 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // Closure TIBERIANDAWN/WIN32LIB/ALLOC.CPP needs, narrowed to the reached slice
 // with shipped spellings (MEMFLAG.H MemoryFlagType/prototypes, WWMEM.H).
 // WIN32 is defined here (the shipped build defines it; TIMER.H does the
@@ -27,18 +32,18 @@ typedef enum {
 	MEM_LOCK = 0x0010
 } MemoryFlagType;
 
-void *Alloc(unsigned long bytes_to_alloc, MemoryFlagType flags);
+void *Alloc(cnc_ulong bytes_to_alloc, MemoryFlagType flags);
 void Free(void const *pointer);
-void DPMI_Lock(VOID const *ptr, long const size);
-void DPMI_Unlock(void const *ptr, long const size);
-void *Resize_Alloc(void *original_ptr, unsigned long new_size_in_bytes);
-long Ram_Free(MemoryFlagType flag);
-long Heap_Size(MemoryFlagType flag);
-long Total_Ram_Free(MemoryFlagType flag);
+void DPMI_Lock(VOID const *ptr, cnc_long const size);
+void DPMI_Unlock(void const *ptr, cnc_long const size);
+void *Resize_Alloc(void *original_ptr, cnc_ulong new_size_in_bytes);
+cnc_long Ram_Free(MemoryFlagType flag);
+cnc_long Heap_Size(MemoryFlagType flag);
+cnc_long Total_Ram_Free(MemoryFlagType flag);
 
 extern void (*Memory_Error)(void);
 extern void (*Memory_Error_Exit)(char *string);
-extern unsigned long MinRam;
-extern unsigned long MaxRam;
+extern cnc_ulong MinRam;
+extern cnc_ulong MaxRam;
 
 #endif

@@ -72,7 +72,7 @@ impl CacheStraw {
     }
 
     /// The staging-buffer size, in bytes.
-    pub fn capacity(&self) -> i64 {
+    pub fn capacity(&self) -> i32 {
         unsafe { generated::CacheStraw::capacity(&self.raw) }
     }
 
@@ -285,7 +285,7 @@ pub unsafe extern "C" fn cnc_cstraw_destroy(handle: *mut CacheStraw) {
 /// `handle` must be a live segment, or null.
 #[no_mangle]
 pub unsafe extern "C" fn cnc_cstraw_capacity(handle: *const CacheStraw) -> i64 {
-    handle.as_ref().map_or(0, |s| s.capacity())
+    handle.as_ref().map_or(0, |s| i64::from(s.capacity()))
 }
 
 /// Bytes staged and waiting to be served.

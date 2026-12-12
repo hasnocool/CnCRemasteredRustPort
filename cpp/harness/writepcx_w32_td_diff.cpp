@@ -10,7 +10,7 @@
 #include "writepcx_w32_td.h"
 extern "C" {
 int cnc_writepcx_w32_td_write_pcx_file(char *, GraphicViewPortClass *, unsigned char *);
-void *cnc_writepcx_w32_td_new_viewport(void *, long, int, int, int, int, int);
+void *cnc_writepcx_w32_td_new_viewport(void *, int, int, int, int, int, int);
 void cnc_writepcx_w32_td_reset(void);
 int cnc_writepcx_w32_td_memcopy_calls(void);
 int cnc_writepcx_w32_td_open_calls(void);

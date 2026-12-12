@@ -1,4 +1,8 @@
 use std::ffi::{c_char, c_void};
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub unsafe fn ABS_0(mut a: i32) -> i32 {
     return if ((a) < (0)) { -a } else { a };
 }
@@ -206,7 +210,7 @@ impl Default for HouseClass {
         unsafe {
             {
                 let mut __v: HouseClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -269,7 +273,7 @@ unsafe impl<T> Sync for SoundType_6_SyncCell<T> {}
 unsafe impl<T> Send for SoundType_6_SyncCell<T> {}
 
 unsafe fn __static_init_SoundType_6() -> SoundType_6_SyncCell<SFX_Type> {
-    SoundType_6_SyncCell(unsafe {  0_u32 
+    SoundType_6_SyncCell(unsafe {  0_u32
     })
 }
 
@@ -302,7 +306,7 @@ unsafe impl<T> Sync for SampleType_7_SyncCell<T> {}
 unsafe impl<T> Send for SampleType_7_SyncCell<T> {}
 
 unsafe fn __static_init_SampleType_7() -> SampleType_7_SyncCell<Sample_Type> {
-    SampleType_7_SyncCell(unsafe {  0_u32 
+    SampleType_7_SyncCell(unsafe {  0_u32
     })
 }
 
@@ -434,7 +438,7 @@ unsafe impl<T> Sync for SoundEffectName_35_SyncCell<T> {}
 unsafe impl<T> Send for SoundEffectName_35_SyncCell<T> {}
 
 unsafe fn __static_init_SoundEffectName_35() -> SoundEffectName_35_SyncCell<[SoundEffectNameStruct; 109]> {
-    SoundEffectName_35_SyncCell(unsafe { 
+    SoundEffectName_35_SyncCell(unsafe {
         [
             SoundEffectNameStruct {
                 Name: c"BOMBIT1".as_ptr(),
@@ -982,7 +986,7 @@ unsafe fn __static_init_SoundEffectName_35() -> SoundEffectName_35_SyncCell<[Sou
                 Where: ContextType_IN_NOVAR,
             },
         ]
-    
+
     })
 }
 
@@ -1088,7 +1092,7 @@ unsafe impl<T> Sync for Speech_40_SyncCell<T> {}
 unsafe impl<T> Send for Speech_40_SyncCell<T> {}
 
 unsafe fn __static_init_Speech_40() -> Speech_40_SyncCell<[*const c_char; 46]> {
-    Speech_40_SyncCell(unsafe { 
+    Speech_40_SyncCell(unsafe {
         [
             c"ACCOM1".as_ptr(),
             c"FAIL1".as_ptr(),
@@ -1137,7 +1141,7 @@ unsafe fn __static_init_Speech_40() -> Speech_40_SyncCell<[*const c_char; 46]> {
             c"NSTRUC1".as_ptr(),
             c"ENMYUNIT".as_ptr(),
         ]
-    
+
     })
 }
 
@@ -1170,7 +1174,7 @@ unsafe impl<T> Sync for CurrentVoice_41_SyncCell<T> {}
 unsafe impl<T> Send for CurrentVoice_41_SyncCell<T> {}
 
 unsafe fn __static_init_CurrentVoice_41() -> CurrentVoice_41_SyncCell<VoxType> {
-    CurrentVoice_41_SyncCell(unsafe {  VoxType_VOX_NONE 
+    CurrentVoice_41_SyncCell(unsafe {  VoxType_VOX_NONE
     })
 }
 
@@ -1226,6 +1230,10 @@ pub unsafe fn Is_Speaking_47() -> bool {
     }
     return (false);
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
@@ -1238,7 +1246,7 @@ unsafe impl<T> Sync for Record_48_SyncCell<T> {}
 unsafe impl<T> Send for Record_48_SyncCell<T> {}
 
 unsafe fn __static_init_Record_48() -> Record_48_SyncCell<CNC_Audio_Record> {
-    Record_48_SyncCell(unsafe {  <CNC_Audio_Record>::default() 
+    Record_48_SyncCell(unsafe {  <CNC_Audio_Record>::default()
     })
 }
 
@@ -1271,7 +1279,7 @@ unsafe impl<T> Sync for CNC_Audio_Sample_49_SyncCell<T> {}
 unsafe impl<T> Send for CNC_Audio_Sample_49_SyncCell<T> {}
 
 unsafe fn __static_init_CNC_Audio_Sample_49() -> CNC_Audio_Sample_49_SyncCell<[u8; 16]> {
-    CNC_Audio_Sample_49_SyncCell(unsafe {  [0_u8; 16] 
+    CNC_Audio_Sample_49_SyncCell(unsafe {  [0_u8; 16]
     })
 }
 
@@ -1304,7 +1312,7 @@ unsafe impl<T> Sync for Special_1_SyncCell<T> {}
 unsafe impl<T> Send for Special_1_SyncCell<T> {}
 
 unsafe fn __static_init_Special_1() -> Special_1_SyncCell<SpecialClass> {
-    Special_1_SyncCell(unsafe {  <SpecialClass>::default() 
+    Special_1_SyncCell(unsafe {  <SpecialClass>::default()
     })
 }
 
@@ -1337,7 +1345,7 @@ unsafe impl<T> Sync for Options_2_SyncCell<T> {}
 unsafe impl<T> Send for Options_2_SyncCell<T> {}
 
 unsafe fn __static_init_Options_2() -> Options_2_SyncCell<GameOptionsClass> {
-    Options_2_SyncCell(unsafe {  <GameOptionsClass>::default() 
+    Options_2_SyncCell(unsafe {  <GameOptionsClass>::default()
     })
 }
 
@@ -1370,7 +1378,7 @@ unsafe impl<T> Sync for SoundOn_3_SyncCell<T> {}
 unsafe impl<T> Send for SoundOn_3_SyncCell<T> {}
 
 unsafe fn __static_init_SoundOn_3() -> SoundOn_3_SyncCell<i32> {
-    SoundOn_3_SyncCell(unsafe {  1 
+    SoundOn_3_SyncCell(unsafe {  1
     })
 }
 
@@ -1403,7 +1411,7 @@ unsafe impl<T> Sync for SpeakQueue_4_SyncCell<T> {}
 unsafe impl<T> Send for SpeakQueue_4_SyncCell<T> {}
 
 unsafe fn __static_init_SpeakQueue_4() -> SpeakQueue_4_SyncCell<VoxType> {
-    SpeakQueue_4_SyncCell(unsafe {  VoxType_VOX_NONE 
+    SpeakQueue_4_SyncCell(unsafe {  VoxType_VOX_NONE
     })
 }
 
@@ -1436,7 +1444,7 @@ unsafe impl<T> Sync for CNC_Speech_Buffer_50_SyncCell<T> {}
 unsafe impl<T> Send for CNC_Speech_Buffer_50_SyncCell<T> {}
 
 unsafe fn __static_init_CNC_Speech_Buffer_50() -> CNC_Speech_Buffer_50_SyncCell<[u8; 64]> {
-    CNC_Speech_Buffer_50_SyncCell(unsafe {  [0_u8; 64] 
+    CNC_Speech_Buffer_50_SyncCell(unsafe {  [0_u8; 64]
     })
 }
 
@@ -1469,10 +1477,10 @@ unsafe impl<T> Sync for SpeechBuffer_5_SyncCell<T> {}
 unsafe impl<T> Send for SpeechBuffer_5_SyncCell<T> {}
 
 unsafe fn __static_init_SpeechBuffer_5() -> SpeechBuffer_5_SyncCell<*mut c_void> {
-    SpeechBuffer_5_SyncCell(unsafe { 
+    SpeechBuffer_5_SyncCell(unsafe {
         ((*CNC_Speech_Buffer_50_get_mut()).as_mut_ptr()
             as *mut c_void)
-    
+
     })
 }
 

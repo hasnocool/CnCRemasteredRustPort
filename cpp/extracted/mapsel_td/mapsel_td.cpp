@@ -1,16 +1,16 @@
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 /* $Header:   F:\projects\c&c\vcs\code\mapsel.cpv   1.8   16 Oct 1995 16:49:48   JOE_BOSTIC  $ */
@@ -1093,7 +1093,7 @@ void Fading_Byte_Blit(int srcx, int srcy, int destx, int desty, int w, int h, Gr
 	for (xindex = 0; xindex < w; xindex++) {
 		int	temp;
 
-	 	x = IRandom(0,w-1);
+		x = IRandom(0,w-1);
 		temp = _xindex[x];
 		_xindex[x] = _xindex[xindex];
 		_xindex[xindex] = temp;
@@ -1106,7 +1106,7 @@ void Fading_Byte_Blit(int srcx, int srcy, int destx, int desty, int w, int h, Gr
 	for (yindex = 0; yindex < h; yindex++) {
 		int	temp;
 
-	 	y = IRandom(0,h-1);
+		y = IRandom(0,h-1);
 		temp = _yindex[y];
 		_yindex[y] = _yindex[yindex];
 		_yindex[yindex] = temp;
@@ -1215,14 +1215,14 @@ void Bit_It_In_Scale(int x, int y, int w, int h, GraphicBufferClass *src, Graphi
 	for (i=0; i<w; i++) xindex[i]=i;		/* init the index array */
 	for (i=0; i<h; i++) yindex[i]=i;		/* init the index array */
 	for (i=0; i<w; i++) {						/* shuffle the indexes */
-	 	k=IRandom(0,w-1);
+		k=IRandom(0,w-1);
 		m=i;
 		n=xindex[k];
 		xindex[k]=xindex[m];
 		xindex[m]=n;
 	}
 	for (i=0; i<h; i++) {						/* shuffle the indexes */
-	 	k=IRandom(0,h-1);
+		k=IRandom(0,h-1);
 		m=i;
 		n=yindex[k];
 		yindex[k]=yindex[m];

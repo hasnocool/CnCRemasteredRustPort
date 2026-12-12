@@ -39,6 +39,9 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+import json
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from class_hierarchy import scan_hierarchy
 
 DEFAULT = Path(__file__).resolve().parent.parent / "cpp" / "extracted" / "msgbox_td"
 
@@ -139,6 +142,37 @@ def route(root: Path) -> bool:
 
     return changed
 
+def disambiguate_countdown_ctor(root: Path) -> bool:
+    """Widen the stub's `(timer, set, on)` ctor `set` param to `long long`.
+
+    Evidence: shipped `WIN32LIB/TIMER.H` declares
+    `CountDownTimerClass(BaseTimerEnum, long set, int on=FALSE)` beside
+    `CountDownTimerClass(BaseTimerEnum=BT_SYSTEM, int on=FALSE)`, and
+    `msgbox.cpp:404` calls `CountDownTimerClass timer(BT_SYSTEM, 0)`.
+    Pre-pin, `0` (int) exact-matches the second ctor. After cnc_long
+    pinning `cnc_long` is `int32_t` == `int`, so both ctors take
+    `(BaseTimerEnum, int)` and the call is ambiguous (clang error in
+    prepare). Widening `set` to `long long` (untouched by the pin)
+    restores the shipped resolution: int->int exact beats int->long long.
+    Observable behaviour is unchanged: the stub's second ctor sets
+    DelayTime=0, as does the first with set=0, and `timer.Set(...)`
+    follows immediately at the call site.
+    """
+    changed = False
+    for name, pattern in (
+        ("msgboxstub.h",
+         r"(CountDownTimerClass\(BaseTimerEnum timer, )(?:cnc_long|long)( set, int on = FALSE\);)"),
+        ("msgboxstub.cpp",
+         r"(CountDownTimerClass::CountDownTimerClass\(BaseTimerEnum, )(?:cnc_long|long)( set, int\))"),
+    ):
+        path = root / name
+        text = path.read_text()
+        new = re.sub(pattern, r"\1long long\2", text)
+        if new != text:
+            path.write_text(new)
+            changed = True
+    return changed
+
 
 def compile_one(root: Path, name: str) -> None:
     repo = Path(__file__).resolve().parent.parent
@@ -205,8 +239,12 @@ def assert_closure(root: Path) -> None:
         if name not in stub_h:
             raise SystemExit(
                 "prepare_msgbox_td: the stub is missing `%s`" % name)
+    # Pin-aware: regen's cnc_long pass rewrites the stub TU in place
+    # (`long` -> `cnc_long`), so normalise pinned forms back for the check.
+    stub_cpp_check = re.sub(r"\bcnc_ulong\b", "unsigned long", stub_cpp)
+    stub_cpp_check = re.sub(r"\bcnc_long\b", "long", stub_cpp_check)
     for name in STUB_DEFINES:
-        if name not in stub_cpp:
+        if name not in stub_cpp_check:
             raise SystemExit(
                 "prepare_msgbox_td: the stub TU is missing `%s`" % name)
 
@@ -247,6 +285,27 @@ def assert_closure(root: Path) -> None:
             raise SystemExit("prepare_msgbox_td: " + why)
 
 
+HOIST_ONLY_PAIRS = [
+    ("ControlClass", "GadgetClass"),
+    ("ToggleClass", "ControlClass"),
+    ("TextButtonClass", "ToggleClass"),
+]
+
+def write_hierarchy(root: Path) -> None:
+    """Write hierarchy.json from the module headers for normalize."""
+    texts = {
+        h.name: h.read_text(errors="replace")
+        for h in sorted(root.glob("*.h"))
+    }
+    manifest = scan_hierarchy(texts, hoist_only_pairs=HOIST_ONLY_PAIRS)
+    keep = set(HOIST_ONLY_PAIRS)
+    manifest["pairs"] = [
+        p for p in manifest["pairs"]
+        if (p["derived"], p["base"]) in keep]
+    (root / "hierarchy.json").write_text(
+        json.dumps(manifest, indent=2) + "\n")
+
+
 def main() -> int:
     root = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT
     if not root.is_dir():
@@ -254,10 +313,12 @@ def main() -> int:
         return 1
 
     changed = route(root)
+    changed = disambiguate_countdown_ctor(root) or changed
     compile_one(root, "msgbox.cpp")
     compile_one(root, "msgboxstub.cpp")
     assert_closure(root)
 
+    write_hierarchy(root)
     print("prepare_msgbox_td: umbrella routed at msgboxstub.h; "
           "0 errors, 2 TUs, %d closure names verified%s"
           % (len(CLOSURE), " (rewritten)" if changed else " (already prepared)"))

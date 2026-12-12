@@ -31,11 +31,13 @@ Idempotent: every rewrite is guarded and the *post* state is asserted.
 
 Usage: prepare_smudge.py [DIR]
 """
+import json
 import re
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from class_hierarchy import scan_hierarchy
 
 DEFAULT = Path(__file__).resolve().parent.parent / "cpp" / "extracted" / "smudge"
 
@@ -224,6 +226,23 @@ def assert_closure(root: Path) -> None:
                 "prepare_smudge: the shipped body `%s` is missing" % body)
 
 
+HOIST_ONLY_PAIRS = [
+    ('SmudgeTypeClass', 'ObjectTypeClass'),
+]
+def write_hierarchy(root):
+    """Write hierarchy.json from the module headers for normalize."""
+    texts = {
+        "smudge.h": (root / "smudge.h").read_text(),
+        "smudgestub.h": (root / "smudgestub.h").read_text(),
+    }
+    manifest = scan_hierarchy(texts, hoist_only_pairs=HOIST_ONLY_PAIRS)
+    keep = set(HOIST_ONLY_PAIRS)
+    manifest["pairs"] = [
+        p for p in manifest["pairs"]
+        if (p["derived"], p["base"]) in keep]
+    (root / "hierarchy.json").write_text(
+        json.dumps(manifest, indent=2) + "\n")
+
 def main() -> int:
     root = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT
     if not root.is_dir():
@@ -235,6 +254,7 @@ def main() -> int:
     compile_one(root, "smudgestub.cpp")
     assert_closure(root)
 
+    write_hierarchy(root)
     print("prepare_smudge: umbrella routed at smudgestub.h; "
           "0 errors, 2 TUs, %d closure names verified%s"
           % (len(CLOSURE_NAMES), " (rewritten)" if changed else " (already prepared)"))

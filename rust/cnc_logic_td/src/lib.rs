@@ -195,7 +195,7 @@ unsafe fn crate_maker_mut() -> &'static mut bool {
     std::cell::LazyCell::force_mut(&mut *std::ptr::addr_of_mut!(generated::CrateMaker_4))
 }
 
-unsafe fn frame_mut() -> &'static mut i64 {
+unsafe fn frame_mut() -> &'static mut i32 {
     std::cell::LazyCell::force_mut(&mut *std::ptr::addr_of_mut!(generated::Frame_0))
 }
 
@@ -285,13 +285,13 @@ pub unsafe fn set_crate_maker(on: bool) {
 
 /// # Safety
 /// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
-pub unsafe fn set_frame(frame: i64) {
+pub unsafe fn set_frame(frame: i32) {
     *frame_mut() = frame;
 }
 
 /// # Safety
 /// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
-pub unsafe fn set_crate_timer(delay: i64) {
+pub unsafe fn set_crate_timer(delay: i32) {
     let timer = timer_mut();
     timer.Started = *frame_mut();
     timer.DelayTime = delay;
@@ -488,7 +488,7 @@ pub unsafe fn object_recently_created(logic: *const LogicClass, index: i32) -> i
 
 /// # Safety
 /// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
-pub unsafe fn house_scan(house: i32, which: i32) -> u64 {
+pub unsafe fn house_scan(house: i32, which: i32) -> u32 {
     if !(0..HOUSE_COUNT).contains(&house) {
         return 0;
     }
@@ -507,7 +507,7 @@ pub unsafe fn house_scan(house: i32, which: i32) -> u64 {
 
 /// # Safety
 /// The caller must uphold the shipped contract this function wraps: any state it relies on must be initialised first, and no concurrent mutable access to shared state may occur during the call.
-pub unsafe fn timer_value() -> i64 {
+pub unsafe fn timer_value() -> i32 {
     let timer = timer_mut();
     let remain = timer.DelayTime - (*frame_mut() - timer.Started);
     if remain < 0 {
@@ -683,12 +683,12 @@ pub extern "C" fn cnc_logic_td_set_crate_maker(on: i32) {
 }
 
 #[no_mangle]
-pub extern "C" fn cnc_logic_td_set_frame(frame: i64) {
+pub extern "C" fn cnc_logic_td_set_frame(frame: i32) {
     unsafe { set_frame(frame) }
 }
 
 #[no_mangle]
-pub extern "C" fn cnc_logic_td_set_crate_timer(delay: i64) {
+pub extern "C" fn cnc_logic_td_set_crate_timer(delay: i32) {
     unsafe { set_crate_timer(delay) }
 }
 
@@ -824,7 +824,7 @@ pub extern "C" fn cnc_logic_td_record() -> *const LogicRecord {
 }
 
 #[no_mangle]
-pub extern "C" fn cnc_logic_td_house_scan(house: i32, which: i32) -> u64 {
+pub extern "C" fn cnc_logic_td_house_scan(house: i32, which: i32) -> u32 {
     unsafe { house_scan(house, which) }
 }
 
@@ -839,7 +839,7 @@ pub unsafe extern "C" fn cnc_logic_td_object_recently_created(
 }
 
 #[no_mangle]
-pub extern "C" fn cnc_logic_td_timer_value() -> i64 {
+pub extern "C" fn cnc_logic_td_timer_value() -> i32 {
     unsafe { timer_value() }
 }
 

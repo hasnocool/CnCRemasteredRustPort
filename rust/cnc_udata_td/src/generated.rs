@@ -1,7 +1,19 @@
 use std::ffi::{c_char, c_void};
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub unsafe fn Cell_Coord_0(mut cell: i16) -> u32 {
-    return ((((((((cell as i32) & (4032)) << (2)) | (128)) as i64) << (16))
-        | (((((((cell as i32) & (63)) << (1)) + (1)) << (7)) as i64) & (65535_i64)))
+    return ((((((((cell as i32) & (4032)) << (2)) | (128)) as i32) << (16))
+        | ((((((((cell as i32) & (63)) << (1)) + (1)) << (7)) as i64) & (65535_i64)) as i32))
         as u32);
 }
 pub type RTTIType = u8;
@@ -339,7 +351,7 @@ impl Default for CCFileClass {
         unsafe {
             {
                 let mut __v: CCFileClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -373,7 +385,7 @@ impl Default for ObjectClass {
         unsafe {
             {
                 let mut __v: ObjectClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -421,7 +433,7 @@ impl Default for BuildingClass {
         unsafe {
             {
                 let mut __v: BuildingClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -461,7 +473,7 @@ impl Default for BuildingHeap {
         unsafe {
             {
                 let mut __v: BuildingHeap = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -624,7 +636,7 @@ pub unsafe fn construct(
         mut name: i32,
         mut ininame: *const c_char,
         mut level: u8,
-        mut pre: i64,
+        mut pre: i32,
         mut is_leader: bool,
         mut is_scanner: bool,
         mut is_nominal: bool,
@@ -695,7 +707,7 @@ pub unsafe fn construct(
         (&raw mut (*this).Primary).write((0 as c_char));
         (&raw mut (*this).Secondary).write((0 as c_char));
         (*this).Level = level;
-        (*this).Pre = (pre as i32);
+        (*this).Pre = pre;
         (*this).MaxAmmo = ammo;
         (*this).MaxSpeed = maxspeed;
         (*this).CameoData = std::ptr::null();
@@ -826,7 +838,7 @@ pub unsafe fn construct(
         mut ininame: *const c_char,
         mut exp: AnimType,
         mut level: u8,
-        mut pre: i64,
+        mut pre: i32,
         mut is_goodie: bool,
         mut is_leader: bool,
         mut is_eight: bool,
@@ -1258,7 +1270,7 @@ unsafe impl<T> Sync for WakeShapes_25_SyncCell<T> {}
 unsafe impl<T> Send for WakeShapes_25_SyncCell<T> {}
 
 unsafe fn __static_init_WakeShapes_25() -> WakeShapes_25_SyncCell<*const c_void> {
-    WakeShapes_25_SyncCell(unsafe {  std::ptr::null() 
+    WakeShapes_25_SyncCell(unsafe {  std::ptr::null()
     })
 }
 
@@ -1291,7 +1303,7 @@ unsafe impl<T> Sync for UnitVisceroid_27_SyncCell<T> {}
 unsafe impl<T> Send for UnitVisceroid_27_SyncCell<T> {}
 
 unsafe fn __static_init_UnitVisceroid_27() -> UnitVisceroid_27_SyncCell<UnitTypeClass> {
-    UnitVisceroid_27_SyncCell(unsafe { 
+    UnitVisceroid_27_SyncCell(unsafe {
         {
             let mut __v: UnitTypeClass = std::mem::zeroed();
             UnitTypeClass::construct(
@@ -1301,7 +1313,7 @@ unsafe fn __static_init_UnitVisceroid_27() -> UnitVisceroid_27_SyncCell<UnitType
                 c"VICE".as_ptr(),
                 AnimType_ANIM_NAPALM2,
                 99_u8,
-                0_i64,
+                0_i32,
                 false,
                 true,
                 false,
@@ -1356,7 +1368,7 @@ unsafe fn __static_init_UnitVisceroid_27() -> UnitVisceroid_27_SyncCell<UnitType
             );
             __v
         }
-    
+
     })
 }
 
@@ -1389,7 +1401,7 @@ unsafe impl<T> Sync for UnitFTank_28_SyncCell<T> {}
 unsafe impl<T> Send for UnitFTank_28_SyncCell<T> {}
 
 unsafe fn __static_init_UnitFTank_28() -> UnitFTank_28_SyncCell<UnitTypeClass> {
-    UnitFTank_28_SyncCell(unsafe { 
+    UnitFTank_28_SyncCell(unsafe {
         {
             let mut __v: UnitTypeClass = std::mem::zeroed();
             UnitTypeClass::construct(
@@ -1399,7 +1411,7 @@ unsafe fn __static_init_UnitFTank_28() -> UnitFTank_28_SyncCell<UnitTypeClass> {
                 c"FTNK".as_ptr(),
                 AnimType_ANIM_NAPALM3,
                 4_u8,
-                ((1_i64) << (StructType_STRUCT_RADAR as i32)),
+                (((1_i64) << (StructType_STRUCT_RADAR as i32)) as i32),
                 true,
                 true,
                 false,
@@ -1452,7 +1464,7 @@ unsafe fn __static_init_UnitFTank_28() -> UnitFTank_28_SyncCell<UnitTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -1485,7 +1497,7 @@ unsafe impl<T> Sync for UnitSTank_29_SyncCell<T> {}
 unsafe impl<T> Send for UnitSTank_29_SyncCell<T> {}
 
 unsafe fn __static_init_UnitSTank_29() -> UnitSTank_29_SyncCell<UnitTypeClass> {
-    UnitSTank_29_SyncCell(unsafe { 
+    UnitSTank_29_SyncCell(unsafe {
         {
             let mut __v: UnitTypeClass = std::mem::zeroed();
             UnitTypeClass::construct(
@@ -1495,7 +1507,7 @@ unsafe fn __static_init_UnitSTank_29() -> UnitSTank_29_SyncCell<UnitTypeClass> {
                 c"STNK".as_ptr(),
                 AnimType_ANIM_FRAG2,
                 5_u8,
-                ((1_i64) << (StructType_STRUCT_RADAR as i32)),
+                (((1_i64) << (StructType_STRUCT_RADAR as i32)) as i32),
                 true,
                 true,
                 false,
@@ -1548,7 +1560,7 @@ unsafe fn __static_init_UnitSTank_29() -> UnitSTank_29_SyncCell<UnitTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -1581,7 +1593,7 @@ unsafe impl<T> Sync for UnitLTank_30_SyncCell<T> {}
 unsafe impl<T> Send for UnitLTank_30_SyncCell<T> {}
 
 unsafe fn __static_init_UnitLTank_30() -> UnitLTank_30_SyncCell<UnitTypeClass> {
-    UnitLTank_30_SyncCell(unsafe { 
+    UnitLTank_30_SyncCell(unsafe {
         {
             let mut __v: UnitTypeClass = std::mem::zeroed();
             UnitTypeClass::construct(
@@ -1591,7 +1603,7 @@ unsafe fn __static_init_UnitLTank_30() -> UnitLTank_30_SyncCell<UnitTypeClass> {
                 c"LTNK".as_ptr(),
                 AnimType_ANIM_FRAG1,
                 3_u8,
-                0_i64,
+                0_i32,
                 true,
                 true,
                 false,
@@ -1644,7 +1656,7 @@ unsafe fn __static_init_UnitLTank_30() -> UnitLTank_30_SyncCell<UnitTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -1677,7 +1689,7 @@ unsafe impl<T> Sync for UnitMTank_31_SyncCell<T> {}
 unsafe impl<T> Send for UnitMTank_31_SyncCell<T> {}
 
 unsafe fn __static_init_UnitMTank_31() -> UnitMTank_31_SyncCell<UnitTypeClass> {
-    UnitMTank_31_SyncCell(unsafe { 
+    UnitMTank_31_SyncCell(unsafe {
         {
             let mut __v: UnitTypeClass = std::mem::zeroed();
             UnitTypeClass::construct(
@@ -1687,7 +1699,7 @@ unsafe fn __static_init_UnitMTank_31() -> UnitMTank_31_SyncCell<UnitTypeClass> {
                 c"MTNK".as_ptr(),
                 AnimType_ANIM_FRAG2,
                 3_u8,
-                0_i64,
+                0_i32,
                 true,
                 true,
                 false,
@@ -1740,7 +1752,7 @@ unsafe fn __static_init_UnitMTank_31() -> UnitMTank_31_SyncCell<UnitTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -1773,7 +1785,7 @@ unsafe impl<T> Sync for UnitHTank_32_SyncCell<T> {}
 unsafe impl<T> Send for UnitHTank_32_SyncCell<T> {}
 
 unsafe fn __static_init_UnitHTank_32() -> UnitHTank_32_SyncCell<UnitTypeClass> {
-    UnitHTank_32_SyncCell(unsafe { 
+    UnitHTank_32_SyncCell(unsafe {
         {
             let mut __v: UnitTypeClass = std::mem::zeroed();
             UnitTypeClass::construct(
@@ -1783,7 +1795,7 @@ unsafe fn __static_init_UnitHTank_32() -> UnitHTank_32_SyncCell<UnitTypeClass> {
                 c"HTNK".as_ptr(),
                 AnimType_ANIM_ART_EXP1,
                 5_u8,
-                ((1_i64) << (StructType_STRUCT_REPAIR as i32)),
+                (((1_i64) << (StructType_STRUCT_REPAIR as i32)) as i32),
                 true,
                 true,
                 false,
@@ -1836,7 +1848,7 @@ unsafe fn __static_init_UnitHTank_32() -> UnitHTank_32_SyncCell<UnitTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -1869,7 +1881,7 @@ unsafe impl<T> Sync for UnitMHQ_33_SyncCell<T> {}
 unsafe impl<T> Send for UnitMHQ_33_SyncCell<T> {}
 
 unsafe fn __static_init_UnitMHQ_33() -> UnitMHQ_33_SyncCell<UnitTypeClass> {
-    UnitMHQ_33_SyncCell(unsafe { 
+    UnitMHQ_33_SyncCell(unsafe {
         {
             let mut __v: UnitTypeClass = std::mem::zeroed();
             UnitTypeClass::construct(
@@ -1879,7 +1891,7 @@ unsafe fn __static_init_UnitMHQ_33() -> UnitMHQ_33_SyncCell<UnitTypeClass> {
                 c"MHQ".as_ptr(),
                 AnimType_ANIM_FRAG2,
                 99_u8,
-                0_i64,
+                0_i32,
                 false,
                 false,
                 false,
@@ -1933,7 +1945,7 @@ unsafe fn __static_init_UnitMHQ_33() -> UnitMHQ_33_SyncCell<UnitTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -1966,7 +1978,7 @@ unsafe impl<T> Sync for UnitHover_34_SyncCell<T> {}
 unsafe impl<T> Send for UnitHover_34_SyncCell<T> {}
 
 unsafe fn __static_init_UnitHover_34() -> UnitHover_34_SyncCell<UnitTypeClass> {
-    UnitHover_34_SyncCell(unsafe { 
+    UnitHover_34_SyncCell(unsafe {
         {
             let mut __v: UnitTypeClass = std::mem::zeroed();
             UnitTypeClass::construct(
@@ -1976,7 +1988,7 @@ unsafe fn __static_init_UnitHover_34() -> UnitHover_34_SyncCell<UnitTypeClass> {
                 c"LST".as_ptr(),
                 AnimType_ANIM_FBALL1,
                 99_u8,
-                0_i64,
+                0_i32,
                 false,
                 false,
                 false,
@@ -2030,7 +2042,7 @@ unsafe fn __static_init_UnitHover_34() -> UnitHover_34_SyncCell<UnitTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -2063,7 +2075,7 @@ unsafe impl<T> Sync for UnitSAM_35_SyncCell<T> {}
 unsafe impl<T> Send for UnitSAM_35_SyncCell<T> {}
 
 unsafe fn __static_init_UnitSAM_35() -> UnitSAM_35_SyncCell<UnitTypeClass> {
-    UnitSAM_35_SyncCell(unsafe { 
+    UnitSAM_35_SyncCell(unsafe {
         {
             let mut __v: UnitTypeClass = std::mem::zeroed();
             UnitTypeClass::construct(
@@ -2073,7 +2085,7 @@ unsafe fn __static_init_UnitSAM_35() -> UnitSAM_35_SyncCell<UnitTypeClass> {
                 c"MLRS".as_ptr(),
                 AnimType_ANIM_FRAG2,
                 7_u8,
-                ((1_i64) << (StructType_STRUCT_ATOWER as i32)),
+                (((1_i64) << (StructType_STRUCT_ATOWER as i32)) as i32),
                 true,
                 true,
                 false,
@@ -2126,7 +2138,7 @@ unsafe fn __static_init_UnitSAM_35() -> UnitSAM_35_SyncCell<UnitTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -2159,7 +2171,7 @@ unsafe impl<T> Sync for UnitArty_36_SyncCell<T> {}
 unsafe impl<T> Send for UnitArty_36_SyncCell<T> {}
 
 unsafe fn __static_init_UnitArty_36() -> UnitArty_36_SyncCell<UnitTypeClass> {
-    UnitArty_36_SyncCell(unsafe { 
+    UnitArty_36_SyncCell(unsafe {
         {
             let mut __v: UnitTypeClass = std::mem::zeroed();
             UnitTypeClass::construct(
@@ -2169,7 +2181,7 @@ unsafe fn __static_init_UnitArty_36() -> UnitArty_36_SyncCell<UnitTypeClass> {
                 c"ARTY".as_ptr(),
                 AnimType_ANIM_ART_EXP1,
                 6_u8,
-                0_i64,
+                0_i32,
                 true,
                 true,
                 false,
@@ -2222,7 +2234,7 @@ unsafe fn __static_init_UnitArty_36() -> UnitArty_36_SyncCell<UnitTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -2255,7 +2267,7 @@ unsafe impl<T> Sync for UnitHarvester_37_SyncCell<T> {}
 unsafe impl<T> Send for UnitHarvester_37_SyncCell<T> {}
 
 unsafe fn __static_init_UnitHarvester_37() -> UnitHarvester_37_SyncCell<UnitTypeClass> {
-    UnitHarvester_37_SyncCell(unsafe { 
+    UnitHarvester_37_SyncCell(unsafe {
         {
             let mut __v: UnitTypeClass = std::mem::zeroed();
             UnitTypeClass::construct(
@@ -2265,7 +2277,7 @@ unsafe fn __static_init_UnitHarvester_37() -> UnitHarvester_37_SyncCell<UnitType
                 c"HARV".as_ptr(),
                 AnimType_ANIM_FBALL1,
                 2_u8,
-                ((1_i64) << (StructType_STRUCT_REFINERY as i32)),
+                (((1_i64) << (StructType_STRUCT_REFINERY as i32)) as i32),
                 true,
                 false,
                 false,
@@ -2319,7 +2331,7 @@ unsafe fn __static_init_UnitHarvester_37() -> UnitHarvester_37_SyncCell<UnitType
             );
             __v
         }
-    
+
     })
 }
 
@@ -2352,7 +2364,7 @@ unsafe impl<T> Sync for UnitMCV_38_SyncCell<T> {}
 unsafe impl<T> Send for UnitMCV_38_SyncCell<T> {}
 
 unsafe fn __static_init_UnitMCV_38() -> UnitMCV_38_SyncCell<UnitTypeClass> {
-    UnitMCV_38_SyncCell(unsafe { 
+    UnitMCV_38_SyncCell(unsafe {
         {
             let mut __v: UnitTypeClass = std::mem::zeroed();
             UnitTypeClass::construct(
@@ -2362,7 +2374,7 @@ unsafe fn __static_init_UnitMCV_38() -> UnitMCV_38_SyncCell<UnitTypeClass> {
                 c"MCV".as_ptr(),
                 AnimType_ANIM_FBALL1,
                 7_u8,
-                ((1_i64) << (StructType_STRUCT_EYE as i32)),
+                (((1_i64) << (StructType_STRUCT_EYE as i32)) as i32),
                 true,
                 false,
                 false,
@@ -2416,7 +2428,7 @@ unsafe fn __static_init_UnitMCV_38() -> UnitMCV_38_SyncCell<UnitTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -2449,7 +2461,7 @@ unsafe impl<T> Sync for UnitJeep_39_SyncCell<T> {}
 unsafe impl<T> Send for UnitJeep_39_SyncCell<T> {}
 
 unsafe fn __static_init_UnitJeep_39() -> UnitJeep_39_SyncCell<UnitTypeClass> {
-    UnitJeep_39_SyncCell(unsafe { 
+    UnitJeep_39_SyncCell(unsafe {
         {
             let mut __v: UnitTypeClass = std::mem::zeroed();
             UnitTypeClass::construct(
@@ -2459,7 +2471,7 @@ unsafe fn __static_init_UnitJeep_39() -> UnitJeep_39_SyncCell<UnitTypeClass> {
                 c"JEEP".as_ptr(),
                 AnimType_ANIM_FRAG1,
                 2_u8,
-                0_i64,
+                0_i32,
                 true,
                 true,
                 false,
@@ -2512,7 +2524,7 @@ unsafe fn __static_init_UnitJeep_39() -> UnitJeep_39_SyncCell<UnitTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -2545,7 +2557,7 @@ unsafe impl<T> Sync for UnitBuggy_40_SyncCell<T> {}
 unsafe impl<T> Send for UnitBuggy_40_SyncCell<T> {}
 
 unsafe fn __static_init_UnitBuggy_40() -> UnitBuggy_40_SyncCell<UnitTypeClass> {
-    UnitBuggy_40_SyncCell(unsafe { 
+    UnitBuggy_40_SyncCell(unsafe {
         {
             let mut __v: UnitTypeClass = std::mem::zeroed();
             UnitTypeClass::construct(
@@ -2555,7 +2567,7 @@ unsafe fn __static_init_UnitBuggy_40() -> UnitBuggy_40_SyncCell<UnitTypeClass> {
                 c"BGGY".as_ptr(),
                 AnimType_ANIM_FRAG1,
                 4_u8,
-                0_i64,
+                0_i32,
                 true,
                 true,
                 false,
@@ -2608,7 +2620,7 @@ unsafe fn __static_init_UnitBuggy_40() -> UnitBuggy_40_SyncCell<UnitTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -2641,7 +2653,7 @@ unsafe impl<T> Sync for UnitBike_41_SyncCell<T> {}
 unsafe impl<T> Send for UnitBike_41_SyncCell<T> {}
 
 unsafe fn __static_init_UnitBike_41() -> UnitBike_41_SyncCell<UnitTypeClass> {
-    UnitBike_41_SyncCell(unsafe { 
+    UnitBike_41_SyncCell(unsafe {
         {
             let mut __v: UnitTypeClass = std::mem::zeroed();
             UnitTypeClass::construct(
@@ -2651,7 +2663,7 @@ unsafe fn __static_init_UnitBike_41() -> UnitBike_41_SyncCell<UnitTypeClass> {
                 c"BIKE".as_ptr(),
                 AnimType_ANIM_FRAG1,
                 2_u8,
-                0_i64,
+                0_i32,
                 true,
                 true,
                 false,
@@ -2704,7 +2716,7 @@ unsafe fn __static_init_UnitBike_41() -> UnitBike_41_SyncCell<UnitTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -2737,7 +2749,7 @@ unsafe impl<T> Sync for UnitMLRS_42_SyncCell<T> {}
 unsafe impl<T> Send for UnitMLRS_42_SyncCell<T> {}
 
 unsafe fn __static_init_UnitMLRS_42() -> UnitMLRS_42_SyncCell<UnitTypeClass> {
-    UnitMLRS_42_SyncCell(unsafe { 
+    UnitMLRS_42_SyncCell(unsafe {
         {
             let mut __v: UnitTypeClass = std::mem::zeroed();
             UnitTypeClass::construct(
@@ -2747,7 +2759,7 @@ unsafe fn __static_init_UnitMLRS_42() -> UnitMLRS_42_SyncCell<UnitTypeClass> {
                 c"MSAM".as_ptr(),
                 AnimType_ANIM_ART_EXP1,
                 7_u8,
-                ((1_i64) << (StructType_STRUCT_EYE as i32)),
+                (((1_i64) << (StructType_STRUCT_EYE as i32)) as i32),
                 true,
                 true,
                 false,
@@ -2801,7 +2813,7 @@ unsafe fn __static_init_UnitMLRS_42() -> UnitMLRS_42_SyncCell<UnitTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -2834,7 +2846,7 @@ unsafe impl<T> Sync for UnitAPC_43_SyncCell<T> {}
 unsafe impl<T> Send for UnitAPC_43_SyncCell<T> {}
 
 unsafe fn __static_init_UnitAPC_43() -> UnitAPC_43_SyncCell<UnitTypeClass> {
-    UnitAPC_43_SyncCell(unsafe { 
+    UnitAPC_43_SyncCell(unsafe {
         {
             let mut __v: UnitTypeClass = std::mem::zeroed();
             UnitTypeClass::construct(
@@ -2844,7 +2856,7 @@ unsafe fn __static_init_UnitAPC_43() -> UnitAPC_43_SyncCell<UnitTypeClass> {
                 c"APC".as_ptr(),
                 AnimType_ANIM_FRAG2,
                 4_u8,
-                ((1_i64) << (StructType_STRUCT_BARRACKS as i32)),
+                (((1_i64) << (StructType_STRUCT_BARRACKS as i32)) as i32),
                 true,
                 true,
                 false,
@@ -2898,7 +2910,7 @@ unsafe fn __static_init_UnitAPC_43() -> UnitAPC_43_SyncCell<UnitTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -2931,7 +2943,7 @@ unsafe impl<T> Sync for UnitGunBoat_44_SyncCell<T> {}
 unsafe impl<T> Send for UnitGunBoat_44_SyncCell<T> {}
 
 unsafe fn __static_init_UnitGunBoat_44() -> UnitGunBoat_44_SyncCell<UnitTypeClass> {
-    UnitGunBoat_44_SyncCell(unsafe { 
+    UnitGunBoat_44_SyncCell(unsafe {
         {
             let mut __v: UnitTypeClass = std::mem::zeroed();
             UnitTypeClass::construct(
@@ -2941,7 +2953,7 @@ unsafe fn __static_init_UnitGunBoat_44() -> UnitGunBoat_44_SyncCell<UnitTypeClas
                 c"BOAT".as_ptr(),
                 AnimType_ANIM_FBALL1,
                 99_u8,
-                0_i64,
+                0_i32,
                 false,
                 true,
                 false,
@@ -2995,7 +3007,7 @@ unsafe fn __static_init_UnitGunBoat_44() -> UnitGunBoat_44_SyncCell<UnitTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -3028,7 +3040,7 @@ unsafe impl<T> Sync for UnitTric_45_SyncCell<T> {}
 unsafe impl<T> Send for UnitTric_45_SyncCell<T> {}
 
 unsafe fn __static_init_UnitTric_45() -> UnitTric_45_SyncCell<UnitTypeClass> {
-    UnitTric_45_SyncCell(unsafe { 
+    UnitTric_45_SyncCell(unsafe {
         {
             let mut __v: UnitTypeClass = std::mem::zeroed();
             UnitTypeClass::construct(
@@ -3038,7 +3050,7 @@ unsafe fn __static_init_UnitTric_45() -> UnitTric_45_SyncCell<UnitTypeClass> {
                 c"TRIC".as_ptr(),
                 AnimType_ANIM_TRIC_DIE,
                 99_u8,
-                0_i64,
+                0_i32,
                 false,
                 true,
                 true,
@@ -3084,7 +3096,7 @@ unsafe fn __static_init_UnitTric_45() -> UnitTric_45_SyncCell<UnitTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -3117,7 +3129,7 @@ unsafe impl<T> Sync for UnitTrex_46_SyncCell<T> {}
 unsafe impl<T> Send for UnitTrex_46_SyncCell<T> {}
 
 unsafe fn __static_init_UnitTrex_46() -> UnitTrex_46_SyncCell<UnitTypeClass> {
-    UnitTrex_46_SyncCell(unsafe { 
+    UnitTrex_46_SyncCell(unsafe {
         {
             let mut __v: UnitTypeClass = std::mem::zeroed();
             UnitTypeClass::construct(
@@ -3127,7 +3139,7 @@ unsafe fn __static_init_UnitTrex_46() -> UnitTrex_46_SyncCell<UnitTypeClass> {
                 c"TREX".as_ptr(),
                 AnimType_ANIM_TREX_DIE,
                 99_u8,
-                0_i64,
+                0_i32,
                 false,
                 true,
                 true,
@@ -3173,7 +3185,7 @@ unsafe fn __static_init_UnitTrex_46() -> UnitTrex_46_SyncCell<UnitTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -3206,7 +3218,7 @@ unsafe impl<T> Sync for UnitRapt_47_SyncCell<T> {}
 unsafe impl<T> Send for UnitRapt_47_SyncCell<T> {}
 
 unsafe fn __static_init_UnitRapt_47() -> UnitRapt_47_SyncCell<UnitTypeClass> {
-    UnitRapt_47_SyncCell(unsafe { 
+    UnitRapt_47_SyncCell(unsafe {
         {
             let mut __v: UnitTypeClass = std::mem::zeroed();
             UnitTypeClass::construct(
@@ -3216,7 +3228,7 @@ unsafe fn __static_init_UnitRapt_47() -> UnitRapt_47_SyncCell<UnitTypeClass> {
                 c"RAPT".as_ptr(),
                 AnimType_ANIM_RAPT_DIE,
                 99_u8,
-                0_i64,
+                0_i32,
                 false,
                 true,
                 true,
@@ -3262,7 +3274,7 @@ unsafe fn __static_init_UnitRapt_47() -> UnitRapt_47_SyncCell<UnitTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -3295,7 +3307,7 @@ unsafe impl<T> Sync for UnitSteg_48_SyncCell<T> {}
 unsafe impl<T> Send for UnitSteg_48_SyncCell<T> {}
 
 unsafe fn __static_init_UnitSteg_48() -> UnitSteg_48_SyncCell<UnitTypeClass> {
-    UnitSteg_48_SyncCell(unsafe { 
+    UnitSteg_48_SyncCell(unsafe {
         {
             let mut __v: UnitTypeClass = std::mem::zeroed();
             UnitTypeClass::construct(
@@ -3305,7 +3317,7 @@ unsafe fn __static_init_UnitSteg_48() -> UnitSteg_48_SyncCell<UnitTypeClass> {
                 c"STEG".as_ptr(),
                 AnimType_ANIM_STEG_DIE,
                 99_u8,
-                0_i64,
+                0_i32,
                 false,
                 true,
                 true,
@@ -3351,7 +3363,7 @@ unsafe fn __static_init_UnitSteg_48() -> UnitSteg_48_SyncCell<UnitTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -3384,7 +3396,7 @@ unsafe impl<T> Sync for Pointers_26_SyncCell<T> {}
 unsafe impl<T> Send for Pointers_26_SyncCell<T> {}
 
 unsafe fn __static_init_Pointers_26() -> Pointers_26_SyncCell<[*const UnitTypeClass; 22]> {
-    Pointers_26_SyncCell(unsafe { 
+    Pointers_26_SyncCell(unsafe {
         [
             (&raw const (*UnitHTank_32_get_mut())
                 as *const UnitTypeClass),
@@ -3431,7 +3443,7 @@ unsafe fn __static_init_Pointers_26() -> Pointers_26_SyncCell<[*const UnitTypeCl
             (&raw const (*UnitSteg_48_get_mut())
                 as *const UnitTypeClass),
         ]
-    
+
     })
 }
 
@@ -3465,7 +3477,7 @@ unsafe impl<T> Sync for _simple_49_SyncCell<T> {}
 unsafe impl<T> Send for _simple_49_SyncCell<T> {}
 
 unsafe fn __static_init__simple_49() -> _simple_49_SyncCell<[i16; 2]> {
-    _simple_49_SyncCell(unsafe {  [0_i16, 32767_i16] 
+    _simple_49_SyncCell(unsafe {  [0_i16, 32767_i16]
     })
 }
 
@@ -3498,7 +3510,7 @@ unsafe impl<T> Sync for _gun_50_SyncCell<T> {}
 unsafe impl<T> Send for _gun_50_SyncCell<T> {}
 
 unsafe fn __static_init__gun_50() -> _gun_50_SyncCell<[i16; 4]> {
-    _gun_50_SyncCell(unsafe {  [0_i16, (-1_i32 as i16), 1_i16, 32767_i16] 
+    _gun_50_SyncCell(unsafe {  [0_i16, (-1_i32 as i16), 1_i16, 32767_i16]
     })
 }
 
@@ -3520,6 +3532,14 @@ pub unsafe fn _gun_50_get_mut() -> &'static mut [i16; 4] {
     &mut (*(cell as *const _gun_50_SyncCell<[i16; 4]> as *mut _gun_50_SyncCell<[i16; 4]>)).0
 }
 
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 impl UnitClass {
 pub unsafe fn construct(this: *mut Self, mut type_: UnitType, mut house: HousesType) {
         (&raw mut (*this).Type).write(type_);
@@ -3559,7 +3579,7 @@ unsafe impl<T> Sync for Weapons_4_SyncCell<T> {}
 unsafe impl<T> Send for Weapons_4_SyncCell<T> {}
 
 unsafe fn __static_init_Weapons_4() -> Weapons_4_SyncCell<[WeaponTypeClass; 25]> {
-    Weapons_4_SyncCell(unsafe { 
+    Weapons_4_SyncCell(unsafe {
         [
             WeaponTypeClass {
                 Attack: 125_u8,
@@ -3687,7 +3707,7 @@ unsafe fn __static_init_Weapons_4() -> Weapons_4_SyncCell<[WeaponTypeClass; 25]>
                 Range: 384,
             },
         ]
-    
+
     })
 }
 
@@ -3720,7 +3740,7 @@ unsafe impl<T> Sync for Theaters_5_SyncCell<T> {}
 unsafe impl<T> Send for Theaters_5_SyncCell<T> {}
 
 unsafe fn __static_init_Theaters_5() -> Theaters_5_SyncCell<[TheaterDataType; 4]> {
-    Theaters_5_SyncCell(unsafe { 
+    Theaters_5_SyncCell(unsafe {
         [
             TheaterDataType {
                 Name: std::mem::transmute(*b"DESERT\0\0\0\0\0\0\0\0\0\0"),
@@ -3743,7 +3763,7 @@ unsafe fn __static_init_Theaters_5() -> Theaters_5_SyncCell<[TheaterDataType; 4]
                 Suffix: std::mem::transmute(*b"WIN\0"),
             },
         ]
-    
+
     })
 }
 
@@ -3776,7 +3796,7 @@ unsafe impl<T> Sync for LastTheater_6_SyncCell<T> {}
 unsafe impl<T> Send for LastTheater_6_SyncCell<T> {}
 
 unsafe fn __static_init_LastTheater_6() -> LastTheater_6_SyncCell<TheaterType> {
-    LastTheater_6_SyncCell(unsafe {  TheaterType_THEATER_NONE 
+    LastTheater_6_SyncCell(unsafe {  TheaterType_THEATER_NONE
     })
 }
 
@@ -3809,13 +3829,13 @@ unsafe impl<T> Sync for Buildings_13_SyncCell<T> {}
 unsafe impl<T> Send for Buildings_13_SyncCell<T> {}
 
 unsafe fn __static_init_Buildings_13() -> Buildings_13_SyncCell<BuildingHeap> {
-    Buildings_13_SyncCell(unsafe { 
+    Buildings_13_SyncCell(unsafe {
         {
             let mut __v: BuildingHeap = std::mem::zeroed();
-            
+
             __v
         }
-    
+
     })
 }
 
@@ -3848,7 +3868,7 @@ unsafe impl<T> Sync for UdataCreateCalls_14_SyncCell<T> {}
 unsafe impl<T> Send for UdataCreateCalls_14_SyncCell<T> {}
 
 unsafe fn __static_init_UdataCreateCalls_14() -> UdataCreateCalls_14_SyncCell<i32> {
-    UdataCreateCalls_14_SyncCell(unsafe {  0 
+    UdataCreateCalls_14_SyncCell(unsafe {  0
     })
 }
 
@@ -3881,7 +3901,7 @@ unsafe impl<T> Sync for UdataCreateType_15_SyncCell<T> {}
 unsafe impl<T> Send for UdataCreateType_15_SyncCell<T> {}
 
 unsafe fn __static_init_UdataCreateType_15() -> UdataCreateType_15_SyncCell<[i32; 32]> {
-    UdataCreateType_15_SyncCell(unsafe {  [0_i32; 32] 
+    UdataCreateType_15_SyncCell(unsafe {  [0_i32; 32]
     })
 }
 
@@ -3914,7 +3934,7 @@ unsafe impl<T> Sync for UdataCreateHouse_16_SyncCell<T> {}
 unsafe impl<T> Send for UdataCreateHouse_16_SyncCell<T> {}
 
 unsafe fn __static_init_UdataCreateHouse_16() -> UdataCreateHouse_16_SyncCell<[i32; 32]> {
-    UdataCreateHouse_16_SyncCell(unsafe {  [0_i32; 32] 
+    UdataCreateHouse_16_SyncCell(unsafe {  [0_i32; 32]
     })
 }
 
@@ -3947,7 +3967,7 @@ unsafe impl<T> Sync for UdataUnlimboCalls_17_SyncCell<T> {}
 unsafe impl<T> Send for UdataUnlimboCalls_17_SyncCell<T> {}
 
 unsafe fn __static_init_UdataUnlimboCalls_17() -> UdataUnlimboCalls_17_SyncCell<i32> {
-    UdataUnlimboCalls_17_SyncCell(unsafe {  0 
+    UdataUnlimboCalls_17_SyncCell(unsafe {  0
     })
 }
 
@@ -3980,7 +4000,7 @@ unsafe impl<T> Sync for UdataUnlimboType_18_SyncCell<T> {}
 unsafe impl<T> Send for UdataUnlimboType_18_SyncCell<T> {}
 
 unsafe fn __static_init_UdataUnlimboType_18() -> UdataUnlimboType_18_SyncCell<[i32; 32]> {
-    UdataUnlimboType_18_SyncCell(unsafe {  [0_i32; 32] 
+    UdataUnlimboType_18_SyncCell(unsafe {  [0_i32; 32]
     })
 }
 
@@ -4013,7 +4033,7 @@ unsafe impl<T> Sync for UdataUnlimboCoord_19_SyncCell<T> {}
 unsafe impl<T> Send for UdataUnlimboCoord_19_SyncCell<T> {}
 
 unsafe fn __static_init_UdataUnlimboCoord_19() -> UdataUnlimboCoord_19_SyncCell<[u32; 32]> {
-    UdataUnlimboCoord_19_SyncCell(unsafe {  [0_u32; 32] 
+    UdataUnlimboCoord_19_SyncCell(unsafe {  [0_u32; 32]
     })
 }
 
@@ -4046,7 +4066,7 @@ unsafe impl<T> Sync for UdataUnlimboDir_20_SyncCell<T> {}
 unsafe impl<T> Send for UdataUnlimboDir_20_SyncCell<T> {}
 
 unsafe fn __static_init_UdataUnlimboDir_20() -> UdataUnlimboDir_20_SyncCell<[i32; 32]> {
-    UdataUnlimboDir_20_SyncCell(unsafe {  [0_i32; 32] 
+    UdataUnlimboDir_20_SyncCell(unsafe {  [0_i32; 32]
     })
 }
 
@@ -4079,7 +4099,7 @@ unsafe impl<T> Sync for UdataDeleteCalls_21_SyncCell<T> {}
 unsafe impl<T> Send for UdataDeleteCalls_21_SyncCell<T> {}
 
 unsafe fn __static_init_UdataDeleteCalls_21() -> UdataDeleteCalls_21_SyncCell<i32> {
-    UdataDeleteCalls_21_SyncCell(unsafe {  0 
+    UdataDeleteCalls_21_SyncCell(unsafe {  0
     })
 }
 

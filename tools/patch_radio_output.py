@@ -69,7 +69,7 @@ pub static mut GameActive_0: bool = false;
 /// `Transmit_Message` overload. The shipped Win32 `long` is four bytes and the
 /// host's is eight; nothing in the reached bodies writes it -- it is forwarded
 /// by reference and the receiver ignores it -- so the width is not observable.
-pub static mut LParam_1: i64 = 0;
+pub static mut LParam_1: i32 = 0;
 '''
 
 
@@ -222,6 +222,12 @@ def main() -> int:
                 "patch_radio_output: the translation no longer asks "
                 "`force_mut` for `%s`" % name)
         text = text.replace(old, "(&mut *&raw mut %s)" % name)
+    # Pinned `long` is i32: the `*mut i32` parameter wants a raw pointer,
+    # not the `&mut i32` the generic lowering leaves.
+    if "(&mut *&raw mut LParam_1)" not in text:
+        raise SystemExit(
+            "patch_radio_output: the lowered `LParam_1` reference is missing")
+    text = text.replace("(&mut *&raw mut LParam_1)", "&raw mut LParam_1")
 
     # The shipped inline constructor, unless the translation already has one.
     if "fn construct(" not in text:

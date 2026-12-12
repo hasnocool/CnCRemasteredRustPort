@@ -52,9 +52,9 @@ extern int StubMessageBoxResult;
 extern "C" {
 void cnc_startup_td_reset();
 int cnc_startup_td_snapshot(int64_t * out, int len);
-void cnc_startup_td_set_ram_free(int64_t value);
+void cnc_startup_td_set_ram_free(int32_t value);
 void cnc_startup_td_set_parse_result(int value);
-void cnc_startup_td_set_disk_free(int64_t value);
+void cnc_startup_td_set_disk_free(int32_t value);
 void cnc_startup_td_set_config_available(int value);
 void cnc_startup_td_set_audio_result(int value);
 void cnc_startup_td_set_dde_game_info(int value);

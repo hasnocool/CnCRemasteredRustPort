@@ -58,7 +58,7 @@ GLOBALS = """
 // is not repeated here.
 // ---------------------------------------------------------------------------
 
-pub static mut Frame_0: std::cell::LazyCell<i64> =
+pub static mut Frame_0: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| 0);
 pub static mut GameToPlay_3: std::cell::LazyCell<GameEnum> =
     std::cell::LazyCell::new(|| GameEnum_GAME_NORMAL);
@@ -162,14 +162,14 @@ def assert_shape(text: str) -> None:
             "pub House: *mut HouseClass,",
             "pub Class: *const ObjectTypeClass,",
             "pub struct HouseClass {",
-            "pub NewUScan: u64,",
-            "pub NewActiveUScan: u64,",
-            "pub NewIScan: u64,",
-            "pub NewActiveIScan: u64,",
-            "pub NewAScan: u64,",
-            "pub NewActiveAScan: u64,",
-            "pub NewBScan: u64,",
-            "pub NewActiveBScan: u64,",
+            "pub NewUScan: u32,",
+            "pub NewActiveUScan: u32,",
+            "pub NewIScan: u32,",
+            "pub NewActiveIScan: u32,",
+            "pub NewAScan: u32,",
+            "pub NewActiveAScan: u32,",
+            "pub NewBScan: u32,",
+            "pub NewActiveBScan: u32,",
             "pub unsafe fn AI(this: *mut Self)",
             "pub unsafe fn Clear_Recently_Created_Bits(this: *mut Self)"):
         if member not in text:
@@ -204,15 +204,16 @@ def assert_shape(text: str) -> None:
     if last >= clear:
         fail("the AI body no longer precedes Clear_Recently_Created_Bits")
 
+    # cnc_long pin: scan words cnc_ulong -> u32 (ops now `= (((x as i64)|...) as u32`, was `|=`), timer/Frame cnc_long -> i32 (was u64/i64).
     for marker in (
-            "NewUScan |=",
-            "NewActiveUScan |=",
-            "NewIScan |=",
-            "NewActiveIScan |=",
-            "NewAScan |=",
-            "NewActiveAScan |=",
-            "NewBScan |=",
-            "NewActiveBScan |=",
+            "NewUScan = (((",
+            "NewActiveUScan = (((",
+            "NewIScan = (((",
+            "NewActiveIScan = (((",
+            "NewAScan = (((",
+            "NewActiveAScan = (((",
+            "NewBScan = (((",
+            "NewActiveBScan = (((",
             "((1_i64) << ((*(*unit).Class).Type))",
             "IsRecentlyCreated = (false as u32)"):
         if marker not in text:
@@ -221,8 +222,8 @@ def assert_shape(text: str) -> None:
     for marker in (
             "TCountDownTimerClass::Expired",
             "TCountDownTimerClass::operator_assign_4",
-            "pub Started: i64,",
-            "pub DelayTime: i64,",
+            "pub Started: i32,",
+            "pub DelayTime: i32,",
             "IRandom_2((a as i32), (b as i32))"):
         if marker not in text:
             fail("the timer/random closure is missing `%s`" % marker)

@@ -1,3 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // Stub closure for REDALERT/TENMGR.CPP (cnc_tenmgr): the reached
 // slice of the TEN arena SDK and connection machinery --
 // tenAr* recorders with scripted results, CommBufferClass queues
@@ -61,8 +66,8 @@ class ConnManClass {
 		virtual int Private_Num_Send(int id) { (void)id; return 0; }
 		virtual int Private_Num_Receive(int id) { (void)id; return 0; }
 		virtual void Reset_Response_Time(void) {}
-		virtual unsigned long Response_Time(void) { return 0; }
-		virtual void Set_Timing(unsigned long retrydelta, unsigned long maxretries, unsigned long timeout) { (void)retrydelta; (void)maxretries; (void)timeout; }
+		virtual cnc_ulong Response_Time(void) { return 0; }
+		virtual void Set_Timing(cnc_ulong retrydelta, cnc_ulong maxretries, cnc_ulong timeout) { (void)retrydelta; (void)maxretries; (void)timeout; }
 		virtual void Configure_Debug(int index, int type_offset, int type_size, char **names, int namestart, int namecount) { (void)index; (void)type_offset; (void)type_size; (void)names; (void)namestart; (void)namecount; }
 		virtual void Mono_Debug_Print(int index, int refresh) { (void)index; (void)refresh; }
 };
@@ -100,7 +105,7 @@ typedef void (*TenDebugRoutine)(int, char *);
 typedef void (*TenAlertRoutine)(int, int, char *);
 typedef void (*TenPregameRoutine)(char *, char *, char *, char *, char *, char *);
 typedef void (*TenIncomingRoutine)(int, void *, size_t);
-typedef void (*TenPlayerEnteredRoutine)(int, int, char *, char *, char *, long, char *);
+typedef void (*TenPlayerEnteredRoutine)(int, int, char *, char *, char *, cnc_long, char *);
 
 #ifdef __cplusplus
 extern "C" {

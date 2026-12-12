@@ -53,15 +53,16 @@ loudly.
 
 Usage: patch_heap_output.py IN.rs OUT.rs
 """
+import re
 import sys
 from pathlib import Path
 
-BASE_FIELDS = ("IsAllocated: u32,", "Size: i32,", "TotalCount: i32,",
+BASE_FIELDS = ("Bits: u32,", "Size: i32,", "TotalCount: i32,",
                "ActiveCount: i32,", "Buffer: *mut c_void,",
                "FreeFlag: BooleanVectorClass,")
 
 # The base prefix `TFixedIHeapClass` lost, in shipped field order.
-TFIXED_FIELDS = """    IsAllocated: u32,
+TFIXED_FIELDS = """    Bits: u32,
     Size: i32,
     TotalCount: i32,
     ActiveCount: i32,
@@ -214,6 +215,27 @@ def main() -> int:
     text = src.read_text()
 
     # The flattened structs, in shipped field order.
+    # `HEAP.H:72`'s `IsAllocated:1` lives in the packed `Bits` word (see
+    # the --bitfields manifest in prepare_heap.py). The normaliser packs
+    # only `FixedHeapClass`'s own declaration; `FixedIHeapClass` carries
+    # a flattened copy of the base field, renamed here to the same word.
+    fixedi_old = "pub struct FixedIHeapClass {\n    IsAllocated: u32,"
+    fixedi_new = "pub struct FixedIHeapClass {\n    Bits: u32,"
+    if text.count(fixedi_old) != 1:
+        raise SystemExit(
+            "patch_heap_output: FixedIHeapClass does not carry the flattened "
+            "IsAllocated field")
+    text = text.replace(fixedi_old, fixedi_new, 1)
+    if "pub Bits: u32," not in text and "    Bits: u32," not in text:
+        raise SystemExit(
+            "patch_heap_output: FixedHeapClass does not carry the packed Bits word")
+    for acc in ("get_IsAllocated", "set_IsAllocated"):
+        if not re.search(r"pub fn %s\(&(?:mut )?self[,)]" % acc, text):
+            raise SystemExit(
+                "patch_heap_output: the bitfield accessor %s is missing" % acc)
+    if re.search(r"\.IsAllocated\b", text):
+        raise SystemExit(
+            "patch_heap_output: an unpacked HEAP.H bitfield access survived")
     for name in ("FixedHeapClass", "FixedIHeapClass"):
         marker = "pub struct %s {" % name
         if text.count(marker) != 1:
@@ -227,18 +249,27 @@ def main() -> int:
     if "pub ActivePointers: DynamicVectorClass_void_ptr_," not in text:
         raise SystemExit("patch_heap_output: the derived struct lost ActivePointers")
 
-    # 1. Restore the base prefix `TFixedIHeapClass` lost.
+    # 1. Restore the base prefix `TFixedIHeapClass` lost. Older cpp2rust
+    # emitted it bare (only `ActivePointers`); current cpp2rust already
+    # flattens the base prefix in. Accept either shape, renaming the
+    # flattened `IsAllocated` copy to the packed `Bits` word.
     old_struct = ("pub struct TFixedIHeapClass {\n"
                   "    pub ActivePointers: DynamicVectorClass_void_ptr_,\n"
                   "}")
-    if text.count(old_struct) != 1:
+    flat_old = ("pub struct TFixedIHeapClass {\n"
+                "    IsAllocated: u32,\n")
+    flat_new = "pub struct TFixedIHeapClass {\n    Bits: u32,\n"
+    if text.count(old_struct) == 1:
+        text = text.replace(
+            old_struct,
+            "pub struct TFixedIHeapClass {\n" + TFIXED_FIELDS +
+            "    pub ActivePointers: DynamicVectorClass_void_ptr_,\n}", 1)
+    elif text.count(flat_old) == 1:
+        text = text.replace(flat_old, flat_new, 1)
+    else:
         raise SystemExit(
-            "patch_heap_output: TFixedIHeapClass is not the bare ActivePointers "
-            "struct")
-    text = text.replace(
-        old_struct,
-        "pub struct TFixedIHeapClass {\n" + TFIXED_FIELDS +
-        "    pub ActivePointers: DynamicVectorClass_void_ptr_,\n}", 1)
+            "patch_heap_output: TFixedIHeapClass is neither the bare "
+            "ActivePointers struct nor the flattened base prefix")
 
     # Publish the members the wrapper drives (the normaliser leaves private
     # `unsafe fn`; the wrapper is a sibling module and cannot see them).
@@ -250,7 +281,7 @@ def main() -> int:
 
     # 2. Restore the derived constructors.
     old_ctor = ("pub unsafe fn construct(this: *mut Self, mut size: i32) {\n"
-                "        \n"
+                "\n"
                 "    }")
     if text.count(old_ctor) != 1:
         raise SystemExit(

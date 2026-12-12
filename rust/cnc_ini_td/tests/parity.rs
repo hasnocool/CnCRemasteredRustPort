@@ -44,9 +44,9 @@ fn fixed_conversions() {
 #[test]
 fn add_crc_sequence() {
     let _g = LOCK.lock().unwrap();
-    let mut crc: u64 = 0;
+    let mut crc: u32 = 0;
     for b in b"SCG01EA.INI" {
-        unsafe { Add_CRC_12(&mut crc, *b as u64) };
+        unsafe { Add_CRC_12(&mut crc, *b as u32) };
     }
     assert_eq!(crc, 150889);
 }

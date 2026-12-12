@@ -1,16 +1,16 @@
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 /***********************************************************************************************
@@ -88,7 +88,7 @@ WWMouseClass::WWMouseClass(GraphicViewPortClass *scr, int mouse_max_width, int m
 	EraseFlags		= FALSE;
 
 	_Mouse			= this;
-	
+
 	// Add TIME_KILL_SYNCHRONOUS flag. ST - 2/13/2019 5:07PM
 	//TimerHandle = timeSetEvent( 1000/60 , 1 , ::Process_Mouse, 0 , TIME_PERIODIC);
 	//TimerHandle = timeSetEvent( 1000/60 , 1 , ::Process_Mouse, 0 , TIME_PERIODIC | TIME_KILL_SYNCHRONOUS);		// Removed. ST - 2/13/2019 5:12PM
@@ -184,7 +184,7 @@ void WWMouseClass::Clear_Cursor_Clip(void)
 
 void WWMouseClass::Process_Mouse(void)
 {
-//ST - 1/3/2019 10:50AM	
+//ST - 1/3/2019 10:50AM
 	return;
 #if (0)
 	POINT 	pt;					// define a structure to hold current cursor pos
@@ -260,14 +260,14 @@ void WWMouseClass::Process_Mouse(void)
 
 void *WWMouseClass::Set_Cursor(int xhotspot, int yhotspot, void *cursor)
 {
-//ST - 1/3/2019 10:50AM	
+//ST - 1/3/2019 10:50AM
 	xhotspot;
 	yhotspot;
 	cursor;
 	return cursor;
 
 #if (0)
-	
+
 	//
 	// If the pointer to the cursor we got is invalid, or its the same as the
 	// currently set cursor then just return.
@@ -307,7 +307,7 @@ void *WWMouseClass::Set_Cursor(int xhotspot, int yhotspot, void *cursor)
 
 void WWMouseClass::Low_Hide_Mouse()
 {
-//ST - 1/3/2019 10:50AM	
+//ST - 1/3/2019 10:50AM
 #if (0)
 	if (!State) {
 		if (MouseBuffX != -1 || MouseBuffY != -1) {
@@ -341,7 +341,7 @@ void WWMouseClass::Low_Show_Mouse(int x, int y)
 	//
 	State--;
 
-//ST - 1/3/2019 10:50AM	
+//ST - 1/3/2019 10:50AM
 #if (0)
 
 	//
@@ -476,9 +476,9 @@ void WWMouseClass::Draw_Mouse(GraphicViewPortClass *scr)
 {
 	scr;
 	return;
-//ST - 1/3/2019 10:50AM	
+//ST - 1/3/2019 10:50AM
 #if (0)
-	
+
 	POINT pt;
 
 	if (State != 0) return;
@@ -533,7 +533,7 @@ void WWMouseClass::Draw_Mouse(GraphicViewPortClass *scr)
 
 void WWMouseClass::Erase_Mouse(GraphicViewPortClass *scr, int forced)
 {
-//ST - 1/3/2019 10:50AM	
+//ST - 1/3/2019 10:50AM
 	scr;
 	forced;
 	return;
@@ -583,7 +583,7 @@ void WWMouseClass::Erase_Mouse(GraphicViewPortClass *scr, int forced)
 			}
 	}
 	MouseUpdate--;
-  	EraseFlags = FALSE;
+	EraseFlags = FALSE;
 #endif
 }
 
@@ -714,7 +714,7 @@ int Get_Mouse_Y(void)
 	if (DLLForceMouseY >= 0) {
 		return DLLForceMouseY;
 	}
-	
+
 	if (!_Mouse) return(0);
 	return(_Mouse->Get_Mouse_Y());
 }

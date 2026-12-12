@@ -120,7 +120,7 @@ pub struct Record {
     pub OutListAdd_LastType: i32,
     pub OutListAdd_LastHouse: i32,
     pub OutListAdd_LastCoord: u32,
-    pub OutListAdd_LastData: i64,
+    pub OutListAdd_LastData: i32,
     pub OverlapList_Calls: i32,
     pub TargetLegal_Calls: i32,
     pub TargetLegal_Last: i32,
@@ -249,7 +249,7 @@ pub fn set_record_techno_can_demolish_return(value: i32) {
     unsafe { (*(&raw mut RECORD)).TechnoCanDemolish_Return = value }
 }
 
-pub fn rec_set_frame(value: i64) {
+pub fn rec_set_frame(value: i32) {
     unsafe {
         *std::cell::LazyCell::force_mut(&mut *&raw mut generated::Frame_17) = value;
     }
@@ -471,7 +471,7 @@ impl TechnoClass {
         _this: *mut Self,
         _from: *mut RadioClass,
         _message: RadioMessageType,
-        _param: *mut i64,
+        _param: *mut i32,
     ) -> RadioMessageType {
         RadioMessageType_RADIO_STATIC
     }
@@ -957,26 +957,26 @@ impl Foot {
     }
     pub fn set_flag(&mut self, which: u32, value: u32) {
         match which {
-            0 => self.inner.IsInitiated = value,
-            1 => self.inner.IsNewNavCom = value,
-            2 => self.inner.IsPlanningToLook = value,
-            3 => self.inner.IsDeploying = value,
-            4 => self.inner.IsFiring = value,
-            5 => self.inner.IsRotating = value,
-            6 => self.inner.IsDriving = value,
-            _ => self.inner.IsUnloading = value,
+            0 => self.inner.set_IsInitiated(value),
+            1 => self.inner.set_IsNewNavCom(value),
+            2 => self.inner.set_IsPlanningToLook(value),
+            3 => self.inner.set_IsDeploying(value),
+            4 => self.inner.set_IsFiring(value),
+            5 => self.inner.set_IsRotating(value),
+            6 => self.inner.set_IsDriving(value),
+            _ => self.inner.set_IsUnloading(value),
         }
     }
     pub fn flag(&self, which: u32) -> u32 {
         match which {
-            0 => self.inner.IsInitiated,
-            1 => self.inner.IsNewNavCom,
-            2 => self.inner.IsPlanningToLook,
-            3 => self.inner.IsDeploying,
-            4 => self.inner.IsFiring,
-            5 => self.inner.IsRotating,
-            6 => self.inner.IsDriving,
-            _ => self.inner.IsUnloading,
+            0 => self.inner.get_IsInitiated(),
+            1 => self.inner.get_IsNewNavCom(),
+            2 => self.inner.get_IsPlanningToLook(),
+            3 => self.inner.get_IsDeploying(),
+            4 => self.inner.get_IsFiring(),
+            5 => self.inner.get_IsRotating(),
+            6 => self.inner.get_IsDriving(),
+            _ => self.inner.get_IsUnloading(),
         }
     }
     pub fn set_primary_facing(&mut self, current: DirType, desired: DirType) {
@@ -1025,17 +1025,17 @@ impl Foot {
     pub fn head_to_coord(&self) -> u32 {
         self.inner.HeadToCoord
     }
-    pub fn set_path_delay(&mut self, started: i64, delay: i64) {
+    pub fn set_path_delay(&mut self, started: i32, delay: i32) {
         self.inner.PathDelay.Started = started;
         self.inner.PathDelay.DelayTime = delay;
     }
-    pub fn path_delay_time(&self) -> i64 {
+    pub fn path_delay_time(&self) -> i32 {
         unsafe { TCountDownTimerClass::Time(&raw const self.inner.PathDelay) }
     }
-    pub fn path_delay_started(&self) -> i64 {
+    pub fn path_delay_started(&self) -> i32 {
         self.inner.PathDelay.Started
     }
-    pub fn path_delay_delay(&self) -> i64 {
+    pub fn path_delay_delay(&self) -> i32 {
         self.inner.PathDelay.DelayTime
     }
     pub fn set_try_try_again(&mut self, value: i32) {
@@ -1136,7 +1136,7 @@ impl Foot {
         &mut self,
         from: *mut RadioClass,
         message: RadioMessageType,
-        param: &mut i64,
+        param: &mut i32,
     ) -> RadioMessageType {
         unsafe { FootClass::Receive_Message(&mut self.inner, from, message, param) }
     }
@@ -1241,7 +1241,7 @@ pub unsafe extern "C" fn cnc_foot_td_set_techno_can_demolish_return(value: i32) 
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_foot_td_set_frame(value: i64) {
+pub unsafe extern "C" fn cnc_foot_td_set_frame(value: i32) {
     rec_set_frame(value);
 }
 
@@ -1320,8 +1320,8 @@ pub unsafe extern "C" fn cnc_foot_td_house_set_is_human(house: *mut HouseClass, 
 #[no_mangle]
 pub unsafe extern "C" fn cnc_foot_td_house_set_blitz_time(
     house: *mut HouseClass,
-    started: i64,
-    delay: i64,
+    started: i32,
+    delay: i32,
 ) {
     (*house).BlitzTime.Started = started;
     (*house).BlitzTime.DelayTime = delay;
@@ -1555,24 +1555,24 @@ pub unsafe extern "C" fn cnc_foot_td_get_head_to_coord(foot: *const FootHandle) 
 #[no_mangle]
 pub unsafe extern "C" fn cnc_foot_td_set_path_delay(
     foot: *mut FootHandle,
-    started: i64,
-    delay: i64,
+    started: i32,
+    delay: i32,
 ) {
     (*foot).set_path_delay(started, delay);
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_foot_td_get_path_delay_time(foot: *const FootHandle) -> i64 {
+pub unsafe extern "C" fn cnc_foot_td_get_path_delay_time(foot: *const FootHandle) -> i32 {
     (*foot).path_delay_time()
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_foot_td_get_path_delay_started(foot: *const FootHandle) -> i64 {
+pub unsafe extern "C" fn cnc_foot_td_get_path_delay_started(foot: *const FootHandle) -> i32 {
     (*foot).path_delay_started()
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_foot_td_get_path_delay_delay(foot: *const FootHandle) -> i64 {
+pub unsafe extern "C" fn cnc_foot_td_get_path_delay_delay(foot: *const FootHandle) -> i32 {
     (*foot).path_delay_delay()
 }
 
@@ -1745,7 +1745,7 @@ pub unsafe extern "C" fn cnc_foot_td_receive_message(
     foot: *mut FootHandle,
     from: *mut c_void,
     message: u8,
-    param: *mut i64,
+    param: *mut i32,
 ) -> u8 {
     (*foot).receive_message(from as *mut RadioClass, message, &mut *param)
 }

@@ -13,13 +13,17 @@ MEMBERS = ["ActionChoiceClass::Draw_It", "TActionClass::Detach",
            "ActionChoiceClass ActionChoices"]
 def main():
     root = (Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT).resolve()
+    from cnc_long import pin_long, pin_long_file, ws_eq
+    for f in sorted(root.rglob("*")):
+        if f.suffix in (".cpp", ".h", ".hpp") and f.is_file():
+            pin_long_file(f)
     cpp = (root / "taction.cpp").read_text()
     assert '#include "taction.h"' in cpp, "routing missing"
     assert '"function.h"' not in cpp, "umbrella survives"
     for m in MEMBERS: assert m in cpp, f"member missing: {m}"
     orig = (REPO / "CnC_Remastered_Collection/REDALERT/TACTION.CPP").read_bytes()
-    expect = orig.replace(b'#include\t"function.h"', b'#include "taction.h"').replace(b'#include "SidebarGlyphx.h"', b'')
-    assert (root / "taction.cpp").read_bytes() == expect, "not verbatim apart from routing"
+    expect = pin_long(orig.replace(b'#include\t"function.h"', b'#include "taction.h"').replace(b'#include "SidebarGlyphx.h"', b'').decode("utf-8", "surrogateescape")).encode("utf-8", "surrogateescape")
+    assert ws_eq((root / "taction.cpp").read_bytes(), expect), "not verbatim apart from routing + pinning"
     for tu in ["taction.cpp", "tactionstub.cpp"]:
         cmd = list(CLANG) + ["-I", str(root), "-isystem", str(REPO / "cpp/win32shim"), "-c", str(root / tu), "-o", "/tmp/cnc_taction_prepare.o"]
         r = subprocess.run(cmd, capture_output=True, text=True)

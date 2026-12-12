@@ -1,6 +1,6 @@
 use std::ffi::{c_char, c_void};
 
-pub static mut Frame_26: std::cell::LazyCell<i64> =
+pub static mut Frame_26: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| 0);
 pub static mut Map_47: std::cell::LazyCell<MapClass> =
     std::cell::LazyCell::new(|| unsafe { std::mem::zeroed() });
@@ -67,6 +67,22 @@ pub static mut FontXSpacing_123: std::cell::LazyCell<i32> =
 pub static mut IsTheaterShape_134: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| false);
 
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub type KindType = u8;
 pub const KindType_KIND_NONE: KindType = 0;
 pub const KindType_KIND_CELL: KindType = 1;
@@ -1425,43 +1441,43 @@ pub struct FireDataStruct {
 #[repr(C)]
 #[derive(Copy, Clone, Default)]
 pub struct TCountDownTimerClass {
-    pub Started: i64,
-    pub DelayTime: i64,
+    pub Started: i32,
+    pub DelayTime: i32,
 }
 impl TCountDownTimerClass {
-    pub unsafe fn construct(this: *mut Self, mut set: i64) {
-        (&raw mut (*this).Started).write(0_i64);
-        (&raw mut (*this).DelayTime).write(0_i64);
+    pub unsafe fn construct(this: *mut Self, mut set: i32) {
+        (&raw mut (*this).Started).write(0_i32);
+        (&raw mut (*this).DelayTime).write(0_i32);
         (unsafe { TCountDownTimerClass::Set(this, set) });
     }
-    pub unsafe fn to_i64(this: *const Self) -> i64 {
+    pub unsafe fn to_i32(this: *const Self) -> i32 {
         return (unsafe { TCountDownTimerClass::Time(this) });
     }
-    pub unsafe fn Set(this: *mut Self, mut set: i64) {
+    pub unsafe fn Set(this: *mut Self, mut set: i32) {
         (*this).Started = (*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_26));
         (*this).DelayTime = set;
     }
     pub unsafe fn Clear(this: *mut Self) {
-        (*this).Started = (-1_i32 as i64);
-        (*this).DelayTime = 0_i64;
+        (*this).Started = -1_i32;
+        (*this).DelayTime = 0;
     }
-    pub unsafe fn Get_Start(this: *const Self) -> i64 {
+    pub unsafe fn Get_Start(this: *const Self) -> i32 {
         return ((*this).Started);
     }
-    pub unsafe fn Get_Delay(this: *const Self) -> i64 {
+    pub unsafe fn Get_Delay(this: *const Self) -> i32 {
         return ((*this).DelayTime);
     }
     pub unsafe fn Active(this: *const Self) -> bool {
-        return (((*this).Started) != (-1_i32 as i64));
+        return (((*this).Started) != (-1_i32));
     }
     pub unsafe fn Expired(this: *const Self) -> i32 {
-        return (((unsafe { TCountDownTimerClass::Time(this) }) == (0_i64)) as i32);
+        return (((unsafe { TCountDownTimerClass::Time(this) }) == (0)) as i32);
     }
-    pub unsafe fn Time(this: *const Self) -> i64 {
-        let mut remain: i64 = (((*this).DelayTime)
+    pub unsafe fn Time(this: *const Self) -> i32 {
+        let mut remain: i32 = (((*this).DelayTime)
             - ((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_26)) - ((*this).Started)));
-        if ((remain) < (0_i64)) {
-            remain = 0_i64;
+        if ((remain) < (0)) {
+            remain = 0;
         }
         return (remain);
     }
@@ -1478,7 +1494,7 @@ unsafe impl<T> Sync for ANIMATION_STAGES_27_SyncCell<T> {}
 unsafe impl<T> Send for ANIMATION_STAGES_27_SyncCell<T> {}
 
 unsafe fn __static_init_ANIMATION_STAGES_27() -> ANIMATION_STAGES_27_SyncCell<i32> {
-    ANIMATION_STAGES_27_SyncCell(unsafe {  102 
+    ANIMATION_STAGES_27_SyncCell(unsafe {  102
     })
 }
 
@@ -1532,8 +1548,8 @@ impl SuperClass {
 #[repr(C)]
 #[derive(Copy, Clone, Default)]
 pub struct CreditClass {
-    pub Credits: i64,
-    pub Current: i64,
+    pub Credits: i32,
+    pub Current: i32,
     pub IsToRedraw: u32,
     pub IsUp: u32,
     pub IsAudible: u32,
@@ -1542,11 +1558,11 @@ pub struct CreditClass {
 #[repr(C)]
 #[derive(Copy, Clone)]
 pub struct RegionClass {
-    pub Threat: i64,
+    pub Threat: i32,
 }
 impl RegionClass {
     pub unsafe fn Clear(this: *mut Self) {
-        (*this).Threat = 0_i64;
+        (*this).Threat = 0;
     }
 }
 impl Default for RegionClass {
@@ -1554,7 +1570,7 @@ impl Default for RegionClass {
         unsafe {
             {
                 let mut __v: RegionClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1621,7 +1637,7 @@ impl Default for FileClass {
         unsafe {
             {
                 let mut __v: FileClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1705,7 +1721,7 @@ impl Default for FacingClass {
         unsafe {
             {
                 let mut __v: FacingClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1729,7 +1745,7 @@ impl Default for StageClass {
         unsafe {
             {
                 let mut __v: StageClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1777,7 +1793,7 @@ impl Default for AbstractClass {
         unsafe {
             {
                 let mut __v: AbstractClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1817,7 +1833,7 @@ impl Default for ObjectClass {
         unsafe {
             {
                 let mut __v: ObjectClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1887,7 +1903,7 @@ impl Default for RadioClass {
         unsafe {
             {
                 let mut __v: RadioClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1971,7 +1987,7 @@ impl Default for TechnoClass {
         unsafe {
             {
                 let mut __v: TechnoClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1993,7 +2009,7 @@ impl Default for FlyClass {
         unsafe {
             {
                 let mut __v: FlyClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -2098,9 +2114,9 @@ impl FootClass {
         (&raw mut (*this).Group).write(0_u8);
         (&raw mut (*this).Member).write(std::ptr::null_mut());
         (&raw mut (*this).Path).write([(0 as c_char); 9]);
-        TCountDownTimerClass::construct(&raw mut (*this).PathDelay, 0_i64);
+        TCountDownTimerClass::construct(&raw mut (*this).PathDelay, 0);
         (&raw mut (*this).TryTryAgain).write(0);
-        TCountDownTimerClass::construct(&raw mut (*this).BaseAttackTimer, 0_i64);
+        TCountDownTimerClass::construct(&raw mut (*this).BaseAttackTimer, 0);
         (&raw mut (*this).HeadToCoord).write(0_u32);
         (&raw mut (*this).SaveLoadPadding).write([0_u8; 16]);
     }
@@ -2117,7 +2133,7 @@ unsafe impl<T> Sync for BACKUP_INTO_REFINERY_30_SyncCell<T> {}
 unsafe impl<T> Send for BACKUP_INTO_REFINERY_30_SyncCell<T> {}
 
 unsafe fn __static_init_BACKUP_INTO_REFINERY_30() -> BACKUP_INTO_REFINERY_30_SyncCell<i32> {
-    BACKUP_INTO_REFINERY_30_SyncCell(unsafe {  64 
+    BACKUP_INTO_REFINERY_30_SyncCell(unsafe {  64
     })
 }
 
@@ -2150,7 +2166,7 @@ unsafe impl<T> Sync for OUT_OF_REFINERY_31_SyncCell<T> {}
 unsafe impl<T> Send for OUT_OF_REFINERY_31_SyncCell<T> {}
 
 unsafe fn __static_init_OUT_OF_REFINERY_31() -> OUT_OF_REFINERY_31_SyncCell<i32> {
-    OUT_OF_REFINERY_31_SyncCell(unsafe {  65 
+    OUT_OF_REFINERY_31_SyncCell(unsafe {  65
     })
 }
 
@@ -2183,7 +2199,7 @@ unsafe impl<T> Sync for OUT_OF_WEAPON_FACTORY_32_SyncCell<T> {}
 unsafe impl<T> Send for OUT_OF_WEAPON_FACTORY_32_SyncCell<T> {}
 
 unsafe fn __static_init_OUT_OF_WEAPON_FACTORY_32() -> OUT_OF_WEAPON_FACTORY_32_SyncCell<i32> {
-    OUT_OF_WEAPON_FACTORY_32_SyncCell(unsafe {  66 
+    OUT_OF_WEAPON_FACTORY_32_SyncCell(unsafe {  66
     })
 }
 
@@ -2302,7 +2318,7 @@ impl Default for DriveClass {
         unsafe {
             {
                 let mut __v: DriveClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -2506,7 +2522,7 @@ impl Default for TarComClass {
         unsafe {
             {
                 let mut __v: TarComClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -2698,7 +2714,7 @@ pub struct InfantryClass {
     pub IsStoked: u32,
     pub IsProne: u32,
     pub IsBoxing: u32,
-    pub StopDriverFrame: i64,
+    pub StopDriverFrame: i32,
     pub Fear: u8,
     pub SaveLoadPadding: [u8; 32],
 }
@@ -2734,7 +2750,7 @@ impl Default for SmudgeClass {
         unsafe {
             {
                 let mut __v: SmudgeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -2760,7 +2776,7 @@ impl Default for OverlayClass {
         unsafe {
             {
                 let mut __v: OverlayClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -2780,7 +2796,7 @@ impl Default for WeaponTypeClass {
         unsafe {
             {
                 let mut __v: WeaponTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -2888,7 +2904,7 @@ impl Default for TerrainTypeClass {
         unsafe {
             {
                 let mut __v: TerrainTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -2921,7 +2937,7 @@ impl Default for TerrainClass {
         unsafe {
             {
                 let mut __v: TerrainClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -2938,7 +2954,7 @@ impl Default for WarheadTypeClass {
         unsafe {
             {
                 let mut __v: WarheadTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -2985,7 +3001,7 @@ impl Default for AnimClass {
         unsafe {
             {
                 let mut __v: AnimClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -3027,7 +3043,7 @@ impl Default for BulletClass {
         unsafe {
             {
                 let mut __v: BulletClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -3066,7 +3082,7 @@ impl Default for FactoryClass {
         unsafe {
             {
                 let mut __v: FactoryClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -3117,7 +3133,7 @@ unsafe impl<T> Sync for ACTION_WINLOSE_34_SyncCell<T> {}
 unsafe impl<T> Send for ACTION_WINLOSE_34_SyncCell<T> {}
 
 unsafe fn __static_init_ACTION_WINLOSE_34() -> ACTION_WINLOSE_34_SyncCell<i32> {
-    ACTION_WINLOSE_34_SyncCell(unsafe {  0 
+    ACTION_WINLOSE_34_SyncCell(unsafe {  0
     })
 }
 
@@ -3157,7 +3173,7 @@ impl Default for TriggerClass {
         unsafe {
             {
                 let mut __v: TriggerClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -3180,7 +3196,7 @@ impl Default for AbstractTypeClass {
         unsafe {
             {
                 let mut __v: AbstractTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -3237,7 +3253,7 @@ pub struct TechnoTypeClass {
     pub Cost: i32,
     pub Scenario: u8,
     pub Level: u8,
-    pub Pre: i64,
+    pub Pre: i32,
     pub Risk: i32,
     pub Reward: i32,
     pub MaxSpeed: MPHType,
@@ -3291,7 +3307,7 @@ pub struct BuildingTypeClass {
     pub Cost: i32,
     pub Scenario: u8,
     pub Level: u8,
-    pub Pre: i64,
+    pub Pre: i32,
     pub Risk: i32,
     pub Reward: i32,
     pub MaxSpeed: MPHType,
@@ -3312,7 +3328,7 @@ pub struct BuildingTypeClass {
     pub ExitPoint: u32,
     pub ExitList: *const i16,
     pub Type: StructType,
-    pub CanEnter: u64,
+    pub CanEnter: u32,
     pub StartFace: DirType,
     pub Capacity: u32,
     pub Power: i32,
@@ -3350,7 +3366,7 @@ unsafe impl<T> Sync for STEP_COUNT_36_SyncCell<T> {}
 unsafe impl<T> Send for STEP_COUNT_36_SyncCell<T> {}
 
 unsafe fn __static_init_STEP_COUNT_36() -> STEP_COUNT_36_SyncCell<i32> {
-    STEP_COUNT_36_SyncCell(unsafe {  28 
+    STEP_COUNT_36_SyncCell(unsafe {  28
     })
 }
 
@@ -3383,7 +3399,7 @@ unsafe impl<T> Sync for FULL_LOAD_CREDITS_37_SyncCell<T> {}
 unsafe impl<T> Send for FULL_LOAD_CREDITS_37_SyncCell<T> {}
 
 unsafe fn __static_init_FULL_LOAD_CREDITS_37() -> FULL_LOAD_CREDITS_37_SyncCell<i32> {
-    FULL_LOAD_CREDITS_37_SyncCell(unsafe {  700 
+    FULL_LOAD_CREDITS_37_SyncCell(unsafe {  700
     })
 }
 
@@ -3416,7 +3432,7 @@ unsafe impl<T> Sync for TIBERIUM_STEP_38_SyncCell<T> {}
 unsafe impl<T> Send for TIBERIUM_STEP_38_SyncCell<T> {}
 
 unsafe fn __static_init_TIBERIUM_STEP_38() -> TIBERIUM_STEP_38_SyncCell<i32> {
-    TIBERIUM_STEP_38_SyncCell(unsafe {  25 
+    TIBERIUM_STEP_38_SyncCell(unsafe {  25
     })
 }
 
@@ -3469,7 +3485,7 @@ pub struct UnitTypeClass {
     pub Cost: i32,
     pub Scenario: u8,
     pub Level: u8,
-    pub Pre: i64,
+    pub Pre: i32,
     pub Risk: i32,
     pub Reward: i32,
     pub MaxSpeed: MPHType,
@@ -3530,7 +3546,7 @@ pub struct InfantryTypeClass {
     pub Cost: i32,
     pub Scenario: u8,
     pub Level: u8,
-    pub Pre: i64,
+    pub Pre: i32,
     pub Risk: i32,
     pub Reward: i32,
     pub MaxSpeed: MPHType,
@@ -3587,7 +3603,7 @@ pub struct AircraftTypeClass {
     pub Cost: i32,
     pub Scenario: u8,
     pub Level: u8,
-    pub Pre: i64,
+    pub Pre: i32,
     pub Risk: i32,
     pub Reward: i32,
     pub MaxSpeed: MPHType,
@@ -3796,7 +3812,7 @@ pub struct TeamTypeClass {
 #[repr(C)]
 #[derive(Copy, Clone)]
 pub struct UnitTrackerClass {
-    pub UnitTotals: *mut i64,
+    pub UnitTotals: *mut i32,
     pub UnitCount: i32,
     pub InNetworkFormat: i32,
 }
@@ -3812,7 +3828,7 @@ impl Default for UnitTrackerClass {
         unsafe {
             {
                 let mut __v: UnitTrackerClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -3902,7 +3918,7 @@ impl Default for SidebarClass {
         unsafe {
             {
                 let mut __v: SidebarClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -3921,7 +3937,7 @@ impl Default for PowerClass {
         unsafe {
             {
                 let mut __v: PowerClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -3963,7 +3979,7 @@ pub struct MapClass {
     pub MapCellY: i32,
     pub MapCellWidth: i32,
     pub MapCellHeight: i32,
-    pub TotalValue: i64,
+    pub TotalValue: i32,
     pub XSize: i32,
     pub YSize: i32,
     pub Size: i32,
@@ -3994,7 +4010,7 @@ impl Default for MapClass {
         unsafe {
             {
                 let mut __v: MapClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -4021,7 +4037,7 @@ impl Default for DifficultyClass {
         unsafe {
             {
                 let mut __v: DifficultyClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -4066,7 +4082,7 @@ impl Default for RulesClass {
         unsafe {
             {
                 let mut __v: RulesClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -4082,7 +4098,7 @@ impl Default for SessionClass {
         unsafe {
             {
                 let mut __v: SessionClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -4091,7 +4107,7 @@ impl Default for SessionClass {
 #[repr(C)]
 #[derive(Copy, Clone)]
 pub struct ScenarioClass {
-    pub Scenario: i64,
+    pub Scenario: i32,
     pub Waypoint: [i32; 26],
 }
 impl Default for ScenarioClass {
@@ -4099,7 +4115,7 @@ impl Default for ScenarioClass {
         unsafe {
             {
                 let mut __v: ScenarioClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -4122,13 +4138,13 @@ pub struct HouseClass {
     pub IsStarted: u32,
     pub IsToDie: u32,
     pub IsRecalcNeeded: u32,
-    pub Tiberium: i64,
-    pub Capacity: i64,
-    pub Credits: i64,
+    pub Tiberium: i32,
+    pub Capacity: i32,
+    pub Credits: i32,
     pub Power: i32,
     pub Drain: i32,
-    pub BScan: u64,
-    pub ActiveBScan: u64,
+    pub BScan: u32,
+    pub ActiveBScan: u32,
     pub CurBuildings: u32,
     pub AircraftFactories: i32,
     pub InfantryFactories: i32,
@@ -4138,10 +4154,10 @@ pub struct HouseClass {
     pub BuildingTotals: *mut UnitTrackerClass,
     pub UnitTotals: *mut UnitTrackerClass,
     pub AircraftTotals: *mut UnitTrackerClass,
-    pub UScan: u64,
-    pub ActiveUScan: u64,
-    pub AScan: u64,
-    pub ActiveAScan: u64,
+    pub UScan: u32,
+    pub ActiveUScan: u32,
+    pub AScan: u32,
+    pub ActiveAScan: u32,
     pub Difficulty: DiffType,
     pub AirspeedBias: f32,
     pub CostBias: f32,
@@ -4178,7 +4194,7 @@ unsafe impl<T> Sync for PRIMARY_43_SyncCell<T> {}
 unsafe impl<T> Send for PRIMARY_43_SyncCell<T> {}
 
 unsafe fn __static_init_PRIMARY_43() -> PRIMARY_43_SyncCell<i32> {
-    PRIMARY_43_SyncCell(unsafe {  0 
+    PRIMARY_43_SyncCell(unsafe {  0
     })
 }
 
@@ -4211,7 +4227,7 @@ unsafe impl<T> Sync for ARCHIVE_44_SyncCell<T> {}
 unsafe impl<T> Send for ARCHIVE_44_SyncCell<T> {}
 
 unsafe fn __static_init_ARCHIVE_44() -> ARCHIVE_44_SyncCell<i32> {
-    ARCHIVE_44_SyncCell(unsafe {  1 
+    ARCHIVE_44_SyncCell(unsafe {  1
     })
 }
 
@@ -4244,7 +4260,7 @@ unsafe impl<T> Sync for SELL_45_SyncCell<T> {}
 unsafe impl<T> Send for SELL_45_SyncCell<T> {}
 
 unsafe fn __static_init_SELL_45() -> SELL_45_SyncCell<i32> {
-    SELL_45_SyncCell(unsafe {  2 
+    SELL_45_SyncCell(unsafe {  2
     })
 }
 
@@ -4304,7 +4320,7 @@ impl Default for EventClass {
         unsafe {
             {
                 let mut __v: EventClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -4345,7 +4361,7 @@ impl Default for SpecialClass {
         unsafe {
             {
                 let mut __v: SpecialClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -4394,7 +4410,7 @@ impl Default for BaseNodeClass {
         unsafe {
             {
                 let mut __v: BaseNodeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -4461,8 +4477,8 @@ pub unsafe fn Coord_Sub_145(mut coord1: u32, mut coord2: u32) -> u32 {
 pub unsafe fn XYPixel_Coord_146(mut x: i32, mut y: i32) -> u32 {
     return (unsafe {
         XY_Coord_129(
-            ((((x as i64) * (256_i64)) / (24_i64)) as i32),
-            ((((y as i64) * (256_i64)) / (24_i64)) as i32),
+            ((((x as i32) * (256 as i32)) / (24 as i32)) as i32),
+            ((((y as i32) * (256 as i32)) / (24 as i32)) as i32),
         )
     });
 }
@@ -4565,15 +4581,93 @@ impl AnimClass {
 #[repr(C)]
 #[derive(Copy, Clone, Default)]
 pub struct anon_154 {
-    pub Center: u32,
-    pub NW: u32,
-    pub NE: u32,
-    pub SW: u32,
-    pub SE: u32,
-    pub Vehicle: u32,
-    pub Monolith: u32,
-    pub Building: u32,
+    /// Packed bitfields: Center bits 0..1, NW bits 1..2, NE bits 2..3, SW bits 3..4, SE bits 4..5, Vehicle bits 5..6, Monolith bits 6..7, Building bits 7..8.
+    pub Bits: u32,
 }
+
+impl anon_154 {
+    #[inline]
+    pub fn get_Center(&self) -> u32 {
+        (((self.Bits >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_Center(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_NW(&self) -> u32 {
+        (((self.Bits >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_NW(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_NE(&self) -> u32 {
+        (((self.Bits >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_NE(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_SW(&self) -> u32 {
+        (((self.Bits >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_SW(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+    #[inline]
+    pub fn get_SE(&self) -> u32 {
+        (((self.Bits >> 4) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_SE(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 4)) | ((((value & 0x1u32) as u32)) << 4);
+    }
+
+    #[inline]
+    pub fn get_Vehicle(&self) -> u32 {
+        (((self.Bits >> 5) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_Vehicle(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 5)) | ((((value & 0x1u32) as u32)) << 5);
+    }
+
+    #[inline]
+    pub fn get_Monolith(&self) -> u32 {
+        (((self.Bits >> 6) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_Monolith(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 6)) | ((((value & 0x1u32) as u32)) << 6);
+    }
+
+    #[inline]
+    pub fn get_Building(&self) -> u32 {
+        (((self.Bits >> 7) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_Building(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 7)) | ((((value & 0x1u32) as u32)) << 7);
+    }
+
+}
+
 #[repr(C)]
 #[derive(Copy, Clone)]
 pub union anon_153 {
@@ -4678,7 +4772,7 @@ pub unsafe fn Cell_Techno(this: *const Self, mut x: i32, mut y: i32) -> *mut Tec
         let mut object: *mut ObjectClass = std::ptr::null_mut();
         let mut click: u32 = 0_u32;
         let mut close: *mut TechnoClass = std::ptr::null_mut();
-        let mut distance: i64 = 0_i64;
+        let mut distance: i32 = 0;
         click = (unsafe {
             let _x: i32 = (unsafe { Pixel_To_Lepton_151(x) });
             let _y: i32 = (unsafe { Pixel_To_Lepton_151(y) });
@@ -4689,12 +4783,12 @@ pub unsafe fn Cell_Techno(this: *const Self, mut x: i32, mut y: i32) -> *mut Tec
             'loop_: while (!(object).is_null()) && ((*object).IsActive != 0) {
                 if (unsafe { ObjectClass::Is_Techno(&raw const (*(object).cast_const())) }) {
                     let mut coord: u32 = 0_u32;
-                    let mut dist: i64 = 0_i64;
+                    let mut dist: i32 = 0_i32;
                     coord = ((((unsafe {
                         ObjectClass::Center_Coord(&raw const (*(object).cast_const()))
                     }) as i64)
                         & (16711935_i64)) as u32);
-                    dist = ((unsafe { Distance_157(coord, click) }) as i64);
+                    dist = (unsafe { Distance_157(coord, click) });
                     if (!(!(close).is_null())) || ((dist) < (distance)) {
                         close = (object as *mut TechnoClass);
                         distance = dist;
@@ -4932,17 +5026,17 @@ pub unsafe fn Occupy_Down(this: *mut Self, mut object: *mut ObjectClass) {
         'switch: {
             match { ((unsafe { AbstractClass::What_Am_I(&raw const (*( object as *const AbstractClass))) }) as i32) } {
                 __v if __v == (RTTIType_RTTI_BUILDING as i32) => {
-                    (*this).Flag.Composite |= (1 << 7);
+                    (*this).Flag.Occupy.set_Building( (true as u32));
                     break 'switch;
                 }
                 __v if __v == (RTTIType_RTTI_AIRCRAFT as i32)
                     || __v == (RTTIType_RTTI_UNIT as i32) =>
                 {
-                    (*this).Flag.Composite |= (1 << 5);
+                    (*this).Flag.Occupy.set_Vehicle( (true as u32));
                     break 'switch;
                 }
                 __v if __v == (RTTIType_RTTI_TERRAIN as i32) => {
-                    (*this).Flag.Composite |= (1 << 6);
+                    (*this).Flag.Occupy.set_Monolith( (true as u32));
                     break 'switch;
                 }
                 _ => {
@@ -4982,17 +5076,17 @@ pub unsafe fn Occupy_Up(this: *mut Self, mut object: *mut ObjectClass) {
         'switch: {
             match { ((unsafe { AbstractClass::What_Am_I(&raw const (*( object as *const AbstractClass))) }) as i32) } {
                 __v if __v == (RTTIType_RTTI_BUILDING as i32) => {
-                    (*this).Flag.Composite &= !((1) << 7);
+                    (*this).Flag.Occupy.set_Building( (false as u32));
                     break 'switch;
                 }
                 __v if __v == (RTTIType_RTTI_AIRCRAFT as i32)
                     || __v == (RTTIType_RTTI_UNIT as i32) =>
                 {
-                    (*this).Flag.Composite &= !((1) << 5);
+                    (*this).Flag.Occupy.set_Vehicle( (false as u32));
                     break 'switch;
                 }
                 __v if __v == (RTTIType_RTTI_TERRAIN as i32) => {
-                    (*this).Flag.Composite &= !((1) << 6);
+                    (*this).Flag.Occupy.set_Monolith( (false as u32));
                     break 'switch;
                 }
                 _ => {
@@ -5765,7 +5859,7 @@ pub unsafe fn Closest_Free_Spot(this: *const Self, mut coord: u32, mut any: bool
         (unsafe { CellClass::Validate(this) });
         let mut spot_index: i32 = (unsafe { CellClass::Spot_Index(coord) });
         coord = ((coord as i64) & 4278255360_i64) as u32;
-        if (!(any)) && ((((*this).Flag.Composite & ((1) << 5)) != 0) || (((*this).Flag.Composite & ((1) << 6)) != 0)) {
+        if (!(any)) && (((*this).Flag.Occupy.get_Vehicle() != 0) || ((*this).Flag.Occupy.get_Monolith() != 0)) {
             return (0 as u32);
         }
         if (any) || (unsafe { CellClass::Is_Spot_Free(this, spot_index) }) {
@@ -5773,7 +5867,7 @@ pub unsafe fn Closest_Free_Spot(this: *const Self, mut coord: u32, mut any: bool
                 Coord_Add_167(
                     coord,
                     ((*std::cell::LazyCell::force_mut(&mut *&raw mut StoppingCoordAbs_91))
-                        [(spot_index) as usize] as i64),
+                        [(spot_index) as usize] as i32),
                 )
             });
         }
@@ -5797,7 +5891,7 @@ pub unsafe fn Closest_Free_Spot(this: *const Self, mut coord: u32, mut any: bool
                                 coord,
                                 ((*std::cell::LazyCell::force_mut(
                                     &mut *&raw mut StoppingCoordAbs_91,
-                                ))[(pos) as usize] as i64),
+                                ))[(pos) as usize] as i32),
                             )
                         });
                     }
@@ -5905,7 +5999,7 @@ pub unsafe fn Adjust_Threat(this: *mut Self, mut house: HousesType, mut threat_v
             });
         }
     }
-pub unsafe fn Tiberium_Adjust(this: *mut Self, mut pregame: bool) -> i64 {
+pub unsafe fn Tiberium_Adjust(this: *mut Self, mut pregame: bool) -> i32 {
         (unsafe { CellClass::Validate((this).cast_const()) });
         if (((*this).Overlay as i32) != (OverlayType_OVERLAY_NONE as i32)) {
             if (((*(unsafe { OverlayTypeClass::As_Reference((*this).Overlay) })).Land as i32)
@@ -5952,12 +6046,11 @@ pub unsafe fn Tiberium_Adjust(this: *mut Self, mut pregame: bool) -> i64 {
                 }
                 (*this).OverlayData = ((*_adj_169_get_mut())
                     [(count) as usize] as u8);
-                return (((((*this).OverlayData as i32) + (1))
-                    * (*TIBERIUM_STEP_38_get_mut()))
-                    as i64);
+                return ((((*this).OverlayData as i32) + (1))
+                    * (*TIBERIUM_STEP_38_get_mut()));
             }
         }
-        return ((0) as i64);
+        return (0);
     }
 pub unsafe fn Goodie_Check(
         this: *mut Self,
@@ -6005,11 +6098,10 @@ pub unsafe fn Goodie_Check(
                         || (!((*(*object).House).BScan != 0)))
                 {
                     what = -1_i32;
-                    if ((((*(*object).House).BScan)
-                        & ((((1_i64) << (StructType_STRUCT_CONST as i32))
-                            | ((1_i64) << (StructType_STRUCT_REFINERY as i32)))
-                            as u64))
-                        == (((1_i64) << (StructType_STRUCT_CONST as i32)) as u64))
+                    if ((((*(*object).House).BScan as i64)
+                        & (((1_i64) << (StructType_STRUCT_CONST as i32))
+                            | ((1_i64) << (StructType_STRUCT_REFINERY as i32))))
+                        == ((1_i64) << (StructType_STRUCT_CONST as i32)))
                         && ((unsafe {
                             HouseClass::Available_Money(
                                 &raw const (*((*object).House).cast_const()),
@@ -6017,17 +6109,17 @@ pub unsafe fn Goodie_Check(
                         }) < ((*(unsafe {
                             BuildingTypeClass::As_Reference(StructType_STRUCT_REFINERY)
                         }))
-                        .Cost as i64))
+                        .Cost))
                     {
                         what = (anon_170_MONEY as i32);
                     }
                     if (((((unsafe { Random_Pick_149(0, 1) }) == (0))
                         && ((*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerBases_77))
                             != 0))
-                        && (!((((*(*object).House).UScan)
-                            & (((1_i64) << (UnitType_UNIT_MCV as i32)) as u64))
+                        && (!((((*(*object).House).UScan as i64)
+                            & ((1_i64) << (UnitType_UNIT_MCV as i32)))
                             != 0)))
-                        && (((*(*object).House).BScan) == (0_u64)))
+                        && (((*(*object).House).BScan) == (0_u32)))
                         && (((unsafe {
                             HouseClass::Available_Money(
                                 &raw const (*((*object).House).cast_const()),
@@ -6311,34 +6403,32 @@ pub unsafe fn Goodie_Check(
                                 if ((((*std::cell::LazyCell::force_mut(
                                     &mut *&raw mut MPlayerBases_77,
                                 )) != 0)
-                                    && (!((((*(*object).House).UScan)
-                                        & (((1_i64) << (UnitType_UNIT_MCV as i32)) as u64))
+                                    && (!((((*(*object).House).UScan as i64)
+                                        & ((1_i64) << (UnitType_UNIT_MCV as i32)))
                                         != 0)))
-                                    && (((*(*object).House).BScan) == (0_u64)))
+                                    && (((*(*object).House).BScan) == (0_u32)))
                                     && ((unsafe {
                                         HouseClass::Available_Money(
                                             &raw const (*((*object).House).cast_const()),
                                         )
-                                    }) > ((((*(unsafe {
+                                    }) > (((*(unsafe {
                                         BuildingTypeClass::As_Reference(StructType_STRUCT_REFINERY)
                                     }))
                                     .Cost)
                                         + ((*(unsafe {
                                             BuildingTypeClass::As_Reference(StructType_STRUCT_POWER)
                                         }))
-                                        .Cost))
-                                        as i64))
+                                        .Cost)))
                                 {
                                     utp =
                                         (unsafe { UnitTypeClass::As_Reference(UnitType_UNIT_MCV) });
                                 }
                                 if ((!(!(utp).is_null()))
-                                    && ((((*(*object).House).BScan)
-                                        & (((1_i64) << (StructType_STRUCT_REFINERY as i32))
-                                            as u64))
+                                    && ((((*(*object).House).BScan as i64)
+                                        & ((1_i64) << (StructType_STRUCT_REFINERY as i32)))
                                         != 0))
-                                    && (!((((*(*object).House).UScan)
-                                        & (((1_i64) << (UnitType_UNIT_HARVESTER as i32)) as u64))
+                                    && (!((((*(*object).House).UScan as i64)
+                                        & ((1_i64) << (UnitType_UNIT_HARVESTER as i32)))
                                         != 0))
                                 {
                                     utp = (unsafe {
@@ -6389,7 +6479,7 @@ pub unsafe fn Goodie_Check(
                                     {
                                         let mut __p = unit;
                                         if !__p.is_null() {
-                                            
+
                                             ::std::mem::drop(Box::from_raw(__p))
                                         }
                                     };
@@ -6752,7 +6842,7 @@ pub unsafe fn Goodie_Check(
                                 {
                                     let mut __p = unit;
                                     if !__p.is_null() {
-                                        
+
                                         ::std::mem::drop(Box::from_raw(__p))
                                     }
                                 };
@@ -7145,7 +7235,7 @@ unsafe impl<T> Sync for _even_162_SyncCell<T> {}
 unsafe impl<T> Send for _even_162_SyncCell<T> {}
 
 unsafe fn __static_init__even_162() -> _even_162_SyncCell<[FacingType; 5]> {
-    _even_162_SyncCell(unsafe { 
+    _even_162_SyncCell(unsafe {
     [
         FacingType_FACING_N,
         FacingType_FACING_S,
@@ -7186,7 +7276,7 @@ unsafe impl<T> Sync for _odd_163_SyncCell<T> {}
 unsafe impl<T> Send for _odd_163_SyncCell<T> {}
 
 unsafe fn __static_init__odd_163() -> _odd_163_SyncCell<[FacingType; 5]> {
-    _odd_163_SyncCell(unsafe { 
+    _odd_163_SyncCell(unsafe {
     [
         FacingType_FACING_N,
         FacingType_FACING_NE,
@@ -7228,7 +7318,7 @@ unsafe impl<T> Sync for _offsets_164_SyncCell<T> {}
 unsafe impl<T> Send for _offsets_164_SyncCell<T> {}
 
 unsafe fn __static_init__offsets_164() -> _offsets_164_SyncCell<[FacingType; 5]> {
-    _offsets_164_SyncCell(unsafe { 
+    _offsets_164_SyncCell(unsafe {
         [
             FacingType_FACING_N,
             FacingType_FACING_E,
@@ -7236,7 +7326,7 @@ unsafe fn __static_init__offsets_164() -> _offsets_164_SyncCell<[FacingType; 5]>
             FacingType_FACING_W,
             FacingType_FACING_NONE,
         ]
-    
+
     })
 }
 
@@ -7270,7 +7360,7 @@ unsafe impl<T> Sync for _sequence_165_SyncCell<T> {}
 unsafe impl<T> Send for _sequence_165_SyncCell<T> {}
 
 unsafe fn __static_init__sequence_165() -> _sequence_165_SyncCell<[[u8; 4]; 5]> {
-    _sequence_165_SyncCell(unsafe { 
+    _sequence_165_SyncCell(unsafe {
     [
         [1_u8, 2_u8, 3_u8, 4_u8],
         [0_u8, 2_u8, 3_u8, 4_u8],
@@ -7311,14 +7401,14 @@ unsafe impl<T> Sync for _alternate_166_SyncCell<T> {}
 unsafe impl<T> Send for _alternate_166_SyncCell<T> {}
 
 unsafe fn __static_init__alternate_166() -> _alternate_166_SyncCell<[[u8; 4]; 4]> {
-    _alternate_166_SyncCell(unsafe { 
+    _alternate_166_SyncCell(unsafe {
         [
             [1_u8, 2_u8, 3_u8, 4_u8],
             [2_u8, 3_u8, 4_u8, 1_u8],
             [3_u8, 4_u8, 1_u8, 2_u8],
             [4_u8, 1_u8, 2_u8, 3_u8],
         ]
-    
+
     })
 }
 
@@ -7352,7 +7442,7 @@ unsafe impl<T> Sync for _adj_169_SyncCell<T> {}
 unsafe impl<T> Send for _adj_169_SyncCell<T> {}
 
 unsafe fn __static_init__adj_169() -> _adj_169_SyncCell<[i32; 9]> {
-    _adj_169_SyncCell(unsafe {  [0, 1, 3, 4, 6, 7, 8, 10, 11] 
+    _adj_169_SyncCell(unsafe {  [0, 1, 3, 4, 6, 7, 8, 10, 11]
     })
 }
 
@@ -7403,7 +7493,7 @@ unsafe impl<T> Sync for _what_171_SyncCell<T> {}
 unsafe impl<T> Send for _what_171_SyncCell<T> {}
 
 unsafe fn __static_init__what_171() -> _what_171_SyncCell<[i32; 34]> {
-    _what_171_SyncCell(unsafe { 
+    _what_171_SyncCell(unsafe {
     [
         (anon_170_DARKNESS as i32),
         (anon_170_DARKNESS as i32),
@@ -7473,7 +7563,7 @@ unsafe impl<T> Sync for _inf_172_SyncCell<T> {}
 unsafe impl<T> Send for _inf_172_SyncCell<T> {}
 
 unsafe fn __static_init__inf_172() -> _inf_172_SyncCell<[InfantryType; 12]> {
-    _inf_172_SyncCell(unsafe { 
+    _inf_172_SyncCell(unsafe {
         [
             InfantryType_INFANTRY_E1,
             InfantryType_INFANTRY_E1,
@@ -7488,7 +7578,7 @@ unsafe fn __static_init__inf_172() -> _inf_172_SyncCell<[InfantryType; 12]> {
             InfantryType_INFANTRY_E7,
             InfantryType_INFANTRY_RAMBO,
         ]
-    
+
     })
 }
 

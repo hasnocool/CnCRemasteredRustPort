@@ -36,7 +36,7 @@ import sys
 from pathlib import Path
 
 RAFT = r'''
-pub static mut Frame_26: std::cell::LazyCell<i64> =
+pub static mut Frame_26: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| 0);
 pub static mut Map_47: std::cell::LazyCell<MapClass> =
     std::cell::LazyCell::new(|| unsafe { std::mem::zeroed() });
@@ -300,19 +300,31 @@ def main():
         r"\1(&mut damage as *mut u32 as *mut i32),",
         flags=re.S, why="Take_Damage damage cast", required=False)
     # The Flag union's Occupy bitfields alias Composite in the shipped
-    # layout (Center=bit0 .. Building=bit7); the translator modelled the
-    # bitfields as independent u32s, so spell every access as a bit
-    # operation on the Composite byte.
-    for _field, _bit in (("Building", 7), ("Vehicle", 5), ("Monolith", 6)):
-        sub(r"\(\*this\)\.Flag\.Occupy\." + _field + r" = \(true as u32\);",
-            "(*this).Flag.Composite |= (1 << %d);" % _bit,
-            why="Occupy.%s set" % _field)
-        sub(r"\(\*this\)\.Flag\.Occupy\." + _field + r" = \(false as u32\);",
-            "(*this).Flag.Composite &= !((1) << %d);" % _bit,
-            why="Occupy.%s clear" % _field)
-        sub(r"\(\(\*this\)\.Flag\.Occupy\." + _field + r" != 0\)",
-            "(((*this).Flag.Composite & ((1) << %d)) != 0)" % _bit,
-            why="Occupy.%s read" % _field, required=False)
+    # layout (Center=bit0 .. Building=bit7). The shared normalize pass
+    # (--bitfields, manifest from prepare_cell_td.py) lowers them to
+    # one Bits word with get_/set_ accessors; assert that shape and
+    # that no direct bitfield-field access survived.
+    if text.count("    pub Bits: u32,") != 1:
+        fail("Flag.Occupy Bits word count %d, expected 1"
+             % text.count("    pub Bits: u32,"))
+    for _field in ("Center", "NW", "NE", "SW", "SE",
+                   "Vehicle", "Monolith", "Building"):
+        for _prefix, _recv in (("get_", "&self"), ("set_", "&mut self")):
+            _needle = "pub fn %s%s(%s" % (_prefix, _field, _recv)
+            if _needle not in text:
+                fail("Flag.Occupy %s accessor missing" % _needle)
+    for _needle, _count in (
+            ("(*this).Flag.Occupy.set_Building(", 2),
+            ("(*this).Flag.Occupy.set_Vehicle(", 2),
+            ("(*this).Flag.Occupy.set_Monolith(", 2),
+            ("(*this).Flag.Occupy.get_Vehicle()", 1),
+            ("(*this).Flag.Occupy.get_Monolith()", 1)):
+        if text.count(_needle) != _count:
+            fail("`%s` occurs %d times, expected %d"
+                 % (_needle, text.count(_needle), _count))
+    if re.search(r"\.Occupy\.(?:Center|NW|NE|SW|SE|Vehicle|Monolith|Building)\b",
+                 text):
+        fail("direct Flag.Occupy bitfield access remains")
     # InfantryTypeClass's manual Default listed only its own fields.
     sub(r"^impl Default for InfantryTypeClass \{.*?^}\n",
         "impl Default for InfantryTypeClass {\n    fn default() -> Self {\n        unsafe { std::mem::zeroed() }\n    }\n}\n",

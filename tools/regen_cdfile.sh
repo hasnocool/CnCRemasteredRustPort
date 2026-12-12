@@ -10,18 +10,19 @@
 # compiling to 0 errors under the harness's flags (which include the shipped
 # `WIN32`, the define that makes the measured 158 lines the live set).
 #
-# `tools/patch_cdfile_output.py` is the second post-step and asserts the shape:
-# it hoists the base's three fields to the derived's offset zero, spells the
-# qualified base calls' receiver cast, publishes the fields, moves the `libc`
-# spellings onto `cnc_support::libcshim`, routes `strcat`/`strtok` at the
-# crate's own string routines, and rebinds the CD probe at the crate's
-# `#[no_mangle]` symbol.
+# `tools/normalize_cpp2rust.py` hoists the base's three fields to the
+# derived's offset zero via hierarchy.json (hoist_only).
+# `tools/patch_cdfile_output.py` is the second post-step and asserts the
+# shape: it spells the qualified base calls' receiver cast, publishes the
+# fields, moves the `libc` spellings onto `cnc_support::libcshim`, routes
+# `strcat`/`strtok` at the crate's own string routines, and rebinds the CD
+# probe at the crate's `#[no_mangle]` symbol.
 set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$root"
 export PATH="$HOME/.cargo/bin:$PATH"
 
-cpp2rust="${CPP2RUST:-/tmp/opencode/cpp2rust/build/cpp2rust/cpp2rust}"
+cpp2rust="${CPP2RUST:-$root/tools/run_cpp2rust.sh}"
 [[ -x "$cpp2rust" ]] || { echo "cpp2rust not found (set CPP2RUST=...)" >&2; exit 1; }
 
 python3 "$root/tools/prepare_cdfile.py" cpp/extracted/cdfile
@@ -33,7 +34,7 @@ JSON2
 rm -f cdfile.raw.rs
 "$cpp2rust" --model=unsafe --dir=. -o cdfile.raw.rs
 cd "$root"
-python3 tools/normalize_cpp2rust.py cpp/extracted/cdfile/cdfile.raw.rs /tmp/cnc_cdfile.1.rs
+python3 tools/normalize_cpp2rust.py cpp/extracted/cdfile/cdfile.raw.rs /tmp/cnc_cdfile.1.rs --hierarchy cpp/extracted/cdfile/hierarchy.json
 python3 tools/patch_cdfile_output.py /tmp/cnc_cdfile.1.rs /tmp/cnc_cdfile.2.rs
 cp /tmp/cnc_cdfile.2.rs rust/cnc_cdfile/src/generated.rs
 cp cpp/extracted/cdfile/cdfile.raw.rs rust/cnc_cdfile/generated/cdfile.raw.rs

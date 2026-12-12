@@ -11,7 +11,7 @@ unsafe impl<T> Sync for Common_SyncCell<T> {}
 unsafe impl<T> Send for Common_SyncCell<T> {}
 
 unsafe fn __static_init_Common_0() -> Common_SyncCell<[c_char; 16]> {
-    Common_SyncCell(unsafe { 
+    Common_SyncCell(unsafe {
         [
             (' ' as c_char),
             ('e' as c_char),
@@ -30,7 +30,7 @@ unsafe fn __static_init_Common_0() -> Common_SyncCell<[c_char; 16]> {
             ('p' as c_char),
             ('m' as c_char),
         ]
-    
+
     })
 }
 
@@ -63,7 +63,7 @@ unsafe impl<T> Sync for Dipthong_SyncCell<T> {}
 unsafe impl<T> Send for Dipthong_SyncCell<T> {}
 
 unsafe fn __static_init_Dipthong_1() -> Dipthong_SyncCell<[[c_char; 8]; 16]> {
-    Dipthong_SyncCell(unsafe { 
+    Dipthong_SyncCell(unsafe {
         [
             [
                 ('t' as c_char),
@@ -226,7 +226,7 @@ unsafe fn __static_init_Dipthong_1() -> Dipthong_SyncCell<[[c_char; 8]; 16]> {
                 ('m' as c_char),
             ],
         ]
-    
+
     })
 }
 

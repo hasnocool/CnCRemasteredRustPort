@@ -6,6 +6,14 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub type HousesType = libc::c_char;
 pub const HousesType_HOUSE_NONE: HousesType = -1;
 pub const HousesType_HOUSE_SPAIN: HousesType = 0;
@@ -670,7 +678,7 @@ pub struct MapedtmStubRecord {
     pub LastFillX2: i32,
     pub LastFillY2: i32,
     pub LastFillColor: i32,
-    pub TickValue: i64,
+    pub TickValue: i32,
 }
 impl Default for MapedtmStubRecord {
     fn default() -> Self {
@@ -742,7 +750,7 @@ impl Default for MapedtmStubRecord {
                 LastFillX2: 0_i32,
                 LastFillY2: 0_i32,
                 LastFillColor: 0_i32,
-                TickValue: 0_i64,
+                TickValue: 0_i32,
             }
         }
     }
@@ -843,8 +851,7 @@ pub static mut WindowList_10: std::cell::LazyCell<[[i32; 4]; 16]> =
     std::cell::LazyCell::new(|| unsafe { [[0_i32; 4]; 16] });
 pub static mut WinW_11: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 640 });
 pub static mut WinH_12: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 400 });
-pub static mut TickCount_13: std::cell::LazyCell<i64> =
-    std::cell::LazyCell::new(|| unsafe { 0_i64 });
+pub static mut TickCount_13: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub unsafe fn hash_cstr_4(mut s: *const libc::c_char) -> i64 {
     let mut h: u64 = 5381_u64;
     if !(s).is_null() {
@@ -889,8 +896,8 @@ impl TeamTypeClass {
     }
 }
 impl TeamTypeClass {
-    pub unsafe fn As_Target(this: *mut Self) -> i64 {
-        return (((1000) + ((*this).Idx)) as i64);
+    pub unsafe fn As_Target(this: *mut Self) -> i32 {
+        return ((1000) + ((*this).Idx));
     }
 }
 impl TechnoTypeClass {
@@ -1163,11 +1170,11 @@ pub unsafe fn Flag_To_Redraw_36(mut redraw: bool) {
         .FlagRedrawCalls
         .postfix_inc();
 }
-pub unsafe fn Detach_This_From_All_37(mut target: i64, mut all: bool) {
+pub unsafe fn Detach_This_From_All_37(mut target: i32, mut all: bool) {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut record_3))
         .DetachAllCalls
         .postfix_inc();
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut record_3)).LastDetachTarget = target;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut record_3)).LastDetachTarget = (target as i64);
 }
 impl WWMessageBoxClass {
     pub unsafe fn Process_1(this: *mut Self, mut message: *const libc::c_char) {
@@ -1319,7 +1326,7 @@ pub unsafe fn CNC_MAPEDTM_Record_Reset_40() {
     }
     (*std::cell::LazyCell::force_mut(&mut *&raw mut WinW_11)) = 640;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut WinH_12)) = 400;
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut TickCount_13)) = 0_i64;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut TickCount_13)) = 0;
 }
 pub unsafe fn CNC_MAPEDTM_Edit_Set_41(mut result: i32) {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut record_3)).EditResult = result;
@@ -1343,7 +1350,7 @@ pub unsafe fn CNC_MAPEDTM_Input_Clear_44() {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut record_3)).InputSeqLen = 0;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut record_3)).InputPos = 0;
 }
-pub unsafe fn CNC_MAPEDTM_Tick_Set_45(mut value: i64) {
+pub unsafe fn CNC_MAPEDTM_Tick_Set_45(mut value: i32) {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut record_3)).TickValue = value;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut TickCount_13)) = value;
 }
@@ -1542,6 +1549,14 @@ pub unsafe fn CNC_MAPEDTM_TypeName_Set_52(mut global_idx: i32, mut name: *const 
         });
     }
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 impl MapEditClass {
     pub unsafe fn Handle_Teams(this: *mut Self, mut caption: *const libc::c_char) {
         let mut rc: i32 = 0_i32;
@@ -1929,9 +1944,9 @@ impl MapEditClass {
         let mut j: i32 = 0_i32;
         let mut lheld: i32 = 0;
         let mut rheld: i32 = 0;
-        let mut tdelay: [i64; 3] = [5_i64, 20_i64, 0_i64];
+        let mut tdelay: [i32; 3] = [5, 20, 0];
         let mut tindex: i32 = 0;
-        let mut heldtime: i64 = 0_i64;
+        let mut heldtime: i32 = 0_i32;
         let mut commands: *mut GadgetClass = std::ptr::null_mut();
         object_unsafe!(
             okbtn,
@@ -2128,7 +2143,7 @@ impl MapEditClass {
                         if ((curclass) >= (0)) && ((curclass) < (maxclasses)) {
                             lheld = 1;
                             tindex = 2;
-                            heldtime = 0_i64;
+                            heldtime = 0;
                         }
                         break 'switch;
                     }
@@ -2136,7 +2151,7 @@ impl MapEditClass {
                         if ((curclass) >= (0)) && ((curclass) < (maxclasses)) {
                             rheld = 1;
                             tindex = 2;
-                            heldtime = 0_i64;
+                            heldtime = 0;
                         }
                         break 'switch;
                     }

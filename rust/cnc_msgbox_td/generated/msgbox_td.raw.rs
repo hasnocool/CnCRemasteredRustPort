@@ -6,6 +6,10 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub type BaseTimerEnum = u32;
 pub const BaseTimerEnum_BT_SYSTEM: BaseTimerEnum = 0;
 pub const BaseTimerEnum_BT_USER: BaseTimerEnum = 1;
@@ -65,8 +69,8 @@ pub struct Keyboard {}
     Default,
 )]
 pub struct CountDownTimerClass {
-    DelayTime: i64,
-    Accumulated: i64,
+    DelayTime: i32,
+    Accumulated: i32,
 }
 impl CountDownTimerClass {}
 #[repr(C)]
@@ -761,8 +765,8 @@ impl CCMessageBox {
                 CountDownTimerClass::construct_1(BaseTimerEnum_BT_SYSTEM, 0)
             );
             (unsafe { CountDownTimerClass::Start(&raw mut timer) });
-            (unsafe { CountDownTimerClass::Set(&raw mut timer, (((15) * (4)) as i64), 1) });
-            'loop_: while ((unsafe { CountDownTimerClass::Time(&raw mut timer) }) > (0_i64)) {
+            (unsafe { CountDownTimerClass::Set(&raw mut timer, ((15) * (4)), 1) });
+            'loop_: while ((unsafe { CountDownTimerClass::Time(&raw mut timer) }) > (0)) {
                 (unsafe { Call_Back_24() });
             }
             (unsafe { Keyboard::Clear() });
@@ -846,6 +850,14 @@ impl CCMessageBox {
         });
     }
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 impl GraphicBufferClass {
     pub unsafe fn construct_1(
         this: *mut Self,
@@ -857,16 +869,16 @@ impl GraphicBufferClass {
 }
 impl CountDownTimerClass {
     pub unsafe fn construct_2(this: *mut Self, mut _a0: BaseTimerEnum, mut set: i64, mut _a2: i32) {
-        (&raw mut (*this).DelayTime).write(0_i64);
-        (&raw mut (*this).Accumulated).write(0_i64);
-        (*this).DelayTime = set;
-        (*this).Accumulated = 0_i64;
+        (&raw mut (*this).DelayTime).write(0_i32);
+        (&raw mut (*this).Accumulated).write(0_i32);
+        (*this).DelayTime = (set as i32);
+        (*this).Accumulated = 0;
     }
     pub unsafe fn construct_1(this: *mut Self, mut _a0: BaseTimerEnum, mut _a1: i32) {
-        (&raw mut (*this).DelayTime).write(0_i64);
-        (&raw mut (*this).Accumulated).write(0_i64);
-        (*this).DelayTime = 0_i64;
-        (*this).Accumulated = 0_i64;
+        (&raw mut (*this).DelayTime).write(0_i32);
+        (&raw mut (*this).Accumulated).write(0_i32);
+        (*this).DelayTime = 0;
+        (*this).Accumulated = 0;
     }
 }
 pub static mut SeenBuff_1: std::cell::LazyCell<GraphicBufferClass> =
@@ -1176,20 +1188,20 @@ impl Keyboard {
 impl CountDownTimerClass {}
 impl CountDownTimerClass {}
 impl CountDownTimerClass {
-    pub unsafe fn Set(this: *mut Self, mut set: i64, mut _a1: i32) -> i64 {
+    pub unsafe fn Set(this: *mut Self, mut set: i32, mut _a1: i32) -> i32 {
         (*this).DelayTime = set;
-        (*this).Accumulated = 0_i64;
+        (*this).Accumulated = 0;
         return ((*this).DelayTime);
     }
 }
 impl CountDownTimerClass {
-    pub unsafe fn Start(this: *mut Self) -> i64 {
+    pub unsafe fn Start(this: *mut Self) -> i32 {
         return (unsafe { CountDownTimerClass::Time(this) });
     }
 }
 impl CountDownTimerClass {
-    pub unsafe fn Time(this: *mut Self) -> i64 {
-        let mut remaining: i64 = (((*this).DelayTime) - ((*this).Accumulated));
+    pub unsafe fn Time(this: *mut Self) -> i32 {
+        let mut remaining: i32 = (((*this).DelayTime) - ((*this).Accumulated));
         (*this).Accumulated.postfix_inc();
         return (remaining);
     }

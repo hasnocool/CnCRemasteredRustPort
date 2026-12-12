@@ -32,13 +32,35 @@ What this pre-pass does, idempotently:
 4. Asserts the member survived, that the stub carries exactly the closure, and
    that no umbrella name leaked in.
 """
+import json
 import re
 import subprocess
 import sys
 from pathlib import Path
+from class_hierarchy import scan_hierarchy
 
 REPO = Path(__file__).resolve().parent.parent
 DEFAULT = REPO / "cpp" / "extracted" / "visudlg"
+HOIST_ONLY_PAIRS = [
+    ('ControlClass', 'GadgetClass'),
+    ('ToggleClass', 'ControlClass'),
+    ('TextButtonClass', 'ToggleClass'),
+    ('GaugeClass', 'ControlClass'),
+    ('SliderClass', 'GaugeClass'),
+]
+def write_hierarchy(root):
+    """Write hierarchy.json from the module headers for normalize."""
+    texts = {
+        "visudlg.h": (root / "visudlg.h").read_text(),
+        "visudlgstub.h": (root / "visudlgstub.h").read_text(),
+    }
+    manifest = scan_hierarchy(texts, hoist_only_pairs=HOIST_ONLY_PAIRS)
+    keep = set(HOIST_ONLY_PAIRS)
+    manifest["pairs"] = [
+        p for p in manifest["pairs"]
+        if (p["derived"], p["base"]) in keep]
+    (root / "hierarchy.json").write_text(
+        json.dumps(manifest, indent=2) + "\n")
 
 # The one definition the shipped unit owns.
 MEMBERS = ("VisualControlsClass::Process",)

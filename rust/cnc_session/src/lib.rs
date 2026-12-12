@@ -243,7 +243,7 @@ impl SessionObj {
     }
 
     pub fn compute_unique_id(&mut self) -> u64 {
-        unsafe { SessionClass::Compute_Unique_ID(self.raw) }
+        unsafe { SessionClass::Compute_Unique_ID(self.raw) as u64 }
     }
 
     pub fn save_pipe(&self) -> i32 {
@@ -509,7 +509,7 @@ pub fn set_field(s: *mut SessionClass, field: i32, value: i64) {
             7 => (*s).Options.Ghosts = value as i32,
             8 => (*s).Options.UnitCount = value as i32,
             9 => (*s).Options.AIPlayers = value as i32,
-            10 => (*s).UniqueID = value as u64,
+            10 => (*s).UniqueID = value as u32,
             11 => (*s).PrefColor = value as i8,
             12 => (*s).ColorIdx = value as i8,
             13 => (*s).House = value as i8,
@@ -517,17 +517,17 @@ pub fn set_field(s: *mut SessionClass, field: i32, value: i64) {
             15 => (*s).Solo = value as i32,
             16 => (*s).MaxPlayers = value as i32,
             17 => (*s).NumPlayers = value as i32,
-            18 => (*s).MaxAhead = value as u64,
-            19 => (*s).FrameSendRate = value as u64,
+            18 => (*s).MaxAhead = value as u32,
+            19 => (*s).FrameSendRate = value as u32,
             20 => (*s).DesiredFrameRate = value as i32,
             21 => (*s).LoadGame = value as i32,
             22 => (*s).EmergencySave = value as i32,
-            23 => (*s).TrapFrame = value,
+            23 => (*s).TrapFrame = value as i32,
             24 => (*s).TrapObjType = value as i32,
-            25 => (*s).TrapCoord = value,
-            26 => (*s).TrapTarget = value,
+            25 => (*s).TrapCoord = value as i32,
+            26 => (*s).TrapTarget = value as i32,
             27 => (*s).TrapCheckHeap = value as i32,
-            28 => (*s).TrapPrintCRC = value,
+            28 => (*s).TrapPrintCRC = value as i32,
             29 => (*s).ScenarioFileLength = value as u32,
             30 => (*s).RequestCount = value as i32,
             31 => (*s).WWChat = value as u32,
@@ -652,12 +652,12 @@ pub fn snapshot_values(s: *const SessionClass) -> [i64; SNAPSHOT_LEN] {
             out[20] = this.DesiredFrameRate as i64;
             out[21] = this.LoadGame as i64;
             out[22] = this.EmergencySave as i64;
-            out[23] = this.TrapFrame;
+            out[23] = this.TrapFrame as i64;
             out[24] = this.TrapObjType as i64;
-            out[25] = this.TrapCoord;
-            out[26] = this.TrapTarget;
+            out[25] = this.TrapCoord as i64;
+            out[26] = this.TrapTarget as i64;
             out[27] = this.TrapCheckHeap as i64;
-            out[28] = this.TrapPrintCRC;
+            out[28] = this.TrapPrintCRC as i64;
             out[29] = this.ScenarioFileLength as i64;
             out[30] = this.RequestCount as i64;
             out[31] = this.WWChat as i64;

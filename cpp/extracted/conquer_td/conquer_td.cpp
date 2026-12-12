@@ -1,16 +1,21 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 /* $Header:   F:\projects\c&c\vcs\code\conquer.cpv   2.18   16 Oct 1995 16:50:24   JOE_BOSTIC  $ */
@@ -152,7 +157,7 @@ void Main_Game(int argc, char *argv[])
 	**		until they indicate that the user wants to exit the scenario.
 	*/
 	while (Select_Game(fade)) {
-		
+
 		if (RunningAsDLL) {
 			return;
 		}
@@ -572,7 +577,7 @@ void Keyboard_Process(KeyNumType &input)
 			}
 			if (obj) {
 				Unselect_All();
-			 	obj->Select();
+				obj->Select();
 				Map.Center_Map();
 				Map.Flag_To_Redraw(true);
 			}
@@ -595,7 +600,7 @@ void Keyboard_Process(KeyNumType &input)
 			if (GameToPlay != GAME_NORMAL || Debug_Flag) {
 				if (CurrentObject.Count() && !PlayerPtr->IsDefeated) {
 					if (CurrentObject[0]->Owner() != PlayerPtr->Class->House) {
-						OutList.Add(EventClass(EventClass::ALLY, (int)CurrentObject[0]->Owner()));
+						OutList.Add(EventClass(EventClass::ALLY, (HousesType)CurrentObject[0]->Owner()));
 					}
 				}
 			}
@@ -712,7 +717,7 @@ void Keyboard_Process(KeyNumType &input)
 			if (CurrentObject) {
 				CurrentObject->Unselect();
 			}
-		 	obj->Select();
+			obj->Select();
 		}
 	}
 #endif
@@ -863,8 +868,8 @@ static void Message_Input(KeyNumType &input)
 	*/
 	if (rc==3) {
 //
-// PG_TO_FIX		  
-#if (0)		
+// PG_TO_FIX
+#if (0)
 		/*.....................................................................
 		Store this message in our LastMessage buffer; the computer may send
 		us a version of it later.
@@ -875,7 +880,7 @@ static void Message_Input(KeyNumType &input)
 
 		message_length = strlen(Messages.Get_Edit_Buf());
 
-		long actual_message_size;
+		cnc_long actual_message_size;
 		char *the_string;
 
 		/*
@@ -943,7 +948,7 @@ static void Message_Input(KeyNumType &input)
 			if (GameToPlay == GAME_IPX || GameToPlay == GAME_INTERNET) {
 
 				sent_so_far = 0;
- 				magic_number = MESSAGE_HEAD_MAGIC_NUMBER;
+				magic_number = MESSAGE_HEAD_MAGIC_NUMBER;
 				crc = (unsigned short) (Calculate_CRC(Messages.Get_Edit_Buf(), message_length) & 0xffff);
 
 				while (sent_so_far < message_length){
@@ -1233,7 +1238,7 @@ void Call_Back(void)
 	if (GameToPlay == GAME_NULL_MODEM
 	|| ((GameToPlay == GAME_MODEM) && ModemService)){
 	//|| GameToPlay == GAME_INTERNET) {
-		
+
 		// PG_TO_FIX
 		//NullModem.Service();
 	}
@@ -1820,10 +1825,10 @@ void Go_Editor(bool flag)
 #define VQ_THREAD_BUFFER_CHUNK VQ_THREAD_BUFFER_SIZE/4
 unsigned char *VQThreadBuffer = NULL;
 volatile bool ThreadReading = false;
-unsigned long VQThreadBlockHead;
-unsigned long VQThreadBlockTail;
-unsigned long VQBytesLeft;
-unsigned long VQBytesRead;
+cnc_ulong VQThreadBlockHead;
+cnc_ulong VQThreadBlockTail;
+cnc_ulong VQBytesLeft;
+cnc_ulong VQBytesRead;
 
 
 void Init_VQ_Threading(CCFileClass *file)
@@ -1848,12 +1853,12 @@ void Cleanup_VQ_Threading(void)
 	}
 }
 
-unsigned long __stdcall Thread_Read(void *file)
+cnc_ulong __stdcall Thread_Read(void *file)
 {
 	int bytes_to_read;
 	int left_to_read;
 	int read_this_time;
-	unsigned long head;
+	cnc_ulong head;
 	int sleep_time;
 
 	CCFileClass *ccfile = (CCFileClass*)file;
@@ -1913,9 +1918,9 @@ void Read_VQ_Thread_Block(CCFileClass *file)
 
 
 
-int VQ_Thread_Read (CCFileClass *file, void *buffer, long bytes)
+int VQ_Thread_Read (CCFileClass *file, void *buffer, cnc_long bytes)
 {
-	long bytes_to_read;
+	cnc_long bytes_to_read;
 
 	do {
 		if (VQThreadBlockHead > VQThreadBlockTail){
@@ -1942,7 +1947,7 @@ int VQ_Thread_Read (CCFileClass *file, void *buffer, long bytes)
 	VQThreadBlockTail += bytes_to_read;
 	VQThreadBlockTail &= VQ_THREAD_BUFFER_SIZE - 1;
 
-	unsigned long head = VQThreadBlockHead;
+	cnc_ulong head = VQThreadBlockHead;
 	if (head<VQThreadBlockTail) head+= VQ_THREAD_BUFFER_SIZE;
 	if (head-VQThreadBlockTail < VQ_THREAD_BUFFER_CHUNK && !ThreadReading) Read_VQ_Thread_Block(file);
 
@@ -1952,7 +1957,7 @@ int VQ_Thread_Read (CCFileClass *file, void *buffer, long bytes)
 }
 
 
-int VQ_Thread_Seek (long bytes)
+int VQ_Thread_Seek (cnc_long bytes)
 {
 	VQThreadBlockTail += bytes;
 	VQBytesRead += bytes;
@@ -1984,10 +1989,10 @@ int VQ_Thread_Seek (long bytes)
  * HISTORY:                                                                                    *
  *   07/04/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
-long MixFileHandler(VQAHandle *vqa, long action, void *buffer, long nbytes)
+cnc_long MixFileHandler(VQAHandle *vqa, cnc_long action, void *buffer, cnc_long nbytes)
 {
 	CCFileClass *file;
-	long        error;
+	cnc_long        error;
 
 	file = (CCFileClass *)vqa->VQAio;
 
@@ -2044,7 +2049,7 @@ long MixFileHandler(VQAHandle *vqa, long action, void *buffer, long nbytes)
 				error = file->Open((char *)buffer, READ);
 
 				if (error != -1) {
-					vqa->VQAio = (unsigned long)file;
+					vqa->VQAio = (cnc_ulong)file;
 					error = 0;
 					//file->Set_Buffer_Size(8*1024);
 				} else {
@@ -2122,12 +2127,12 @@ typedef void* VQAHandle;
  * HISTORY:                                                                                    *
  *   07/04/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
-long MixFileHandler(VQAHandle *vqa, long action, void *buffer, long nbytes)
+cnc_long MixFileHandler(VQAHandle *vqa, cnc_long action, void *buffer, cnc_long nbytes)
 {
 	return 0;;
 #if (0)
 	CCFileClass *file;
-	long        error;
+	cnc_long        error;
 
 	file = (CCFileClass *)vqa->VQAio;
 
@@ -2180,7 +2185,7 @@ long MixFileHandler(VQAHandle *vqa, long action, void *buffer, long nbytes)
 				error = file->Open((char *)buffer, READ);
 
 				if (error != -1) {
-					vqa->VQAio = (unsigned long)file;
+					vqa->VQAio = (cnc_ulong)file;
 					error = 0;
 					file->Set_Buffer_Size(8*1024);
 				} else {
@@ -2323,7 +2328,7 @@ extern bool	VQPaletteChange;
 extern void Suspend_Audio_Thread(void);
 extern void Resume_Audio_Thread(void);
 
-//Play 
+//Play
 extern void Play_Movie_GlyphX(const char * movie_name, ThemeType theme );
 
 void Play_Movie(char const * name, ThemeType theme, bool clrscrn)
@@ -2681,7 +2686,7 @@ void CC_Texture_Fill (void const *shapefile, int shapenum, int xpos, int ypos, i
 {
 	unsigned char	*shape_pointer;
 	//unsigned char	*shape_save;
-	unsigned	long	shape_size;
+	cnc_ulong	shape_size;
 	//int x,y;
 
 	if (shapefile && shapenum != -1) {
@@ -2740,7 +2745,7 @@ void CC_Draw_Shape(ObjectClass *object, void const * shapefile, int shapenum, in
 	}
 
 	CC_Draw_Shape(shapefile, shapenum, x, y, window, flags, fadingdata, ghostdata);
-}			  
+}
 
 
 void CC_Draw_Shape(ObjectClass *object, const char *shape_file_name, void const * shapefile, int shapenum, int x, int y, WindowNumberType window, ShapeFlags_Type flags, void const * fadingdata, void const * ghostdata, char override_owner)
@@ -2753,7 +2758,7 @@ void CC_Draw_Shape(ObjectClass *object, const char *shape_file_name, void const 
 	}
 
 	CC_Draw_Shape(shapefile, shapenum, x, y, window, flags, fadingdata, ghostdata);
-}			  
+}
 
 
 void CC_Draw_Pip(ObjectClass *object, void const * shapefile, int shapenum, int x, int y, WindowNumberType window, ShapeFlags_Type flags, void const * fadingdata, void const * ghostdata)
@@ -2816,7 +2821,7 @@ void CC_Draw_Shape(void const * shapefile, int shapenum, int x, int y, WindowNum
 #if(TRUE)
 	int predoffset;
 	char				*shape_pointer;
-	unsigned	long	shape_size;
+	cnc_ulong	shape_size;
 
 	if (shapefile && shapenum != -1) {
 
@@ -3069,7 +3074,7 @@ void Trap_Object(void)
 void VQA_PauseAudio(void) {};
 void Check_VQ_Palette_Set(void);
 
-long VQ_Call_Back(unsigned char *, long )
+cnc_long VQ_Call_Back(unsigned char *, cnc_long )
 {
 // PG_TO_FIX - 1/2/2019 3:59PM
 #if (0)
@@ -3226,21 +3231,21 @@ void Handle_Team(int team, int action)
 			for (index = 0; index < Units.Count(); index++) {
 				UnitClass * obj = Units.Ptr(index);
 				if (obj && !obj->IsInLimbo && obj->House == PlayerPtr) {
-				 	if (obj->Group == team) obj->Group = -1;
+					if (obj->Group == team) obj->Group = -1;
 					if (obj->Is_Selected_By_Player()) obj->Group = team;
 				}
 			}
 			for (index = 0; index < Infantry.Count(); index++) {
 				InfantryClass * obj = Infantry.Ptr(index);
 				if (obj && !obj->IsInLimbo && obj->House == PlayerPtr) {
-				 	if (obj->Group == team) obj->Group = -1;
+					if (obj->Group == team) obj->Group = -1;
 					if (obj->Is_Selected_By_Player()) obj->Group = team;
 				}
 			}
 			for (index = 0; index < Aircraft.Count(); index++) {
 				AircraftClass * obj = Aircraft.Ptr(index);
 				if (obj && !obj->IsInLimbo && obj->House == PlayerPtr) {
-				 	if (obj->Group == team) obj->Group = -1;
+					if (obj->Group == team) obj->Group = -1;
 					if (obj->Is_Selected_By_Player()) obj->Group = team;
 				}
 			}
@@ -3370,7 +3375,7 @@ void Heap_Dump_Check( char *string )
 void Dump_Heap_Pointers( void )
 {
 // ST - 1/2/2019 4:04PM
-#if (0)	
+#if (0)
 	char *ptr, *lptr, *nptr, *cptr, *dptr, *wlptr, *nlptr, *aptr, *clptr;
 	int numallocs, numfrees, sizefree;
 	static char _freeorused[2][5] = { "FREE", "USED" };
@@ -3649,12 +3654,12 @@ int Get_CD_Index (int cd_drive, int timeout)
 
 		if (GetVolumeInformation ((char const *)buffer,
 											&volume_name[0] ,
-											(unsigned long)128 ,
-											(unsigned long *)NULL ,
-											(unsigned long *)&filename_length,
-											(unsigned long *)&misc_dword ,
+											(cnc_ulong)128 ,
+											(cnc_ulong *)NULL ,
+											(cnc_ulong *)&filename_length,
+											(cnc_ulong *)&misc_dword ,
 											(char *)NULL ,
-											(unsigned long)0)) {
+											(cnc_ulong)0)) {
 
 			/*
 			** Try opening 'movies.mix' to verify that the CD is really there and is what
@@ -3714,9 +3719,9 @@ int Get_CD_Index (int cd_drive, int timeout)
 #pragma warning (disable : 4101)
 bool Force_CD_Available(int cd)
 {
-	
+
 #if (1)	//ST - 1/2/2019 5:44PM
-	
+
 	static int _last = -1;
 
 	if (_last != cd) {
@@ -3778,7 +3783,7 @@ bool Force_CD_Available(int cd)
 
 
 #else
-	
+
 #ifndef DEMO
 	static int _last = -1;
 	int open_failed;
@@ -3887,7 +3892,7 @@ bool Force_CD_Available(int cd)
 					if (cd == cd_index || cd == -1){
 						/*
 						** Woohoo! The disk was in a different cd drive. Refresh the search path list
-				 		* and return.
+						* and return.
 						*/
 						new_cd_drive = cd_drive;
 						break;
@@ -4003,7 +4008,7 @@ bool Force_CD_Available(int cd)
  * HISTORY:                                                                *
  *   08/11/1995 PWG : Created.                                             *
  *=========================================================================*/
-unsigned long Disk_Space_Available(void)
+cnc_ulong Disk_Space_Available(void)
 {
 
 	return 0x7fffffff;
@@ -4073,9 +4078,9 @@ static void Do_Record_Playback(void)
 	int i;
 	COORDINATE coord;
 	ObjectClass *obj;
-	unsigned long sum;
-	unsigned long sum2;
-	unsigned long ltgt;
+	cnc_ulong sum;
+	cnc_ulong sum2;
+	cnc_ulong ltgt;
 
 	/*------------------------------------------------------------------------
 	Record a game
@@ -4106,7 +4111,7 @@ static void Do_Record_Playback(void)
 		.....................................................................*/
 		sum = 0;
 		for (i = 0; i < count; i++) {
-			ltgt = (unsigned long)(CurrentObject[i]->As_Target());
+			ltgt = (cnc_ulong)(CurrentObject[i]->As_Target());
 			sum += ltgt;
 		}
 		RecordFile.Write (&sum, sizeof(sum));
@@ -4147,7 +4152,7 @@ static void Do_Record_Playback(void)
 			..................................................................*/
 			sum = 0;
 			for (i = 0; i < CurrentObject.Count(); i++) {
-				ltgt = (unsigned long)(CurrentObject[i]->As_Target());
+				ltgt = (cnc_ulong)(CurrentObject[i]->As_Target());
 				sum += ltgt;
 			}
 

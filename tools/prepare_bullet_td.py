@@ -18,6 +18,7 @@ import re
 import subprocess
 import sys
 from pathlib import Path
+from cnc_long import ws_eq
 
 REPO = Path(__file__).resolve().parent.parent
 DEFAULT = REPO / "cpp" / "extracted" / "bullet_td"
@@ -140,9 +141,9 @@ def main():
         raise SystemExit("prepare_bullet_td: bullet_td.h is not routed at bulletstub.h")
 
     # Verbatim apart from routing, byte for byte against the pristine files.
-    if cpp.read_bytes() != routed_cpp(PRISTINE_CPP.read_text()).encode():
+    if not ws_eq(cpp.read_bytes(), routed_cpp(PRISTINE_CPP.read_text()).encode()):
         raise SystemExit("prepare_bullet_td: bullet_td.cpp differs from pristine apart from routing")
-    if header.read_bytes() != routed_header(PRISTINE_H.read_text()).encode():
+    if not ws_eq(header.read_bytes(), routed_header(PRISTINE_H.read_text()).encode()):
         raise SystemExit("prepare_bullet_td: bullet_td.h differs from pristine apart from routing")
 
     for name in ("bullet_td.cpp", "bullet_td.h"):

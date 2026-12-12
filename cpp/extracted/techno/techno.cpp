@@ -1,16 +1,19 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 /* $Header: /CounterStrike/TECHNO.CPP 5     3/17/97 1:28a Steve_tall $ */
@@ -136,8 +139,8 @@
 */
 #define	MAX_UNCLOAK_STAGE		38
 
-//Added for getting the input for special character keys from the client 
-// - 6/26/2019 JAS 
+//Added for getting the input for special character keys from the client
+// - 6/26/2019 JAS
 extern bool DLL_Export_Get_Input_Key_State(KeyNumType key);
 
 
@@ -559,7 +562,7 @@ void TechnoClass::Debug_Dump(MonoClass * mono) const
 	mono->Set_Cursor(14, 7);mono->Printf("%2d", Fetch_Stage());
 	mono->Set_Cursor(49, 1);mono->Printf("%3d", Ammo);
 	mono->Set_Cursor(71, 1);mono->Printf("$%4d", PurchasePrice);
-	mono->Set_Cursor(54, 1);mono->Printf("%3d", (long)Arm);
+	mono->Set_Cursor(54, 1);mono->Printf("%3d", (cnc_long)Arm);
 	if (Is_Something_Attached()) {
 		mono->Set_Cursor(1, 5);mono->Printf("%08X", Attached_Object());
 	}
@@ -587,7 +590,7 @@ void TechnoClass::Debug_Dump(MonoClass * mono) const
 	mono->Fill_Attrib(40, 14, 12, 1, IsDiscoveredByPlayer ? MonoClass::INVERSE : MonoClass::NORMAL);
 	mono->Fill_Attrib(40, 15, 12, 1, IsDiscoveredByComputer ? MonoClass::INVERSE : MonoClass::NORMAL);
 	mono->Fill_Attrib(40, 16, 12, 1, IsALemon ? MonoClass::INVERSE : MonoClass::NORMAL);
-	mono->Set_Cursor(47, 17);mono->Printf("%3d", (long)IronCurtainCountDown);
+	mono->Set_Cursor(47, 17);mono->Printf("%3d", (cnc_long)IronCurtainCountDown);
 	mono->Fill_Attrib(40, 17, 12, 1, IronCurtainCountDown > 0 ? MonoClass::INVERSE : MonoClass::NORMAL);
 
 	RadioClass::Debug_Dump(mono);
@@ -785,16 +788,16 @@ bool TechnoClass::Revealed(HouseClass * house)
 			} else {
 				IsDiscoveredByComputer = true;
 			}
-		
+
 		} else {
-			
+
 			if (house->IsHuman) {
 				Set_Discovered_By_Player(house);
 			}
 
 			Look();
 		}
-			
+
 		return(true);
 	}
 	return(false);
@@ -822,7 +825,7 @@ void TechnoClass::Hidden(void)
 	assert(IsActive);
 
 	//if (!IsDiscoveredByPlayer) return;
-	if (!Is_Discovered_By_Player()) {	 // ST - 8/7/2019 11:17AM	
+	if (!Is_Discovered_By_Player()) {	 // ST - 8/7/2019 11:17AM
 		return;
 	}
 	if (!House->IsHuman) {
@@ -887,7 +890,7 @@ bool TechnoClass::Mark(MarkType mark)
  *   10/17/1994 JLB : Created.                                                                 *
  *   06/17/1995 JLB : Handles tether contact messages.                                         *
  *=============================================================================================*/
-RadioMessageType TechnoClass::Receive_Message(RadioClass * from, RadioMessageType message, long & param)
+RadioMessageType TechnoClass::Receive_Message(RadioClass * from, RadioMessageType message, cnc_long & param)
 {
 	assert(IsActive);
 
@@ -1055,7 +1058,7 @@ void TechnoClass::Per_Cell_Process(PCPType why)
 		**	flagged so that they won't travel back off the map again.
 		*/
 		if (!IsLocked && Map.In_Radar(cell)) {
-	  		IsLocked = true;
+			IsLocked = true;
 		}
 
 		/*
@@ -1205,10 +1208,10 @@ void TechnoClass::Draw_It(int x, int y, WindowNumberType window) const
 		}
 	}
 
-	// MBL 04.21.2020 
+	// MBL 04.21.2020
 	bool selected = Is_Selected_By_Player() || Rule.ResourceBarDisplayMode == RulesClass::RB_ALWAYS;
-	// if ((window == WINDOW_VIRTUAL) || (Is_Selected_By_Player() && (House->Is_Ally(PlayerPtr) || (Spied_By() & (1 << (PlayerPtr->Class->House)))))) 
-	if ((window == WINDOW_VIRTUAL) || (selected && (House->Is_Ally(PlayerPtr) || (Spied_By() & (1 << (PlayerPtr->Class->House)))))) 
+	// if ((window == WINDOW_VIRTUAL) || (Is_Selected_By_Player() && (House->Is_Ally(PlayerPtr) || (Spied_By() & (1 << (PlayerPtr->Class->House))))))
+	if ((window == WINDOW_VIRTUAL) || (selected && (House->Is_Ally(PlayerPtr) || (Spied_By() & (1 << (PlayerPtr->Class->House))))))
 	{
 		Draw_Pips((x-lx)+5, y+ly-3, window);
 	}
@@ -1282,7 +1285,7 @@ bool TechnoClass::In_Range(TARGET target, int which, bool reciprocal_check) cons
 
 		/*
 		** There's a longstanding bug where enemy units aligned north/south may have different perceptions of whether they
-		** are in range of each other due to the turrets offset on the unit. This check will say that if either considers the 
+		** are in range of each other due to the turrets offset on the unit. This check will say that if either considers the
 		** the other to be in range, then they both do. ST - 3/18/2020 10:44AM
 		*/
 		if (reciprocal_check && !building) {
@@ -1338,7 +1341,7 @@ bool TechnoClass::In_Range(ObjectClass const * target, int which, bool reciproca
 
 		/*
 		** There's a longstanding bug where enemy units aligned north/south may have different perceptions of whether they
-		** are in range of each other due to the turrets offset on the unit. This check will say that if either considers the 
+		** are in range of each other due to the turrets offset on the unit. This check will say that if either considers the
 		** the other to be in range, then they both do. ST - 3/18/2020 10:44AM
 		*/
 		if (reciprocal_check) {
@@ -2764,7 +2767,7 @@ bool TechnoClass::Select(bool allow_mixed)
 {
 	assert(IsActive);
 
-	//if (!IsDiscoveredByPlayer && !House->IsPlayerControl && !Debug_Unshroud) {  // ST - 8/7/2019 11:24AM	
+	//if (!IsDiscoveredByPlayer && !House->IsPlayerControl && !Debug_Unshroud) {  // ST - 8/7/2019 11:24AM
 	if (!Is_Discovered_By_Player() && !House->IsPlayerControl && !Debug_Unshroud) {
 		return(false);
 	}
@@ -2923,7 +2926,7 @@ void TechnoClass::Stun(void)
 	Detach_All();
 	//Unselect();
 	//When an object is stunned it needs to be deselected from all players, not just the current PlayerPtr.
-	// - 8/18/2019 JAS 
+	// - 8/18/2019 JAS
 	Unselect_All_Players();
 }
 
@@ -3243,7 +3246,7 @@ BulletClass * TechnoClass::Fire_At(TARGET target, int which)
 		firespeed *= Rule.TurboBoost;
 	}
 
- 	bullet = new BulletClass(weapon->Bullet->Type, target, this, firepower, WarheadType(weapon->WarheadPtr->ID), firespeed);
+	bullet = new BulletClass(weapon->Bullet->Type, target, this, firepower, WarheadType(weapon->WarheadPtr->ID), firespeed);
 
 	if (bullet != NULL) {
 
@@ -3282,7 +3285,7 @@ BulletClass * TechnoClass::Fire_At(TARGET target, int which)
 				break;
 		}
 
-  		/*
+		/*
 		**	Play any sound effect tied to this weapon type.
 		*/
 		Sound_Effect(weapon->Sound, Fire_Coord(which));
@@ -3499,8 +3502,8 @@ ActionType TechnoClass::What_Action(ObjectClass const * object) const
 		//bool altdown = (Keyboard->Down(Options.KeyForceMove1) || Keyboard->Down(Options.KeyForceMove2));
 		//bool ctrldown = (Keyboard->Down(Options.KeyForceAttack1) || Keyboard->Down(Options.KeyForceAttack2));
 		//bool shiftdown = (Keyboard->Down(Options.KeySelect1) || Keyboard->Down(Options.KeySelect2));
-		//Added for getting the input for special character keys from the client 
-		// - 6/26/2019 JAS 
+		//Added for getting the input for special character keys from the client
+		// - 6/26/2019 JAS
 		bool altdown = DLL_Export_Get_Input_Key_State(KN_LALT);
 		bool ctrldown = DLL_Export_Get_Input_Key_State(KN_LCTRL);
 		bool shiftdown = DLL_Export_Get_Input_Key_State(KN_LSHIFT);
@@ -3622,8 +3625,8 @@ ActionType TechnoClass::What_Action(CELL cell) const
 	//bool altdown = (Keyboard->Down(Options.KeyForceMove1) || Keyboard->Down(Options.KeyForceMove2));
 	//bool ctrldown = (Keyboard->Down(Options.KeyForceAttack1) || Keyboard->Down(Options.KeyForceAttack2));
 	//bool shiftdown = (Keyboard->Down(Options.KeySelect1) || Keyboard->Down(Options.KeySelect2));
-	//Added for getting the input for special character keys from the client 
-	// - 6/26/2019 JAS 
+	//Added for getting the input for special character keys from the client
+	// - 6/26/2019 JAS
 	bool altdown = DLL_Export_Get_Input_Key_State(KN_LALT);
 	bool ctrldown = DLL_Export_Get_Input_Key_State(KN_LCTRL);
 	bool shiftdown = DLL_Export_Get_Input_Key_State(KN_LSHIFT);
@@ -4064,12 +4067,12 @@ ResultType TechnoClass::Take_Damage(int & damage, int distance, WarheadType warh
 			if (Session.Type == GAME_NORMAL && !House->IsHuman && source && source->House && source->House->IsHuman) {
 				TechnoTypeClass const *object_type = Techno_Type_Class();
 				if (object_type) {
-					
+
 					RTTIType what = What_Am_I();
 					if (what == RTTI_AIRCRAFT || what == RTTI_INFANTRY || what == RTTI_UNIT || what == RTTI_VESSEL) {
 						On_Achievement_Event(source->House, "UNIT_DESTROYED", object_type->IniName);
 					}
-				}			
+				}
 			}
 			break;
 
@@ -5065,7 +5068,7 @@ void TechnoClass::Base_Is_Attacked(TechnoClass const * enemy)
 	** on a rescue mission.
 	*/
 	for (int index = 0; index < Infantry.Count() && desired > 0; index++) {
-	 	InfantryClass * infantry = Infantry.Ptr(index);
+		InfantryClass * infantry = Infantry.Ptr(index);
 		if (infantry != NULL && infantry->Owner() == Owner()) {
 
 			/*
@@ -5150,7 +5153,7 @@ void TechnoClass::Base_Is_Attacked(TechnoClass const * enemy)
 	** on a rescue mission.
 	*/
 	for (int index = 0; index < Units.Count() && desired > 0; index++) {
-	 	UnitClass * unit = Units.Ptr(index);
+		UnitClass * unit = Units.Ptr(index);
 		if (unit != NULL && unit->Owner() == Owner()) {
 
 			/*
@@ -5977,7 +5980,7 @@ void TechnoClass::Draw_Pips(int x, int y, WindowNumberType window) const
 		if (spiedby) {
 			// If it's a refinery/silo, print the enemy's money
 			if (((BuildingClass *)this)->Class->Capacity) {
-				long money = House->Available_Money();
+				cnc_long money = House->Available_Money();
 
 				/*
 				**	Determine how many digits will be printed.
@@ -6278,7 +6281,7 @@ void TechnoClass::Look(bool incremental)
 	int sight_range = Techno_Type_Class()->SightRange;
 
 	if (sight_range) {
-		
+
 			Map.Sight_From(Coord_Cell(Coord), sight_range, House, incremental);
 
 
@@ -6289,9 +6292,9 @@ void TechnoClass::Look(bool incremental)
 		if (Session.Type != GAME_GLYPHX_MULTIPLAYER) {
 
 			Map.Sight_From(Coord_Cell(Coord), sight_range, House, incremental);
-		
+
 		} else {
-		
+
 			for (int i = 0; i < Session.Players.Count(); i++) {
 				HousesType house_type = Session.Players[i]->Player.ID;
 				HouseClass *house = HouseClass::As_Pointer(house_type);
@@ -6300,7 +6303,7 @@ void TechnoClass::Look(bool incremental)
 					Map.Sight_From(Coord_Cell(Center_Coord()), sight_range, house, incremental);
 				}
 			}
-		}	
+		}
 #endif
 	}
 }
@@ -6493,7 +6496,7 @@ int TechnoTypeClass::Time_To_Build(HousesType house) const
 		time *= hptr->BuildSpeedBias;
 	}
 	else {
-#if (0)	// No longer desired. ST - 1/18/2021		
+#if (0)	// No longer desired. ST - 1/18/2021
 		/*
 		** New feature - Turkey has a 10% build speed bonus even though it isn't specified in the rules
 		*/
@@ -6503,7 +6506,7 @@ int TechnoTypeClass::Time_To_Build(HousesType house) const
 				time /= 10;
 			}
 		}
-#endif		
+#endif
 		if (What_Am_I() == RTTI_BUILDINGTYPE || What_Am_I() == RTTI_INFANTRYTYPE) {
 			time *= hptr->BuildSpeedBias;
 		}
@@ -6848,11 +6851,11 @@ int TechnoTypeClass::Legal_Placement(CELL pos) const
 
 /*
 **  Additions to TechnoClass to track discovery per-player. ST - 3/6/2019 11:18AM
-** 
-** 
-** 
-** 
-** 
+**
+**
+**
+**
+**
 */
 
 
@@ -6876,10 +6879,10 @@ bool TechnoClass::Is_Discovered_By_Player(HouseClass *player) const
 	} else {
 		int shift = (int) PlayerPtr->Class->House;
 		return (IsDiscoveredByPlayerMask & (1 << shift)) ? true : false;
-	}	
+	}
 	return false;
 }
-	
+
 
 /***********************************************************************************************
  * TechnoClass::Set_Discovered_By_Player -- Mark that this object been disovered by the player *
@@ -6900,7 +6903,7 @@ void TechnoClass::Set_Discovered_By_Player(HouseClass *player)
 		shift = (int) player->Class->House;
 	} else {
 		shift = (int)PlayerPtr->Class->House;
-	}	
+	}
 	IsDiscoveredByPlayerMask |= (1 << shift);
 
 	if (Session.Type == GAME_NORMAL && player == PlayerPtr) {
@@ -6948,7 +6951,7 @@ bool TechnoClass::Is_Owned_By_Player(HouseClass *player) const
 		return (PlayerPtr == House) ? true : false;
 	}
 	return (player == House) ? true : false;
-}			  
+}
 
 
 

@@ -264,7 +264,7 @@ static mut RECORD: Record = record_default();
 static mut GAME_ACTIVE: bool = true;
 static mut DEBUG_MAP: bool = false;
 static mut IS_THEATER_SHAPE: bool = false;
-static mut FRAME: i64 = 1000;
+static mut FRAME: i32 = 1000; // cnc_long pin: long -> i32
 static mut RULE: RuleStub = RuleStub { GrowthRate: 2 };
 static mut SCEN: ScenStub = ScenStub { Theater: 0 };
 static mut MAP: MapClass = MapClass {
@@ -344,7 +344,7 @@ pub fn record_ptr() -> *const Record {
     &raw const RECORD
 }
 
-pub unsafe fn rec_frame() -> i64 {
+pub unsafe fn rec_frame() -> i32 {
     unsafe { *(&raw const FRAME) }
 }
 pub unsafe fn rec_debug_map() -> bool {
@@ -684,7 +684,7 @@ pub unsafe fn rec_ini_put(section: *const c_char, entry: *const c_char, type_: T
 pub unsafe fn options_ptr() -> *mut OptionsStub {
     &raw mut OPTIONS
 }
-pub unsafe fn rec_shape_buffer_size() -> i64 {
+pub unsafe fn rec_shape_buffer_size() -> i32 {
     8192
 }
 pub unsafe fn rec_vtable_value() -> *mut c_void {
@@ -1103,10 +1103,10 @@ pub fn set_game_active(value: bool) {
 pub fn set_debug_map(value: bool) {
     unsafe { DEBUG_MAP = value }
 }
-pub fn set_frame(value: i64) {
+pub fn set_frame(value: i32) {
     unsafe { FRAME = value }
 }
-pub fn set_growth_rate(value: i64) {
+pub fn set_growth_rate(value: i32) {
     unsafe { RULE.GrowthRate = value }
 }
 pub fn set_theater(value: i32) {
@@ -1312,7 +1312,7 @@ impl Terrain {
     pub fn set_rate(&mut self, rate: i32) {
         unsafe { (*self.ptr).Rate = rate }
     }
-    pub fn set_timer(&mut self, started: i64, delay: i64) {
+    pub fn set_timer(&mut self, started: i32, delay: i32) {
         unsafe {
             (*self.ptr).TimerStarted = started;
             (*self.ptr).TimerDelay = delay;
@@ -1606,8 +1606,8 @@ pub unsafe extern "C" fn cnc_terrain_td_set_rate(terrain: *mut TerrainHandle, ra
 #[no_mangle]
 pub unsafe extern "C" fn cnc_terrain_td_set_timer(
     terrain: *mut TerrainHandle,
-    started: i64,
-    delay: i64,
+    started: i32,
+    delay: i32,
 ) {
     (*terrain).set_timer(started, delay)
 }
@@ -1688,12 +1688,12 @@ pub extern "C" fn cnc_terrain_td_set_debug_map(value: i32) {
 }
 
 #[no_mangle]
-pub extern "C" fn cnc_terrain_td_set_frame(value: i64) {
+pub extern "C" fn cnc_terrain_td_set_frame(value: i32) {
     set_frame(value)
 }
 
 #[no_mangle]
-pub extern "C" fn cnc_terrain_td_set_growth_rate(value: i64) {
+pub extern "C" fn cnc_terrain_td_set_growth_rate(value: i32) {
     set_growth_rate(value)
 }
 

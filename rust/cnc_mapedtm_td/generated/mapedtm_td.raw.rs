@@ -6,6 +6,14 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub type HousesType = libc::c_char;
 pub const HousesType_HOUSE_NONE: HousesType = -1;
 pub const HousesType_HOUSE_GOOD: HousesType = 0;
@@ -1310,8 +1318,8 @@ impl MouseClass {
     }
 }
 impl TickCountClass {
-    pub unsafe fn Time(this: *mut Self) -> i64 {
-        return (*std::cell::LazyCell::force_mut(&mut *&raw mut record_4)).TickValue;
+    pub unsafe fn Time(this: *mut Self) -> i32 {
+        return ((*std::cell::LazyCell::force_mut(&mut *&raw mut record_4)).TickValue as i32);
     }
 }
 impl GraphicViewPortClass {
@@ -1696,8 +1704,8 @@ pub unsafe fn CNC_MAPEDTM_TD_Input_Clear_47() {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut record_4)).InputSeqLen = 0;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut record_4)).InputPos = 0;
 }
-pub unsafe fn CNC_MAPEDTM_TD_Tick_Set_48(mut value: i64) {
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut record_4)).TickValue = value;
+pub unsafe fn CNC_MAPEDTM_TD_Tick_Set_48(mut value: i32) {
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut record_4)).TickValue = (value as i64);
 }
 pub unsafe fn CNC_MAPEDTM_TD_Mouse_Set_49(mut x: i32, mut y: i32) {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut KeyboardInstance_18)).MouseQX = x;
@@ -2022,6 +2030,14 @@ pub unsafe fn CNC_MAPEDTM_TD_TypeName_Set_60(mut global_idx: i32, mut name: *con
             .Name = global_idx;
     }
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 impl MapEditClass {
     pub unsafe fn Handle_Teams(this: *mut Self, mut caption: *const libc::c_char) {
         let mut rc: i32 = 0_i32;
@@ -3658,9 +3674,9 @@ impl MapEditClass {
         let mut j: i32 = 0_i32;
         let mut lheld: i32 = 0;
         let mut rheld: i32 = 0;
-        let mut tdelay: [i64; 3] = [5_i64, 20_i64, 0_i64];
+        let mut tdelay: [i32; 3] = [5, 20, 0];
         let mut tindex: i32 = 0;
-        let mut heldtime: i64 = 0_i64;
+        let mut heldtime: i32 = 0_i32;
         let mut commands: *mut GadgetClass = std::ptr::null_mut();
         object_unsafe!(
             okbtn,
@@ -3908,7 +3924,7 @@ impl MapEditClass {
                         if ((curclass) >= (0)) && ((curclass) < (maxclasses)) {
                             lheld = 1;
                             tindex = 2;
-                            heldtime = 0_i64;
+                            heldtime = 0;
                         }
                         break 'switch;
                     }
@@ -3916,7 +3932,7 @@ impl MapEditClass {
                         if ((curclass) >= (0)) && ((curclass) < (maxclasses)) {
                             rheld = 1;
                             tindex = 2;
-                            heldtime = 0_i64;
+                            heldtime = 0;
                         }
                         break 'switch;
                     }

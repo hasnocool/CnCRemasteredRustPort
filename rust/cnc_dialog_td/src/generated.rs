@@ -188,7 +188,7 @@ unsafe impl<T> Sync for buffer_42_SyncCell<T> {}
 unsafe impl<T> Send for buffer_42_SyncCell<T> {}
 
 unsafe fn __static_init_buffer_42() -> buffer_42_SyncCell<[c_char; 32]> {
-    buffer_42_SyncCell(unsafe {  [(0 as c_char); 32] 
+    buffer_42_SyncCell(unsafe {  [(0 as c_char); 32]
     })
 }
 
@@ -379,7 +379,7 @@ unsafe impl<T> Sync for ButtonColors_45_SyncCell<T> {}
 unsafe impl<T> Send for ButtonColors_45_SyncCell<T> {}
 
 unsafe fn __static_init_ButtonColors_45() -> ButtonColors_45_SyncCell<[BoxStyleType; 12]> {
-    ButtonColors_45_SyncCell(unsafe { 
+    ButtonColors_45_SyncCell(unsafe {
         [
             BoxStyleType {
                 Filler: 14,
@@ -454,7 +454,7 @@ unsafe fn __static_init_ButtonColors_45() -> ButtonColors_45_SyncCell<[BoxStyleT
                 Corner: 12,
             },
         ]
-    
+
     })
 }
 
@@ -575,7 +575,7 @@ unsafe impl<T> Sync for _border_48_SyncCell<T> {}
 unsafe impl<T> Send for _border_48_SyncCell<T> {}
 
 unsafe fn __static_init__border_48() -> _border_48_SyncCell<[[i32; 2]; 12]> {
-    _border_48_SyncCell(unsafe { 
+    _border_48_SyncCell(unsafe {
     [
         [0, 0],
         [2, 4],
@@ -887,7 +887,7 @@ unsafe impl<T> Sync for yspace_50_SyncCell<T> {}
 unsafe impl<T> Send for yspace_50_SyncCell<T> {}
 
 unsafe fn __static_init_yspace_50() -> yspace_50_SyncCell<i32> {
-    yspace_50_SyncCell(unsafe {  0 
+    yspace_50_SyncCell(unsafe {  0
     })
 }
 
@@ -920,7 +920,7 @@ unsafe impl<T> Sync for xspace_51_SyncCell<T> {}
 unsafe impl<T> Send for xspace_51_SyncCell<T> {}
 
 unsafe fn __static_init_xspace_51() -> xspace_51_SyncCell<i32> {
-    xspace_51_SyncCell(unsafe {  0 
+    xspace_51_SyncCell(unsafe {  0
     })
 }
 
@@ -953,7 +953,7 @@ unsafe impl<T> Sync for _textfontpal_52_SyncCell<T> {}
 unsafe impl<T> Send for _textfontpal_52_SyncCell<T> {}
 
 unsafe fn __static_init__textfontpal_52() -> _textfontpal_52_SyncCell<[[u8; 16]; 16]> {
-    _textfontpal_52_SyncCell(unsafe { 
+    _textfontpal_52_SyncCell(unsafe {
         [
             [
                 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8,
@@ -1020,7 +1020,7 @@ unsafe fn __static_init__textfontpal_52() -> _textfontpal_52_SyncCell<[[u8; 16];
                 0_u8, 0_u8,
             ],
         ]
-    
+
     })
 }
 
@@ -1053,7 +1053,7 @@ unsafe impl<T> Sync for _textpalmedium_53_SyncCell<T> {}
 unsafe impl<T> Send for _textpalmedium_53_SyncCell<T> {}
 
 unsafe fn __static_init__textpalmedium_53() -> _textpalmedium_53_SyncCell<[u8; 16]> {
-    _textpalmedium_53_SyncCell(unsafe { 
+    _textpalmedium_53_SyncCell(unsafe {
     [
         0_u8, 25_u8, 119_u8, 41_u8, 0_u8, 158_u8, 0_u8, 178_u8, 125_u8, 0_u8, 202_u8, 0_u8, 0_u8,
         0_u8, 0_u8, 0_u8,
@@ -1091,7 +1091,7 @@ unsafe impl<T> Sync for _textpalbright_54_SyncCell<T> {}
 unsafe impl<T> Send for _textpalbright_54_SyncCell<T> {}
 
 unsafe fn __static_init__textpalbright_54() -> _textpalbright_54_SyncCell<[u8; 16]> {
-    _textpalbright_54_SyncCell(unsafe { 
+    _textpalbright_54_SyncCell(unsafe {
     [
         0_u8, 24_u8, 2_u8, 4_u8, 0_u8, 5_u8, 0_u8, 176_u8, 127_u8, 0_u8, 201_u8, 0_u8, 0_u8, 0_u8,
         0_u8, 0_u8,

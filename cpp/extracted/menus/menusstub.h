@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // The closure `REDALERT/MENUS.CPP` needs from the object model.
 //
 // The unit is the Red Alert menu system: `Select_To_Entry`, `Flash_Line`,
@@ -248,7 +251,7 @@ extern RandomStraw CryptRandom;
 extern OptionsClass Options;
 
 /* `EXTERNS.H:303,419`; the menu reads TickCount as the loop start. */
-extern unsigned long TickCount;
+extern cnc_ulong TickCount;
 extern int RequiredCD;
 extern int RunningAsDLL;
 extern bool AntsEnabled;

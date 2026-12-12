@@ -1,16 +1,19 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 /* $Header:   F:\projects\c&c\vcs\code\house.cpv   2.13   02 Aug 1995 17:03:50   JOE_BOSTIC  $ */
@@ -207,8 +210,8 @@ void HouseClass::One_Time(void)
 //	for (HousesType index = HOUSE_FIRST; index < HOUSE_COUNT; index++) {
 //		new(index) HouseClass;
 //	}
-	
-#ifdef USE_RA_AI	
+
+#ifdef USE_RA_AI
 	/*
 	** Required for Red Alert AI. ST - 7/23/2019 3:21PM
 	*/
@@ -468,8 +471,8 @@ HouseClass::HouseClass(HousesType house) :
 	/*
 	** New AI variables from RA. Need to add to save/load?
 	*/
-#ifdef USE_RA_AI	
-	
+#ifdef USE_RA_AI
+
 	IsBaseBuilding = true;
 	Center = 0;
 	Radius = 0;
@@ -479,7 +482,7 @@ HouseClass::HouseClass(HousesType house) :
 		ZoneInfo[zone].InfantryDefense = 0;
 	}
 
-		
+
 	LATime = 0;
 	LAType = RTTI_NONE;
 	LAZone = ZONE_NONE;
@@ -494,11 +497,11 @@ HouseClass::HouseClass(HousesType house) :
 	memset(UQuantity, '\0', sizeof(UQuantity));
 	memset(IQuantity, '\0', sizeof(IQuantity));
 	memset(AQuantity, '\0', sizeof(AQuantity));
-		
+
 	Attack = 0;
 
 	Enemy = HOUSE_NONE;
-			
+
 	AITimer = 0;
 
 	BuildStructure = STRUCT_NONE;
@@ -565,7 +568,7 @@ bool HouseClass::Can_Build(TechnoTypeClass const * type, HousesType house) const
 	/*
 	**	Perform some equivalency fixups for the building existance flags.
 	*/
-	long flags = ActiveBScan;
+	cnc_long flags = ActiveBScan;
 
 	/*
 	**	AI players update flags using building quantity tracker.
@@ -727,7 +730,7 @@ bool HouseClass::Can_Build(TechnoTypeClass const * type, HousesType house) const
 	if (DebugUnlockBuildables) {
 		level = 98;
 		pre = 0;
-	}			
+	}
 
 	if (Debug_Cheat) level = 98;
 	return((pre & flags) == pre && type->Scenario <= level);
@@ -1175,8 +1178,8 @@ void HouseClass::AI(void)
 			Speak(VOX_NO_CASH);
 
 			//
-			// !!! MBL 03.18.2020: 
-			// !!! Changing "Insufficient Funds" speak delay for this case to 1 minute instead of 2. 
+			// !!! MBL 03.18.2020:
+			// !!! Changing "Insufficient Funds" speak delay for this case to 1 minute instead of 2.
 			// !!! Note that all other speak delays are 2 minutes in TD (SPEAK_DELAY) and RA (Rule.SpeakDelay)
 			// !!! This is per https://jaas.ea.com/browse/TDRA-4659 (Ted and Jim)
 			// !!! I Checked with Joe mostly okay with this change, but want to note that we are changing original behavior
@@ -1199,7 +1202,7 @@ void HouseClass::AI(void)
 		if (SpeakMaxedDelay.Expired() && IsMaxedOut) {
 			IsMaxedOut = false;
 			if ((Capacity - Tiberium) < 300 && Capacity > 500 && (BScan & (STRUCTF_REFINERY | STRUCTF_CONST))) {
- 				Speak(VOX_NEED_MO_CAPACITY);
+				Speak(VOX_NEED_MO_CAPACITY);
 				SpeakMaxedDelay.Set(Options.Normalize_Delay(SPEAK_DELAY));
 			}
 		}
@@ -1574,19 +1577,19 @@ void HouseClass::AI(void)
 		}
 	}
 
-	
+
 	VisibleCredits.AI(false, this, true);
 
 
 	/*
 	** Copied from Red Alert for multiplayer AI. ST - 7/23/2019 3:02PM
-	** 
-	** 
-	**	
+	**
+	**
+	**
 	*/
-#ifdef USE_RA_AI	
+#ifdef USE_RA_AI
 	if (GameToPlay == GAME_GLYPHX_MULTIPLAYER && IsHuman == false) {
-		
+
 		/*
 		** Perform any expert system AI processing.
 		*/
@@ -1715,7 +1718,7 @@ void HouseClass::Attacked(BuildingClass* source)
 void HouseClass::Harvested(unsigned tiberium)
 {
 	Validate();
-	long oldtib = Tiberium;
+	cnc_long oldtib = Tiberium;
 
 	Tiberium += tiberium;
 	if (Tiberium > Capacity) {
@@ -1742,7 +1745,7 @@ void HouseClass::Harvested(unsigned tiberium)
  * HISTORY:                                                                                    *
  *   01/25/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
-long HouseClass::Available_Money(void) const
+cnc_long HouseClass::Available_Money(void) const
 {
 	Validate();
 	return(Tiberium + Credits);
@@ -1769,7 +1772,7 @@ long HouseClass::Available_Money(void) const
 void HouseClass::Spend_Money(unsigned money)
 {
 	Validate();
-	long oldtib = Tiberium;
+	cnc_long oldtib = Tiberium;
 	if ((int)money > Tiberium) {
 		money -= (unsigned)Tiberium;
 		Tiberium = 0;
@@ -1827,7 +1830,7 @@ void HouseClass::Refund_Money(unsigned money)
 int HouseClass::Adjust_Capacity(int adjust, bool inanger)
 {
 	Validate();
-	long oldcap = Capacity;
+	cnc_long oldcap = Capacity;
 	int retval = 0;
 
 	Capacity += adjust;
@@ -1866,7 +1869,7 @@ int HouseClass::Adjust_Capacity(int adjust, bool inanger)
  * HISTORY:                                                                                    *
  *   02/02/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
-void HouseClass::Silo_Redraw_Check(long oldtib, long oldcap)
+void HouseClass::Silo_Redraw_Check(cnc_long oldtib, cnc_long oldcap)
 {
 	Validate();
 	int oldratio = 0;
@@ -1924,7 +1927,7 @@ void HouseClass::Read_INI(char *buffer)
 
 		p->MaxBuilding = maxbuilding;
 		p->MaxUnit = maxunit;
-		p->Credits = (long)credits * 100;
+		p->Credits = (cnc_long)credits * 100;
 		p->InitialCredits = p->Credits;
 		WWGetPrivateProfileString(hname, "Edge", "", buf, sizeof(buf)-1, buffer);
 		p->Edge = Source_From_Name(buf);
@@ -2398,7 +2401,7 @@ ProdFailType HouseClass::Begin_Production(RTTIType type, int id)
 			if (IsHuman) {
 				Sidebar_Glyphx_Factory_Link(*factory, type, id, this);
 			}
-		} else {		 
+		} else {
 			if (PlayerPtr == this) {
 				Map.Factory_Link(*factory, type, id);
 			}
@@ -2564,7 +2567,7 @@ ProdFailType HouseClass::Abandon_Production(RTTIType type)
 	if (GameToPlay == GAME_GLYPHX_MULTIPLAYER) {
 		if (IsHuman) {
 			Sidebar_Glyphx_Abandon_Production(type, *factory, this);
-			
+
 			// Need to clear pending object here if legacy renderer enabled
 
 			if (type == RTTI_BUILDINGTYPE || type == RTTI_BUILDING && Map.PendingObjectPtr) {
@@ -2619,7 +2622,7 @@ void HouseClass::Special_Weapon_AI(SpecialWeaponType id)
 	/*
 	** Loop through all of the building objects on the map
 	** and see which ones are available.
- 	*/
+	*/
 	BuildingClass * bestptr = NULL;
 	int best = -1;
 
@@ -2669,11 +2672,11 @@ bool HouseClass::Place_Special_Blast(SpecialWeaponType id, CELL cell)
 	Validate();
 	BuildingClass * launchsite = 0;
 	AnimClass * anim = 0;
-	
+
 	// Added. ST - 12/2/2019 11:26AM
 	bool fired = false;
 	const char *what = NULL;
-	
+
 	int index;
 	switch (id) {
 
@@ -2741,7 +2744,7 @@ bool HouseClass::Place_Special_Blast(SpecialWeaponType id, CELL cell)
 					**	Since no launch site was found, just bring the missile in
 					**	directly from the North map edge.
 					*/
-				 	BulletClass *bullet = new BulletClass(BULLET_NUKE_DOWN);
+					BulletClass *bullet = new BulletClass(BULLET_NUKE_DOWN);
 					if (bullet) {
 						COORDINATE start = Cell_Coord(XY_Cell(Cell_X(cell), 0));
 						bullet->Assign_Target(::As_Target(cell));
@@ -2900,7 +2903,7 @@ bool HouseClass::Place_Object(RTTIType type, CELL cell)
 					**	The object could not leave under it's own power. Just wait
 					**	until the player tries to place the object again.
 					*/
-					
+
 					/*
 					** Flag that it's blocked so we can re-try the exit later.
 					** This would have been a bad idea under the old peer-peer code since it would have pumped events into
@@ -3089,7 +3092,7 @@ void HouseClass::Init_Ion_Cannon(SpecialControlType control)
 		IonOldStage = -1;
 		IonOneTimeFlag = one_time_effect;
 	} else {
-	 	if (first_time && IonCannonPresent && !one_time_effect && IonOneTimeFlag) {
+		if (first_time && IonCannonPresent && !one_time_effect && IonOneTimeFlag) {
 			IonOneTimeFlag	= false;
 		}
 	}
@@ -3122,7 +3125,7 @@ void HouseClass::Init_Ion_Cannon(bool first_time, bool one_time_effect)
 		IonOldStage = -1;
 		IonOneTimeFlag = one_time_effect;
 	} else {
-	 	if (first_time && IonCannonPresent && !one_time_effect && IonOneTimeFlag) {
+		if (first_time && IonCannonPresent && !one_time_effect && IonOneTimeFlag) {
 			IonOneTimeFlag	= false;
 		}
 	}
@@ -3339,7 +3342,7 @@ void HouseClass::Init_Air_Strike(bool first_time, bool one_time_effect)
 			Special_Weapon_AI(SPC_AIR_STRIKE);
 		}
 	} else {
-	 	if (first_time && AirPresent && !one_time_effect && AirOneTimeFlag) {
+		if (first_time && AirPresent && !one_time_effect && AirOneTimeFlag) {
 			AirOneTimeFlag	= false;
 		}
 	}
@@ -4806,7 +4809,7 @@ void HouseClass::Check_Pertinent_Structures(void)
 	if (!Special.IsEarlyWin) {
 		return;
 	}
-		  
+
 	if (IsToDie || IsToWin || IsToLose) {
 		return;
 	}
@@ -4819,7 +4822,7 @@ void HouseClass::Check_Pertinent_Structures(void)
 	}
 
 	bool any_good_buildings = false;
-	
+
 	for (int index = 0; index < Buildings.Count(); index++) {
 		BuildingClass *b = Buildings.Ptr(index);
 
@@ -4832,7 +4835,7 @@ void HouseClass::Check_Pertinent_Structures(void)
 			}
 		}
 	}
-	
+
 	if (!any_good_buildings) {
 		for (int index = 0; index < Units.Count(); index++) {
 			UnitClass * unit = Units.Ptr(index);
@@ -4867,7 +4870,7 @@ void HouseClass::Check_Pertinent_Structures(void)
  *   4/23/2020 11:06PM ST : Created.                                                           *
  *=============================================================================================*/
 void HouseClass::Init_Unit_Trackers(void)
-{		
+{
 	AircraftTotals = new UnitTrackerClass( (int) AIRCRAFT_COUNT);
 	InfantryTotals = new UnitTrackerClass( (int) INFANTRY_COUNT);
 	UnitTotals = new UnitTrackerClass ( (int) UNIT_COUNT);
@@ -4897,7 +4900,7 @@ void HouseClass::Init_Unit_Trackers(void)
  *   4/23/2020 11:06PM ST : Created.                                                           *
  *=============================================================================================*/
 void HouseClass::Free_Unit_Trackers(void)
-{		
+{
 	if (AircraftTotals) {
 		delete AircraftTotals;
 		AircraftTotals = NULL;
@@ -4984,7 +4987,7 @@ void HouseClass::Free_Unit_Trackers(void)
 
 
 
-#ifdef USE_RA_AI	
+#ifdef USE_RA_AI
 
 
 
@@ -5329,7 +5332,7 @@ void HouseClass::Recalc_Center(void)
 		*/
 		if (count > 1) {
 			int radius = 0;
-	
+
 			for (index = 0; index < Buildings.Count(); index++) {
 				BuildingClass const * b = Buildings.Ptr(index);
 
@@ -6024,7 +6027,7 @@ bool HouseClass::AI_Raise_Power(UrgencyType urgency) const
 	/*
 	**	Sell off structures in this order.
 	*/
-#if (0)	
+#if (0)
 	static struct {
 		StructType Structure;
 		UrgencyType Urgency;
@@ -6096,7 +6099,7 @@ bool HouseClass::AI_Raise_Money(UrgencyType urgency) const
 	/*
 	**	Sell off structures in this order.
 	*/
-#if (0)	
+#if (0)
 	static struct {
 		StructType	Structure;
 		UrgencyType	Urgency;
@@ -6496,7 +6499,7 @@ int HouseClass::AI_Building(void)
 						*choiceptr = BuildChoiceClass((current < (unsigned)threat_quantity) ? URGENCY_HIGH : URGENCY_MEDIUM, b->Type);
 					}
 				} else {
-#if (0)					
+#if (0)
 					b = &BuildingTypeClass::As_Reference(STRUCT_AAGUN);
 					if (Can_Build(b, ActLike) && (b->Cost_Of() < money || hasincome)) {
 						choiceptr = BuildChoice.Alloc();
@@ -6566,7 +6569,7 @@ int HouseClass::AI_Building(void)
 				}
 			}
 		}
-		
+
 		/*
 		**	An airstrip would be good.
 		*/
@@ -6639,7 +6642,7 @@ int HouseClass::AI_Unit(void)
 		}
 	}
 
-	//if (Session.Type == GAME_NORMAL) {  // Why? ST - 7/24/2019 2:38PM	
+	//if (Session.Type == GAME_NORMAL) {  // Why? ST - 7/24/2019 2:38PM
 
 		int counter[UNIT_COUNT];
 		memset(counter, 0x00, sizeof(counter));
@@ -6897,7 +6900,7 @@ int HouseClass::AI_Infantry(void)
 
 	//if (Session.Type == GAME_NORMAL) {
 	if (GameToPlay == GAME_NORMAL) {		// Not used for skirmish? ST - 7/24/2019 2:59PM
-#if (0)		
+#if (0)
 		TechnoTypeClass const * techno = 0;
 		int counter[INFANTRY_COUNT];
 		memset(counter, 0x00, sizeof(counter));
@@ -8421,7 +8424,7 @@ bool HouseClass::Is_Allowed_To_Ally(HousesType house) const
 void HouseClass::Computer_Paranoid(void)
 {
 	if (GameToPlay != GAME_GLYPHX_MULTIPLAYER) {		// Re-enable this for multiplayer if we support classic team/ally mode. ST - 10/29/2019
-	
+
 		/*
 		**	Loop through every computer controlled house and make allies with all other computer
 		**	controlled houses and then make enemies with all other human controlled houses.

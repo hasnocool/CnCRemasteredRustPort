@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // Closure TIBERIANDAWN/WIN32LIB/TIMERDWN.CPP needs, narrowed to the reached slice
 // with shipped spellings (WIN32LIB/TIMER.H TimerClass/CountDownTimerClass).
 // TimerClass mirrors TIMER.CPP over a stub tick source advancing by one on
@@ -22,35 +25,35 @@ class TimerClass {
 	public:
 		TimerClass(BaseTimerEnum timer = BT_SYSTEM, BOOL start = FALSE);
 		~TimerClass(void) {}
-		long Set(long value, BOOL start = TRUE);
-		long Stop(void);
-		long Start(void);
-		long Reset(BOOL start = TRUE) { return(Set(0, start)); }
-		long Time(void);
+		cnc_long Set(cnc_long value, BOOL start = TRUE);
+		cnc_long Stop(void);
+		cnc_long Start(void);
+		cnc_long Reset(BOOL start = TRUE) { return(Set(0, start)); }
+		cnc_long Time(void);
 	protected:
-		long Started;
-		long Accumulated;
+		cnc_long Started;
+		cnc_long Accumulated;
 	private:
 		BaseTimerEnum TickType;
-		long Get_Ticks(void);
+		cnc_long Get_Ticks(void);
 };
 
 class CountDownTimerClass : private TimerClass {
 	public:
-		CountDownTimerClass(BaseTimerEnum timer, long set, int on = FALSE);
+		CountDownTimerClass(BaseTimerEnum timer, cnc_long set, int on = FALSE);
 		CountDownTimerClass(BaseTimerEnum timer = BT_SYSTEM, int on = FALSE);
 		~CountDownTimerClass(void) {}
-		long Set(long set, BOOL start = TRUE);
-		long Reset(BOOL start = TRUE) { return(TimerClass::Reset(start)); }
-		long Stop(void) { TimerClass::Stop(); return(Time()); }
-		long Start(void) { TimerClass::Start(); return(Time()); }
-		long Time(void);
+		cnc_long Set(cnc_long set, BOOL start = TRUE);
+		cnc_long Reset(BOOL start = TRUE) { return(TimerClass::Reset(start)); }
+		cnc_long Stop(void) { TimerClass::Stop(); return(Time()); }
+		cnc_long Start(void) { TimerClass::Start(); return(Time()); }
+		cnc_long Time(void);
 	protected:
-		long DelayTime;
+		cnc_long DelayTime;
 };
 
 void CNC_TIMERDWN_W32_TD_Reset(void);
-void CNC_TIMERDWN_W32_TD_SetTick(long value);
-long CNC_TIMERDWN_W32_TD_Tick(void);
+void CNC_TIMERDWN_W32_TD_SetTick(cnc_long value);
+cnc_long CNC_TIMERDWN_W32_TD_Tick(void);
 
 #endif

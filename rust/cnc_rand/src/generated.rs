@@ -18,7 +18,7 @@ unsafe impl<T> Sync for SimRandIndex_1_SyncCell<T> {}
 unsafe impl<T> Send for SimRandIndex_1_SyncCell<T> {}
 
 unsafe fn __static_init_SimRandIndex_1() -> SimRandIndex_1_SyncCell<i32> {
-    SimRandIndex_1_SyncCell(unsafe {  0 
+    SimRandIndex_1_SyncCell(unsafe {  0
     })
 }
 
@@ -57,7 +57,7 @@ unsafe impl<T> Sync for _randvals_3_SyncCell<T> {}
 unsafe impl<T> Send for _randvals_3_SyncCell<T> {}
 
 unsafe fn __static_init__randvals_3() -> _randvals_3_SyncCell<[u8; 256]> {
-    _randvals_3_SyncCell(unsafe { 
+    _randvals_3_SyncCell(unsafe {
     [
         71_u8, 206_u8, 198_u8, 110_u8, 215_u8, 159_u8, 152_u8, 41_u8, 146_u8, 12_u8, 116_u8,
         162_u8, 101_u8, 32_u8, 75_u8, 79_u8, 30_u8, 237_u8, 58_u8, 223_u8, 165_u8, 125_u8, 181_u8,

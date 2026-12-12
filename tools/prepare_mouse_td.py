@@ -49,10 +49,10 @@ STUB_NAMES = (
     "typedef enum MouseType : char",
     "MOUSE_NORMAL,", "MOUSE_AREA_GUARD,", "MOUSE_COUNT",
     "class CountDownTimerClass",
-    "long Set(long set, bool start=true)",
-    "long Start(void)",
-    "long Time(void)",
-    "long Get_Ticks(void)",
+    "cnc_long Set(cnc_long set, bool start=true)",
+    "cnc_long Start(void)",
+    "cnc_long Time(void)",
+    "cnc_long Get_Ticks(void)",
     "class ScrollClass",
     "virtual void AI(KeyNumType &input, int x, int y);",
     "virtual void One_Time(void);",
@@ -71,7 +71,7 @@ STUB_NAMES = (
 )
 
 STUB_DEFINES = (
-    "long Get_Ticks(void)",
+    "cnc_long Get_Ticks(void)",
     "void ScrollClass::AI",
     "void ScrollClass::One_Time(void)",
     "void ScrollClass::Init_Clear(void)",
@@ -230,6 +230,10 @@ def main() -> int:
         return 1
 
     changed = route(root)
+    from cnc_long import pin_long_file
+    for f in sorted(root.rglob("*")):
+        if f.suffix in (".cpp", ".h", ".hpp") and f.is_file():
+            pin_long_file(f)
     compile_one(root, "mouse.cpp")
     compile_one(root, "mousestub.cpp")
     assert_closure(root)

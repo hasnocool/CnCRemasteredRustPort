@@ -1,16 +1,21 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 /* $Header: /CounterStrike/MENUS.CPP 1     3/03/97 10:25a Joe_bostic $ */
@@ -45,7 +50,7 @@
 ******************************/
 
 PRIVATE int Coordinates_In_Region(int x, int y, int inx1, int iny1, int inx2, int iny2);
-PRIVATE int Select_To_Entry(int select, unsigned long bitfield, int index);
+PRIVATE int Select_To_Entry(int select, cnc_ulong bitfield, int index);
 PRIVATE void Flash_Line(char const *text, int xpix, int ypix, unsigned nfgc, unsigned hfgc, unsigned bgc);
 
 int UnknownKey;
@@ -68,7 +73,7 @@ PRIVATE int MenuSkip;
 /*				the starting index within the bit field.								*/
 /*	RETURNS:	int the index into the table of entries								*/
 /*=========================================================================*/
-PRIVATE int Select_To_Entry(int select, unsigned long bitfield, int index)
+PRIVATE int Select_To_Entry(int select, cnc_ulong bitfield, int index)
 {
 	int placement;
 
@@ -143,7 +148,7 @@ PRIVATE int Coordinates_In_Region(int x, int y, int inx1, int iny1, int inx2, in
 /*				point to start at within the list.										*/
 /*	RETURNS:	int the total number of items in the menu							*/
 /*=========================================================================*/
- int Find_Menu_Items(int maxitems, unsigned long field, char index)
+ int Find_Menu_Items(int maxitems, cnc_ulong field, char index)
  {
 	int loop,ctr;
 
@@ -170,7 +175,7 @@ PRIVATE int Coordinates_In_Region(int x, int y, int inx1, int iny1, int inx2, in
 /*				index into the field, int the number of lines to skip.			*/
 /*	RETURNS:	none																				*/
 /*=========================================================================*/
-void Setup_Menu(int menu, char const * text[], unsigned long field, int index, int skip)
+void Setup_Menu(int menu, char const * text[], cnc_ulong field, int index, int skip)
 {
 	int * menuptr,lp;
 	int menuy,menux,idx,item,num,drawy;
@@ -182,7 +187,7 @@ void Setup_Menu(int menu, char const * text[], unsigned long field, int index, i
 	num=menuptr[ITEMSHIGH];
 
 	Plain_Text_Print(0, 0, 0, TBLACK, TBLACK, TPF_8POINT|TPF_DROPSHADOW);
- 	Hide_Mouse();
+	Hide_Mouse();
 	for (lp=0;lp<num;lp++) {
 		idx=Select_To_Entry(lp, field, index);
 		drawy=menuy+(lp*FontHeight)+(lp*skip);
@@ -204,7 +209,7 @@ void Setup_Menu(int menu, char const * text[], unsigned long field, int index, i
 /*	INPUTS:																						*/
 /*	RETURNS:																						*/
 /*=========================================================================*/
-int Check_Menu(int menu, char const * text[], char *, long field, int index)
+int Check_Menu(int menu, char const * text[], char *, cnc_long field, int index)
 {
 	int maxitem,select,key,menuy,menux;
 	int mx1,mx2,my1,my2,tempy;
@@ -457,7 +462,7 @@ int Do_Menu(char const ** strings, bool )
  * HISTORY:                                                                *
  *   05/17/1995 BRR : Created.                                             *
  *=========================================================================*/
-int Main_Menu(unsigned long )
+int Main_Menu(cnc_ulong )
 {
 	/*
 	**	Dialog & button dimensions
@@ -574,7 +579,7 @@ int Main_Menu(unsigned long )
 	int retval;										// return value
 	int curbutton;
 	TextButtonClass * buttons[7];
-	unsigned long starttime;
+	cnc_ulong starttime;
 
 	/*
 	**	Buttons
@@ -602,7 +607,7 @@ int Main_Menu(unsigned long )
 #else
 	int ystep = 12 * RESFACTOR;
 	if (expansions) ystep = 10 * RESFACTOR;
-	
+
 	TextButtonClass expandbtn (BUTTON_EXPAND, TXT_NEW_MISSIONS, TPF_BUTTON, d_start_x, starty, d_start_w, d_start_h);
 	if (expansions) starty += ystep;
 #endif
@@ -689,7 +694,7 @@ int Main_Menu(unsigned long )
 	} else {
 		curbutton = 1;
 	}
-	
+
 	buttons[0] = &expandbtn;
 	buttons[1] = &startbtn;
 	buttons[2] = &internetbutton;
@@ -872,7 +877,7 @@ int Main_Menu(unsigned long )
 //				process = false;
 //			break;
 //			#endif
-			
+
 			case (BUTTON_LOAD | KN_BUTTON):
 				retval = (input & 0x7FFF) - BUTTON_EXPAND;
 				process = false;

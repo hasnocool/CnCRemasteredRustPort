@@ -31,7 +31,7 @@ MEMBERS = (
     "COORDINATE const BuildingClass::CenterOffset[BSIZE_COUNT]",
     "void * BuildingClass::VTable;",
     "int BuildingClass::Validate(void) const",
-    "RadioMessageType BuildingClass::Receive_Message(RadioClass * from, RadioMessageType message, long & param)",
+    "RadioMessageType BuildingClass::Receive_Message(RadioClass * from, RadioMessageType message, cnc_long & param)",
     "void BuildingClass::Debug_Dump(MonoClass *mono) const",
     "void BuildingClass::Draw_It(int x, int y, WindowNumberType window)",
     "bool BuildingClass::Mark(MarkType mark)",
@@ -268,6 +268,13 @@ def main() -> int:
         print("prepare_building_td: %s is not a directory" % root, file=sys.stderr)
         return 1
     route(root)
+    # Pin Win32 long widths (32-bit) before the shipped-body asserts:
+    # route() is in-place (no vendor re-extract), so a pinned extraction
+    # must stay pinned or the asserts and the compile disagree.
+    from cnc_long import pin_long_file
+    for f in sorted(root.rglob("*")):
+        if f.suffix in (".cpp", ".h", ".hpp") and f.is_file():
+            pin_long_file(f)
     assert_closure(root)
     compile_one(root, "building.cpp")
     compile_one(root, "buildingstub.cpp")

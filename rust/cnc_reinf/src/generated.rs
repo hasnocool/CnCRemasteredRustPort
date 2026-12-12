@@ -198,7 +198,7 @@ unsafe impl<T> Sync for AdjacentCell_6_SyncCell<T> {}
 unsafe impl<T> Send for AdjacentCell_6_SyncCell<T> {}
 
 unsafe fn __static_init_AdjacentCell_6() -> AdjacentCell_6_SyncCell<[i16; 8]> {
-    AdjacentCell_6_SyncCell(unsafe { 
+    AdjacentCell_6_SyncCell(unsafe {
         [
             (-(128) as i16),
             (-((128) - (1)) as i16),
@@ -209,7 +209,7 @@ unsafe fn __static_init_AdjacentCell_6() -> AdjacentCell_6_SyncCell<[i16; 8]> {
             (-1_i32 as i16),
             (-((128) + (1)) as i16),
         ]
-    
+
     })
 }
 
@@ -382,7 +382,7 @@ impl Default for TeamMissionClass {
         unsafe {
             {
                 let mut __v: TeamMissionClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -399,7 +399,7 @@ impl Default for TeamMemberClass {
         unsafe {
             {
                 let mut __v: TeamMemberClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -440,7 +440,7 @@ impl Default for CellClass {
         unsafe {
             {
                 let mut __v: CellClass = std::mem::zeroed();
-                
+
                 __v
             }
         }

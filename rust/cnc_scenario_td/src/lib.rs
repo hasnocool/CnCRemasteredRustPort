@@ -311,7 +311,7 @@ static mut END_COUNT_DOWN: i64 = 0;
 static mut CRATE_COUNT: i32 = 0;
 static mut CRATE_TIMER: i64 = 0;
 static mut CRATE_MAKER: bool = false;
-static mut TUTOR_FLAGS: [i64; 2] = [0; 2];
+static mut TUTOR_FLAGS: [i32; 2] = [0; 2];
 static mut SABOTAGED_TYPE: StructType = -1;
 static mut CARRY_OVER_MONEY: i32 = 0;
 static mut IN_MAIN_LOOP: bool = false;
@@ -534,7 +534,7 @@ pub unsafe fn game_active_ptr() -> *mut bool {
 pub unsafe fn required_cd_ptr() -> *mut i32 {
     &raw mut REQUIRED_CD
 }
-pub unsafe fn tutor_flags_ptr() -> *mut [i64; 2] {
+pub unsafe fn tutor_flags_ptr() -> *mut [i32; 2] {
     &raw mut TUTOR_FLAGS
 }
 pub unsafe fn sabotaged_type_ptr() -> *mut StructType {
@@ -1009,8 +1009,8 @@ pub fn set_required_cd(value: i32) {
 }
 pub fn set_tutor_flags(a: i64, b: i64) {
     unsafe {
-        TUTOR_FLAGS[0] = a;
-        TUTOR_FLAGS[1] = b;
+        TUTOR_FLAGS[0] = a as i32;
+        TUTOR_FLAGS[1] = b as i32;
     }
 }
 pub fn set_sabotaged_type(value: StructType) {
@@ -1132,10 +1132,10 @@ pub fn get_building_max_strength(index: usize) -> i32 {
     unsafe { (*(&raw const BUILDING_TYPE_TABLE))[index].MaxStrength }
 }
 pub fn set_unit_pre(index: usize, value: u64) {
-    unsafe { (*(&raw mut UNIT_TYPE_TABLE))[index].Pre = value }
+    unsafe { (*(&raw mut UNIT_TYPE_TABLE))[index].Pre = value as u32 }
 }
 pub fn get_unit_pre(index: usize) -> u64 {
-    unsafe { (*(&raw const UNIT_TYPE_TABLE))[index].Pre }
+    unsafe { (*(&raw const UNIT_TYPE_TABLE))[index].Pre as u64 }
 }
 pub fn get_scenario() -> u32 {
     unsafe { *(&raw const SCENARIO) }
@@ -1159,7 +1159,7 @@ pub fn get_sabotaged_type() -> StructType {
     unsafe { *(&raw const SABOTAGED_TYPE) }
 }
 pub fn get_tutor_flag(index: usize) -> i64 {
-    unsafe { (*(&raw const TUTOR_FLAGS))[index] }
+    unsafe { (*(&raw const TUTOR_FLAGS))[index] as i64 }
 }
 pub fn get_player_credits() -> i32 {
     unsafe { (*(&raw const PLAYER_HOUSE)).Credits }

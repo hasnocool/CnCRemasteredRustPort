@@ -31,7 +31,7 @@ extern "C" {
 void *cnc_taction_new(int action);
 void cnc_taction_destroy(void *ptr);
 int cnc_taction_call(void *ptr, int house, void *object, int id, int cell);
-void cnc_taction_detach(void *ptr, long long target);
+void cnc_taction_detach(void *ptr, int32_t target);
 void cnc_taction_read_ini(void *ptr);
 void cnc_taction_build_ini_entry(void *ptr, char *out);
 int cnc_taction_action_from_name(char const *name);

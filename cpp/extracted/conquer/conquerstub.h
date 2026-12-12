@@ -1,3 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // Closure for REDALERT/CONQUER.CPP (cnc_conquer). Measured:
 // tools/measure_units.py --defines shipped REDALERT/CONQUER.CPP
 // = 1471 own live lines, 29 *Class names. Enum values are shipped
@@ -292,9 +297,9 @@ typedef enum LayerType : char { LAYER_NONE=-1, LAYER_SURFACE, LAYER_GROUND, LAYE
 typedef enum MarkType : char { MARK_NONE, MARK_CHANGE, MARK_UP, MARK_DOWN } MarkType;
 enum { TPF_6PT_GRAD=0x0006, TPF_FULLSHADOW=0x0040, TPF_USE_GRAD_PAL=0x4000 };
 enum { BENCH_GAME_FRAME=0, BENCH_PALETTE=17 };
-typedef unsigned long COORDINATE;
+typedef cnc_ulong COORDINATE;
 typedef signed short CELL;
-typedef long TARGET;
+typedef cnc_long TARGET;
 inline int Cell_X(CELL cell) { return ((int)cell & 0x7F); }
 inline int Cell_Y(CELL cell) { return (((int)cell >> 7) & 0x7F); }
 inline CELL XY_Cell(int x, int y) { return (CELL)((x & 0x7F) | ((y & 0x7F) << 7)); }
@@ -658,11 +663,11 @@ class SessionClass {
 	int ColorIdx;
 	int MaxPlayers;
 	bool ObiWan;
-	unsigned long TrapFrame;
+	cnc_ulong TrapFrame;
 	bool TrapCheckHeap;
-	unsigned long ProcessTimer;
-	unsigned long ProcessTicks;
-	unsigned long ProcessFrames;
+	cnc_ulong ProcessTimer;
+	cnc_ulong ProcessTicks;
+	cnc_ulong ProcessFrames;
 	int CommProtocol;
 	int DesiredFrameRate;
 	bool ModemService;
@@ -781,7 +786,7 @@ class LogicClass {
 extern LogicClass Logic;
 class ScoreClass {
 	public:
-	unsigned long ElapsedTime;
+	cnc_ulong ElapsedTime;
 	ScoreClass(void) : ElapsedTime(0) {}
 };
 extern ScoreClass Score;
@@ -827,8 +832,8 @@ extern bool ConnectionLost;
 extern bool SpawnedFromWChat;
 extern bool IsVQ640;
 extern int SampleType;
-extern unsigned long Frame;
-extern unsigned long TickCount;
+extern cnc_ulong Frame;
+extern cnc_ulong TickCount;
 extern int FrameTimer;
 extern int SpareTicks;
 extern SpecialDialogType SpecialDialog;
@@ -891,15 +896,15 @@ class WWMessageBox {
 int Get_Build_Frame_Width(void const * shapefile);
 int Get_Build_Frame_Height(void const * shapefile);
 int Get_Build_Frame_Count(void const * shapefile);
-unsigned long Build_Frame(void const * shapefile, int shapenum, void * buffer);
+cnc_ulong Build_Frame(void const * shapefile, int shapenum, void * buffer);
 void Buffer_Frame_To_Page(int x, int y, int width, int height, unsigned char * buffer, GraphicViewPortClass & window, int flags, void const * fadingdata, void const * ghostdata, int scale, int predoffset);
 void Buffer_Frame_To_Page(int x, int y, int width, int height, unsigned char * buffer, GraphicViewPortClass & window, int flags, void const * fadingdata, int scale, int predoffset);
 void Buffer_Frame_To_Page(int x, int y, int width, int height, unsigned char * buffer, GraphicViewPortClass & window, int flags, void const * ghostdata, int predoffset);
 void Buffer_Frame_To_Page(int x, int y, int width, int height, unsigned char * buffer, GraphicViewPortClass & window, int flags, int predoffset);
-BOOL GetVolumeInformation(char const * root, char * volume_name, unsigned long size, unsigned long * serial, unsigned long * max_len, unsigned long * flags, char * fs_name, unsigned long fs_size);
-HANDLE CreateFile(char const * name, unsigned long access, unsigned long share, void * sec, unsigned long disp, unsigned long attr, HANDLE tmpl);
+BOOL GetVolumeInformation(char const * root, char * volume_name, cnc_ulong size, cnc_ulong * serial, cnc_ulong * max_len, cnc_ulong * flags, char * fs_name, cnc_ulong fs_size);
+HANDLE CreateFile(char const * name, cnc_ulong access, cnc_ulong share, void * sec, cnc_ulong disp, cnc_ulong attr, HANDLE tmpl);
 BOOL CloseHandle(HANDLE h);
-unsigned long GetLastError(void);
+cnc_ulong GetLastError(void);
 void CNC_Conquer_RecReset(void);
 void CNC_Conquer_TablesInit(void);
 void CNC_Conquer_Units_Set(int idx, void * p);

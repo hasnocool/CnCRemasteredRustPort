@@ -1,13 +1,29 @@
 # Rust build output
 /target/
 rust/target/
+**/target/
+Cargo.lock
+**/Cargo.lock
+*.rs.bk
 
 # Compiled object files
 *.o
 
-# Python bytecode
+# Python bytecode and caches
 __pycache__/
 *.pyc
+*.py[cod]
+*$py.class
+.Python
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+htmlcov/
+.coverage
+*.egg-info/
+.installed.cfg
 
 # Session state evidence (deliberately not version-controlled)
 .omo/evidence/
@@ -32,27 +48,6 @@ __pycache__/
 # repository that must stay outside this one. See docs/hybrid-migration.md.
 CnC_Remastered_Collection/
 
-# === generated files & caches (standard) ===
-# Rust
-/target/
-**/target/
-Cargo.lock
-**/Cargo.lock
-*.rs.bk
-# Python
-__pycache__/
-*.py[cod]
-*$py.class
-.Python
-.pytest_cache/
-.mypy_cache/
-.ruff_cache/
-.tox/
-.nox/
-htmlcov/
-.coverage
-*.egg-info/
-.installed.cfg
 # JS/TS
 node_modules/
 dist/
@@ -62,34 +57,37 @@ build/
 .cache/
 .eslintcache
 *.tsbuildinfo
+
 # Editors / IDEs
 .idea/
 .vscode/
 *.swp
 *.swo
 *~
+
 # OS
 .DS_Store
 Thumbs.db
+
 # Logs & scratch
 *.log
 logs/
-/tmp/
+*.tmp
+*.bak
+
 # Secrets & local state (never commit)
 .env
 .env.*
 !.env.example
 *.pem
 *.key
-# Tool state
-.omo/
-.harn/
-.autohand/
-# Caches / misc generated
-.cache/
-*.tmp
-*.bak
+
+# Local generated / scratch output (kept on disk, never tracked)
+measure_units/
+/gen_*.rs
+/lib_*.rs
+cpp/extracted/*/hierarchy.json
+cpp/extracted/*/bitfields.json
 
 # local agent scratch (not repo truth)
-AGENTS.md
 artifact-inventory.md

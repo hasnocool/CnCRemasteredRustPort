@@ -1,4 +1,8 @@
 use std::ffi::{c_char, c_void};
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub type anon_0 = u32;
 pub const anon_0_TPF_6PT_GRAD: anon_0 = 6;
 pub const anon_0_TPF_NOSHADOW: anon_0 = 16;
@@ -310,7 +314,7 @@ impl CCFileClass {
     pub unsafe fn Is_Available(this: *mut Self, mut forced: i32) -> i32 {
         return (unsafe { crate::file_is_available(((*this).Name.as_mut_ptr()).cast_const()) });
     }
-    pub unsafe fn Read(this: *mut Self, mut buffer: *mut c_void, mut size: i64) -> i64 {
+    pub unsafe fn Read(this: *mut Self, mut buffer: *mut c_void, mut size: i32) -> i32 {
         return (unsafe {
             crate::file_read(((*this).Name.as_mut_ptr()).cast_const(), buffer, size)
         });
@@ -321,7 +325,7 @@ impl Default for CCFileClass {
         unsafe {
             {
                 let mut __v: CCFileClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -497,7 +501,7 @@ impl Default for DynamicVectorClass_const_char_ptr_ {
             {
                 let mut __v: DynamicVectorClass_const_char_ptr_ =
                     std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -640,7 +644,7 @@ impl Default for GadgetClass {
         unsafe {
             {
                 let mut __v: GadgetClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -869,7 +873,7 @@ pub unsafe fn construct(
         );
         (&raw mut (*this).TextFlags).write(0_u16);
         (&raw mut (*this).Tabs).write(std::ptr::null());
-        
+
         (&raw mut (*this).LineHeight).write(0_i32);
         (&raw mut (*this).LineCount).write(0_i32);
         (&raw mut (*this).IsScrollActive).write(0_u32);
@@ -1253,7 +1257,7 @@ pub unsafe fn Expansion_Dialog_34() -> bool {
         down_button = (unsafe { crate::hires_retrieve(c"BTN-DN2.SHP".as_ptr()) });
     }
     let mut ok: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct(&raw mut ok, 
+    TextButtonClass::construct(&raw mut ok,
             200_u32,
             37,
             (((anon_0_TPF_6PT_GRAD as i32) | (anon_0_TPF_NOSHADOW as i32)) as u16),
@@ -1264,7 +1268,7 @@ pub unsafe fn Expansion_Dialog_34() -> bool {
             (false as i32)
         );
     let mut cancel: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct(&raw mut cancel, 
+    TextButtonClass::construct(&raw mut cancel,
             201_u32,
             27,
             (((anon_0_TPF_6PT_GRAD as i32) | (anon_0_TPF_NOSHADOW as i32)) as u16),
@@ -1275,7 +1279,7 @@ pub unsafe fn Expansion_Dialog_34() -> bool {
             (false as i32)
         );
     let mut list: EListClass = std::mem::zeroed();
-    EListClass::construct(&raw mut list, 
+    EListClass::construct(&raw mut list,
             202,
             ((option_x) + ((10) * (factor))),
             ((option_y) + ((20) * (factor))),
@@ -1315,7 +1319,7 @@ pub unsafe fn Expansion_Dialog_34() -> bool {
             (unsafe { CCFileClass::Set_Name(&raw mut file, (buffer.as_mut_ptr()).cast_const()) });
             if ((unsafe { CCFileClass::Is_Available(&raw mut file, (false as i32)) }) != 0) {
                 (unsafe {
-                    CCFileClass::Read(&raw mut file, (sbuffer as *mut c_void), 1000_i64)
+                    CCFileClass::Read(&raw mut file, (sbuffer as *mut c_void), 1000)
                 });
                 (*sbuffer.offset((1000) as isize)) = ('\r' as c_char);
                 (*sbuffer.offset(((1000) + (1)) as isize)) = ('\n' as c_char);
@@ -1376,7 +1380,7 @@ pub unsafe fn Expansion_Dialog_34() -> bool {
             (unsafe { CCFileClass::Set_Name(&raw mut file, (buffer.as_mut_ptr()).cast_const()) });
             if ((unsafe { CCFileClass::Is_Available(&raw mut file, (false as i32)) }) != 0) {
                 (unsafe {
-                    CCFileClass::Read(&raw mut file, (sbuffer as *mut c_void), 1000_i64)
+                    CCFileClass::Read(&raw mut file, (sbuffer as *mut c_void), 1000)
                 });
                 (*sbuffer.offset((1000) as isize)) = ('\r' as c_char);
                 (*sbuffer.offset(((1000) + (1)) as isize)) = ('\n' as c_char);
@@ -1539,7 +1543,7 @@ pub unsafe fn Bonus_Dialog_46() -> bool {
         down_button = (unsafe { crate::hires_retrieve(c"BTN-DN2.SHP".as_ptr()) });
     }
     let mut ok: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct(&raw mut ok, 
+    TextButtonClass::construct(&raw mut ok,
             200_u32,
             37,
             (((anon_0_TPF_6PT_GRAD as i32) | (anon_0_TPF_NOSHADOW as i32)) as u16),
@@ -1550,7 +1554,7 @@ pub unsafe fn Bonus_Dialog_46() -> bool {
             (false as i32)
         );
     let mut cancel: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct(&raw mut cancel, 
+    TextButtonClass::construct(&raw mut cancel,
             201_u32,
             27,
             (((anon_0_TPF_6PT_GRAD as i32) | (anon_0_TPF_NOSHADOW as i32)) as u16),
@@ -1561,7 +1565,7 @@ pub unsafe fn Bonus_Dialog_46() -> bool {
             (false as i32)
         );
     let mut list: EListClass = std::mem::zeroed();
-    EListClass::construct(&raw mut list, 
+    EListClass::construct(&raw mut list,
             202,
             ((option_x) + ((10) * (factor))),
             ((option_y) + ((20) * (factor))),

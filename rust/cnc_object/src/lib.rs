@@ -681,7 +681,7 @@ pub unsafe extern "C" fn cnc_object_receive_message(
         &raw mut (*p).raw,
         std::ptr::null_mut(),
         msg as RadioMessageType,
-        param,
+        param as *mut i32,
     ) as i32
 }
 #[no_mangle]

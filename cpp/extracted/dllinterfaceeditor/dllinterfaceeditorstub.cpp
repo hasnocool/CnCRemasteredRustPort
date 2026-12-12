@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // Storage and recorders for the closure `REDALERT/DLLInterfaceEditor.cpp`
 // reaches. See dllinterfaceeditorstub.h for the shape and the shipped
 // values behind it. Every recorder here is translated with the unit, so
@@ -62,7 +65,7 @@ size_t editor_strnlen(const char *s, size_t maxlen)
 /* --- COM SAFEARRAY recorders. --- */
 int Stub_SafeArrayCreateCount = 0;
 int Stub_SafeArrayLastVT = 0;
-unsigned long Stub_SafeArrayLastElements = 0;
+cnc_ulong Stub_SafeArrayLastElements = 0;
 int Stub_SafeArrayAccessCount = 0;
 int Stub_SafeArrayUnaccessCount = 0;
 int Stub_SafeArrayFailAccess = 0;
@@ -70,8 +73,8 @@ int Stub_SafeArrayFailAccess = 0;
 SAFEARRAY *SafeArrayCreate(unsigned short vt, unsigned int dims, SAFEARRAYBOUND *bounds)
 {
 	SAFEARRAY *arr = (SAFEARRAY *)malloc(sizeof(SAFEARRAY));
-	unsigned long elems = (dims > 0 && bounds) ? bounds[0].cElements : 0;
-	unsigned long elemsize = (vt == VT_I4) ? sizeof(int) : 1;
+	cnc_ulong elems = (dims > 0 && bounds) ? bounds[0].cElements : 0;
+	cnc_ulong elemsize = (vt == VT_I4) ? sizeof(int) : 1;
 	arr->vt = vt;
 	arr->dims = dims;
 	arr->cElements = elems;

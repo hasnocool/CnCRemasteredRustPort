@@ -1,16 +1,16 @@
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 /* $Header:   F:\projects\c&c\vcs\code\sidebar.cpv   2.13   02 Aug 1995 17:03:22   JOE_BOSTIC  $ */
@@ -964,7 +964,7 @@ bool SidebarClass::Activate(int control)
 	if (control < 100) {
 		return IsSidebarActive;
 	}
-	
+
 	bool old = IsSidebarActive;
 
 		int sidex 		= SeenBuff.Get_Width() - SideBarWidth;
@@ -1071,7 +1071,7 @@ SidebarClass::StripClass::StripClass(void)
 		Buildables[index].BuildableID = 0;
 		Buildables[index].BuildableType = RTTI_NONE;
 		Buildables[index].Factory = -1;
-		Buildables[index].BuildableViaCapture = false;		// Added for new sidebar functionality. ST - 9/24/2019 3:10PM 
+		Buildables[index].BuildableViaCapture = false;		// Added for new sidebar functionality. ST - 9/24/2019 3:10PM
 	}
 }
 
@@ -1177,7 +1177,7 @@ void SidebarClass::StripClass::Init_Clear(void)
 		Buildables[index].BuildableID = 0;
 		Buildables[index].BuildableType = RTTI_NONE;
 		Buildables[index].Factory = -1;
-		Buildables[index].BuildableViaCapture = false;		// Added for new sidebar functionality. ST - 9/24/2019 3:10PM 
+		Buildables[index].BuildableViaCapture = false;		// Added for new sidebar functionality. ST - 9/24/2019 3:10PM
 	}
 }
 
@@ -1289,7 +1289,7 @@ void SidebarClass::StripClass::Init_Theater(TheaterType theater)
 #else
 		CCFileClass(Fading_Table_Name("CLOCK", theater)).Read(ClockTranslucentTable, sizeof(ClockTranslucentTable));
 #endif
-	 	LastTheater = theater;
+		LastTheater = theater;
 	//}
 }
 
@@ -2211,9 +2211,9 @@ int SidebarClass::StripClass::SelectClass::Action(unsigned flags, KeyNumType & k
 			factory = Factories.Raw_Ptr(fnumber);
 		}
 
-  	} else {
-  		Map.Help_Text(TXT_NONE);
-  	}
+	} else {
+		Map.Help_Text(TXT_NONE);
+	}
 
 	if (spc) {
 		/*
@@ -2373,7 +2373,7 @@ int SidebarClass::StripClass::SelectClass::Action(unsigned flags, KeyNumType & k
 									**	the building is actually placed down.
 									*/
 									if (pending->What_Am_I() == RTTI_BUILDING) {
-								 		PlayerPtr->Manual_Place(builder, (BuildingClass *)pending);
+										PlayerPtr->Manual_Place(builder, (BuildingClass *)pending);
 									} else {
 
 										/*

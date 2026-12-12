@@ -37,7 +37,7 @@ from pathlib import Path
 
 BASE_FAMILIES = {
     "Straw": {
-        "open": re.compile(r"impl Straw \n(\s*pub unsafe fn Get_From_4)"),
+        "open": re.compile(r"impl Straw[ \t]*\n(\s*pub unsafe fn Get_From_4)"),
         "arm": "StrawKind::CacheStraw => CacheStraw::Get_shim(&mut *(p as *mut CacheStraw), source, length),",
         "kind": "StrawKind",
         "variant_anchor": re.compile(r"(pub enum StrawKind \{[^}]*?Base64Straw = \d+,)(\s*\})"),
@@ -46,7 +46,7 @@ BASE_FAMILIES = {
         "method": "Get",
     },
     "Pipe": {
-        "open": re.compile(r"impl Pipe \n(\s*pub unsafe fn Put_To_6)"),
+        "open": re.compile(r"impl Pipe[ \t]*\n(\s*pub unsafe fn Put_To_6)"),
         "arm": "PipeKind::Base64Pipe => Base64Pipe::Put_shim(&mut *(p as *mut Base64Pipe), source, length),",
         "kind": "PipeKind",
         "variant_anchor": re.compile(r"(pub enum PipeKind \{[^}]*?Base64Pipe = \d+,)(\s*\})"),
@@ -57,12 +57,10 @@ BASE_FAMILIES = {
 }
 
 
-# The `listnode.h` template hierarchy: `List<T>` and `Node<T>` derive from the
-# non-template `GenericList` / `GenericNode`, whose fields cpp2rust flattens
-# away. The flattened base's fields are copied into every instantiation here,
-# which is the same flatten-the-base fix the README documents as the answer for
-# inheritance with data -- and without it the instantiations are empty structs
-# and every list operation reads nothing.
+# The `listnode.h` template hierarchy: `List`/`Node` instantiations take
+# `GenericList`/`GenericNode` fields via normalize --hierarchy (hoist_only
+# pairs in prepare_ini.py, verbatim from this table). Kept here as the
+# source of the pair list and of the entry-owner fields below.
 LIST_HIERARCHY = {
     "GenericNode": {
         "fields": ("NextNode", "PrevNode"),
@@ -99,44 +97,22 @@ NODE_FIELD_OWNERS = {
 
 
 def flatten_list_bases(text: str) -> str:
-    """Copy the non-template base's fields into each instantiation."""
-    for base, spec in LIST_HIERARCHY.items():
-        marker = "pub struct %s {" % base
-        i = text.find(marker)
-        if i < 0:
-            raise SystemExit(f"patch_ini_output: struct {base} not found")
-        j = text.find("\n}", i)
-        body = text[i + len(marker):j]
-        fields = {}
-        for line in body.split("\n"):
-            line = line.strip().rstrip(",")
-            if line:
-                name, ty = line.split(":", 1)
-                fields[name.strip()] = ty.strip()
-        flattened = "".join(
-            f"    pub {name}: {fields[name]},\n" for name in spec["fields"])
-        for d in spec["derived"]:
-            dmarker = "pub struct %s {}" % d
-            if text.count(dmarker) != 1:
-                raise SystemExit(f"patch_ini_output: {d} is not an empty struct")
-            text = text.replace(
-                dmarker,
-                f"pub struct {d} {{\n{flattened}}}", 1)
-        # The instantiations derive Default over the *base's fields*, which are two
-    # `GenericNode`s, so the derive zeroes them and the ring never forms. The
-    # instantiation's own default therefore cannot be a derive, and the ring is
-    # linked in place instead (see `link_lists_in_place`).
+    """Entry-type base fields + list derive removal.
+
+    List/Node instantiation fields are hoisted by normalize --hierarchy
+    (hoist_only pairs in prepare_ini.py, from LIST_HIERARCHY below). Kept
+    here, because hierarchy cannot express them:
+    - the entry types are non-pub structs, so normalize's hoist skips them;
+      their GenericNode pointers are prefixed here at base offset zero.
+    - the List instantiations' derive(Default) is dropped: their default
+      must link sentinels in place (see link_lists_in_place), not derive.
+    """
     for instantiation in LIST_HIERARCHY["GenericList"]["derived"]:
         marker = "#[derive(Default)]\npub struct %s {" % instantiation
         if text.count(marker) != 1:
             raise SystemExit(
                 f"patch_ini_output: {instantiation} derive not found once")
         text = text.replace(marker, "pub struct %s {" % instantiation, 1)
-    # The two entry types are themselves `Node<T>`, and their structs are
-    # emitted without the base's two pointers -- so every
-    # `Node_<T>::Is_Valid(&raw const (*secptr))` in the INI reader reads past
-    # the object. Flatten those in, at the base-prefix offset the C++ order
-    # gives them (first, before the class's own fields).
     node_fields = {f: "*mut GenericNode" for f in
                    LIST_HIERARCHY["GenericNode"]["fields"]}
     for owner in NODE_FIELD_OWNERS:
@@ -144,6 +120,8 @@ def flatten_list_bases(text: str) -> str:
         if text.count(omarker) != 1:
             raise SystemExit(
                 f"patch_ini_output: struct {owner} not found exactly once")
+        if ("NextNode" in text[text.index(omarker):text.index(omarker)+200]):
+            continue
         prefix = "".join(f"    pub {name}: {node_fields[name]},\n"
                          for name in NODE_FIELD_OWNERS[owner])
         text = text.replace(omarker, omarker + prefix, 1)
@@ -830,13 +808,15 @@ def fix_widened_closure_shapes(text: str) -> str:
         digest_assign,
         "(*(this as *mut Self)).FinalResult.Long[(index) as usize] =")
 
+    # Pinned: CacheStraw length is i32, so cpp2rust emits a plain
+    # `length` argument (pre-pin it was `(length as i64)`).
     buffer_call = ("Buffer::construct_1(&raw mut (*this).BufferPtr, "
-                   "(length as i64));")
+                   "length);")
     if text.count(buffer_call) != 1:
         raise SystemExit("patch_ini_output: CacheStraw Buffer call not found")
     text = text.replace(
         buffer_call,
-        "Buffer::construct_4(&raw mut (*this).BufferPtr, (length as i64));")
+        "Buffer::construct_4(&raw mut (*this).BufferPtr, length);")
     return text
 
 

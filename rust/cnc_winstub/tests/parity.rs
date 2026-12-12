@@ -149,7 +149,12 @@ fn globals_and_noop_stubs() {
         cnc_winstub_output(1, 2);
         cnc_winstub_check_for_focus_loss();
         cnc_winstub_wwdebug_string(c"hi".as_ptr() as *mut i8);
-        cnc_winstub_window_dialog_box(std::ptr::null_mut(), c"x".as_ptr(), std::ptr::null_mut(), 0);
+        cnc_winstub_window_dialog_box(
+            std::ptr::null_mut(),
+            c"x".as_ptr(),
+            std::ptr::null_mut(),
+            std::ptr::null_mut(),
+        );
         cnc_winstub_colour_debug(3);
     }
     assert_eq!(snap(), before);

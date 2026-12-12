@@ -6,6 +6,22 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub type anon_0 = u32;
 pub const anon_0_TBLACK: anon_0 = 0;
 pub const anon_0_PURPLE: anon_0 = 1;
@@ -258,7 +274,7 @@ impl Default for SpecialClass {
 )]
 pub struct anon_5 {
     pub IsOpen: u32,
-    pub Version: u64,
+    pub Version: u32,
 }
 #[repr(C)]
 #[derive(
@@ -275,8 +291,8 @@ pub struct anon_6 {
     pub House: HousesType,
     pub Color: u32,
     pub NameCRC: u32,
-    pub MinVersion: u64,
-    pub MaxVersion: u64,
+    pub MinVersion: u32,
+    pub MaxVersion: u32,
 }
 #[repr(C)]
 #[derive(
@@ -294,7 +310,7 @@ pub struct anon_7 {
     pub Seed: i32,
     pub Special: SpecialClass,
     pub GameSpeed: u32,
-    pub Version: u64,
+    pub Version: u32,
 }
 impl DefaultConstructibleUnsafe for anon_7 {
     unsafe fn default_constructor(this: *mut Self) {
@@ -309,7 +325,7 @@ impl DefaultConstructibleUnsafe for anon_7 {
         (&raw mut (*this).Seed).write(0_i32);
         DefaultConstructibleUnsafe::default_constructor(&raw mut (*this).Special);
         (&raw mut (*this).GameSpeed).write(0_u32);
-        (&raw mut (*this).Version).write(0_u64);
+        (&raw mut (*this).Version).write(0_u32);
     }
 }
 #[repr(C)]
@@ -327,7 +343,7 @@ pub struct anon_8 {
     pub Buf: [libc::c_char; 28],
     pub Color: u8,
     pub NameCRC: u32,
-    pub ID: u64,
+    pub ID: u32,
 }
 #[repr(C)]
 #[derive(
@@ -369,7 +385,7 @@ pub struct anon_10 {
     Default,
 )]
 pub struct anon_11 {
-    pub ID: u64,
+    pub ID: u32,
     pub Color: u8,
 }
 #[repr(C)]
@@ -434,8 +450,8 @@ impl Default for GlobalPacketType {
 )]
 pub struct anon_13 {
     pub IsOpen: u8,
-    pub LastTime: u64,
-    pub Version: u64,
+    pub LastTime: u32,
+    pub Version: u32,
 }
 #[repr(C)]
 #[derive(
@@ -465,7 +481,7 @@ pub struct anon_14 {
     Default,
 )]
 pub struct anon_15 {
-    pub LastTime: u64,
+    pub LastTime: u32,
     pub LastChance: u8,
     pub Color: u8,
 }
@@ -1151,11 +1167,11 @@ impl Default for GaugeClass {
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
 pub struct TimerClass {
-    pub Now: i64,
+    pub Now: i32,
 }
 impl DefaultConstructibleUnsafe for TimerClass {
     unsafe fn default_constructor(this: *mut Self) {
-        (&raw mut (*this).Now).write(0_i64);
+        (&raw mut (*this).Now).write(0);
     }
 }
 impl Default for TimerClass {
@@ -1172,12 +1188,12 @@ impl Default for TimerClass {
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
 pub struct CountDownTimerClass {
-    pub DelayTime: i64,
-    pub Started: i64,
+    pub DelayTime: i32,
+    pub Started: i32,
     pub ActiveFlag: i32,
 }
 impl CountDownTimerClass {
-    pub unsafe fn construct_1(this: *mut Self, mut timer: i32, mut set: i64, mut on: i32) {
+    pub unsafe fn construct_1(this: *mut Self, mut timer: i32, mut set: i32, mut on: i32) {
         (&raw mut (*this).DelayTime).write(set);
         (&raw mut (*this).Started)
             .write((*std::cell::LazyCell::force_mut(&mut *&raw mut TickCount_17)).Now);
@@ -1186,8 +1202,8 @@ impl CountDownTimerClass {
 }
 impl DefaultConstructibleUnsafe for CountDownTimerClass {
     unsafe fn default_constructor(this: *mut Self) {
-        (&raw mut (*this).DelayTime).write(0_i64);
-        (&raw mut (*this).Started).write(0_i64);
+        (&raw mut (*this).DelayTime).write(0);
+        (&raw mut (*this).Started).write(0);
         (&raw mut (*this).ActiveFlag).write(0);
     }
 }
@@ -1313,7 +1329,7 @@ pub struct IPXManagerClass {
     pub TimingTimeout: i32,
     pub BridgeNetNum: [u8; 4],
     pub NumSendScript: i32,
-    pub ResponseTimeScript: u64,
+    pub ResponseTimeScript: u32,
     pub CreateResult: bool,
     pub CreateCalls: i32,
     pub LastCreateID: i32,
@@ -1336,7 +1352,7 @@ impl DefaultConstructibleUnsafe for IPXManagerClass {
         (&raw mut (*this).TimingTimeout).write(0);
         (&raw mut (*this).BridgeNetNum).write([0_u8; 4]);
         (&raw mut (*this).NumSendScript).write(0);
-        (&raw mut (*this).ResponseTimeScript).write(0_u64);
+        (&raw mut (*this).ResponseTimeScript).write(0_u32);
         (&raw mut (*this).CreateResult).write(true);
         (&raw mut (*this).CreateCalls).write(0);
         (&raw mut (*this).LastCreateID).write(0);
@@ -1969,8 +1985,8 @@ pub static mut MPlayerSolo_66: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0_i32 });
 pub static mut MPlayerUnitCount_67: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 10 });
-pub static mut MPlayerMaxAhead_68: std::cell::LazyCell<u64> =
-    std::cell::LazyCell::new(|| unsafe { 3_u64 });
+pub static mut MPlayerMaxAhead_68: std::cell::LazyCell<u32> =
+    std::cell::LazyCell::new(|| unsafe { 3_u32 });
 pub static mut MPlayerCountMin_69: std::cell::LazyCell<[i32; 2]> =
     std::cell::LazyCell::new(|| unsafe { [1, 0] });
 pub static mut MPlayerCountMax_70: std::cell::LazyCell<[i32; 2]> =
@@ -2032,7 +2048,7 @@ pub static mut HousePool_131: std::cell::LazyCell<[HouseClass; 10]> =
             __v
         })
     });
-pub unsafe fn Stub_SetTick_132(mut now: i64) {
+pub unsafe fn Stub_SetTick_132(mut now: i32) {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut TickCount_17)).Now = now;
 }
 pub unsafe fn Stub_SetMouseState_133(mut count: i32) {
@@ -2078,7 +2094,7 @@ pub unsafe fn Stub_ResetAll_135() {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut Stub_CallBackCalls_85)) = 0;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut Stub_ShowWindowCalls_114)) = 0;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut Stub_SetForegroundCalls_115)) = 0;
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut TickCount_17)).Now = 0_i64;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut TickCount_17)).Now = 0;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut Ipx_29)).InitResult = 1;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut Ipx_29)).ServiceCalls = 0;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut Ipx_29)).SendCalls = 0;
@@ -2088,7 +2104,7 @@ pub unsafe fn Stub_ResetAll_135() {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut Ipx_29)).TimingMaxRetries = 0;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut Ipx_29)).TimingTimeout = 0;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut Ipx_29)).NumSendScript = 0;
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut Ipx_29)).ResponseTimeScript = 0_u64;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut Ipx_29)).ResponseTimeScript = 0_u32;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut Ipx_29)).CreateResult = true;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut Ipx_29)).CreateCalls = 0;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut Ipx_29)).LastCreateID = 0;
@@ -2180,7 +2196,7 @@ pub unsafe fn Stub_ResetAll_135() {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerGhosts_65)) = 0;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerSolo_66)) = 0;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerUnitCount_67)) = 10;
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerMaxAhead_68)) = 3_u64;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerMaxAhead_68)) = 3_u32;
     {
         let byte_0 = ((*std::cell::LazyCell::force_mut(&mut *&raw mut ColorUsed_73)).as_mut_ptr()
             as *mut ::libc::c_void) as *mut u8;
@@ -2706,19 +2722,19 @@ impl GaugeClass {
     }
 }
 impl TimerClass {
-    pub unsafe fn Time(this: *mut Self) -> i64 {
+    pub unsafe fn Time(this: *mut Self) -> i32 {
         return (*this).Now;
     }
 }
 impl TimerClass {
-    pub unsafe fn Set(this: *mut Self, mut value: i64, mut start: i32) -> i64 {
+    pub unsafe fn Set(this: *mut Self, mut value: i32, mut start: i32) -> i32 {
         (*this).Now = value;
         return (*this).Now;
     }
 }
 impl CountDownTimerClass {}
 impl CountDownTimerClass {
-    pub unsafe fn Set(this: *mut Self, mut set: i64, mut start: i32) -> i64 {
+    pub unsafe fn Set(this: *mut Self, mut set: i32, mut start: i32) -> i32 {
         (*this).DelayTime = set;
         (*this).Started = (*std::cell::LazyCell::force_mut(&mut *&raw mut TickCount_17)).Now;
         (*this).ActiveFlag = 1;
@@ -2726,12 +2742,12 @@ impl CountDownTimerClass {
     }
 }
 impl CountDownTimerClass {
-    pub unsafe fn Time(this: *mut Self) -> i64 {
-        let mut remain: i64 = (((*this).DelayTime)
+    pub unsafe fn Time(this: *mut Self) -> i32 {
+        let mut remain: i32 = (((*this).DelayTime)
             - (((*std::cell::LazyCell::force_mut(&mut *&raw mut TickCount_17)).Now)
                 - ((*this).Started)));
-        if ((remain) < (0_i64)) {
-            remain = 0_i64;
+        if ((remain) < (0)) {
+            remain = 0;
         }
         return remain;
     }
@@ -3002,12 +3018,12 @@ pub unsafe fn stricmp_158(mut first: *const libc::c_char, mut second: *const lib
     }
     return (((*first) as i32) - ((*second) as i32));
 }
-pub unsafe fn Calculate_CRC_159(mut buffer: *mut ::libc::c_void, mut length: i64) -> i64 {
+pub unsafe fn Calculate_CRC_159(mut buffer: *mut ::libc::c_void, mut length: i32) -> i32 {
     let mut crc: u32 = 0_u32;
     let mut p: *const u8 = (buffer as *const u8);
-    let mut words: i64 = ((length) / (4_i64));
+    let mut words: i32 = ((length) / (4));
     {
-        let mut i: i64 = 0_i64;
+        let mut i: i32 = 0;
         'loop_: while ((i) < (words)) {
             'for_body: {
                 let mut word: u32 = (((((*p.offset((0) as isize)) as u32)
@@ -3021,14 +3037,14 @@ pub unsafe fn Calculate_CRC_159(mut buffer: *mut ::libc::c_void, mut length: i64
             i.postfix_inc();
         }
     }
-    let mut rest: i64 = ((length) & (3_i64));
+    let mut rest: i32 = ((length) & (3));
     if (rest != 0) {
         let mut word: u32 = 0_u32;
         {
-            let mut i: i64 = 0_i64;
+            let mut i: i32 = 0;
             'loop_: while ((i) < (rest)) {
                 'for_body: {
-                    word |= (((*p.offset((i) as isize)) as u32) << ((8_i64) * (i)));
+                    word |= (((*p.offset((i) as isize)) as u32) << ((8) * (i)));
                 }
                 i.postfix_inc();
             }
@@ -3036,17 +3052,17 @@ pub unsafe fn Calculate_CRC_159(mut buffer: *mut ::libc::c_void, mut length: i64
         crc = (((crc) << (1)) | ((crc) >> (31)));
         crc = (crc).wrapping_add(word);
     }
-    return (crc as i64);
+    return (crc as i32);
 }
-pub unsafe fn Add_CRC_160(mut crc: *mut u64, mut val: u64) {
+pub unsafe fn Add_CRC_160(mut crc: *mut u32, mut val: u32) {
     let mut hibit: i32 = 0_i32;
-    if (((*crc) & (2147483648_u64)) != 0) {
+    if ((((*crc) as u64) & (2147483648_u64)) != 0) {
         hibit = 1;
     } else {
         hibit = 0;
     }
-    (*crc) = ((((((*crc).wrapping_mul(2_u64)).wrapping_add(val)).wrapping_add((hibit as u64)))
-        as u32) as u64);
+    (*crc) = ((((((*crc).wrapping_mul(2_u32)).wrapping_add(val)).wrapping_add((hibit as u32)))
+        as u32) as u32);
 }
 pub unsafe fn Cardinal_To_Fixed_161(mut base: u32, mut cardinal: u32) -> u32 {
     if ((base) == (0_u32)) {
@@ -3137,9 +3153,9 @@ impl IPXManagerClass {
 impl IPXManagerClass {
     pub unsafe fn Set_Timing(
         this: *mut Self,
-        mut retrydelta: u64,
-        mut maxretries: u64,
-        mut timeout: u64,
+        mut retrydelta: u32,
+        mut maxretries: u32,
+        mut timeout: u32,
     ) {
         (*this).TimingRetry = (retrydelta as i32);
         (*this).TimingMaxRetries = (maxretries as i32);
@@ -3342,7 +3358,7 @@ impl IPXManagerClass {
     }
 }
 impl IPXManagerClass {
-    pub unsafe fn Global_Response_Time(this: *mut Self) -> u64 {
+    pub unsafe fn Global_Response_Time(this: *mut Self) -> u32 {
         return (*this).ResponseTimeScript;
     }
 }
@@ -3606,6 +3622,22 @@ impl CCMessageBox {
         return (unsafe { CCMessageBox::Process_3(this, text, caption) });
     }
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 impl DynamicVectorClass_char_ {
     pub unsafe fn operator_index_3(this: *mut Self, mut index: i32) -> *mut libc::c_char {
         return &mut (*this).Items[(index) as usize];
@@ -3669,10 +3701,7 @@ impl DynamicVectorClass_int_ {
         return &mut (*this).Items[(index) as usize];
     }
 }
-pub unsafe fn MAX_171(mut a: u64, mut b: u64) -> u64 {
-    return if ((a) > (b)) { a } else { b };
-}
-pub unsafe fn MAX_172(mut a: u32, mut b: u32) -> u32 {
+pub unsafe fn MAX_171(mut a: u32, mut b: u32) -> u32 {
     return if ((a) > (b)) { a } else { b };
 }
 pub type JoinStateType = i32;
@@ -3690,7 +3719,7 @@ pub const JoinEventType_EV_PLAYER_SIGNOFF: JoinEventType = 4;
 pub const JoinEventType_EV_GAME_SIGNOFF: JoinEventType = 5;
 pub const JoinEventType_EV_GAME_OPTIONS: JoinEventType = 6;
 pub const JoinEventType_EV_MESSAGE: JoinEventType = 7;
-pub unsafe fn Init_Network_173() -> bool {
+pub unsafe fn Init_Network_172() -> bool {
     let mut net: [u8; 4] = <[u8; 4]>::default();
     let mut node: [u8; 6] = <[u8; 6]>::default();
     if !((unsafe {
@@ -3727,7 +3756,7 @@ pub unsafe fn Init_Network_173() -> bool {
     }
     return (true);
 }
-pub unsafe fn Shutdown_Network_174() {
+pub unsafe fn Shutdown_Network_173() {
     {
         let __p = (*std::cell::LazyCell::force_mut(&mut *&raw mut MetaPacket_45));
         if !__p.is_null() {
@@ -3742,7 +3771,7 @@ pub unsafe fn Shutdown_Network_174() {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerGameName_52))[(0) as usize] =
         (0 as libc::c_char);
 }
-pub unsafe fn Process_Global_Packet_175(
+pub unsafe fn Process_Global_Packet_174(
     mut packet: *mut GlobalPacketType,
     mut address: *mut IPXAddressClass,
 ) -> bool {
@@ -3779,7 +3808,7 @@ pub unsafe fn Process_Global_Packet_175(
             };
             mypacket.Command = NetCommandType_NET_ANSWER_GAME;
             (unsafe {
-                strcpy_176(
+                strcpy_175(
                     mypacket.Name.as_mut_ptr(),
                     ((*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerGameName_52))
                         .as_mut_ptr())
@@ -3787,9 +3816,9 @@ pub unsafe fn Process_Global_Packet_175(
                 )
             });
             if (*std::cell::LazyCell::force_mut(&mut *&raw mut IsV107_40)) {
-                mypacket.anon_4.GameInfo.Version = 1_u64;
+                mypacket.anon_4.GameInfo.Version = 1_u32;
             } else {
-                mypacket.anon_4.GameInfo.Version = 2_u64;
+                mypacket.anon_4.GameInfo.Version = 2_u32;
             }
             mypacket.anon_4.GameInfo.IsOpen =
                 ((*std::cell::LazyCell::force_mut(&mut *&raw mut NetOpen_41)) as u32);
@@ -3827,7 +3856,7 @@ pub unsafe fn Process_Global_Packet_175(
             };
             mypacket.Command = NetCommandType_NET_ANSWER_PLAYER;
             (unsafe {
-                strcpy_176(
+                strcpy_175(
                     mypacket.Name.as_mut_ptr(),
                     ((*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerName_51)).as_mut_ptr())
                         .cast_const(),
@@ -3837,12 +3866,12 @@ pub unsafe fn Process_Global_Packet_175(
                 (*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerHouse_60));
             mypacket.anon_4.PlayerInfo.Color =
                 ((*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerColorIdx_58)) as u32);
-            mypacket.anon_4.PlayerInfo.NameCRC = ((unsafe {
-                Compute_Name_CRC_177(
+            mypacket.anon_4.PlayerInfo.NameCRC = (unsafe {
+                Compute_Name_CRC_176(
                     (*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerGameName_52))
                         .as_mut_ptr(),
                 )
-            }) as u32);
+            });
             (unsafe {
                 IPXManagerClass::Send_Global_Message(
                     &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Ipx_29)),
@@ -3857,7 +3886,7 @@ pub unsafe fn Process_Global_Packet_175(
     }
     return (false);
 }
-pub unsafe fn Destroy_Connection_178(mut id: i32, mut error: i32) {
+pub unsafe fn Destroy_Connection_177(mut id: i32, mut error: i32) {
     let mut i: i32 = 0_i32;
     let mut j: i32 = 0_i32;
     let mut house: HousesType = (0 as libc::c_char);
@@ -3866,7 +3895,7 @@ pub unsafe fn Destroy_Connection_178(mut id: i32, mut error: i32) {
     txt[(0) as usize] = ('\0' as libc::c_char);
     if ((error) == (1)) {
         (unsafe {
-            sprintf_179(
+            sprintf_178(
                 txt.as_mut_ptr(),
                 (unsafe { Text_String_16(296) }),
                 Box::new([(unsafe {
@@ -3880,7 +3909,7 @@ pub unsafe fn Destroy_Connection_178(mut id: i32, mut error: i32) {
         });
     } else if ((error) == (0)) {
         (unsafe {
-            sprintf_179(
+            sprintf_178(
                 txt.as_mut_ptr(),
                 (unsafe { Text_String_16(297) }),
                 Box::new([(unsafe {
@@ -3955,7 +3984,7 @@ pub unsafe fn Destroy_Connection_178(mut id: i32, mut error: i32) {
                                     [((j) + (1)) as usize]
                                     .as_mut_ptr())
                                 .cast_const();
-                            strcpy_176(___dest, ___src)
+                            strcpy_175(___dest, ___src)
                         });
                         (*std::cell::LazyCell::force_mut(&mut *&raw mut TheirProcessTime_74))
                             [(j) as usize] =
@@ -3971,7 +4000,7 @@ pub unsafe fn Destroy_Connection_178(mut id: i32, mut error: i32) {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerCount_56)).postfix_dec();
     if ((*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerCount_56)) == (1)) {
         (unsafe {
-            sprintf_179(
+            sprintf_178(
                 txt.as_mut_ptr(),
                 c"%s".as_ptr(),
                 Box::new([(unsafe { Text_String_16(670) }).into()]),
@@ -3998,15 +4027,15 @@ pub unsafe fn Destroy_Connection_178(mut id: i32, mut error: i32) {
         });
     }
 }
-pub unsafe fn Remote_Connect_180() -> bool {
+pub unsafe fn Remote_Connect_179() -> bool {
     let mut rc: i32 = 0_i32;
     let mut stealth: i32 = 0_i32;
     (unsafe {
         IPXManagerClass::Set_Timing(
             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Ipx_29)),
-            30_u64,
-            (-1_i32 as u64),
-            600_u64,
+            30_u32,
+            (-1_i32 as u32),
+            600_u32,
         )
     });
     stealth = ((*std::cell::LazyCell::force_mut(&mut *&raw mut NetStealth_42)) as i32);
@@ -4016,7 +4045,7 @@ pub unsafe fn Remote_Connect_180() -> bool {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut NetOpen_41)) = true;
     (unsafe { Read_MultiPlayer_Settings_165() });
     'loop_: while true {
-        rc = (unsafe { Net_Join_Dialog_181() });
+        rc = (unsafe { Net_Join_Dialog_180() });
         if ((rc) == (-1_i32)) {
             (*std::cell::LazyCell::force_mut(&mut *&raw mut NetStealth_42)) = (stealth != 0);
             (*std::cell::LazyCell::force_mut(&mut *&raw mut NetOpen_41)) = false;
@@ -4029,7 +4058,7 @@ pub unsafe fn Remote_Connect_180() -> bool {
                 return (true);
             } else {
                 if ((rc) == (1)) {
-                    if ((unsafe { Net_New_Dialog_182() }) != 0) {
+                    if ((unsafe { Net_New_Dialog_181() }) != 0) {
                         (unsafe { Write_MultiPlayer_Settings_166() });
                         (*std::cell::LazyCell::force_mut(&mut *&raw mut NetOpen_41)) = false;
                         (*std::cell::LazyCell::force_mut(&mut *&raw mut NetStealth_42)) =
@@ -4045,21 +4074,21 @@ pub unsafe fn Remote_Connect_180() -> bool {
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn Server_Remote_Connect_183() -> bool {
+pub unsafe fn Server_Remote_Connect_182() -> bool {
     let mut stealth: i32 = 0_i32;
     (unsafe {
         IPXManagerClass::Set_Timing(
             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Ipx_29)),
-            30_u64,
-            (-1_i32 as u64),
-            600_u64,
+            30_u32,
+            (-1_i32 as u32),
+            600_u32,
         )
     });
     stealth = ((*std::cell::LazyCell::force_mut(&mut *&raw mut NetStealth_42)) as i32);
     (*std::cell::LazyCell::force_mut(&mut *&raw mut NetStealth_42)) = false;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut NetOpen_41)) = true;
     (unsafe { Read_MultiPlayer_Settings_165() });
-    if !((unsafe { Net_Fake_New_Dialog_184() }) != 0) {
+    if !((unsafe { Net_Fake_New_Dialog_183() }) != 0) {
         (unsafe { Write_MultiPlayer_Settings_166() });
         return (false);
     }
@@ -4068,22 +4097,22 @@ pub unsafe fn Server_Remote_Connect_183() -> bool {
     (unsafe { Write_MultiPlayer_Settings_166() });
     return (true);
 }
-pub unsafe fn Client_Remote_Connect_185() -> bool {
+pub unsafe fn Client_Remote_Connect_184() -> bool {
     let mut rc: i32 = 0_i32;
     let mut stealth: i32 = 0_i32;
     (unsafe {
         IPXManagerClass::Set_Timing(
             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Ipx_29)),
-            30_u64,
-            (-1_i32 as u64),
-            600_u64,
+            30_u32,
+            (-1_i32 as u32),
+            600_u32,
         )
     });
     stealth = ((*std::cell::LazyCell::force_mut(&mut *&raw mut NetStealth_42)) as i32);
     (*std::cell::LazyCell::force_mut(&mut *&raw mut NetStealth_42)) = false;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut NetOpen_41)) = true;
     (unsafe { Read_MultiPlayer_Settings_165() });
-    rc = (unsafe { Net_Fake_Join_Dialog_186() });
+    rc = (unsafe { Net_Fake_Join_Dialog_185() });
     (unsafe { Write_MultiPlayer_Settings_166() });
     (*std::cell::LazyCell::force_mut(&mut *&raw mut NetStealth_42)) = (stealth != 0);
     (*std::cell::LazyCell::force_mut(&mut *&raw mut NetOpen_41)) = false;
@@ -4094,7 +4123,7 @@ pub unsafe fn Client_Remote_Connect_185() -> bool {
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn Net_Join_Dialog_181() -> i32 {
+pub unsafe fn Net_Join_Dialog_180() -> i32 {
     let mut factor: i32 = if ((unsafe {
         GraphicViewPortClass::Get_Width(
             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut SeenBuff_18)),
@@ -4191,7 +4220,7 @@ pub unsafe fn Net_Join_Dialog_181() -> i32 {
     let mut min_id: u8 = 0_u8;
     let mut id: u8 = 0_u8;
     let mut item: *mut libc::c_char = std::ptr::null_mut();
-    let mut starttime: u64 = 0_u64;
+    let mut starttime: u32 = 0_u32;
     let mut who: *mut NodeNameType = std::ptr::null_mut();
     let mut message_length: i32 = 0_i32;
     let mut sent_so_far: i32 = 0_i32;
@@ -4210,7 +4239,7 @@ pub unsafe fn Net_Join_Dialog_181() -> i32 {
     object_unsafe!(
         name_edt,
         EditClass::construct_1(
-            (anon_187_BUTTON_NAME as i32),
+            (anon_186_BUTTON_NAME as i32),
             namebuf.as_mut_ptr(),
             12,
             ((((anon_2_TPF_6PT_GRAD as i32) | (anon_2_TPF_USE_GRAD_PAL as i32))
@@ -4225,7 +4254,7 @@ pub unsafe fn Net_Join_Dialog_181() -> i32 {
     object_unsafe!(
         gdibtn,
         TextButtonClass::construct_2(
-            (anon_187_BUTTON_GDI as u32),
+            (anon_186_BUTTON_GDI as u32),
             241,
             (((((anon_2_TPF_CENTER as i32) | (anon_2_TPF_6PT_GRAD as i32))
                 | (anon_2_TPF_USE_GRAD_PAL as i32))
@@ -4240,7 +4269,7 @@ pub unsafe fn Net_Join_Dialog_181() -> i32 {
     object_unsafe!(
         nodbtn,
         TextButtonClass::construct_2(
-            (anon_187_BUTTON_NOD as u32),
+            (anon_186_BUTTON_NOD as u32),
             242,
             (((((anon_2_TPF_CENTER as i32) | (anon_2_TPF_6PT_GRAD as i32))
                 | (anon_2_TPF_USE_GRAD_PAL as i32))
@@ -4255,7 +4284,7 @@ pub unsafe fn Net_Join_Dialog_181() -> i32 {
     object_unsafe!(
         gamelist,
         ListClass::construct_1(
-            (anon_187_BUTTON_GAMELIST as i32),
+            (anon_186_BUTTON_GAMELIST as i32),
             d_gamelist_x,
             d_gamelist_y,
             d_gamelist_w,
@@ -4269,7 +4298,7 @@ pub unsafe fn Net_Join_Dialog_181() -> i32 {
     object_unsafe!(
         playerlist,
         ColorListClass::construct_1(
-            (anon_187_BUTTON_PLAYERLIST as i32),
+            (anon_186_BUTTON_PLAYERLIST as i32),
             d_playerlist_x,
             d_playerlist_y,
             d_playerlist_w,
@@ -4283,7 +4312,7 @@ pub unsafe fn Net_Join_Dialog_181() -> i32 {
     object_unsafe!(
         joinbtn,
         TextButtonClass::construct_2(
-            (anon_187_BUTTON_JOIN as u32),
+            (anon_186_BUTTON_JOIN as u32),
             256,
             (((((anon_2_TPF_CENTER as i32) | (anon_2_TPF_6PT_GRAD as i32))
                 | (anon_2_TPF_USE_GRAD_PAL as i32))
@@ -4298,7 +4327,7 @@ pub unsafe fn Net_Join_Dialog_181() -> i32 {
     object_unsafe!(
         cancelbtn,
         TextButtonClass::construct_2(
-            (anon_187_BUTTON_CANCEL as u32),
+            (anon_186_BUTTON_CANCEL as u32),
             27,
             (((((anon_2_TPF_CENTER as i32) | (anon_2_TPF_6PT_GRAD as i32))
                 | (anon_2_TPF_USE_GRAD_PAL as i32))
@@ -4313,7 +4342,7 @@ pub unsafe fn Net_Join_Dialog_181() -> i32 {
     object_unsafe!(
         newbtn,
         TextButtonClass::construct_2(
-            (anon_187_BUTTON_NEW as u32),
+            (anon_186_BUTTON_NEW as u32),
             255,
             (((((anon_2_TPF_CENTER as i32) | (anon_2_TPF_6PT_GRAD as i32))
                 | (anon_2_TPF_USE_GRAD_PAL as i32))
@@ -4328,7 +4357,7 @@ pub unsafe fn Net_Join_Dialog_181() -> i32 {
     object_unsafe!(
         sendbtn,
         TextButtonClass::construct_2(
-            (anon_187_BUTTON_SEND as u32),
+            (anon_186_BUTTON_SEND as u32),
             257,
             (((((anon_2_TPF_CENTER as i32) | (anon_2_TPF_6PT_GRAD as i32))
                 | (anon_2_TPF_USE_GRAD_PAL as i32))
@@ -4344,7 +4373,7 @@ pub unsafe fn Net_Join_Dialog_181() -> i32 {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerColorIdx_58)) =
         (*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerPrefColor_59));
     (unsafe {
-        strcpy_176(
+        strcpy_175(
             namebuf.as_mut_ptr(),
             ((*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerName_51)).as_mut_ptr())
                 .cast_const(),
@@ -4394,7 +4423,7 @@ pub unsafe fn Net_Join_Dialog_181() -> i32 {
             d_txt6_h,
         )
     });
-    (unsafe { Send_Join_Queries_188(game_index, 1, 0) });
+    (unsafe { Send_Join_Queries_187(game_index, 1, 0) });
     (unsafe {
         Load_Title_Screen_146(
             (c"HTITLE.PCX".as_ptr()).cast_mut(),
@@ -4648,7 +4677,7 @@ pub unsafe fn Net_Join_Dialog_181() -> i32 {
                         != (-1_i32))
                     {
                         (unsafe {
-                            sprintf_179(
+                            sprintf_178(
                                 txt.as_mut_ptr(),
                                 c"%s %s".as_ptr(),
                                 Box::new([
@@ -4683,7 +4712,7 @@ pub unsafe fn Net_Join_Dialog_181() -> i32 {
                         });
                     } else {
                         (unsafe {
-                            sprintf_179(
+                            sprintf_178(
                                 txt.as_mut_ptr(),
                                 c"%s %s".as_ptr(),
                                 Box::new([(p).into(), (unsafe { Text_String_16(264) }).into()]),
@@ -4706,7 +4735,7 @@ pub unsafe fn Net_Join_Dialog_181() -> i32 {
                     }
                     p = (unsafe { Text_String_16(265) });
                     (unsafe {
-                        sprintf_179(
+                        sprintf_178(
                             txt.as_mut_ptr(),
                             c"%s %d".as_ptr(),
                             Box::new([
@@ -4730,7 +4759,7 @@ pub unsafe fn Net_Join_Dialog_181() -> i32 {
                     });
                     p = (unsafe { Text_String_16(638) });
                     (unsafe {
-                        sprintf_179(
+                        sprintf_178(
                             txt.as_mut_ptr(),
                             c"%s %d".as_ptr(),
                             Box::new([
@@ -4759,7 +4788,7 @@ pub unsafe fn Net_Join_Dialog_181() -> i32 {
                     if ((*std::cell::LazyCell::force_mut(&mut *&raw mut BuildLevel_75)) <= (7_u32))
                     {
                         (unsafe {
-                            sprintf_179(
+                            sprintf_178(
                                 txt.as_mut_ptr(),
                                 c"%s %d".as_ptr(),
                                 Box::new([
@@ -4771,7 +4800,7 @@ pub unsafe fn Net_Join_Dialog_181() -> i32 {
                         });
                     } else {
                         (unsafe {
-                            sprintf_179(txt.as_mut_ptr(), c"%s **".as_ptr(), Box::new([(p).into()]))
+                            sprintf_178(txt.as_mut_ptr(), c"%s **".as_ptr(), Box::new([(p).into()]))
                         });
                     }
                     (unsafe {
@@ -4790,7 +4819,7 @@ pub unsafe fn Net_Join_Dialog_181() -> i32 {
                     p = (unsafe { Text_String_16(266) });
                     if ((*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerBases_61)) != 0) {
                         (unsafe {
-                            sprintf_179(
+                            sprintf_178(
                                 txt.as_mut_ptr(),
                                 c"%s %s".as_ptr(),
                                 Box::new([(p).into(), (unsafe { Text_String_16(189) }).into()]),
@@ -4798,7 +4827,7 @@ pub unsafe fn Net_Join_Dialog_181() -> i32 {
                         });
                     } else {
                         (unsafe {
-                            sprintf_179(
+                            sprintf_178(
                                 txt.as_mut_ptr(),
                                 c"%s %s".as_ptr(),
                                 Box::new([(p).into(), (unsafe { Text_String_16(190) }).into()]),
@@ -4821,7 +4850,7 @@ pub unsafe fn Net_Join_Dialog_181() -> i32 {
                     p = (unsafe { Text_String_16(267) });
                     if ((*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerTiberium_63)) != 0) {
                         (unsafe {
-                            sprintf_179(
+                            sprintf_178(
                                 txt.as_mut_ptr(),
                                 c"%s %s".as_ptr(),
                                 Box::new([(p).into(), (unsafe { Text_String_16(189) }).into()]),
@@ -4829,7 +4858,7 @@ pub unsafe fn Net_Join_Dialog_181() -> i32 {
                         });
                     } else {
                         (unsafe {
-                            sprintf_179(
+                            sprintf_178(
                                 txt.as_mut_ptr(),
                                 c"%s %s".as_ptr(),
                                 Box::new([(p).into(), (unsafe { Text_String_16(190) }).into()]),
@@ -4852,7 +4881,7 @@ pub unsafe fn Net_Join_Dialog_181() -> i32 {
                     p = (unsafe { Text_String_16(268) });
                     if ((*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerGoodies_64)) != 0) {
                         (unsafe {
-                            sprintf_179(
+                            sprintf_178(
                                 txt.as_mut_ptr(),
                                 c"%s %s".as_ptr(),
                                 Box::new([(p).into(), (unsafe { Text_String_16(189) }).into()]),
@@ -4860,7 +4889,7 @@ pub unsafe fn Net_Join_Dialog_181() -> i32 {
                         });
                     } else {
                         (unsafe {
-                            sprintf_179(
+                            sprintf_178(
                                 txt.as_mut_ptr(),
                                 c"%s %s".as_ptr(),
                                 Box::new([(p).into(), (unsafe { Text_String_16(190) }).into()]),
@@ -4886,7 +4915,7 @@ pub unsafe fn Net_Join_Dialog_181() -> i32 {
                     {
                         p = (unsafe { Text_String_16(671) });
                         (unsafe {
-                            sprintf_179(
+                            sprintf_178(
                                 txt.as_mut_ptr(),
                                 c"%s %s".as_ptr(),
                                 Box::new([(p).into(), (unsafe { Text_String_16(189) }).into()]),
@@ -4897,7 +4926,7 @@ pub unsafe fn Net_Join_Dialog_181() -> i32 {
                         if ((*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerGhosts_65)) != 0)
                         {
                             (unsafe {
-                                sprintf_179(
+                                sprintf_178(
                                     txt.as_mut_ptr(),
                                     c"%s %s".as_ptr(),
                                     Box::new([(p).into(), (unsafe { Text_String_16(189) }).into()]),
@@ -4905,7 +4934,7 @@ pub unsafe fn Net_Join_Dialog_181() -> i32 {
                             });
                         } else {
                             (unsafe {
-                                sprintf_179(
+                                sprintf_178(
                                     txt.as_mut_ptr(),
                                     c"%s %s".as_ptr(),
                                     Box::new([(p).into(), (unsafe { Text_String_16(190) }).into()]),
@@ -4982,41 +5011,41 @@ pub unsafe fn Net_Join_Dialog_181() -> i32 {
                 }
                 break;
             }
-            __v if __v == ((anon_187_BUTTON_GAMELIST as i32) | (anon_3_KN_BUTTON as i32)) => {
+            __v if __v == ((anon_186_BUTTON_GAMELIST as i32) | (anon_3_KN_BUTTON as i32)) => {
                 if ((joinstate as i32) == (JoinStateType_JOIN_CONFIRMED as i32)) {
                     (unsafe { ListClass::Set_Selected_Index(&raw mut gamelist, game_index) });
                 } else {
                     if ((unsafe { ListClass::Current_Index(&raw mut gamelist) }) != (game_index)) {
                         (unsafe {
-                            Clear_Player_List_189((&mut playerlist as *mut ColorListClass))
+                            Clear_Player_List_188((&mut playerlist as *mut ColorListClass))
                         });
                         game_index = (unsafe { ListClass::Current_Index(&raw mut gamelist) });
-                        (unsafe { Send_Join_Queries_188(game_index, 0, 1) });
+                        (unsafe { Send_Join_Queries_187(game_index, 0, 1) });
                     }
                 }
                 break;
             }
-            __v if __v == ((anon_187_BUTTON_GDI as i32) | (anon_3_KN_BUTTON as i32)) => {
+            __v if __v == ((anon_186_BUTTON_GDI as i32) | (anon_3_KN_BUTTON as i32)) => {
                 (*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerHouse_60)) =
                     HousesType_HOUSE_GOOD;
                 (unsafe { ToggleClass::Turn_On(&raw mut gdibtn) });
                 (unsafe { ToggleClass::Turn_Off(&raw mut nodbtn) });
                 break;
             }
-            __v if __v == ((anon_187_BUTTON_NOD as i32) | (anon_3_KN_BUTTON as i32)) => {
+            __v if __v == ((anon_186_BUTTON_NOD as i32) | (anon_3_KN_BUTTON as i32)) => {
                 (*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerHouse_60)) =
                     HousesType_HOUSE_BAD;
                 (unsafe { ToggleClass::Turn_Off(&raw mut gdibtn) });
                 (unsafe { ToggleClass::Turn_On(&raw mut nodbtn) });
                 break;
             }
-            __v if __v == ((anon_187_BUTTON_JOIN as i32) | (anon_3_KN_BUTTON as i32)) => {
+            __v if __v == ((anon_186_BUTTON_JOIN as i32) | (anon_3_KN_BUTTON as i32)) => {
                 (unsafe { GadgetClass::Clear_Focus(&raw mut name_edt) });
                 (unsafe { GadgetClass::Flag_To_Redraw(&raw mut name_edt) });
                 join_index = (unsafe { ListClass::Current_Index(&raw mut gamelist) });
                 parms_received = 0;
                 if ((unsafe {
-                    Request_To_Join_190(
+                    Request_To_Join_189(
                         namebuf.as_mut_ptr(),
                         join_index,
                         (&mut playerlist as *mut ColorListClass),
@@ -5049,7 +5078,7 @@ pub unsafe fn Net_Join_Dialog_181() -> i32 {
                     break;
                 }
             }
-            __v if __v == ((anon_187_BUTTON_CANCEL as i32) | (anon_3_KN_BUTTON as i32)) => {
+            __v if __v == ((anon_186_BUTTON_CANCEL as i32) | (anon_3_KN_BUTTON as i32)) => {
                 {
                     let byte_0 =
                         ((&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut GPacket_47))
@@ -5064,7 +5093,7 @@ pub unsafe fn Net_Join_Dialog_181() -> i32 {
                 (*std::cell::LazyCell::force_mut(&mut *&raw mut GPacket_47)).Command =
                     NetCommandType_NET_SIGN_OFF;
                 (unsafe {
-                    strcpy_176(
+                    strcpy_175(
                         (*std::cell::LazyCell::force_mut(&mut *&raw mut GPacket_47))
                             .Name
                             .as_mut_ptr(),
@@ -5237,7 +5266,7 @@ pub unsafe fn Net_Join_Dialog_181() -> i32 {
                 }
                 break;
             }
-            __v if __v == ((anon_187_BUTTON_NEW as i32) | (anon_3_KN_BUTTON as i32)) => {
+            __v if __v == ((anon_186_BUTTON_NEW as i32) | (anon_3_KN_BUTTON as i32)) => {
                 if ((libc::strlen((namebuf.as_mut_ptr()).cast_const())) == (0_usize)) {
                     {
                         let mut __tmp_2: CCMessageBox = <CCMessageBox>::zero_init();
@@ -5308,14 +5337,14 @@ pub unsafe fn Net_Join_Dialog_181() -> i32 {
                     break;
                 }
                 (unsafe {
-                    strcpy_176(
+                    strcpy_175(
                         (*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerName_51))
                             .as_mut_ptr(),
                         (namebuf.as_mut_ptr()).cast_const(),
                     )
                 });
                 (unsafe {
-                    strcpy_176(
+                    strcpy_175(
                         (*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerGameName_52))
                             .as_mut_ptr(),
                         (namebuf.as_mut_ptr()).cast_const(),
@@ -5337,7 +5366,7 @@ pub unsafe fn Net_Join_Dialog_181() -> i32 {
                 {
                     if ((((input) == (anon_3_KN_M as i32))
                         && ((joinstate as i32) == (JoinStateType_JOIN_CONFIRMED as i32)))
-                        || ((input) == ((anon_187_BUTTON_SEND as i32) | (anon_3_KN_BUTTON as i32))))
+                        || ((input) == ((anon_186_BUTTON_SEND as i32) | (anon_3_KN_BUTTON as i32))))
                         || ((input) == (anon_3_KN_F4 as i32))
                     {
                         {
@@ -5348,7 +5377,7 @@ pub unsafe fn Net_Join_Dialog_181() -> i32 {
                             }
                             __tmp_4
                         };
-                        (unsafe { strcpy_176(txt.as_mut_ptr(), (unsafe { Text_String_16(294) })) });
+                        (unsafe { strcpy_175(txt.as_mut_ptr(), (unsafe { Text_String_16(294) })) });
                         (unsafe {
                             MessageListClass::Add_Edit(
                                 &raw mut (*std::cell::LazyCell::force_mut(
@@ -5372,7 +5401,7 @@ pub unsafe fn Net_Join_Dialog_181() -> i32 {
                         display = RedrawType_REDRAW_MESSAGE;
                         break;
                     }
-                } else if ((input) == ((anon_187_BUTTON_SEND as i32) | (anon_3_KN_BUTTON as i32))) {
+                } else if ((input) == ((anon_186_BUTTON_SEND as i32) | (anon_3_KN_BUTTON as i32))) {
                     input = (anon_3_KN_RETURN as i32);
                 }
                 if ((unsafe {
@@ -5400,7 +5429,7 @@ pub unsafe fn Net_Join_Dialog_181() -> i32 {
                         display = RedrawType_REDRAW_MESSAGE;
                     } else {
                         if ((i) == (3)) {
-                            let mut actual_message_size: i64 = 0_i64;
+                            let mut actual_message_size: i32 = 0_i32;
                             let mut the_string: *mut libc::c_char = std::ptr::null_mut();
                             sent_so_far = 0;
                             magic_number = 64206_u16;
@@ -5423,14 +5452,14 @@ pub unsafe fn Net_Join_Dialog_181() -> i32 {
                                             )),
                                         )
                                     }) as *mut ::libc::c_void),
-                                    (message_length as i64),
+                                    message_length,
                                 )
-                            }) & (65535_i64)) as u16);
+                            }) & (65535)) as u16);
                             'loop_: while ((sent_so_far) < (message_length)) {
                                 (*std::cell::LazyCell::force_mut(&mut *&raw mut GPacket_47))
                                     .Command = NetCommandType_NET_MESSAGE;
                                 (unsafe {
-                                    strcpy_176(
+                                    strcpy_175(
                                         (*std::cell::LazyCell::force_mut(
                                             &mut *&raw mut GPacket_47,
                                         ))
@@ -5472,15 +5501,14 @@ pub unsafe fn Net_Join_Dialog_181() -> i32 {
                                         .as_mut_ptr()
                                         as *mut ::libc::c_void)
                                 };
-                                actual_message_size = (((28) - (5)) as i64);
+                                actual_message_size = ((28) - (5));
                                 the_string =
                                     (*std::cell::LazyCell::force_mut(&mut *&raw mut GPacket_47))
                                         .anon_4
                                         .Message
                                         .Buf
                                         .as_mut_ptr();
-                                'loop_: while (((((28) - (5)) as i64) - (actual_message_size))
-                                    < (10_i64))
+                                'loop_: while ((((28) - (5)) - (actual_message_size)) < (10))
                                     && (((*the_string.offset((actual_message_size) as isize))
                                         as i32)
                                         != ((' ' as libc::c_char) as i32))
@@ -5492,19 +5520,18 @@ pub unsafe fn Net_Join_Dialog_181() -> i32 {
                                 {
                                     {
                                         let mut i: i32 = 0;
-                                        'loop_: while ((i as i64)
-                                            < ((((28) - (5)) as i64) - (actual_message_size)))
+                                        'loop_: while ((i) < (((28) - (5)) - (actual_message_size)))
                                         {
                                             'for_body: {
                                                 (*the_string.offset(
-                                                    ((i as i64) + (actual_message_size)) as isize,
+                                                    ((i) + (actual_message_size)) as isize,
                                                 )) = (0 as libc::c_char);
                                             }
                                             i.postfix_inc();
                                         }
                                     }
                                 } else {
-                                    actual_message_size = (((28) - (5)) as i64);
+                                    actual_message_size = ((28) - (5));
                                 }
                                 (*((*std::cell::LazyCell::force_mut(&mut *&raw mut GPacket_47))
                                     .anon_4
@@ -5541,18 +5568,18 @@ pub unsafe fn Net_Join_Dialog_181() -> i32 {
                                             &mut *&raw mut MPlayerHouse_60,
                                         )),
                                     )
-                                }) as u64);
+                                }) as u32);
                                 (*std::cell::LazyCell::force_mut(&mut *&raw mut GPacket_47))
                                     .anon_4
                                     .Message
-                                    .NameCRC = ((unsafe {
-                                    Compute_Name_CRC_177(
+                                    .NameCRC = (unsafe {
+                                    Compute_Name_CRC_176(
                                         (*std::cell::LazyCell::force_mut(
                                             &mut *&raw mut MPlayerGameName_52,
                                         ))
                                         .as_mut_ptr(),
                                     )
-                                }) as u32);
+                                });
                                 if ((joinstate as i32) == (JoinStateType_JOIN_CONFIRMED as i32)) {
                                     i = 1;
                                     'loop_: while ((i)
@@ -5579,7 +5606,7 @@ pub unsafe fn Net_Join_Dialog_181() -> i32 {
                                         i.postfix_inc();
                                     }
                                     (unsafe {
-                                        sprintf_179(
+                                        sprintf_178(
                                             txt.as_mut_ptr(),
                                             (unsafe { Text_String_16(337) }),
                                             Box::new([
@@ -5648,7 +5675,7 @@ pub unsafe fn Net_Join_Dialog_181() -> i32 {
                                     }
                                 }
                                 magic_number.postfix_inc();
-                                sent_so_far = ((sent_so_far as i64) + actual_message_size) as i32;
+                                sent_so_far += actual_message_size;
                             }
                         }
                     }
@@ -5656,9 +5683,9 @@ pub unsafe fn Net_Join_Dialog_181() -> i32 {
                 break;
             }
         });
-        (unsafe { Send_Join_Queries_188(game_index, 0, 0) });
+        (unsafe { Send_Join_Queries_187(game_index, 0, 0) });
         event = (unsafe {
-            Get_Join_Responses_191(
+            Get_Join_Responses_190(
                 (&mut joinstate as *mut JoinStateType),
                 (&mut gamelist as *mut ListClass),
                 (&mut playerlist as *mut ColorListClass),
@@ -5672,7 +5699,7 @@ pub unsafe fn Net_Join_Dialog_181() -> i32 {
                 process = false;
             } else {
                 if ((joinstate as i32) == (JoinStateType_JOIN_CONFIRMED as i32)) {
-                    (unsafe { Clear_Player_List_189((&mut playerlist as *mut ColorListClass)) });
+                    (unsafe { Clear_Player_List_188((&mut playerlist as *mut ColorListClass)) });
                     item = Box::leak(
                         (0..(((12) + (4)) as usize))
                             .map(|_| (0 as libc::c_char))
@@ -5682,7 +5709,7 @@ pub unsafe fn Net_Join_Dialog_181() -> i32 {
                         == (HousesType_HOUSE_GOOD as i32))
                     {
                         (unsafe {
-                            sprintf_179(
+                            sprintf_178(
                                 item,
                                 c"%s\t%s".as_ptr(),
                                 Box::new([
@@ -5697,7 +5724,7 @@ pub unsafe fn Net_Join_Dialog_181() -> i32 {
                         });
                     } else {
                         (unsafe {
-                            sprintf_179(
+                            sprintf_178(
                                 item,
                                 c"%s\t%s".as_ptr(),
                                 Box::new([
@@ -5728,7 +5755,7 @@ pub unsafe fn Net_Join_Dialog_181() -> i32 {
                         __p
                     };
                     (unsafe {
-                        strcpy_176(
+                        strcpy_175(
                             (*who).Name.as_mut_ptr(),
                             ((*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerName_51))
                                 .as_mut_ptr())
@@ -5751,7 +5778,7 @@ pub unsafe fn Net_Join_Dialog_181() -> i32 {
                             who,
                         )
                     });
-                    (unsafe { Send_Join_Queries_188(game_index, 0, 1) });
+                    (unsafe { Send_Join_Queries_187(game_index, 0, 1) });
                 } else {
                     if ((joinstate as i32) == (JoinStateType_JOIN_REJECTED as i32)) {
                         if ((unsafe { ListClass::Count(&raw const playerlist) }) != 0) {
@@ -5831,7 +5858,7 @@ pub unsafe fn Net_Join_Dialog_181() -> i32 {
         {
             (unsafe { ListClass::Set_Selected_Index(&raw mut gamelist, 0) });
             game_index = (unsafe { ListClass::Current_Index(&raw mut gamelist) });
-            (unsafe { Send_Join_Queries_188(game_index, 0, 1) });
+            (unsafe { Send_Join_Queries_187(game_index, 0, 1) });
         } else if ((event as i32) == (JoinEventType_EV_GAME_OPTIONS as i32)) {
             parms_received = 1;
             display = RedrawType_REDRAW_MESSAGE;
@@ -5844,9 +5871,9 @@ pub unsafe fn Net_Join_Dialog_181() -> i32 {
                 (unsafe { ListClass::Set_Selected_Index(&raw mut gamelist, join_index) });
             } else {
                 (unsafe { GadgetClass::Flag_To_Redraw(&raw mut gamelist) });
-                (unsafe { Clear_Player_List_189((&mut playerlist as *mut ColorListClass)) });
+                (unsafe { Clear_Player_List_188((&mut playerlist as *mut ColorListClass)) });
                 game_index = (unsafe { ListClass::Current_Index(&raw mut gamelist) });
-                (unsafe { Send_Join_Queries_188(game_index, 0, 1) });
+                (unsafe { Send_Join_Queries_187(game_index, 0, 1) });
             }
         }
         (unsafe {
@@ -5867,7 +5894,7 @@ pub unsafe fn Net_Join_Dialog_181() -> i32 {
                     TimerClass::Time(
                         &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut TickCount_17)),
                     )
-                }) as u64)
+                }) as u32)
                     .wrapping_sub(
                         (*(*(unsafe {
                             DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
@@ -5879,7 +5906,7 @@ pub unsafe fn Net_Join_Dialog_181() -> i32 {
                         .Game
                         .LastTime,
                     ))
-                    > (400_u64))
+                    > (400_u32))
                 {
                     (unsafe {
                         let _item: *mut NodeNameType = (*(unsafe {
@@ -5909,10 +5936,10 @@ pub unsafe fn Net_Join_Dialog_181() -> i32 {
                     if ((i) <= (game_index)) {
                         (unsafe { GadgetClass::Flag_To_Redraw(&raw mut gamelist) });
                         (unsafe {
-                            Clear_Player_List_189((&mut playerlist as *mut ColorListClass))
+                            Clear_Player_List_188((&mut playerlist as *mut ColorListClass))
                         });
                         game_index = (unsafe { ListClass::Current_Index(&raw mut gamelist) });
-                        (unsafe { Send_Join_Queries_188(game_index, 0, 1) });
+                        (unsafe { Send_Join_Queries_187(game_index, 0, 1) });
                     }
                 }
             }
@@ -5988,7 +6015,7 @@ pub unsafe fn Net_Join_Dialog_181() -> i32 {
             (*std::cell::LazyCell::force_mut(&mut *&raw mut GPacket_47)).Command =
                 NetCommandType_NET_SIGN_OFF;
             (unsafe {
-                strcpy_176(
+                strcpy_175(
                     (*std::cell::LazyCell::force_mut(&mut *&raw mut GPacket_47))
                         .Name
                         .as_mut_ptr(),
@@ -6231,7 +6258,7 @@ pub unsafe fn Net_Join_Dialog_181() -> i32 {
                             as i32))
                     {
                         (unsafe {
-                            strcpy_176(
+                            strcpy_175(
                                 (*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerNames_53))
                                     [(i) as usize]
                                     .as_mut_ptr(),
@@ -6256,7 +6283,7 @@ pub unsafe fn Net_Join_Dialog_181() -> i32 {
                                 )
                             })
                             .cast_const();
-                            strcpy_176(___dest, ___src)
+                            strcpy_175(___dest, ___src)
                         });
                     }
                 }
@@ -6270,22 +6297,22 @@ pub unsafe fn Net_Join_Dialog_181() -> i32 {
                         &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Ipx_29)),
                     )
                 })
-                .wrapping_mul(2_u64),
-                60_u64,
+                .wrapping_mul(2_u32),
+                60_u32,
             )
         }) as i32);
         starttime = ((unsafe {
             TimerClass::Time(
                 &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut TickCount_17)),
             )
-        }) as u64);
+        }) as u32);
         'loop_: while ((((unsafe {
             TimerClass::Time(
                 &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut TickCount_17)),
             )
-        }) as u64)
+        }) as u32)
             .wrapping_sub(starttime))
-            < ((i as u32) as u64))
+            < (i as u32))
         {
             (unsafe {
                 IPXManagerClass::Service(
@@ -6295,27 +6322,27 @@ pub unsafe fn Net_Join_Dialog_181() -> i32 {
         }
     }
     (unsafe {
-        let _retrydelta: u64 = (unsafe {
+        let _retrydelta: u32 = (unsafe {
             IPXManagerClass::Global_Response_Time(
                 &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Ipx_29)),
             )
         })
-        .wrapping_add(2_u64);
-        let _timeout: u64 = (unsafe {
+        .wrapping_add(2_u32);
+        let _timeout: u32 = (unsafe {
             IPXManagerClass::Global_Response_Time(
                 &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Ipx_29)),
             )
         })
-        .wrapping_mul(4_u64);
+        .wrapping_mul(4_u32);
         IPXManagerClass::Set_Timing(
             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Ipx_29)),
             _retrydelta,
-            (-1_i32 as u64),
+            (-1_i32 as u32),
             _timeout,
         )
     });
-    (unsafe { Clear_Game_List_192((&mut gamelist as *mut ListClass)) });
-    (unsafe { Clear_Player_List_189((&mut playerlist as *mut ColorListClass)) });
+    (unsafe { Clear_Game_List_191((&mut gamelist as *mut ListClass)) });
+    (unsafe { Clear_Player_List_188((&mut playerlist as *mut ColorListClass)) });
     (unsafe { Hide_Mouse_155() });
     (unsafe {
         Load_Title_Screen_146(
@@ -6329,16 +6356,16 @@ pub unsafe fn Net_Join_Dialog_181() -> i32 {
     (unsafe { Show_Mouse_154() });
     return (rc);
 }
-pub type anon_187 = u32;
-pub const anon_187_BUTTON_NAME: anon_187 = 100;
-pub const anon_187_BUTTON_GDI: anon_187 = 101;
-pub const anon_187_BUTTON_NOD: anon_187 = 102;
-pub const anon_187_BUTTON_GAMELIST: anon_187 = 103;
-pub const anon_187_BUTTON_PLAYERLIST: anon_187 = 104;
-pub const anon_187_BUTTON_JOIN: anon_187 = 105;
-pub const anon_187_BUTTON_CANCEL: anon_187 = 106;
-pub const anon_187_BUTTON_NEW: anon_187 = 107;
-pub const anon_187_BUTTON_SEND: anon_187 = 108;
+pub type anon_186 = u32;
+pub const anon_186_BUTTON_NAME: anon_186 = 100;
+pub const anon_186_BUTTON_GDI: anon_186 = 101;
+pub const anon_186_BUTTON_NOD: anon_186 = 102;
+pub const anon_186_BUTTON_GAMELIST: anon_186 = 103;
+pub const anon_186_BUTTON_PLAYERLIST: anon_186 = 104;
+pub const anon_186_BUTTON_JOIN: anon_186 = 105;
+pub const anon_186_BUTTON_CANCEL: anon_186 = 106;
+pub const anon_186_BUTTON_NEW: anon_186 = 107;
+pub const anon_186_BUTTON_SEND: anon_186 = 108;
 pub type RedrawType = u32;
 pub const RedrawType_REDRAW_NONE: RedrawType = 0;
 pub const RedrawType_REDRAW_MESSAGE: RedrawType = 1;
@@ -6346,7 +6373,7 @@ pub const RedrawType_REDRAW_COLORS: RedrawType = 2;
 pub const RedrawType_REDRAW_BUTTONS: RedrawType = 3;
 pub const RedrawType_REDRAW_BACKGROUND: RedrawType = 4;
 pub const RedrawType_REDRAW_ALL: RedrawType = 4;
-pub unsafe fn Clear_Game_List_192(mut gamelist: *mut ListClass) {
+pub unsafe fn Clear_Game_List_191(mut gamelist: *mut ListClass) {
     let mut item: *mut libc::c_char = std::ptr::null_mut();
     let mut i: i32 = 0_i32;
     'loop_: while ((unsafe { ListClass::Count(&raw const (*(gamelist).cast_const())) }) != 0) {
@@ -6394,7 +6421,7 @@ pub unsafe fn Clear_Game_List_192(mut gamelist: *mut ListClass) {
         )
     });
 }
-pub unsafe fn Clear_Player_List_189(mut playerlist: *mut ListClass) {
+pub unsafe fn Clear_Player_List_188(mut playerlist: *mut ListClass) {
     let mut item: *mut libc::c_char = std::ptr::null_mut();
     let mut i: i32 = 0_i32;
     'loop_: while ((unsafe { ListClass::Count(&raw const (*(playerlist).cast_const())) }) != 0) {
@@ -6442,7 +6469,7 @@ pub unsafe fn Clear_Player_List_189(mut playerlist: *mut ListClass) {
         )
     });
 }
-pub unsafe fn Request_To_Join_190(
+pub unsafe fn Request_To_Join_189(
     mut playername: *mut libc::c_char,
     mut join_index: i32,
     mut playerlist: *mut ListClass,
@@ -6574,7 +6601,7 @@ pub unsafe fn Request_To_Join_190(
     .anon_12
     .Game
     .Version)
-        > (v as u64))
+        > (v as u32))
     {
         {
             let mut __tmp_11: CCMessageBox = <CCMessageBox>::zero_init();
@@ -6599,7 +6626,7 @@ pub unsafe fn Request_To_Join_190(
         .anon_12
         .Game
         .Version)
-            < (v as u64))
+            < (v as u32))
         {
             {
                 let mut __tmp_12: CCMessageBox = <CCMessageBox>::zero_init();
@@ -6617,7 +6644,7 @@ pub unsafe fn Request_To_Join_190(
         }
     }
     (unsafe {
-        strcpy_176(
+        strcpy_175(
             (*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerName_51)).as_mut_ptr(),
             (playername).cast_const(),
         )
@@ -6634,7 +6661,7 @@ pub unsafe fn Request_To_Join_190(
     (*std::cell::LazyCell::force_mut(&mut *&raw mut GPacket_47)).Command =
         NetCommandType_NET_QUERY_JOIN;
     (unsafe {
-        strcpy_176(
+        strcpy_175(
             (*std::cell::LazyCell::force_mut(&mut *&raw mut GPacket_47))
                 .Name
                 .as_mut_ptr(),
@@ -6668,18 +6695,18 @@ pub unsafe fn Request_To_Join_190(
     });
     return ((true) as i32);
 }
-pub unsafe fn Send_Join_Queries_188(mut curgame: i32, mut gamenow: i32, mut playernow: i32) {
+pub unsafe fn Send_Join_Queries_187(mut curgame: i32, mut gamenow: i32, mut playernow: i32) {
     if (((unsafe {
         TimerClass::Time(&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut TickCount_17)))
-    }) - ((*std::cell::LazyCell::force_mut(&mut *&raw mut lasttime1_193)) as i64))
-        > (120_i64))
+    }) - (*std::cell::LazyCell::force_mut(&mut *&raw mut lasttime1_192)))
+        > (120))
         || (gamenow != 0)
     {
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut lasttime1_193)) = ((unsafe {
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut lasttime1_192)) = (unsafe {
             TimerClass::Time(
                 &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut TickCount_17)),
             )
-        }) as i32);
+        });
         {
             let byte_0 = ((&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut GPacket_47))
                 as *mut GlobalPacketType) as *mut ::libc::c_void)
@@ -6727,15 +6754,15 @@ pub unsafe fn Send_Join_Queries_188(mut curgame: i32, mut gamenow: i32, mut play
             TimerClass::Time(
                 &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut TickCount_17)),
             )
-        }) - ((*std::cell::LazyCell::force_mut(&mut *&raw mut lasttime2_194)) as i64))
-            > (35_i64))
+        }) - (*std::cell::LazyCell::force_mut(&mut *&raw mut lasttime2_193)))
+            > (35))
             || (playernow != 0))
     {
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut lasttime2_194)) = ((unsafe {
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut lasttime2_193)) = (unsafe {
             TimerClass::Time(
                 &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut TickCount_17)),
             )
-        }) as i32);
+        });
         {
             let byte_0 = ((&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut GPacket_47))
                 as *mut GlobalPacketType) as *mut ::libc::c_void)
@@ -6749,7 +6776,7 @@ pub unsafe fn Send_Join_Queries_188(mut curgame: i32, mut gamenow: i32, mut play
         (*std::cell::LazyCell::force_mut(&mut *&raw mut GPacket_47)).Command =
             NetCommandType_NET_QUERY_PLAYER;
         (unsafe {
-            strcpy_176(
+            strcpy_175(
                 (*std::cell::LazyCell::force_mut(&mut *&raw mut GPacket_47))
                     .Name
                     .as_mut_ptr(),
@@ -6789,9 +6816,9 @@ pub unsafe fn Send_Join_Queries_188(mut curgame: i32, mut gamenow: i32, mut play
         }
     }
 }
-static mut lasttime1_193: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
-static mut lasttime2_194: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
-pub unsafe fn Get_Join_Responses_191(
+static mut lasttime1_192: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+static mut lasttime2_193: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub unsafe fn Get_Join_Responses_190(
     mut joinstate: *mut JoinStateType,
     mut gamelist: *mut ListClass,
     mut playerlist: *mut ColorListClass,
@@ -6826,7 +6853,7 @@ pub unsafe fn Get_Join_Responses_191(
     }
     if (((*joinstate) as i32) == (JoinStateType_JOIN_CONFIRMED as i32))
         && (((unsafe {
-            Process_Global_Packet_175(
+            Process_Global_Packet_174(
                 (&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut GPacket_47))
                     as *mut GlobalPacketType),
                 (&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut GAddress_49))
@@ -6880,7 +6907,7 @@ pub unsafe fn Get_Join_Responses_191(
                         TimerClass::Time(
                             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut TickCount_17)),
                         )
-                    }) as u64);
+                    }) as u32);
                     if (((*(*(unsafe {
                         DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
                             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Games_80)),
@@ -6905,7 +6932,7 @@ pub unsafe fn Get_Join_Responses_191(
                             != 0)
                         {
                             (unsafe {
-                                sprintf_179(
+                                sprintf_178(
                                     item,
                                     (unsafe { Text_String_16(277) }),
                                     Box::new([((*std::cell::LazyCell::force_mut(
@@ -6918,7 +6945,7 @@ pub unsafe fn Get_Join_Responses_191(
                             });
                         } else {
                             (unsafe {
-                                sprintf_179(
+                                sprintf_178(
                                     item,
                                     (unsafe { Text_String_16(278) }),
                                     Box::new([((*std::cell::LazyCell::force_mut(
@@ -6978,7 +7005,7 @@ pub unsafe fn Get_Join_Responses_191(
                 __p
             };
             (unsafe {
-                strcpy_176(
+                strcpy_175(
                     (*who).Name.as_mut_ptr(),
                     ((*std::cell::LazyCell::force_mut(&mut *&raw mut GPacket_47))
                         .Name
@@ -7001,7 +7028,7 @@ pub unsafe fn Get_Join_Responses_191(
                 TimerClass::Time(
                     &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut TickCount_17)),
                 )
-            }) as u64);
+            }) as u32);
             (unsafe {
                 DynamicVectorClass_NodeNameType_ptr_::Add(
                     &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Games_80)),
@@ -7020,7 +7047,7 @@ pub unsafe fn Get_Join_Responses_191(
                 != 0)
             {
                 (unsafe {
-                    sprintf_179(
+                    sprintf_178(
                         item,
                         (unsafe { Text_String_16(277) }),
                         Box::new([
@@ -7033,7 +7060,7 @@ pub unsafe fn Get_Join_Responses_191(
                 });
             } else {
                 (unsafe {
-                    sprintf_179(
+                    sprintf_178(
                         item,
                         (unsafe { Text_String_16(278) }),
                         Box::new([
@@ -7078,7 +7105,7 @@ pub unsafe fn Get_Join_Responses_191(
                 }) != 0)
                 {
                     (unsafe {
-                        strcpy_176(
+                        strcpy_175(
                             (*(*(unsafe {
                                 DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
                                     &raw mut (*std::cell::LazyCell::force_mut(
@@ -7141,9 +7168,9 @@ pub unsafe fn Get_Join_Responses_191(
             && (((*std::cell::LazyCell::force_mut(&mut *&raw mut GPacket_47))
                 .anon_4
                 .PlayerInfo
-                .NameCRC as u64)
+                .NameCRC)
                 != (unsafe {
-                    Compute_Name_CRC_177(
+                    Compute_Name_CRC_176(
                         (*(*(unsafe {
                             DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
                                 &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Games_80)),
@@ -7175,7 +7202,7 @@ pub unsafe fn Get_Join_Responses_191(
                 __p
             };
             (unsafe {
-                strcpy_176(
+                strcpy_175(
                     (*who).Name.as_mut_ptr(),
                     ((*std::cell::LazyCell::force_mut(&mut *&raw mut GPacket_47))
                         .Name
@@ -7212,7 +7239,7 @@ pub unsafe fn Get_Join_Responses_191(
                 == (HousesType_HOUSE_GOOD as i32))
             {
                 (unsafe {
-                    sprintf_179(
+                    sprintf_178(
                         item,
                         c"%s\t%s".as_ptr(),
                         Box::new([
@@ -7226,7 +7253,7 @@ pub unsafe fn Get_Join_Responses_191(
                 });
             } else {
                 (unsafe {
-                    sprintf_179(
+                    sprintf_178(
                         item,
                         c"%s\t%s".as_ptr(),
                         Box::new([
@@ -7255,7 +7282,7 @@ pub unsafe fn Get_Join_Responses_191(
     {
         if (((*joinstate) as i32) != (JoinStateType_JOIN_CONFIRMED as i32)) {
             (unsafe {
-                strcpy_176(
+                strcpy_175(
                     (*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerGameName_52))
                         .as_mut_ptr(),
                     ((*std::cell::LazyCell::force_mut(&mut *&raw mut GPacket_47))
@@ -7294,7 +7321,7 @@ pub unsafe fn Get_Join_Responses_191(
             (*std::cell::LazyCell::force_mut(&mut *&raw mut GPacket_47)).Command =
                 NetCommandType_NET_SIGN_OFF;
             (unsafe {
-                strcpy_176(
+                strcpy_175(
                     (*std::cell::LazyCell::force_mut(&mut *&raw mut GPacket_47))
                         .Name
                         .as_mut_ptr(),
@@ -7513,7 +7540,7 @@ pub unsafe fn Get_Join_Responses_191(
                     }) != 0)
                 {
                     if ((i) == (unsafe { ListClass::Current_Index(&raw mut (*gamelist)) })) {
-                        (unsafe { Clear_Player_List_189(playerlist) });
+                        (unsafe { Clear_Player_List_188(playerlist) });
                     }
                     if (((*joinstate) as i32) > (JoinStateType_JOIN_NOTHING as i32))
                         && ((i) == (join_index))
@@ -7628,7 +7655,7 @@ pub unsafe fn Get_Join_Responses_191(
                 ((*std::cell::LazyCell::force_mut(&mut *&raw mut GPacket_47))
                     .anon_4
                     .ResponseTime
-                    .OneWay as u64);
+                    .OneWay as u32);
             (*joinstate) = JoinStateType_JOIN_GAME_START;
             retcode = JoinEventType_EV_STATE_CHANGE;
             (unsafe {
@@ -7639,7 +7666,7 @@ pub unsafe fn Get_Join_Responses_191(
         == (NetCommandType_NET_MESSAGE as i32))
     {
         (unsafe {
-            sprintf_179(
+            sprintf_178(
                 txt.as_mut_ptr(),
                 (unsafe { Text_String_16(337) }),
                 Box::new([
@@ -7701,7 +7728,7 @@ pub unsafe fn Get_Join_Responses_191(
     }
     return (retcode);
 }
-pub unsafe fn Net_New_Dialog_182() -> i32 {
+pub unsafe fn Net_New_Dialog_181() -> i32 {
     let mut factor: i32 = if ((unsafe {
         GraphicViewPortClass::Get_Width(
             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut SeenBuff_18)),
@@ -7786,14 +7813,14 @@ pub unsafe fn Net_New_Dialog_182() -> i32 {
     let mut credbuf: [libc::c_char; 5] = [(0 as libc::c_char); 5];
     let mut old_cred: i32 = 0_i32;
     let mut transmit: i32 = 0_i32;
-    let mut ok_timer: i64 = 0_i64;
+    let mut ok_timer: i32 = 0;
     let mut index: i32 = 0_i32;
     let mut rc: i32 = 0_i32;
     let mut i: i32 = 0_i32;
     let mut j: i32 = 0_i32;
     let mut item: *mut libc::c_char = std::ptr::null_mut();
     let mut tabs: [i32; 1] = [((77) * (factor))];
-    let mut ping_timer: i64 = 0_i64;
+    let mut ping_timer: i32 = 0;
     let mut tmp_id: [u8; 6] = [0_u8; 6];
     let mut min_index: i32 = 0_i32;
     let mut min_id: u8 = 0_u8;
@@ -7817,7 +7844,7 @@ pub unsafe fn Net_New_Dialog_182() -> i32 {
     object_unsafe!(
         playerlist,
         ColorListClass::construct_1(
-            (anon_195_BUTTON_PLAYERLIST as i32),
+            (anon_194_BUTTON_PLAYERLIST as i32),
             d_playerlist_x,
             d_playerlist_y,
             d_playerlist_w,
@@ -7831,7 +7858,7 @@ pub unsafe fn Net_New_Dialog_182() -> i32 {
     object_unsafe!(
         scenariolist,
         ListClass::construct_1(
-            (anon_195_BUTTON_SCENARIOLIST as i32),
+            (anon_194_BUTTON_SCENARIOLIST as i32),
             d_scenariolist_x,
             d_scenariolist_y,
             d_scenariolist_w,
@@ -7845,7 +7872,7 @@ pub unsafe fn Net_New_Dialog_182() -> i32 {
     object_unsafe!(
         credit_edt,
         EditClass::construct_1(
-            (anon_195_BUTTON_CREDITS as i32),
+            (anon_194_BUTTON_CREDITS as i32),
             credbuf.as_mut_ptr(),
             5,
             ((((anon_2_TPF_6PT_GRAD as i32) | (anon_2_TPF_USE_GRAD_PAL as i32))
@@ -7860,7 +7887,7 @@ pub unsafe fn Net_New_Dialog_182() -> i32 {
     object_unsafe!(
         rejectbtn,
         TextButtonClass::construct_2(
-            (anon_195_BUTTON_REJECT as u32),
+            (anon_194_BUTTON_REJECT as u32),
             280,
             (((((anon_2_TPF_CENTER as i32) | (anon_2_TPF_6PT_GRAD as i32))
                 | (anon_2_TPF_USE_GRAD_PAL as i32))
@@ -7875,7 +7902,7 @@ pub unsafe fn Net_New_Dialog_182() -> i32 {
     object_unsafe!(
         countgauge,
         GaugeClass::construct_1(
-            (anon_195_BUTTON_COUNT as u32),
+            (anon_194_BUTTON_COUNT as u32),
             d_count_x,
             d_count_y,
             d_count_w,
@@ -7885,7 +7912,7 @@ pub unsafe fn Net_New_Dialog_182() -> i32 {
     object_unsafe!(
         levelgauge,
         GaugeClass::construct_1(
-            (anon_195_BUTTON_LEVEL as u32),
+            (anon_194_BUTTON_LEVEL as u32),
             d_level_x,
             d_level_y,
             d_level_w,
@@ -7895,7 +7922,7 @@ pub unsafe fn Net_New_Dialog_182() -> i32 {
     object_unsafe!(
         basesbtn,
         TextButtonClass::construct_2(
-            (anon_195_BUTTON_BASES as u32),
+            (anon_194_BUTTON_BASES as u32),
             284,
             (((((anon_2_TPF_CENTER as i32) | (anon_2_TPF_6PT_GRAD as i32))
                 | (anon_2_TPF_USE_GRAD_PAL as i32))
@@ -7910,7 +7937,7 @@ pub unsafe fn Net_New_Dialog_182() -> i32 {
     object_unsafe!(
         tiberiumbtn,
         TextButtonClass::construct_2(
-            (anon_195_BUTTON_TIBERIUM as u32),
+            (anon_194_BUTTON_TIBERIUM as u32),
             68,
             (((((anon_2_TPF_CENTER as i32) | (anon_2_TPF_6PT_GRAD as i32))
                 | (anon_2_TPF_USE_GRAD_PAL as i32))
@@ -7925,7 +7952,7 @@ pub unsafe fn Net_New_Dialog_182() -> i32 {
     object_unsafe!(
         goodiesbtn,
         TextButtonClass::construct_2(
-            (anon_195_BUTTON_GOODIES as u32),
+            (anon_194_BUTTON_GOODIES as u32),
             286,
             (((((anon_2_TPF_CENTER as i32) | (anon_2_TPF_6PT_GRAD as i32))
                 | (anon_2_TPF_USE_GRAD_PAL as i32))
@@ -7940,7 +7967,7 @@ pub unsafe fn Net_New_Dialog_182() -> i32 {
     object_unsafe!(
         ghostsbtn,
         TextButtonClass::construct_2(
-            (anon_195_BUTTON_GHOSTS as u32),
+            (anon_194_BUTTON_GHOSTS as u32),
             288,
             (((((anon_2_TPF_CENTER as i32) | (anon_2_TPF_6PT_GRAD as i32))
                 | (anon_2_TPF_USE_GRAD_PAL as i32))
@@ -7955,7 +7982,7 @@ pub unsafe fn Net_New_Dialog_182() -> i32 {
     object_unsafe!(
         okbtn,
         TextButtonClass::construct_2(
-            (anon_195_BUTTON_OK as u32),
+            (anon_194_BUTTON_OK as u32),
             37,
             (((((anon_2_TPF_CENTER as i32) | (anon_2_TPF_6PT_GRAD as i32))
                 | (anon_2_TPF_USE_GRAD_PAL as i32))
@@ -7970,7 +7997,7 @@ pub unsafe fn Net_New_Dialog_182() -> i32 {
     object_unsafe!(
         cancelbtn,
         TextButtonClass::construct_2(
-            (anon_195_BUTTON_CANCEL as u32),
+            (anon_194_BUTTON_CANCEL as u32),
             27,
             (((((anon_2_TPF_CENTER as i32) | (anon_2_TPF_6PT_GRAD as i32))
                 | (anon_2_TPF_USE_GRAD_PAL as i32))
@@ -7985,7 +8012,7 @@ pub unsafe fn Net_New_Dialog_182() -> i32 {
     object_unsafe!(
         sendbtn,
         TextButtonClass::construct_2(
-            (anon_195_BUTTON_SEND as u32),
+            (anon_194_BUTTON_SEND as u32),
             257,
             (((((anon_2_TPF_CENTER as i32) | (anon_2_TPF_6PT_GRAD as i32))
                 | (anon_2_TPF_USE_GRAD_PAL as i32))
@@ -8011,7 +8038,7 @@ pub unsafe fn Net_New_Dialog_182() -> i32 {
     (unsafe { GadgetClass::Add_Tail(&raw mut cancelbtn, &mut (*commands)) });
     (unsafe { GadgetClass::Add_Tail(&raw mut sendbtn, &mut (*commands)) });
     (unsafe { ListClass::Set_Tabs(&raw mut playerlist, (tabs.as_mut_ptr()).cast_const()) });
-    if ((*std::cell::LazyCell::force_mut(&mut *&raw mut first_time_196)) != 0) {
+    if ((*std::cell::LazyCell::force_mut(&mut *&raw mut first_time_195)) != 0) {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerCredits_62)) = 3000;
         (*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerBases_61)) = 1;
         (*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerTiberium_63)) = 0;
@@ -8024,7 +8051,7 @@ pub unsafe fn Net_New_Dialog_182() -> i32 {
                 + ((*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerCountMin_69))
                     [(*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerBases_61)) as usize]))
                 / (2));
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut first_time_196)) = 0;
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut first_time_195)) = 0;
     }
     if ((*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerBases_61)) != 0) {
         (unsafe { ToggleClass::Turn_On(&raw mut basesbtn) });
@@ -8048,7 +8075,7 @@ pub unsafe fn Net_New_Dialog_182() -> i32 {
         (unsafe { TextButtonClass::Set_Text_5(&raw mut ghostsbtn, 644, false) });
     }
     (unsafe {
-        sprintf_179(
+        sprintf_178(
             credbuf.as_mut_ptr(),
             c"%d".as_ptr(),
             Box::new([(*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerCredits_62)).into()]),
@@ -8154,7 +8181,7 @@ pub unsafe fn Net_New_Dialog_182() -> i32 {
         == (HousesType_HOUSE_GOOD as i32))
     {
         (unsafe {
-            sprintf_179(
+            sprintf_178(
                 item,
                 c"%s\t%s".as_ptr(),
                 Box::new([
@@ -8166,7 +8193,7 @@ pub unsafe fn Net_New_Dialog_182() -> i32 {
         });
     } else {
         (unsafe {
-            sprintf_179(
+            sprintf_178(
                 item,
                 c"%s\t%s".as_ptr(),
                 Box::new([
@@ -8221,7 +8248,7 @@ pub unsafe fn Net_New_Dialog_182() -> i32 {
                 )
             });
             (unsafe {
-                sprintf_179(
+                sprintf_178(
                     txt.as_mut_ptr(),
                     c"%d".as_ptr(),
                     Box::new([(*std::cell::LazyCell::force_mut(
@@ -8297,7 +8324,7 @@ pub unsafe fn Net_New_Dialog_182() -> i32 {
                     )
                 });
                 (unsafe {
-                    sprintf_179(
+                    sprintf_178(
                         txt.as_mut_ptr(),
                         c"%d".as_ptr(),
                         Box::new([(*std::cell::LazyCell::force_mut(
@@ -8331,7 +8358,7 @@ pub unsafe fn Net_New_Dialog_182() -> i32 {
                 });
                 if ((*std::cell::LazyCell::force_mut(&mut *&raw mut BuildLevel_75)) <= (7_u32)) {
                     (unsafe {
-                        sprintf_179(
+                        sprintf_178(
                             txt.as_mut_ptr(),
                             c"%d".as_ptr(),
                             Box::new([(*std::cell::LazyCell::force_mut(
@@ -8341,7 +8368,7 @@ pub unsafe fn Net_New_Dialog_182() -> i32 {
                         )
                     });
                 } else {
-                    (unsafe { sprintf_179(txt.as_mut_ptr(), c"**".as_ptr(), Box::new([])) });
+                    (unsafe { sprintf_178(txt.as_mut_ptr(), c"**".as_ptr(), Box::new([])) });
                 }
                 (unsafe {
                     Fancy_Text_Print_139(
@@ -8394,19 +8421,19 @@ pub unsafe fn Net_New_Dialog_182() -> i32 {
         }
         input = (unsafe { GadgetClass::Input(&raw mut (*commands)) });
         switch!(match input {
-            __v if __v == ((anon_195_BUTTON_SCENARIOLIST as i32) | (anon_3_KN_BUTTON as i32)) => {
+            __v if __v == ((anon_194_BUTTON_SCENARIOLIST as i32) | (anon_3_KN_BUTTON as i32)) => {
                 if ((unsafe { ListClass::Current_Index(&raw mut scenariolist) })
                     != (*std::cell::LazyCell::force_mut(&mut *&raw mut ScenarioIdx_39)))
                 {
                     (*std::cell::LazyCell::force_mut(&mut *&raw mut ScenarioIdx_39)) =
                         (unsafe { ListClass::Current_Index(&raw mut scenariolist) });
                     (*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerCredits_62)) =
-                        (unsafe { atoi_197((credbuf.as_mut_ptr()).cast_const()) });
+                        (unsafe { atoi_196((credbuf.as_mut_ptr()).cast_const()) });
                     transmit = 1;
                 }
                 break;
             }
-            __v if __v == ((anon_195_BUTTON_REJECT as i32) | (anon_3_KN_BUTTON as i32)) => {
+            __v if __v == ((anon_194_BUTTON_REJECT as i32) | (anon_3_KN_BUTTON as i32)) => {
                 index = (unsafe { ListClass::Current_Index(&raw mut playerlist) });
                 if ((index) == (0)) {
                     {
@@ -8483,7 +8510,7 @@ pub unsafe fn Net_New_Dialog_182() -> i32 {
                 });
                 break;
             }
-            __v if __v == ((anon_195_BUTTON_COUNT as i32) | (anon_3_KN_BUTTON as i32)) => {
+            __v if __v == ((anon_194_BUTTON_COUNT as i32) | (anon_3_KN_BUTTON as i32)) => {
                 (*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerUnitCount_67)) =
                     ((unsafe { GaugeClass::Get_Value(&raw const countgauge) })
                         + ((*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerCountMin_69))
@@ -8505,7 +8532,7 @@ pub unsafe fn Net_New_Dialog_182() -> i32 {
                     )
                 });
                 (unsafe {
-                    sprintf_179(
+                    sprintf_178(
                         txt.as_mut_ptr(),
                         c"%d".as_ptr(),
                         Box::new([(*std::cell::LazyCell::force_mut(
@@ -8529,7 +8556,7 @@ pub unsafe fn Net_New_Dialog_182() -> i32 {
                 transmit = 1;
                 break;
             }
-            __v if __v == ((anon_195_BUTTON_LEVEL as i32) | (anon_3_KN_BUTTON as i32)) => {
+            __v if __v == ((anon_194_BUTTON_LEVEL as i32) | (anon_3_KN_BUTTON as i32)) => {
                 (*std::cell::LazyCell::force_mut(&mut *&raw mut BuildLevel_75)) =
                     (((unsafe { GaugeClass::Get_Value(&raw const levelgauge) }) + (1)) as u32);
                 if ((*std::cell::LazyCell::force_mut(&mut *&raw mut BuildLevel_75)) > (7_u32)) {
@@ -8552,7 +8579,7 @@ pub unsafe fn Net_New_Dialog_182() -> i32 {
                 });
                 if ((*std::cell::LazyCell::force_mut(&mut *&raw mut BuildLevel_75)) <= (7_u32)) {
                     (unsafe {
-                        sprintf_179(
+                        sprintf_178(
                             txt.as_mut_ptr(),
                             c"%d".as_ptr(),
                             Box::new([(*std::cell::LazyCell::force_mut(
@@ -8562,7 +8589,7 @@ pub unsafe fn Net_New_Dialog_182() -> i32 {
                         )
                     });
                 } else {
-                    (unsafe { sprintf_179(txt.as_mut_ptr(), c"**".as_ptr(), Box::new([])) });
+                    (unsafe { sprintf_178(txt.as_mut_ptr(), c"**".as_ptr(), Box::new([])) });
                 }
                 (unsafe {
                     Fancy_Text_Print_139(
@@ -8579,13 +8606,13 @@ pub unsafe fn Net_New_Dialog_182() -> i32 {
                 transmit = 1;
                 break;
             }
-            __v if __v == ((anon_195_BUTTON_CREDITS as i32) | (anon_3_KN_BUTTON as i32)) => {
+            __v if __v == ((anon_194_BUTTON_CREDITS as i32) | (anon_3_KN_BUTTON as i32)) => {
                 (*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerCredits_62)) =
-                    (unsafe { atoi_197((credbuf.as_mut_ptr()).cast_const()) });
+                    (unsafe { atoi_196((credbuf.as_mut_ptr()).cast_const()) });
                 transmit = 1;
                 break;
             }
-            __v if __v == ((anon_195_BUTTON_BASES as i32) | (anon_3_KN_BUTTON as i32)) => {
+            __v if __v == ((anon_194_BUTTON_BASES as i32) | (anon_3_KN_BUTTON as i32)) => {
                 if ((*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerBases_61)) != 0) {
                     (*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerBases_61)) = 0;
                     (unsafe { ToggleClass::Turn_Off(&raw mut basesbtn) });
@@ -8658,7 +8685,7 @@ pub unsafe fn Net_New_Dialog_182() -> i32 {
                         )) as i32);
                 }
                 (*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerCredits_62)) =
-                    (unsafe { atoi_197((credbuf.as_mut_ptr()).cast_const()) });
+                    (unsafe { atoi_196((credbuf.as_mut_ptr()).cast_const()) });
                 (unsafe {
                     GaugeClass::Set_Maximum(
                         &raw mut countgauge,
@@ -8688,7 +8715,7 @@ pub unsafe fn Net_New_Dialog_182() -> i32 {
                 display = RedrawType_REDRAW_UNIT_COUNT;
                 break;
             }
-            __v if __v == ((anon_195_BUTTON_TIBERIUM as i32) | (anon_3_KN_BUTTON as i32)) => {
+            __v if __v == ((anon_194_BUTTON_TIBERIUM as i32) | (anon_3_KN_BUTTON as i32)) => {
                 if ((*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerTiberium_63)) != 0) {
                     (*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerTiberium_63)) = 0;
                     (*std::cell::LazyCell::force_mut(&mut *&raw mut Special_36)).IsTGrowth = 0_u32;
@@ -8703,11 +8730,11 @@ pub unsafe fn Net_New_Dialog_182() -> i32 {
                     (unsafe { TextButtonClass::Set_Text_5(&raw mut tiberiumbtn, 67, false) });
                 }
                 (*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerCredits_62)) =
-                    (unsafe { atoi_197((credbuf.as_mut_ptr()).cast_const()) });
+                    (unsafe { atoi_196((credbuf.as_mut_ptr()).cast_const()) });
                 transmit = 1;
                 break;
             }
-            __v if __v == ((anon_195_BUTTON_GOODIES as i32) | (anon_3_KN_BUTTON as i32)) => {
+            __v if __v == ((anon_194_BUTTON_GOODIES as i32) | (anon_3_KN_BUTTON as i32)) => {
                 if ((*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerGoodies_64)) != 0) {
                     (*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerGoodies_64)) = 0;
                     (unsafe { ToggleClass::Turn_Off(&raw mut goodiesbtn) });
@@ -8718,11 +8745,11 @@ pub unsafe fn Net_New_Dialog_182() -> i32 {
                     (unsafe { TextButtonClass::Set_Text_5(&raw mut goodiesbtn, 285, false) });
                 }
                 (*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerCredits_62)) =
-                    (unsafe { atoi_197((credbuf.as_mut_ptr()).cast_const()) });
+                    (unsafe { atoi_196((credbuf.as_mut_ptr()).cast_const()) });
                 transmit = 1;
                 break;
             }
-            __v if __v == ((anon_195_BUTTON_GHOSTS as i32) | (anon_3_KN_BUTTON as i32)) => {
+            __v if __v == ((anon_194_BUTTON_GHOSTS as i32) | (anon_3_KN_BUTTON as i32)) => {
                 if (!((*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerGhosts_65)) != 0))
                     && (!((*std::cell::LazyCell::force_mut(&mut *&raw mut Special_36))
                         .IsCaptureTheFlag
@@ -8756,11 +8783,11 @@ pub unsafe fn Net_New_Dialog_182() -> i32 {
                     }
                 }
                 (*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerCredits_62)) =
-                    (unsafe { atoi_197((credbuf.as_mut_ptr()).cast_const()) });
+                    (unsafe { atoi_196((credbuf.as_mut_ptr()).cast_const()) });
                 transmit = 1;
                 break;
             }
-            __v if __v == ((anon_195_BUTTON_OK as i32) | (anon_3_KN_BUTTON as i32)) => {
+            __v if __v == ((anon_194_BUTTON_OK as i32) | (anon_3_KN_BUTTON as i32)) => {
                 i = ((unsafe {
                     MAX_171(
                         (unsafe {
@@ -8768,8 +8795,8 @@ pub unsafe fn Net_New_Dialog_182() -> i32 {
                                 &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Ipx_29)),
                             )
                         })
-                        .wrapping_mul(2_u64),
-                        60_u64,
+                        .wrapping_mul(2_u32),
+                        60_u32,
                     )
                 }) as i32);
                 'loop_: while (((unsafe {
@@ -8777,7 +8804,7 @@ pub unsafe fn Net_New_Dialog_182() -> i32 {
                         &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut TickCount_17)),
                     )
                 }) - (ok_timer))
-                    < (i as i64))
+                    < (i))
                 {
                     (unsafe {
                         IPXManagerClass::Service(
@@ -8835,7 +8862,7 @@ pub unsafe fn Net_New_Dialog_182() -> i32 {
                     break;
                 }
             }
-            __v if __v == ((anon_195_BUTTON_CANCEL as i32) | (anon_3_KN_BUTTON as i32)) => {
+            __v if __v == ((anon_194_BUTTON_CANCEL as i32) | (anon_3_KN_BUTTON as i32)) => {
                 {
                     let byte_0 =
                         ((&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut GPacket_47))
@@ -8850,7 +8877,7 @@ pub unsafe fn Net_New_Dialog_182() -> i32 {
                 (*std::cell::LazyCell::force_mut(&mut *&raw mut GPacket_47)).Command =
                     NetCommandType_NET_SIGN_OFF;
                 (unsafe {
-                    strcpy_176(
+                    strcpy_175(
                         (*std::cell::LazyCell::force_mut(&mut *&raw mut GPacket_47))
                             .Name
                             .as_mut_ptr(),
@@ -8992,7 +9019,7 @@ pub unsafe fn Net_New_Dialog_182() -> i32 {
                 .is_null()
                 {
                     if (((input) == (anon_3_KN_M as i32))
-                        || ((input) == ((anon_195_BUTTON_SEND as i32) | (anon_3_KN_BUTTON as i32))))
+                        || ((input) == ((anon_194_BUTTON_SEND as i32) | (anon_3_KN_BUTTON as i32))))
                         || ((input) == (anon_3_KN_F4 as i32))
                     {
                         {
@@ -9003,7 +9030,7 @@ pub unsafe fn Net_New_Dialog_182() -> i32 {
                             }
                             __tmp_16
                         };
-                        (unsafe { strcpy_176(txt.as_mut_ptr(), (unsafe { Text_String_16(294) })) });
+                        (unsafe { strcpy_175(txt.as_mut_ptr(), (unsafe { Text_String_16(294) })) });
                         (unsafe {
                             MessageListClass::Add_Edit(
                                 &raw mut (*std::cell::LazyCell::force_mut(
@@ -9028,7 +9055,7 @@ pub unsafe fn Net_New_Dialog_182() -> i32 {
                         break;
                     }
                 } else {
-                    if ((input) == ((anon_195_BUTTON_SEND as i32) | (anon_3_KN_BUTTON as i32))) {
+                    if ((input) == ((anon_194_BUTTON_SEND as i32) | (anon_3_KN_BUTTON as i32))) {
                         input = (anon_3_KN_RETURN as i32);
                     }
                 }
@@ -9059,7 +9086,7 @@ pub unsafe fn Net_New_Dialog_182() -> i32 {
                         display = RedrawType_REDRAW_MESSAGE;
                     }
                 } else if ((i) == (3)) {
-                    let mut actual_message_size: i64 = 0_i64;
+                    let mut actual_message_size: i32 = 0_i32;
                     let mut the_string: *mut libc::c_char = std::ptr::null_mut();
                     sent_so_far = 0;
                     magic_number = 64206_u16;
@@ -9082,9 +9109,9 @@ pub unsafe fn Net_New_Dialog_182() -> i32 {
                                     )),
                                 )
                             }) as *mut ::libc::c_void),
-                            (message_length as i64),
+                            message_length,
                         )
-                    }) & (65535_i64)) as u16);
+                    }) & (65535)) as u16);
                     'loop_: while ((sent_so_far) < (message_length)) {
                         {
                             let byte_0 = ((&raw mut (*std::cell::LazyCell::force_mut(
@@ -9102,7 +9129,7 @@ pub unsafe fn Net_New_Dialog_182() -> i32 {
                         (*std::cell::LazyCell::force_mut(&mut *&raw mut GPacket_47)).Command =
                             NetCommandType_NET_MESSAGE;
                         (unsafe {
-                            strcpy_176(
+                            strcpy_175(
                                 (*std::cell::LazyCell::force_mut(&mut *&raw mut GPacket_47))
                                     .Name
                                     .as_mut_ptr(),
@@ -9141,13 +9168,13 @@ pub unsafe fn Net_New_Dialog_182() -> i32 {
                                 .Buf
                                 .as_mut_ptr() as *mut ::libc::c_void)
                         };
-                        actual_message_size = (((28) - (5)) as i64);
+                        actual_message_size = ((28) - (5));
                         the_string = (*std::cell::LazyCell::force_mut(&mut *&raw mut GPacket_47))
                             .anon_4
                             .Message
                             .Buf
                             .as_mut_ptr();
-                        'loop_: while (((((28) - (5)) as i64) - (actual_message_size)) < (10_i64))
+                        'loop_: while ((((28) - (5)) - (actual_message_size)) < (10))
                             && (((*the_string.offset((actual_message_size) as isize)) as i32)
                                 != ((' ' as libc::c_char) as i32))
                         {
@@ -9158,19 +9185,17 @@ pub unsafe fn Net_New_Dialog_182() -> i32 {
                         {
                             {
                                 let mut i: i32 = 0;
-                                'loop_: while ((i as i64)
-                                    < ((((28) - (5)) as i64) - (actual_message_size)))
-                                {
+                                'loop_: while ((i) < (((28) - (5)) - (actual_message_size))) {
                                     'for_body: {
-                                        (*the_string.offset(
-                                            ((i as i64) + (actual_message_size)) as isize,
-                                        )) = (0 as libc::c_char);
+                                        (*the_string
+                                            .offset(((i) + (actual_message_size)) as isize)) =
+                                            (0 as libc::c_char);
                                     }
                                     i.postfix_inc();
                                 }
                             }
                         } else {
-                            actual_message_size = (((28) - (5)) as i64);
+                            actual_message_size = ((28) - (5));
                         }
                         (*((*std::cell::LazyCell::force_mut(&mut *&raw mut GPacket_47))
                             .anon_4
@@ -9203,18 +9228,18 @@ pub unsafe fn Net_New_Dialog_182() -> i32 {
                                 )),
                                 (*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerHouse_60)),
                             )
-                        }) as u64);
+                        }) as u32);
                         (*std::cell::LazyCell::force_mut(&mut *&raw mut GPacket_47))
                             .anon_4
                             .Message
-                            .NameCRC = ((unsafe {
-                            Compute_Name_CRC_177(
+                            .NameCRC = (unsafe {
+                            Compute_Name_CRC_176(
                                 (*std::cell::LazyCell::force_mut(
                                     &mut *&raw mut MPlayerGameName_52,
                                 ))
                                 .as_mut_ptr(),
                             )
-                        }) as u32);
+                        });
                         i = 0;
                         'loop_: while ((i)
                             < (unsafe {
@@ -9261,7 +9286,7 @@ pub unsafe fn Net_New_Dialog_182() -> i32 {
                             i.postfix_inc();
                         }
                         (unsafe {
-                            sprintf_179(
+                            sprintf_178(
                                 txt.as_mut_ptr(),
                                 (unsafe { Text_String_16(337) }),
                                 Box::new([
@@ -9298,7 +9323,7 @@ pub unsafe fn Net_New_Dialog_182() -> i32 {
                             )
                         });
                         magic_number.postfix_inc();
-                        sent_so_far = ((sent_so_far as i64) + actual_message_size) as i32;
+                        sent_so_far += actual_message_size;
                     }
                     if ((display as i32) < (RedrawType_REDRAW_MESSAGE as i32)) {
                         display = RedrawType_REDRAW_MESSAGE;
@@ -9306,10 +9331,10 @@ pub unsafe fn Net_New_Dialog_182() -> i32 {
                 }
             }
         });
-        if ((unsafe { atoi_197((credbuf.as_mut_ptr()).cast_const()) }) != (old_cred)) {
+        if ((unsafe { atoi_196((credbuf.as_mut_ptr()).cast_const()) }) != (old_cred)) {
             old_cred = (unsafe {
                 Bound_136(
-                    (unsafe { atoi_197((credbuf.as_mut_ptr()).cast_const()) }),
+                    (unsafe { atoi_196((credbuf.as_mut_ptr()).cast_const()) }),
                     0,
                     9999,
                 )
@@ -9317,7 +9342,7 @@ pub unsafe fn Net_New_Dialog_182() -> i32 {
             (*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerCredits_62)) = old_cred;
             transmit = 1;
             (unsafe {
-                sprintf_179(
+                sprintf_178(
                     credbuf.as_mut_ptr(),
                     c"%d".as_ptr(),
                     Box::new([
@@ -9327,7 +9352,7 @@ pub unsafe fn Net_New_Dialog_182() -> i32 {
             });
             (unsafe { EditClass::Set_Text(&raw mut credit_edt, credbuf.as_mut_ptr(), 5) });
         }
-        whahoppa = (unsafe { Get_NewGame_Responses_198((&mut playerlist as *mut ColorListClass)) });
+        whahoppa = (unsafe { Get_NewGame_Responses_197((&mut playerlist as *mut ColorListClass)) });
         if ((whahoppa as i32) == (JoinEventType_EV_NEW_PLAYER as i32)) {
             ok_timer = (unsafe {
                 TimerClass::Time(
@@ -9458,7 +9483,7 @@ pub unsafe fn Net_New_Dialog_182() -> i32 {
                 &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut TickCount_17)),
             )
         }) - (ping_timer))
-            > (15_i64))
+            > (15))
         {
             {
                 let byte_0 = ((&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut GPacket_47))
@@ -9541,8 +9566,8 @@ pub unsafe fn Net_New_Dialog_182() -> i32 {
                         &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Ipx_29)),
                     )
                 })
-                .wrapping_div(8_u64)),
-                2_u64,
+                .wrapping_div(8_u32)),
+                2_u32,
             )
         });
         {
@@ -9694,7 +9719,7 @@ pub unsafe fn Net_New_Dialog_182() -> i32 {
                     == ((*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerLocalID_57)) as i32))
                 {
                     (unsafe {
-                        strcpy_176(
+                        strcpy_175(
                             (*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerNames_53))
                                 [(i) as usize]
                                 .as_mut_ptr(),
@@ -9717,7 +9742,7 @@ pub unsafe fn Net_New_Dialog_182() -> i32 {
                             )
                         })
                         .cast_const();
-                        strcpy_176(___dest, ___src)
+                        strcpy_175(___dest, ___src)
                     });
                 }
             }
@@ -9725,22 +9750,22 @@ pub unsafe fn Net_New_Dialog_182() -> i32 {
         }
     }
     (unsafe {
-        let _retrydelta: u64 = (unsafe {
+        let _retrydelta: u32 = (unsafe {
             IPXManagerClass::Global_Response_Time(
                 &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Ipx_29)),
             )
         })
-        .wrapping_add(2_u64);
-        let _timeout: u64 = (unsafe {
+        .wrapping_add(2_u32);
+        let _timeout: u32 = (unsafe {
             IPXManagerClass::Global_Response_Time(
                 &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Ipx_29)),
             )
         })
-        .wrapping_mul(4_u64);
+        .wrapping_mul(4_u32);
         IPXManagerClass::Set_Timing(
             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Ipx_29)),
             _retrydelta,
-            (-1_i32 as u64),
+            (-1_i32 as u32),
             _timeout,
         )
     });
@@ -9751,7 +9776,7 @@ pub unsafe fn Net_New_Dialog_182() -> i32 {
             ListClass::Remove_Item(&raw mut scenariolist, _text)
         });
     }
-    (unsafe { Clear_Player_List_189((&mut playerlist as *mut ColorListClass)) });
+    (unsafe { Clear_Player_List_188((&mut playerlist as *mut ColorListClass)) });
     (unsafe { Hide_Mouse_155() });
     (unsafe {
         Load_Title_Screen_146(
@@ -9765,20 +9790,20 @@ pub unsafe fn Net_New_Dialog_182() -> i32 {
     (unsafe { Show_Mouse_154() });
     return (rc);
 }
-pub type anon_195 = u32;
-pub const anon_195_BUTTON_PLAYERLIST: anon_195 = 100;
-pub const anon_195_BUTTON_SCENARIOLIST: anon_195 = 101;
-pub const anon_195_BUTTON_REJECT: anon_195 = 102;
-pub const anon_195_BUTTON_COUNT: anon_195 = 103;
-pub const anon_195_BUTTON_LEVEL: anon_195 = 104;
-pub const anon_195_BUTTON_CREDITS: anon_195 = 105;
-pub const anon_195_BUTTON_BASES: anon_195 = 106;
-pub const anon_195_BUTTON_TIBERIUM: anon_195 = 107;
-pub const anon_195_BUTTON_GOODIES: anon_195 = 108;
-pub const anon_195_BUTTON_GHOSTS: anon_195 = 109;
-pub const anon_195_BUTTON_OK: anon_195 = 110;
-pub const anon_195_BUTTON_CANCEL: anon_195 = 111;
-pub const anon_195_BUTTON_SEND: anon_195 = 112;
+pub type anon_194 = u32;
+pub const anon_194_BUTTON_PLAYERLIST: anon_194 = 100;
+pub const anon_194_BUTTON_SCENARIOLIST: anon_194 = 101;
+pub const anon_194_BUTTON_REJECT: anon_194 = 102;
+pub const anon_194_BUTTON_COUNT: anon_194 = 103;
+pub const anon_194_BUTTON_LEVEL: anon_194 = 104;
+pub const anon_194_BUTTON_CREDITS: anon_194 = 105;
+pub const anon_194_BUTTON_BASES: anon_194 = 106;
+pub const anon_194_BUTTON_TIBERIUM: anon_194 = 107;
+pub const anon_194_BUTTON_GOODIES: anon_194 = 108;
+pub const anon_194_BUTTON_GHOSTS: anon_194 = 109;
+pub const anon_194_BUTTON_OK: anon_194 = 110;
+pub const anon_194_BUTTON_CANCEL: anon_194 = 111;
+pub const anon_194_BUTTON_SEND: anon_194 = 112;
 pub type RedrawType = u32;
 pub const RedrawType_REDRAW_NONE: RedrawType = 0;
 pub const RedrawType_REDRAW_UNIT_COUNT: RedrawType = 1;
@@ -9786,8 +9811,8 @@ pub const RedrawType_REDRAW_MESSAGE: RedrawType = 2;
 pub const RedrawType_REDRAW_BUTTONS: RedrawType = 3;
 pub const RedrawType_REDRAW_BACKGROUND: RedrawType = 4;
 pub const RedrawType_REDRAW_ALL: RedrawType = 4;
-static mut first_time_196: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 1 });
-pub unsafe fn Get_NewGame_Responses_198(mut playerlist: *mut ColorListClass) -> JoinEventType {
+static mut first_time_195: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 1 });
+pub unsafe fn Get_NewGame_Responses_197(mut playerlist: *mut ColorListClass) -> JoinEventType {
     let mut rc: i32 = 0_i32;
     let mut item: *mut libc::c_char = std::ptr::null_mut();
     let mut who: *mut NodeNameType = std::ptr::null_mut();
@@ -9817,7 +9842,7 @@ pub unsafe fn Get_NewGame_Responses_198(mut playerlist: *mut ColorListClass) -> 
         return (JoinEventType_EV_NONE);
     }
     if (((unsafe {
-        Process_Global_Packet_175(
+        Process_Global_Packet_174(
             (&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut GPacket_47))
                 as *mut GlobalPacketType),
             (&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut GAddress_49))
@@ -9930,7 +9955,7 @@ pub unsafe fn Get_NewGame_Responses_198(mut playerlist: *mut ColorListClass) -> 
                 __p
             };
             (unsafe {
-                strcpy_176(
+                strcpy_175(
                     (*who).Name.as_mut_ptr(),
                     ((*std::cell::LazyCell::force_mut(&mut *&raw mut GPacket_47))
                         .Name
@@ -9991,7 +10016,7 @@ pub unsafe fn Get_NewGame_Responses_198(mut playerlist: *mut ColorListClass) -> 
                 == (HousesType_HOUSE_GOOD as i32))
             {
                 (unsafe {
-                    sprintf_179(
+                    sprintf_178(
                         item,
                         c"%s\t%s".as_ptr(),
                         Box::new([
@@ -10005,7 +10030,7 @@ pub unsafe fn Get_NewGame_Responses_198(mut playerlist: *mut ColorListClass) -> 
                 });
             } else {
                 (unsafe {
-                    sprintf_179(
+                    sprintf_178(
                         item,
                         c"%s\t%s".as_ptr(),
                         Box::new([
@@ -10040,7 +10065,7 @@ pub unsafe fn Get_NewGame_Responses_198(mut playerlist: *mut ColorListClass) -> 
             (*std::cell::LazyCell::force_mut(&mut *&raw mut GPacket_47)).Command =
                 NetCommandType_NET_CONFIRM_JOIN;
             (unsafe {
-                strcpy_176(
+                strcpy_175(
                     (*std::cell::LazyCell::force_mut(&mut *&raw mut GPacket_47))
                         .Name
                         .as_mut_ptr(),
@@ -10160,7 +10185,7 @@ pub unsafe fn Get_NewGame_Responses_198(mut playerlist: *mut ColorListClass) -> 
         == (NetCommandType_NET_MESSAGE as i32))
     {
         (unsafe {
-            sprintf_179(
+            sprintf_178(
                 txt.as_mut_ptr(),
                 (unsafe { Text_String_16(337) }),
                 Box::new([
@@ -10216,26 +10241,26 @@ pub unsafe fn Get_NewGame_Responses_198(mut playerlist: *mut ColorListClass) -> 
     }
     return (retval);
 }
-pub unsafe fn Compute_Name_CRC_177(mut name: *mut libc::c_char) -> u64 {
+pub unsafe fn Compute_Name_CRC_176(mut name: *mut libc::c_char) -> u32 {
     let mut buf: [libc::c_char; 80] = [(0 as libc::c_char); 80];
-    let mut crc: u64 = 0_u64;
+    let mut crc: u32 = 0_u32;
     let mut i: i32 = 0_i32;
-    (unsafe { strcpy_176(buf.as_mut_ptr(), (name).cast_const()) });
+    (unsafe { strcpy_175(buf.as_mut_ptr(), (name).cast_const()) });
     (unsafe { strupr_157(buf.as_mut_ptr()) });
     i = 0;
     'loop_: while ((i) < ((libc::strlen((buf.as_mut_ptr()).cast_const())) as i32)) {
         'for_body: {
-            (unsafe { Add_CRC_160((&mut crc as *mut u64), (buf[(i) as usize] as u64)) });
+            (unsafe { Add_CRC_160((&mut crc as *mut u32), (buf[(i) as usize] as u32)) });
         }
         i.postfix_inc();
     }
     return (crc);
 }
-pub unsafe fn Net_Reconnect_Dialog_199(
+pub unsafe fn Net_Reconnect_Dialog_198(
     mut reconn: i32,
     mut fresh: i32,
     mut oldest_index: i32,
-    mut timeval: u64,
+    mut timeval: u32,
 ) {
     let mut id: i32 = 0_i32;
     let mut buf1: [libc::c_char; 40] = [(0 as libc::c_char); 40];
@@ -10274,7 +10299,7 @@ pub unsafe fn Net_Reconnect_Dialog_199(
                 )
             });
             (unsafe {
-                sprintf_179(
+                sprintf_178(
                     buf1.as_mut_ptr(),
                     (unsafe { Text_String_16(666) }),
                     Box::new([(unsafe {
@@ -10288,7 +10313,7 @@ pub unsafe fn Net_Reconnect_Dialog_199(
             });
         } else {
             (unsafe {
-                sprintf_179(
+                sprintf_178(
                     buf1.as_mut_ptr(),
                     (unsafe { Text_String_16(667) }),
                     Box::new([]),
@@ -10296,48 +10321,48 @@ pub unsafe fn Net_Reconnect_Dialog_199(
             });
         }
         (unsafe {
-            sprintf_179(
+            sprintf_178(
                 buf2.as_mut_ptr(),
                 (unsafe { Text_String_16(668) }),
-                Box::new([((timeval).wrapping_add(1_u64)).into()]),
+                Box::new([((timeval).wrapping_add(1_u32)).into()]),
             )
         });
         buf3 = (unsafe { Text_String_16(669) });
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut w_202)) = ((unsafe {
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut w_201)) = ((unsafe {
             let _a: u32 = (unsafe { String_Pixel_Width_145((buf1.as_mut_ptr()).cast_const()) });
             let _b: u32 = (unsafe { String_Pixel_Width_145((buf2.as_mut_ptr()).cast_const()) });
-            MAX_172(_a, _b)
+            MAX_171(_a, _b)
         }) as i32);
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut w_202)) = ((unsafe {
-            MAX_172(
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut w_201)) = ((unsafe {
+            MAX_171(
                 (unsafe { String_Pixel_Width_145(buf3) }),
-                ((*std::cell::LazyCell::force_mut(&mut *&raw mut w_202)) as u32),
+                ((*std::cell::LazyCell::force_mut(&mut *&raw mut w_201)) as u32),
             )
         }) as i32);
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut w_202)) += ((d_margin) * (4));
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut h_203)) =
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut w_201)) += ((d_margin) * (4));
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut h_202)) =
             (((d_txt6_h) * (3)) + ((d_margin) * (6)));
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut x_200)) =
-            (((160) * (factor)) - ((*std::cell::LazyCell::force_mut(&mut *&raw mut w_202)) / (2)));
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut y_201)) =
-            (((100) * (factor)) - ((*std::cell::LazyCell::force_mut(&mut *&raw mut h_203)) / (2)));
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut x_199)) =
+            (((160) * (factor)) - ((*std::cell::LazyCell::force_mut(&mut *&raw mut w_201)) / (2)));
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut y_200)) =
+            (((100) * (factor)) - ((*std::cell::LazyCell::force_mut(&mut *&raw mut h_202)) / (2)));
         (unsafe { Hide_Mouse_155() });
         (unsafe {
             Set_Logic_Page_149(&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut SeenBuff_18)))
         });
         (unsafe {
             Dialog_Box_141(
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut x_200)),
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut y_201)),
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut w_202)),
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut h_203)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut x_199)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut y_200)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut w_201)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut h_202)),
             )
         });
         (unsafe {
             Fancy_Text_Print_139(
                 (buf1.as_mut_ptr()).cast_const(),
                 (((160) * (factor)) as u32),
-                (((*std::cell::LazyCell::force_mut(&mut *&raw mut y_201)) + ((d_margin) * (2)))
+                (((*std::cell::LazyCell::force_mut(&mut *&raw mut y_200)) + ((d_margin) * (2)))
                     as u32),
                 (anon_1_CC_GREEN as u32),
                 (anon_0_BLACK as u32),
@@ -10350,7 +10375,7 @@ pub unsafe fn Net_Reconnect_Dialog_199(
             Fancy_Text_Print_139(
                 (buf2.as_mut_ptr()).cast_const(),
                 (((160) * (factor)) as u32),
-                (((((*std::cell::LazyCell::force_mut(&mut *&raw mut y_201)) + ((d_margin) * (2)))
+                (((((*std::cell::LazyCell::force_mut(&mut *&raw mut y_200)) + ((d_margin) * (2)))
                     + (d_txt6_h))
                     + (d_margin)) as u32),
                 (anon_1_CC_GREEN as u32),
@@ -10364,7 +10389,7 @@ pub unsafe fn Net_Reconnect_Dialog_199(
             Fancy_Text_Print_139(
                 buf3,
                 (((160) * (factor)) as u32),
-                ((((*std::cell::LazyCell::force_mut(&mut *&raw mut y_201)) + ((d_margin) * (2)))
+                ((((*std::cell::LazyCell::force_mut(&mut *&raw mut y_200)) + ((d_margin) * (2)))
                     + (((d_txt6_h) + (d_margin)) * (2))) as u32),
                 (anon_1_CC_GREEN as u32),
                 (anon_0_BLACK as u32),
@@ -10380,22 +10405,22 @@ pub unsafe fn Net_Reconnect_Dialog_199(
             Set_Logic_Page_149(&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut SeenBuff_18)))
         });
         (unsafe {
-            sprintf_179(
+            sprintf_178(
                 buf2.as_mut_ptr(),
                 (unsafe { Text_String_16(668) }),
-                Box::new([((timeval).wrapping_add(1_u64)).into()]),
+                Box::new([((timeval).wrapping_add(1_u32)).into()]),
             )
         });
         let mut pixwidth: i32 =
             ((unsafe { String_Pixel_Width_145((buf2.as_mut_ptr()).cast_const()) }) as i32);
         (unsafe {
             let _sx: i32 = ((((160) * (factor)) - ((pixwidth) / (2))) - (12));
-            let _sy: i32 = ((((*std::cell::LazyCell::force_mut(&mut *&raw mut y_201))
+            let _sy: i32 = ((((*std::cell::LazyCell::force_mut(&mut *&raw mut y_200))
                 + ((d_margin) * (2)))
                 + (d_txt6_h))
                 + (d_margin));
             let _dx: i32 = ((((160) * (factor)) + ((pixwidth) / (2))) + (12));
-            let _dy: i32 = ((((*std::cell::LazyCell::force_mut(&mut *&raw mut y_201))
+            let _dy: i32 = ((((*std::cell::LazyCell::force_mut(&mut *&raw mut y_200))
                 + ((d_margin) * (2)))
                 + ((d_txt6_h) * (2)))
                 + (d_margin));
@@ -10412,7 +10437,7 @@ pub unsafe fn Net_Reconnect_Dialog_199(
             Fancy_Text_Print_139(
                 (buf2.as_mut_ptr()).cast_const(),
                 (((160) * (factor)) as u32),
-                (((((*std::cell::LazyCell::force_mut(&mut *&raw mut y_201)) + ((d_margin) * (2)))
+                (((((*std::cell::LazyCell::force_mut(&mut *&raw mut y_200)) + ((d_margin) * (2)))
                     + (d_txt6_h))
                     + (d_margin)) as u32),
                 (anon_1_CC_GREEN as u32),
@@ -10425,15 +10450,13 @@ pub unsafe fn Net_Reconnect_Dialog_199(
         (unsafe { Show_Mouse_154() });
     }
 }
-static mut x_200: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0_i32 });
-static mut y_201: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0_i32 });
-static mut w_202: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0_i32 });
-static mut h_203: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0_i32 });
-pub unsafe fn Wait_For_Focus_204() {
+static mut x_199: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0_i32 });
+static mut y_200: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0_i32 });
+static mut w_201: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0_i32 });
+static mut h_202: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0_i32 });
+pub unsafe fn Wait_For_Focus_203() {
     object_unsafe!(focus_timer, CountDownTimerClass);
-    (unsafe {
-        CountDownTimerClass::Set(&raw mut focus_timer, (((5) * (60)) as i64), (true as i32))
-    });
+    (unsafe { CountDownTimerClass::Set(&raw mut focus_timer, ((5) * (60)), (true as i32)) });
     (unsafe {
         ShowWindow_168(
             (*std::cell::LazyCell::force_mut(&mut *&raw mut MainWindow_28)),
@@ -10472,11 +10495,7 @@ pub unsafe fn Wait_For_Focus_204() {
                     )
                 });
                 (unsafe {
-                    CountDownTimerClass::Set(
-                        &raw mut focus_timer,
-                        (((5) * (60)) as i64),
-                        (true as i32),
-                    )
+                    CountDownTimerClass::Set(&raw mut focus_timer, ((5) * (60)), (true as i32))
                 });
             }
         }
@@ -10484,7 +10503,7 @@ pub unsafe fn Wait_For_Focus_204() {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut AllSurfaces_21)).SurfacesRestored = 0;
     }
 }
-pub unsafe fn Net_Fake_New_Dialog_184() -> i32 {
+pub unsafe fn Net_Fake_New_Dialog_183() -> i32 {
     let mut factor: i32 = if ((unsafe {
         GraphicViewPortClass::Get_Width(
             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut SeenBuff_18)),
@@ -10540,13 +10559,13 @@ pub unsafe fn Net_Fake_New_Dialog_184() -> i32 {
     let mut credbuf: [libc::c_char; 5] = [(0 as libc::c_char); 5];
     let mut old_cred: i32 = 0_i32;
     let mut transmit: i32 = 0_i32;
-    let mut ok_timer: i64 = 0_i64;
+    let mut ok_timer: i32 = 0;
     let mut rc: i32 = 0_i32;
     let mut i: i32 = 0_i32;
     let mut j: i32 = 0_i32;
     let mut item: *mut libc::c_char = std::ptr::null_mut();
     let mut tabs: [i32; 1] = [((77) * (factor))];
-    let mut ping_timer: i64 = 0_i64;
+    let mut ping_timer: i32 = 0;
     let mut tmp_id: [u8; 6] = [0_u8; 6];
     let mut min_index: i32 = 0_i32;
     let mut min_id: u8 = 0_u8;
@@ -10565,7 +10584,7 @@ pub unsafe fn Net_Fake_New_Dialog_184() -> i32 {
     object_unsafe!(
         playerlist,
         ColorListClass::construct_1(
-            (anon_205_BUTTON_PLAYERLIST as i32),
+            (anon_204_BUTTON_PLAYERLIST as i32),
             d_playerlist_x,
             d_playerlist_y,
             d_playerlist_w,
@@ -10579,7 +10598,7 @@ pub unsafe fn Net_Fake_New_Dialog_184() -> i32 {
     object_unsafe!(
         cancelbtn,
         TextButtonClass::construct_2(
-            (anon_205_BUTTON_CANCEL as u32),
+            (anon_204_BUTTON_CANCEL as u32),
             27,
             (((((anon_2_TPF_CENTER as i32) | (anon_2_TPF_6PT_GRAD as i32))
                 | (anon_2_TPF_USE_GRAD_PAL as i32))
@@ -10600,7 +10619,7 @@ pub unsafe fn Net_Fake_New_Dialog_184() -> i32 {
     (unsafe { GadgetClass::Add_Tail(&raw mut cancelbtn, &mut (*commands)) });
     (unsafe { ListClass::Set_Tabs(&raw mut playerlist, (tabs.as_mut_ptr()).cast_const()) });
     (unsafe {
-        sprintf_179(
+        sprintf_178(
             credbuf.as_mut_ptr(),
             c"%d".as_ptr(),
             Box::new([(*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerCredits_62)).into()]),
@@ -10637,7 +10656,7 @@ pub unsafe fn Net_Fake_New_Dialog_184() -> i32 {
         == (HousesType_HOUSE_GOOD as i32))
     {
         (unsafe {
-            sprintf_179(
+            sprintf_178(
                 item,
                 c"%s\t%s".as_ptr(),
                 Box::new([
@@ -10649,7 +10668,7 @@ pub unsafe fn Net_Fake_New_Dialog_184() -> i32 {
         });
     } else {
         (unsafe {
-            sprintf_179(
+            sprintf_178(
                 item,
                 c"%s\t%s".as_ptr(),
                 Box::new([
@@ -10669,7 +10688,7 @@ pub unsafe fn Net_Fake_New_Dialog_184() -> i32 {
                 as libc::c_char),
         )
     });
-    (unsafe { Wait_For_Focus_204() });
+    (unsafe { Wait_For_Focus_203() });
     (unsafe {
         CCDebugString_164((c"C&C95 - About to uncompress title page.\n".as_ptr()).cast_mut())
     });
@@ -10699,7 +10718,7 @@ pub unsafe fn Net_Fake_New_Dialog_184() -> i32 {
     }
     let mut a_buffer: [libc::c_char; 128] = [(0 as libc::c_char); 128];
     (unsafe {
-        sprintf_179(
+        sprintf_178(
             a_buffer.as_mut_ptr(),
             c"Number of players:%d".as_ptr(),
             Box::new([(unsafe {
@@ -10761,7 +10780,7 @@ pub unsafe fn Net_Fake_New_Dialog_184() -> i32 {
         'switch: {
             match { input } {
                 __v if __v == ((anon_3_KN_ESC) as i32)
-                    || __v == ((anon_205_BUTTON_CANCEL as i32) | (anon_3_KN_BUTTON as i32)) =>
+                    || __v == ((anon_204_BUTTON_CANCEL as i32) | (anon_3_KN_BUTTON as i32)) =>
                 {
                     {
                         let byte_0 =
@@ -10778,7 +10797,7 @@ pub unsafe fn Net_Fake_New_Dialog_184() -> i32 {
                     (*std::cell::LazyCell::force_mut(&mut *&raw mut GPacket_47)).Command =
                         NetCommandType_NET_SIGN_OFF;
                     (unsafe {
-                        strcpy_176(
+                        strcpy_175(
                             (*std::cell::LazyCell::force_mut(&mut *&raw mut GPacket_47))
                                 .Name
                                 .as_mut_ptr(),
@@ -10915,7 +10934,7 @@ pub unsafe fn Net_Fake_New_Dialog_184() -> i32 {
                             (unsafe {
                                 CountDownTimerClass::Set(
                                     &raw mut join_timer,
-                                    (((3) * (60)) as i64),
+                                    ((3) * (60)),
                                     (true as i32),
                                 )
                             });
@@ -10937,8 +10956,8 @@ pub unsafe fn Net_Fake_New_Dialog_184() -> i32 {
                                         )),
                                     )
                                 })
-                                .wrapping_mul(2_u64),
-                                120_u64,
+                                .wrapping_mul(2_u32),
+                                120_u32,
                             )
                         }) as i32);
                         'loop_: while (((unsafe {
@@ -10948,7 +10967,7 @@ pub unsafe fn Net_Fake_New_Dialog_184() -> i32 {
                                 )),
                             )
                         }) - (ok_timer))
-                            < (i as i64))
+                            < (i))
                         {
                             (unsafe {
                                 IPXManagerClass::Service(
@@ -10993,7 +11012,7 @@ pub unsafe fn Net_Fake_New_Dialog_184() -> i32 {
                 }
             }
         };
-        whahoppa = (unsafe { Get_NewGame_Responses_198((&mut playerlist as *mut ColorListClass)) });
+        whahoppa = (unsafe { Get_NewGame_Responses_197((&mut playerlist as *mut ColorListClass)) });
         if ((whahoppa as i32) == (JoinEventType_EV_NEW_PLAYER as i32)) {
             ok_timer = (unsafe {
                 TimerClass::Time(
@@ -11116,7 +11135,7 @@ pub unsafe fn Net_Fake_New_Dialog_184() -> i32 {
                 &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut TickCount_17)),
             )
         }) - (ping_timer))
-            > (15_i64))
+            > (15))
         {
             {
                 let byte_0 = ((&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut GPacket_47))
@@ -11196,8 +11215,8 @@ pub unsafe fn Net_Fake_New_Dialog_184() -> i32 {
                         &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Ipx_29)),
                     )
                 })
-                .wrapping_div(8_u64)),
-                2_u64,
+                .wrapping_div(8_u32)),
+                2_u32,
             )
         });
         (unsafe {
@@ -11230,7 +11249,7 @@ pub unsafe fn Net_Fake_New_Dialog_184() -> i32 {
             'for_body: {
                 let mut flopbuf: [libc::c_char; 128] = [(0 as libc::c_char); 128];
                 (unsafe {
-                    sprintf_179(
+                    sprintf_178(
                         flopbuf.as_mut_ptr(),
                         c"Sending \'GO\' packet to address %d\n".as_ptr(),
                         Box::new([((*((&mut ((*(*(unsafe {
@@ -11371,7 +11390,7 @@ pub unsafe fn Net_Fake_New_Dialog_184() -> i32 {
                     == ((*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerLocalID_57)) as i32))
                 {
                     (unsafe {
-                        strcpy_176(
+                        strcpy_175(
                             (*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerNames_53))
                                 [(i) as usize]
                                 .as_mut_ptr(),
@@ -11394,7 +11413,7 @@ pub unsafe fn Net_Fake_New_Dialog_184() -> i32 {
                             )
                         })
                         .cast_const();
-                        strcpy_176(___dest, ___src)
+                        strcpy_175(___dest, ___src)
                     });
                 }
             }
@@ -11402,26 +11421,26 @@ pub unsafe fn Net_Fake_New_Dialog_184() -> i32 {
         }
     }
     (unsafe {
-        let _retrydelta: u64 = (unsafe {
+        let _retrydelta: u32 = (unsafe {
             IPXManagerClass::Global_Response_Time(
                 &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Ipx_29)),
             )
         })
-        .wrapping_add(2_u64);
-        let _timeout: u64 = (unsafe {
+        .wrapping_add(2_u32);
+        let _timeout: u32 = (unsafe {
             IPXManagerClass::Global_Response_Time(
                 &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Ipx_29)),
             )
         })
-        .wrapping_mul(4_u64);
+        .wrapping_mul(4_u32);
         IPXManagerClass::Set_Timing(
             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Ipx_29)),
             _retrydelta,
-            (-1_i32 as u64),
+            (-1_i32 as u32),
             _timeout,
         )
     });
-    (unsafe { Clear_Player_List_189((&mut playerlist as *mut ColorListClass)) });
+    (unsafe { Clear_Player_List_188((&mut playerlist as *mut ColorListClass)) });
     (unsafe { Hide_Mouse_155() });
     (unsafe {
         Load_Title_Screen_146(
@@ -11434,20 +11453,20 @@ pub unsafe fn Net_Fake_New_Dialog_184() -> i32 {
     (unsafe { Blit_Hid_Page_To_Seen_Buff_147() });
     (unsafe { Show_Mouse_154() });
     if (rc != 0) {
-        (unsafe { Wait_For_Focus_204() });
+        (unsafe { Wait_For_Focus_203() });
     }
     return (rc);
 }
-pub type anon_205 = u32;
-pub const anon_205_BUTTON_CANCEL: anon_205 = 100;
-pub const anon_205_BUTTON_PLAYERLIST: anon_205 = 101;
+pub type anon_204 = u32;
+pub const anon_204_BUTTON_CANCEL: anon_204 = 100;
+pub const anon_204_BUTTON_PLAYERLIST: anon_204 = 101;
 pub type RedrawType = u32;
 pub const RedrawType_REDRAW_NONE: RedrawType = 0;
 pub const RedrawType_REDRAW_MESSAGE: RedrawType = 1;
 pub const RedrawType_REDRAW_BUTTONS: RedrawType = 2;
 pub const RedrawType_REDRAW_BACKGROUND: RedrawType = 3;
 pub const RedrawType_REDRAW_ALL: RedrawType = 3;
-pub unsafe fn Net_Fake_Join_Dialog_186() -> i32 {
+pub unsafe fn Net_Fake_Join_Dialog_185() -> i32 {
     let mut factor: i32 = if ((unsafe {
         GraphicViewPortClass::Get_Width(
             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut SeenBuff_18)),
@@ -11519,7 +11538,7 @@ pub unsafe fn Net_Fake_Join_Dialog_186() -> i32 {
     let mut min_id: u8 = 0_u8;
     let mut id: u8 = 0_u8;
     let mut item: *mut libc::c_char = std::ptr::null_mut();
-    let mut starttime: u64 = 0_u64;
+    let mut starttime: u32 = 0_u32;
     let mut who: *mut NodeNameType = std::ptr::null_mut();
     let mut up_button: *const ::libc::c_void = std::ptr::null();
     let mut down_button: *const ::libc::c_void = std::ptr::null();
@@ -11534,7 +11553,7 @@ pub unsafe fn Net_Fake_Join_Dialog_186() -> i32 {
     object_unsafe!(
         playerlist,
         ColorListClass::construct_1(
-            (anon_206_BUTTON_PLAYERLIST as i32),
+            (anon_205_BUTTON_PLAYERLIST as i32),
             d_playerlist_x,
             d_playerlist_y,
             d_playerlist_w,
@@ -11548,7 +11567,7 @@ pub unsafe fn Net_Fake_Join_Dialog_186() -> i32 {
     object_unsafe!(
         gamelist,
         ListClass::construct_1(
-            (anon_206_BUTTON_GAMELIST as i32),
+            (anon_205_BUTTON_GAMELIST as i32),
             d_gamelist_x,
             d_gamelist_y,
             d_gamelist_w,
@@ -11562,7 +11581,7 @@ pub unsafe fn Net_Fake_Join_Dialog_186() -> i32 {
     object_unsafe!(
         cancelbtn,
         TextButtonClass::construct_2(
-            (anon_206_BUTTON_CANCEL as u32),
+            (anon_205_BUTTON_CANCEL as u32),
             27,
             (((((anon_2_TPF_CENTER as i32) | (anon_2_TPF_6PT_GRAD as i32))
                 | (anon_2_TPF_USE_GRAD_PAL as i32))
@@ -11596,8 +11615,8 @@ pub unsafe fn Net_Fake_Join_Dialog_186() -> i32 {
     (unsafe {
         CCDebugString_164((c"C&C95 - About to call Send_Join_Queries.\n".as_ptr()).cast_mut())
     });
-    (unsafe { Send_Join_Queries_188(game_index, 1, 0) });
-    (unsafe { Wait_For_Focus_204() });
+    (unsafe { Send_Join_Queries_187(game_index, 1, 0) });
+    (unsafe { Wait_For_Focus_203() });
     (unsafe {
         CCDebugString_164((c"C&C95 - About to uncompress title page.\n".as_ptr()).cast_mut())
     });
@@ -11627,7 +11646,7 @@ pub unsafe fn Net_Fake_Join_Dialog_186() -> i32 {
     }
     let mut a_buffer: [libc::c_char; 128] = [(0 as libc::c_char); 128];
     (unsafe {
-        sprintf_179(
+        sprintf_178(
             a_buffer.as_mut_ptr(),
             c"C&C95 - Number of players:%d\n".as_ptr(),
             Box::new([(unsafe {
@@ -11695,7 +11714,7 @@ pub unsafe fn Net_Fake_Join_Dialog_186() -> i32 {
         'switch: {
             match { input } {
                 __v if __v == ((anon_3_KN_ESC) as i32)
-                    || __v == ((anon_206_BUTTON_CANCEL as i32) | (anon_3_KN_BUTTON as i32)) =>
+                    || __v == ((anon_205_BUTTON_CANCEL as i32) | (anon_3_KN_BUTTON as i32)) =>
                 {
                     {
                         let byte_0 =
@@ -11712,7 +11731,7 @@ pub unsafe fn Net_Fake_Join_Dialog_186() -> i32 {
                     (*std::cell::LazyCell::force_mut(&mut *&raw mut GPacket_47)).Command =
                         NetCommandType_NET_SIGN_OFF;
                     (unsafe {
-                        strcpy_176(
+                        strcpy_175(
                             (*std::cell::LazyCell::force_mut(&mut *&raw mut GPacket_47))
                                 .Name
                                 .as_mut_ptr(),
@@ -11897,7 +11916,7 @@ pub unsafe fn Net_Fake_Join_Dialog_186() -> i32 {
                         join_index = (unsafe { ListClass::Current_Index(&raw mut gamelist) });
                         parms_received = 0;
                         if ((unsafe {
-                            Request_To_Join_190(
+                            Request_To_Join_189(
                                 (*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerName_51))
                                     .as_mut_ptr(),
                                 join_index,
@@ -11918,9 +11937,9 @@ pub unsafe fn Net_Fake_Join_Dialog_186() -> i32 {
                 }
             }
         };
-        (unsafe { Send_Join_Queries_188(game_index, 0, 0) });
+        (unsafe { Send_Join_Queries_187(game_index, 0, 0) });
         event = (unsafe {
-            Get_Join_Responses_191(
+            Get_Join_Responses_190(
                 (&mut joinstate as *mut JoinStateType),
                 (&mut gamelist as *mut ListClass),
                 (&mut playerlist as *mut ColorListClass),
@@ -11936,7 +11955,7 @@ pub unsafe fn Net_Fake_Join_Dialog_186() -> i32 {
                 ready_to_go = true;
             } else {
                 if ((joinstate as i32) == (JoinStateType_JOIN_CONFIRMED as i32)) {
-                    (unsafe { Clear_Player_List_189((&mut playerlist as *mut ColorListClass)) });
+                    (unsafe { Clear_Player_List_188((&mut playerlist as *mut ColorListClass)) });
                     item = Box::leak(
                         (0..(((12) + (4)) as usize))
                             .map(|_| (0 as libc::c_char))
@@ -11946,7 +11965,7 @@ pub unsafe fn Net_Fake_Join_Dialog_186() -> i32 {
                         == (HousesType_HOUSE_GOOD as i32))
                     {
                         (unsafe {
-                            sprintf_179(
+                            sprintf_178(
                                 item,
                                 c"%s\t%s".as_ptr(),
                                 Box::new([
@@ -11961,7 +11980,7 @@ pub unsafe fn Net_Fake_Join_Dialog_186() -> i32 {
                         });
                     } else {
                         (unsafe {
-                            sprintf_179(
+                            sprintf_178(
                                 item,
                                 c"%s\t%s".as_ptr(),
                                 Box::new([
@@ -11992,7 +12011,7 @@ pub unsafe fn Net_Fake_Join_Dialog_186() -> i32 {
                         __p
                     };
                     (unsafe {
-                        strcpy_176(
+                        strcpy_175(
                             (*who).Name.as_mut_ptr(),
                             ((*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerName_51))
                                 .as_mut_ptr())
@@ -12015,7 +12034,7 @@ pub unsafe fn Net_Fake_Join_Dialog_186() -> i32 {
                             who,
                         )
                     });
-                    (unsafe { Send_Join_Queries_188(game_index, 0, 1) });
+                    (unsafe { Send_Join_Queries_187(game_index, 0, 1) });
                 } else {
                     if ((joinstate as i32) == (JoinStateType_JOIN_REJECTED as i32)) {
                         item = ((unsafe { ListClass::Get_Item(&raw const playerlist, 0) })
@@ -12081,7 +12100,7 @@ pub unsafe fn Net_Fake_Join_Dialog_186() -> i32 {
         {
             (unsafe { ListClass::Set_Selected_Index(&raw mut gamelist, 0) });
             game_index = (unsafe { ListClass::Current_Index(&raw mut gamelist) });
-            (unsafe { Send_Join_Queries_188(game_index, 0, 1) });
+            (unsafe { Send_Join_Queries_187(game_index, 0, 1) });
         } else if ((event as i32) == (JoinEventType_EV_GAME_OPTIONS as i32)) {
             parms_received = 1;
             display = RedrawType_REDRAW_MESSAGE;
@@ -12094,9 +12113,9 @@ pub unsafe fn Net_Fake_Join_Dialog_186() -> i32 {
                 (unsafe { ListClass::Set_Selected_Index(&raw mut gamelist, join_index) });
             } else {
                 (unsafe { GadgetClass::Flag_To_Redraw(&raw mut gamelist) });
-                (unsafe { Clear_Player_List_189((&mut playerlist as *mut ColorListClass)) });
+                (unsafe { Clear_Player_List_188((&mut playerlist as *mut ColorListClass)) });
                 game_index = (unsafe { ListClass::Current_Index(&raw mut gamelist) });
-                (unsafe { Send_Join_Queries_188(game_index, 0, 1) });
+                (unsafe { Send_Join_Queries_187(game_index, 0, 1) });
             }
         }
         (unsafe {
@@ -12117,7 +12136,7 @@ pub unsafe fn Net_Fake_Join_Dialog_186() -> i32 {
                     TimerClass::Time(
                         &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut TickCount_17)),
                     )
-                }) as u64)
+                }) as u32)
                     .wrapping_sub(
                         (*(*(unsafe {
                             DynamicVectorClass_NodeNameType_ptr_::operator_index_3(
@@ -12129,7 +12148,7 @@ pub unsafe fn Net_Fake_Join_Dialog_186() -> i32 {
                         .Game
                         .LastTime,
                     ))
-                    > (400_u64))
+                    > (400_u32))
                 {
                     (unsafe {
                         let _item: *mut NodeNameType = (*(unsafe {
@@ -12159,10 +12178,10 @@ pub unsafe fn Net_Fake_Join_Dialog_186() -> i32 {
                     if ((i) <= (game_index)) {
                         (unsafe { GadgetClass::Flag_To_Redraw(&raw mut gamelist) });
                         (unsafe {
-                            Clear_Player_List_189((&mut playerlist as *mut ColorListClass))
+                            Clear_Player_List_188((&mut playerlist as *mut ColorListClass))
                         });
                         game_index = (unsafe { ListClass::Current_Index(&raw mut gamelist) });
-                        (unsafe { Send_Join_Queries_188(game_index, 0, 1) });
+                        (unsafe { Send_Join_Queries_187(game_index, 0, 1) });
                     }
                 }
             }
@@ -12233,7 +12252,7 @@ pub unsafe fn Net_Fake_Join_Dialog_186() -> i32 {
             (*std::cell::LazyCell::force_mut(&mut *&raw mut GPacket_47)).Command =
                 NetCommandType_NET_SIGN_OFF;
             (unsafe {
-                strcpy_176(
+                strcpy_175(
                     (*std::cell::LazyCell::force_mut(&mut *&raw mut GPacket_47))
                         .Name
                         .as_mut_ptr(),
@@ -12471,7 +12490,7 @@ pub unsafe fn Net_Fake_Join_Dialog_186() -> i32 {
                             as i32))
                     {
                         (unsafe {
-                            strcpy_176(
+                            strcpy_175(
                                 (*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerNames_53))
                                     [(i) as usize]
                                     .as_mut_ptr(),
@@ -12496,7 +12515,7 @@ pub unsafe fn Net_Fake_Join_Dialog_186() -> i32 {
                                 )
                             })
                             .cast_const();
-                            strcpy_176(___dest, ___src)
+                            strcpy_175(___dest, ___src)
                         });
                     }
                 }
@@ -12510,22 +12529,22 @@ pub unsafe fn Net_Fake_Join_Dialog_186() -> i32 {
                         &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Ipx_29)),
                     )
                 })
-                .wrapping_mul(2_u64),
-                120_u64,
+                .wrapping_mul(2_u32),
+                120_u32,
             )
         }) as i32);
         starttime = ((unsafe {
             TimerClass::Time(
                 &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut TickCount_17)),
             )
-        }) as u64);
+        }) as u32);
         'loop_: while ((((unsafe {
             TimerClass::Time(
                 &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut TickCount_17)),
             )
-        }) as u64)
+        }) as u32)
             .wrapping_sub(starttime))
-            < ((i as u32) as u64))
+            < (i as u32))
         {
             (unsafe {
                 IPXManagerClass::Service(
@@ -12535,27 +12554,27 @@ pub unsafe fn Net_Fake_Join_Dialog_186() -> i32 {
         }
     }
     (unsafe {
-        let _retrydelta: u64 = (unsafe {
+        let _retrydelta: u32 = (unsafe {
             IPXManagerClass::Global_Response_Time(
                 &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Ipx_29)),
             )
         })
-        .wrapping_add(2_u64);
-        let _timeout: u64 = (unsafe {
+        .wrapping_add(2_u32);
+        let _timeout: u32 = (unsafe {
             IPXManagerClass::Global_Response_Time(
                 &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Ipx_29)),
             )
         })
-        .wrapping_mul(4_u64);
+        .wrapping_mul(4_u32);
         IPXManagerClass::Set_Timing(
             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Ipx_29)),
             _retrydelta,
-            (-1_i32 as u64),
+            (-1_i32 as u32),
             _timeout,
         )
     });
-    (unsafe { Clear_Game_List_192((&mut gamelist as *mut ListClass)) });
-    (unsafe { Clear_Player_List_189((&mut playerlist as *mut ColorListClass)) });
+    (unsafe { Clear_Game_List_191((&mut gamelist as *mut ListClass)) });
+    (unsafe { Clear_Player_List_188((&mut playerlist as *mut ColorListClass)) });
     (unsafe { Hide_Mouse_155() });
     (unsafe {
         Load_Title_Screen_146(
@@ -12568,14 +12587,14 @@ pub unsafe fn Net_Fake_Join_Dialog_186() -> i32 {
     (unsafe { Blit_Hid_Page_To_Seen_Buff_147() });
     (unsafe { Show_Mouse_154() });
     if ((rc) != (-1_i32)) {
-        (unsafe { Wait_For_Focus_204() });
+        (unsafe { Wait_For_Focus_203() });
     }
     return (rc);
 }
-pub type anon_206 = u32;
-pub const anon_206_BUTTON_CANCEL: anon_206 = 100;
-pub const anon_206_BUTTON_GAMELIST: anon_206 = 101;
-pub const anon_206_BUTTON_PLAYERLIST: anon_206 = 102;
+pub type anon_205 = u32;
+pub const anon_205_BUTTON_CANCEL: anon_205 = 100;
+pub const anon_205_BUTTON_GAMELIST: anon_205 = 101;
+pub const anon_205_BUTTON_PLAYERLIST: anon_205 = 102;
 pub type RedrawType = u32;
 pub const RedrawType_REDRAW_NONE: RedrawType = 0;
 pub const RedrawType_REDRAW_MESSAGE: RedrawType = 1;

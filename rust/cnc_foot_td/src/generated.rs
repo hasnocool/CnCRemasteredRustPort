@@ -18,7 +18,7 @@ macro_rules! switch {
     };
 }
 
-pub static mut Frame_17: std::cell::LazyCell<i64> =
+pub static mut Frame_17: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { std::mem::zeroed() });
 pub static mut SpecialFlag_30: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| false);
@@ -57,6 +57,18 @@ pub static mut AircraftTypes_125: std::cell::LazyCell<[AircraftTypeClass; 5]> =
 pub static mut OverlayTypes_127: std::cell::LazyCell<[OverlayTypeClass; 30]> =
     std::cell::LazyCell::new(|| unsafe { std::mem::zeroed() });
 
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub type KindType = u8;
 pub const KindType_KIND_NONE: KindType = 0;
 pub const KindType_KIND_CELL: KindType = 1;
@@ -1391,43 +1403,43 @@ pub unsafe fn operator_post_inc_16(value: *mut DiffType, mut _a1: i32) -> *mut D
 #[repr(C)]
 #[derive(Copy, Clone, Default)]
 pub struct TCountDownTimerClass {
-    pub Started: i64,
-    pub DelayTime: i64,
+    pub Started: i32,
+    pub DelayTime: i32,
 }
 impl TCountDownTimerClass {
-    pub unsafe fn construct(this: *mut Self, mut set: i64) {
-        (&raw mut (*this).Started).write(0_i64);
-        (&raw mut (*this).DelayTime).write(0_i64);
+    pub unsafe fn construct(this: *mut Self, mut set: i32) {
+        (&raw mut (*this).Started).write(0_i32);
+        (&raw mut (*this).DelayTime).write(0_i32);
         (unsafe { TCountDownTimerClass::Set(this as *mut TCountDownTimerClass, set) });
     }
-    pub unsafe fn to_i64(this: *const Self) -> i64 {
+    pub unsafe fn to_i32(this: *const Self) -> i32 {
         return (unsafe { TCountDownTimerClass::Time(this as *mut TCountDownTimerClass) });
     }
-    pub unsafe fn Set(this: *mut Self, mut set: i64) {
+    pub unsafe fn Set(this: *mut Self, mut set: i32) {
         (*this).Started = (*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_17));
         (*this).DelayTime = set;
     }
     pub unsafe fn Clear(this: *mut Self) {
-        (*this).Started = (-1_i32 as i64);
-        (*this).DelayTime = 0_i64;
+        (*this).Started = -1_i32;
+        (*this).DelayTime = 0;
     }
-    pub unsafe fn Get_Start(this: *const Self) -> i64 {
+    pub unsafe fn Get_Start(this: *const Self) -> i32 {
         return ((*this).Started);
     }
-    pub unsafe fn Get_Delay(this: *const Self) -> i64 {
+    pub unsafe fn Get_Delay(this: *const Self) -> i32 {
         return ((*this).DelayTime);
     }
     pub unsafe fn Active(this: *const Self) -> bool {
-        return (((*this).Started) != (-1_i32 as i64));
+        return (((*this).Started) != (-1_i32));
     }
     pub unsafe fn Expired(this: *const Self) -> i32 {
-        return (((unsafe { TCountDownTimerClass::Time(this as *mut TCountDownTimerClass) }) == (0_i64)) as i32);
+        return (((unsafe { TCountDownTimerClass::Time(this as *mut TCountDownTimerClass) }) == (0)) as i32);
     }
-    pub unsafe fn Time(this: *const Self) -> i64 {
-        let mut remain: i64 = (((*this).DelayTime)
+    pub unsafe fn Time(this: *const Self) -> i32 {
+        let mut remain: i32 = (((*this).DelayTime)
             - ((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_17)) - ((*this).Started)));
-        if ((remain) < (0_i64)) {
-            remain = 0_i64;
+        if ((remain) < (0)) {
+            remain = 0;
         }
         return (remain);
     }
@@ -1467,8 +1479,8 @@ impl SuperClass {
 #[repr(C)]
 #[derive(Copy, Clone, Default)]
 pub struct CreditClass {
-    pub Credits: i64,
-    pub Current: i64,
+    pub Credits: i32,
+    pub Current: i32,
     pub IsToRedraw: u32,
     pub IsUp: u32,
     pub IsAudible: u32,
@@ -1477,11 +1489,11 @@ pub struct CreditClass {
 #[repr(C)]
 #[derive(Copy, Clone)]
 pub struct RegionClass {
-    pub Threat: i64,
+    pub Threat: i32,
 }
 impl RegionClass {
     pub unsafe fn Clear(this: *mut Self) {
-        (*this).Threat = 0_i64;
+        (*this).Threat = 0;
     }
 }
 impl Default for RegionClass {
@@ -1489,7 +1501,7 @@ impl Default for RegionClass {
         unsafe {
             {
                 let mut __v: RegionClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1556,7 +1568,7 @@ impl Default for FileClass {
         unsafe {
             {
                 let mut __v: FileClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1626,7 +1638,7 @@ impl Default for FacingClass {
         unsafe {
             {
                 let mut __v: FacingClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1673,7 +1685,7 @@ impl Default for StageClass {
         unsafe {
             {
                 let mut __v: StageClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1705,12 +1717,35 @@ pub struct TeamMissionStruct {
 #[derive(Copy, Clone)]
 pub struct AbstractClass {
     pub Coord: u32,
-    pub IsActive: u32,
-    pub IsRecentlyCreated: u32,
+    /// Packed bitfields: IsActive bits 0..1, IsRecentlyCreated bits 1..2.
+    pub Bits_IsActive: u32,
     pub SaveLoadPadding: [u8; 8],
     pub RTTI: RTTIType,
     pub Id: i32,
 }
+impl AbstractClass {
+    #[inline]
+    pub fn get_IsActive(&self) -> u32 {
+        (((self.Bits_IsActive >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsActive(&mut self, value: u32) {
+        self.Bits_IsActive = (self.Bits_IsActive & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsRecentlyCreated(&self) -> u32 {
+        (((self.Bits_IsActive >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsRecentlyCreated(&mut self, value: u32) {
+        self.Bits_IsActive = (self.Bits_IsActive & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+}
+
 impl AbstractClass {
     pub unsafe fn What_Am_I(this: *const Self) -> RTTIType {
         return ((*this).RTTI);
@@ -1721,7 +1756,7 @@ impl Default for AbstractClass {
         unsafe {
             {
                 let mut __v: AbstractClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1737,8 +1772,7 @@ pub struct FireDataType {
 #[derive(Copy, Clone)]
 pub struct ObjectClass {
     pub Coord: u32,
-    pub IsActive: u32,
-    pub IsRecentlyCreated: u32,
+    pub Bits_IsActive: u32,
     pub SaveLoadPadding: [u8; 8],
     pub RTTI: RTTIType,
     pub Id: i32,
@@ -1768,7 +1802,7 @@ impl Default for ObjectClass {
         unsafe {
             {
                 let mut __v: ObjectClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1778,8 +1812,7 @@ impl Default for ObjectClass {
 #[derive(Clone)]
 pub struct MissionClass {
     pub Coord: u32,
-    pub IsActive: u32,
-    pub IsRecentlyCreated: u32,
+    pub Bits_IsActive: u32,
     pub SaveLoadPadding: [u8; 8],
     pub RTTI: RTTIType,
     pub Id: i32,
@@ -1805,8 +1838,7 @@ pub struct MissionClass {
 #[derive(Copy, Clone)]
 pub struct RadioClass {
     pub Coord: u32,
-    pub IsActive: u32,
-    pub IsRecentlyCreated: u32,
+    pub Bits_IsActive: u32,
     pub SaveLoadPadding: [u8; 8],
     pub RTTI: RTTIType,
     pub Id: i32,
@@ -1843,7 +1875,7 @@ impl Default for RadioClass {
         unsafe {
             {
                 let mut __v: RadioClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1861,7 +1893,7 @@ impl Default for FlasherClass {
         unsafe {
             {
                 let mut __v: FlasherClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1887,7 +1919,7 @@ impl Default for CargoClass {
         unsafe {
             {
                 let mut __v: CargoClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1948,7 +1980,7 @@ impl Default for CrewClass {
         unsafe {
             {
                 let mut __v: CrewClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1982,15 +2014,14 @@ pub struct HouseClass {
     pub IQ: i32,
     pub Difficulty: DiffType,
     pub ActLike: HousesType,
-    pub BScan: u64,
+    pub BScan: u32,
     pub CostBias: f32,
 }
 #[repr(C)]
 #[derive(Clone)]
 pub struct TechnoClass {
     pub Coord: u32,
-    pub IsActive: u32,
-    pub IsRecentlyCreated: u32,
+    pub Bits_IsActive: u32,
     pub SaveLoadPadding: [u8; 8],
     pub RTTI: RTTIType,
     pub Id: i32,
@@ -2075,7 +2106,7 @@ pub struct PathType {
     pub Cost: i32,
     pub Length: i32,
     pub Command: *mut FacingType,
-    pub Overlap: *mut u64,
+    pub Overlap: *mut u32,
     pub LastOverlap: i16,
     pub LastFixup: i16,
 }
@@ -2091,7 +2122,7 @@ unsafe impl<T> Sync for AdjacentCell_23_SyncCell<T> {}
 unsafe impl<T> Send for AdjacentCell_23_SyncCell<T> {}
 
 unsafe fn __static_init_AdjacentCell_23() -> AdjacentCell_23_SyncCell<[i16; 8]> {
-    AdjacentCell_23_SyncCell(unsafe { 
+    AdjacentCell_23_SyncCell(unsafe {
         [
             (-((1) << (6)) as i16),
             (-(((1) << (6)) - (1)) as i16),
@@ -2102,7 +2133,7 @@ unsafe fn __static_init_AdjacentCell_23() -> AdjacentCell_23_SyncCell<[i16; 8]> 
             (-1_i32 as i16),
             (-(((1) << (6)) + (1)) as i16),
         ]
-    
+
     })
 }
 
@@ -2191,7 +2222,7 @@ pub struct EventClass {
     pub Type: AnimType,
     pub House: HousesType,
     pub Coord: u32,
-    pub Data: i64,
+    pub Data: i32,
 }
 impl EventClass {
     pub unsafe fn construct_1(
@@ -2199,7 +2230,7 @@ impl EventClass {
         mut type_: AnimType,
         mut house: HousesType,
         mut coord: u32,
-        mut data: i64,
+        mut data: i32,
     ) {
         (&raw mut (*this).Type).write(type_);
         (&raw mut (*this).House).write(house);
@@ -2212,7 +2243,7 @@ impl Default for EventClass {
         unsafe {
             {
                 let mut __v: EventClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -2221,6 +2252,10 @@ impl Default for EventClass {
 #[repr(C)]
 #[derive(Copy, Clone, Default)]
 pub struct FootOutList {}
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub type anon_34 = u32;
 pub const anon_34_PATH_DELAY: anon_34 = 15;
 pub const anon_34_PATH_RETRY: anon_34 = 10;
@@ -2228,8 +2263,7 @@ pub const anon_34_PATH_RETRY: anon_34 = 10;
 #[derive(Clone)]
 pub struct FootClass {
     pub Coord: u32,
-    pub IsActive: u32,
-    pub IsRecentlyCreated: u32,
+    pub Bits_IsActive: u32,
     pub SaveLoadPadding: [u8; 8],
     pub RTTI: RTTIType,
     pub Id: i32,
@@ -2295,6 +2329,8 @@ pub struct FootClass {
     pub PurchasePrice: i32,
     pub IsDiscoveredByPlayerMask: u32,
     pub SaveLoadPadding_TechnoClass: [u8; 16],
+    pub LastMessage_FootClass: RadioMessageType,
+    pub Radio_FootClass: *mut RadioClass,
     pub IsTickedOff_FootClass: u32,
     pub IsCloakable_FootClass: u32,
     pub IsLeader_FootClass: u32,
@@ -2322,14 +2358,7 @@ pub struct FootClass {
     pub LineMaxFrames_FootClass: i32,
     pub PurchasePrice_FootClass: i32,
     pub IsDiscoveredByPlayerMask_FootClass: u32,
-    pub IsInitiated: u32,
-    pub IsNewNavCom: u32,
-    pub IsPlanningToLook: u32,
-    pub IsDeploying: u32,
-    pub IsFiring: u32,
-    pub IsRotating: u32,
-    pub IsDriving: u32,
-    pub IsUnloading: u32,
+    pub Bits: u32,
     pub Speed: u8,
     pub NavCom: u16,
     pub SuspendedNavCom: u16,
@@ -2344,16 +2373,99 @@ pub struct FootClass {
     SaveLoadPadding_FootClass: [u8; 16],
 }
 impl FootClass {
+    #[inline]
+    pub fn get_IsInitiated(&self) -> u32 {
+        (((self.Bits >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsInitiated(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsNewNavCom(&self) -> u32 {
+        (((self.Bits >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsNewNavCom(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsPlanningToLook(&self) -> u32 {
+        (((self.Bits >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsPlanningToLook(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsDeploying(&self) -> u32 {
+        (((self.Bits >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsDeploying(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+    #[inline]
+    pub fn get_IsFiring(&self) -> u32 {
+        (((self.Bits >> 4) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsFiring(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 4)) | ((((value & 0x1u32) as u32)) << 4);
+    }
+
+    #[inline]
+    pub fn get_IsRotating(&self) -> u32 {
+        (((self.Bits >> 5) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsRotating(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 5)) | ((((value & 0x1u32) as u32)) << 5);
+    }
+
+    #[inline]
+    pub fn get_IsDriving(&self) -> u32 {
+        (((self.Bits >> 6) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsDriving(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 6)) | ((((value & 0x1u32) as u32)) << 6);
+    }
+
+    #[inline]
+    pub fn get_IsUnloading(&self) -> u32 {
+        (((self.Bits >> 7) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsUnloading(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 7)) | ((((value & 0x1u32) as u32)) << 7);
+    }
+
+}
+
+impl FootClass {
 pub unsafe fn construct_1(this: *mut Self, mut house: HousesType) {
         TechnoClass::construct_1(this as *mut TechnoClass, house);
-        (&raw mut (*this).IsInitiated).write(0_u32);
-        (&raw mut (*this).IsNewNavCom).write(0_u32);
-        (&raw mut (*this).IsPlanningToLook).write(0_u32);
-        (&raw mut (*this).IsDeploying).write(0_u32);
-        (&raw mut (*this).IsFiring).write(0_u32);
-        (&raw mut (*this).IsRotating).write(0_u32);
-        (&raw mut (*this).IsDriving).write(0_u32);
-        (&raw mut (*this).IsUnloading).write(0_u32);
+        (*this).set_IsInitiated(0_u32);
+        (*this).set_IsNewNavCom(0_u32);
+        (*this).set_IsPlanningToLook(0_u32);
+        (*this).set_IsDeploying(0_u32);
+        (*this).set_IsFiring(0_u32);
+        (*this).set_IsRotating(0_u32);
+        (*this).set_IsDriving(0_u32);
+        (*this).set_IsUnloading(0_u32);
         (&raw mut (*this).Speed).write(0_u8);
         (&raw mut (*this).NavCom).write(0_u16);
         (&raw mut (*this).SuspendedNavCom).write(0_u16);
@@ -2361,9 +2473,9 @@ pub unsafe fn construct_1(this: *mut Self, mut house: HousesType) {
         (&raw mut (*this).Group).write(0_u8);
         (&raw mut (*this).Member).write(std::ptr::null_mut());
         (&raw mut (*this).Path).write([(0 as c_char); 9]);
-        TCountDownTimerClass::construct(&raw mut (*this).PathDelay, 0_i64);
+        TCountDownTimerClass::construct(&raw mut (*this).PathDelay, 0);
         (&raw mut (*this).TryTryAgain).write(0_i32);
-        TCountDownTimerClass::construct(&raw mut (*this).BaseAttackTimer, 0_i64);
+        TCountDownTimerClass::construct(&raw mut (*this).BaseAttackTimer, 0);
         (&raw mut (*this).HeadToCoord).write(0_u32);
         (&raw mut (*this).SaveLoadPadding_FootClass).write([0_u8; 16]);
         (*this).Member = std::ptr::null_mut();
@@ -2371,18 +2483,18 @@ pub unsafe fn construct_1(this: *mut Self, mut house: HousesType) {
         (*this).Path[(0) as usize] = FacingType_FACING_NONE;
         (*this).NavCom = (0_u16);
         (*this).SuspendedNavCom = (0_u16);
-        (*this).IsUnloading = (false as u32);
-        (*this).IsDriving = (false as u32);
-        (*this).IsInitiated = (false as u32);
-        (*this).IsRotating = (false as u32);
-        (*this).IsFiring = (false as u32);
-        (*this).IsDeploying = (false as u32);
-        (*this).IsNewNavCom = (false as u32);
-        (*this).IsPlanningToLook = (false as u32);
+        (*this).set_IsUnloading( (false as u32));
+        (*this).set_IsDriving( (false as u32));
+        (*this).set_IsInitiated( (false as u32));
+        (*this).set_IsRotating( (false as u32));
+        (*this).set_IsFiring( (false as u32));
+        (*this).set_IsDeploying( (false as u32));
+        (*this).set_IsNewNavCom( (false as u32));
+        (*this).set_IsPlanningToLook( (false as u32));
         (*this).HeadToCoord = 0_u32;
         (unsafe {
             let mut _arg0: TCountDownTimerClass = std::mem::zeroed();
-            TCountDownTimerClass::construct(&raw mut _arg0, 0_i64);
+            TCountDownTimerClass::construct(&raw mut _arg0, 0);
             (*this).PathDelay = _arg0;
         });
         (*this).Group = (-1_i32 as u8);
@@ -2394,14 +2506,14 @@ pub unsafe fn construct_1(this: *mut Self, mut house: HousesType) {
     // writes; the normaliser drops the default constructor.
     pub unsafe fn construct(this: *mut Self) {
         TechnoClass::construct(this as *mut TechnoClass);
-        (&raw mut (*this).IsInitiated).write(0_u32);
-        (&raw mut (*this).IsNewNavCom).write(0_u32);
-        (&raw mut (*this).IsPlanningToLook).write(0_u32);
-        (&raw mut (*this).IsDeploying).write(0_u32);
-        (&raw mut (*this).IsFiring).write(0_u32);
-        (&raw mut (*this).IsRotating).write(0_u32);
-        (&raw mut (*this).IsDriving).write(0_u32);
-        (&raw mut (*this).IsUnloading).write(0_u32);
+        (*this).set_IsInitiated(0);
+        (*this).set_IsNewNavCom(0);
+        (*this).set_IsPlanningToLook(0);
+        (*this).set_IsDeploying(0);
+        (*this).set_IsFiring(0);
+        (*this).set_IsRotating(0);
+        (*this).set_IsDriving(0);
+        (*this).set_IsUnloading(0);
         (&raw mut (*this).Speed).write(0_u8);
         (&raw mut (*this).NavCom).write(0_u16);
         (&raw mut (*this).SuspendedNavCom).write(0_u16);
@@ -2409,19 +2521,19 @@ pub unsafe fn construct_1(this: *mut Self, mut house: HousesType) {
         (&raw mut (*this).Group).write(0_u8);
         (&raw mut (*this).Member).write(std::ptr::null_mut());
         (&raw mut (*this).Path).write([(0 as c_char); 9]);
-        TCountDownTimerClass::construct(&raw mut (*this).PathDelay, 0_i64);
+        TCountDownTimerClass::construct(&raw mut (*this).PathDelay, 0_i32);
         (&raw mut (*this).TryTryAgain).write(0_i32);
-        TCountDownTimerClass::construct(&raw mut (*this).BaseAttackTimer, 0_i64);
+        TCountDownTimerClass::construct(&raw mut (*this).BaseAttackTimer, 0_i32);
         (&raw mut (*this).HeadToCoord).write(0_u32);
         (&raw mut (*this).SaveLoadPadding_FootClass).write([0_u8; 16]);
-        (*this).IsDriving = (false as u32);
-        (*this).IsInitiated = (false as u32);
-        (*this).IsPlanningToLook = (false as u32);
-        (*this).IsDeploying = (false as u32);
-        (*this).IsNewNavCom = (false as u32);
-        (*this).IsFiring = (false as u32);
-        (*this).IsRotating = (false as u32);
-        (*this).IsUnloading = (false as u32);
+        (*this).set_IsDriving(0);
+        (*this).set_IsInitiated(0);
+        (*this).set_IsPlanningToLook(0);
+        (*this).set_IsDeploying(0);
+        (*this).set_IsNewNavCom(0);
+        (*this).set_IsFiring(0);
+        (*this).set_IsRotating(0);
+        (*this).set_IsUnloading(0);
         (*this).NavCom = (0_u16);
         (*this).SuspendedNavCom = (0_u16);
         (*this).Path[(0) as usize] = FacingType_FACING_NONE;
@@ -2430,7 +2542,7 @@ pub unsafe fn construct_1(this: *mut Self, mut house: HousesType) {
         (*this).Team = std::ptr::null_mut();
         (unsafe {
             let mut _arg0: TCountDownTimerClass = std::mem::zeroed();
-            TCountDownTimerClass::construct(&raw mut _arg0, 0_i64);
+            TCountDownTimerClass::construct(&raw mut _arg0, 0_i32);
             (*this).PathDelay = _arg0;
         });
         (*this).TryTryAgain = (anon_34_PATH_RETRY as i32);
@@ -2682,7 +2794,7 @@ pub unsafe fn Debug_Dump(&self, mono: *mut MonoClass) {
                 MonoClass::Text_Print(
                     &raw mut (*mono),
                     c"X".as_ptr(),
-                    ((16) + (if (self.IsDeploying != 0) { 2 } else { 0 })),
+                    ((16) + (if (self.get_IsDeploying() != 0) { 2 } else { 0 })),
                     12,
                 )
             });
@@ -2690,7 +2802,7 @@ pub unsafe fn Debug_Dump(&self, mono: *mut MonoClass) {
                 MonoClass::Text_Print(
                     &raw mut (*mono),
                     c"X".as_ptr(),
-                    ((16) + (if (self.IsRotating != 0) { 2 } else { 0 })),
+                    ((16) + (if (self.get_IsRotating() != 0) { 2 } else { 0 })),
                     13,
                 )
             });
@@ -2698,7 +2810,7 @@ pub unsafe fn Debug_Dump(&self, mono: *mut MonoClass) {
                 MonoClass::Text_Print(
                     &raw mut (*mono),
                     c"X".as_ptr(),
-                    ((16) + (if (self.IsDriving != 0) { 2 } else { 0 })),
+                    ((16) + (if (self.get_IsDriving() != 0) { 2 } else { 0 })),
                     15,
                 )
             });
@@ -2706,7 +2818,7 @@ pub unsafe fn Debug_Dump(&self, mono: *mut MonoClass) {
                 MonoClass::Text_Print(
                     &raw mut (*mono),
                     c"X".as_ptr(),
-                    ((16) + (if (self.IsFiring != 0) { 2 } else { 0 })),
+                    ((16) + (if (self.get_IsFiring() != 0) { 2 } else { 0 })),
                     14,
                 )
             });
@@ -2714,7 +2826,7 @@ pub unsafe fn Debug_Dump(&self, mono: *mut MonoClass) {
                 MonoClass::Text_Print(
                     &raw mut (*mono),
                     c"X".as_ptr(),
-                    ((16) + (if (self.IsPlanningToLook != 0) { 2 } else { 0 })),
+                    ((16) + (if (self.get_IsPlanningToLook() != 0) { 2 } else { 0 })),
                     16,
                 )
             });
@@ -3022,7 +3134,7 @@ pub unsafe fn Basic_Path(this: *mut Self) -> bool {
             }
             (unsafe {
                 let mut _arg0: TCountDownTimerClass = std::mem::zeroed();
-                TCountDownTimerClass::construct(&raw mut _arg0, (anon_34_PATH_DELAY as i64));
+                TCountDownTimerClass::construct(&raw mut _arg0, (anon_34_PATH_DELAY as i32));
                 (*this).PathDelay = _arg0;
             });
             if (((*this).Path[(0) as usize] as i32) != (FacingType_FACING_NONE as i32)) {
@@ -3033,7 +3145,7 @@ pub unsafe fn Basic_Path(this: *mut Self) -> bool {
         return (false);
     }
 pub unsafe fn Mission_Move(&mut self) -> i32 {
-        if ((!(unsafe { crate::Target_Legal_38(self.NavCom) })) && (!(self.IsDriving != 0)))
+        if ((!(unsafe { crate::Target_Legal_38(self.NavCom) })) && (!(self.get_IsDriving() != 0)))
             && ((self.MissionQueue as i32) == (MissionType_MISSION_NONE as i32))
         {
             (unsafe { TechnoClass::Enter_Idle_Mode(((self as *mut FootClass) as *mut TechnoClass), false) });
@@ -3118,8 +3230,8 @@ pub unsafe fn Mission_Timed_Hunt(&mut self) -> i32 {
         let mut changed: i32 = 0;
         if !((*self.House).IsHuman != 0) {
             if (((*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerBlitz_31)) != 0)
-                && ((unsafe { TCountDownTimerClass::to_i64(&raw const (*self.House).BlitzTime) })
-                    == (0_i64)))
+                && ((unsafe { TCountDownTimerClass::to_i32(&raw const (*self.House).BlitzTime) })
+                    == (0)))
                 || (((*self.House).CurUnits)
                     < ((((*self.House).MaxUnit).wrapping_mul(4_u32)).wrapping_div(5_u32)))
             {
@@ -3145,7 +3257,7 @@ pub unsafe fn Stop_Driver(&mut self) -> bool {
         if (self.HeadToCoord != 0) {
             self.HeadToCoord = (0_u32);
             (unsafe { self.Set_Speed(0) });
-            self.IsDriving = (false as u32);
+            self.set_IsDriving( (false as u32));
             return (true);
         }
         return (false);
@@ -3154,7 +3266,7 @@ pub unsafe fn Start_Driver(&mut self, headto: *mut u32) -> bool {
         (unsafe { self.Stop_Driver() });
         if ((*headto) != 0) {
             self.HeadToCoord = (*headto);
-            self.IsDriving = (true as u32);
+            self.set_IsDriving( (true as u32));
             if (unsafe {
                 CellClass::Goodie_Check(
                     &raw mut (*(unsafe {
@@ -3170,12 +3282,12 @@ pub unsafe fn Start_Driver(&mut self, headto: *mut u32) -> bool {
                 return (true);
             }
             self.HeadToCoord = (0_u32);
-            self.IsDriving = (false as u32);
+            self.set_IsDriving( (false as u32));
         }
         return (false);
     }
 pub unsafe fn Sort_Y(&self) -> u32 {
-        if (self.IsUnloading != 0) {
+        if (self.get_IsUnloading() != 0) {
             return (unsafe { Coord_Add_24(self.Coord, 16777216_u32) });
         }
         if ((unsafe { RadioClass::In_Radio_Contact(((self as *const FootClass) as *const RadioClass)) })
@@ -3527,7 +3639,7 @@ pub unsafe fn Take_Damage(
                         }
                     }
                 } else {
-                    if ((((!(self.IsDriving != 0))
+                    if ((((!(self.get_IsDriving() != 0))
                         && (!(unsafe { crate::Target_Legal_38(self.TarCom) })))
                         && (!(unsafe { crate::Target_Legal_38(self.NavCom) })))
                         && ((*std::cell::LazyCell::force_mut(&mut *&raw mut Special_48)).IsScatter
@@ -3689,12 +3801,11 @@ pub unsafe fn Active_Click_With_17(&mut self, action: ActionType, mut cell: i16)
                                 .Class)
                                 .House,
                             coord,
-                            (((1)
-                                << ((*(*(*std::cell::LazyCell::force_mut(
-                                    &mut *&raw mut PlayerPtr_44,
-                                )))
-                                .Class)
-                                    .House as i32)) as i64),
+                            ((1) << ((*(*(*std::cell::LazyCell::force_mut(
+                                &mut *&raw mut PlayerPtr_44,
+                            )))
+                            .Class)
+                                .House as i32)),
                         );
                         FootOutList::Add(
                             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut OutList_33)),
@@ -3758,7 +3869,7 @@ pub unsafe fn Active_Click_With_17(&mut self, action: ActionType, mut cell: i16)
         });
     }
 pub unsafe fn Per_Cell_Process(&mut self, center: bool) {
-        self.IsUnloading = (false as u32);
+        self.set_IsUnloading( (false as u32));
         if ((self.Cloak as i32) == (CloakType_CLOAKED as i32)) {
             {
                 let mut face: FacingType = FacingType_FACING_N;
@@ -3908,7 +4019,7 @@ pub unsafe fn Receive_Message(
         &mut self,
         from: *mut RadioClass,
         message: RadioMessageType,
-        param: *mut i64,
+        param: *mut i32,
     ) -> RadioMessageType {
         'switch: {
             match { (message as i32) } {
@@ -3989,7 +4100,7 @@ pub unsafe fn Receive_Message(
                     if ((self.Mission as i32) == (MissionType_MISSION_ENTER as i32)) {
                         (unsafe { self.Assign_Mission(MissionType_MISSION_GUARD) });
                     }
-                    if (!(self.IsRotating != 0)) && (!(unsafe { crate::Target_Legal_38(self.NavCom) })) {
+                    if (!(self.get_IsRotating() != 0)) && (!(unsafe { crate::Target_Legal_38(self.NavCom) })) {
                         (unsafe {
                             TechnoClass::Scatter(((self as *mut FootClass) as *mut TechnoClass), 0_u32, true, true)
                         });
@@ -3997,7 +4108,7 @@ pub unsafe fn Receive_Message(
                     break 'switch;
                 }
                 __v if __v == (RadioMessageType_RADIO_NEED_TO_MOVE as i32) => {
-                    (*param) = (self.NavCom as i64);
+                    (*param) = (self.NavCom as i32);
                     if !(unsafe { crate::Target_Legal_38(self.NavCom) }) {
                         return (RadioMessageType_RADIO_ROGER);
                     }
@@ -4430,7 +4541,7 @@ unsafe impl<T> Sync for _p2c_62_SyncCell<T> {}
 unsafe impl<T> Send for _p2c_62_SyncCell<T> {}
 
 pub unsafe fn __static_init__p2c_62() -> _p2c_62_SyncCell<[*const c_char; 9]> {
-    _p2c_62_SyncCell(unsafe { 
+    _p2c_62_SyncCell(unsafe {
         [
             c"-".as_ptr(),
             c"0".as_ptr(),
@@ -4442,7 +4553,7 @@ pub unsafe fn __static_init__p2c_62() -> _p2c_62_SyncCell<[*const c_char; 9]> {
             c"6".as_ptr(),
             c"7".as_ptr(),
         ]
-    
+
     })
 }
 
@@ -4475,7 +4586,7 @@ unsafe impl<T> Sync for _angles_66_SyncCell<T> {}
 unsafe impl<T> Send for _angles_66_SyncCell<T> {}
 
 pub unsafe fn __static_init__angles_66() -> _angles_66_SyncCell<[i32; 13]> {
-    _angles_66_SyncCell(unsafe { 
+    _angles_66_SyncCell(unsafe {
     [
         0, 8, -8_i32, 16, -16_i32, 24, -24_i32, 32, -32_i32, 48, -48_i32, 64, -64_i32,
     ]
@@ -4504,8 +4615,7 @@ pub unsafe fn _angles_66_get_mut() -> &'static mut [i32; 13] {
 #[derive(Copy, Clone)]
 pub struct DriveClass {
     pub Coord: u32,
-    pub IsActive: u32,
-    pub IsRecentlyCreated: u32,
+    pub Bits_IsActive: u32,
     pub SaveLoadPadding: [u8; 8],
     pub RTTI: RTTIType,
     pub Id: i32,
@@ -4571,6 +4681,8 @@ pub struct DriveClass {
     pub PurchasePrice: i32,
     pub IsDiscoveredByPlayerMask: u32,
     pub SaveLoadPadding_TechnoClass: [u8; 16],
+    pub LastMessage_FootClass: RadioMessageType,
+    pub Radio_FootClass: *mut RadioClass,
     pub IsTickedOff_FootClass: u32,
     pub IsCloakable_FootClass: u32,
     pub IsLeader_FootClass: u32,
@@ -4598,14 +4710,7 @@ pub struct DriveClass {
     pub LineMaxFrames_FootClass: i32,
     pub PurchasePrice_FootClass: i32,
     pub IsDiscoveredByPlayerMask_FootClass: u32,
-    pub IsInitiated: u32,
-    pub IsNewNavCom: u32,
-    pub IsPlanningToLook: u32,
-    pub IsDeploying: u32,
-    pub IsFiring: u32,
-    pub IsRotating: u32,
-    pub IsDriving: u32,
-    pub IsUnloading: u32,
+    pub Bits: u32,
     pub Speed: u8,
     pub NavCom: u16,
     pub SuspendedNavCom: u16,
@@ -4635,7 +4740,7 @@ impl Default for DriveClass {
         unsafe {
             {
                 let mut __v: DriveClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -4645,8 +4750,7 @@ impl Default for DriveClass {
 #[derive(Clone)]
 pub struct TurretClass {
     pub Coord: u32,
-    pub IsActive: u32,
-    pub IsRecentlyCreated: u32,
+    pub Bits_IsActive: u32,
     pub SaveLoadPadding: [u8; 8],
     pub RTTI: RTTIType,
     pub Id: i32,
@@ -4712,6 +4816,8 @@ pub struct TurretClass {
     pub PurchasePrice: i32,
     pub IsDiscoveredByPlayerMask: u32,
     pub SaveLoadPadding_TechnoClass: [u8; 16],
+    pub LastMessage_FootClass: RadioMessageType,
+    pub Radio_FootClass: *mut RadioClass,
     pub IsTickedOff_FootClass: u32,
     pub IsCloakable_FootClass: u32,
     pub IsLeader_FootClass: u32,
@@ -4739,14 +4845,7 @@ pub struct TurretClass {
     pub LineMaxFrames_FootClass: i32,
     pub PurchasePrice_FootClass: i32,
     pub IsDiscoveredByPlayerMask_FootClass: u32,
-    pub IsInitiated: u32,
-    pub IsNewNavCom: u32,
-    pub IsPlanningToLook: u32,
-    pub IsDeploying: u32,
-    pub IsFiring: u32,
-    pub IsRotating: u32,
-    pub IsDriving: u32,
-    pub IsUnloading: u32,
+    pub Bits: u32,
     pub Speed: u8,
     pub NavCom: u16,
     pub SuspendedNavCom: u16,
@@ -4780,8 +4879,7 @@ pub struct TarComClass {}
 #[derive(Clone)]
 pub struct UnitClass {
     pub Coord: u32,
-    pub IsActive: u32,
-    pub IsRecentlyCreated: u32,
+    pub Bits_IsActive: u32,
     pub SaveLoadPadding: [u8; 8],
     pub RTTI: RTTIType,
     pub Id: i32,
@@ -4847,6 +4945,8 @@ pub struct UnitClass {
     pub PurchasePrice: i32,
     pub IsDiscoveredByPlayerMask: u32,
     pub SaveLoadPadding_TechnoClass: [u8; 16],
+    pub LastMessage_FootClass: RadioMessageType,
+    pub Radio_FootClass: *mut RadioClass,
     pub IsTickedOff_FootClass: u32,
     pub IsCloakable_FootClass: u32,
     pub IsLeader_FootClass: u32,
@@ -4874,14 +4974,7 @@ pub struct UnitClass {
     pub LineMaxFrames_FootClass: i32,
     pub PurchasePrice_FootClass: i32,
     pub IsDiscoveredByPlayerMask_FootClass: u32,
-    pub IsInitiated: u32,
-    pub IsNewNavCom: u32,
-    pub IsPlanningToLook: u32,
-    pub IsDeploying: u32,
-    pub IsFiring: u32,
-    pub IsRotating: u32,
-    pub IsDriving: u32,
-    pub IsUnloading: u32,
+    pub Bits: u32,
     pub Speed: u8,
     pub NavCom: u16,
     pub SuspendedNavCom: u16,
@@ -4925,8 +5018,7 @@ pub unsafe fn operator_ne(this: *const Self, mut type_: UnitType) -> bool {
 #[derive(Clone)]
 pub struct InfantryClass {
     pub Coord: u32,
-    pub IsActive: u32,
-    pub IsRecentlyCreated: u32,
+    pub Bits_IsActive: u32,
     pub SaveLoadPadding: [u8; 8],
     pub RTTI: RTTIType,
     pub Id: i32,
@@ -4992,6 +5084,8 @@ pub struct InfantryClass {
     pub PurchasePrice: i32,
     pub IsDiscoveredByPlayerMask: u32,
     pub SaveLoadPadding_TechnoClass: [u8; 16],
+    pub LastMessage_FootClass: RadioMessageType,
+    pub Radio_FootClass: *mut RadioClass,
     pub IsTickedOff_FootClass: u32,
     pub IsCloakable_FootClass: u32,
     pub IsLeader_FootClass: u32,
@@ -5019,14 +5113,7 @@ pub struct InfantryClass {
     pub LineMaxFrames_FootClass: i32,
     pub PurchasePrice_FootClass: i32,
     pub IsDiscoveredByPlayerMask_FootClass: u32,
-    pub IsInitiated: u32,
-    pub IsNewNavCom: u32,
-    pub IsPlanningToLook: u32,
-    pub IsDeploying: u32,
-    pub IsFiring: u32,
-    pub IsRotating: u32,
-    pub IsDriving: u32,
-    pub IsUnloading: u32,
+    pub Bits: u32,
     pub Speed: u8,
     pub NavCom: u16,
     pub SuspendedNavCom: u16,
@@ -5046,7 +5133,7 @@ pub struct InfantryClass {
     pub IsStoked: u32,
     pub IsProne: u32,
     pub IsBoxing: u32,
-    pub StopDriverFrame: i64,
+    pub StopDriverFrame: i32,
     pub Fear: u8,
     pub SaveLoadPadding_InfantryClass: [u8; 32],
 }
@@ -5063,8 +5150,7 @@ pub unsafe fn operator_ne(this: *const Self, mut type_: InfantryType) -> bool {
 #[derive(Clone)]
 pub struct AircraftClass {
     pub Coord: u32,
-    pub IsActive: u32,
-    pub IsRecentlyCreated: u32,
+    pub Bits_IsActive: u32,
     pub SaveLoadPadding: [u8; 8],
     pub RTTI: RTTIType,
     pub Id: i32,
@@ -5130,6 +5216,8 @@ pub struct AircraftClass {
     pub PurchasePrice: i32,
     pub IsDiscoveredByPlayerMask: u32,
     pub SaveLoadPadding_TechnoClass: [u8; 16],
+    pub LastMessage_FootClass: RadioMessageType,
+    pub Radio_FootClass: *mut RadioClass,
     pub IsTickedOff_FootClass: u32,
     pub IsCloakable_FootClass: u32,
     pub IsLeader_FootClass: u32,
@@ -5157,14 +5245,7 @@ pub struct AircraftClass {
     pub LineMaxFrames_FootClass: i32,
     pub PurchasePrice_FootClass: i32,
     pub IsDiscoveredByPlayerMask_FootClass: u32,
-    pub IsInitiated: u32,
-    pub IsNewNavCom: u32,
-    pub IsPlanningToLook: u32,
-    pub IsDeploying: u32,
-    pub IsFiring: u32,
-    pub IsRotating: u32,
-    pub IsDriving: u32,
-    pub IsUnloading: u32,
+    pub Bits: u32,
     pub Speed: u8,
     pub NavCom: u16,
     pub SuspendedNavCom: u16,
@@ -5187,7 +5268,7 @@ pub struct AircraftClass {
     pub Altitude: i32,
     pub SightTimer: TCountDownTimerClass,
     pub AttacksRemaining: c_char,
-    pub ReinforcementStart: i64,
+    pub ReinforcementStart: i32,
     pub SpeedAccum: u32,
     pub SpeedAdd: MPHType,
     pub SaveLoadPadding_AircraftClass: [u8; 28],
@@ -5205,8 +5286,7 @@ pub unsafe fn operator_ne(this: *const Self, mut type_: AircraftType) -> bool {
 #[derive(Clone)]
 pub struct BuildingClass {
     pub Coord: u32,
-    pub IsActive: u32,
-    pub IsRecentlyCreated: u32,
+    pub Bits_IsActive: u32,
     pub SaveLoadPadding: [u8; 8],
     pub RTTI: RTTIType,
     pub Id: i32,
@@ -5308,8 +5388,7 @@ pub unsafe fn Is_Building(this: *const Self) -> bool {
 #[derive(Copy, Clone)]
 pub struct AnimClass {
     pub Coord: u32,
-    pub IsActive: u32,
-    pub IsRecentlyCreated: u32,
+    pub Bits_IsActive: u32,
     pub SaveLoadPadding: [u8; 8],
     pub RTTI: RTTIType,
     pub Id: i32,
@@ -5346,7 +5425,7 @@ impl Default for AnimClass {
         unsafe {
             {
                 let mut __v: AnimClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -5356,8 +5435,7 @@ impl Default for AnimClass {
 #[derive(Copy, Clone)]
 pub struct BulletClass {
     pub Coord: u32,
-    pub IsActive: u32,
-    pub IsRecentlyCreated: u32,
+    pub Bits_IsActive: u32,
     pub SaveLoadPadding: [u8; 8],
     pub RTTI: RTTIType,
     pub Id: i32,
@@ -5389,7 +5467,7 @@ impl Default for BulletClass {
         unsafe {
             {
                 let mut __v: BulletClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -5428,7 +5506,7 @@ impl Default for FactoryClass {
         unsafe {
             {
                 let mut __v: FactoryClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -5438,8 +5516,7 @@ impl Default for FactoryClass {
 #[derive(Clone)]
 pub struct TeamClass {
     pub Coord: u32,
-    pub IsActive: u32,
-    pub IsRecentlyCreated: u32,
+    pub Bits_IsActive: u32,
     pub SaveLoadPadding: [u8; 8],
     pub RTTI: RTTIType,
     pub Id: i32,
@@ -5480,7 +5557,7 @@ impl Default for TriggerClass {
         unsafe {
             {
                 let mut __v: TriggerClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -5503,7 +5580,7 @@ impl Default for AbstractTypeClass {
         unsafe {
             {
                 let mut __v: AbstractTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -5551,7 +5628,7 @@ impl Default for WeaponTypeClass {
         unsafe {
             {
                 let mut __v: WeaponTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -5598,7 +5675,7 @@ pub struct TechnoTypeClass {
     pub Cost: i32,
     pub Scenario: u8,
     pub Level: u8,
-    pub Pre: i64,
+    pub Pre: i32,
     pub Risk: i32,
     pub Reward: i32,
     pub MaxSpeed: MPHType,
@@ -5640,7 +5717,7 @@ pub struct BuildingTypeClass {
     pub Cost: i32,
     pub Scenario: u8,
     pub Level: u8,
-    pub Pre: i64,
+    pub Pre: i32,
     pub Risk: i32,
     pub Reward: i32,
     pub MaxSpeed: MPHType,
@@ -5662,7 +5739,7 @@ pub struct BuildingTypeClass {
     pub ExitPoint: u32,
     pub ExitList: *const i16,
     pub Type: StructType,
-    pub CanEnter: u64,
+    pub CanEnter: u32,
     pub StartFace: DirType,
     pub Capacity: u32,
     pub Power: i32,
@@ -5678,7 +5755,7 @@ impl Default for BuildingTypeClass {
         unsafe {
             {
                 let mut __v: BuildingTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -5727,7 +5804,7 @@ pub struct UnitTypeClass {
     pub Cost: i32,
     pub Scenario: u8,
     pub Level: u8,
-    pub Pre: i64,
+    pub Pre: i32,
     pub Risk: i32,
     pub Reward: i32,
     pub MaxSpeed: MPHType,
@@ -5761,7 +5838,7 @@ impl Default for UnitTypeClass {
         unsafe {
             {
                 let mut __v: UnitTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -5799,7 +5876,7 @@ pub struct InfantryTypeClass {
     pub Cost: i32,
     pub Scenario: u8,
     pub Level: u8,
-    pub Pre: i64,
+    pub Pre: i32,
     pub Risk: i32,
     pub Reward: i32,
     pub MaxSpeed: MPHType,
@@ -5824,7 +5901,7 @@ impl Default for InfantryTypeClass {
         unsafe {
             {
                 let mut __v: InfantryTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -5862,7 +5939,7 @@ pub struct AircraftTypeClass {
     pub Cost: i32,
     pub Scenario: u8,
     pub Level: u8,
-    pub Pre: i64,
+    pub Pre: i32,
     pub Risk: i32,
     pub Reward: i32,
     pub MaxSpeed: MPHType,
@@ -5884,7 +5961,7 @@ impl Default for AircraftTypeClass {
         unsafe {
             {
                 let mut __v: AircraftTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -5934,7 +6011,7 @@ impl Default for BulletTypeClass {
         unsafe {
             {
                 let mut __v: BulletTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -5971,7 +6048,7 @@ impl Default for OverlayTypeClass {
         unsafe {
             {
                 let mut __v: OverlayTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -6028,7 +6105,7 @@ pub struct TeamTypeClass {
 #[repr(C)]
 #[derive(Copy, Clone)]
 pub struct UnitTrackerClass {
-    pub UnitTotals: *mut i64,
+    pub UnitTotals: *mut i32,
     pub UnitCount: i32,
     pub InNetworkFormat: i32,
 }
@@ -6044,7 +6121,7 @@ impl Default for UnitTrackerClass {
         unsafe {
             {
                 let mut __v: UnitTrackerClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -6062,7 +6139,7 @@ impl Default for DynamicVectorClass_ObjectClass_ptr_ {
             {
                 let mut __v: DynamicVectorClass_ObjectClass_ptr_ =
                     std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -6139,7 +6216,7 @@ impl Default for SidebarClass {
         unsafe {
             {
                 let mut __v: SidebarClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -6207,7 +6284,7 @@ impl Default for CellClass {
         unsafe {
             {
                 let mut __v: CellClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -6237,8 +6314,7 @@ pub struct SmudgeTypeClass {
 #[derive(Copy, Clone)]
 pub struct SmudgeClass {
     pub Coord: u32,
-    pub IsActive: u32,
-    pub IsRecentlyCreated: u32,
+    pub Bits_IsActive: u32,
     pub SaveLoadPadding: [u8; 8],
     pub RTTI: RTTIType,
     pub Id: i32,
@@ -6266,7 +6342,7 @@ impl Default for SmudgeClass {
         unsafe {
             {
                 let mut __v: SmudgeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -6311,7 +6387,7 @@ impl Default for GraphicViewPortClass {
         unsafe {
             {
                 let mut __v: GraphicViewPortClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -6366,7 +6442,7 @@ pub struct MapClass {
     pub MapCellY: i32,
     pub MapCellWidth: i32,
     pub MapCellHeight: i32,
-    pub TotalValue: i64,
+    pub TotalValue: i32,
     pub XSize: i32,
     pub YSize: i32,
     pub Size: i32,
@@ -6411,7 +6487,7 @@ impl Default for MapClass {
         unsafe {
             {
                 let mut __v: MapClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -6438,7 +6514,7 @@ impl Default for DifficultyClass {
         unsafe {
             {
                 let mut __v: DifficultyClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -6482,7 +6558,7 @@ impl Default for RulesClass {
         unsafe {
             {
                 let mut __v: RulesClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -6498,7 +6574,7 @@ impl Default for SessionClass {
         unsafe {
             {
                 let mut __v: SessionClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -6507,7 +6583,7 @@ impl Default for SessionClass {
 #[repr(C)]
 #[derive(Copy, Clone)]
 pub struct ScenarioClass {
-    pub Scenario: i64,
+    pub Scenario: i32,
     pub Waypoint: [i32; 26],
 }
 impl Default for ScenarioClass {
@@ -6515,7 +6591,7 @@ impl Default for ScenarioClass {
         unsafe {
             {
                 let mut __v: ScenarioClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -6561,7 +6637,7 @@ impl Default for SpecialClass {
         unsafe {
             {
                 let mut __v: SpecialClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -6584,7 +6660,7 @@ impl Default for BaseNodeClass {
         unsafe {
             {
                 let mut __v: BaseNodeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -6724,7 +6800,7 @@ unsafe impl<T> Sync for _faceadjust_140_SyncCell<T> {}
 unsafe impl<T> Send for _faceadjust_140_SyncCell<T> {}
 
 unsafe fn __static_init__faceadjust_140() -> _faceadjust_140_SyncCell<[i32; 8]> {
-    _faceadjust_140_SyncCell(unsafe {  [0, 1, -1_i32, 2, -2_i32, 3, -3_i32, 4] 
+    _faceadjust_140_SyncCell(unsafe {  [0, 1, -1_i32, 2, -2_i32, 3, -3_i32, 4]
     })
 }
 

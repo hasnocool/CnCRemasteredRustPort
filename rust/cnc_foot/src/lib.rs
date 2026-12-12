@@ -112,7 +112,7 @@ pub struct Record {
     pub OutListAdd_LastType: i32,
     pub OutListAdd_LastHouse: i32,
     pub OutListAdd_LastCoord: u32,
-    pub OutListAdd_LastData: i64,
+    pub OutListAdd_LastData: i32,
     pub OverlapList_Calls: i32,
     pub TargetLegal_Calls: i32,
     pub TargetLegal_Last: i32,
@@ -246,7 +246,7 @@ pub fn set_record_techno_can_demolish_return(value: i32) {
     unsafe { (*(&raw mut RECORD)).TechnoCanDemolish_Return = value }
 }
 
-pub fn rec_set_frame(value: i64) {
+pub fn rec_set_frame(value: i32) {
     unsafe {
         *std::cell::LazyCell::force_mut(&mut *&raw mut generated::Frame_53) = value;
     }
@@ -482,7 +482,7 @@ impl TechnoClass {
         _this: *mut Self,
         _from: *mut RadioClass,
         _message: RadioMessageType,
-        _param: *mut i64,
+        _param: *mut i32,
     ) -> RadioMessageType {
         RadioMessageType_RADIO_STATIC
     }
@@ -1017,7 +1017,14 @@ impl Foot {
     }
 
     pub fn set_is_active(&mut self, value: u32) {
-        self.inner.IsActive = value;
+        // IsActive lives on the AbstractClass base flattened at
+        // offset 0 of FootClass; call its setter through the cast.
+        unsafe {
+            AbstractClass::set_IsActive(
+                &mut *(&raw mut self.inner as *mut AbstractClass),
+                value,
+            );
+        }
     }
     pub fn set_coord(&mut self, coord: u32) {
         self.inner.Coord = coord;
@@ -1092,38 +1099,47 @@ impl Foot {
         (unsafe { *(&raw const self.inner.SpeedBias as *const u32) } >> 16) as u16
     }
     pub fn set_flag(&mut self, which: u32, value: u32) {
+        // FOOT.H:64..155 packs these 13 flags into one `Bits` word
+        // (MSVC allocation unit); `which` follows the shipped member
+        // order IsInitiated..IsMovingOntoBridge.
         match which {
-            0 => self.inner.IsInitiated = value,
-            1 => self.inner.IsNewNavCom = value,
-            2 => self.inner.IsPlanningToLook = value,
-            3 => self.inner.IsDeploying = value,
-            4 => self.inner.IsFiring = value,
-            5 => self.inner.IsRotating = value,
-            6 => self.inner.IsDriving = value,
-            7 => self.inner.IsUnloading = value,
-            8 => self.inner.IsScanLimited = value,
-            9 => self.inner.IsFormationMove = value,
-            10 => self.inner.IsNavQueueLoop = value,
-            11 => self.inner.IsScattering = value,
-            _ => self.inner.IsMovingOntoBridge = value,
+            0 => self.inner.set_IsInitiated(value),
+            1 => self.inner.set_IsNewNavCom(value),
+            2 => self.inner.set_IsPlanningToLook(value),
+            3 => self.inner.set_IsDeploying(value),
+            4 => self.inner.set_IsFiring(value),
+            5 => self.inner.set_IsRotating(value),
+            6 => self.inner.set_IsDriving(value),
+            7 => self.inner.set_IsUnloading(value),
+            8 => self.inner.set_IsScanLimited(value),
+            9 => self.inner.set_IsFormationMove(value),
+            10 => self.inner.set_IsNavQueueLoop(value),
+            11 => self.inner.set_IsScattering(value),
+            _ => self.inner.set_IsMovingOntoBridge(value),
         }
     }
     pub fn flag(&self, which: u32) -> u32 {
         match which {
-            0 => self.inner.IsInitiated,
-            1 => self.inner.IsNewNavCom,
-            2 => self.inner.IsPlanningToLook,
-            3 => self.inner.IsDeploying,
-            4 => self.inner.IsFiring,
-            5 => self.inner.IsRotating,
-            6 => self.inner.IsDriving,
-            7 => self.inner.IsUnloading,
-            8 => self.inner.IsScanLimited,
-            9 => self.inner.IsFormationMove,
-            10 => self.inner.IsNavQueueLoop,
-            11 => self.inner.IsScattering,
-            _ => self.inner.IsMovingOntoBridge,
+            0 => self.inner.get_IsInitiated(),
+            1 => self.inner.get_IsNewNavCom(),
+            2 => self.inner.get_IsPlanningToLook(),
+            3 => self.inner.get_IsDeploying(),
+            4 => self.inner.get_IsFiring(),
+            5 => self.inner.get_IsRotating(),
+            6 => self.inner.get_IsDriving(),
+            7 => self.inner.get_IsUnloading(),
+            8 => self.inner.get_IsScanLimited(),
+            9 => self.inner.get_IsFormationMove(),
+            10 => self.inner.get_IsNavQueueLoop(),
+            11 => self.inner.get_IsScattering(),
+            _ => self.inner.get_IsMovingOntoBridge(),
         }
+    }
+    pub fn flag_word(&self) -> u32 {
+        self.inner.Bits
+    }
+    pub fn set_flag_word(&mut self, value: u32) {
+        self.inner.Bits = value;
     }
     pub fn set_is_locked(&mut self, value: u32) {
         self.inner.IsLocked = value;
@@ -1312,7 +1328,7 @@ impl Foot {
         &mut self,
         from: *mut RadioClass,
         message: RadioMessageType,
-        param: &mut i64,
+        param: &mut i32,
     ) -> RadioMessageType {
         unsafe { FootClass::Receive_Message(&mut self.inner, from, message, param) }
     }
@@ -1445,7 +1461,7 @@ pub unsafe extern "C" fn cnc_foot_set_techno_can_demolish_return(value: i32) {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn cnc_foot_set_frame(value: i64) {
+pub unsafe extern "C" fn cnc_foot_set_frame(value: i32) {
     rec_set_frame(value);
 }
 
@@ -1637,6 +1653,21 @@ pub unsafe extern "C" fn cnc_foot_set_flag(foot: *mut FootHandle, which: u32, va
 #[no_mangle]
 pub unsafe extern "C" fn cnc_foot_get_flag(foot: *const FootHandle, which: u32) -> u32 {
     (*foot).flag(which)
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn cnc_foot_flag_word(foot: *const FootHandle) -> u32 {
+    (*foot).flag_word()
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn cnc_foot_set_flag_word(foot: *mut FootHandle, value: u32) {
+    (*foot).set_flag_word(value);
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn cnc_foot_flag_word_bytes() -> u32 {
+    std::mem::size_of::<u32>() as u32
 }
 
 #[no_mangle]
@@ -1879,7 +1910,7 @@ pub unsafe extern "C" fn cnc_foot_receive_message(
     foot: *mut FootHandle,
     from: *mut c_void,
     message: u8,
-    param: *mut i64,
+    param: *mut i32,
 ) -> u8 {
     (*foot).receive_message(from as *mut RadioClass, message, &mut *param)
 }
@@ -2119,17 +2150,17 @@ pub unsafe extern "C" fn cnc_foot_limbo(foot: *mut FootHandle) -> i32 {
     TechnoClass::Limbo(&raw mut (*foot).inner as *mut TechnoClass) as i32
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_foot_get_path_delay_started(foot: *const FootHandle) -> i64 {
-    (*foot).inner.PathDelay.Started as i64
+pub unsafe extern "C" fn cnc_foot_get_path_delay_started(foot: *const FootHandle) -> i32 {
+    (*foot).inner.PathDelay.Started as i32
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_foot_get_path_delay_delay(foot: *const FootHandle) -> i64 {
-    (*foot).inner.PathDelay.DelayTime as i64
+pub unsafe extern "C" fn cnc_foot_get_path_delay_delay(foot: *const FootHandle) -> i32 {
+    (*foot).inner.PathDelay.DelayTime as i32
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_foot_set_path_delay(foot: *mut FootHandle, started: i64, delay: i64) {
-    (*foot).inner.PathDelay.Started = started as u64;
-    (*foot).inner.PathDelay.DelayTime = delay as u64;
+pub unsafe extern "C" fn cnc_foot_set_path_delay(foot: *mut FootHandle, started: i32, delay: i32) {
+    (*foot).inner.PathDelay.Started = started as u32;
+    (*foot).inner.PathDelay.DelayTime = delay as u32;
 }
 #[no_mangle]
 pub unsafe extern "C" fn CNC_Foot_Set_GameActive(_v: i32) {}

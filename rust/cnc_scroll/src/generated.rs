@@ -1,3 +1,7 @@
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub type KeyNumType = u32;
 pub const KeyNumType_KN_NONE: KeyNumType = 0;
 pub const KeyNumType_KN_BUTTON: KeyNumType = 32768;
@@ -10,15 +14,15 @@ pub struct SystemTimerClass {}
 #[repr(C)]
 #[derive(Copy, Clone)]
 pub struct CDTimerClass_SystemTimerClass_ {
-    pub DelayTime: u64,
+    pub DelayTime: u32,
 }
 impl CDTimerClass_SystemTimerClass_ {
-    pub unsafe fn construct_1(this: *mut Self, mut set: u64) {
+    pub unsafe fn construct_1(this: *mut Self, mut set: u32) {
         (&raw mut (*this).DelayTime).write(set);
     }
     pub unsafe fn operator_assign_3(
         this: *mut Self,
-        mut set: u64,
+        mut set: u32,
     ) -> *mut CDTimerClass_SystemTimerClass_ {
         (*this).DelayTime = set;
         return &mut (*this);
@@ -30,7 +34,7 @@ impl Default for CDTimerClass_SystemTimerClass_ {
             {
                 let mut __v: CDTimerClass_SystemTimerClass_ =
                     std::mem::zeroed();
-                CDTimerClass_SystemTimerClass_::construct_1(&raw mut __v, 0_u64);
+                CDTimerClass_SystemTimerClass_::construct_1(&raw mut __v, 0_u32);
                 __v
             }
         }
@@ -64,7 +68,7 @@ impl Default for HelpClass {
         unsafe {
             {
                 let mut __v: HelpClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -87,7 +91,7 @@ impl ScrollClass {
         (unsafe {
             CDTimerClass_SystemTimerClass_::operator_assign_3(
                 &raw mut (*Counter_0_get_mut()),
-                1_u64,
+                1_u32,
             )
         });
         (*this).Inertia = 0;
@@ -120,7 +124,7 @@ pub unsafe fn Init_IO(&mut self) {
         (unsafe {
             CDTimerClass_SystemTimerClass_::operator_assign_3(
                 &raw mut (*Counter_0_get_mut()),
-                0_u64,
+                0_u32,
             )
         });
         (unsafe { HelpClass::Init_IO(&mut *(self as *mut ScrollClass as *mut HelpClass)) });
@@ -147,14 +151,14 @@ unsafe impl<T> Sync for Counter_0_SyncCell<T> {}
 unsafe impl<T> Send for Counter_0_SyncCell<T> {}
 
 unsafe fn __static_init_Counter_0() -> Counter_0_SyncCell<CDTimerClass_SystemTimerClass_> {
-    Counter_0_SyncCell(unsafe { 
+    Counter_0_SyncCell(unsafe {
         {
             let mut __v: CDTimerClass_SystemTimerClass_ =
                 std::mem::zeroed();
-            CDTimerClass_SystemTimerClass_::construct_1(&raw mut __v, 0_u64);
+            CDTimerClass_SystemTimerClass_::construct_1(&raw mut __v, 0_u32);
             __v
         }
-    
+
     })
 }
 
@@ -176,6 +180,10 @@ pub unsafe fn Counter_0_get_mut() -> &'static mut CDTimerClass_SystemTimerClass_
     &mut (*(cell as *const Counter_0_SyncCell<CDTimerClass_SystemTimerClass_> as *mut Counter_0_SyncCell<CDTimerClass_SystemTimerClass_>)).0
 }
 
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 #[repr(C)]
 #[derive(Copy, Clone, Default)]
 pub struct CNC_Scroll_BaseRecord {
@@ -197,7 +205,7 @@ unsafe impl<T> Sync for BaseRecord_1_SyncCell<T> {}
 unsafe impl<T> Send for BaseRecord_1_SyncCell<T> {}
 
 unsafe fn __static_init_BaseRecord_1() -> BaseRecord_1_SyncCell<CNC_Scroll_BaseRecord> {
-    BaseRecord_1_SyncCell(unsafe {  <CNC_Scroll_BaseRecord>::default() 
+    BaseRecord_1_SyncCell(unsafe {  <CNC_Scroll_BaseRecord>::default()
     })
 }
 

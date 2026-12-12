@@ -339,7 +339,7 @@ impl Default for HouseClass {
         unsafe {
             {
                 let mut __v: HouseClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -406,7 +406,7 @@ unsafe impl<T> Sync for SoundType_6_SyncCell<T> {}
 unsafe impl<T> Send for SoundType_6_SyncCell<T> {}
 
 unsafe fn __static_init_SoundType_6() -> SoundType_6_SyncCell<SFX_Type> {
-    SoundType_6_SyncCell(unsafe {  0_u32 
+    SoundType_6_SyncCell(unsafe {  0_u32
     })
 }
 
@@ -439,7 +439,7 @@ unsafe impl<T> Sync for SampleType_7_SyncCell<T> {}
 unsafe impl<T> Send for SampleType_7_SyncCell<T> {}
 
 unsafe fn __static_init_SampleType_7() -> SampleType_7_SyncCell<Sample_Type> {
-    SampleType_7_SyncCell(unsafe {  0_u32 
+    SampleType_7_SyncCell(unsafe {  0_u32
     })
 }
 
@@ -570,7 +570,7 @@ unsafe impl<T> Sync for SoundEffectName_35_SyncCell<T> {}
 unsafe impl<T> Send for SoundEffectName_35_SyncCell<T> {}
 
 unsafe fn __static_init_SoundEffectName_35() -> SoundEffectName_35_SyncCell<[SoundEffectNameStruct; 166]> {
-    SoundEffectName_35_SyncCell(unsafe { 
+    SoundEffectName_35_SyncCell(unsafe {
         [
             SoundEffectNameStruct {
                 Name: c"GIRLOKAY".as_ptr(),
@@ -1403,7 +1403,7 @@ unsafe fn __static_init_SoundEffectName_35() -> SoundEffectName_35_SyncCell<[Sou
                 Where: ContextType_IN_NOVAR,
             },
         ]
-    
+
     })
 }
 
@@ -1488,7 +1488,7 @@ unsafe impl<T> Sync for Speech_42_SyncCell<T> {}
 unsafe impl<T> Send for Speech_42_SyncCell<T> {}
 
 unsafe fn __static_init_Speech_42() -> Speech_42_SyncCell<[*const c_char; 116]> {
-    Speech_42_SyncCell(unsafe { 
+    Speech_42_SyncCell(unsafe {
         [
             c"MISNWON1".as_ptr(),
             c"MISNLST1".as_ptr(),
@@ -1607,7 +1607,7 @@ unsafe fn __static_init_Speech_42() -> Speech_42_SyncCell<[*const c_char; 116]> 
             c"SAVE1".as_ptr(),
             c"LOAD1".as_ptr(),
         ]
-    
+
     })
 }
 
@@ -1640,7 +1640,7 @@ unsafe impl<T> Sync for CurrentVoice_43_SyncCell<T> {}
 unsafe impl<T> Send for CurrentVoice_43_SyncCell<T> {}
 
 unsafe fn __static_init_CurrentVoice_43() -> CurrentVoice_43_SyncCell<VoxType> {
-    CurrentVoice_43_SyncCell(unsafe {  VoxType_VOX_NONE 
+    CurrentVoice_43_SyncCell(unsafe {  VoxType_VOX_NONE
     })
 }
 
@@ -1727,7 +1727,7 @@ unsafe impl<T> Sync for Record_51_SyncCell<T> {}
 unsafe impl<T> Send for Record_51_SyncCell<T> {}
 
 unsafe fn __static_init_Record_51() -> Record_51_SyncCell<CNC_Audio_Record> {
-    Record_51_SyncCell(unsafe {  <CNC_Audio_Record>::default() 
+    Record_51_SyncCell(unsafe {  <CNC_Audio_Record>::default()
     })
 }
 
@@ -1760,7 +1760,7 @@ unsafe impl<T> Sync for CNC_Audio_Sample_52_SyncCell<T> {}
 unsafe impl<T> Send for CNC_Audio_Sample_52_SyncCell<T> {}
 
 unsafe fn __static_init_CNC_Audio_Sample_52() -> CNC_Audio_Sample_52_SyncCell<[u8; 16]> {
-    CNC_Audio_Sample_52_SyncCell(unsafe {  [0_u8; 16] 
+    CNC_Audio_Sample_52_SyncCell(unsafe {  [0_u8; 16]
     })
 }
 
@@ -1793,7 +1793,7 @@ unsafe impl<T> Sync for Special_0_SyncCell<T> {}
 unsafe impl<T> Send for Special_0_SyncCell<T> {}
 
 unsafe fn __static_init_Special_0() -> Special_0_SyncCell<SpecialClass> {
-    Special_0_SyncCell(unsafe {  <SpecialClass>::default() 
+    Special_0_SyncCell(unsafe {  <SpecialClass>::default()
     })
 }
 
@@ -1826,7 +1826,7 @@ unsafe impl<T> Sync for Options_1_SyncCell<T> {}
 unsafe impl<T> Send for Options_1_SyncCell<T> {}
 
 unsafe fn __static_init_Options_1() -> Options_1_SyncCell<GameOptionsClass> {
-    Options_1_SyncCell(unsafe {  <GameOptionsClass>::default() 
+    Options_1_SyncCell(unsafe {  <GameOptionsClass>::default()
     })
 }
 
@@ -1859,7 +1859,7 @@ unsafe impl<T> Sync for SoundOn_2_SyncCell<T> {}
 unsafe impl<T> Send for SoundOn_2_SyncCell<T> {}
 
 unsafe fn __static_init_SoundOn_2() -> SoundOn_2_SyncCell<i32> {
-    SoundOn_2_SyncCell(unsafe {  1 
+    SoundOn_2_SyncCell(unsafe {  1
     })
 }
 
@@ -1892,7 +1892,7 @@ unsafe impl<T> Sync for Debug_Quiet_5_SyncCell<T> {}
 unsafe impl<T> Send for Debug_Quiet_5_SyncCell<T> {}
 
 unsafe fn __static_init_Debug_Quiet_5() -> Debug_Quiet_5_SyncCell<bool> {
-    Debug_Quiet_5_SyncCell(unsafe {  false 
+    Debug_Quiet_5_SyncCell(unsafe {  false
     })
 }
 
@@ -1925,7 +1925,7 @@ unsafe impl<T> Sync for SpeakQueue_3_SyncCell<T> {}
 unsafe impl<T> Send for SpeakQueue_3_SyncCell<T> {}
 
 unsafe fn __static_init_SpeakQueue_3() -> SpeakQueue_3_SyncCell<VoxType> {
-    SpeakQueue_3_SyncCell(unsafe {  VoxType_VOX_NONE 
+    SpeakQueue_3_SyncCell(unsafe {  VoxType_VOX_NONE
     })
 }
 
@@ -1958,7 +1958,7 @@ unsafe impl<T> Sync for CNC_Speech_Buffer_53_SyncCell<T> {}
 unsafe impl<T> Send for CNC_Speech_Buffer_53_SyncCell<T> {}
 
 unsafe fn __static_init_CNC_Speech_Buffer_53() -> CNC_Speech_Buffer_53_SyncCell<[[u8; 64]; 2]> {
-    CNC_Speech_Buffer_53_SyncCell(unsafe {  [[0_u8; 64]; 2] 
+    CNC_Speech_Buffer_53_SyncCell(unsafe {  [[0_u8; 64]; 2]
     })
 }
 
@@ -1991,14 +1991,14 @@ unsafe impl<T> Sync for SpeechBuffer_4_SyncCell<T> {}
 unsafe impl<T> Send for SpeechBuffer_4_SyncCell<T> {}
 
 unsafe fn __static_init_SpeechBuffer_4() -> SpeechBuffer_4_SyncCell<[*mut c_void; 2]> {
-    SpeechBuffer_4_SyncCell(unsafe { 
+    SpeechBuffer_4_SyncCell(unsafe {
         [
             ((*CNC_Speech_Buffer_53_get_mut())[(0) as usize]
                 .as_mut_ptr() as *mut c_void),
             ((*CNC_Speech_Buffer_53_get_mut())[(1) as usize]
                 .as_mut_ptr() as *mut c_void),
         ]
-    
+
     })
 }
 

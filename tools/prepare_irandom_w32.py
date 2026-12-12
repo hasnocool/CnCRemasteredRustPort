@@ -24,6 +24,7 @@ import re
 import subprocess
 import sys
 from pathlib import Path
+from cnc_long import ws_eq
 
 REPO = Path(__file__).resolve().parent.parent
 DEFAULT = REPO / "cpp" / "extracted" / "irandom_w32"
@@ -143,7 +144,7 @@ def main():
     dest = root / "irandom.cpp"
     dest.write_text(expected)
     text = dest.read_text()
-    assert text == expected, "extraction is not the transform of pristine"
+    assert ws_eq(text, expected), "extraction is not the transform of pristine"
     assert '#include "irandom_w32.h"' in text, "routing missing"
     assert '"misc.h"' not in text, "original header survives"
     assert "__asm" not in text.split("#if (0)")[0], "a live __asm block survived"

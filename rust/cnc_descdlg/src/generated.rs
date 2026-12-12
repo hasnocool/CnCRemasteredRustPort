@@ -143,7 +143,7 @@ impl Default for GadgetClass {
         unsafe {
             {
                 let mut __v: GadgetClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -397,7 +397,7 @@ impl Default for DescriptionClass {
         unsafe {
             {
                 let mut __v: DescriptionClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -418,7 +418,7 @@ impl DescriptionClass {
             crate::rec_set_logic_page(crate::seen_buff())
         });
         let mut optionsbtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct(&raw mut optionsbtn, 
+    TextButtonClass::construct(&raw mut optionsbtn,
                 (DescriptionClass_DescriptionClassEnum_BUTTON_OPTIONS as u32),
                 23,
                 ((((256) | (6)) | (16)) as u16),
@@ -429,7 +429,7 @@ impl DescriptionClass {
                 (false as i32)
             );
         let mut cancelbtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct(&raw mut cancelbtn, 
+    TextButtonClass::construct(&raw mut cancelbtn,
                 (DescriptionClass_DescriptionClassEnum_BUTTON_CANCEL as u32),
                 19,
                 ((((256) | (6)) | (16)) as u16),
@@ -449,7 +449,7 @@ impl DescriptionClass {
                 / (3)));
         (unsafe { GadgetClass::Add_Tail(&raw mut optionsbtn as *mut TextButtonClass as *mut GadgetClass, &raw mut cancelbtn as *mut TextButtonClass as *mut GadgetClass) });
         let mut edit: EditClass = std::mem::zeroed();
-    EditClass::construct(&raw mut edit, 
+    EditClass::construct(&raw mut edit,
                 (DescriptionClass_DescriptionClassEnum_BUTTON_EDIT as i32),
                 string,
                 31,
@@ -467,7 +467,7 @@ impl DescriptionClass {
             (unsafe { GadgetClass::Add_Tail(&raw mut optionsbtn as *mut TextButtonClass as *mut GadgetClass, &raw mut edit as *mut EditClass as *mut GadgetClass) })
         };
         let mut dialog: GadgetClass = std::mem::zeroed();
-    GadgetClass::construct_1(&raw mut dialog, 
+    GadgetClass::construct_1(&raw mut dialog,
                 (DescriptionClass_DescriptionClassEnum_OPTION_X as i32),
                 (DescriptionClass_DescriptionClassEnum_OPTION_Y as i32),
                 (DescriptionClass_DescriptionClassEnum_OPTION_WIDTH as i32),
@@ -477,7 +477,7 @@ impl DescriptionClass {
             );
         (unsafe { GadgetClass::Add_Tail(&raw mut optionsbtn as *mut TextButtonClass as *mut GadgetClass, &raw mut dialog) });
         let mut background: ControlClass = std::mem::zeroed();
-    ControlClass::construct(&raw mut background, 
+    ControlClass::construct(&raw mut background,
                 (DescriptionClass_DescriptionClassEnum_BUTTON_OPTIONS as u32),
                 0,
                 0,

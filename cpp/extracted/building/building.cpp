@@ -1,16 +1,19 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 /* $Header: /CounterStrike/BUILDING.CPP 5     3/13/97 5:18p Joe_b $ */
@@ -156,7 +159,7 @@ COORDINATE const BuildingClass::CenterOffset[BSIZE_COUNT] = {
  *   06/26/1995 JLB : Forces refinery load anim to start immediately.                          *
  *   08/13/1995 JLB : Uses ScenarioInit for special loose "CAN_LOAD" check.                    *
  *=============================================================================================*/
-RadioMessageType BuildingClass::Receive_Message(RadioClass * from, RadioMessageType message, long & param)
+RadioMessageType BuildingClass::Receive_Message(RadioClass * from, RadioMessageType message, cnc_long & param)
 {
 	assert(Buildings.ID(this) == ID);
 	assert(IsActive);
@@ -976,8 +979,8 @@ void BuildingClass::AI(void)
 			if (saboteur && saboteur->IsActive && saboteur->House && saboteur->House->IsHuman) {
 				On_Achievement_Event(saboteur->House, "BUILDING_DESTROYED_C4", object_type->IniName);
 			}
-		}			
-		
+		}
+
 		int damage = Strength;
 		Take_Damage(damage, 0, WARHEAD_FIRE, As_Techno(WhomToRepay), true);
 		if (!IsActive) {
@@ -2683,7 +2686,7 @@ void BuildingClass::Repair(int control)
 	} else {
 		soundid = VOC_CLICK;
 	}
-	
+
 	if (House->IsPlayerControl) {
 		Sound_Effect(soundid, Coord);
 	}
@@ -3172,7 +3175,7 @@ bool BuildingClass::Captured(HouseClass * newowner)
 					On_Achievement_Event(newowner, "OPPOSING_BUILDING_CAPTURED", object_type->IniName);
 				} else {
 					On_Achievement_Event(newowner, "BUILDING_CAPTURED", object_type->IniName);
-				}	
+				}
 			}
 		}
 
@@ -3750,7 +3753,7 @@ int BuildingClass::Mission_Deconstruction(void)
 				#else
 					Sound_Effect(VOC_CASHTURN, Coord);
 				#endif
-				
+
 				/*
 				**	Destroy all attached objects. ST - 4/24/2020 9:38PM
 				*/
@@ -3760,7 +3763,7 @@ int BuildingClass::Mission_Deconstruction(void)
 					Detach_All(true);
 					delete obj;
 				}
-				
+
 				Transmit_Message(RADIO_OVER_OUT);
 				Status = DURING_3;
 				Begin_Mode(BSTATE_CONSTRUCTION);
@@ -3775,7 +3778,7 @@ int BuildingClass::Mission_Deconstruction(void)
 			if (IsReadyToCommence) {
 				House->IsRecalcNeeded = true;
 
-  				// MBL 05.06.2020 - "Structure Sold" is being heard when selecting/moving a redepolyable Con Yard to turn back into an MCV (RA only), so moving below
+				// MBL 05.06.2020 - "Structure Sold" is being heard when selecting/moving a redepolyable Con Yard to turn back into an MCV (RA only), so moving below
 				#if 0
 				// MBL 04.06.2020: Fix being heard by wrong player
 				// if (IsOwnedByPlayer) Speak(VOX_STRUCTURE_SOLD);
@@ -3871,7 +3874,7 @@ int BuildingClass::Mission_Deconstruction(void)
 
 				// MBL 05.06.2020 - "Structure Sold" was being heard when selecting/moving a redepolyable Con Yard to turn back into an MCV (RA only) above, so moved here
 				#if 1
-				if (!mcv_redeployed) 
+				if (!mcv_redeployed)
 				{
 					if (IsOwnedByPlayer) {
 						if ((HouseClass *)House == PlayerPtr) {
@@ -4206,7 +4209,7 @@ int BuildingClass::Mission_Repair(void)
 							// It is currently supported as a client GUI event when standard repairing begins, with "REPAIR1" on both TD and RA
 							//
 							// This repairing is in reference to the repair bay
-							// There is a newer bug (https://jaas.ea.com/browse/TDRA-6224) reporting that it is heard in multiplayer by 
+							// There is a newer bug (https://jaas.ea.com/browse/TDRA-6224) reporting that it is heard in multiplayer by
 							// other players, from this call, so modifiying the original call here:
 							//
 							// if (IsOwnedByPlayer) Speak(VOX_REPAIRING);
@@ -5989,8 +5992,8 @@ void BuildingClass::Remove_Gap_Effect(void)
 {
 	// unjam this one's field...
 	Map.UnJam_From(Coord_Cell(Center_Coord()), Rule.GapShroudRadius, House);
-	
-	
+
+
 	/*
 	** Updated for client/server multiplayer. ST - 8/12/2019 11:14AM
 	*/
@@ -5998,9 +6001,9 @@ void BuildingClass::Remove_Gap_Effect(void)
 		if (!House->IsPlayerControl && PlayerPtr->IsGPSActive) {
 			Map.Sight_From(Coord_Cell(Center_Coord()), Rule.GapShroudRadius, PlayerPtr);
 		}
-	
+
 	} else {
-		
+
 		for (int i = 0; i < Session.Players.Count(); i++) {
 			HouseClass *player_house = HouseClass::As_Pointer(Session.Players[i]->Player.ID);
 			if (player_house->IsGPSActive && player_house != House) {

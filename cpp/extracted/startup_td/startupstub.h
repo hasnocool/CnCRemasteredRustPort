@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // The closure `TIBERIANDAWN/STARTUP.CPP` needs from the game object model.
 //
 // `STARTUP.CPP` includes `function.h`, `conio.h`, `io.h` and `ccdde.h`.
@@ -112,9 +115,9 @@ class RawFileClass : public FileClass {
 		RawFileClass(void);
 		RawFileClass(char const * filename);
 		bool Is_Available(void);
-		long Size(void);
-		long Read(void * buffer, long size);
-		long Write(void const * buffer, long size);
+		cnc_long Size(void);
+		cnc_long Read(void * buffer, cnc_long size);
+		cnc_long Write(void const * buffer, cnc_long size);
 		int Available;
 };
 
@@ -239,9 +242,9 @@ extern "C" {
 	extern bool IsTheaterShape;
 }
 
-long Ram_Free(int type);
+cnc_long Ram_Free(int type);
 bool Parse_Command_Line(int argc, char ** argv);
-long Disk_Space_Available(void);
+cnc_long Disk_Space_Available(void);
 void Create_Main_Window(HINSTANCE instance, int command_show, int width, int height);
 bool Audio_Init(HWND window, int bits, bool stereo, int rate, int param);
 bool Set_Video_Mode(HWND window, int width, int height, int bits);
@@ -385,9 +388,9 @@ struct StartupStubRecord {
 };
 
 extern StartupStubRecord StubRecord;
-extern long StubRamFreeValue;
+extern cnc_long StubRamFreeValue;
 extern bool StubParseResult;
-extern long StubDiskFreeValue;
+extern cnc_long StubDiskFreeValue;
 extern bool StubConfigAvailable;
 extern bool StubAudioResult;
 extern bool StubDDEGameInfo;
@@ -398,7 +401,7 @@ extern char StubExePath[256];
 extern bool StubMMXResult;
 extern void * StubFindWindowResult;
 extern char StubRawData[8192];
-extern long StubRawLen;
+extern cnc_long StubRawLen;
 
 void Stub_Reset(void);
 void Stub_INI_Clear(void);

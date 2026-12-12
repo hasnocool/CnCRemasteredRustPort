@@ -105,7 +105,7 @@ impl Default for Int_64_ {
         unsafe {
             {
                 let mut __v: Int_64_ = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -124,8 +124,8 @@ pub unsafe fn construct_1(
         mut exponent: *const c_void,
         mut modulus: *const c_void,
     ) {
-        
-        
+
+
         (&raw mut (*this).BitPrecision).write(0_i32);
         (unsafe {
             Int_64_::DERDecode(&raw mut (*this).Modulus, (modulus as *mut u8).cast_const())
@@ -277,12 +277,16 @@ impl Default for PKey {
         unsafe {
             {
                 let mut __v: PKey = std::mem::zeroed();
-                
+
                 __v
             }
         }
     }
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
@@ -295,7 +299,7 @@ unsafe impl<T> Sync for Error_9_SyncCell<T> {}
 unsafe impl<T> Send for Error_9_SyncCell<T> {}
 
 unsafe fn __static_init_Error_9() -> Error_9_SyncCell<i32> {
-    Error_9_SyncCell(unsafe {  0 
+    Error_9_SyncCell(unsafe {  0
     })
 }
 
@@ -328,7 +332,7 @@ unsafe impl<T> Sync for Carry_10_SyncCell<T> {}
 unsafe impl<T> Send for Carry_10_SyncCell<T> {}
 
 unsafe fn __static_init_Carry_10() -> Carry_10_SyncCell<bool> {
-    Carry_10_SyncCell(unsafe {  false 
+    Carry_10_SyncCell(unsafe {  false
     })
 }
 
@@ -361,7 +365,7 @@ unsafe impl<T> Sync for Borrow_11_SyncCell<T> {}
 unsafe impl<T> Send for Borrow_11_SyncCell<T> {}
 
 unsafe fn __static_init_Borrow_11() -> Borrow_11_SyncCell<bool> {
-    Borrow_11_SyncCell(unsafe {  false 
+    Borrow_11_SyncCell(unsafe {  false
     })
 }
 
@@ -1536,7 +1540,7 @@ unsafe impl<T> Sync for _modulus_shift_55_SyncCell<T> {}
 unsafe impl<T> Send for _modulus_shift_55_SyncCell<T> {}
 
 unsafe fn __static_init__modulus_shift_55() -> _modulus_shift_55_SyncCell<i32> {
-    _modulus_shift_55_SyncCell(unsafe {  0_i32 
+    _modulus_shift_55_SyncCell(unsafe {  0_i32
     })
 }
 
@@ -1569,7 +1573,7 @@ unsafe impl<T> Sync for _reciprical_high_digit_56_SyncCell<T> {}
 unsafe impl<T> Send for _reciprical_high_digit_56_SyncCell<T> {}
 
 unsafe fn __static_init__reciprical_high_digit_56() -> _reciprical_high_digit_56_SyncCell<u16> {
-    _reciprical_high_digit_56_SyncCell(unsafe {  0_u16 
+    _reciprical_high_digit_56_SyncCell(unsafe {  0_u16
     })
 }
 
@@ -1602,7 +1606,7 @@ unsafe impl<T> Sync for _reciprical_low_digit_57_SyncCell<T> {}
 unsafe impl<T> Send for _reciprical_low_digit_57_SyncCell<T> {}
 
 unsafe fn __static_init__reciprical_low_digit_57() -> _reciprical_low_digit_57_SyncCell<u16> {
-    _reciprical_low_digit_57_SyncCell(unsafe {  0_u16 
+    _reciprical_low_digit_57_SyncCell(unsafe {  0_u16
     })
 }
 
@@ -1635,7 +1639,7 @@ unsafe impl<T> Sync for _modulus_sub_precision_58_SyncCell<T> {}
 unsafe impl<T> Send for _modulus_sub_precision_58_SyncCell<T> {}
 
 unsafe fn __static_init__modulus_sub_precision_58() -> _modulus_sub_precision_58_SyncCell<i32> {
-    _modulus_sub_precision_58_SyncCell(unsafe {  0_i32 
+    _modulus_sub_precision_58_SyncCell(unsafe {  0_i32
     })
 }
 
@@ -1668,7 +1672,7 @@ unsafe impl<T> Sync for _modulus_bit_count_59_SyncCell<T> {}
 unsafe impl<T> Send for _modulus_bit_count_59_SyncCell<T> {}
 
 unsafe fn __static_init__modulus_bit_count_59() -> _modulus_bit_count_59_SyncCell<i32> {
-    _modulus_bit_count_59_SyncCell(unsafe {  0_i32 
+    _modulus_bit_count_59_SyncCell(unsafe {  0_i32
     })
 }
 
@@ -1701,7 +1705,7 @@ unsafe impl<T> Sync for _scratch_modulus_60_SyncCell<T> {}
 unsafe impl<T> Send for _scratch_modulus_60_SyncCell<T> {}
 
 unsafe fn __static_init__scratch_modulus_60() -> _scratch_modulus_60_SyncCell<[u32; 64]> {
-    _scratch_modulus_60_SyncCell(unsafe {  [0_u32; 64] 
+    _scratch_modulus_60_SyncCell(unsafe {  [0_u32; 64]
     })
 }
 
@@ -1734,7 +1738,7 @@ unsafe impl<T> Sync for _double_staging_number_61_SyncCell<T> {}
 unsafe impl<T> Send for _double_staging_number_61_SyncCell<T> {}
 
 unsafe fn __static_init__double_staging_number_61() -> _double_staging_number_61_SyncCell<[u32; 130]> {
-    _double_staging_number_61_SyncCell(unsafe {  [0_u32; 130] 
+    _double_staging_number_61_SyncCell(unsafe {  [0_u32; 130]
     })
 }
 
@@ -1767,7 +1771,7 @@ unsafe impl<T> Sync for _mod_quotient_62_SyncCell<T> {}
 unsafe impl<T> Send for _mod_quotient_62_SyncCell<T> {}
 
 unsafe fn __static_init__mod_quotient_62() -> _mod_quotient_62_SyncCell<[u32; 4]> {
-    _mod_quotient_62_SyncCell(unsafe {  [0_u32; 4] 
+    _mod_quotient_62_SyncCell(unsafe {  [0_u32; 4]
     })
 }
 
@@ -1800,7 +1804,7 @@ unsafe impl<T> Sync for _mod_divisor_63_SyncCell<T> {}
 unsafe impl<T> Send for _mod_divisor_63_SyncCell<T> {}
 
 unsafe fn __static_init__mod_divisor_63() -> _mod_divisor_63_SyncCell<[u32; 4]> {
-    _mod_divisor_63_SyncCell(unsafe {  [0_u32; 4] 
+    _mod_divisor_63_SyncCell(unsafe {  [0_u32; 4]
     })
 }
 
@@ -2505,7 +2509,7 @@ unsafe impl<T> Sync for primeTable_0_SyncCell<T> {}
 unsafe impl<T> Send for primeTable_0_SyncCell<T> {}
 
 unsafe fn __static_init_primeTable_0() -> primeTable_0_SyncCell<[u16; 3511]> {
-    primeTable_0_SyncCell(unsafe { 
+    primeTable_0_SyncCell(unsafe {
         [
             2_u16, 3_u16, 5_u16, 7_u16, 11_u16, 13_u16, 17_u16, 19_u16, 23_u16, 29_u16, 31_u16,
             37_u16, 41_u16, 43_u16, 47_u16, 53_u16, 59_u16, 61_u16, 67_u16, 71_u16, 73_u16, 79_u16,
@@ -2944,7 +2948,7 @@ unsafe fn __static_init_primeTable_0() -> primeTable_0_SyncCell<[u16; 3511]> {
             32573_u16, 32579_u16, 32587_u16, 32603_u16, 32609_u16, 32611_u16, 32621_u16, 32633_u16,
             32647_u16, 32653_u16, 32687_u16, 32693_u16, 32707_u16, 32713_u16, 32717_u16, 32719_u16,
         ]
-    
+
     })
 }
 

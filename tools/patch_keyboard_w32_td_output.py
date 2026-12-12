@@ -51,8 +51,8 @@ impl WWKeyboardClass {
         (&raw mut (*this).AsciiRemap).write([0_u8; 2048]);
         (&raw mut (*this).Buffer).write([0_u16; 256]);
         (&raw mut (*this).ToggleKeys).write([0_u8; 256]);
-        (&raw mut (*this).Head).write(0_i64);
-        (&raw mut (*this).Tail).write(0_i64);
+        (&raw mut (*this).Head).write(0_i32);
+        (&raw mut (*this).Tail).write(0_i32);
         (&raw mut (*this).MState).write(0_i32);
         (&raw mut (*this).Conditional).write(0_i32);
         (&raw mut (*this).CurrentCursor).write(std::ptr::null_mut());
@@ -80,8 +80,8 @@ impl WWKeyboardClass {
             }
             lp += 1;
         }
-        (*this).Head = 0_i64;
-        (*this).Tail = 0_i64;
+        (*this).Head = 0_i32;
+        (*this).Tail = 0_i32;
         (*this).MouseQX = 0;
         (*this).MouseQY = 0;
         (*this).MState = 0;

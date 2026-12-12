@@ -1,4 +1,5 @@
 //! `TIBERIANDAWN/WIN32LIB/TIMERDWN.CPP` -- `CountDownTimerClass`, translated.
+//! cnc_long pin: Win32 long -> i32 throughout.
 //! Measured: 25 own live lines (shipped defines). TimerClass is a recorder
 //! stub (timerdwnstub.cpp / generated stub TU) mirroring TIMER.CPP over a
 //! tick source advancing by one per Get_Ticks call; CNC_TIMERDWN_W32_TD_*
@@ -48,7 +49,7 @@ fn alloc() -> *mut CountDownTimerClass {
         std::mem::zeroed::<CountDownTimerClass>()
     }))
 }
-pub fn new_countdown_set(timer: BaseTimerEnum, set: i64, on: i32) -> *mut CountDownTimerClass {
+pub fn new_countdown_set(timer: BaseTimerEnum, set: i32, on: i32) -> *mut CountDownTimerClass {
     let p = alloc();
     unsafe {
         CountDownTimerClass::construct_1(p, timer, set, on);
@@ -62,19 +63,19 @@ pub fn new_countdown(timer: BaseTimerEnum, on: i32) -> *mut CountDownTimerClass 
     }
     p
 }
-pub fn countdown_time(this: *mut CountDownTimerClass) -> i64 {
+pub fn countdown_time(this: *mut CountDownTimerClass) -> i32 {
     unsafe { CountDownTimerClass::Time(this) }
 }
-pub fn countdown_set(this: *mut CountDownTimerClass, set: i64, start: i32) -> i64 {
+pub fn countdown_set(this: *mut CountDownTimerClass, set: i32, start: i32) -> i32 {
     unsafe { CountDownTimerClass::Set(this, set, start) }
 }
-pub fn countdown_reset(this: *mut CountDownTimerClass, start: i32) -> i64 {
+pub fn countdown_reset(this: *mut CountDownTimerClass, start: i32) -> i32 {
     unsafe { CountDownTimerClass::Reset(this, start) }
 }
-pub fn countdown_start(this: *mut CountDownTimerClass) -> i64 {
+pub fn countdown_start(this: *mut CountDownTimerClass) -> i32 {
     unsafe { CountDownTimerClass::Start(this) }
 }
-pub fn countdown_stop(this: *mut CountDownTimerClass) -> i64 {
+pub fn countdown_stop(this: *mut CountDownTimerClass) -> i32 {
     unsafe { CountDownTimerClass::Stop(this) }
 }
 pub fn recorder_reset() {
@@ -82,19 +83,19 @@ pub fn recorder_reset() {
         generated::CNC_TIMERDWN_W32_TD_Reset();
     }
 }
-pub fn recorder_set_tick(v: i64) {
+pub fn recorder_set_tick(v: i32) {
     unsafe {
         generated::CNC_TIMERDWN_W32_TD_SetTick(v);
     }
 }
-pub fn recorder_tick() -> i64 {
+pub fn recorder_tick() -> i32 {
     unsafe { generated::CNC_TIMERDWN_W32_TD_Tick() }
 }
 
 #[no_mangle]
 pub extern "C" fn cnc_timerdwn_w32_td_new_set(
     timer: u32,
-    set: i64,
+    set: i32,
     on: i32,
 ) -> *mut CountDownTimerClass {
     new_countdown_set(timer, set, on)
@@ -104,7 +105,7 @@ pub extern "C" fn cnc_timerdwn_w32_td_new(timer: u32, on: i32) -> *mut CountDown
     new_countdown(timer, on)
 }
 #[no_mangle]
-pub extern "C" fn cnc_timerdwn_w32_td_time(this: *mut CountDownTimerClass) -> i64 {
+pub extern "C" fn cnc_timerdwn_w32_td_time(this: *mut CountDownTimerClass) -> i32 {
     if this.is_null() {
         return 0;
     }
@@ -113,30 +114,30 @@ pub extern "C" fn cnc_timerdwn_w32_td_time(this: *mut CountDownTimerClass) -> i6
 #[no_mangle]
 pub extern "C" fn cnc_timerdwn_w32_td_set(
     this: *mut CountDownTimerClass,
-    set: i64,
+    set: i32,
     start: i32,
-) -> i64 {
+) -> i32 {
     if this.is_null() {
         return 0;
     }
     countdown_set(this, set, start)
 }
 #[no_mangle]
-pub extern "C" fn cnc_timerdwn_w32_td_reset_obj(this: *mut CountDownTimerClass, start: i32) -> i64 {
+pub extern "C" fn cnc_timerdwn_w32_td_reset_obj(this: *mut CountDownTimerClass, start: i32) -> i32 {
     if this.is_null() {
         return 0;
     }
     countdown_reset(this, start)
 }
 #[no_mangle]
-pub extern "C" fn cnc_timerdwn_w32_td_start(this: *mut CountDownTimerClass) -> i64 {
+pub extern "C" fn cnc_timerdwn_w32_td_start(this: *mut CountDownTimerClass) -> i32 {
     if this.is_null() {
         return 0;
     }
     countdown_start(this)
 }
 #[no_mangle]
-pub extern "C" fn cnc_timerdwn_w32_td_stop(this: *mut CountDownTimerClass) -> i64 {
+pub extern "C" fn cnc_timerdwn_w32_td_stop(this: *mut CountDownTimerClass) -> i32 {
     if this.is_null() {
         return 0;
     }
@@ -147,10 +148,10 @@ pub extern "C" fn cnc_timerdwn_w32_td_reset() {
     recorder_reset();
 }
 #[no_mangle]
-pub extern "C" fn cnc_timerdwn_w32_td_set_tick(v: i64) {
+pub extern "C" fn cnc_timerdwn_w32_td_set_tick(v: i32) {
     recorder_set_tick(v);
 }
 #[no_mangle]
-pub extern "C" fn cnc_timerdwn_w32_td_tick() -> i64 {
+pub extern "C" fn cnc_timerdwn_w32_td_tick() -> i32 {
     recorder_tick()
 }

@@ -148,7 +148,7 @@ unsafe impl<T> Sync for _pad_2_SyncCell<T> {}
 unsafe impl<T> Send for _pad_2_SyncCell<T> {}
 
 unsafe fn __static_init__pad_2() -> _pad_2_SyncCell<*const c_char> {
-    _pad_2_SyncCell(unsafe {  c"=".as_ptr() 
+    _pad_2_SyncCell(unsafe {  c"=".as_ptr()
     })
 }
 
@@ -181,9 +181,9 @@ unsafe impl<T> Sync for _encoder_3_SyncCell<T> {}
 unsafe impl<T> Send for _encoder_3_SyncCell<T> {}
 
 unsafe fn __static_init__encoder_3() -> _encoder_3_SyncCell<*const c_char> {
-    _encoder_3_SyncCell(unsafe { 
+    _encoder_3_SyncCell(unsafe {
         c"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/".as_ptr()
-    
+
     })
 }
 
@@ -216,7 +216,7 @@ unsafe impl<T> Sync for _decoder_4_SyncCell<T> {}
 unsafe impl<T> Send for _decoder_4_SyncCell<T> {}
 
 unsafe fn __static_init__decoder_4() -> _decoder_4_SyncCell<[u8; 256]> {
-    _decoder_4_SyncCell(unsafe { 
+    _decoder_4_SyncCell(unsafe {
     [
         254_u8, 254_u8, 254_u8, 254_u8, 254_u8, 254_u8, 254_u8, 254_u8, 254_u8, 254_u8, 254_u8,
         254_u8, 254_u8, 254_u8, 254_u8, 254_u8, 254_u8, 254_u8, 254_u8, 254_u8, 254_u8, 254_u8,
@@ -275,7 +275,7 @@ unsafe impl<T> Sync for PacketChars_5_SyncCell<T> {}
 unsafe impl<T> Send for PacketChars_5_SyncCell<T> {}
 
 unsafe fn __static_init_PacketChars_5() -> PacketChars_5_SyncCell<i32> {
-    PacketChars_5_SyncCell(unsafe {  4 
+    PacketChars_5_SyncCell(unsafe {  4
     })
 }
 

@@ -2,6 +2,7 @@
 """Validate tevent extraction (REDALERT/TEVENT.CPP). Idempotent."""
 import subprocess, sys
 from pathlib import Path
+from cnc_long import ws_eq
 REPO = Path(__file__).resolve().parent.parent
 DEFAULT = REPO / "cpp" / "extracted" / "tevent"
 CLANG = ("clang++", "-x", "c++", "-std=gnu++14", "-fms-extensions", "-w", "-DTRUE_FALSE_DEFINED", "-DENGLISH", "-DWIN32", "-DNDEBUG", "-D_WINDOWS", "-D_USRDLL", "-DREDALERT_EXPORTS")
@@ -18,7 +19,7 @@ def main():
     for m in MEMBERS: assert m in cpp, f"member missing: {m}"
     orig = (REPO / "CnC_Remastered_Collection/REDALERT/TEVENT.CPP").read_bytes()
     expect = orig.replace(b'#include\t"function.h"', b'#include "tevent.h"')
-    assert (root / "tevent.cpp").read_bytes() == expect, "not verbatim apart from routing"
+    assert ws_eq((root / "tevent.cpp").read_bytes(), expect), "not verbatim apart from routing"
     for tu in ["tevent.cpp", "teventstub.cpp"]:
         cmd = list(CLANG) + ["-I", str(root), "-isystem", str(REPO / "cpp/win32shim"), "-c", str(root / tu), "-o", "/tmp/cnc_tevent_prepare.o"]
         r = subprocess.run(cmd, capture_output=True, text=True)

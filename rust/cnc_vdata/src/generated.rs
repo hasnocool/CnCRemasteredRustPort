@@ -226,7 +226,7 @@ unsafe impl<T> Sync for CosTable_9_SyncCell<T> {}
 unsafe impl<T> Send for CosTable_9_SyncCell<T> {}
 
 unsafe fn __static_init_CosTable_9() -> CosTable_9_SyncCell<[u8; 256]> {
-    CosTable_9_SyncCell(unsafe { 
+    CosTable_9_SyncCell(unsafe {
     [
         0_u8, 3_u8, 6_u8, 9_u8, 12_u8, 15_u8, 18_u8, 21_u8, 24_u8, 27_u8, 30_u8, 33_u8, 36_u8,
         39_u8, 42_u8, 45_u8, 48_u8, 51_u8, 54_u8, 57_u8, 59_u8, 62_u8, 65_u8, 67_u8, 70_u8, 73_u8,
@@ -285,7 +285,7 @@ unsafe impl<T> Sync for SinTable_10_SyncCell<T> {}
 unsafe impl<T> Send for SinTable_10_SyncCell<T> {}
 
 unsafe fn __static_init_SinTable_10() -> SinTable_10_SyncCell<[u8; 256]> {
-    SinTable_10_SyncCell(unsafe { 
+    SinTable_10_SyncCell(unsafe {
     [
         127_u8, 126_u8, 126_u8, 126_u8, 126_u8, 126_u8, 125_u8, 125_u8, 124_u8, 123_u8, 123_u8,
         122_u8, 121_u8, 120_u8, 119_u8, 118_u8, 117_u8, 116_u8, 114_u8, 113_u8, 112_u8, 110_u8,
@@ -372,7 +372,7 @@ impl Default for ObjectClass {
         unsafe {
             {
                 let mut __v: ObjectClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -496,7 +496,7 @@ impl Default for TFixedIHeapClass {
         unsafe {
             {
                 let mut __v: TFixedIHeapClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1118,7 +1118,7 @@ unsafe impl<T> Sync for VesselSubmarine_24_SyncCell<T> {}
 unsafe impl<T> Send for VesselSubmarine_24_SyncCell<T> {}
 
 unsafe fn __static_init_VesselSubmarine_24() -> VesselSubmarine_24_SyncCell<VesselTypeClass> {
-    VesselSubmarine_24_SyncCell(unsafe { 
+    VesselSubmarine_24_SyncCell(unsafe {
         {
             let mut __v: VesselTypeClass = std::mem::zeroed();
             VesselTypeClass::construct(
@@ -1140,7 +1140,7 @@ unsafe fn __static_init_VesselSubmarine_24() -> VesselSubmarine_24_SyncCell<Vess
             );
             __v
         }
-    
+
     })
 }
 
@@ -1173,7 +1173,7 @@ unsafe impl<T> Sync for VesselDestroyer_25_SyncCell<T> {}
 unsafe impl<T> Send for VesselDestroyer_25_SyncCell<T> {}
 
 unsafe fn __static_init_VesselDestroyer_25() -> VesselDestroyer_25_SyncCell<VesselTypeClass> {
-    VesselDestroyer_25_SyncCell(unsafe { 
+    VesselDestroyer_25_SyncCell(unsafe {
         {
             let mut __v: VesselTypeClass = std::mem::zeroed();
             VesselTypeClass::construct(
@@ -1195,7 +1195,7 @@ unsafe fn __static_init_VesselDestroyer_25() -> VesselDestroyer_25_SyncCell<Vess
             );
             __v
         }
-    
+
     })
 }
 
@@ -1228,7 +1228,7 @@ unsafe impl<T> Sync for VesselCruiser_26_SyncCell<T> {}
 unsafe impl<T> Send for VesselCruiser_26_SyncCell<T> {}
 
 unsafe fn __static_init_VesselCruiser_26() -> VesselCruiser_26_SyncCell<VesselTypeClass> {
-    VesselCruiser_26_SyncCell(unsafe { 
+    VesselCruiser_26_SyncCell(unsafe {
         {
             let mut __v: VesselTypeClass = std::mem::zeroed();
             VesselTypeClass::construct(
@@ -1250,7 +1250,7 @@ unsafe fn __static_init_VesselCruiser_26() -> VesselCruiser_26_SyncCell<VesselTy
             );
             __v
         }
-    
+
     })
 }
 
@@ -1283,7 +1283,7 @@ unsafe impl<T> Sync for VesselTransport_27_SyncCell<T> {}
 unsafe impl<T> Send for VesselTransport_27_SyncCell<T> {}
 
 unsafe fn __static_init_VesselTransport_27() -> VesselTransport_27_SyncCell<VesselTypeClass> {
-    VesselTransport_27_SyncCell(unsafe { 
+    VesselTransport_27_SyncCell(unsafe {
         {
             let mut __v: VesselTypeClass = std::mem::zeroed();
             VesselTypeClass::construct(
@@ -1305,7 +1305,7 @@ unsafe fn __static_init_VesselTransport_27() -> VesselTransport_27_SyncCell<Vess
             );
             __v
         }
-    
+
     })
 }
 
@@ -1338,7 +1338,7 @@ unsafe impl<T> Sync for VesselPTBoat_28_SyncCell<T> {}
 unsafe impl<T> Send for VesselPTBoat_28_SyncCell<T> {}
 
 unsafe fn __static_init_VesselPTBoat_28() -> VesselPTBoat_28_SyncCell<VesselTypeClass> {
-    VesselPTBoat_28_SyncCell(unsafe { 
+    VesselPTBoat_28_SyncCell(unsafe {
         {
             let mut __v: VesselTypeClass = std::mem::zeroed();
             VesselTypeClass::construct(
@@ -1360,7 +1360,7 @@ unsafe fn __static_init_VesselPTBoat_28() -> VesselPTBoat_28_SyncCell<VesselType
             );
             __v
         }
-    
+
     })
 }
 
@@ -1394,7 +1394,7 @@ unsafe impl<T> Sync for _ship_30_SyncCell<T> {}
 unsafe impl<T> Send for _ship_30_SyncCell<T> {}
 
 unsafe fn __static_init__ship_30() -> _ship_30_SyncCell<[i16; 17]> {
-    _ship_30_SyncCell(unsafe { 
+    _ship_30_SyncCell(unsafe {
     [
         (-3_i32 as i16),
         (-2_i32 as i16),
@@ -1475,13 +1475,13 @@ unsafe impl<T> Sync for VesselTypes_14_SyncCell<T> {}
 unsafe impl<T> Send for VesselTypes_14_SyncCell<T> {}
 
 unsafe fn __static_init_VesselTypes_14() -> VesselTypes_14_SyncCell<TFixedIHeapClass> {
-    VesselTypes_14_SyncCell(unsafe { 
+    VesselTypes_14_SyncCell(unsafe {
         {
             let mut __v: TFixedIHeapClass = std::mem::zeroed();
-            
+
             __v
         }
-    
+
     })
 }
 
@@ -1514,7 +1514,7 @@ unsafe impl<T> Sync for VdataCreateCalls_15_SyncCell<T> {}
 unsafe impl<T> Send for VdataCreateCalls_15_SyncCell<T> {}
 
 unsafe fn __static_init_VdataCreateCalls_15() -> VdataCreateCalls_15_SyncCell<i32> {
-    VdataCreateCalls_15_SyncCell(unsafe {  0 
+    VdataCreateCalls_15_SyncCell(unsafe {  0
     })
 }
 
@@ -1547,7 +1547,7 @@ unsafe impl<T> Sync for VdataCreateType_16_SyncCell<T> {}
 unsafe impl<T> Send for VdataCreateType_16_SyncCell<T> {}
 
 unsafe fn __static_init_VdataCreateType_16() -> VdataCreateType_16_SyncCell<[i32; 32]> {
-    VdataCreateType_16_SyncCell(unsafe {  [0_i32; 32] 
+    VdataCreateType_16_SyncCell(unsafe {  [0_i32; 32]
     })
 }
 
@@ -1580,7 +1580,7 @@ unsafe impl<T> Sync for VdataCreateHouse_17_SyncCell<T> {}
 unsafe impl<T> Send for VdataCreateHouse_17_SyncCell<T> {}
 
 unsafe fn __static_init_VdataCreateHouse_17() -> VdataCreateHouse_17_SyncCell<[i32; 32]> {
-    VdataCreateHouse_17_SyncCell(unsafe {  [0_i32; 32] 
+    VdataCreateHouse_17_SyncCell(unsafe {  [0_i32; 32]
     })
 }
 
@@ -1613,7 +1613,7 @@ unsafe impl<T> Sync for VdataUnlimboCalls_18_SyncCell<T> {}
 unsafe impl<T> Send for VdataUnlimboCalls_18_SyncCell<T> {}
 
 unsafe fn __static_init_VdataUnlimboCalls_18() -> VdataUnlimboCalls_18_SyncCell<i32> {
-    VdataUnlimboCalls_18_SyncCell(unsafe {  0 
+    VdataUnlimboCalls_18_SyncCell(unsafe {  0
     })
 }
 
@@ -1646,7 +1646,7 @@ unsafe impl<T> Sync for VdataUnlimboType_19_SyncCell<T> {}
 unsafe impl<T> Send for VdataUnlimboType_19_SyncCell<T> {}
 
 unsafe fn __static_init_VdataUnlimboType_19() -> VdataUnlimboType_19_SyncCell<[i32; 32]> {
-    VdataUnlimboType_19_SyncCell(unsafe {  [0_i32; 32] 
+    VdataUnlimboType_19_SyncCell(unsafe {  [0_i32; 32]
     })
 }
 
@@ -1679,7 +1679,7 @@ unsafe impl<T> Sync for VdataUnlimboCoord_20_SyncCell<T> {}
 unsafe impl<T> Send for VdataUnlimboCoord_20_SyncCell<T> {}
 
 unsafe fn __static_init_VdataUnlimboCoord_20() -> VdataUnlimboCoord_20_SyncCell<[u32; 32]> {
-    VdataUnlimboCoord_20_SyncCell(unsafe {  [0_u32; 32] 
+    VdataUnlimboCoord_20_SyncCell(unsafe {  [0_u32; 32]
     })
 }
 
@@ -1712,7 +1712,7 @@ unsafe impl<T> Sync for VdataUnlimboDir_21_SyncCell<T> {}
 unsafe impl<T> Send for VdataUnlimboDir_21_SyncCell<T> {}
 
 unsafe fn __static_init_VdataUnlimboDir_21() -> VdataUnlimboDir_21_SyncCell<[i32; 32]> {
-    VdataUnlimboDir_21_SyncCell(unsafe {  [0_i32; 32] 
+    VdataUnlimboDir_21_SyncCell(unsafe {  [0_i32; 32]
     })
 }
 
@@ -1745,7 +1745,7 @@ unsafe impl<T> Sync for VdataDeleteCalls_22_SyncCell<T> {}
 unsafe impl<T> Send for VdataDeleteCalls_22_SyncCell<T> {}
 
 unsafe fn __static_init_VdataDeleteCalls_22() -> VdataDeleteCalls_22_SyncCell<i32> {
-    VdataDeleteCalls_22_SyncCell(unsafe {  0 
+    VdataDeleteCalls_22_SyncCell(unsafe {  0
     })
 }
 

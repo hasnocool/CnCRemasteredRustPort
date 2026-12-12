@@ -352,6 +352,7 @@ pub struct SmudgeTypeClass {
     pub FullName: i32,
     pub IsSentient: bool,
     pub IsFootprint: bool,
+
     pub Type: SmudgeType,
     pub Width: i32,
     pub Height: i32,
@@ -363,7 +364,7 @@ impl Default for SmudgeTypeClass {
         unsafe {
             {
                 let mut __v: SmudgeTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -380,7 +381,7 @@ impl Default for SmudgeTypeHeapClass {
         unsafe {
             {
                 let mut __v: SmudgeTypeHeapClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -513,7 +514,7 @@ impl Default for OverlayTypeClass {
         unsafe {
             {
                 let mut __v: OverlayTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -545,7 +546,7 @@ impl Default for CellClass {
         unsafe {
             {
                 let mut __v: CellClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -620,7 +621,7 @@ impl Default for MapClass {
         unsafe {
             {
                 let mut __v: MapClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -952,7 +953,7 @@ impl Default for SmudgeHeapClass {
         unsafe {
             {
                 let mut __v: SmudgeHeapClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1196,7 +1197,7 @@ impl Default for CCINIClass {
         unsafe {
             {
                 let mut __v: CCINIClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1622,7 +1623,7 @@ unsafe impl<T> Sync for ToOwn_25_SyncCell<T> {}
 unsafe impl<T> Send for ToOwn_25_SyncCell<T> {}
 
 unsafe fn __static_init_ToOwn_25() -> ToOwn_25_SyncCell<HousesType> {
-    ToOwn_25_SyncCell(unsafe {  HousesType_HOUSE_NONE 
+    ToOwn_25_SyncCell(unsafe {  HousesType_HOUSE_NONE
     })
 }
 

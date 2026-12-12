@@ -1,4 +1,20 @@
 use std::ffi::{c_void};
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 #[repr(C)]
 #[derive(Copy, Clone, Default)]
 pub struct DDSCAPS {
@@ -18,14 +34,14 @@ pub struct DDSURFACEDESC {
 #[repr(C)]
 #[derive(Copy, Clone)]
 pub struct DirectDrawSurfaceStub {
-    pub StubId: i64,
+    pub StubId: i32,
 }
 impl Default for DirectDrawSurfaceStub {
     fn default() -> Self {
         unsafe {
             {
                 let mut __v: DirectDrawSurfaceStub = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -46,7 +62,7 @@ impl Default for SurfaceMonitorClass {
         unsafe {
             {
                 let mut __v: SurfaceMonitorClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -64,11 +80,11 @@ pub struct BufferClass {
     pub Allocated: i32,
 }
 impl BufferClass {
-    pub unsafe fn construct_2(this: *mut Self, mut buffer: *mut c_void, mut size: i64) {
+    pub unsafe fn construct_2(this: *mut Self, mut buffer: *mut c_void, mut size: i32) {
         (&raw mut (*this).Buffer).write(std::ptr::null_mut());
         (&raw mut (*this).Size).write(0_i64);
         (&raw mut (*this).Allocated).write(0_i32);
-        (*this).Size = size;
+        (*this).Size = size as i64;
         if !(buffer).is_null() {
             (*this).Buffer = buffer;
             (*this).Allocated = 0;
@@ -77,11 +93,11 @@ impl BufferClass {
             (*this).Allocated = 1;
         }
     }
-    pub unsafe fn construct_1(this: *mut Self, mut size: i64) {
+    pub unsafe fn construct_1(this: *mut Self, mut size: i32) {
         (&raw mut (*this).Buffer).write(std::ptr::null_mut());
         (&raw mut (*this).Size).write(0_i64);
         (&raw mut (*this).Allocated).write(0_i32);
-        (*this).Size = size;
+        (*this).Size = size as i64;
         (*this).Buffer = (({ let mut __v: ::std::vec::Vec<u8> = ::std::vec::from_elem(0_u8, (0..((*this).Size as usize)).count()); let __p = __v.as_mut_ptr(); ::std::mem::forget(__v); __p }) as *mut c_void);
         (*this).Allocated = 1;
     }
@@ -163,7 +179,7 @@ pub unsafe fn Unlock(this: *mut Self) -> i32 {
         if (((this) != (((*this).GraphicBuff) as *mut GraphicViewPortClass)) && ((*this).IsDirectDraw != 0))
             && (!((*(*this).GraphicBuff).LockCount != 0))
         {
-            (*this).Offset = 0_i64;
+            (*this).Offset = 0;
         }
         return (1);
     }
@@ -216,11 +232,7 @@ pub unsafe fn Attach(
         if (((y) + (h)) > (unsafe { GraphicViewPortClass::Get_Height(&raw mut (*(gbuffer as *mut GraphicViewPortClass))) })) {
             h = ((unsafe { GraphicViewPortClass::Get_Height(&raw mut (*(gbuffer as *mut GraphicViewPortClass))) }) - (y));
         }
-        (*this).Offset = (((unsafe { GraphicViewPortClass::Get_Offset(&raw mut (*(gbuffer as *mut GraphicViewPortClass))) })
-            + ((((unsafe { GraphicViewPortClass::Get_Width(&raw mut (*(gbuffer as *mut GraphicViewPortClass))) }) as i64)
-                + (unsafe { GraphicViewPortClass::Get_Pitch(&raw mut (*(gbuffer as *mut GraphicViewPortClass))) }))
-                * (y as i64)))
-            + (x as i64));
+        (*this).Offset = (unsafe { GraphicViewPortClass::Get_Offset(&raw mut (*(gbuffer as *mut GraphicViewPortClass))) }) + (((unsafe { GraphicViewPortClass::Get_Width(&raw mut (*(gbuffer as *mut GraphicViewPortClass))) }) as i64) + (unsafe { GraphicViewPortClass::Get_Pitch(&raw mut (*(gbuffer as *mut GraphicViewPortClass))) })) * (y as i64) + (x as i64);
         (*this).XPos = x;
         (*this).YPos = y;
         (*this).XAdd = ((unsafe { GraphicViewPortClass::Get_Width(&raw mut (*(gbuffer as *mut GraphicViewPortClass))) }) - (w));
@@ -251,7 +263,7 @@ pub unsafe fn DD_Linear_Blit_To_Linear(
         mut width: i32,
         mut height: i32,
         mut mask: i32,
-    ) -> i64 {
+    ) -> i32 {
         let mut source_rectangle: tagRECT = unsafe { std::mem::zeroed::<tagRECT>() };
         let mut dest_rectangle: tagRECT = unsafe { std::mem::zeroed::<tagRECT>() };
         let mut key_source: i32 = 0;
@@ -311,7 +323,7 @@ pub unsafe fn construct_1(this: *mut Self, mut w: i32, mut h: i32, mut flags: GB
         (unsafe {
             let _w: i32 = w;
             let _h: i32 = h;
-            let _size: i64 = (((w) * (h)) as i64);
+            let _size: i32 = ((w) * (h));
             GraphicBufferClass::Init(this, _w, _h, std::ptr::null_mut(), _size, flags)
         });
     }
@@ -320,7 +332,7 @@ pub unsafe fn construct_2(
         mut w: i32,
         mut h: i32,
         mut buffer: *mut c_void,
-        mut size: i64,
+        mut size: i32,
     ) {
         (&raw mut (*this).VideoSurfacePtr).write(std::ptr::null_mut());
         (&raw mut (*this).VideoSurfaceDescription).write(<DDSURFACEDESC>::default());
@@ -337,7 +349,7 @@ pub unsafe fn construct_3(
         (unsafe {
             let _w: i32 = w;
             let _h: i32 = h;
-            let _size: i64 = (((w) * (h)) as i64);
+            let _size: i32 = ((w) * (h));
             GraphicBufferClass::Init(this, _w, _h, buffer, _size, GBC_Enum_GBC_NONE)
         });
     }
@@ -389,7 +401,7 @@ pub unsafe fn DD_Init(this: *mut Self, mut flags: GBC_Enum) {
         }
         (*this).Allocated = 0;
         (*this).IsDirectDraw = 1;
-        (*this).Offset = Default::default();
+        (*this).Offset = 0;
         (*this).LockCount = 0;
     }
 pub unsafe fn Attach_DD_Surface(this: *mut Self, mut attach_buffer: *mut GraphicBufferClass) {
@@ -405,10 +417,10 @@ pub unsafe fn Init(
         mut w: i32,
         mut h: i32,
         mut buffer: *mut c_void,
-        mut size: i64,
+        mut size: i32,
         mut flags: GBC_Enum,
     ) {
-        (*this).Size = size;
+        (*this).Size = size as i64;
         (*this).Width = w;
         (*this).Height = h;
         if (((flags as i32) & ((GBC_Enum_GBC_VIDEOMEM as i32) | (GBC_Enum_GBC_VISIBLE as i32)))
@@ -421,7 +433,7 @@ pub unsafe fn Init(
                 (*this).Allocated = 0;
             } else {
                 if !((*this).Size != 0) {
-                    (*this).Size = (((w) * (h)) as i64);
+                    (*this).Size = ((w) * (h)) as i64;
                 }
                 (*this).Buffer = (({ let mut __v: ::std::vec::Vec<u8> = ::std::vec::from_elem(0_u8, (0..((*this).Size as usize)).count()); let __p = __v.as_mut_ptr(); ::std::mem::forget(__v); __p }) as *mut c_void);
                 (*this).Allocated = 1;
@@ -429,7 +441,7 @@ pub unsafe fn Init(
             (*this).Offset = ((*this).Buffer as i64).clone();
             (*this).IsDirectDraw = 0;
         }
-        (*this).Pitch = 0_i64;
+        (*this).Pitch = 0;
         (*this).XAdd = 0;
         (*this).XPos = 0;
         (*this).YPos = 0;
@@ -444,8 +456,8 @@ pub unsafe fn Un_Init(this: *mut Self) {
                             &raw mut (*(*this).VideoSurfacePtr),
                             std::ptr::null_mut(),
                         )
-                    }) == (((((1_u64) << (31)) | ((2166_u64) << (16))) | ((450) as u64))
-                        as i64))
+                    }) == (((((1_u32) << (31)) | ((2166_u32) << (16))) | ((450) as u32))
+                        as i32))
                     {
                         if !(*Gbuffer_Focus_Loss_Function_3_get_mut())
                         .is_none()
@@ -474,7 +486,7 @@ pub unsafe fn Un_Init(this: *mut Self) {
         }
     }
 pub unsafe fn Lock(this: *mut Self) -> i32 {
-        let mut result: i64 = 0_i64;
+        let mut result: i32 = 0_i32;
         let mut restore_attempts: i32 = 0;
         if !((*this).IsDirectDraw != 0) {
             return (1);
@@ -506,11 +518,11 @@ pub unsafe fn Lock(this: *mut Self) -> i32 {
                 });
                 'switch: {
                     match { result } {
-                        __v if __v == 0_i64 => {
+                        __v if __v == 0 => {
                             (*this).Offset =
                                 (((*this).VideoSurfaceDescription.lpSurface as u64) as i64);
-                            (*this).Pitch = (*this).VideoSurfaceDescription.lPitch;
-                            (*this).Pitch -= ((*this).Width as i64);
+                            (*this).Pitch = ((*this).VideoSurfaceDescription.lPitch as i64);
+                            (*this).Pitch -= (*this).Width as i64;
                             (*this).LockCount.postfix_inc();
                             (*TotalLocks_67_get_mut())
                                 .postfix_inc();
@@ -518,8 +530,8 @@ pub unsafe fn Lock(this: *mut Self) -> i32 {
                             return (1);
                         }
                         __v if __v
-                            == (((((1_u64) << (31)) | ((2166_u64) << (16))) | ((450) as u64))
-                                as i64) =>
+                            == (((((1_u32) << (31)) | ((2166_u32) << (16))) | ((450) as u32))
+                                as i32) =>
                         {
                             if !(*Gbuffer_Focus_Loss_Function_3_get_mut())
                             .is_none()
@@ -559,12 +571,12 @@ pub unsafe fn Unlock(this: *mut Self) -> i32 {
                     &raw mut (*(*this).VideoSurfacePtr),
                     std::ptr::null_mut(),
                 )
-            }) != (0_i64))
+            }) != (0))
             {
                 (unsafe { Unblock_Mouse(this) });
                 return (0);
             } else {
-                (*this).Offset = Default::default();
+                (*this).Offset = 0;
                 (*this).LockCount.postfix_dec();
                 (unsafe { Unblock_Mouse(this) });
                 return (1);
@@ -587,13 +599,13 @@ unsafe impl<T> Sync for StubSurface_6_SyncCell<T> {}
 unsafe impl<T> Send for StubSurface_6_SyncCell<T> {}
 
 unsafe fn __static_init_StubSurface_6() -> StubSurface_6_SyncCell<DirectDrawSurfaceStub> {
-    StubSurface_6_SyncCell(unsafe { 
+    StubSurface_6_SyncCell(unsafe {
         {
             let mut __v: DirectDrawSurfaceStub = std::mem::zeroed();
-            
+
             __v
         }
-    
+
     })
 }
 
@@ -626,7 +638,7 @@ unsafe impl<T> Sync for StubDD_7_SyncCell<T> {}
 unsafe impl<T> Send for StubDD_7_SyncCell<T> {}
 
 unsafe fn __static_init_StubDD_7() -> StubDD_7_SyncCell<DirectDrawStub> {
-    StubDD_7_SyncCell(unsafe {  <DirectDrawStub>::default() 
+    StubDD_7_SyncCell(unsafe {  <DirectDrawStub>::default()
     })
 }
 
@@ -658,17 +670,17 @@ impl<T> std::ops::Deref for StubLockResult_8_SyncCell<T> {
 unsafe impl<T> Sync for StubLockResult_8_SyncCell<T> {}
 unsafe impl<T> Send for StubLockResult_8_SyncCell<T> {}
 
-unsafe fn __static_init_StubLockResult_8() -> StubLockResult_8_SyncCell<i64> {
-    StubLockResult_8_SyncCell(unsafe {  0_i64 
+unsafe fn __static_init_StubLockResult_8() -> StubLockResult_8_SyncCell<i32> {
+    StubLockResult_8_SyncCell(unsafe {  0
     })
 }
 
 /// The static, initialised exactly once.
-pub static StubLockResult_8: std::sync::OnceLock<StubLockResult_8_SyncCell<i64>> = std::sync::OnceLock::new();
+pub static StubLockResult_8: std::sync::OnceLock<StubLockResult_8_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn StubLockResult_8_get() -> &'static i64 {
+pub unsafe fn StubLockResult_8_get() -> &'static i32 {
     &StubLockResult_8.get_or_init(|| unsafe { __static_init_StubLockResult_8() }).0
 }
 
@@ -676,9 +688,9 @@ pub unsafe fn StubLockResult_8_get() -> &'static i64 {
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn StubLockResult_8_get_mut() -> &'static mut i64 {
+pub unsafe fn StubLockResult_8_get_mut() -> &'static mut i32 {
     let cell = StubLockResult_8.get_or_init(|| unsafe { __static_init_StubLockResult_8() });
-    &mut (*(cell as *const StubLockResult_8_SyncCell<i64> as *mut StubLockResult_8_SyncCell<i64>)).0
+    &mut (*(cell as *const StubLockResult_8_SyncCell<i32> as *mut StubLockResult_8_SyncCell<i32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
@@ -691,17 +703,17 @@ impl<T> std::ops::Deref for StubUnlockResult_9_SyncCell<T> {
 unsafe impl<T> Sync for StubUnlockResult_9_SyncCell<T> {}
 unsafe impl<T> Send for StubUnlockResult_9_SyncCell<T> {}
 
-unsafe fn __static_init_StubUnlockResult_9() -> StubUnlockResult_9_SyncCell<i64> {
-    StubUnlockResult_9_SyncCell(unsafe {  0_i64 
+unsafe fn __static_init_StubUnlockResult_9() -> StubUnlockResult_9_SyncCell<i32> {
+    StubUnlockResult_9_SyncCell(unsafe {  0
     })
 }
 
 /// The static, initialised exactly once.
-pub static StubUnlockResult_9: std::sync::OnceLock<StubUnlockResult_9_SyncCell<i64>> = std::sync::OnceLock::new();
+pub static StubUnlockResult_9: std::sync::OnceLock<StubUnlockResult_9_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn StubUnlockResult_9_get() -> &'static i64 {
+pub unsafe fn StubUnlockResult_9_get() -> &'static i32 {
     &StubUnlockResult_9.get_or_init(|| unsafe { __static_init_StubUnlockResult_9() }).0
 }
 
@@ -709,9 +721,9 @@ pub unsafe fn StubUnlockResult_9_get() -> &'static i64 {
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn StubUnlockResult_9_get_mut() -> &'static mut i64 {
+pub unsafe fn StubUnlockResult_9_get_mut() -> &'static mut i32 {
     let cell = StubUnlockResult_9.get_or_init(|| unsafe { __static_init_StubUnlockResult_9() });
-    &mut (*(cell as *const StubUnlockResult_9_SyncCell<i64> as *mut StubUnlockResult_9_SyncCell<i64>)).0
+    &mut (*(cell as *const StubUnlockResult_9_SyncCell<i32> as *mut StubUnlockResult_9_SyncCell<i32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
@@ -724,17 +736,17 @@ impl<T> std::ops::Deref for StubBltResult_10_SyncCell<T> {
 unsafe impl<T> Sync for StubBltResult_10_SyncCell<T> {}
 unsafe impl<T> Send for StubBltResult_10_SyncCell<T> {}
 
-unsafe fn __static_init_StubBltResult_10() -> StubBltResult_10_SyncCell<i64> {
-    StubBltResult_10_SyncCell(unsafe {  0_i64 
+unsafe fn __static_init_StubBltResult_10() -> StubBltResult_10_SyncCell<i32> {
+    StubBltResult_10_SyncCell(unsafe {  0
     })
 }
 
 /// The static, initialised exactly once.
-pub static StubBltResult_10: std::sync::OnceLock<StubBltResult_10_SyncCell<i64>> = std::sync::OnceLock::new();
+pub static StubBltResult_10: std::sync::OnceLock<StubBltResult_10_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn StubBltResult_10_get() -> &'static i64 {
+pub unsafe fn StubBltResult_10_get() -> &'static i32 {
     &StubBltResult_10.get_or_init(|| unsafe { __static_init_StubBltResult_10() }).0
 }
 
@@ -742,9 +754,9 @@ pub unsafe fn StubBltResult_10_get() -> &'static i64 {
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn StubBltResult_10_get_mut() -> &'static mut i64 {
+pub unsafe fn StubBltResult_10_get_mut() -> &'static mut i32 {
     let cell = StubBltResult_10.get_or_init(|| unsafe { __static_init_StubBltResult_10() });
-    &mut (*(cell as *const StubBltResult_10_SyncCell<i64> as *mut StubBltResult_10_SyncCell<i64>)).0
+    &mut (*(cell as *const StubBltResult_10_SyncCell<i32> as *mut StubBltResult_10_SyncCell<i32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
@@ -758,7 +770,7 @@ unsafe impl<T> Sync for StubSurfacePtr_11_SyncCell<T> {}
 unsafe impl<T> Send for StubSurfacePtr_11_SyncCell<T> {}
 
 unsafe fn __static_init_StubSurfacePtr_11() -> StubSurfacePtr_11_SyncCell<*mut c_void> {
-    StubSurfacePtr_11_SyncCell(unsafe {  std::ptr::null_mut() 
+    StubSurfacePtr_11_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -790,17 +802,17 @@ impl<T> std::ops::Deref for StubPitchValue_12_SyncCell<T> {
 unsafe impl<T> Sync for StubPitchValue_12_SyncCell<T> {}
 unsafe impl<T> Send for StubPitchValue_12_SyncCell<T> {}
 
-unsafe fn __static_init_StubPitchValue_12() -> StubPitchValue_12_SyncCell<i64> {
-    StubPitchValue_12_SyncCell(unsafe {  0_i64 
+unsafe fn __static_init_StubPitchValue_12() -> StubPitchValue_12_SyncCell<i32> {
+    StubPitchValue_12_SyncCell(unsafe {  0
     })
 }
 
 /// The static, initialised exactly once.
-pub static StubPitchValue_12: std::sync::OnceLock<StubPitchValue_12_SyncCell<i64>> = std::sync::OnceLock::new();
+pub static StubPitchValue_12: std::sync::OnceLock<StubPitchValue_12_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn StubPitchValue_12_get() -> &'static i64 {
+pub unsafe fn StubPitchValue_12_get() -> &'static i32 {
     &StubPitchValue_12.get_or_init(|| unsafe { __static_init_StubPitchValue_12() }).0
 }
 
@@ -808,9 +820,9 @@ pub unsafe fn StubPitchValue_12_get() -> &'static i64 {
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn StubPitchValue_12_get_mut() -> &'static mut i64 {
+pub unsafe fn StubPitchValue_12_get_mut() -> &'static mut i32 {
     let cell = StubPitchValue_12.get_or_init(|| unsafe { __static_init_StubPitchValue_12() });
-    &mut (*(cell as *const StubPitchValue_12_SyncCell<i64> as *mut StubPitchValue_12_SyncCell<i64>)).0
+    &mut (*(cell as *const StubPitchValue_12_SyncCell<i32> as *mut StubPitchValue_12_SyncCell<i32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
@@ -824,7 +836,7 @@ unsafe impl<T> Sync for CreateCalls_13_SyncCell<T> {}
 unsafe impl<T> Send for CreateCalls_13_SyncCell<T> {}
 
 unsafe fn __static_init_CreateCalls_13() -> CreateCalls_13_SyncCell<i32> {
-    CreateCalls_13_SyncCell(unsafe {  0 
+    CreateCalls_13_SyncCell(unsafe {  0
     })
 }
 
@@ -856,17 +868,17 @@ impl<T> std::ops::Deref for CreateDescFlags_14_SyncCell<T> {
 unsafe impl<T> Sync for CreateDescFlags_14_SyncCell<T> {}
 unsafe impl<T> Send for CreateDescFlags_14_SyncCell<T> {}
 
-unsafe fn __static_init_CreateDescFlags_14() -> CreateDescFlags_14_SyncCell<u64> {
-    CreateDescFlags_14_SyncCell(unsafe {  0_u64 
+unsafe fn __static_init_CreateDescFlags_14() -> CreateDescFlags_14_SyncCell<u32> {
+    CreateDescFlags_14_SyncCell(unsafe {  0_u32
     })
 }
 
 /// The static, initialised exactly once.
-pub static CreateDescFlags_14: std::sync::OnceLock<CreateDescFlags_14_SyncCell<u64>> = std::sync::OnceLock::new();
+pub static CreateDescFlags_14: std::sync::OnceLock<CreateDescFlags_14_SyncCell<u32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn CreateDescFlags_14_get() -> &'static u64 {
+pub unsafe fn CreateDescFlags_14_get() -> &'static u32 {
     &CreateDescFlags_14.get_or_init(|| unsafe { __static_init_CreateDescFlags_14() }).0
 }
 
@@ -874,9 +886,9 @@ pub unsafe fn CreateDescFlags_14_get() -> &'static u64 {
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn CreateDescFlags_14_get_mut() -> &'static mut u64 {
+pub unsafe fn CreateDescFlags_14_get_mut() -> &'static mut u32 {
     let cell = CreateDescFlags_14.get_or_init(|| unsafe { __static_init_CreateDescFlags_14() });
-    &mut (*(cell as *const CreateDescFlags_14_SyncCell<u64> as *mut CreateDescFlags_14_SyncCell<u64>)).0
+    &mut (*(cell as *const CreateDescFlags_14_SyncCell<u32> as *mut CreateDescFlags_14_SyncCell<u32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
@@ -889,17 +901,17 @@ impl<T> std::ops::Deref for CreateDescCaps_15_SyncCell<T> {
 unsafe impl<T> Sync for CreateDescCaps_15_SyncCell<T> {}
 unsafe impl<T> Send for CreateDescCaps_15_SyncCell<T> {}
 
-unsafe fn __static_init_CreateDescCaps_15() -> CreateDescCaps_15_SyncCell<u64> {
-    CreateDescCaps_15_SyncCell(unsafe {  0_u64 
+unsafe fn __static_init_CreateDescCaps_15() -> CreateDescCaps_15_SyncCell<u32> {
+    CreateDescCaps_15_SyncCell(unsafe {  0_u32
     })
 }
 
 /// The static, initialised exactly once.
-pub static CreateDescCaps_15: std::sync::OnceLock<CreateDescCaps_15_SyncCell<u64>> = std::sync::OnceLock::new();
+pub static CreateDescCaps_15: std::sync::OnceLock<CreateDescCaps_15_SyncCell<u32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn CreateDescCaps_15_get() -> &'static u64 {
+pub unsafe fn CreateDescCaps_15_get() -> &'static u32 {
     &CreateDescCaps_15.get_or_init(|| unsafe { __static_init_CreateDescCaps_15() }).0
 }
 
@@ -907,9 +919,9 @@ pub unsafe fn CreateDescCaps_15_get() -> &'static u64 {
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn CreateDescCaps_15_get_mut() -> &'static mut u64 {
+pub unsafe fn CreateDescCaps_15_get_mut() -> &'static mut u32 {
     let cell = CreateDescCaps_15.get_or_init(|| unsafe { __static_init_CreateDescCaps_15() });
-    &mut (*(cell as *const CreateDescCaps_15_SyncCell<u64> as *mut CreateDescCaps_15_SyncCell<u64>)).0
+    &mut (*(cell as *const CreateDescCaps_15_SyncCell<u32> as *mut CreateDescCaps_15_SyncCell<u32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
@@ -922,17 +934,17 @@ impl<T> std::ops::Deref for CreateDescHeight_16_SyncCell<T> {
 unsafe impl<T> Sync for CreateDescHeight_16_SyncCell<T> {}
 unsafe impl<T> Send for CreateDescHeight_16_SyncCell<T> {}
 
-unsafe fn __static_init_CreateDescHeight_16() -> CreateDescHeight_16_SyncCell<u64> {
-    CreateDescHeight_16_SyncCell(unsafe {  0_u64 
+unsafe fn __static_init_CreateDescHeight_16() -> CreateDescHeight_16_SyncCell<u32> {
+    CreateDescHeight_16_SyncCell(unsafe {  0_u32
     })
 }
 
 /// The static, initialised exactly once.
-pub static CreateDescHeight_16: std::sync::OnceLock<CreateDescHeight_16_SyncCell<u64>> = std::sync::OnceLock::new();
+pub static CreateDescHeight_16: std::sync::OnceLock<CreateDescHeight_16_SyncCell<u32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn CreateDescHeight_16_get() -> &'static u64 {
+pub unsafe fn CreateDescHeight_16_get() -> &'static u32 {
     &CreateDescHeight_16.get_or_init(|| unsafe { __static_init_CreateDescHeight_16() }).0
 }
 
@@ -940,9 +952,9 @@ pub unsafe fn CreateDescHeight_16_get() -> &'static u64 {
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn CreateDescHeight_16_get_mut() -> &'static mut u64 {
+pub unsafe fn CreateDescHeight_16_get_mut() -> &'static mut u32 {
     let cell = CreateDescHeight_16.get_or_init(|| unsafe { __static_init_CreateDescHeight_16() });
-    &mut (*(cell as *const CreateDescHeight_16_SyncCell<u64> as *mut CreateDescHeight_16_SyncCell<u64>)).0
+    &mut (*(cell as *const CreateDescHeight_16_SyncCell<u32> as *mut CreateDescHeight_16_SyncCell<u32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
@@ -955,17 +967,17 @@ impl<T> std::ops::Deref for CreateDescWidth_17_SyncCell<T> {
 unsafe impl<T> Sync for CreateDescWidth_17_SyncCell<T> {}
 unsafe impl<T> Send for CreateDescWidth_17_SyncCell<T> {}
 
-unsafe fn __static_init_CreateDescWidth_17() -> CreateDescWidth_17_SyncCell<u64> {
-    CreateDescWidth_17_SyncCell(unsafe {  0_u64 
+unsafe fn __static_init_CreateDescWidth_17() -> CreateDescWidth_17_SyncCell<u32> {
+    CreateDescWidth_17_SyncCell(unsafe {  0_u32
     })
 }
 
 /// The static, initialised exactly once.
-pub static CreateDescWidth_17: std::sync::OnceLock<CreateDescWidth_17_SyncCell<u64>> = std::sync::OnceLock::new();
+pub static CreateDescWidth_17: std::sync::OnceLock<CreateDescWidth_17_SyncCell<u32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn CreateDescWidth_17_get() -> &'static u64 {
+pub unsafe fn CreateDescWidth_17_get() -> &'static u32 {
     &CreateDescWidth_17.get_or_init(|| unsafe { __static_init_CreateDescWidth_17() }).0
 }
 
@@ -973,9 +985,9 @@ pub unsafe fn CreateDescWidth_17_get() -> &'static u64 {
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn CreateDescWidth_17_get_mut() -> &'static mut u64 {
+pub unsafe fn CreateDescWidth_17_get_mut() -> &'static mut u32 {
     let cell = CreateDescWidth_17.get_or_init(|| unsafe { __static_init_CreateDescWidth_17() });
-    &mut (*(cell as *const CreateDescWidth_17_SyncCell<u64> as *mut CreateDescWidth_17_SyncCell<u64>)).0
+    &mut (*(cell as *const CreateDescWidth_17_SyncCell<u32> as *mut CreateDescWidth_17_SyncCell<u32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
@@ -988,17 +1000,17 @@ impl<T> std::ops::Deref for CreateDescSize_18_SyncCell<T> {
 unsafe impl<T> Sync for CreateDescSize_18_SyncCell<T> {}
 unsafe impl<T> Send for CreateDescSize_18_SyncCell<T> {}
 
-unsafe fn __static_init_CreateDescSize_18() -> CreateDescSize_18_SyncCell<u64> {
-    CreateDescSize_18_SyncCell(unsafe {  0_u64 
+unsafe fn __static_init_CreateDescSize_18() -> CreateDescSize_18_SyncCell<u32> {
+    CreateDescSize_18_SyncCell(unsafe {  0_u32
     })
 }
 
 /// The static, initialised exactly once.
-pub static CreateDescSize_18: std::sync::OnceLock<CreateDescSize_18_SyncCell<u64>> = std::sync::OnceLock::new();
+pub static CreateDescSize_18: std::sync::OnceLock<CreateDescSize_18_SyncCell<u32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn CreateDescSize_18_get() -> &'static u64 {
+pub unsafe fn CreateDescSize_18_get() -> &'static u32 {
     &CreateDescSize_18.get_or_init(|| unsafe { __static_init_CreateDescSize_18() }).0
 }
 
@@ -1006,9 +1018,9 @@ pub unsafe fn CreateDescSize_18_get() -> &'static u64 {
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn CreateDescSize_18_get_mut() -> &'static mut u64 {
+pub unsafe fn CreateDescSize_18_get_mut() -> &'static mut u32 {
     let cell = CreateDescSize_18.get_or_init(|| unsafe { __static_init_CreateDescSize_18() });
-    &mut (*(cell as *const CreateDescSize_18_SyncCell<u64> as *mut CreateDescSize_18_SyncCell<u64>)).0
+    &mut (*(cell as *const CreateDescSize_18_SyncCell<u32> as *mut CreateDescSize_18_SyncCell<u32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
@@ -1022,7 +1034,7 @@ unsafe impl<T> Sync for AddCalls_19_SyncCell<T> {}
 unsafe impl<T> Send for AddCalls_19_SyncCell<T> {}
 
 unsafe fn __static_init_AddCalls_19() -> AddCalls_19_SyncCell<i32> {
-    AddCalls_19_SyncCell(unsafe {  0 
+    AddCalls_19_SyncCell(unsafe {  0
     })
 }
 
@@ -1055,7 +1067,7 @@ unsafe impl<T> Sync for RemoveCalls_20_SyncCell<T> {}
 unsafe impl<T> Send for RemoveCalls_20_SyncCell<T> {}
 
 unsafe fn __static_init_RemoveCalls_20() -> RemoveCalls_20_SyncCell<i32> {
-    RemoveCalls_20_SyncCell(unsafe {  0 
+    RemoveCalls_20_SyncCell(unsafe {  0
     })
 }
 
@@ -1088,7 +1100,7 @@ unsafe impl<T> Sync for RestoreCalls_21_SyncCell<T> {}
 unsafe impl<T> Send for RestoreCalls_21_SyncCell<T> {}
 
 unsafe fn __static_init_RestoreCalls_21() -> RestoreCalls_21_SyncCell<i32> {
-    RestoreCalls_21_SyncCell(unsafe {  0 
+    RestoreCalls_21_SyncCell(unsafe {  0
     })
 }
 
@@ -1121,7 +1133,7 @@ unsafe impl<T> Sync for SurfaceLockCalls_22_SyncCell<T> {}
 unsafe impl<T> Send for SurfaceLockCalls_22_SyncCell<T> {}
 
 unsafe fn __static_init_SurfaceLockCalls_22() -> SurfaceLockCalls_22_SyncCell<i32> {
-    SurfaceLockCalls_22_SyncCell(unsafe {  0 
+    SurfaceLockCalls_22_SyncCell(unsafe {  0
     })
 }
 
@@ -1154,7 +1166,7 @@ unsafe impl<T> Sync for SurfaceUnlockCalls_23_SyncCell<T> {}
 unsafe impl<T> Send for SurfaceUnlockCalls_23_SyncCell<T> {}
 
 unsafe fn __static_init_SurfaceUnlockCalls_23() -> SurfaceUnlockCalls_23_SyncCell<i32> {
-    SurfaceUnlockCalls_23_SyncCell(unsafe {  0 
+    SurfaceUnlockCalls_23_SyncCell(unsafe {  0
     })
 }
 
@@ -1187,7 +1199,7 @@ unsafe impl<T> Sync for BltCalls_24_SyncCell<T> {}
 unsafe impl<T> Send for BltCalls_24_SyncCell<T> {}
 
 unsafe fn __static_init_BltCalls_24() -> BltCalls_24_SyncCell<i32> {
-    BltCalls_24_SyncCell(unsafe {  0 
+    BltCalls_24_SyncCell(unsafe {  0
     })
 }
 
@@ -1219,17 +1231,17 @@ impl<T> std::ops::Deref for BltFlags_25_SyncCell<T> {
 unsafe impl<T> Sync for BltFlags_25_SyncCell<T> {}
 unsafe impl<T> Send for BltFlags_25_SyncCell<T> {}
 
-unsafe fn __static_init_BltFlags_25() -> BltFlags_25_SyncCell<u64> {
-    BltFlags_25_SyncCell(unsafe {  0_u64 
+unsafe fn __static_init_BltFlags_25() -> BltFlags_25_SyncCell<u32> {
+    BltFlags_25_SyncCell(unsafe {  0_u32
     })
 }
 
 /// The static, initialised exactly once.
-pub static BltFlags_25: std::sync::OnceLock<BltFlags_25_SyncCell<u64>> = std::sync::OnceLock::new();
+pub static BltFlags_25: std::sync::OnceLock<BltFlags_25_SyncCell<u32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn BltFlags_25_get() -> &'static u64 {
+pub unsafe fn BltFlags_25_get() -> &'static u32 {
     &BltFlags_25.get_or_init(|| unsafe { __static_init_BltFlags_25() }).0
 }
 
@@ -1237,9 +1249,9 @@ pub unsafe fn BltFlags_25_get() -> &'static u64 {
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn BltFlags_25_get_mut() -> &'static mut u64 {
+pub unsafe fn BltFlags_25_get_mut() -> &'static mut u32 {
     let cell = BltFlags_25.get_or_init(|| unsafe { __static_init_BltFlags_25() });
-    &mut (*(cell as *const BltFlags_25_SyncCell<u64> as *mut BltFlags_25_SyncCell<u64>)).0
+    &mut (*(cell as *const BltFlags_25_SyncCell<u32> as *mut BltFlags_25_SyncCell<u32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
@@ -1252,17 +1264,17 @@ impl<T> std::ops::Deref for BltDestLeft_26_SyncCell<T> {
 unsafe impl<T> Sync for BltDestLeft_26_SyncCell<T> {}
 unsafe impl<T> Send for BltDestLeft_26_SyncCell<T> {}
 
-unsafe fn __static_init_BltDestLeft_26() -> BltDestLeft_26_SyncCell<i64> {
-    BltDestLeft_26_SyncCell(unsafe {  0_i64 
+unsafe fn __static_init_BltDestLeft_26() -> BltDestLeft_26_SyncCell<i32> {
+    BltDestLeft_26_SyncCell(unsafe {  0
     })
 }
 
 /// The static, initialised exactly once.
-pub static BltDestLeft_26: std::sync::OnceLock<BltDestLeft_26_SyncCell<i64>> = std::sync::OnceLock::new();
+pub static BltDestLeft_26: std::sync::OnceLock<BltDestLeft_26_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn BltDestLeft_26_get() -> &'static i64 {
+pub unsafe fn BltDestLeft_26_get() -> &'static i32 {
     &BltDestLeft_26.get_or_init(|| unsafe { __static_init_BltDestLeft_26() }).0
 }
 
@@ -1270,9 +1282,9 @@ pub unsafe fn BltDestLeft_26_get() -> &'static i64 {
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn BltDestLeft_26_get_mut() -> &'static mut i64 {
+pub unsafe fn BltDestLeft_26_get_mut() -> &'static mut i32 {
     let cell = BltDestLeft_26.get_or_init(|| unsafe { __static_init_BltDestLeft_26() });
-    &mut (*(cell as *const BltDestLeft_26_SyncCell<i64> as *mut BltDestLeft_26_SyncCell<i64>)).0
+    &mut (*(cell as *const BltDestLeft_26_SyncCell<i32> as *mut BltDestLeft_26_SyncCell<i32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
@@ -1285,17 +1297,17 @@ impl<T> std::ops::Deref for BltDestTop_27_SyncCell<T> {
 unsafe impl<T> Sync for BltDestTop_27_SyncCell<T> {}
 unsafe impl<T> Send for BltDestTop_27_SyncCell<T> {}
 
-unsafe fn __static_init_BltDestTop_27() -> BltDestTop_27_SyncCell<i64> {
-    BltDestTop_27_SyncCell(unsafe {  0_i64 
+unsafe fn __static_init_BltDestTop_27() -> BltDestTop_27_SyncCell<i32> {
+    BltDestTop_27_SyncCell(unsafe {  0
     })
 }
 
 /// The static, initialised exactly once.
-pub static BltDestTop_27: std::sync::OnceLock<BltDestTop_27_SyncCell<i64>> = std::sync::OnceLock::new();
+pub static BltDestTop_27: std::sync::OnceLock<BltDestTop_27_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn BltDestTop_27_get() -> &'static i64 {
+pub unsafe fn BltDestTop_27_get() -> &'static i32 {
     &BltDestTop_27.get_or_init(|| unsafe { __static_init_BltDestTop_27() }).0
 }
 
@@ -1303,9 +1315,9 @@ pub unsafe fn BltDestTop_27_get() -> &'static i64 {
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn BltDestTop_27_get_mut() -> &'static mut i64 {
+pub unsafe fn BltDestTop_27_get_mut() -> &'static mut i32 {
     let cell = BltDestTop_27.get_or_init(|| unsafe { __static_init_BltDestTop_27() });
-    &mut (*(cell as *const BltDestTop_27_SyncCell<i64> as *mut BltDestTop_27_SyncCell<i64>)).0
+    &mut (*(cell as *const BltDestTop_27_SyncCell<i32> as *mut BltDestTop_27_SyncCell<i32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
@@ -1318,17 +1330,17 @@ impl<T> std::ops::Deref for BltDestRight_28_SyncCell<T> {
 unsafe impl<T> Sync for BltDestRight_28_SyncCell<T> {}
 unsafe impl<T> Send for BltDestRight_28_SyncCell<T> {}
 
-unsafe fn __static_init_BltDestRight_28() -> BltDestRight_28_SyncCell<i64> {
-    BltDestRight_28_SyncCell(unsafe {  0_i64 
+unsafe fn __static_init_BltDestRight_28() -> BltDestRight_28_SyncCell<i32> {
+    BltDestRight_28_SyncCell(unsafe {  0
     })
 }
 
 /// The static, initialised exactly once.
-pub static BltDestRight_28: std::sync::OnceLock<BltDestRight_28_SyncCell<i64>> = std::sync::OnceLock::new();
+pub static BltDestRight_28: std::sync::OnceLock<BltDestRight_28_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn BltDestRight_28_get() -> &'static i64 {
+pub unsafe fn BltDestRight_28_get() -> &'static i32 {
     &BltDestRight_28.get_or_init(|| unsafe { __static_init_BltDestRight_28() }).0
 }
 
@@ -1336,9 +1348,9 @@ pub unsafe fn BltDestRight_28_get() -> &'static i64 {
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn BltDestRight_28_get_mut() -> &'static mut i64 {
+pub unsafe fn BltDestRight_28_get_mut() -> &'static mut i32 {
     let cell = BltDestRight_28.get_or_init(|| unsafe { __static_init_BltDestRight_28() });
-    &mut (*(cell as *const BltDestRight_28_SyncCell<i64> as *mut BltDestRight_28_SyncCell<i64>)).0
+    &mut (*(cell as *const BltDestRight_28_SyncCell<i32> as *mut BltDestRight_28_SyncCell<i32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
@@ -1351,17 +1363,17 @@ impl<T> std::ops::Deref for BltDestBottom_29_SyncCell<T> {
 unsafe impl<T> Sync for BltDestBottom_29_SyncCell<T> {}
 unsafe impl<T> Send for BltDestBottom_29_SyncCell<T> {}
 
-unsafe fn __static_init_BltDestBottom_29() -> BltDestBottom_29_SyncCell<i64> {
-    BltDestBottom_29_SyncCell(unsafe {  0_i64 
+unsafe fn __static_init_BltDestBottom_29() -> BltDestBottom_29_SyncCell<i32> {
+    BltDestBottom_29_SyncCell(unsafe {  0
     })
 }
 
 /// The static, initialised exactly once.
-pub static BltDestBottom_29: std::sync::OnceLock<BltDestBottom_29_SyncCell<i64>> = std::sync::OnceLock::new();
+pub static BltDestBottom_29: std::sync::OnceLock<BltDestBottom_29_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn BltDestBottom_29_get() -> &'static i64 {
+pub unsafe fn BltDestBottom_29_get() -> &'static i32 {
     &BltDestBottom_29.get_or_init(|| unsafe { __static_init_BltDestBottom_29() }).0
 }
 
@@ -1369,9 +1381,9 @@ pub unsafe fn BltDestBottom_29_get() -> &'static i64 {
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn BltDestBottom_29_get_mut() -> &'static mut i64 {
+pub unsafe fn BltDestBottom_29_get_mut() -> &'static mut i32 {
     let cell = BltDestBottom_29.get_or_init(|| unsafe { __static_init_BltDestBottom_29() });
-    &mut (*(cell as *const BltDestBottom_29_SyncCell<i64> as *mut BltDestBottom_29_SyncCell<i64>)).0
+    &mut (*(cell as *const BltDestBottom_29_SyncCell<i32> as *mut BltDestBottom_29_SyncCell<i32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
@@ -1384,17 +1396,17 @@ impl<T> std::ops::Deref for BltSrcLeft_30_SyncCell<T> {
 unsafe impl<T> Sync for BltSrcLeft_30_SyncCell<T> {}
 unsafe impl<T> Send for BltSrcLeft_30_SyncCell<T> {}
 
-unsafe fn __static_init_BltSrcLeft_30() -> BltSrcLeft_30_SyncCell<i64> {
-    BltSrcLeft_30_SyncCell(unsafe {  0_i64 
+unsafe fn __static_init_BltSrcLeft_30() -> BltSrcLeft_30_SyncCell<i32> {
+    BltSrcLeft_30_SyncCell(unsafe {  0
     })
 }
 
 /// The static, initialised exactly once.
-pub static BltSrcLeft_30: std::sync::OnceLock<BltSrcLeft_30_SyncCell<i64>> = std::sync::OnceLock::new();
+pub static BltSrcLeft_30: std::sync::OnceLock<BltSrcLeft_30_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn BltSrcLeft_30_get() -> &'static i64 {
+pub unsafe fn BltSrcLeft_30_get() -> &'static i32 {
     &BltSrcLeft_30.get_or_init(|| unsafe { __static_init_BltSrcLeft_30() }).0
 }
 
@@ -1402,9 +1414,9 @@ pub unsafe fn BltSrcLeft_30_get() -> &'static i64 {
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn BltSrcLeft_30_get_mut() -> &'static mut i64 {
+pub unsafe fn BltSrcLeft_30_get_mut() -> &'static mut i32 {
     let cell = BltSrcLeft_30.get_or_init(|| unsafe { __static_init_BltSrcLeft_30() });
-    &mut (*(cell as *const BltSrcLeft_30_SyncCell<i64> as *mut BltSrcLeft_30_SyncCell<i64>)).0
+    &mut (*(cell as *const BltSrcLeft_30_SyncCell<i32> as *mut BltSrcLeft_30_SyncCell<i32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
@@ -1417,17 +1429,17 @@ impl<T> std::ops::Deref for BltSrcTop_31_SyncCell<T> {
 unsafe impl<T> Sync for BltSrcTop_31_SyncCell<T> {}
 unsafe impl<T> Send for BltSrcTop_31_SyncCell<T> {}
 
-unsafe fn __static_init_BltSrcTop_31() -> BltSrcTop_31_SyncCell<i64> {
-    BltSrcTop_31_SyncCell(unsafe {  0_i64 
+unsafe fn __static_init_BltSrcTop_31() -> BltSrcTop_31_SyncCell<i32> {
+    BltSrcTop_31_SyncCell(unsafe {  0
     })
 }
 
 /// The static, initialised exactly once.
-pub static BltSrcTop_31: std::sync::OnceLock<BltSrcTop_31_SyncCell<i64>> = std::sync::OnceLock::new();
+pub static BltSrcTop_31: std::sync::OnceLock<BltSrcTop_31_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn BltSrcTop_31_get() -> &'static i64 {
+pub unsafe fn BltSrcTop_31_get() -> &'static i32 {
     &BltSrcTop_31.get_or_init(|| unsafe { __static_init_BltSrcTop_31() }).0
 }
 
@@ -1435,9 +1447,9 @@ pub unsafe fn BltSrcTop_31_get() -> &'static i64 {
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn BltSrcTop_31_get_mut() -> &'static mut i64 {
+pub unsafe fn BltSrcTop_31_get_mut() -> &'static mut i32 {
     let cell = BltSrcTop_31.get_or_init(|| unsafe { __static_init_BltSrcTop_31() });
-    &mut (*(cell as *const BltSrcTop_31_SyncCell<i64> as *mut BltSrcTop_31_SyncCell<i64>)).0
+    &mut (*(cell as *const BltSrcTop_31_SyncCell<i32> as *mut BltSrcTop_31_SyncCell<i32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
@@ -1450,17 +1462,17 @@ impl<T> std::ops::Deref for BltSrcRight_32_SyncCell<T> {
 unsafe impl<T> Sync for BltSrcRight_32_SyncCell<T> {}
 unsafe impl<T> Send for BltSrcRight_32_SyncCell<T> {}
 
-unsafe fn __static_init_BltSrcRight_32() -> BltSrcRight_32_SyncCell<i64> {
-    BltSrcRight_32_SyncCell(unsafe {  0_i64 
+unsafe fn __static_init_BltSrcRight_32() -> BltSrcRight_32_SyncCell<i32> {
+    BltSrcRight_32_SyncCell(unsafe {  0
     })
 }
 
 /// The static, initialised exactly once.
-pub static BltSrcRight_32: std::sync::OnceLock<BltSrcRight_32_SyncCell<i64>> = std::sync::OnceLock::new();
+pub static BltSrcRight_32: std::sync::OnceLock<BltSrcRight_32_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn BltSrcRight_32_get() -> &'static i64 {
+pub unsafe fn BltSrcRight_32_get() -> &'static i32 {
     &BltSrcRight_32.get_or_init(|| unsafe { __static_init_BltSrcRight_32() }).0
 }
 
@@ -1468,9 +1480,9 @@ pub unsafe fn BltSrcRight_32_get() -> &'static i64 {
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn BltSrcRight_32_get_mut() -> &'static mut i64 {
+pub unsafe fn BltSrcRight_32_get_mut() -> &'static mut i32 {
     let cell = BltSrcRight_32.get_or_init(|| unsafe { __static_init_BltSrcRight_32() });
-    &mut (*(cell as *const BltSrcRight_32_SyncCell<i64> as *mut BltSrcRight_32_SyncCell<i64>)).0
+    &mut (*(cell as *const BltSrcRight_32_SyncCell<i32> as *mut BltSrcRight_32_SyncCell<i32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
@@ -1483,17 +1495,17 @@ impl<T> std::ops::Deref for BltSrcBottom_33_SyncCell<T> {
 unsafe impl<T> Sync for BltSrcBottom_33_SyncCell<T> {}
 unsafe impl<T> Send for BltSrcBottom_33_SyncCell<T> {}
 
-unsafe fn __static_init_BltSrcBottom_33() -> BltSrcBottom_33_SyncCell<i64> {
-    BltSrcBottom_33_SyncCell(unsafe {  0_i64 
+unsafe fn __static_init_BltSrcBottom_33() -> BltSrcBottom_33_SyncCell<i32> {
+    BltSrcBottom_33_SyncCell(unsafe {  0
     })
 }
 
 /// The static, initialised exactly once.
-pub static BltSrcBottom_33: std::sync::OnceLock<BltSrcBottom_33_SyncCell<i64>> = std::sync::OnceLock::new();
+pub static BltSrcBottom_33: std::sync::OnceLock<BltSrcBottom_33_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn BltSrcBottom_33_get() -> &'static i64 {
+pub unsafe fn BltSrcBottom_33_get() -> &'static i32 {
     &BltSrcBottom_33.get_or_init(|| unsafe { __static_init_BltSrcBottom_33() }).0
 }
 
@@ -1501,9 +1513,9 @@ pub unsafe fn BltSrcBottom_33_get() -> &'static i64 {
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn BltSrcBottom_33_get_mut() -> &'static mut i64 {
+pub unsafe fn BltSrcBottom_33_get_mut() -> &'static mut i32 {
     let cell = BltSrcBottom_33.get_or_init(|| unsafe { __static_init_BltSrcBottom_33() });
-    &mut (*(cell as *const BltSrcBottom_33_SyncCell<i64> as *mut BltSrcBottom_33_SyncCell<i64>)).0
+    &mut (*(cell as *const BltSrcBottom_33_SyncCell<i32> as *mut BltSrcBottom_33_SyncCell<i32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
@@ -1517,7 +1529,7 @@ unsafe impl<T> Sync for ReleaseCalls_34_SyncCell<T> {}
 unsafe impl<T> Send for ReleaseCalls_34_SyncCell<T> {}
 
 unsafe fn __static_init_ReleaseCalls_34() -> ReleaseCalls_34_SyncCell<i32> {
-    ReleaseCalls_34_SyncCell(unsafe {  0 
+    ReleaseCalls_34_SyncCell(unsafe {  0
     })
 }
 
@@ -1550,7 +1562,7 @@ unsafe impl<T> Sync for AttachSurfaceCalls_35_SyncCell<T> {}
 unsafe impl<T> Send for AttachSurfaceCalls_35_SyncCell<T> {}
 
 unsafe fn __static_init_AttachSurfaceCalls_35() -> AttachSurfaceCalls_35_SyncCell<i32> {
-    AttachSurfaceCalls_35_SyncCell(unsafe {  0 
+    AttachSurfaceCalls_35_SyncCell(unsafe {  0
     })
 }
 
@@ -1583,7 +1595,7 @@ unsafe impl<T> Sync for BlockCalls_36_SyncCell<T> {}
 unsafe impl<T> Send for BlockCalls_36_SyncCell<T> {}
 
 unsafe fn __static_init_BlockCalls_36() -> BlockCalls_36_SyncCell<i32> {
-    BlockCalls_36_SyncCell(unsafe {  0 
+    BlockCalls_36_SyncCell(unsafe {  0
     })
 }
 
@@ -1616,7 +1628,7 @@ unsafe impl<T> Sync for UnblockCalls_37_SyncCell<T> {}
 unsafe impl<T> Send for UnblockCalls_37_SyncCell<T> {}
 
 unsafe fn __static_init_UnblockCalls_37() -> UnblockCalls_37_SyncCell<i32> {
-    UnblockCalls_37_SyncCell(unsafe {  0 
+    UnblockCalls_37_SyncCell(unsafe {  0
     })
 }
 
@@ -1649,9 +1661,9 @@ unsafe impl<T> Sync for DirectDrawObject_0_SyncCell<T> {}
 unsafe impl<T> Send for DirectDrawObject_0_SyncCell<T> {}
 
 unsafe fn __static_init_DirectDrawObject_0() -> DirectDrawObject_0_SyncCell<*mut DirectDrawStub> {
-    DirectDrawObject_0_SyncCell(unsafe { 
+    DirectDrawObject_0_SyncCell(unsafe {
         (&raw mut (*StubDD_7_get_mut()) as *mut DirectDrawStub)
-    
+
     })
 }
 
@@ -1684,7 +1696,7 @@ unsafe impl<T> Sync for PaletteSurface_1_SyncCell<T> {}
 unsafe impl<T> Send for PaletteSurface_1_SyncCell<T> {}
 
 unsafe fn __static_init_PaletteSurface_1() -> PaletteSurface_1_SyncCell<*mut DirectDrawSurfaceStub> {
-    PaletteSurface_1_SyncCell(unsafe {  std::ptr::null_mut() 
+    PaletteSurface_1_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -1718,7 +1730,7 @@ unsafe impl<T> Send for Gbuffer_Focus_Loss_Function_3_SyncCell<T> {}
 
 unsafe fn __static_init_Gbuffer_Focus_Loss_Function_3() -> Gbuffer_Focus_Loss_Function_3_SyncCell<Option<
 unsafe fn()>> {
-    Gbuffer_Focus_Loss_Function_3_SyncCell(unsafe {  None 
+    Gbuffer_Focus_Loss_Function_3_SyncCell(unsafe {  None
     })
 }
 
@@ -1756,7 +1768,7 @@ unsafe impl<T> Sync for GameInFocus_4_SyncCell<T> {}
 unsafe impl<T> Send for GameInFocus_4_SyncCell<T> {}
 
 unsafe fn __static_init_GameInFocus_4() -> GameInFocus_4_SyncCell<bool> {
-    GameInFocus_4_SyncCell(unsafe {  true 
+    GameInFocus_4_SyncCell(unsafe {  true
     })
 }
 
@@ -1789,7 +1801,7 @@ unsafe impl<T> Sync for LogicPage_5_SyncCell<T> {}
 unsafe impl<T> Send for LogicPage_5_SyncCell<T> {}
 
 unsafe fn __static_init_LogicPage_5() -> LogicPage_5_SyncCell<*mut GraphicViewPortClass> {
-    LogicPage_5_SyncCell(unsafe {  std::ptr::null_mut() 
+    LogicPage_5_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -1822,13 +1834,13 @@ unsafe impl<T> Sync for AllSurfaces_2_SyncCell<T> {}
 unsafe impl<T> Send for AllSurfaces_2_SyncCell<T> {}
 
 unsafe fn __static_init_AllSurfaces_2() -> AllSurfaces_2_SyncCell<SurfaceMonitorClass> {
-    AllSurfaces_2_SyncCell(unsafe { 
+    AllSurfaces_2_SyncCell(unsafe {
         {
             let mut __v: SurfaceMonitorClass = std::mem::zeroed();
-            
+
             __v
         }
-    
+
     })
 }
 
@@ -1856,19 +1868,20 @@ pub unsafe fn Lock(
         mut desc: *mut DDSURFACEDESC,
         mut flags: u64,
         mut reserved2: *mut c_void,
-    ) -> i64 {
+    ) -> i32 {
         (*SurfaceLockCalls_22_get_mut()).postfix_inc();
-        if ((*StubLockResult_8_get_mut()) == (0_i64))
+        if ((*StubLockResult_8_get_mut()) == (0))
             && (!(desc).is_null())
         {
             (*desc).lpSurface = (*StubSurfacePtr_11_get_mut());
-            (*desc).lPitch = (*StubPitchValue_12_get_mut());
+            (*desc).lPitch =
+                ((*StubPitchValue_12_get_mut()) as i64);
         }
-        return ((*StubLockResult_8_get_mut()) as i64);
+        return ((*StubLockResult_8_get_mut()) as i32);
     }
-pub unsafe fn Unlock(this: *mut Self, mut reserved: *mut c_void) -> i64 {
+pub unsafe fn Unlock(this: *mut Self, mut reserved: *mut c_void) -> i32 {
         (*SurfaceUnlockCalls_23_get_mut()).postfix_inc();
-        return ((*StubUnlockResult_9_get_mut()) as i64);
+        return ((*StubUnlockResult_9_get_mut()) as i32);
     }
 pub unsafe fn Blt(
         this: *mut Self,
@@ -1877,30 +1890,37 @@ pub unsafe fn Blt(
         mut src_rect: *mut tagRECT,
         mut flags: u64,
         mut reserved: *mut c_void,
-    ) -> i64 {
+    ) -> i32 {
         (*BltCalls_24_get_mut()).postfix_inc();
-        (*BltFlags_25_get_mut()) = flags;
+        (*BltFlags_25_get_mut()) = (flags as u32);
         if !(dest_rect).is_null() {
-            (*BltDestLeft_26_get_mut()) = (*dest_rect).left;
-            (*BltDestTop_27_get_mut()) = (*dest_rect).top;
-            (*BltDestRight_28_get_mut()) = (*dest_rect).right;
+            (*BltDestLeft_26_get_mut()) =
+                ((*dest_rect).left as i32);
+            (*BltDestTop_27_get_mut()) =
+                ((*dest_rect).top as i32);
+            (*BltDestRight_28_get_mut()) =
+                ((*dest_rect).right as i32);
             (*BltDestBottom_29_get_mut()) =
-                (*dest_rect).bottom;
+                ((*dest_rect).bottom as i32);
         }
         if !(src_rect).is_null() {
-            (*BltSrcLeft_30_get_mut()) = (*src_rect).left;
-            (*BltSrcTop_31_get_mut()) = (*src_rect).top;
-            (*BltSrcRight_32_get_mut()) = (*src_rect).right;
-            (*BltSrcBottom_33_get_mut()) = (*src_rect).bottom;
+            (*BltSrcLeft_30_get_mut()) =
+                ((*src_rect).left as i32);
+            (*BltSrcTop_31_get_mut()) =
+                ((*src_rect).top as i32);
+            (*BltSrcRight_32_get_mut()) =
+                ((*src_rect).right as i32);
+            (*BltSrcBottom_33_get_mut()) =
+                ((*src_rect).bottom as i32);
         }
-        return ((*StubBltResult_10_get_mut()) as i64);
+        return ((*StubBltResult_10_get_mut()) as i32);
     }
 pub unsafe fn AddAttachedSurface(
         this: *mut Self,
         mut surface: *mut DirectDrawSurfaceStub,
-    ) -> i64 {
+    ) -> i32 {
         (*AttachSurfaceCalls_35_get_mut()).postfix_inc();
-        return ((0) as i64);
+        return (0);
     }
 pub unsafe fn Release(this: *mut Self) {
         (*ReleaseCalls_34_get_mut()).postfix_inc();
@@ -1913,22 +1933,25 @@ impl DirectDrawStub {
         mut desc: *mut DDSURFACEDESC,
         mut surface: *mut *mut DirectDrawSurfaceStub,
         mut outer: *mut c_void,
-    ) -> i64 {
+    ) -> i32 {
         (*CreateCalls_13_get_mut()).postfix_inc();
         if !(desc).is_null() {
-            (*CreateDescSize_18_get_mut()) = (*desc).dwSize;
-            (*CreateDescFlags_14_get_mut()) = (*desc).dwFlags;
+            (*CreateDescSize_18_get_mut()) =
+                ((*desc).dwSize as u32);
+            (*CreateDescFlags_14_get_mut()) =
+                ((*desc).dwFlags as u32);
             (*CreateDescCaps_15_get_mut()) =
-                (*desc).ddsCaps.dwCaps;
+                ((*desc).ddsCaps.dwCaps as u32);
             (*CreateDescHeight_16_get_mut()) =
-                (*desc).dwHeight;
-            (*CreateDescWidth_17_get_mut()) = (*desc).dwWidth;
+                ((*desc).dwHeight as u32);
+            (*CreateDescWidth_17_get_mut()) =
+                ((*desc).dwWidth as u32);
         }
         if !(surface).is_null() {
             (*surface) = (&raw mut (*StubSurface_6_get_mut())
                 as *mut DirectDrawSurfaceStub);
         }
-        return ((0) as i64);
+        return (0);
     }
 }
 impl SurfaceMonitorClass {
@@ -1994,28 +2017,28 @@ pub unsafe fn Unblock_Mouse(mut buffer: *mut GraphicBufferClass) {
     (*UnblockCalls_37_get_mut()).postfix_inc();
 }
 pub unsafe fn CNC_GBUFFER_W32_Reset() {
-    (*StubLockResult_8_get_mut()) = 0_i64;
-    (*StubUnlockResult_9_get_mut()) = 0_i64;
-    (*StubBltResult_10_get_mut()) = 0_i64;
+    (*StubLockResult_8_get_mut()) = 0;
+    (*StubUnlockResult_9_get_mut()) = 0;
+    (*StubBltResult_10_get_mut()) = 0;
     (*StubSurfacePtr_11_get_mut()) = std::ptr::null_mut();
-    (*StubPitchValue_12_get_mut()) = 0_i64;
+    (*StubPitchValue_12_get_mut()) = 0;
     (*CreateCalls_13_get_mut()) = 0;
-    (*CreateDescFlags_14_get_mut()) = 0_u64;
-    (*CreateDescCaps_15_get_mut()) = 0_u64;
-    (*CreateDescHeight_16_get_mut()) = 0_u64;
-    (*CreateDescWidth_17_get_mut()) = 0_u64;
-    (*CreateDescSize_18_get_mut()) = 0_u64;
+    (*CreateDescFlags_14_get_mut()) = 0_u32;
+    (*CreateDescCaps_15_get_mut()) = 0_u32;
+    (*CreateDescHeight_16_get_mut()) = 0_u32;
+    (*CreateDescWidth_17_get_mut()) = 0_u32;
+    (*CreateDescSize_18_get_mut()) = 0_u32;
     (*AddCalls_19_get_mut()) = 0;
     (*RemoveCalls_20_get_mut()) = 0;
     (*RestoreCalls_21_get_mut()) = 0;
     (*SurfaceLockCalls_22_get_mut()) = 0;
     (*SurfaceUnlockCalls_23_get_mut()) = 0;
     (*BltCalls_24_get_mut()) = 0;
-    (*BltFlags_25_get_mut()) = 0_u64;
+    (*BltFlags_25_get_mut()) = 0_u32;
     (*BltDestLeft_26_get_mut()) = {
         (*BltDestTop_27_get_mut()) = {
             (*BltDestRight_28_get_mut()) = {
-                (*BltDestBottom_29_get_mut()) = 0_i64;
+                (*BltDestBottom_29_get_mut()) = 0;
                 (*BltDestBottom_29_get_mut())
             };
             (*BltDestRight_28_get_mut())
@@ -2025,7 +2048,7 @@ pub unsafe fn CNC_GBUFFER_W32_Reset() {
     (*BltSrcLeft_30_get_mut()) = {
         (*BltSrcTop_31_get_mut()) = {
             (*BltSrcRight_32_get_mut()) = {
-                (*BltSrcBottom_33_get_mut()) = 0_i64;
+                (*BltSrcBottom_33_get_mut()) = 0;
                 (*BltSrcBottom_33_get_mut())
             };
             (*BltSrcRight_32_get_mut())
@@ -2057,19 +2080,19 @@ pub unsafe fn CNC_GBUFFER_W32_Reset() {
 pub unsafe fn CNC_GBUFFER_W32_SetGameInFocus(mut value: i32) {
     (*GameInFocus_4_get_mut()) = ((value) != (0));
 }
-pub unsafe fn CNC_GBUFFER_W32_SetLockResult(mut value: i64) {
+pub unsafe fn CNC_GBUFFER_W32_SetLockResult(mut value: i32) {
     (*StubLockResult_8_get_mut()) = value;
 }
-pub unsafe fn CNC_GBUFFER_W32_SetUnlockResult(mut value: i64) {
+pub unsafe fn CNC_GBUFFER_W32_SetUnlockResult(mut value: i32) {
     (*StubUnlockResult_9_get_mut()) = value;
 }
-pub unsafe fn CNC_GBUFFER_W32_SetBltResult(mut value: i64) {
+pub unsafe fn CNC_GBUFFER_W32_SetBltResult(mut value: i32) {
     (*StubBltResult_10_get_mut()) = value;
 }
 pub unsafe fn CNC_GBUFFER_W32_SetSurfacePtr(mut ptr: *mut c_void) {
     (*StubSurfacePtr_11_get_mut()) = ptr;
 }
-pub unsafe fn CNC_GBUFFER_W32_SetPitch(mut value: i64) {
+pub unsafe fn CNC_GBUFFER_W32_SetPitch(mut value: i32) {
     (*StubPitchValue_12_get_mut()) = value;
 }
 pub unsafe fn CNC_GBUFFER_W32_CreateCalls() -> i32 {
@@ -2093,31 +2116,31 @@ pub unsafe fn CNC_GBUFFER_W32_SurfaceUnlockCalls() -> i32 {
 pub unsafe fn CNC_GBUFFER_W32_BltCalls() -> i32 {
     return (*BltCalls_24_get_mut());
 }
-pub unsafe fn CNC_GBUFFER_W32_BltFlags() -> u64 {
+pub unsafe fn CNC_GBUFFER_W32_BltFlags() -> u32 {
     return (*BltFlags_25_get_mut());
 }
-pub unsafe fn CNC_GBUFFER_W32_BltDestLeft() -> i64 {
+pub unsafe fn CNC_GBUFFER_W32_BltDestLeft() -> i32 {
     return (*BltDestLeft_26_get_mut());
 }
-pub unsafe fn CNC_GBUFFER_W32_BltDestTop() -> i64 {
+pub unsafe fn CNC_GBUFFER_W32_BltDestTop() -> i32 {
     return (*BltDestTop_27_get_mut());
 }
-pub unsafe fn CNC_GBUFFER_W32_BltDestRight() -> i64 {
+pub unsafe fn CNC_GBUFFER_W32_BltDestRight() -> i32 {
     return (*BltDestRight_28_get_mut());
 }
-pub unsafe fn CNC_GBUFFER_W32_BltDestBottom() -> i64 {
+pub unsafe fn CNC_GBUFFER_W32_BltDestBottom() -> i32 {
     return (*BltDestBottom_29_get_mut());
 }
-pub unsafe fn CNC_GBUFFER_W32_BltSrcLeft() -> i64 {
+pub unsafe fn CNC_GBUFFER_W32_BltSrcLeft() -> i32 {
     return (*BltSrcLeft_30_get_mut());
 }
-pub unsafe fn CNC_GBUFFER_W32_BltSrcTop() -> i64 {
+pub unsafe fn CNC_GBUFFER_W32_BltSrcTop() -> i32 {
     return (*BltSrcTop_31_get_mut());
 }
-pub unsafe fn CNC_GBUFFER_W32_BltSrcRight() -> i64 {
+pub unsafe fn CNC_GBUFFER_W32_BltSrcRight() -> i32 {
     return (*BltSrcRight_32_get_mut());
 }
-pub unsafe fn CNC_GBUFFER_W32_BltSrcBottom() -> i64 {
+pub unsafe fn CNC_GBUFFER_W32_BltSrcBottom() -> i32 {
     return (*BltSrcBottom_33_get_mut());
 }
 pub unsafe fn CNC_GBUFFER_W32_ReleaseCalls() -> i32 {
@@ -2132,6 +2155,22 @@ pub unsafe fn CNC_GBUFFER_W32_BlockCalls() -> i32 {
 pub unsafe fn CNC_GBUFFER_W32_UnblockCalls() -> i32 {
     return (*UnblockCalls_37_get_mut());
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
@@ -2145,7 +2184,7 @@ unsafe impl<T> Sync for TotalLocks_67_SyncCell<T> {}
 unsafe impl<T> Send for TotalLocks_67_SyncCell<T> {}
 
 unsafe fn __static_init_TotalLocks_67() -> TotalLocks_67_SyncCell<i32> {
-    TotalLocks_67_SyncCell(unsafe {  0_i32 
+    TotalLocks_67_SyncCell(unsafe {  0_i32
     })
 }
 
@@ -2178,7 +2217,7 @@ unsafe impl<T> Sync for AllowHardwareBlitFills_68_SyncCell<T> {}
 unsafe impl<T> Send for AllowHardwareBlitFills_68_SyncCell<T> {}
 
 unsafe fn __static_init_AllowHardwareBlitFills_68() -> AllowHardwareBlitFills_68_SyncCell<i32> {
-    AllowHardwareBlitFills_68_SyncCell(unsafe {  1 
+    AllowHardwareBlitFills_68_SyncCell(unsafe {  1
     })
 }
 

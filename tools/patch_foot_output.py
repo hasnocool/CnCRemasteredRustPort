@@ -79,7 +79,7 @@ macro_rules! switch {
 
 pub static mut AllowVoice_51: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| false);
-pub static mut Frame_53: std::cell::LazyCell<i64> =
+pub static mut Frame_53: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { std::mem::zeroed() });
 pub static mut OutList_72: std::cell::LazyCell<FootOutList> =
     std::cell::LazyCell::new(|| unsafe { std::mem::zeroed() });
@@ -120,6 +120,40 @@ pub static mut OverlayTypes_181: std::cell::LazyCell<[OverlayTypeClass; 30]> =
 
 def fail(msg):
     raise SystemExit("patch_foot_output: " + msg)
+
+
+def struct_block(text, name):
+    m = re.search(r"pub struct " + re.escape(name) + r" \{[^}]*\}", text, re.S)
+    if not m:
+        fail("struct %s not found" % name)
+    return m.group(0)
+
+
+def impl_blocks(text, name):
+    """Spans of every inherent `impl name { ... }` block. The normalize
+    --bitfields accessor impl now precedes the translator's impls, and the
+    translator splits methods across several impl blocks, so callers must
+    not rely on the first `impl name {` being the only one. Trait impls
+    (`impl Trait for name {`, e.g. the `unsafe impl TechnoClass for
+    FootClass` virtual-override block) do not carry the `impl name {`
+    header and are skipped on purpose: trait methods cannot take `pub`."""
+    blocks = []
+    for m in re.finditer(r"^[ \t]*impl %s \{[ \t]*$" % re.escape(name),
+                         text, re.M):
+        start = m.start()
+        brace = text.index("{", m.start())
+        depth = 0
+        i = brace
+        while i < len(text):
+            if text[i] == "{":
+                depth += 1
+            elif text[i] == "}":
+                depth -= 1
+                if depth == 0:
+                    blocks.append((start, i + 1))
+                    break
+            i += 1
+    return blocks
 
 
 def struct_fields(text, name):
@@ -197,6 +231,70 @@ def main():
                           new_block.replace("\\", "\\\\"), text, count=1)
         if n != 1:
             fail("could not rewrite struct %s" % name)
+
+    # --- AbstractClass flag accessors on FootClass ---------------------------
+    # FootClass's own methods assert/read the flattened AbstractClass
+    # IsActive flag (`self.IsActive` in impl FootClass); normalize leaves
+    # those sites (the field only exists after the restore above).
+    # Duplicate AbstractClass's accessors onto FootClass (its struct now
+    # carries Bits_IsActive) and rewrite the remaining unpacked reads.
+    acc = re.search(
+        r"impl AbstractClass \{[\s\S]*?pub fn get_IsActive[\s\S]*?\n\}", text)
+    if not acc:
+        fail("the AbstractClass bitfield accessors are missing")
+    foot_acc = acc.group(0).replace(
+        "impl AbstractClass {", "impl FootClass {", 1)
+    fpos = text.index("pub struct FootClass {")
+    fend = text.index("\n}\n", fpos) + 3
+    text = text[:fend] + foot_acc + "\n" + text[fend:]
+    text = text.replace("self.IsActive", "self.get_IsActive()")
+    text = text.replace("(*this).IsActive", "(*this).get_IsActive()")
+    text = text.replace("self.IsRecentlyCreated", "self.get_IsRecentlyCreated()")
+    text = text.replace("(*this).IsRecentlyCreated", "(*this).get_IsRecentlyCreated()")
+
+    # --- packed FOOT.H bitfield word guards -------------------------------
+    # The normalize --bitfields pass (manifest from prepare_foot.py)
+    # lowered FOOT.H's 13 `unsigned Is...:1` members (IsScanLimited..
+    # IsMovingOntoBridge, FOOT.H:64..155) into one `pub Bits: u32` word
+    # with get_/set_ accessors on FootClass. The base-field restore above
+    # copies that word into every flattened derived struct; each must end
+    # up with exactly one word and no unpacked field may survive.
+    for _cls in ("FootClass", "DriveClass", "TurretClass", "UnitClass",
+                 "InfantryClass", "AircraftClass", "VesselClass"):
+        if struct_block(text, _cls).count("pub Bits: u32,") != 1:
+            fail("packed Bits word missing for %s "
+                 "(normalize --bitfields did not run?)" % _cls)
+    for _acc in ("get_IsScanLimited", "set_IsScanLimited",
+                 "get_IsMovingOntoBridge", "set_IsMovingOntoBridge"):
+        if not re.search(r"pub fn %s\(&(?:mut )?self[,)]" % _acc, text):
+            fail("bitfield accessor %s is missing" % _acc)
+
+    # AbstractClass's two flags (IsActive, IsRecentlyCreated) pack into
+    # Bits_IsActive (manifest word_name in prepare_foot.py -- distinct
+    # from FootClass's Bits so the restore rename cannot rebind either
+    # accessor set to the wrong word). The restore copies it into every
+    # flattened derived struct alongside FootClass's Bits.
+    if struct_block(text, "AbstractClass").count("pub Bits_IsActive: u32,") != 1:
+        fail("packed Bits_IsActive word missing for AbstractClass")
+    for _cls in ("FootClass", "DriveClass", "TurretClass", "UnitClass",
+                 "InfantryClass", "AircraftClass", "VesselClass"):
+        if struct_block(text, _cls).count("pub Bits_IsActive: u32,") != 1:
+            fail("packed Bits_IsActive word missing for %s "
+                 "(base-field restore did not copy it)" % _cls)
+        if struct_block(text, _cls).count("pub Bits_FootClass: u32,") != 0:
+            fail("%s carries a renamed Bits_FootClass duplicate" % _cls)
+    for _acc in ("get_IsActive", "set_IsActive",
+                 "get_IsRecentlyCreated", "set_IsRecentlyCreated"):
+        if not re.search(r"pub fn %s\(&(?:mut )?self[,)]" % _acc, text):
+            fail("bitfield accessor %s is missing" % _acc)
+    if re.search(r"\.(?:IsActive|IsRecentlyCreated)\b", text):
+        fail("an unpacked ABSTRACT.H bitfield access survived the pass")
+    if re.search(r"\.(?:%s)\b" % "|".join((
+            "IsScanLimited", "IsInitiated", "IsNewNavCom",
+            "IsPlanningToLook", "IsDeploying", "IsFiring", "IsRotating",
+            "IsDriving", "IsUnloading", "IsFormationMove",
+            "IsNavQueueLoop", "IsScattering", "IsMovingOntoBridge")), text):
+        fail("an unpacked FOOT.H bitfield access survived the pass")
 
     def sub(pat, repl, flags=0, why="", required=False):
         nonlocal text
@@ -282,18 +380,17 @@ def main():
     sub(r"\b(Target_Legal_38|As_Techno_46|As_Coord_61|As_Cell_58|As_Building_64|As_Target_39|Speak_40|Speak_50|Speak_51|IRandom_55|Sound_Effect_52|Dir_Facing_139|Direction_141|Distance_68|Get_Mouse_X_42|Get_Mouse_Y_43)\(",
         r"crate::\1(")
 
-    # --- publish FootClass methods ---
-    start = text.index("impl FootClass {")
-    end = text.index("\nimpl ", start + 1)
-    block = text[start:end]
-    block2 = re.sub(r"\n(    |)unsafe fn ", r"\npub unsafe fn ", block)
-    block2 = block2.replace("\nunsafe fn ", "\npub unsafe fn ")
-    block2 = block2.replace("(&raw mut (*this).SaveLoadPadding).write([0_u8; 16]);",
-                            "(&raw mut (*this).SaveLoadPadding_FootClass).write([0_u8; 16]);")
-    block2 = re.sub(r"\n(    |)unsafe fn construct_1", r"\npub unsafe fn construct_1", block2)
-    if "pub unsafe fn Mission_Move" not in block2 and "pub unsafe fn Mission_Move" not in text[start:end]:
-        pass
-    text = text[:start] + block2 + text[end:]
+    # --- publish FootClass methods (every inherent impl block: the
+    # normalize --bitfields accessor impl precedes the translator's, and
+    # the translator splits the shipped methods across several blocks) ---
+    for (_s, _e) in reversed(impl_blocks(text, "FootClass")):
+        block = text[_s:_e]
+        block2 = re.sub(r"\n(    |)unsafe fn ", r"\npub unsafe fn ", block)
+        block2 = block2.replace("\nunsafe fn ", "\npub unsafe fn ")
+        block2 = block2.replace("(&raw mut (*this).SaveLoadPadding).write([0_u8; 16]);",
+                                "(&raw mut (*this).SaveLoadPadding_FootClass).write([0_u8; 16]);")
+        block2 = re.sub(r"\n(    |)unsafe fn construct_1", r"\npub unsafe fn construct_1", block2)
+        text = text[:_s] + block2 + text[_e:]
 
     sub(r"#\[derive\(Clone\)\]\npub struct TCountDownTimerClass",
         "#[derive(Copy, Clone, Default)]\npub struct TCountDownTimerClass")
@@ -321,14 +418,10 @@ def main():
         _anc = chain(_cls)
         if not any(any(f.split(":")[0].replace("pub ", "").strip() == "SaveLoadPadding" for f in own.get(a, [])) for a in _anc):
             continue
-        _impl = "impl %s {" % _cls
-        if _impl not in text:
-            continue
-        _s = text.index(_impl)
-        _e = text.index("\nimpl ", _s + 10) if "\nimpl " in text[_s + 10:] else len(text)
-        _block = text[_s:_e].replace("(&raw mut (*this).SaveLoadPadding).write([0_u8; 16]);",
-                                      "(&raw mut (*this).SaveLoadPadding_%s).write([0_u8; 16]);" % _cls)
-        text = text[:_s] + _block + text[_e:]
+        for (_s, _e) in reversed(impl_blocks(text, _cls)):
+            _block = text[_s:_e].replace("(&raw mut (*this).SaveLoadPadding).write([0_u8; 16]);",
+                                         "(&raw mut (*this).SaveLoadPadding_%s).write([0_u8; 16]);" % _cls)
+            text = text[:_s] + _block + text[_e:]
     sub(r"\b(Target_Legal_77|As_Target_78|As_Target_85|As_Techno_97|As_Cell_84|As_Coord_101|As_Building_106|Speak_80|Speak_89|Distance_109|Bound_191|Sound_Effect_90|Get_Mouse_X_81|Get_Mouse_Y_82|Is_Target_Cell_98)\(",
         r"crate::\1(")
 

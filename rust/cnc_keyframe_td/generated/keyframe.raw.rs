@@ -6,6 +6,26 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub type KeyFrameType = u32;
 pub const KeyFrameType_KF_NUMBER: KeyFrameType = 8;
 pub const KeyFrameType_KF_UNCOMP: KeyFrameType = 16;
@@ -15,7 +35,7 @@ pub const KeyFrameType_KF_KEYFRAME: KeyFrameType = 128;
 pub const KeyFrameType_KF_MASK: KeyFrameType = 240;
 pub unsafe fn Add_Long_To_Pointer_0(
     mut ptr: *const ::libc::c_void,
-    mut size: i64,
+    mut size: i32,
 ) -> *mut ::libc::c_void {
     return (((ptr as *const libc::c_char).offset((size) as isize)) as *mut ::libc::c_void);
 }
@@ -31,8 +51,8 @@ pub unsafe fn Add_Long_To_Pointer_0(
     Default,
 )]
 pub struct _MEMORYSTATUS {
-    pub dwLength: u64,
-    pub dwMemoryLoad: u64,
+    pub dwLength: u32,
+    pub dwMemoryLoad: u32,
     pub dwTotalPhys: usize,
     pub dwAvailPhys: usize,
     pub dwTotalPageFile: usize,
@@ -115,7 +135,7 @@ pub unsafe fn Get_Shape_Header_Data_19(mut ptr: *mut ::libc::c_void) -> *mut ::l
                 (*std::cell::LazyCell::force_mut(&mut *&raw mut TheaterShapeBufferStart_7))
             } else {
                 (*std::cell::LazyCell::force_mut(&mut *&raw mut BigShapeBufferStart_6))
-            }) as i64) as isize,
+            }) as i32) as isize,
         )) as *mut ::libc::c_void);
     } else {
         return (ptr);
@@ -186,7 +206,7 @@ pub unsafe fn Reallocate_Big_Shape_Buffer_22() {
 }
 pub unsafe fn Check_Use_Compressed_Shapes_25() {
     let mut mem_info: _MEMORYSTATUS = <_MEMORYSTATUS>::default();
-    mem_info.dwLength = (::std::mem::size_of::<_MEMORYSTATUS>() as u64);
+    mem_info.dwLength = (::std::mem::size_of::<_MEMORYSTATUS>() as u32);
     (unsafe { GlobalMemoryStatus_26((&mut mem_info as *mut _MEMORYSTATUS)) });
     (*std::cell::LazyCell::force_mut(&mut *&raw mut UseBigShapeBuffer_5)) =
         if ((mem_info.dwTotalPhys) > ((((16) * (1024)) * (1024)) as usize)) {
@@ -208,26 +228,26 @@ pub unsafe fn Build_Frame_29(
     mut dataptr: *const ::libc::c_void,
     mut framenumber: u16,
     mut buffptr: *mut ::libc::c_void,
-) -> u64 {
+) -> u32 {
     let mut ptr: *mut libc::c_char = std::ptr::null_mut();
-    let mut offcurr: u64 = 0_u64;
-    let mut offdiff: u64 = 0_u64;
-    let mut offset: [u64; 7] = [0_u64; 7];
+    let mut offcurr: u32 = 0_u32;
+    let mut offdiff: u32 = 0_u32;
+    let mut offset: [u32; 7] = [0_u32; 7];
     let mut keyfr: *mut KeyFrameHeaderType = std::ptr::null_mut();
     let mut buffsize: u16 = 0_u16;
     let mut currframe: u16 = 0_u16;
     let mut subframe: u16 = 0_u16;
-    let mut length: u64 = 0_u64;
+    let mut length: u32 = 0_u32;
     let mut frameflags: libc::c_char = (0 as libc::c_char);
-    let mut return_value: u64 = 0_u64;
+    let mut return_value: u32 = 0_u32;
     let mut temp_shape_ptr: *mut libc::c_char = std::ptr::null_mut();
     (*std::cell::LazyCell::force_mut(&mut *&raw mut Length_18)) = 0;
     if (!(!(dataptr).is_null())) || (!(!(buffptr).is_null())) {
-        return ((0) as u64);
+        return ((0) as u32);
     }
     keyfr = (dataptr as *mut KeyFrameHeaderType);
     if ((framenumber as i32) >= ((*keyfr).frames as i32)) {
-        return ((0) as u64);
+        return ((0) as u32);
     }
     if ((*std::cell::LazyCell::force_mut(&mut *&raw mut UseBigShapeBuffer_5)) != 0) {
         if !(!(*std::cell::LazyCell::force_mut(&mut *&raw mut BigShapeBufferStart_6)).is_null()) {
@@ -250,7 +270,7 @@ pub unsafe fn Build_Frame_29(
             (*std::cell::LazyCell::force_mut(&mut *&raw mut TheaterShapeBufferPtr_13)) =
                 (*std::cell::LazyCell::force_mut(&mut *&raw mut TheaterShapeBufferStart_7));
         };
-        if (((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_2)) & (255_i64)) == (0_i64)) {
+        if (((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_2)) & (255)) == (0)) {
             if (*std::cell::LazyCell::force_mut(&mut *&raw mut show_info_31)) {
                 let mut debugstr: [libc::c_char; 128] = [(0 as libc::c_char); 128];
                 (unsafe {
@@ -349,15 +369,15 @@ pub unsafe fn Build_Frame_29(
         .is_null()
         {
             if (*std::cell::LazyCell::force_mut(&mut *&raw mut IsTheaterShape_8)) {
-                return ( ( ( (*std::cell::LazyCell::force_mut(&mut *&raw mut TheaterShapeBufferStart_7)) as u64 ) ) . wrapping_add ( ( ( * ( (*std::cell::LazyCell::force_mut(&mut *&raw mut KeyFrameSlots_15)) [ ( ( * keyfr ) . y ) as usize ] . offset ( ( ( framenumber as i32 ) ) as isize ) ) ) as u64 ) ) ) ;
+                return ( ( ( (*std::cell::LazyCell::force_mut(&mut *&raw mut TheaterShapeBufferStart_7)) as u32 ) ) . wrapping_add ( ( ( * ( (*std::cell::LazyCell::force_mut(&mut *&raw mut KeyFrameSlots_15)) [ ( ( * keyfr ) . y ) as usize ] . offset ( ( ( framenumber as i32 ) ) as isize ) ) ) as u32 ) ) ) ;
             } else {
                 return (((*std::cell::LazyCell::force_mut(&mut *&raw mut BigShapeBufferStart_6))
-                    as u64)
+                    as u32)
                     .wrapping_add(
                         ((*((*std::cell::LazyCell::force_mut(&mut *&raw mut KeyFrameSlots_15))
                             [((*keyfr).y) as usize]
                             .offset((framenumber as i32) as isize)))
-                            as u64),
+                            as u32),
                     ));
             }
         }
@@ -366,29 +386,32 @@ pub unsafe fn Build_Frame_29(
     ptr = ((unsafe {
         Add_Long_To_Pointer_0(
             dataptr,
-            ((((framenumber as u64) << (3))
-                .wrapping_add((::std::mem::size_of::<KeyFrameHeaderType>() as u64)))
-                as i64),
+            (((((framenumber as u32) << (3)) as usize)
+                .wrapping_add((::std::mem::size_of::<KeyFrameHeaderType>() as usize)))
+                as i32),
         )
     }) as *mut libc::c_char);
     (unsafe {
         Mem_Copy_34(
             (ptr as *const ::libc::c_void),
-            ((&mut offset[(0) as usize] as *mut u64) as *mut ::libc::c_void),
-            12_u64,
+            ((&mut offset[(0) as usize] as *mut u32) as *mut ::libc::c_void),
+            12_u32,
         )
     });
     frameflags = (((offset[(0) as usize]) >> (24)) as libc::c_char);
     if (((frameflags as i32) & (KeyFrameType_KF_KEYFRAME as i32)) != 0) {
         ptr = ((unsafe {
-            Add_Long_To_Pointer_0(dataptr, (((offset[(0) as usize]) & (16777215_u64)) as i64))
+            Add_Long_To_Pointer_0(
+                dataptr,
+                (((offset[(0) as usize] as i64) & (16777215_i64)) as i32),
+            )
         }) as *mut libc::c_char);
         if ((((*keyfr).flags as i32) & (1)) != 0) {
-            ptr = ((unsafe { Add_Long_To_Pointer_0((ptr as *const ::libc::c_void), 768_i64) })
+            ptr = ((unsafe { Add_Long_To_Pointer_0((ptr as *const ::libc::c_void), 768_i32) })
                 as *mut libc::c_char);
         }
         length = (unsafe {
-            LCW_Uncompress_35((ptr as *mut ::libc::c_void), buffptr, (buffsize as u64))
+            LCW_Uncompress_35((ptr as *mut ::libc::c_void), buffptr, (buffsize as u32))
         });
     } else {
         if (((frameflags as i32) & (KeyFrameType_KF_DELTA as i32)) != 0) {
@@ -396,39 +419,39 @@ pub unsafe fn Build_Frame_29(
             ptr = ((unsafe {
                 Add_Long_To_Pointer_0(
                     dataptr,
-                    ((((currframe as u64) << (3))
-                        .wrapping_add((::std::mem::size_of::<KeyFrameHeaderType>() as u64)))
-                        as i64),
+                    (((((currframe as u32) << (3)) as usize)
+                        .wrapping_add((::std::mem::size_of::<KeyFrameHeaderType>() as usize)))
+                        as i32),
                 )
             }) as *mut libc::c_char);
             (unsafe {
                 Mem_Copy_34(
                     (ptr as *const ::libc::c_void),
-                    ((&mut offset[(0) as usize] as *mut u64) as *mut ::libc::c_void),
-                    ((((7_usize).wrapping_mul((::std::mem::size_of::<u64>() as usize))) as i64)
-                        as u64),
+                    ((&mut offset[(0) as usize] as *mut u32) as *mut ::libc::c_void),
+                    ((((7_usize).wrapping_mul((::std::mem::size_of::<u32>() as usize))) as i32)
+                        as u32),
                 )
             });
         }
-        offcurr = ((offset[(1) as usize]) & (16777215_u64));
-        offdiff = ((offset[(0) as usize]) & (16777215_u64)).wrapping_sub(offcurr);
-        ptr = ((unsafe { Add_Long_To_Pointer_0(dataptr, (offcurr as i64)) }) as *mut libc::c_char);
+        offcurr = (((offset[(1) as usize] as i64) & (16777215_i64)) as u32);
+        offdiff = ((((offset[(0) as usize] as i64) & (16777215_i64)) - (offcurr as i64)) as u32);
+        ptr = ((unsafe { Add_Long_To_Pointer_0(dataptr, (offcurr as i32)) }) as *mut libc::c_char);
         if ((((*keyfr).flags as i32) & (1)) != 0) {
-            ptr = ((unsafe { Add_Long_To_Pointer_0((ptr as *const ::libc::c_void), 768_i64) })
+            ptr = ((unsafe { Add_Long_To_Pointer_0((ptr as *const ::libc::c_void), 768_i32) })
                 as *mut libc::c_char);
         }
         length = (unsafe {
-            LCW_Uncompress_35((ptr as *mut ::libc::c_void), buffptr, (buffsize as u64))
+            LCW_Uncompress_35((ptr as *mut ::libc::c_void), buffptr, (buffsize as u32))
         });
-        if ((length) > (buffsize as u64)) {
-            return ((0) as u64);
+        if ((length) > (buffsize as u32)) {
+            return ((0) as u32);
         }
-        length = (buffsize as u64);
+        length = (buffsize as u32);
         (unsafe {
             Apply_XOR_Delta_36(
                 ((buffptr) as *mut libc::c_char),
                 ((unsafe {
-                    Add_Long_To_Pointer_0((ptr as *const ::libc::c_void), (offdiff as i64))
+                    Add_Long_To_Pointer_0((ptr as *const ::libc::c_void), (offdiff as i32))
                 }) as *mut libc::c_char),
             )
         });
@@ -436,13 +459,14 @@ pub unsafe fn Build_Frame_29(
             currframe.postfix_inc();
             subframe = 2_u16;
             'loop_: while ((currframe as i32) <= (framenumber as i32)) {
-                offdiff = ((offset[(subframe) as usize]) & (16777215_u64)).wrapping_sub(offcurr);
-                length = (buffsize as u64);
+                offdiff = ((((offset[(subframe) as usize] as i64) & (16777215_i64))
+                    - (offcurr as i64)) as u32);
+                length = (buffsize as u32);
                 (unsafe {
                     Apply_XOR_Delta_36(
                         ((buffptr) as *mut libc::c_char),
                         ((unsafe {
-                            Add_Long_To_Pointer_0((ptr as *const ::libc::c_void), (offdiff as i64))
+                            Add_Long_To_Pointer_0((ptr as *const ::libc::c_void), (offdiff as i32))
                         }) as *mut libc::c_char),
                     )
                 });
@@ -456,15 +480,15 @@ pub unsafe fn Build_Frame_29(
                             (unsafe {
                                 Add_Long_To_Pointer_0(
                                     dataptr,
-                                    ((((currframe as u64) << (3)).wrapping_add(
-                                        (::std::mem::size_of::<KeyFrameHeaderType>() as u64),
-                                    )) as i64),
+                                    (((((currframe as u32) << (3)) as usize).wrapping_add(
+                                        (::std::mem::size_of::<KeyFrameHeaderType>() as usize),
+                                    )) as i32),
                                 )
                             })
                             .cast_const(),
-                            ((&mut offset[(0) as usize] as *mut u64) as *mut ::libc::c_void),
-                            ((((7_usize).wrapping_mul((::std::mem::size_of::<u64>() as usize)))
-                                as i64) as u64),
+                            ((&mut offset[(0) as usize] as *mut u32) as *mut ::libc::c_void),
+                            ((((7_usize).wrapping_mul((::std::mem::size_of::<u32>() as usize)))
+                                as i32) as u32),
                         )
                     });
                     subframe = 0_u16;
@@ -475,7 +499,7 @@ pub unsafe fn Build_Frame_29(
     if ((*std::cell::LazyCell::force_mut(&mut *&raw mut UseBigShapeBuffer_5)) != 0) {
         if (*std::cell::LazyCell::force_mut(&mut *&raw mut IsTheaterShape_8)) {
             return_value =
-                ((*std::cell::LazyCell::force_mut(&mut *&raw mut TheaterShapeBufferPtr_13)) as u64)
+                ((*std::cell::LazyCell::force_mut(&mut *&raw mut TheaterShapeBufferPtr_13)) as u32)
                     .clone();
             temp_shape_ptr =
                 (*std::cell::LazyCell::force_mut(&mut *&raw mut TheaterShapeBufferPtr_13))
@@ -488,8 +512,9 @@ pub unsafe fn Build_Frame_29(
             {
                 let mut __tmp_1 = { (temp_shape_ptr as *mut ::libc::c_void) };
                 let mut __tmp_2 = { (buffptr).cast_const() };
-                if (length as usize) != 0 {
-                    ::std::ptr::copy_nonoverlapping(__tmp_2, __tmp_1, (length as usize))
+                let mut __tmp_3 = { (length as usize) };
+                if __tmp_3 != 0 {
+                    ::std::ptr::copy_nonoverlapping(__tmp_2, __tmp_1, __tmp_3)
                 }
                 __tmp_1
             };
@@ -513,7 +538,7 @@ pub unsafe fn Build_Frame_29(
                         as u32) as isize),
                 );
             (*std::cell::LazyCell::force_mut(&mut *&raw mut TheaterShapeBufferPtr_13)) =
-                (((length).wrapping_add(((temp_shape_ptr as u32) as u64))) as *mut libc::c_char);
+                (((length).wrapping_add((temp_shape_ptr as u32))) as *mut libc::c_char);
             if (((3_u32)
                 & ((*std::cell::LazyCell::force_mut(&mut *&raw mut TheaterShapeBufferPtr_13))
                     as u32))
@@ -528,7 +553,7 @@ pub unsafe fn Build_Frame_29(
             return (return_value);
         } else {
             return_value = ((*std::cell::LazyCell::force_mut(&mut *&raw mut BigShapeBufferPtr_9))
-                as u64)
+                as u32)
                 .clone();
             temp_shape_ptr = (*std::cell::LazyCell::force_mut(&mut *&raw mut BigShapeBufferPtr_9))
                 .offset(((*keyfr).height as i32) as isize)
@@ -538,12 +563,13 @@ pub unsafe fn Build_Frame_29(
                     & (4294967292_u32)) as *mut libc::c_char);
             }
             {
-                let mut __tmp_3 = { (temp_shape_ptr as *mut ::libc::c_void) };
-                let mut __tmp_4 = { (buffptr).cast_const() };
-                if (length as usize) != 0 {
-                    ::std::ptr::copy_nonoverlapping(__tmp_4, __tmp_3, (length as usize))
+                let mut __tmp_4 = { (temp_shape_ptr as *mut ::libc::c_void) };
+                let mut __tmp_5 = { (buffptr).cast_const() };
+                let mut __tmp_6 = { (length as usize) };
+                if __tmp_6 != 0 {
+                    ::std::ptr::copy_nonoverlapping(__tmp_5, __tmp_4, __tmp_6)
                 }
-                __tmp_3
+                __tmp_4
             };
             (*((*std::cell::LazyCell::force_mut(&mut *&raw mut BigShapeBufferPtr_9))
                 as *mut tShapeHeaderType))
@@ -565,7 +591,7 @@ pub unsafe fn Build_Frame_29(
                         as u32) as isize),
                 );
             (*std::cell::LazyCell::force_mut(&mut *&raw mut BigShapeBufferPtr_9)) =
-                (((length).wrapping_add(((temp_shape_ptr as u32) as u64))) as *mut libc::c_char);
+                (((length).wrapping_add((temp_shape_ptr as u32))) as *mut libc::c_char);
             if (((3_u32)
                 & ((*std::cell::LazyCell::force_mut(&mut *&raw mut BigShapeBufferPtr_9)) as u32))
                 != 0)
@@ -579,7 +605,7 @@ pub unsafe fn Build_Frame_29(
             return (return_value);
         }
     } else {
-        return (buffptr as u64);
+        return (buffptr as u32);
     }
     panic!("ub: non-void function does not return a value")
 }
@@ -623,17 +649,17 @@ pub unsafe fn Get_Build_Frame_Palette_42(
     {
         let mut ptr: *const libc::c_char = ((unsafe {
             let _ptr: *const ::libc::c_void = dataptr;
-            let _size: i64 = (((((((::std::mem::size_of::<u64>() as i64) << (1))
-                * ((*(dataptr as *mut KeyFrameHeaderType)).frames as i64))
-                + (16_i64)) as usize)
+            let _size: i32 = (((((((::std::mem::size_of::<u32>() as i32) << (1))
+                * ((*(dataptr as *mut KeyFrameHeaderType)).frames as i32))
+                + (16)) as usize)
                 .wrapping_add((::std::mem::size_of::<KeyFrameHeaderType>() as usize)))
-                as i64);
+                as i32);
             Add_Long_To_Pointer_0(_ptr, _size)
         }) as *const libc::c_char);
         {
-            let mut __tmp_5 = { (ptr as *const ::libc::c_void) };
+            let mut __tmp_7 = { (ptr as *const ::libc::c_void) };
             if 768_usize != 0 {
-                ::std::ptr::copy_nonoverlapping(__tmp_5, palette, 768_usize)
+                ::std::ptr::copy_nonoverlapping(__tmp_7, palette, 768_usize)
             }
             palette
         };

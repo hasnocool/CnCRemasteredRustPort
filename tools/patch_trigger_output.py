@@ -347,13 +347,13 @@ def fix_active_flag(text: str) -> str:
     if marker not in text:
         raise SystemExit(
             "patch_trigger_output: TriggerClass::construct_1 is missing")
-    old = marker + "\n        \n        \n        (&raw mut (*this).IsActive).write(0_u32);"
+    old = marker + "\n\n\n        (&raw mut (*this).IsActive).write(0_u32);"
     if old not in text:
         raise SystemExit(
             "patch_trigger_output: the constructor's IsActive write moved")
     return text.replace(
         old,
-        marker + "\n        \n        \n        /* `IsActive` is set by the "
+        marker + "\n\n\n        /* `IsActive` is set by the "
         "pool's `operator new` before construction. */",
         1)
 

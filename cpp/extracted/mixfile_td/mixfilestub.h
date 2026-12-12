@@ -98,7 +98,7 @@ class FileStub {
 		}
 		cnc_long Seek(cnc_long pos, int dir = SEEK_CUR) {
 			if (!Handle) return -1;
-			if (fseek((FILE *)Handle, (long)pos, dir) != 0) return -1;
+			if (fseek((FILE *)Handle, (cnc_long)pos, dir) != 0) return -1;
 			return (cnc_long)ftell((FILE *)Handle);
 		}
 		void Close(void) {

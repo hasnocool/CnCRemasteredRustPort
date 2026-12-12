@@ -6,14 +6,22 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub unsafe fn XY_Coord_0(mut x: i16, mut y: i16) -> i64 {
-    return (((((y as u16) as i64) << (16)) | ((x as u16) as i64)) as i64);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+pub unsafe fn XY_Coord_0(mut x: i16, mut y: i16) -> i32 {
+    return (((((y as u16) as i32) << (16)) | ((x as u16) as i32)) as i32);
 }
-pub unsafe fn Coord_X_1(mut coord: i64) -> i16 {
-    return ((((coord) & (65535_i64)) as i16) as i16);
+pub unsafe fn Coord_X_1(mut coord: i32) -> i16 {
+    return ((((coord) & (65535)) as i16) as i16);
 }
-pub unsafe fn Coord_Y_2(mut coord: i64) -> i16 {
-    return (((((coord) >> (16)) & (65535_i64)) as i16) as i16);
+pub unsafe fn Coord_Y_2(mut coord: i32) -> i16 {
+    return (((((coord) >> (16)) & (65535)) as i16) as i16);
 }
 pub unsafe fn XY_Cell_3(mut x: i32, mut y: i32) -> i32 {
     return ((((x) & (255)) | (((y) & (255)) << (8))) as i32);
@@ -34,20 +42,20 @@ pub unsafe fn Lepton_To_Cell_7(mut lepton_distance: i16) -> i32 {
     }
     return cell;
 }
-pub unsafe fn Coord_XCell_8(mut coord: i64) -> i32 {
+pub unsafe fn Coord_XCell_8(mut coord: i32) -> i32 {
     return (((((unsafe { Coord_X_1(coord) }) as i32) >> (8)) as u8) as i32);
 }
-pub unsafe fn Coord_YCell_9(mut coord: i64) -> i32 {
+pub unsafe fn Coord_YCell_9(mut coord: i32) -> i32 {
     return (((((unsafe { Coord_Y_2(coord) }) as i32) >> (8)) as u8) as i32);
 }
-pub unsafe fn Coord_Cell_10(mut coord: i64) -> i32 {
+pub unsafe fn Coord_Cell_10(mut coord: i32) -> i32 {
     return (unsafe {
         let _x: i32 = (unsafe { Coord_XCell_8(coord) });
         let _y: i32 = (unsafe { Coord_YCell_9(coord) });
         XY_Cell_3(_x, _y)
     });
 }
-pub unsafe fn Cell_Coord_11(mut cell: i32) -> i64 {
+pub unsafe fn Cell_Coord_11(mut cell: i32) -> i32 {
     return (unsafe {
         let _x: i16 = ((((unsafe { Cell_X_4(cell) }) << (8)) + ((256) / (2))) as i16);
         let _y: i16 = ((((unsafe { Cell_Y_5(cell) }) << (8)) + ((256) / (2))) as i16);
@@ -407,7 +415,7 @@ pub struct ObjectClass {
     pub Idx: i32,
     pub TemplateIdx: i32,
     pub IsTechnoFlag: bool,
-    pub Coord: i64,
+    pub Coord: i32,
     pub OwnerHouse: HousesType,
     pub Trigger: *mut TriggerClass,
     pub UnlimboResult: i32,
@@ -425,7 +433,7 @@ impl DefaultConstructibleUnsafe for ObjectClass {
         (&raw mut (*this).Idx).write(0);
         (&raw mut (*this).TemplateIdx).write(0);
         (&raw mut (*this).IsTechnoFlag).write(false);
-        (&raw mut (*this).Coord).write(0_i64);
+        (&raw mut (*this).Coord).write(0);
         (&raw mut (*this).OwnerHouse).write(HousesType_HOUSE_NONE);
         (&raw mut (*this).Trigger).write(std::ptr::null_mut());
         (&raw mut (*this).UnlimboResult).write(1);
@@ -490,7 +498,7 @@ pub struct CellClass {
     pub Occupier: *mut ObjectClass,
 }
 impl CellClass {
-    pub unsafe fn Spot_Index(mut coord: i64) -> i32 {
+    pub unsafe fn Spot_Index(mut coord: i32) -> i32 {
         return (0);
     }
 }
@@ -851,7 +859,7 @@ pub struct WWMessageBox {}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
 pub struct MouseClass {
-    pub TacticalCoord: i64,
+    pub TacticalCoord: i32,
     pub ZoneCell: i32,
     pub ZoneOffset: i16,
     pub TacPixelX: i32,
@@ -861,7 +869,7 @@ pub struct MouseClass {
     pub PendingObjectPtr: *mut ObjectClass,
     pub PendingObject: *const ObjectTypeClass,
     pub PendingHouse: HousesType,
-    pub TotalValue: i64,
+    pub TotalValue: i32,
 }
 impl MouseClass {
     pub unsafe fn operator_index(this: *mut Self, mut cell: i32) -> *mut CellClass {
@@ -871,7 +879,7 @@ impl MouseClass {
 }
 impl DefaultConstructibleUnsafe for MouseClass {
     unsafe fn default_constructor(this: *mut Self) {
-        (&raw mut (*this).TacticalCoord).write(0_i64);
+        (&raw mut (*this).TacticalCoord).write(0);
         (&raw mut (*this).ZoneCell).write(0);
         (&raw mut (*this).ZoneOffset).write(0_i16);
         (&raw mut (*this).TacPixelX).write(0);
@@ -881,7 +889,7 @@ impl DefaultConstructibleUnsafe for MouseClass {
         (&raw mut (*this).PendingObjectPtr).write(std::ptr::null_mut());
         (&raw mut (*this).PendingObject).write(std::ptr::null());
         (&raw mut (*this).PendingHouse).write(HousesType_HOUSE_NONE);
-        (&raw mut (*this).TotalValue).write(0_i64);
+        (&raw mut (*this).TotalValue).write(0);
     }
 }
 impl Default for MouseClass {
@@ -1521,23 +1529,24 @@ impl ObjectClass {
     }
 }
 impl ObjectClass {
-    pub unsafe fn Unlimbo(this: *mut Self, mut coord: i64) -> bool {
+    pub unsafe fn Unlimbo(this: *mut Self, mut coord: i32) -> bool {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut record_23))
             .UnlimboCalls
             .postfix_inc();
         (*std::cell::LazyCell::force_mut(&mut *&raw mut record_23)).LastUnlimboCoord =
-            (coord as i32);
+            ((coord as i64) as i32);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut record_23)).UnlimboScenarioInit =
             (*std::cell::LazyCell::force_mut(&mut *&raw mut ScenarioInit_28));
         return (((*this).UnlimboResult) != (0));
     }
 }
 impl InfantryClass {
-    pub unsafe fn Set_Occupy_Bit(this: *mut Self, mut coord: i64) {
+    pub unsafe fn Set_Occupy_Bit(this: *mut Self, mut coord: i32) {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut record_23))
             .SetOccupyBitCalls
             .postfix_inc();
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut record_23)).LastSetOccupyCoord = coord;
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut record_23)).LastSetOccupyCoord =
+            (coord as i64);
     }
 }
 impl CellClass {
@@ -1834,8 +1843,8 @@ pub unsafe fn Cell_Object_59(mut cell: i32, mut x: i32, mut y: i32) -> *mut Obje
         [((*std::cell::LazyCell::force_mut(&mut *&raw mut record_23)).CellObjectIdx) as usize]
         as *mut ObjectClass);
 }
-pub unsafe fn Pixel_To_Coord_60(mut x: i32, mut y: i32) -> i64 {
-    return ((*std::cell::LazyCell::force_mut(&mut *&raw mut record_23)).PixelCoord);
+pub unsafe fn Pixel_To_Coord_60(mut x: i32, mut y: i32) -> i32 {
+    return ((*std::cell::LazyCell::force_mut(&mut *&raw mut record_23)).PixelCoord as i32);
 }
 pub unsafe fn Get_Mouse_X_61() -> i32 {
     return ((*(*std::cell::LazyCell::force_mut(&mut *&raw mut Keyboard_27))).MouseQX);
@@ -1843,17 +1852,17 @@ pub unsafe fn Get_Mouse_X_61() -> i32 {
 pub unsafe fn Get_Mouse_Y_62() -> i32 {
     return ((*(*std::cell::LazyCell::force_mut(&mut *&raw mut Keyboard_27))).MouseQY);
 }
-pub unsafe fn Is_Spot_Free_63(mut coord: i64) -> bool {
+pub unsafe fn Is_Spot_Free_63(mut coord: i32) -> bool {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut record_23))
         .SpotFreeCalls
         .postfix_inc();
     return (((*std::cell::LazyCell::force_mut(&mut *&raw mut record_23)).SpotFreeResult) != (0));
 }
-pub unsafe fn Closest_Free_Spot_64(mut coord: i64) -> i64 {
+pub unsafe fn Closest_Free_Spot_64(mut coord: i32) -> i32 {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut record_23))
         .ClosestCalls
         .postfix_inc();
-    return ((*std::cell::LazyCell::force_mut(&mut *&raw mut record_23)).ClosestSpot);
+    return ((*std::cell::LazyCell::force_mut(&mut *&raw mut record_23)).ClosestSpot as i32);
 }
 pub unsafe fn Set_Default_Mouse_65(mut shape: i32) {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut record_23))
@@ -1897,12 +1906,11 @@ impl MouseClass {
     }
 }
 impl MouseClass {
-    pub unsafe fn Overpass(this: *mut Self) -> i64 {
+    pub unsafe fn Overpass(this: *mut Self) -> i32 {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut record_23))
             .OverpassCalls
             .postfix_inc();
-        return (((*std::cell::LazyCell::force_mut(&mut *&raw mut record_23)).OverpassValue)
-            as i64);
+        return ((*std::cell::LazyCell::force_mut(&mut *&raw mut record_23)).OverpassValue);
     }
 }
 impl MapEditClass {
@@ -2346,7 +2354,7 @@ pub unsafe fn CNC_MAPEDPLC_Pooled_Set_76(mut idx: i32, mut field: i32, mut value
                 break 'switch;
             }
             __v if __v == 1 => {
-                (*o).Coord = value;
+                (*o).Coord = (value as i32);
                 break 'switch;
             }
             __v if __v == 2 => {
@@ -2438,6 +2446,10 @@ pub unsafe fn CNC_MAPEDPLC_CurTrigger_Set_93(mut idx: i32) {
 pub unsafe fn CNC_MAPEDPLC_Overpass_Set_94(mut value: i32) {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut record_23)).OverpassValue = value;
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 impl DynamicVectorClass_BaseNodeClass_ {
     pub unsafe fn Count(this: *const Self) -> i32 {
         return ((*this).ActiveCount);
@@ -3188,7 +3200,7 @@ impl MapEditClass {
 impl MapEditClass {
     pub unsafe fn Place_Object(this: *mut Self) -> i32 {
         let mut template_cell: i32 = 0_i32;
-        let mut obj_coord: i64 = 0_i64;
+        let mut obj_coord: i32 = 0_i32;
         let mut okflag: i32 = 0_i32;
         let mut occupy: *const i16 = std::ptr::null();
         let mut occupier: *mut ObjectClass = std::ptr::null_mut();
@@ -3266,7 +3278,7 @@ impl MapEditClass {
             }
             if (okflag != 0) {
                 if (unsafe {
-                    let _coord: i64 = (unsafe {
+                    let _coord: i32 = (unsafe {
                         Cell_Coord_11((((*this).ZoneCell) + ((*this).ZoneOffset as i32)))
                     });
                     ObjectClass::Unlimbo(&raw mut (*(*this).PendingObjectPtr), _coord)
@@ -3348,9 +3360,9 @@ impl MapEditClass {
                     )
                 });
             } else {
-                obj_coord = Default::default();
+                obj_coord = (Default::default() as i32);
             }
-            if (obj_coord).is_null() {
+            if (obj_coord as i64).is_null() {
                 return (-1_i32);
             }
             if (unsafe { ObjectClass::Unlimbo(&raw mut (*(*this).PendingObjectPtr), obj_coord) }) {
@@ -3369,7 +3381,7 @@ impl MapEditClass {
             return (-1_i32);
         }
         if (unsafe {
-            let _coord: i64 =
+            let _coord: i32 =
                 (unsafe { Cell_Coord_11((((*this).ZoneCell) + ((*this).ZoneOffset as i32))) });
             ObjectClass::Unlimbo(&raw mut (*(*this).PendingObjectPtr), _coord)
         }) {

@@ -135,7 +135,7 @@ impl Default for HouseClass {
         unsafe {
             {
                 let mut __v: HouseClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -151,7 +151,7 @@ impl Default for HouseTypeClass {
         unsafe {
             {
                 let mut __v: HouseTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -216,7 +216,7 @@ pub unsafe fn Create_One_Of(this: *const Self, mut house: *mut HouseClass) -> *m
         }
         let mut obj: *mut TechnoClass = {
             let mut __p: *mut TechnoClass = Box::leak(Box::new(std::mem::zeroed()));
-            
+
             __p
         };
         let mut t: i32 = (((*this).TemplateIdx) & (7));
@@ -273,7 +273,7 @@ impl Default for ObjectTypeClass {
         unsafe {
             {
                 let mut __v: ObjectTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -449,7 +449,7 @@ impl Default for TriggerClass {
         unsafe {
             {
                 let mut __v: TriggerClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -548,7 +548,7 @@ impl Default for TechnoClass {
         unsafe {
             {
                 let mut __v: TechnoClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -621,7 +621,7 @@ impl Default for CellClass {
         unsafe {
             {
                 let mut __v: CellClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -644,7 +644,7 @@ impl Default for BaseNodeClass {
         unsafe {
             {
                 let mut __v: BaseNodeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -677,7 +677,7 @@ impl Default for DynamicVectorClass_BaseNodeClass_ {
             {
                 let mut __v: DynamicVectorClass_BaseNodeClass_ =
                     std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -694,7 +694,7 @@ impl Default for BaseClass {
         unsafe {
             {
                 let mut __v: BaseClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -710,7 +710,7 @@ impl Default for ScenarioClass {
         unsafe {
             {
                 let mut __v: ScenarioClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -727,7 +727,7 @@ impl Default for RemapControlType {
         unsafe {
             {
                 let mut __v: RemapControlType = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -744,7 +744,7 @@ impl Default for GadgetClass {
         unsafe {
             {
                 let mut __v: GadgetClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -762,7 +762,7 @@ impl Default for ControlClass {
         unsafe {
             {
                 let mut __v: ControlClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -868,7 +868,7 @@ impl Default for KeyboardClass {
         unsafe {
             {
                 let mut __v: KeyboardClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -884,7 +884,7 @@ impl Default for AllSurfacesType {
         unsafe {
             {
                 let mut __v: AllSurfacesType = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -951,7 +951,7 @@ impl Default for MouseClass {
         unsafe {
             {
                 let mut __v: MouseClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -996,7 +996,7 @@ impl Default for MapEditClass {
         unsafe {
             {
                 let mut __v: MapEditClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1232,7 +1232,7 @@ unsafe impl<T> Sync for record_25_SyncCell<T> {}
 unsafe impl<T> Send for record_25_SyncCell<T> {}
 
 unsafe fn __static_init_record_25() -> record_25_SyncCell<MapedplcTdStubRecord> {
-    record_25_SyncCell(unsafe {  <MapedplcTdStubRecord>::default() 
+    record_25_SyncCell(unsafe {  <MapedplcTdStubRecord>::default()
     })
 }
 
@@ -1265,7 +1265,7 @@ unsafe impl<T> Sync for ObjectTable_38_SyncCell<T> {}
 unsafe impl<T> Send for ObjectTable_38_SyncCell<T> {}
 
 unsafe fn __static_init_ObjectTable_38() -> ObjectTable_38_SyncCell<[TemplateTypeClass; 64]> {
-    ObjectTable_38_SyncCell(unsafe {  [<TemplateTypeClass>::default(); 64] 
+    ObjectTable_38_SyncCell(unsafe {  [<TemplateTypeClass>::default(); 64]
     })
 }
 
@@ -1298,7 +1298,7 @@ unsafe impl<T> Sync for BldgRefTable_39_SyncCell<T> {}
 unsafe impl<T> Send for BldgRefTable_39_SyncCell<T> {}
 
 unsafe fn __static_init_BldgRefTable_39() -> BldgRefTable_39_SyncCell<[BuildingTypeClass; 8]> {
-    BldgRefTable_39_SyncCell(unsafe {  [<BuildingTypeClass>::default(); 8] 
+    BldgRefTable_39_SyncCell(unsafe {  [<BuildingTypeClass>::default(); 8]
     })
 }
 
@@ -1331,13 +1331,13 @@ unsafe impl<T> Sync for PooledObjects_40_SyncCell<T> {}
 unsafe impl<T> Send for PooledObjects_40_SyncCell<T> {}
 
 unsafe fn __static_init_PooledObjects_40() -> PooledObjects_40_SyncCell<[ObjectClass; 8]> {
-    PooledObjects_40_SyncCell(unsafe { 
+    PooledObjects_40_SyncCell(unsafe {
         std::array::from_fn::<_, 8, _>(|_| {
             let mut __v: ObjectClass = std::mem::zeroed();
-            
+
             __v
         })
-    
+
     })
 }
 
@@ -1370,13 +1370,13 @@ unsafe impl<T> Sync for HouseTable_41_SyncCell<T> {}
 unsafe impl<T> Send for HouseTable_41_SyncCell<T> {}
 
 unsafe fn __static_init_HouseTable_41() -> HouseTable_41_SyncCell<[HouseClass; 32]> {
-    HouseTable_41_SyncCell(unsafe { 
+    HouseTable_41_SyncCell(unsafe {
         std::array::from_fn::<_, 32, _>(|_| {
             let mut __v: HouseClass = std::mem::zeroed();
-            
+
             __v
         })
-    
+
     })
 }
 
@@ -1409,13 +1409,13 @@ unsafe impl<T> Sync for KeyboardInstance_42_SyncCell<T> {}
 unsafe impl<T> Send for KeyboardInstance_42_SyncCell<T> {}
 
 unsafe fn __static_init_KeyboardInstance_42() -> KeyboardInstance_42_SyncCell<KeyboardClass> {
-    KeyboardInstance_42_SyncCell(unsafe { 
+    KeyboardInstance_42_SyncCell(unsafe {
         {
             let mut __v: KeyboardClass = std::mem::zeroed();
-            
+
             __v
         }
-    
+
     })
 }
 
@@ -1448,7 +1448,7 @@ unsafe impl<T> Sync for SeenInstance_43_SyncCell<T> {}
 unsafe impl<T> Send for SeenInstance_43_SyncCell<T> {}
 
 unsafe fn __static_init_SeenInstance_43() -> SeenInstance_43_SyncCell<GraphicBufferClass> {
-    SeenInstance_43_SyncCell(unsafe {  <GraphicBufferClass>::default() 
+    SeenInstance_43_SyncCell(unsafe {  <GraphicBufferClass>::default()
     })
 }
 
@@ -1481,7 +1481,7 @@ unsafe impl<T> Sync for LogicPageInstance_44_SyncCell<T> {}
 unsafe impl<T> Send for LogicPageInstance_44_SyncCell<T> {}
 
 unsafe fn __static_init_LogicPageInstance_44() -> LogicPageInstance_44_SyncCell<GraphicPageClass> {
-    LogicPageInstance_44_SyncCell(unsafe {  <GraphicPageClass>::default() 
+    LogicPageInstance_44_SyncCell(unsafe {  <GraphicPageClass>::default()
     })
 }
 
@@ -1514,13 +1514,13 @@ unsafe impl<T> Sync for SchemeInstance_45_SyncCell<T> {}
 unsafe impl<T> Send for SchemeInstance_45_SyncCell<T> {}
 
 unsafe fn __static_init_SchemeInstance_45() -> SchemeInstance_45_SyncCell<RemapControlType> {
-    SchemeInstance_45_SyncCell(unsafe { 
+    SchemeInstance_45_SyncCell(unsafe {
         {
             let mut __v: RemapControlType = std::mem::zeroed();
-            
+
             __v
         }
-    
+
     })
 }
 
@@ -1553,7 +1553,7 @@ unsafe impl<T> Sync for ObjectCursor_46_SyncCell<T> {}
 unsafe impl<T> Send for ObjectCursor_46_SyncCell<T> {}
 
 unsafe fn __static_init_ObjectCursor_46() -> ObjectCursor_46_SyncCell<i32> {
-    ObjectCursor_46_SyncCell(unsafe {  0 
+    ObjectCursor_46_SyncCell(unsafe {  0
     })
 }
 
@@ -1586,7 +1586,7 @@ unsafe impl<T> Sync for BaseBuiltTable_47_SyncCell<T> {}
 unsafe impl<T> Send for BaseBuiltTable_47_SyncCell<T> {}
 
 unsafe fn __static_init_BaseBuiltTable_47() -> BaseBuiltTable_47_SyncCell<[i32; 16]> {
-    BaseBuiltTable_47_SyncCell(unsafe {  [0_i32; 16] 
+    BaseBuiltTable_47_SyncCell(unsafe {  [0_i32; 16]
     })
 }
 
@@ -1619,7 +1619,7 @@ unsafe impl<T> Sync for PlayerPtr_17_SyncCell<T> {}
 unsafe impl<T> Send for PlayerPtr_17_SyncCell<T> {}
 
 unsafe fn __static_init_PlayerPtr_17() -> PlayerPtr_17_SyncCell<*mut HouseClass> {
-    PlayerPtr_17_SyncCell(unsafe {  std::ptr::null_mut() 
+    PlayerPtr_17_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -1652,13 +1652,13 @@ unsafe impl<T> Sync for HouseTypeTable_18_SyncCell<T> {}
 unsafe impl<T> Send for HouseTypeTable_18_SyncCell<T> {}
 
 unsafe fn __static_init_HouseTypeTable_18() -> HouseTypeTable_18_SyncCell<[HouseTypeClass; 32]> {
-    HouseTypeTable_18_SyncCell(unsafe { 
+    HouseTypeTable_18_SyncCell(unsafe {
         std::array::from_fn::<_, 32, _>(|_| {
             let mut __v: HouseTypeClass = std::mem::zeroed();
-            
+
             __v
         })
-    
+
     })
 }
 
@@ -1691,13 +1691,13 @@ unsafe impl<T> Sync for TriggerTable_19_SyncCell<T> {}
 unsafe impl<T> Send for TriggerTable_19_SyncCell<T> {}
 
 unsafe fn __static_init_TriggerTable_19() -> TriggerTable_19_SyncCell<[TriggerClass; 8]> {
-    TriggerTable_19_SyncCell(unsafe { 
+    TriggerTable_19_SyncCell(unsafe {
         std::array::from_fn::<_, 8, _>(|_| {
             let mut __v: TriggerClass = std::mem::zeroed();
-            
+
             __v
         })
-    
+
     })
 }
 
@@ -1730,13 +1730,13 @@ unsafe impl<T> Sync for CellTable_20_SyncCell<T> {}
 unsafe impl<T> Send for CellTable_20_SyncCell<T> {}
 
 unsafe fn __static_init_CellTable_20() -> CellTable_20_SyncCell<[CellClass; 256]> {
-    CellTable_20_SyncCell(unsafe { 
+    CellTable_20_SyncCell(unsafe {
         std::array::from_fn::<_, 256, _>(|_| {
             let mut __v: CellClass = std::mem::zeroed();
-            
+
             __v
         })
-    
+
     })
 }
 
@@ -1769,10 +1769,10 @@ unsafe impl<T> Sync for Base_22_SyncCell<T> {}
 unsafe impl<T> Send for Base_22_SyncCell<T> {}
 
 unsafe fn __static_init_Base_22() -> Base_22_SyncCell<BaseClass> {
-    Base_22_SyncCell(unsafe { 
+    Base_22_SyncCell(unsafe {
     {
         let mut __v: BaseClass = std::mem::zeroed();
-        
+
         __v
     }
 
@@ -1808,10 +1808,10 @@ unsafe impl<T> Sync for Scen_23_SyncCell<T> {}
 unsafe impl<T> Send for Scen_23_SyncCell<T> {}
 
 unsafe fn __static_init_Scen_23() -> Scen_23_SyncCell<ScenarioClass> {
-    Scen_23_SyncCell(unsafe { 
+    Scen_23_SyncCell(unsafe {
     {
         let mut __v: ScenarioClass = std::mem::zeroed();
-        
+
         __v
     }
 
@@ -1847,13 +1847,13 @@ unsafe impl<T> Sync for GadgetTable_24_SyncCell<T> {}
 unsafe impl<T> Send for GadgetTable_24_SyncCell<T> {}
 
 unsafe fn __static_init_GadgetTable_24() -> GadgetTable_24_SyncCell<[GadgetClass; 32]> {
-    GadgetTable_24_SyncCell(unsafe { 
+    GadgetTable_24_SyncCell(unsafe {
         std::array::from_fn::<_, 32, _>(|_| {
             let mut __v: GadgetClass = std::mem::zeroed();
-            
+
             __v
         })
-    
+
     })
 }
 
@@ -1886,7 +1886,7 @@ unsafe impl<T> Sync for HiddenPage_26_SyncCell<T> {}
 unsafe impl<T> Send for HiddenPage_26_SyncCell<T> {}
 
 unsafe fn __static_init_HiddenPage_26() -> HiddenPage_26_SyncCell<GraphicBufferClass> {
-    HiddenPage_26_SyncCell(unsafe {  <GraphicBufferClass>::default() 
+    HiddenPage_26_SyncCell(unsafe {  <GraphicBufferClass>::default()
     })
 }
 
@@ -1919,7 +1919,7 @@ unsafe impl<T> Sync for ScenPlayer_14_SyncCell<T> {}
 unsafe impl<T> Send for ScenPlayer_14_SyncCell<T> {}
 
 unsafe fn __static_init_ScenPlayer_14() -> ScenPlayer_14_SyncCell<ScenarioPlayerType> {
-    ScenPlayer_14_SyncCell(unsafe {  ScenarioPlayerType_SCEN_PLAYER_GDI 
+    ScenPlayer_14_SyncCell(unsafe {  ScenarioPlayerType_SCEN_PLAYER_GDI
     })
 }
 
@@ -1952,13 +1952,13 @@ unsafe impl<T> Sync for AllSurfaces_31_SyncCell<T> {}
 unsafe impl<T> Send for AllSurfaces_31_SyncCell<T> {}
 
 unsafe fn __static_init_AllSurfaces_31() -> AllSurfaces_31_SyncCell<AllSurfacesType> {
-    AllSurfaces_31_SyncCell(unsafe { 
+    AllSurfaces_31_SyncCell(unsafe {
         {
             let mut __v: AllSurfacesType = std::mem::zeroed();
-            
+
             __v
         }
-    
+
     })
 }
 
@@ -1991,13 +1991,13 @@ unsafe impl<T> Sync for GreenSchemeInstance_48_SyncCell<T> {}
 unsafe impl<T> Send for GreenSchemeInstance_48_SyncCell<T> {}
 
 unsafe fn __static_init_GreenSchemeInstance_48() -> GreenSchemeInstance_48_SyncCell<RemapControlType> {
-    GreenSchemeInstance_48_SyncCell(unsafe { 
+    GreenSchemeInstance_48_SyncCell(unsafe {
         {
             let mut __v: RemapControlType = std::mem::zeroed();
-            
+
             __v
         }
-    
+
     })
 }
 
@@ -2030,10 +2030,10 @@ unsafe impl<T> Sync for CC_GREEN_30_SyncCell<T> {}
 unsafe impl<T> Send for CC_GREEN_30_SyncCell<T> {}
 
 unsafe fn __static_init_CC_GREEN_30() -> CC_GREEN_30_SyncCell<*mut RemapControlType> {
-    CC_GREEN_30_SyncCell(unsafe { 
+    CC_GREEN_30_SyncCell(unsafe {
         (&raw mut (*GreenSchemeInstance_48_get_mut())
             as *mut RemapControlType)
-    
+
     })
 }
 
@@ -2066,7 +2066,7 @@ unsafe impl<T> Sync for CellTriggers_21_SyncCell<T> {}
 unsafe impl<T> Send for CellTriggers_21_SyncCell<T> {}
 
 unsafe fn __static_init_CellTriggers_21() -> CellTriggers_21_SyncCell<[*mut TriggerClass; 1024]> {
-    CellTriggers_21_SyncCell(unsafe {  [std::ptr::null_mut(); 1024] 
+    CellTriggers_21_SyncCell(unsafe {  [std::ptr::null_mut(); 1024]
     })
 }
 
@@ -2099,10 +2099,10 @@ unsafe impl<T> Sync for SeenBuff_27_SyncCell<T> {}
 unsafe impl<T> Send for SeenBuff_27_SyncCell<T> {}
 
 unsafe fn __static_init_SeenBuff_27() -> SeenBuff_27_SyncCell<*mut GraphicBufferClass> {
-    SeenBuff_27_SyncCell(unsafe { 
+    SeenBuff_27_SyncCell(unsafe {
         (&raw mut (*SeenInstance_43_get_mut())
             as *mut GraphicBufferClass)
-    
+
     })
 }
 
@@ -2135,10 +2135,10 @@ unsafe impl<T> Sync for LogicPage_28_SyncCell<T> {}
 unsafe impl<T> Send for LogicPage_28_SyncCell<T> {}
 
 unsafe fn __static_init_LogicPage_28() -> LogicPage_28_SyncCell<*mut GraphicPageClass> {
-    LogicPage_28_SyncCell(unsafe { 
+    LogicPage_28_SyncCell(unsafe {
         (&raw mut (*LogicPageInstance_44_get_mut())
             as *mut GraphicPageClass)
-    
+
     })
 }
 
@@ -2171,10 +2171,10 @@ unsafe impl<T> Sync for _Kbd_29_SyncCell<T> {}
 unsafe impl<T> Send for _Kbd_29_SyncCell<T> {}
 
 unsafe fn __static_init__Kbd_29() -> _Kbd_29_SyncCell<*mut KeyboardClass> {
-    _Kbd_29_SyncCell(unsafe { 
+    _Kbd_29_SyncCell(unsafe {
         (&raw mut (*KeyboardInstance_42_get_mut())
             as *mut KeyboardClass)
-    
+
     })
 }
 
@@ -2207,7 +2207,7 @@ unsafe impl<T> Sync for Map_36_SyncCell<T> {}
 unsafe impl<T> Send for Map_36_SyncCell<T> {}
 
 unsafe fn __static_init_Map_36() -> Map_36_SyncCell<MapClass> {
-    Map_36_SyncCell(unsafe {  <MapClass>::default() 
+    Map_36_SyncCell(unsafe {  <MapClass>::default()
     })
 }
 
@@ -2240,7 +2240,7 @@ unsafe impl<T> Sync for ActiveEditor_37_SyncCell<T> {}
 unsafe impl<T> Send for ActiveEditor_37_SyncCell<T> {}
 
 unsafe fn __static_init_ActiveEditor_37() -> ActiveEditor_37_SyncCell<*mut MapEditClass> {
-    ActiveEditor_37_SyncCell(unsafe {  std::ptr::null_mut() 
+    ActiveEditor_37_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -2273,7 +2273,7 @@ unsafe impl<T> Sync for ScenarioInit_32_SyncCell<T> {}
 unsafe impl<T> Send for ScenarioInit_32_SyncCell<T> {}
 
 unsafe fn __static_init_ScenarioInit_32() -> ScenarioInit_32_SyncCell<i32> {
-    ScenarioInit_32_SyncCell(unsafe {  0 
+    ScenarioInit_32_SyncCell(unsafe {  0
     })
 }
 
@@ -2306,7 +2306,7 @@ unsafe impl<T> Sync for WindowList_33_SyncCell<T> {}
 unsafe impl<T> Send for WindowList_33_SyncCell<T> {}
 
 unsafe fn __static_init_WindowList_33() -> WindowList_33_SyncCell<[[i32; 4]; 4]> {
-    WindowList_33_SyncCell(unsafe {  [[0_i32; 4]; 4] 
+    WindowList_33_SyncCell(unsafe {  [[0_i32; 4]; 4]
     })
 }
 
@@ -2339,7 +2339,7 @@ unsafe impl<T> Sync for WinW_34_SyncCell<T> {}
 unsafe impl<T> Send for WinW_34_SyncCell<T> {}
 
 unsafe fn __static_init_WinW_34() -> WinW_34_SyncCell<i32> {
-    WinW_34_SyncCell(unsafe {  152 
+    WinW_34_SyncCell(unsafe {  152
     })
 }
 
@@ -2372,7 +2372,7 @@ unsafe impl<T> Sync for WinH_35_SyncCell<T> {}
 unsafe impl<T> Send for WinH_35_SyncCell<T> {}
 
 unsafe fn __static_init_WinH_35() -> WinH_35_SyncCell<i32> {
-    WinH_35_SyncCell(unsafe {  105 
+    WinH_35_SyncCell(unsafe {  105
     })
 }
 
@@ -2583,7 +2583,7 @@ unsafe impl<T> Sync for dummy_52_SyncCell<T> {}
 unsafe impl<T> Send for dummy_52_SyncCell<T> {}
 
 unsafe fn __static_init_dummy_52() -> dummy_52_SyncCell<i32> {
-    dummy_52_SyncCell(unsafe {  0_i32 
+    dummy_52_SyncCell(unsafe {  0_i32
     })
 }
 
@@ -2855,7 +2855,7 @@ pub unsafe fn Placement_Dialog(this: *mut Self) -> i32 {
         let mut typeindex: i32 = 0_i32;
         let mut commands: *mut ControlClass = std::ptr::null_mut();
         let mut gdibtn: TextButtonClass = unsafe { std::mem::zeroed() };
-    TextButtonClass::construct_2(&raw mut gdibtn, 
+    TextButtonClass::construct_2(&raw mut gdibtn,
                 (anon_104_BUTTON_GDI as i32),
                 c"GDI".as_ptr(),
                 (unsafe {
@@ -2876,7 +2876,7 @@ pub unsafe fn Placement_Dialog(this: *mut Self) -> i32 {
                 (anon_102_D_GDI_H as i32)
             );
         let mut nodbtn: TextButtonClass = unsafe { std::mem::zeroed() };
-    TextButtonClass::construct_2(&raw mut nodbtn, 
+    TextButtonClass::construct_2(&raw mut nodbtn,
                 (anon_104_BUTTON_NOD as i32),
                 c"NOD".as_ptr(),
                 (unsafe {
@@ -2897,7 +2897,7 @@ pub unsafe fn Placement_Dialog(this: *mut Self) -> i32 {
                 (anon_102_D_NOD_H as i32)
             );
         let mut neutbtn: TextButtonClass = unsafe { std::mem::zeroed() };
-    TextButtonClass::construct_2(&raw mut neutbtn, 
+    TextButtonClass::construct_2(&raw mut neutbtn,
                 (anon_104_BUTTON_NEUTRAL as i32),
                 c"Neutral".as_ptr(),
                 (unsafe {
@@ -2918,7 +2918,7 @@ pub unsafe fn Placement_Dialog(this: *mut Self) -> i32 {
                 (anon_102_D_NEUTRAL_H as i32)
             );
         let mut multi1btn: TextButtonClass = unsafe { std::mem::zeroed() };
-    TextButtonClass::construct_2(&raw mut multi1btn, 
+    TextButtonClass::construct_2(&raw mut multi1btn,
                 (anon_104_BUTTON_MULTI1 as i32),
                 c"M1".as_ptr(),
                 (unsafe {
@@ -2939,7 +2939,7 @@ pub unsafe fn Placement_Dialog(this: *mut Self) -> i32 {
                 (anon_102_D_MULTI1_H as i32)
             );
         let mut multi2btn: TextButtonClass = unsafe { std::mem::zeroed() };
-    TextButtonClass::construct_2(&raw mut multi2btn, 
+    TextButtonClass::construct_2(&raw mut multi2btn,
                 (anon_104_BUTTON_MULTI2 as i32),
                 c"M2".as_ptr(),
                 (unsafe {
@@ -2960,7 +2960,7 @@ pub unsafe fn Placement_Dialog(this: *mut Self) -> i32 {
                 (anon_102_D_MULTI2_H as i32)
             );
         let mut multi3btn: TextButtonClass = unsafe { std::mem::zeroed() };
-    TextButtonClass::construct_2(&raw mut multi3btn, 
+    TextButtonClass::construct_2(&raw mut multi3btn,
                 (anon_104_BUTTON_MULTI3 as i32),
                 c"M3".as_ptr(),
                 (unsafe {
@@ -2981,7 +2981,7 @@ pub unsafe fn Placement_Dialog(this: *mut Self) -> i32 {
                 (anon_102_D_MULTI3_H as i32)
             );
         let mut multi4btn: TextButtonClass = unsafe { std::mem::zeroed() };
-    TextButtonClass::construct_2(&raw mut multi4btn, 
+    TextButtonClass::construct_2(&raw mut multi4btn,
                 (anon_104_BUTTON_MULTI4 as i32),
                 c"M4".as_ptr(),
                 (unsafe {
@@ -3002,7 +3002,7 @@ pub unsafe fn Placement_Dialog(this: *mut Self) -> i32 {
                 (anon_102_D_MULTI4_H as i32)
             );
         let mut nextbtn: TextButtonClass = unsafe { std::mem::zeroed() };
-    TextButtonClass::construct_1(&raw mut nextbtn, 
+    TextButtonClass::construct_1(&raw mut nextbtn,
                 (anon_104_BUTTON_NEXT as i32),
                 901,
                 (unsafe {
@@ -3023,7 +3023,7 @@ pub unsafe fn Placement_Dialog(this: *mut Self) -> i32 {
                 (anon_102_D_RIGHT_H as i32)
             );
         let mut prevbtn: TextButtonClass = unsafe { std::mem::zeroed() };
-    TextButtonClass::construct_1(&raw mut prevbtn, 
+    TextButtonClass::construct_1(&raw mut prevbtn,
                 (anon_104_BUTTON_PREV as i32),
                 902,
                 (unsafe {
@@ -3044,7 +3044,7 @@ pub unsafe fn Placement_Dialog(this: *mut Self) -> i32 {
                 (anon_102_D_LEFT_H as i32)
             );
         let mut okbtn: TextButtonClass = unsafe { std::mem::zeroed() };
-    TextButtonClass::construct_1(&raw mut okbtn, 
+    TextButtonClass::construct_1(&raw mut okbtn,
                 (anon_104_BUTTON_OK as i32),
                 917,
                 (unsafe {
@@ -3065,7 +3065,7 @@ pub unsafe fn Placement_Dialog(this: *mut Self) -> i32 {
                 (anon_102_D_OK_H as i32)
             );
         let mut cancelbtn: TextButtonClass = unsafe { std::mem::zeroed() };
-    TextButtonClass::construct_1(&raw mut cancelbtn, 
+    TextButtonClass::construct_1(&raw mut cancelbtn,
                 (anon_104_BUTTON_CANCEL as i32),
                 918,
                 (unsafe {
@@ -3086,7 +3086,7 @@ pub unsafe fn Placement_Dialog(this: *mut Self) -> i32 {
                 (anon_102_D_CANCEL_H as i32)
             );
         let mut templatebtn: TextButtonClass = unsafe { std::mem::zeroed() };
-    TextButtonClass::construct_2(&raw mut templatebtn, 
+    TextButtonClass::construct_2(&raw mut templatebtn,
                 (anon_104_BUTTON_TEMPLATE as i32),
                 c"Template".as_ptr(),
                 (unsafe {
@@ -3107,7 +3107,7 @@ pub unsafe fn Placement_Dialog(this: *mut Self) -> i32 {
                 (anon_102_D_TEMPLATE_H as i32)
             );
         let mut overlaybtn: TextButtonClass = unsafe { std::mem::zeroed() };
-    TextButtonClass::construct_2(&raw mut overlaybtn, 
+    TextButtonClass::construct_2(&raw mut overlaybtn,
                 (anon_104_BUTTON_OVERLAY as i32),
                 c"Overlay".as_ptr(),
                 (unsafe {
@@ -3128,7 +3128,7 @@ pub unsafe fn Placement_Dialog(this: *mut Self) -> i32 {
                 (anon_102_D_OVERLAY_H as i32)
             );
         let mut smudgebtn: TextButtonClass = unsafe { std::mem::zeroed() };
-    TextButtonClass::construct_2(&raw mut smudgebtn, 
+    TextButtonClass::construct_2(&raw mut smudgebtn,
                 (anon_104_BUTTON_SMUDGE as i32),
                 c"Smudge".as_ptr(),
                 (unsafe {
@@ -3149,7 +3149,7 @@ pub unsafe fn Placement_Dialog(this: *mut Self) -> i32 {
                 (anon_102_D_SMUDGE_H as i32)
             );
         let mut terrainbtn: TextButtonClass = unsafe { std::mem::zeroed() };
-    TextButtonClass::construct_2(&raw mut terrainbtn, 
+    TextButtonClass::construct_2(&raw mut terrainbtn,
                 (anon_104_BUTTON_TERRAIN as i32),
                 c"Terrain".as_ptr(),
                 (unsafe {
@@ -3170,7 +3170,7 @@ pub unsafe fn Placement_Dialog(this: *mut Self) -> i32 {
                 (anon_102_D_TERRAIN_H as i32)
             );
         let mut unitbtn: TextButtonClass = unsafe { std::mem::zeroed() };
-    TextButtonClass::construct_2(&raw mut unitbtn, 
+    TextButtonClass::construct_2(&raw mut unitbtn,
                 (anon_104_BUTTON_UNIT as i32),
                 c"Unit".as_ptr(),
                 (unsafe {
@@ -3191,7 +3191,7 @@ pub unsafe fn Placement_Dialog(this: *mut Self) -> i32 {
                 (anon_102_D_UNIT_H as i32)
             );
         let mut infantrybtn: TextButtonClass = unsafe { std::mem::zeroed() };
-    TextButtonClass::construct_2(&raw mut infantrybtn, 
+    TextButtonClass::construct_2(&raw mut infantrybtn,
                 (anon_104_BUTTON_INFANTRY as i32),
                 c"Infantry".as_ptr(),
                 (unsafe {
@@ -3212,7 +3212,7 @@ pub unsafe fn Placement_Dialog(this: *mut Self) -> i32 {
                 (anon_102_D_INFANTRY_H as i32)
             );
         let mut aircraftbtn: TextButtonClass = unsafe { std::mem::zeroed() };
-    TextButtonClass::construct_2(&raw mut aircraftbtn, 
+    TextButtonClass::construct_2(&raw mut aircraftbtn,
                 (anon_104_BUTTON_AIRCRAFT as i32),
                 c"Aircraft".as_ptr(),
                 (unsafe {
@@ -3233,7 +3233,7 @@ pub unsafe fn Placement_Dialog(this: *mut Self) -> i32 {
                 (anon_102_D_AIRCRAFT_H as i32)
             );
         let mut buildingbtn: TextButtonClass = unsafe { std::mem::zeroed() };
-    TextButtonClass::construct_2(&raw mut buildingbtn, 
+    TextButtonClass::construct_2(&raw mut buildingbtn,
                 (anon_104_BUTTON_BUILDING as i32),
                 c"Building".as_ptr(),
                 (unsafe {
@@ -4072,7 +4072,7 @@ pub unsafe fn Cancel_Placement(this: *mut Self) {
         {
             let mut __p = (*this).PendingObjectPtr;
             if !__p.is_null() {
-                
+
                 ::std::mem::drop(Box::from_raw(__p))
             }
         };
@@ -4092,7 +4092,7 @@ pub unsafe fn Place_Next(this: *mut Self) {
         {
             let mut __p = (*this).PendingObjectPtr;
             if !__p.is_null() {
-                
+
                 ::std::mem::drop(Box::from_raw(__p))
             }
         };
@@ -4154,7 +4154,7 @@ pub unsafe fn Place_Prev(this: *mut Self) {
         {
             let mut __p = (*this).PendingObjectPtr;
             if !__p.is_null() {
-                
+
                 ::std::mem::drop(Box::from_raw(__p))
             }
         };
@@ -4222,7 +4222,7 @@ pub unsafe fn Place_Next_Category(this: *mut Self) {
         {
             let mut __p = (*this).PendingObjectPtr;
             if !__p.is_null() {
-                
+
                 ::std::mem::drop(Box::from_raw(__p))
             }
         };
@@ -4292,7 +4292,7 @@ pub unsafe fn Place_Prev_Category(this: *mut Self) {
         {
             let mut __p = (*this).PendingObjectPtr;
             if !__p.is_null() {
-                
+
                 ::std::mem::drop(Box::from_raw(__p))
             }
         };
@@ -4369,7 +4369,7 @@ pub unsafe fn Place_Home(this: *mut Self) {
         {
             let mut __p = (*this).PendingObjectPtr;
             if !__p.is_null() {
-                
+
                 ::std::mem::drop(Box::from_raw(__p))
             }
         };

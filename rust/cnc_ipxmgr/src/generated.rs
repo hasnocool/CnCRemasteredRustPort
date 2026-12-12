@@ -18,6 +18,10 @@ impl From<u64> for VaArg {
     fn from(value: u64) -> Self { VaArg::UInt(value) }
 }
 
+impl From<u32> for VaArg {
+    fn from(value: u32) -> Self { VaArg::UInt(value as u64) }
+}
+
 impl From<*mut c_char> for VaArg {
     fn from(value: *mut c_char) -> Self { VaArg::Str(value as *const c_char) }
 }
@@ -76,6 +80,18 @@ pub unsafe fn Mono_Printf_40(mut fmt: *const c_char, args: Box<[VaArg]>) -> i32 
 /// empty object.
 #[allow(non_upper_case_globals)]
 pub static mut WINSOCK: TcpipManagerClass = TcpipManagerClass {};
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 #[repr(C)]
 #[derive(Copy, Clone, Default)]
 pub struct IPXHEADER {
@@ -122,9 +138,9 @@ pub struct CommHeaderType {
 pub struct SendQueueType {
     pub IsActive: u32,
     pub IsACK: u32,
-    pub FirstTime: u64,
-    pub LastTime: u64,
-    pub SendCount: u64,
+    pub FirstTime: u32,
+    pub LastTime: u32,
+    pub SendCount: u32,
     pub BufLen: i32,
     pub Buffer: *mut c_char,
     pub ExtraLen: i32,
@@ -327,7 +343,7 @@ impl Default for IPXAddressClass {
         unsafe {
             {
                 let mut __v: IPXAddressClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -358,8 +374,8 @@ impl CommBufferClass {
     pub unsafe fn Num_Receive(this: *mut Self) -> i32 {
         return (unsafe { crate::cnc_ipxmgr_queue_num_receive((*this).ScriptSlot) });
     }
-    pub unsafe fn Avg_Response_Time(this: *mut Self) -> u64 {
-        return (unsafe { crate::cnc_ipxmgr_queue_avg_response_time((*this).ScriptSlot) });
+    pub unsafe fn Avg_Response_Time(this: *mut Self) -> u32 {
+        return (unsafe { crate::cnc_ipxmgr_queue_avg_response_time((*this).ScriptSlot) } as u32);
     }
     pub unsafe fn Reset_Response_Time(this: *mut Self) {
         (unsafe { crate::cnc_ipxmgr_queue_reset_response_time((*this).ScriptSlot) });
@@ -418,9 +434,9 @@ pub const IPXConnClass_IPXConnTag_CONN_NAME_MAX: IPXConnClass_IPXConnTag = 40;
 pub struct IPXConnClass {
     pub Queue: *mut CommBufferClass,
     pub MagicNum: u16,
-    pub RetryDelta: u64,
-    pub MaxRetries: u64,
-    pub Timeout: u64,
+    pub RetryDelta: u32,
+    pub MaxRetries: u32,
+    pub Timeout: u32,
     pub Address: IPXAddressClass,
     pub ImmediateAddress: [u8; 6],
     pub Immed_Set: i32,
@@ -442,19 +458,19 @@ impl IPXConnClass {
     ) {
         (&raw mut (*this).Queue).write(std::ptr::null_mut());
         (&raw mut (*this).MagicNum).write(0_u16);
-        (&raw mut (*this).RetryDelta).write(0_u64);
-        (&raw mut (*this).MaxRetries).write(0_u64);
-        (&raw mut (*this).Timeout).write(0_u64);
-        
+        (&raw mut (*this).RetryDelta).write(0_u32);
+        (&raw mut (*this).MaxRetries).write(0_u32);
+        (&raw mut (*this).Timeout).write(0_u32);
+
         (&raw mut (*this).ImmediateAddress).write(<[u8; 6]>::default());
         (&raw mut (*this).Immed_Set).write(0_i32);
         (&raw mut (*this).ID).write(0_i32);
         (&raw mut (*this).Name).write([(0 as c_char); 40]);
         (&raw mut (*this).ConnSlot).write(0_i32);
         (*this).MagicNum = magicnum;
-        (*this).RetryDelta = 2_u64;
-        (*this).MaxRetries = (-1_i32 as u64);
-        (*this).Timeout = 60_u64;
+        (*this).RetryDelta = 2_u32;
+        (*this).MaxRetries = (-1_i32 as u32);
+        (*this).Timeout = 60_u32;
         (*this).Queue = {
             let mut __p: *mut CommBufferClass = Box::leak(Box::new(std::mem::zeroed()));
             CommBufferClass::construct(__p, numrecieve, numsend, maxlen, extralen);
@@ -516,13 +532,13 @@ impl IPXConnClass {
     pub unsafe fn Magic_Num(this: *mut Self) -> u16 {
         return ((*this).MagicNum);
     }
-    pub unsafe fn Set_Retry_Delta(this: *mut Self, mut delta: u64) {
+    pub unsafe fn Set_Retry_Delta(this: *mut Self, mut delta: u32) {
         (*this).RetryDelta = delta;
     }
-    pub unsafe fn Set_Max_Retries(this: *mut Self, mut retries: u64) {
+    pub unsafe fn Set_Max_Retries(this: *mut Self, mut retries: u32) {
         (*this).MaxRetries = retries;
     }
-    pub unsafe fn Set_TimeOut(this: *mut Self, mut t: u64) {
+    pub unsafe fn Set_TimeOut(this: *mut Self, mut t: u32) {
         (*this).Timeout = t;
     }
     pub unsafe fn Configure(
@@ -591,9 +607,9 @@ pub const IPXGlobalConnClass_GlobalConnectionEnum_COMMAND_AND_CONQUER0:
 pub struct IPXGlobalConnClass {
     pub Queue: *mut CommBufferClass,
     pub MagicNum: u16,
-    pub RetryDelta: u64,
-    pub MaxRetries: u64,
-    pub Timeout: u64,
+    pub RetryDelta: u32,
+    pub MaxRetries: u32,
+    pub Timeout: u32,
     pub Address: IPXAddressClass,
     pub ImmediateAddress: [u8; 6],
     pub Immed_Set: i32,
@@ -615,10 +631,10 @@ impl IPXGlobalConnClass {
     ) {
         (&raw mut (*this).Queue).write(std::ptr::null_mut());
         (&raw mut (*this).MagicNum).write(0_u16);
-        (&raw mut (*this).RetryDelta).write(0_u64);
-        (&raw mut (*this).MaxRetries).write(0_u64);
-        (&raw mut (*this).Timeout).write(0_u64);
-        
+        (&raw mut (*this).RetryDelta).write(0_u32);
+        (&raw mut (*this).MaxRetries).write(0_u32);
+        (&raw mut (*this).Timeout).write(0_u32);
+
         (&raw mut (*this).ImmediateAddress).write(<[u8; 6]>::default());
         (&raw mut (*this).Immed_Set).write(0_i32);
         (&raw mut (*this).ID).write(0_i32);
@@ -629,9 +645,9 @@ impl IPXGlobalConnClass {
         (&raw mut (*this).BridgeNode).write(<[u8; 6]>::default());
         (&raw mut (*this).IsBridge).write(0_i32);
         (*this).MagicNum = (IPXGlobalConnClass_GlobalConnectionEnum_GLOBAL_MAGICNUM as u16);
-        (*this).RetryDelta = 2_u64;
-        (*this).MaxRetries = (-1_i32 as u64);
-        (*this).Timeout = 60_u64;
+        (*this).RetryDelta = 2_u32;
+        (*this).MaxRetries = (-1_i32 as u32);
+        (*this).Timeout = 60_u32;
         (*this).Queue = {
             let mut __p: *mut CommBufferClass = Box::leak(Box::new(std::mem::zeroed()));
             CommBufferClass::construct(
@@ -745,13 +761,13 @@ impl IPXGlobalConnClass {
     pub unsafe fn Magic_Num(this: *mut Self) -> u16 {
         return ((*this).MagicNum);
     }
-    pub unsafe fn Set_Retry_Delta(this: *mut Self, mut delta: u64) {
+    pub unsafe fn Set_Retry_Delta(this: *mut Self, mut delta: u32) {
         (*this).RetryDelta = delta;
     }
-    pub unsafe fn Set_Max_Retries(this: *mut Self, mut retries: u64) {
+    pub unsafe fn Set_Max_Retries(this: *mut Self, mut retries: u32) {
         (*this).MaxRetries = retries;
     }
-    pub unsafe fn Set_TimeOut(this: *mut Self, mut t: u64) {
+    pub unsafe fn Set_TimeOut(this: *mut Self, mut t: u32) {
         (*this).Timeout = t;
     }
     pub unsafe fn Init(this: *mut Self) {
@@ -798,7 +814,7 @@ unsafe impl<T> Sync for session_33_SyncCell<T> {}
 unsafe impl<T> Send for session_33_SyncCell<T> {}
 
 unsafe fn __static_init_session_33() -> session_33_SyncCell<SessionStub> {
-    session_33_SyncCell(unsafe {  <SessionStub>::default() 
+    session_33_SyncCell(unsafe {  <SessionStub>::default()
     })
 }
 
@@ -841,7 +857,7 @@ unsafe impl<T> Sync for special_36_SyncCell<T> {}
 unsafe impl<T> Send for special_36_SyncCell<T> {}
 
 unsafe fn __static_init_special_36() -> special_36_SyncCell<SpecialStub> {
-    special_36_SyncCell(unsafe {  <SpecialStub>::default() 
+    special_36_SyncCell(unsafe {  <SpecialStub>::default()
     })
 }
 
@@ -865,6 +881,14 @@ pub unsafe fn special_36_get_mut() -> &'static mut SpecialStub {
 pub unsafe fn Mono_Set_Cursor_38(mut x: i32, mut y: i32) {
     (unsafe { crate::cnc_ipxmgr_mono_set_cursor(x, y) });
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 #[repr(C)]
 #[derive(Copy, Clone)]
 struct IPXManagerClass_RealModeDataType {
@@ -932,9 +956,9 @@ pub struct IPXManagerClass {
     NumConnections: i32,
     GlobalChannel: *mut IPXGlobalConnClass,
     CurConnection: i32,
-    RetryDelta: u64,
-    MaxRetries: u64,
-    Timeout: u64,
+    RetryDelta: u32,
+    MaxRetries: u32,
+    Timeout: u32,
     NumBufs: i32,
     PacketLen: i32,
     FullPacketLen: i32,
@@ -981,9 +1005,9 @@ pub unsafe fn construct(
         (&raw mut (*this).NumConnections).write(0_i32);
         (&raw mut (*this).GlobalChannel).write(std::ptr::null_mut());
         (&raw mut (*this).CurConnection).write(0_i32);
-        (&raw mut (*this).RetryDelta).write(0_u64);
-        (&raw mut (*this).MaxRetries).write(0_u64);
-        (&raw mut (*this).Timeout).write(0_u64);
+        (&raw mut (*this).RetryDelta).write(0_u32);
+        (&raw mut (*this).MaxRetries).write(0_u32);
+        (&raw mut (*this).Timeout).write(0_u32);
         (&raw mut (*this).NumBufs).write(0_i32);
         (&raw mut (*this).PacketLen).write(0_i32);
         (&raw mut (*this).FullPacketLen).write(0_i32);
@@ -1018,8 +1042,8 @@ pub unsafe fn construct(
         (*this).Pvt_MaxPacketLen = pvt_maxlen;
         (*this).Pvt_NumPackets = pvt_num_packets;
         (*this).ProductID = product_id;
-        (*this).Socket = (((((socket as u64) & (255_u64)) << (8))
-            | (((socket as u64) & (65280_u64)) >> (8))) as u16);
+        (*this).Socket = (((((socket as u32) & (255_u32)) << (8))
+            | (((socket as u32) & (65280_u32)) >> (8))) as u16);
         (*this).ConnectionNum = 0;
         if ((*this).IPXStatus != 0) {
             (*this).ConnectionNum = (unsafe { IPX_Get_Connection_Number_3() });
@@ -1037,9 +1061,9 @@ pub unsafe fn construct(
         (*this).SendOverflows = 0;
         (*this).ReceiveOverflows = 0;
         (*this).BadConnection = (ConnManClass_IPXConnTag_CONNECTION_NONE as i32);
-        (*this).RetryDelta = 2_u64;
-        (*this).MaxRetries = (-1_i32 as u64);
-        (*this).Timeout = 60_u64;
+        (*this).RetryDelta = 2_u32;
+        (*this).MaxRetries = (-1_i32 as u32);
+        (*this).Timeout = 60_u32;
     }
     /// `IPXManagerClass::~IPXManagerClass` (IPX MGR.CPP:232-271). cpp2rust
     /// drops the inline destructor; restored here because the harness
@@ -1094,7 +1118,7 @@ pub unsafe fn Init(this: *mut Self) -> i32 {
             {
                 let mut __p = (*this).GlobalChannel;
                 if !__p.is_null() {
-                    
+
                     ::std::mem::drop(Box::from_raw(__p))
                 }
             };
@@ -1106,7 +1130,7 @@ pub unsafe fn Init(this: *mut Self) -> i32 {
                 {
                     let mut __p = (*this).Connection[(i) as usize];
                     if !__p.is_null() {
-                        
+
                         ::std::mem::drop(Box::from_raw(__p))
                     }
                 };
@@ -1138,15 +1162,15 @@ pub unsafe fn Init(this: *mut Self) -> i32 {
         }
         (unsafe { IPXGlobalConnClass::Init(&raw mut (*(*this).GlobalChannel)) });
         (unsafe {
-            let _delta: u64 = (*this).RetryDelta;
+            let _delta: u32 = (*this).RetryDelta;
             IPXGlobalConnClass::Set_Retry_Delta(&raw mut (*(*this).GlobalChannel), _delta)
         });
         (unsafe {
-            let _retries: u64 = (*this).MaxRetries;
+            let _retries: u32 = (*this).MaxRetries;
             IPXGlobalConnClass::Set_Max_Retries(&raw mut (*(*this).GlobalChannel), _retries)
         });
         (unsafe {
-            let _t: u64 = (*this).Timeout;
+            let _t: u32 = (*this).Timeout;
             IPXGlobalConnClass::Set_TimeOut(&raw mut (*(*this).GlobalChannel), _t)
         });
         (unsafe {
@@ -1186,9 +1210,9 @@ pub unsafe fn Is_IPX(this: *mut Self) -> i32 {
     }
 pub unsafe fn Set_Timing(
         this: *mut Self,
-        mut retrydelta: u64,
-        mut maxretries: u64,
-        mut timeout: u64,
+        mut retrydelta: u32,
+        mut maxretries: u32,
+        mut timeout: u32,
     ) {
         let mut i: i32 = 0_i32;
         (*this).RetryDelta = retrydelta;
@@ -1196,15 +1220,15 @@ pub unsafe fn Set_Timing(
         (*this).Timeout = timeout;
         if !((*this).GlobalChannel).is_null() {
             (unsafe {
-                let _delta: u64 = (*this).RetryDelta;
+                let _delta: u32 = (*this).RetryDelta;
                 IPXGlobalConnClass::Set_Retry_Delta(&raw mut (*(*this).GlobalChannel), _delta)
             });
             (unsafe {
-                let _retries: u64 = (*this).MaxRetries;
+                let _retries: u32 = (*this).MaxRetries;
                 IPXGlobalConnClass::Set_Max_Retries(&raw mut (*(*this).GlobalChannel), _retries)
             });
             (unsafe {
-                let _t: u64 = (*this).Timeout;
+                let _t: u32 = (*this).Timeout;
                 IPXGlobalConnClass::Set_TimeOut(&raw mut (*(*this).GlobalChannel), _t)
             });
         }
@@ -1212,21 +1236,21 @@ pub unsafe fn Set_Timing(
         'loop_: while ((i) < ((*this).NumConnections)) {
             'for_body: {
                 (unsafe {
-                    let _delta: u64 = (*this).RetryDelta;
+                    let _delta: u32 = (*this).RetryDelta;
                     IPXConnClass::Set_Retry_Delta(
                         &raw mut (*(*this).Connection[(i) as usize]),
                         _delta,
                     )
                 });
                 (unsafe {
-                    let _retries: u64 = (*this).MaxRetries;
+                    let _retries: u32 = (*this).MaxRetries;
                     IPXConnClass::Set_Max_Retries(
                         &raw mut (*(*this).Connection[(i) as usize]),
                         _retries,
                     )
                 });
                 (unsafe {
-                    let _t: u64 = (*this).Timeout;
+                    let _t: u32 = (*this).Timeout;
                     IPXConnClass::Set_TimeOut(&raw mut (*(*this).Connection[(i) as usize]), _t)
                 });
             }
@@ -1267,21 +1291,21 @@ pub unsafe fn Create_Connection(
             IPXConnClass::Init(&raw mut (*(*this).Connection[((*this).NumConnections) as usize]))
         });
         (unsafe {
-            let _delta: u64 = (*this).RetryDelta;
+            let _delta: u32 = (*this).RetryDelta;
             IPXConnClass::Set_Retry_Delta(
                 &raw mut (*(*this).Connection[((*this).NumConnections) as usize]),
                 _delta,
             )
         });
         (unsafe {
-            let _retries: u64 = (*this).MaxRetries;
+            let _retries: u32 = (*this).MaxRetries;
             IPXConnClass::Set_Max_Retries(
                 &raw mut (*(*this).Connection[((*this).NumConnections) as usize]),
                 _retries,
             )
         });
         (unsafe {
-            let _t: u64 = (*this).Timeout;
+            let _t: u32 = (*this).Timeout;
             IPXConnClass::Set_TimeOut(
                 &raw mut (*(*this).Connection[((*this).NumConnections) as usize]),
                 _t,
@@ -1306,7 +1330,7 @@ pub unsafe fn Delete_Connection(this: *mut Self, mut id: i32) -> i32 {
                     {
                         let mut __p = (*this).Connection[(i) as usize];
                         if !__p.is_null() {
-                            
+
                             ::std::mem::drop(Box::from_raw(__p))
                         }
                     };
@@ -1782,12 +1806,12 @@ pub unsafe fn Private_Num_Receive(this: *mut Self, mut id: i32) -> i32 {
         panic!("ub: non-void function does not return a value")
     }
 pub unsafe fn Set_Socket(this: *mut Self, mut socket: u16) {
-        (*this).Socket = (((((socket as u64) & (255_u64)) << (8))
-            | (((socket as u64) & (65280_u64)) >> (8))) as u16);
+        (*this).Socket = (((((socket as u32) & (255_u32)) << (8))
+            | (((socket as u32) & (65280_u32)) >> (8))) as u16);
     }
-pub unsafe fn Response_Time(this: *mut Self) -> u64 {
-        let mut resp: u64 = 0_u64;
-        let mut maxresp: u64 = 0_u64;
+pub unsafe fn Response_Time(this: *mut Self) -> u32 {
+        let mut resp: u32 = 0_u32;
+        let mut maxresp: u32 = 0_u32;
         let mut i: i32 = 0_i32;
         i = 0;
         'loop_: while ((i) < ((*this).NumConnections)) {
@@ -1805,13 +1829,13 @@ pub unsafe fn Response_Time(this: *mut Self) -> u64 {
         }
         return (maxresp);
     }
-pub unsafe fn Global_Response_Time(this: *mut Self) -> u64 {
+pub unsafe fn Global_Response_Time(this: *mut Self) -> u32 {
         if !((*this).GlobalChannel).is_null() {
             return (unsafe {
                 CommBufferClass::Avg_Response_Time(&raw mut (*(*(*this).GlobalChannel).Queue))
             });
         } else {
-            return ((0) as u64);
+            return ((0) as u32);
         }
         panic!("ub: non-void function does not return a value")
     }
@@ -1837,8 +1861,8 @@ pub unsafe fn Reset_Response_Time(this: *mut Self) {
 pub unsafe fn Oldest_Send(this: *mut Self) -> *mut c_void {
         let mut i: i32 = 0_i32;
         let mut j: i32 = 0_i32;
-        let mut time: u64 = 0_u64;
-        let mut mintime: u64 = 4294967295_u64;
+        let mut time: u32 = 0_u32;
+        let mut mintime: u32 = 4294967295_u32;
         let mut send_entry: *mut SendQueueType = std::ptr::null_mut();
         let mut packet: *mut CommHeaderType = std::ptr::null_mut();
         let mut buf: *mut c_void = std::ptr::null_mut();

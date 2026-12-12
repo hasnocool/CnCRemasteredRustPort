@@ -6,6 +6,10 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub type BaseTimerEnum = u32;
 pub const BaseTimerEnum_BT_SYSTEM: BaseTimerEnum = 0;
 pub const BaseTimerEnum_BT_USER: BaseTimerEnum = 1;
@@ -64,13 +68,13 @@ impl DefaultConstructibleUnsafe for WinTimerClass {
 )]
 #[memberwise(copy_assign)]
 pub struct TimerClass {
-    Started: i64,
-    Accumulated: i64,
+    Started: i32,
+    Accumulated: i32,
     TickType: BaseTimerEnum,
 }
 impl TimerClass {
-    pub unsafe fn Reset(this: *mut Self, mut start: i32) -> i64 {
-        return (unsafe { TimerClass::Set(this, 0_i64, start) });
+    pub unsafe fn Reset(this: *mut Self, mut start: i32) -> i32 {
+        return (unsafe { TimerClass::Set(this, 0, start) });
     }
 }
 impl DestructibleUnsafe for TimerClass {
@@ -157,13 +161,21 @@ pub unsafe fn CNC_TIMER_W32_TD_SetWindowsTimerNull_12(mut null_value: i32) {
             as *mut WinTimerClass)
     };
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 impl TimerClass {
     pub unsafe fn construct(this: *mut Self, mut timer: BaseTimerEnum, mut on: i32) {
-        (&raw mut (*this).Started).write(0_i64);
-        (&raw mut (*this).Accumulated).write(0_i64);
+        (&raw mut (*this).Started).write(0_i32);
+        (&raw mut (*this).Accumulated).write(0_i32);
         (&raw mut (*this).TickType).write(0_u32);
-        (*this).Accumulated = 0_i64;
-        (*this).Started = 0_i64;
+        (*this).Accumulated = 0;
+        (*this).Started = 0;
         (*this).TickType = timer;
         if (on != 0) && ((*std::cell::LazyCell::force_mut(&mut *&raw mut TimerSystemOn_1)) != 0) {
             (unsafe { TimerClass::Start(this) });
@@ -172,7 +184,7 @@ impl TimerClass {
 }
 impl TimerClass {}
 impl TimerClass {
-    unsafe fn Get_Ticks(this: *mut Self) -> i64 {
+    unsafe fn Get_Ticks(this: *mut Self) -> i32 {
         if !(*std::cell::LazyCell::force_mut(&mut *&raw mut WindowsTimer_0)).is_null() {
             'switch: {
                 match { ((*this).TickType as i32) } {
@@ -183,7 +195,7 @@ impl TimerClass {
                                     &mut *&raw mut WindowsTimer_0,
                                 ))),
                             )
-                        }) as i64);
+                        }) as i32);
                     }
                     __v if __v == (BaseTimerEnum_BT_USER as i32) => {
                         return ((unsafe {
@@ -192,43 +204,43 @@ impl TimerClass {
                                     &mut *&raw mut WindowsTimer_0,
                                 ))),
                             )
-                        }) as i64);
+                        }) as i32);
                     }
                     _ => {}
                 }
             };
         }
-        return 0_i64;
+        return 0;
     }
 }
 impl TimerClass {
-    pub unsafe fn Time(this: *mut Self) -> i64 {
+    pub unsafe fn Time(this: *mut Self) -> i32 {
         if ((*this).Started != 0) {
-            let mut ticks: i64 = (unsafe { TimerClass::Get_Ticks(this) });
-            (*this).Accumulated += ((ticks) - (((*this).Started) - (1_i64)));
-            (*this).Started = ((ticks) + (1_i64));
+            let mut ticks: i32 = (unsafe { TimerClass::Get_Ticks(this) });
+            (*this).Accumulated += ((ticks) - (((*this).Started) - (1)));
+            (*this).Started = ((ticks) + (1));
         }
         return ((*this).Accumulated);
     }
 }
 impl TimerClass {
-    pub unsafe fn Stop(this: *mut Self) -> i64 {
-        let mut time: i64 = (unsafe { TimerClass::Time(this) });
-        (*this).Started = 0_i64;
+    pub unsafe fn Stop(this: *mut Self) -> i32 {
+        let mut time: i32 = (unsafe { TimerClass::Time(this) });
+        (*this).Started = 0;
         return (time);
     }
 }
 impl TimerClass {
-    pub unsafe fn Start(this: *mut Self) -> i64 {
+    pub unsafe fn Start(this: *mut Self) -> i32 {
         if !((*this).Started != 0) {
-            (*this).Started = ((unsafe { TimerClass::Get_Ticks(this) }) + (1_i64));
+            (*this).Started = ((unsafe { TimerClass::Get_Ticks(this) }) + (1));
         }
         return (unsafe { TimerClass::Time(this) });
     }
 }
 impl TimerClass {
-    pub unsafe fn Set(this: *mut Self, mut value: i64, mut start: i32) -> i64 {
-        (*this).Started = 0_i64;
+    pub unsafe fn Set(this: *mut Self, mut value: i32, mut start: i32) -> i32 {
+        (*this).Started = 0;
         (*this).Accumulated = value;
         if (start != 0) {
             return (unsafe { TimerClass::Start(this) });

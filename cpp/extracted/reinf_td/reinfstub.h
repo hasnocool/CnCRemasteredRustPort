@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // The closure `reinf.cpp` (Tiberian Dawn) needs from the object model.
 //
 // `TIBERIANDAWN/REINF.CPP` includes only `function.h` (the umbrella). Measured
@@ -289,7 +292,7 @@ class AircraftClass : public FootClass {
 		BuildingClass const * Find_Docking_Bay(StructType type, bool keeponly) const;
 		bool Is_Something_Attached(void) const;
 		TARGET Greatest_Threat(int threat);
-		void Set_Reinforcement_Delay(long delay);
+		void Set_Reinforcement_Delay(cnc_long delay);
 };
 
 class BuildingClass : public TechnoClass {

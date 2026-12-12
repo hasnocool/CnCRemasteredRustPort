@@ -6,6 +6,14 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub type RTTIType = u32;
 pub const RTTIType_RTTI_NONE: RTTIType = 0;
 pub const RTTIType_RTTI_AIRCRAFT: RTTIType = 1;
@@ -1367,12 +1375,12 @@ pub static mut FlagRedrawLast_78: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut AddButtonCount_79: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0 });
-pub static mut AddButtonLast_80: std::cell::LazyCell<u64> =
-    std::cell::LazyCell::new(|| unsafe { 0_u64 });
+pub static mut AddButtonLast_80: std::cell::LazyCell<u32> =
+    std::cell::LazyCell::new(|| unsafe { 0_u32 });
 pub static mut RemoveButtonCount_81: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0 });
-pub static mut RemoveButtonLast_82: std::cell::LazyCell<u64> =
-    std::cell::LazyCell::new(|| unsafe { 0_u64 });
+pub static mut RemoveButtonLast_82: std::cell::LazyCell<u32> =
+    std::cell::LazyCell::new(|| unsafe { 0_u32 });
 pub static mut ViewDimsCount_83: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut ViewDimsLastX_84: std::cell::LazyCell<i32> =
@@ -1415,8 +1423,8 @@ pub static mut Stub_Control_Action_Count_20: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut Stub_Shape_Draw_Count_21: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0 });
-pub static mut Stub_Shape_Last_Data_22: std::cell::LazyCell<u64> =
-    std::cell::LazyCell::new(|| unsafe { 0_u64 });
+pub static mut Stub_Shape_Last_Data_22: std::cell::LazyCell<u32> =
+    std::cell::LazyCell::new(|| unsafe { 0_u32 });
 pub static mut OverrideMouseCount_100: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut OverrideMouseLast_101: std::cell::LazyCell<i32> =
@@ -1432,8 +1440,8 @@ pub static mut SetCursorCount_105: std::cell::LazyCell<i32> =
 pub static mut SetCursorLast_106: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut DrawCount_107: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
-pub static mut DrawLastShape_108: std::cell::LazyCell<u64> =
-    std::cell::LazyCell::new(|| unsafe { 0_u64 });
+pub static mut DrawLastShape_108: std::cell::LazyCell<u32> =
+    std::cell::LazyCell::new(|| unsafe { 0_u32 });
 pub static mut DrawLastNum_109: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut DrawLastX_110: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
@@ -1512,7 +1520,7 @@ pub static mut FactoryPool_139: std::cell::LazyCell<[FactoryClass; 64]> =
 pub static mut StubScheme_140: std::cell::LazyCell<RemapControlType> =
     std::cell::LazyCell::new(|| unsafe { RemapControlType { Color: 7 } });
 pub static mut PipShapes_24: std::cell::LazyCell<*const ::libc::c_void> =
-    std::cell::LazyCell::new(|| unsafe { (152109056_u64 as *const ::libc::c_void) });
+    std::cell::LazyCell::new(|| unsafe { (152109056_u32 as *const ::libc::c_void) });
 pub static mut Factories_23: std::cell::LazyCell<FactoryListClass> =
     std::cell::LazyCell::new(|| unsafe { <FactoryListClass>::default() });
 pub static mut OutList_25: std::cell::LazyCell<EventListClass> =
@@ -1777,7 +1785,7 @@ static mut init_162: std::cell::LazyCell<[i32; 16]> =
     std::cell::LazyCell::new(|| unsafe { [0_i32; 16] });
 impl HouseClass {
     pub unsafe fn Remap_Table(this: *mut Self, mut a: bool, mut remap: i32) -> *mut ::libc::c_void {
-        return ((((65536) + (remap)) as u64) as *mut ::libc::c_void);
+        return ((((65536) + (remap)) as u32) as *mut ::libc::c_void);
     }
 }
 impl HouseClass {
@@ -1892,7 +1900,7 @@ impl MFCD {
                         },
                     )) == (0))
                     {
-                        return ((((131072) + ((i) * (16))) as u64) as *const ::libc::c_void);
+                        return ((((131072) + ((i) * (16))) as u32) as *const ::libc::c_void);
                     }
                 }
                 i.postfix_inc();
@@ -1917,7 +1925,7 @@ impl MFCD {
                 [(31) as usize] = ('\0' as libc::c_char);
             (*std::cell::LazyCell::force_mut(&mut *&raw mut MFCDSlotCount_117)).postfix_inc();
         }
-        return ((((131072) + ((slot) * (16))) as u64) as *const ::libc::c_void);
+        return ((((131072) + ((slot) * (16))) as u32) as *const ::libc::c_void);
     }
 }
 pub unsafe fn Record_Draw_166(
@@ -1931,7 +1939,7 @@ pub unsafe fn Record_Draw_166(
     mut translucent: *const ::libc::c_void,
 ) {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut DrawLastShape_108)) =
-        (shapefile as u64).clone();
+        (shapefile as u32).clone();
     (*std::cell::LazyCell::force_mut(&mut *&raw mut DrawLastNum_109)) = shapenum;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut DrawLastX_110)) = x;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut DrawLastY_111)) = y;
@@ -2009,13 +2017,13 @@ impl PowerClass {
 }
 impl PowerClass {
     unsafe fn Add_A_Button(&mut self, gadget: *mut GadgetClass) {
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut AddButtonLast_80)) = ((gadget) as u64);
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut AddButtonLast_80)) = ((gadget) as u32);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut AddButtonCount_79)).postfix_inc();
     }
 }
 impl PowerClass {
     unsafe fn Remove_A_Button(&mut self, gadget: *mut GadgetClass) {
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut RemoveButtonLast_82)) = ((gadget) as u64);
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut RemoveButtonLast_82)) = ((gadget) as u32);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut RemoveButtonCount_81)).postfix_inc();
     }
 }
@@ -2183,9 +2191,9 @@ pub unsafe fn Stub_Reset_Recorders_179() {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut FlagRedrawCount_77)) = 0;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut FlagRedrawLast_78)) = 0;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut AddButtonCount_79)) = 0;
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut AddButtonLast_80)) = 0_u64;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut AddButtonLast_80)) = 0_u32;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut RemoveButtonCount_81)) = 0;
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut RemoveButtonLast_82)) = 0_u64;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut RemoveButtonLast_82)) = 0_u32;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut ViewDimsCount_83)) = 0;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut ViewDimsLastX_84)) = {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut ViewDimsLastY_85)) = {
@@ -2219,7 +2227,7 @@ pub unsafe fn Stub_Reset_Recorders_179() {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut Stub_Gadget_Flag_Redraw_Count_19)) = 0;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut Stub_Control_Action_Count_20)) = 0;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut Stub_Shape_Draw_Count_21)) = 0;
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut Stub_Shape_Last_Data_22)) = 0_u64;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut Stub_Shape_Last_Data_22)) = 0_u32;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut OverrideMouseCount_100)) = 0;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut OverrideMouseLast_101)) = -1_i32;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut OverrideMouseLastHide_102)) = 0;
@@ -2228,7 +2236,7 @@ pub unsafe fn Stub_Reset_Recorders_179() {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut SetCursorCount_105)) = 0;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut SetCursorLast_106)) = 0;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut DrawCount_107)) = 0;
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut DrawLastShape_108)) = 0_u64;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut DrawLastShape_108)) = 0_u32;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut DrawLastNum_109)) = {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut DrawLastX_110)) = {
             (*std::cell::LazyCell::force_mut(&mut *&raw mut DrawLastY_111)) = {
@@ -2377,13 +2385,13 @@ pub unsafe fn Stub_Flag_Redraw_Last_199() -> i32 {
 pub unsafe fn Stub_Add_Button_Count_200() -> i32 {
     return (*std::cell::LazyCell::force_mut(&mut *&raw mut AddButtonCount_79));
 }
-pub unsafe fn Stub_Add_Button_Last_201() -> u64 {
+pub unsafe fn Stub_Add_Button_Last_201() -> u32 {
     return (*std::cell::LazyCell::force_mut(&mut *&raw mut AddButtonLast_80));
 }
 pub unsafe fn Stub_Remove_Button_Count_202() -> i32 {
     return (*std::cell::LazyCell::force_mut(&mut *&raw mut RemoveButtonCount_81));
 }
-pub unsafe fn Stub_Remove_Button_Last_203() -> u64 {
+pub unsafe fn Stub_Remove_Button_Last_203() -> u32 {
     return (*std::cell::LazyCell::force_mut(&mut *&raw mut RemoveButtonLast_82));
 }
 pub unsafe fn Stub_View_Dims_Count_204() -> i32 {
@@ -2479,7 +2487,7 @@ pub unsafe fn Stub_Bench_Last_233() -> i32 {
 pub unsafe fn Stub_Draw_Count_234() -> i32 {
     return (*std::cell::LazyCell::force_mut(&mut *&raw mut DrawCount_107));
 }
-pub unsafe fn Stub_Draw_Last_Shape_235() -> u64 {
+pub unsafe fn Stub_Draw_Last_Shape_235() -> u32 {
     return (*std::cell::LazyCell::force_mut(&mut *&raw mut DrawLastShape_108));
 }
 pub unsafe fn Stub_Draw_Last_Num_236() -> i32 {
@@ -2560,6 +2568,10 @@ pub unsafe fn Stub_Set_Cursor_Count_260() -> i32 {
 pub unsafe fn Stub_Set_Cursor_Last_261() -> i32 {
     return (*std::cell::LazyCell::force_mut(&mut *&raw mut SetCursorLast_106));
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 impl SidebarClass {
     pub unsafe fn construct_1(this: *mut Self, x: *const NoInitClass) {
         (&raw mut (*this).Column).write(std::array::from_fn::<_, 2, _>(|_| {
@@ -5043,13 +5055,13 @@ unsafe impl ToggleClass for ShapeButtonClass {
     unsafe fn Draw_Me(&mut self, forced: i32) -> i32 {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut Stub_Shape_Draw_Count_21)).postfix_inc();
         (*std::cell::LazyCell::force_mut(&mut *&raw mut Stub_Shape_Last_Data_22)) =
-            (self.ShapeData as u64).clone();
+            (self.ShapeData as u32).clone();
         return (unsafe { self.Draw_Me(forced) });
     }
     unsafe fn Draw_Me(&mut self, forced: i32) -> i32 {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut Stub_Shape_Draw_Count_21)).postfix_inc();
         (*std::cell::LazyCell::force_mut(&mut *&raw mut Stub_Shape_Last_Data_22)) =
-            (self.ShapeData as u64).clone();
+            (self.ShapeData as u32).clone();
         return (unsafe { self.Draw_Me(forced) });
     }
 }

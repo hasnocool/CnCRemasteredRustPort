@@ -224,7 +224,7 @@ impl Default for SessionClass {
         unsafe {
             {
                 let mut __v: SessionClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -256,7 +256,7 @@ impl Default for TeamTypeClass {
         unsafe {
             {
                 let mut __v: TeamTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -273,7 +273,7 @@ impl Default for TeamClass {
         unsafe {
             {
                 let mut __v: TeamClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1304,7 +1304,7 @@ impl Default for FootClass {
         unsafe {
             {
                 let mut __v: FootClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1332,7 +1332,7 @@ unsafe impl<T> Sync for MainOverlap_37_SyncCell<T> {}
 unsafe impl<T> Send for MainOverlap_37_SyncCell<T> {}
 
 unsafe fn __static_init_MainOverlap_37() -> MainOverlap_37_SyncCell<[u32; 512]> {
-    MainOverlap_37_SyncCell(unsafe {  [0_u32; 512] 
+    MainOverlap_37_SyncCell(unsafe {  [0_u32; 512]
     })
 }
 
@@ -1365,7 +1365,7 @@ unsafe impl<T> Sync for LeftOverlap_38_SyncCell<T> {}
 unsafe impl<T> Send for LeftOverlap_38_SyncCell<T> {}
 
 unsafe fn __static_init_LeftOverlap_38() -> LeftOverlap_38_SyncCell<[u32; 512]> {
-    LeftOverlap_38_SyncCell(unsafe {  [0_u32; 512] 
+    LeftOverlap_38_SyncCell(unsafe {  [0_u32; 512]
     })
 }
 
@@ -1398,7 +1398,7 @@ unsafe impl<T> Sync for RightOverlap_39_SyncCell<T> {}
 unsafe impl<T> Send for RightOverlap_39_SyncCell<T> {}
 
 unsafe fn __static_init_RightOverlap_39() -> RightOverlap_39_SyncCell<[u32; 512]> {
-    RightOverlap_39_SyncCell(unsafe {  [0_u32; 512] 
+    RightOverlap_39_SyncCell(unsafe {  [0_u32; 512]
     })
 }
 
@@ -1431,7 +1431,7 @@ unsafe impl<T> Sync for DestLocation_40_SyncCell<T> {}
 unsafe impl<T> Send for DestLocation_40_SyncCell<T> {}
 
 unsafe fn __static_init_DestLocation_40() -> DestLocation_40_SyncCell<i16> {
-    DestLocation_40_SyncCell(unsafe {  0_i16 
+    DestLocation_40_SyncCell(unsafe {  0_i16
     })
 }
 
@@ -1464,7 +1464,7 @@ unsafe impl<T> Sync for StartLocation_41_SyncCell<T> {}
 unsafe impl<T> Send for StartLocation_41_SyncCell<T> {}
 
 unsafe fn __static_init_StartLocation_41() -> StartLocation_41_SyncCell<i16> {
-    StartLocation_41_SyncCell(unsafe {  0_i16 
+    StartLocation_41_SyncCell(unsafe {  0_i16
     })
 }
 
@@ -1509,7 +1509,7 @@ unsafe impl<T> Sync for path_43_SyncCell<T> {}
 unsafe impl<T> Send for path_43_SyncCell<T> {}
 
 unsafe fn __static_init_path_43() -> path_43_SyncCell<PathType> {
-    path_43_SyncCell(unsafe {  <PathType>::default() 
+    path_43_SyncCell(unsafe {  <PathType>::default()
     })
 }
 
@@ -1543,7 +1543,7 @@ unsafe impl<T> Sync for _trans_44_SyncCell<T> {}
 unsafe impl<T> Send for _trans_44_SyncCell<T> {}
 
 unsafe fn __static_init__trans_44() -> _trans_44_SyncCell<[FacingType; 8]> {
-    _trans_44_SyncCell(unsafe { 
+    _trans_44_SyncCell(unsafe {
     [
         ((0) as FacingType),
         ((0) as FacingType),
@@ -1588,7 +1588,7 @@ unsafe impl<T> Sync for _value_45_SyncCell<T> {}
 unsafe impl<T> Send for _value_45_SyncCell<T> {}
 
 unsafe fn __static_init__value_45() -> _value_45_SyncCell<[i32; 6]> {
-    _value_45_SyncCell(unsafe {  [1, 1, 3, 8, 10, 0] 
+    _value_45_SyncCell(unsafe {  [1, 1, 3, 8, 10, 0]
     })
 }
 

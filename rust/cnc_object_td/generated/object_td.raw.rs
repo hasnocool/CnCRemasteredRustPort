@@ -6,6 +6,14 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub type RTTIType = u8;
 pub const RTTIType_RTTI_NONE: RTTIType = 0;
 pub const RTTIType_RTTI_INFANTRY: RTTIType = 1;
@@ -252,10 +260,10 @@ pub const ColorType_LTGREY: ColorType = 14;
 pub const ColorType_WHITE: ColorType = 15;
 pub const ColorType_COLOR_PADDING: ColorType = 4096;
 pub unsafe fn Coord_X_0(mut coord: u32) -> i32 {
-    return ((((((coord) as i64) & (65535_i64)) as u16) as i16) as i32);
+    return (((((((coord) as i32) as i64) & (65535_i64)) as u16) as i16) as i32);
 }
 pub unsafe fn Coord_Y_1(mut coord: u32) -> i32 {
-    return (((((coord) as u64) >> (16)) as i16) as i32);
+    return (((((coord) as u32) >> (16)) as i16) as i32);
 }
 pub unsafe fn Cell_X_2(mut cell: i16) -> i32 {
     return (((cell as u32) & (63_u32)) as i32);
@@ -267,29 +275,29 @@ pub unsafe fn XY_Cell_4(mut x: i32, mut y: i32) -> i16 {
     return ((((y) << (6)) | (x)) as i16);
 }
 pub unsafe fn XY_Coord_5(mut x: i32, mut y: i32) -> u32 {
-    return (((((y) as i64) << (16)) | (((x) as i64) & (65535_i64))) as u32);
+    return (((((y) as i32) << (16)) | ((((x) as i64) & (65535_i64)) as i32)) as u32);
 }
 pub unsafe fn Cell_Coord_6(mut cell: i16) -> u32 {
-    return ((((((((cell as i32) & (4032)) << (2)) | (128)) as i64) << (16))
-        | (((((((cell as i32) & (63)) << (1)) + (1)) << (7)) as i64) & (65535_i64)))
+    return ((((((((cell as i32) & (4032)) << (2)) | (128)) as i32) << (16))
+        | ((((((((cell as i32) & (63)) << (1)) + (1)) << (7)) as i64) & (65535_i64)) as i32))
         as u32);
 }
 pub unsafe fn Coord_Add_7(mut coord1: u32, mut coord2: u32) -> u32 {
     return (((((((*(((&mut coord1 as *mut u32) as *mut i16).offset((1) as isize))) as i32)
         + ((*(((&mut coord2 as *mut u32) as *mut i16).offset((1) as isize))) as i32))
-        as i64)
+        as i32)
         << (16))
-        | (((((*((&mut coord1 as *mut u32) as *mut i16)) as i32)
+        | ((((((*((&mut coord1 as *mut u32) as *mut i16)) as i32)
             + ((*((&mut coord2 as *mut u32) as *mut i16)) as i32)) as i64)
-            & (65535_i64))) as u32);
+            & (65535_i64)) as i32)) as u32);
 }
 pub unsafe fn Coord_Snap_8(mut coord: u32) -> u32 {
     return ((((((((*(((&mut coord as *mut u32) as *mut u16).offset((1) as isize))) as i32)
         & (65280))
-        | (128)) as i64)
+        | (128)) as i32)
         << (16))
-        | ((((((*((&mut coord as *mut u32) as *mut u16)) as i32) & (65280)) | (128)) as i64)
-            & (65535_i64))) as u32);
+        | (((((((*((&mut coord as *mut u32) as *mut u16)) as i32) & (65280)) | (128)) as i64)
+            & (65535_i64)) as i32)) as u32);
 }
 pub unsafe fn Coord_Cell_9(mut coord: u32) -> i16 {
     return ((((((*(((&mut coord as *mut u32) as *mut u16).offset((1) as isize))) as i32)
@@ -2576,7 +2584,7 @@ impl ObjectClass {
         this: *mut Self,
         mut _a0: *mut RadioClass,
         mut message: RadioMessageType,
-        _a2: *mut i64,
+        _a2: *mut i32,
     ) -> RadioMessageType {
         'switch: {
             match { (message as i32) } {
@@ -2926,6 +2934,10 @@ impl ObjectClass {
         });
     }
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 impl AbstractTypeClass {
     pub unsafe fn construct_1(this: *mut Self, mut name: i32, mut ini: *const libc::c_char) {
         (&raw mut (*this).IniName).write([(0 as libc::c_char); 9]);

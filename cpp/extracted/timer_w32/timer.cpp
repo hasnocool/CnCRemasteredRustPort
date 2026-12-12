@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
@@ -87,7 +90,7 @@ TimerClass::TimerClass(BaseTimerEnum timer, BOOL on)
  *              10/5/95 4:17PM ST : Created                                                    *
  *=============================================================================================*/
 
-long TimerClass::Get_Ticks ( void )
+cnc_long TimerClass::Get_Ticks ( void )
 
 {
 	if ( WindowsTimer ){
@@ -120,10 +123,10 @@ long TimerClass::Get_Ticks ( void )
  * HISTORY:                                                                *
  *   05/03/1995 SKB : Created.                                             *
  *=========================================================================*/
-long TimerClass::Time(void)
+cnc_long TimerClass::Time(void)
 {
 	if (Started) {
-		long ticks = Get_Ticks();
+		cnc_long ticks = Get_Ticks();
 		Accumulated += ticks - (Started-1);
 		Started = ticks+1;
 	}
@@ -145,9 +148,9 @@ long TimerClass::Time(void)
  * HISTORY:                                                                *
  *   07/12/1994 SKB : Created.                                             *
  *=========================================================================*/
-long TimerClass::Stop(void)
+cnc_long TimerClass::Stop(void)
 {
-	long time = Time();
+	cnc_long time = Time();
 	Started = 0;
 	return(time);
 }
@@ -166,7 +169,7 @@ long TimerClass::Stop(void)
  * HISTORY:                                                                *
  *   07/12/1994 SKB : Created.                                             *
  *=========================================================================*/
-long TimerClass::Start(void)
+cnc_long TimerClass::Start(void)
 {
 	if (!Started) {
 		Started = Get_Ticks()+1;
@@ -190,7 +193,7 @@ long TimerClass::Start(void)
  *   07/12/1994 SKB : Created.                                             *
  *   05/03/1995 SKB : If start return Start since it returns Time          *
  *=========================================================================*/
-long TimerClass::Set(long value, BOOL start)
+cnc_long TimerClass::Set(cnc_long value, BOOL start)
 {
 	Started = 0;
 	Accumulated = value;

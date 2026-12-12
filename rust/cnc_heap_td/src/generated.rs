@@ -143,7 +143,7 @@ impl Default for DynamicVectorClass_void_ptr_ {
             {
                 let mut __v: DynamicVectorClass_void_ptr_ =
                     std::mem::zeroed();
-                
+
                 __v
             }
         }

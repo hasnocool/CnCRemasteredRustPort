@@ -1,3 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // The closure `loaddlg.cpp` needs from the object model -- the Red Alert copy.
 //
 // `REDALERT/LOADDLG.CPP` includes `function.h`, the umbrella that pulls in the
@@ -908,8 +913,8 @@ inline char const * ListClass::Get_Item(int index) const
 /* `JSHELL.H:364-378`'s system tick source, narrowed to the timer's use. */
 class SystemTimerClass {
 	public:
-		long operator () (void) const { return(0); }
-		operator long (void) const { return(0); }
+		cnc_long operator () (void) const { return(0); }
+		operator cnc_long (void) const { return(0); }
 };
 
 /* `FTIMER.H:460-476`'s countdown timer, flattened to the reached assignment
@@ -917,15 +922,15 @@ class SystemTimerClass {
 template<class T>
 class CDTimerClass {
 	public:
-		CDTimerClass(unsigned long set=0) : DelayTime(set) {}
+		CDTimerClass(cnc_ulong set=0) : DelayTime(set) {}
 
-		CDTimerClass & operator=(unsigned long set)
+		CDTimerClass & operator=(cnc_ulong set)
 		{
 			DelayTime = set;
 			return(*this);
 		}
 
-		operator unsigned long(void)
+		operator cnc_ulong(void)
 		{
 			if (DelayTime > 0) {
 				DelayTime--;
@@ -933,7 +938,7 @@ class CDTimerClass {
 			return(DelayTime);
 		}
 
-		unsigned long DelayTime;
+		cnc_ulong DelayTime;
 };
 
 #endif

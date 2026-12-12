@@ -128,7 +128,7 @@ EXPECTED = (
     # `DEFINES.H`: the shipped enumerator bounds.
     "enum 65 -1 0 9 6 15 5 22 255 5 10 4",
     # Native x86-64 layout of `TYPE.H:232-856`.
-    "size 16 40 104 248",
+    "size 16 40 96 232",
     # `BDATA.CPP:169-3854`, the table in `Pointers` order.
     "ref 0 0 WEAP 171 4 01a000ea 0 0 0 30 6 0 1 0 1 1 0 0 1",
     "ref 1 1 GTWR 111 0 00000000 0 0 0 10 0 0 0 0 0 1 0 0 0",
@@ -390,6 +390,13 @@ def main() -> int:
     root = (Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT).resolve()
     if not (root / "bdata.cpp").is_file():
         fail("%s does not hold the extraction" % root)
+    # Pin-aware: regen pins after prepare, so pin here too (idempotent)
+    # or the probe sizes above would flip between first/second regen.
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from cnc_long import pin_long_file
+    for f in sorted(root.rglob("*")):
+        if f.suffix in (".cpp", ".h", ".hpp") and f.is_file():
+            pin_long_file(f)
 
     cpp = root / "bdata.cpp"
     text = cpp.read_text()

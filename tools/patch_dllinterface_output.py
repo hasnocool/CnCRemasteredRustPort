@@ -10,12 +10,10 @@ harness:
    cpp2rust emits them for the template-instantiated statics; Rust
    rejects the return-type ones and drops the items, cascading into
    "cannot find ..._get_mut" at every call site.
-2. Base-field hoisting for the inheritance pairs cpp2rust did not
-   mark (only ObjectClass->TechnoClass carries an `unsafe impl`
-   marker): copy each base struct's fields, transitively, into the
-   derived structs that lack them. The stub's derived classes start
-   with the base subobject, so the hoisted layout (base fields first)
-   matches the C++ layout the harness's C++ half observes.
+2. Base-field hoisting is done by normalize_cpp2rust.py via
+   hierarchy.json (hoist_only pairs in prepare_dllinterface.py): each
+   base struct's fields are copied, transitively, into the derived
+   structs that lack them, base fields first to match the C++ layout.
 3. Missing virtual-method translations on ObjectClass (Class_Of,
    Can_Player_Move/Fire, Can_Demolish, Can_Demolish_Unit, Can_Repair),
    AnimClass::Class_Of and BuildingClass::Can_Repair/Can_Demolish:
@@ -71,102 +69,6 @@ def sub(text, pattern, repl, what, count_expected=None):
     return text2
 
 
-# (base, derived) pairs from the stub model, transitive closure applied
-# by the hoist below. ObjectClass->TechnoClass is already hoisted by
-# normalize_cpp2rust.py; re-hoisting is a no-op (names already present).
-PAIRS = [
-    ("ObjectClass", "TechnoClass"),
-    ("TechnoClass", "FootClass"),
-    ("FootClass", "InfantryClass"),
-    ("FootClass", "UnitClass"),
-    ("TechnoClass", "BuildingClass"),
-    ("TechnoClass", "AircraftClass"),
-    ("TechnoClass", "VesselClass"),
-    ("ObjectClass", "AnimClass"),
-    ("ObjectClass", "BulletClass"),
-    ("ObjectClass", "OverlayClass"),
-    ("ObjectClass", "SmudgeClass"),
-    ("ObjectClass", "TerrainClass"),
-    ("ObjectTypeClass", "TechnoTypeClass"),
-    ("TechnoTypeClass", "FootTypeClass"),
-    ("FootTypeClass", "InfantryTypeClass"),
-    ("FootTypeClass", "UnitTypeClass"),
-    ("TechnoTypeClass", "BuildingTypeClass"),
-    ("TechnoTypeClass", "AircraftTypeClass"),
-    ("TechnoTypeClass", "VesselTypeClass"),
-    ("ObjectTypeClass", "OverlayTypeClass"),
-    ("ObjectTypeClass", "SmudgeTypeClass"),
-    ("ObjectTypeClass", "AnimTypeClass"),
-    ("ObjectTypeClass", "HouseTypeClass"),
-    ("ObjectTypeClass", "BulletTypeClass"),
-    ("ObjectTypeClass", "WeaponTypeClass"),
-    ("SidebarGlyphxClass", "MouseClass"),
-]
-
-
-def hoist(text):
-    # Parse struct bodies (name -> field lines), then insert missing
-    # base fields (transitively) right after each derived struct's
-    # opening brace, mirroring normalize_cpp2rust.hoist_base_fields.
-    def parse(t):
-        structs = {}
-        for m in re.finditer(r"pub struct (\w+) \{", t):
-            name = m.group(1)
-            brace = m.end() - 1
-            depth = 0
-            for i in range(brace, len(t)):
-                if t[i] == "{":
-                    depth += 1
-                elif t[i] == "}":
-                    depth -= 1
-                    if depth == 0:
-                        structs[name] = t[brace + 1:i]
-                        break
-        return structs
-
-    def field_lines(body):
-        out = {}
-        for line in body.splitlines():
-            m = re.match(r"\s*(pub\s+)?(\w+)\s*:", line)
-            if m:
-                out[m.group(2)] = line.strip().rstrip(",")
-        return out
-
-    structs = parse(text)
-    # Transitive field sets per struct.
-    bases_of = {}
-    for base, derived in PAIRS:
-        bases_of.setdefault(derived, []).append(base)
-
-    def all_fields(name, seen=None):
-        if seen is None:
-            seen = set()
-        if name in seen or name not in structs:
-            return {}
-        seen.add(name)
-        out = field_lines(structs[name])
-        for base in bases_of.get(name, []):
-            for k, v in all_fields(base, seen).items():
-                out.setdefault(k, v)
-        return out
-
-    for derived, base_names in bases_of.items():
-        if derived not in structs:
-            continue
-        have = set(field_lines(structs[derived]))
-        additions = []
-        for base in base_names:
-            for field, line in all_fields(base).items():
-                if field not in have:
-                    have.add(field)
-                    additions.append(line)
-        if not additions:
-            continue
-        marker = f"pub struct {derived} {{"
-        at = text.index(marker) + len(marker)
-        text = text[:at] + "\n    " + ",\n    ".join(additions) + ",\n" + text[at:]
-        structs = parse(text)
-    return text
 
 
 SET_WRAPPER = r'''
@@ -397,9 +299,8 @@ def main():
     # commas before block arguments (`f(x, { ... })`) survive.
     text = sub(text, r"(_),(\s*[>{])", r"\1\2", "trailing comma in type position")
 
-    # 2. Base-field hoisting for unmarked inheritance pairs.
-    text = hoist(text)
-    print("patch: base-field hoist done")
+    # 2. Base-field hoisting is done by normalize_cpp2rust.py via
+    #    hierarchy.json (hoist_only pairs in prepare_dllinterface.py).
 
     # 3. Missing virtual-method translations.
     text += OBJECTCLASS_METHODS

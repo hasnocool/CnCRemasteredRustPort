@@ -81,7 +81,7 @@ impl Buffer {
     /// # Safety
     /// `ptr` must be valid for `size` bytes for as long as the buffer lives, or
     /// null.
-    pub unsafe fn borrowed(ptr: *mut c_void, size: i64) -> Self {
+    pub unsafe fn borrowed(ptr: *mut c_void, size: i32) -> Self {
         let mut raw: generated::Buffer = unsafe { std::mem::zeroed() };
         unsafe { generated::Buffer::construct_3(&mut raw, ptr, size) };
         Self { raw }
@@ -91,7 +91,7 @@ impl Buffer {
     ///
     /// A size of zero yields an empty buffer, exactly as the original does: the
     /// constructor only allocates when `size > 0`.
-    pub fn allocated(size: i64) -> Self {
+    pub fn allocated(size: i32) -> Self {
         let mut raw: generated::Buffer = unsafe { std::mem::zeroed() };
         unsafe { generated::Buffer::construct_1(&mut raw, size) };
         Self { raw }
@@ -143,7 +143,7 @@ impl Buffer {
     }
 
     /// `Get_Size`: the size in bytes.
-    pub fn size(&self) -> i64 {
+    pub fn size(&self) -> i32 {
         unsafe { generated::Buffer::Get_Size(&self.raw) }
     }
 
@@ -207,7 +207,7 @@ pub struct BufferHandle {
 #[no_mangle]
 pub unsafe extern "C" fn cnc_buff_create_borrowed(
     ptr: *mut c_void,
-    size: i64,
+    size: i32,
 ) -> *mut BufferHandle {
     Box::into_raw(Box::new(BufferHandle {
         buffer: Buffer::borrowed(ptr, size),
@@ -215,7 +215,7 @@ pub unsafe extern "C" fn cnc_buff_create_borrowed(
 }
 
 #[no_mangle]
-pub extern "C" fn cnc_buff_create(size: i64) -> *mut BufferHandle {
+pub extern "C" fn cnc_buff_create(size: i32) -> *mut BufferHandle {
     Box::into_raw(Box::new(BufferHandle {
         buffer: Buffer::allocated(size),
     }))
@@ -252,7 +252,7 @@ pub unsafe extern "C" fn cnc_buff_get_buffer(handle: *const BufferHandle) -> *mu
 #[no_mangle]
 /// # Safety
 /// Every pointer argument must be non-null (unless the description above says otherwise), valid for the accesses this function performs, and valid for the duration of the call; lengths and counts must match the pointed-to storage.
-pub unsafe extern "C" fn cnc_buff_get_size(handle: *const BufferHandle) -> i64 {
+pub unsafe extern "C" fn cnc_buff_get_size(handle: *const BufferHandle) -> i32 {
     match handle.as_ref() {
         Some(h) => h.buffer.size(),
         None => 0,

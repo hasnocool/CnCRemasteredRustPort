@@ -67,7 +67,7 @@ mod generated {
 pub use generated::CNC_Scroll_BaseRecord as BaseRecord;
 
 /// `SCROLL.CPP:41`: the shipped unconditional delay.
-pub const SCROLL_DELAY: i64 = 1;
+pub const SCROLL_DELAY: i32 = 1; // cnc_long pin: long -> i32
 
 /// `WIN32LIB/KEYBOARD.H`'s `KeyNumType`; the harness forwards raw values.
 pub const KN_NONE: u32 = 0;
@@ -86,16 +86,16 @@ pub fn reset_base_record() {
 }
 
 /// The static `ScrollClass::Counter` (`SCROLL.CPP:43`).
-pub fn counter() -> i64 {
+pub fn counter() -> i32 {
     unsafe { generated::cnc_scroll_td_counter() }
 }
 
 /// Set the clock's tick source, beside the read the C++ stub mirrors.
-pub fn set_ticks(ticks: i64) {
+pub fn set_ticks(ticks: i32) {
     unsafe { generated::cnc_scroll_td_set_ticks(ticks) }
 }
 
-pub fn ticks() -> i64 {
+pub fn ticks() -> i32 {
     unsafe { generated::cnc_scroll_td_get_ticks() }
 }
 
@@ -151,7 +151,7 @@ impl Scroll {
     }
 
     /// The process-global counter, as the shipped static.
-    pub fn counter(&self) -> i64 {
+    pub fn counter(&self) -> i32 {
         counter()
     }
 }
@@ -248,7 +248,7 @@ pub unsafe extern "C" fn cnc_scroll_td_get_inertia(scroll: *const Scroll) -> i32
 }
 
 #[no_mangle]
-pub extern "C" fn cnc_scroll_td_counter() -> i64 {
+pub extern "C" fn cnc_scroll_td_counter() -> i32 {
     counter()
 }
 
@@ -263,11 +263,11 @@ pub extern "C" fn cnc_scroll_td_base_reset() {
 }
 
 #[no_mangle]
-pub extern "C" fn cnc_scroll_td_set_ticks(value: i64) {
+pub extern "C" fn cnc_scroll_td_set_ticks(value: i32) {
     set_ticks(value);
 }
 
 #[no_mangle]
-pub extern "C" fn cnc_scroll_td_get_ticks() -> i64 {
+pub extern "C" fn cnc_scroll_td_get_ticks() -> i32 {
     ticks()
 }

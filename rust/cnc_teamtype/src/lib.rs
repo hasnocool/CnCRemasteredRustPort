@@ -294,16 +294,16 @@ pub unsafe extern "C" fn cnc_teamtype_destroy_all_of(obj: *const TeamTypeClass) 
 #[no_mangle]
 pub unsafe extern "C" fn cnc_teamtype_suggested_new_team(
     house: *mut HouseClass,
-    a: i64,
-    u: i64,
-    i: i64,
-    v: i64,
+    a: i32,
+    u: i32,
+    i: i32,
+    v: i32,
     alerted: i32,
 ) -> *const TeamTypeClass {
     TeamTypeClass::Suggested_New_Team(house, a, u, i, v, alerted != 0)
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_teamtype_detach(obj: *mut TeamTypeClass, target: i64) {
+pub unsafe extern "C" fn cnc_teamtype_detach(obj: *mut TeamTypeClass, target: i32) {
     TeamTypeClass::Detach(obj, target, true);
 }
 #[no_mangle]
@@ -386,7 +386,7 @@ pub unsafe extern "C" fn cnc_teamtype_trigger_ptr(id: i32) -> *mut TriggerTypeCl
     )
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_teamtype_build_target(kind: i32, value: i32) -> i64 {
+pub unsafe extern "C" fn cnc_teamtype_build_target(kind: i32, value: i32) -> i32 {
     Build_Target_3(kind as RTTIType, value)
 }
 #[no_mangle]

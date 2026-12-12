@@ -244,7 +244,7 @@ impl Default for ShapeButtonClass {
         unsafe {
             {
                 let mut __v: ShapeButtonClass = std::mem::zeroed();
-                
+
                 __v
             }
         }

@@ -26,6 +26,9 @@ import re
 import subprocess
 import sys
 from pathlib import Path
+import json
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from class_hierarchy import scan_hierarchy
 
 REPO = Path(__file__).resolve().parent.parent
 DEFAULT = REPO / "cpp" / "extracted" / "menus"
@@ -60,6 +63,27 @@ def compile_errors(root):
     return out.stderr
 
 
+HOIST_ONLY_PAIRS = [
+    ("ControlClass", "GadgetClass"),
+    ("ToggleClass", "ControlClass"),
+    ("TextButtonClass", "ToggleClass"),
+]
+
+def write_hierarchy(root: Path) -> None:
+    """Write hierarchy.json from the module headers for normalize."""
+    texts = {
+        h.name: h.read_text(errors="replace")
+        for h in sorted(root.glob("*.h"))
+    }
+    manifest = scan_hierarchy(texts, hoist_only_pairs=HOIST_ONLY_PAIRS)
+    keep = set(HOIST_ONLY_PAIRS)
+    manifest["pairs"] = [
+        p for p in manifest["pairs"]
+        if (p["derived"], p["base"]) in keep]
+    (root / "hierarchy.json").write_text(
+        json.dumps(manifest, indent=2) + "\n")
+
+
 def main():
     root = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT
     if not root.is_dir():
@@ -85,6 +109,7 @@ def main():
         raise SystemExit("prepare_menus: the extraction still has %d compile "
                          "errors" % errors)
 
+    write_hierarchy(root)
     print("prepare_menus: function.h routed at menusstub.h, shipped WIN32 "
           "branches live, 0 compile errors")
     return 0

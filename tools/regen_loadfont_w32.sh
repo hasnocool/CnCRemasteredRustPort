@@ -6,6 +6,7 @@ export PATH="$HOME/.cargo/bin:$PATH"
 cpp2rust="${CPP2RUST:-/tmp/opencode/cpp2rust/build/cpp2rust/cpp2rust}"
 [[ -x "$cpp2rust" ]] || { echo "cpp2rust not found (set CPP2RUST=...)" >&2; exit 1; }
 python3 "$root/tools/prepare_loadfont_w32.py" cpp/extracted/loadfont_w32
+find "$root/cpp/extracted/loadfont_w32" \( -name '*.cpp' -o -name '*.h' -o -name '*.hpp' \) -print0 | xargs -0 -r python3 "$root/tools/cnc_long.py"
 cd cpp/extracted/loadfont_w32
 python3 - <<'PYEOF'
 import json, os

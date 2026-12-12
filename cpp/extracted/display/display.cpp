@@ -4,16 +4,16 @@ static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 /* $Header: /CounterStrike/DISPLAY.CPP 3     3/09/97 8:04p Joe_bostic $ */
@@ -138,8 +138,8 @@ static int const TEX_X = 0;
 static int const TEX_Y = 6;
 static int const TEX_W = 14;
 
-//Added for getting the input for special character keys from the client 
-// - 6/26/2019 JAS 
+//Added for getting the input for special character keys from the client
+// - 6/26/2019 JAS
 extern bool DLL_Export_Get_Input_Key_State(KeyNumType key);
 
 
@@ -1307,7 +1307,7 @@ void DisplayClass::Refresh_Cells(CELL cell, short const * list)
 	short * tt = tlist;
 	int count = 0;
 	while (*tt != REFRESH_EOL) {
-		if (count >= ARRAY_SIZE(tlist)) {  // Added overrun check. ST - 8/14/2019 3:14PM		
+		if (count >= ARRAY_SIZE(tlist)) {  // Added overrun check. ST - 8/14/2019 3:14PM
 			break;
 		}
 		CELL newcell = cell + *tt++;
@@ -1336,7 +1336,7 @@ void DisplayClass::Refresh_Cells(CELL cell, short const * list)
  *   03/01/1994 JLB : Created.                                                                 *
  *   04/04/1994 JLB : Revamped for new shadow icon method.                                     *
  *   04/30/1994 JLB : Converted to member function.                                            *
- *   08/05/2019  ST : Added house parameter so we can do this per player                       ** 
+ *   08/05/2019  ST : Added house parameter so we can do this per player                       **
  *=============================================================================================*/
 int DisplayClass::Cell_Shadow(CELL cell, HouseClass *house) const
 {
@@ -1567,13 +1567,13 @@ bool DisplayClass::Map_Cell(CELL cell, HouseClass * house, bool check_radar_spie
 	// OK for house not to be PlayerPtr. ST - 8/6/2019 10:05AM
 	//if (house != PlayerPtr || !In_Radar(cell)) return(false);
 	if (house == NULL || !In_Radar(cell)) return(false);
-	
+
 	if (!house->IsHuman) {
 		if (!ShareAllyVisibility || !and_for_allies && !check_radar_spied) {
 			return false;
 		}
 	}
-	
+
 	/*
 	** First check for the condition where we're spying on a house's radar
 	** facility, to see if his mapping is applicable to us.
@@ -1587,7 +1587,7 @@ bool DisplayClass::Map_Cell(CELL cell, HouseClass * house, bool check_radar_spie
 	} else {
 		// Version to work with any human player, not just PlayerPtr
 		if (house && check_radar_spied) {
-			
+
 			for (int i=0 ; i<Session.Players.Count() ; i++) {
 				HouseClass *player_ptr = HouseClass::As_Pointer(Session.Players[i]->Player.ID);
 				if (player_ptr->IsHuman) {
@@ -1603,7 +1603,7 @@ bool DisplayClass::Map_Cell(CELL cell, HouseClass * house, bool check_radar_spie
 	** Maybe also recurse to map for allies
 	*/
 	if (ShareAllyVisibility && and_for_allies && Session.Type == GAME_GLYPHX_MULTIPLAYER) {
-		
+
 		for (int i=0 ; i<Session.Players.Count() ; i++) {
 			HouseClass *player_ptr = HouseClass::As_Pointer(Session.Players[i]->Player.ID);
 			if (player_ptr && player_ptr->IsActive && player_ptr->IsHuman) {
@@ -1619,7 +1619,7 @@ bool DisplayClass::Map_Cell(CELL cell, HouseClass * house, bool check_radar_spie
 	/*
 	**	Don't bother remapping this cell if it is already mapped.
 	*/
-#if (1)	
+#if (1)
 	if (cellptr->Is_Mapped(house)) {
 		if (!cellptr->Is_Visible(house)) {
 			cellptr->Redraw_Objects();
@@ -4540,9 +4540,9 @@ bool DisplayClass::Is_Spot_Free(COORDINATE coord) const
  *=============================================================================================*/
 COORDINATE DisplayClass::Center_Map(COORDINATE center)
 {
- 	int x = 0;
+	int x = 0;
 //	unsigned x = 0;
- 	int y = 0;
+	int y = 0;
 //	unsigned y = 0;
 	bool centerit = false;
 
@@ -4970,8 +4970,8 @@ void DisplayClass::All_To_Look(HouseClass *house, bool units_only)
 
 /*
 ** Added house parameter for client/server multiplayer. ST - 8/12/2019 11:48AM
-** 
-** 
+**
+**
 */
 void DisplayClass::Constrained_Look(COORDINATE center, LEPTON distance, HouseClass *house)
 {
@@ -4988,7 +4988,7 @@ void DisplayClass::Constrained_Look(COORDINATE center, LEPTON distance, HouseCla
 						object->Look();
 					}
 				} else {
-					
+
 					if (tech->What_Am_I() == RTTI_BUILDING && Rule.IsAllyReveal && tech->House->Is_Ally(PlayerPtr) &&
 						Distance(tech->Center_Coord(), center) <= (tech->Techno_Type_Class()->SightRange * CELL_LEPTON_W) + distance) {
 
@@ -4996,7 +4996,7 @@ void DisplayClass::Constrained_Look(COORDINATE center, LEPTON distance, HouseCla
 					}
 				}
 			} else {
-				
+
 				if (tech->House->IsHuman) {
 
 					if (tech->House == house) {
@@ -5004,7 +5004,7 @@ void DisplayClass::Constrained_Look(COORDINATE center, LEPTON distance, HouseCla
 							object->Look();
 						}
 					} else {
-						if (tech->What_Am_I() == RTTI_BUILDING && Rule.IsAllyReveal && tech->House->Is_Ally(house) && 
+						if (tech->What_Am_I() == RTTI_BUILDING && Rule.IsAllyReveal && tech->House->Is_Ally(house) &&
 							Distance(tech->Center_Coord(), center) <= (tech->Techno_Type_Class()->SightRange * CELL_LEPTON_W) + distance) {
 							tech->Look();
 						}

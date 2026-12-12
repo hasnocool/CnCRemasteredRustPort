@@ -6,6 +6,18 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub type BoxStyleEnum = u32;
 pub const BoxStyleEnum_BOXSTYLE_DOWN: BoxStyleEnum = 0;
 pub const BoxStyleEnum_BOXSTYLE_RAISED: BoxStyleEnum = 1;
@@ -727,24 +739,28 @@ impl TextButtonClass {
         }
     }
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub static mut UnknownKey_14: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0_i32 });
 pub static mut MenuUpdate_29: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 1 });
 pub static mut MenuSkip_30: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0_i32 });
-pub unsafe fn Select_To_Entry_31(mut select: i32, mut bitfield: u64, mut index: i32) -> i32 {
+pub unsafe fn Select_To_Entry_31(mut select: i32, mut bitfield: u32, mut index: i32) -> i32 {
     let mut placement: i32 = 0_i32;
-    if ((bitfield) == (4294967295_u64)) {
+    if ((bitfield as i64) == (4294967295_i64)) {
         return (select);
     }
     placement = 0;
     'loop_: while (select != 0) {
-        if (((bitfield) & (((1_i64) << ((placement) + (index))) as u64)) != 0) {
+        if (((bitfield as i64) & ((1_i64) << ((placement) + (index)))) != 0) {
             select.postfix_dec();
         }
         placement.postfix_inc();
     }
-    'loop_: while !(((bitfield) & (((1_i64) << ((placement) + (index))) as u64)) != 0) {
+    'loop_: while !(((bitfield as i64) & ((1_i64) << ((placement) + (index)))) != 0) {
         placement.postfix_inc();
     }
     return (placement);
@@ -784,7 +800,7 @@ pub unsafe fn Coordinates_In_Region_37(
 pub unsafe fn Setup_Menu_38(
     mut menu: i32,
     mut text: *mut *const libc::c_char,
-    mut field: u64,
+    mut field: u32,
     mut index: i32,
     mut skip: i32,
 ) {
@@ -849,7 +865,7 @@ pub unsafe fn Check_Menu_39(
     mut menu: i32,
     mut text: *mut *const libc::c_char,
     mut _a2: *mut libc::c_char,
-    mut field: i64,
+    mut field: i32,
     mut index: i32,
 ) -> i32 {
     let mut maxitem: i32 = 0_i32;
@@ -979,7 +995,7 @@ pub unsafe fn Check_Menu_39(
                     if ((unsafe {
                         cnc_toupper_23(
                             ((*(*text.offset(
-                                (unsafe { Select_To_Entry_31(idx, (field as u64), index) })
+                                (unsafe { Select_To_Entry_31(idx, (field as u32), index) })
                                     as isize,
                             ))) as i32),
                         )
@@ -1010,7 +1026,7 @@ pub unsafe fn Check_Menu_39(
     });
     if ((newitem) != (item)) {
         (unsafe { Hide_Mouse_33() });
-        idx = (unsafe { Select_To_Entry_31(item, (field as u64), index) });
+        idx = (unsafe { Select_To_Entry_31(item, (field as u32), index) });
         drawy = ((menuy) + ((item) * (menuskip)));
         (unsafe {
             Plain_Text_Print_34(
@@ -1022,7 +1038,7 @@ pub unsafe fn Check_Menu_39(
                 (((2) | (32)) as u16),
             )
         });
-        idx = (unsafe { Select_To_Entry_31(newitem, (field as u64), index) });
+        idx = (unsafe { Select_To_Entry_31(newitem, (field as u32), index) });
         drawy = ((menuy) + ((newitem) * (menuskip)));
         (unsafe {
             Plain_Text_Print_34(
@@ -1037,7 +1053,7 @@ pub unsafe fn Check_Menu_39(
         (unsafe { Show_Mouse_36() });
     }
     if ((select) != (-1_i32)) {
-        idx = (unsafe { Select_To_Entry_31(select, (field as u64), index) });
+        idx = (unsafe { Select_To_Entry_31(select, (field as u32), index) });
         (unsafe { Hide_Mouse_33() });
         drawy = ((menuy) + ((newitem) * (menuskip)));
         (unsafe {
@@ -1118,7 +1134,7 @@ pub unsafe fn Do_Menu_42(mut strings: *mut *const libc::c_char, mut _a1: bool) -
     (unsafe { Change_Window_44(2) });
     (unsafe { Show_Mouse_36() });
     (unsafe { Window_Box_45(2, BoxStyleEnum_BOXSTYLE_RAISED) });
-    (unsafe { Setup_Menu_38(0, strings, 65535_u64, 0, 0) });
+    (unsafe { Setup_Menu_38(0, strings, 65535_u32, 0, 0) });
     (unsafe {
         KeyboardClass::Clear(
             &raw mut (*(*std::cell::LazyCell::force_mut(&mut *&raw mut Keyboard_0))),
@@ -1128,7 +1144,7 @@ pub unsafe fn Do_Menu_42(mut strings: *mut *const libc::c_char, mut _a1: bool) -
     (*std::cell::LazyCell::force_mut(&mut *&raw mut UnknownKey_14)) = 0;
     'loop_: while ((selection) == (-1_i32)) {
         (unsafe { Call_Back_46() });
-        selection = (unsafe { Check_Menu_39(0, strings, std::ptr::null_mut(), 255_i64, 0) });
+        selection = (unsafe { Check_Menu_39(0, strings, std::ptr::null_mut(), 255_i32, 0) });
         if ((((*std::cell::LazyCell::force_mut(&mut *&raw mut UnknownKey_14)) != (0))
             || ((*std::cell::LazyCell::force_mut(&mut *&raw mut UnknownKey_14)) == (4123)))
             || ((*std::cell::LazyCell::force_mut(&mut *&raw mut UnknownKey_14)) == (4097)))
@@ -1158,7 +1174,7 @@ pub unsafe fn Do_Menu_42(mut strings: *mut *const libc::c_char, mut _a1: bool) -
     });
     return (selection);
 }
-pub unsafe fn Main_Menu_47(mut _a0: u64) -> i32 {
+pub unsafe fn Main_Menu_47(mut _a0: u32) -> i32 {
     let mut d_dialog_w: i32 = ((152) * (2));
     let mut d_dialog_h: i32 = ((100) * (2));
     let mut d_dialog_x: i32 = ((85) * (2));
@@ -1188,7 +1204,7 @@ pub unsafe fn Main_Menu_47(mut _a0: u64) -> i32 {
     let mut retval: i32 = 0_i32;
     let mut curbutton: i32 = 0_i32;
     let mut buttons: [*mut TextButtonClass; 7] = [std::ptr::null_mut(); 7];
-    let mut starttime: u64 = 0_u64;
+    let mut starttime: u32 = 0_u32;
     let mut commands: *mut ControlClass = std::ptr::null_mut();
     let mut ystep: i32 = ((12) * (2));
     if expansions {
@@ -1556,6 +1572,14 @@ pub const anon_49_BUTTON_LOAD: anon_49 = 103;
 pub const anon_49_BUTTON_MULTI: anon_49 = 104;
 pub const anon_49_BUTTON_INTRO: anon_49 = 105;
 pub const anon_49_BUTTON_EXIT: anon_49 = 106;
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub static mut Record_57: std::cell::LazyCell<CNC_Menus_Record> =
     std::cell::LazyCell::new(|| unsafe { <CNC_Menus_Record>::default() });
 pub static mut InputQueue_58: std::cell::LazyCell<[i32; 64]> =
@@ -1615,8 +1639,8 @@ pub static mut Keyboard_0: std::cell::LazyCell<*mut KeyboardClass> =
     });
 pub static mut DDEServer_22: std::cell::LazyCell<DDEServerClass> =
     std::cell::LazyCell::new(|| unsafe { <DDEServerClass>::default() });
-pub static mut TickCount_10: std::cell::LazyCell<u64> =
-    std::cell::LazyCell::new(|| unsafe { 0_u64 });
+pub static mut TickCount_10: std::cell::LazyCell<u32> =
+    std::cell::LazyCell::new(|| unsafe { 0_u32 });
 pub static mut RequiredCD_11: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0_i32 });
 pub static mut RunningAsDLL_12: std::cell::LazyCell<i32> =
@@ -2067,7 +2091,7 @@ pub unsafe fn CNC_Menus_Record_Reset_67() {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut FontWidth_19)) = 8;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut FontHeight_20)) = 8;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut FontYSpacing_21)) = 2;
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut TickCount_10)) = 0_u64;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut TickCount_10)) = 0_u32;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut RequiredCD_11)) = 0;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut RunningAsDLL_12)) = 0;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut AntsEnabled_13)) = false;

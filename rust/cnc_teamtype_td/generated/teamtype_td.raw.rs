@@ -6,6 +6,18 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub unsafe fn stricmp_0(mut a: *const libc::c_char, mut b: *const libc::c_char) -> i32 {
     if (!(!(a).is_null())) || (!(!(b).is_null())) {
         return if ((a) == (b)) {
@@ -693,8 +705,7 @@ impl TeamTypeClass {
                 std::ptr::null(),
                 std::ptr::null(),
                 tbuffer,
-                (((*std::cell::LazyCell::force_mut(&mut *&raw mut ShapeBufferSize_4))
-                    - (len as i64)) as i32),
+                ((*std::cell::LazyCell::force_mut(&mut *&raw mut ShapeBufferSize_4)) - (len)),
                 buffer,
             )
         });
@@ -997,8 +1008,7 @@ impl TeamTypeClass {
                 std::ptr::null(),
                 std::ptr::null(),
                 tbuffer,
-                (((*std::cell::LazyCell::force_mut(&mut *&raw mut ShapeBufferSize_4))
-                    - (len as i64)) as i32),
+                ((*std::cell::LazyCell::force_mut(&mut *&raw mut ShapeBufferSize_4)) - (len)),
                 buffer,
             )
         });
@@ -1306,8 +1316,8 @@ impl TeamTypeClass {
 impl TeamTypeClass {
     pub unsafe fn Suggested_New_Team(
         mut house: *mut HouseClass,
-        mut utypes: i64,
-        mut itypes: i64,
+        mut utypes: i32,
+        mut itypes: i32,
         mut alerted: bool,
     ) -> *const TeamTypeClass {
         let mut best: *const TeamTypeClass = std::ptr::null();
@@ -1341,8 +1351,8 @@ impl TeamTypeClass {
                                 0
                             }))
                     {
-                        let mut uneeded: i64 = 0_i64;
-                        let mut ineeded: i64 = 0_i64;
+                        let mut uneeded: i32 = 0;
+                        let mut ineeded: i32 = 0;
                         {
                             let mut ctype: i32 = 0;
                             'loop_: while ((ctype) < ((*ttype).ClassCount as i32)) {
@@ -1356,21 +1366,19 @@ impl TeamTypeClass {
                                             }) as i32)
                                         } {
                                             __v if __v == (RTTIType_RTTI_INFANTRYTYPE as i32) => {
-                                                ineeded |= (((1)
+                                                ineeded |= ((1)
                                                     << ((*((*ttype).Class[(ctype) as usize]
                                                         as *mut InfantryTypeClass))
                                                         .Type
-                                                        as i32))
-                                                    as i64);
+                                                        as i32));
                                                 break 'switch;
                                             }
                                             __v if __v == (RTTIType_RTTI_UNITTYPE as i32) => {
-                                                uneeded |= (((1)
+                                                uneeded |= ((1)
                                                     << ((*((*ttype).Class[(ctype) as usize]
                                                         as *mut UnitTypeClass))
                                                         .Type
-                                                        as i32))
-                                                    as i64);
+                                                        as i32));
                                                 break 'switch;
                                             }
                                             _ => {}

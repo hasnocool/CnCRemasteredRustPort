@@ -9,6 +9,17 @@
 #include <cstdint>
 #include <cstdlib>
 #include "queue.h"
+
+#include <cstddef>
+
+// `QUEUE.H:18-20`: Frame:26, ID:5, IsExecuted:1 share one unsigned
+// word, so Data sits at offset 8 (sizeof is 8 + sizeof(Data)). The
+// Rust side packs the same word (see prepare_queue.py); the checks
+// below pin the equality rather than tolerating a divergence.
+static_assert(offsetof(EventClass, Data) == 8,
+	"Data is not at the shipped offset 8");
+static_assert(sizeof(EventClass) == 8 + sizeof(EventClass::Data),
+	"EventClass is not Type + padding + flag word + Data");
 extern "C" {
 // Rust controls + exported wrappers (cnc_queue_* in rust/cnc_queue/src/lib.rs)
 void cnc_queue_reset_all(void);
@@ -214,25 +225,26 @@ static char *read_file(const char *path, char *buf, int cap) {
 int main(void) {
     // --- Add_CRC pure math (shipped QUEUE.CPP:3901) ---
     {
-        unsigned long a = 0x80000000UL, b = 0x80000000UL;
+        cnc_ulong a = 0x80000000UL; unsigned long b = 0x80000000UL; // C++ side pinned u32; Rust ABI stays unsigned long
         const unsigned long vals[] = {0UL, 5UL, 0xFFFFFFFFUL, 12345UL, 0x7FFFFFFFUL};
         for (int i = 0; i < 5; i++) {
             Add_CRC(&a, vals[i]);
             cnc_queue_add_crc(&b, vals[i]);
             CHECK(a == b, "add_crc sequence");
         }
-        // hand-computed first step: (0x80000000<<1)+0+1 = 0x100000001 on 64-bit ulong
-        unsigned long c = 0x80000000UL;
+        // hand-computed first step: (0x80000000<<1)+0+1 = 1 with Win32 ulong pinned to 32 bits
+        cnc_ulong c = 0x80000000UL;
         Add_CRC(&c, 0UL);
-        CHECK(c == 0x100000001UL, "add_crc hibit");
+        CHECK(c == 1UL, "add_crc hibit"); // pinned u32: (0x80000000<<1) wraps to 0, plus hibit 1
     }
     // --- EventLength table ---
     // Skip SPECIAL(21) (Rust SpecialClass bitfield expansion) and the
     // xTargetClass-carrying members (2,3,4,5,14,18,19,27): the translator
     // expands TARGET_COMPOSITE's 24+8 bitfields to two u32s, so Rust
     // xTargetClass is 8 bytes vs C++ 4. Each side's packet code is
-    // self-consistent with its own lengths (roundtrip checks below pass);
-    // the byte layouts differ, as with EventClass's own bitfields.
+    // self-consistent with its own lengths (roundtrip checks below pass).
+    // EventClass's own bitfields no longer differ: both sides pack
+    // Frame/ID/IsExecuted into one word (see the static_asserts above).
     for (int i = 0; i < EventClass::LAST_EVENT; i++) {
         if (i == EventClass::SPECIAL || i == EventClass::MEGAMISSION ||
             i == EventClass::MEGAMISSION_F || i == EventClass::IDLE ||
@@ -242,8 +254,7 @@ int main(void) {
         std::snprintf(msgbuf, sizeof msgbuf, "eventlength[%d] cpp=%d rs=%d", i, (int)EventClass::EventLength[i], cnc_queue_event_length_of(i));
         CHECK((int)EventClass::EventLength[i] == cnc_queue_event_length_of(i), msgbuf);
     }
-    // offsetof(EventClass,Data) differs by the same bitfield expansion
-    // (C++ 8, Rust 16); each side uses its own consistently (see above).
+    // offsetof(EventClass,Data) is 8 on both sides (packed bitfield word).
     // --- Queue_Mission / Options / Exit into OutList ---
     {
         reset_both(); setup_player();
@@ -342,6 +353,11 @@ int main(void) {
         static char bufC[8192]; static char bufR[8192];
         std::memset(bufC, 0, sizeof bufC); std::memset(bufR, 0, sizeof bufR);
         int esC = (int)sizeof(EventClass), esR = cnc_queue_event_size();
+        // The header shape matches (Data at 8); the Data union itself
+        // still differs in size (xTargetClass expansion), so each side
+        // strides by its own sizeof -- the offset is what must agree.
+        CHECK(cnc_queue_event_data_offset() == offsetof(EventClass, Data),
+            "offsetof EventClass.Data cpp == rs");
         CNC_Queue_EventWriteFields(bufC, EventClass::FRAMESYNC, 30, 3, 0, 0x11, 0, 0, 0);
         CNC_Queue_EventWriteFields(bufC + esC, EventClass::MEGAMISSION, 31, 3, 1, 0x1234, MISSION_MOVE, 0x5678, 0x9ABC);
         CNC_Queue_EventWriteFields(bufC + 2 * esC, EventClass::OPTIONS, 32, 3, 0, 0, 0, 0, 0);

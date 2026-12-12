@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // Stub closure for REDALERT/TACTION.CPP (cnc_taction): the reached
 // slice of the object model -- HouseClass/TeamType/TriggerType
 // recorders over scripted tables, the global object lists
@@ -33,9 +36,9 @@
 #define MZONE_CRUSHER 1
 #define MZONE_COUNT 2
 
-typedef long TARGET;
+typedef cnc_long TARGET;
 typedef signed short CELL;
-typedef long COORDINATE;
+typedef cnc_long COORDINATE;
 
 typedef enum HousesType : char {
 	HOUSE_NONE = -1,
@@ -451,7 +454,7 @@ struct TactionStubRecord {
 	int AssignMissionCalls;
 	int AnimCalls;
 	int LastAnimType;
-	long LastAnimCoord;
+	cnc_long LastAnimCoord;
 	int SpringCalls;
 	int DetachAllCalls;
 	int DoReinforcementsCalls;

@@ -1,3 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // The translation-unit view of the `WSPUDP` closure.
 //
 // `cpp2rust` has no template or virtual-dispatch support, so the shipped class
@@ -36,7 +41,7 @@ typedef unsigned int UINT;
 typedef void *HWND;
 typedef char *LPSTR;
 typedef unsigned short u_short;
-typedef unsigned long u_long;
+typedef cnc_ulong u_long;
 
 #define INVALID_SOCKET ((SOCKET)0xFFFFFFFFu)
 #define SOCKET_ERROR (-1)
@@ -210,7 +215,7 @@ class UDPInterfaceClass {
 		UDPInterfaceClass(void);
 		~UDPInterfaceClass(void);
 
-		long Message_Handler(HWND window, UINT message, UINT wParam, LONG lParam);
+		cnc_long Message_Handler(HWND window, UINT message, UINT wParam, LONG lParam);
 		bool Open_Socket(SOCKET socketnum);
 		void Set_Broadcast_Address(void *address);
 		void Broadcast(void *buffer, int buffer_len);

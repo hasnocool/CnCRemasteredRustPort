@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // TIBERIANDAWN/TEAMTYPE.H verbatim apart from de-virtualisation.
 #ifndef TEAMTYPE_TD_H
 #define TEAMTYPE_TD_H
@@ -48,7 +51,7 @@ class TeamTypeClass : public AbstractTypeClass {
 		void Destroy_All_Of(void) const;
 		static char const *Name_From_Mission(TeamMissionType order);
 		static TeamMissionType Mission_From_Name(char const *name);
-		static TeamTypeClass const *Suggested_New_Team(HouseClass *house, long utypes, long itypes, bool alerted);
+		static TeamTypeClass const *Suggested_New_Team(HouseClass *house, cnc_long utypes, cnc_long itypes, bool alerted);
 		TARGET As_Target(void) const;
 		void *operator new(size_t);
 		static void operator delete(void *ptr);

@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // Stub closure for TIBERIANDAWN/MAPEDDLG.CPP (cnc_mapeddlg_td): the
 // reached slice of the scenario-dialog machinery -- MouseClass
 // scenario state, HouseClass/TriggerClass/TeamTypeClass tables,
@@ -26,7 +29,7 @@
 #define FALSE 0
 #endif
 
-typedef long COORDINATE;
+typedef cnc_long COORDINATE;
 typedef signed short LEPTON;
 typedef int CELL;
 typedef int KeyNumType;
@@ -85,7 +88,7 @@ inline LEPTON Coord_Y(COORDINATE coord) { return (LEPTON)(short)((coord >> 16) &
 inline int Coord_XCell(COORDINATE coord) { return (int)(unsigned char)(Coord_X(coord) >> 8); }
 inline int Coord_YCell(COORDINATE coord) { return (int)(unsigned char)(Coord_Y(coord) >> 8); }
 inline CELL Coord_Cell(COORDINATE coord) { return XY_Cell(Coord_XCell(coord), Coord_YCell(coord)); }
-inline COORDINATE XY_Coord(LEPTON x, LEPTON y) { return (COORDINATE)(((long)(unsigned short)y << 16) | (unsigned short)x); }
+inline COORDINATE XY_Coord(LEPTON x, LEPTON y) { return (COORDINATE)(((cnc_long)(unsigned short)y << 16) | (unsigned short)x); }
 inline COORDINATE Cell_Coord(CELL cell) { return XY_Coord((LEPTON)((Cell_X(cell) << 8) + 128), (LEPTON)((Cell_Y(cell) << 8) + 128)); }
 
 typedef int HousesType;
@@ -160,7 +163,7 @@ class HouseClass {
 		int Idx;
 		HouseTypeClass const *Class;
 		bool IsHuman;
-		long Credits;
+		cnc_long Credits;
 		SourceType Edge;
 		HouseClass(void) : Idx(0), Class(0), IsHuman(false), Credits(0), Edge(SOURCE_NONE) {}
 		HouseClass(HousesType house);
@@ -190,7 +193,7 @@ class TriggerClass {
 		char IniName[32];
 		EventType Event;
 		ActionType Action;
-		long Data;
+		cnc_long Data;
 		HousesType House;
 		TeamTypeClass *Team;
 		PersistantType IsPersistant;

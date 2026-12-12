@@ -9,7 +9,8 @@ import re
 import sys
 from pathlib import Path
 
-TD = Path("/home/hyperion/Projects/CnCRemasteredRustMigration/CnC_Remastered_Collection/TIBERIANDAWN")
+REPO_ROOT = Path(__file__).resolve().parent.parent
+TD = REPO_ROOT / "CnC_Remastered_Collection/TIBERIANDAWN"
 EDIT_H = TD / "EDIT.H"
 DEFINES_H = TD / "DEFINES.H"
 
@@ -42,7 +43,7 @@ def fix_key_assignment(root):
 
 def main():
     import sys
-    root = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("/home/hyperion/Projects/CnCRemasteredRustMigration/cpp/extracted/edit_td")
+    root = Path(sys.argv[1]) if len(sys.argv) > 1 else REPO_ROOT / "cpp/extracted/edit_td"
 
     edit_text = read_file(EDIT_H)
     defines_text = read_file(DEFINES_H)
@@ -79,7 +80,7 @@ def main():
     out += "pub const BOXSTYLE_BOX: u32 = 4;\n"
     out += "pub const TBLACK: u32 = 0;\n"
 
-    output_path = Path("/home/hyperion/Projects/CnCRemasteredRustMigration/rust/cnc_edit_td/src/pinned_td_constants.rs")
+    output_path = REPO_ROOT / "rust/cnc_edit_td/src/pinned_td_constants.rs"
     output_path.write_text(out)
 
     # Apply TD-specific fixes

@@ -1,11 +1,15 @@
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 #[repr(C)]
 #[derive(Copy, Clone, Default)]
 pub struct FrameTimerClass {}
 impl FrameTimerClass {
-    pub unsafe fn operator_call(this: *const Self) -> i64 {
+    pub unsafe fn operator_call(this: *const Self) -> i32 {
         return (*Frame_0_get_mut());
     }
-    pub unsafe fn to_i64(this: *const Self) -> i64 {
+    pub unsafe fn to_i32(this: *const Self) -> i32 {
         return (*Frame_0_get_mut());
     }
 }
@@ -15,15 +19,19 @@ pub struct NoInitClass {}
 impl NoInitClass {
     pub unsafe fn operator_call(this: *const Self) {}
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 #[repr(C)]
 #[derive(Clone)]
 pub struct BasicTimerClass_FrameTimerClass_ {
     pub Timer: FrameTimerClass,
-    pub Started: u64,
+    pub Started: u32,
 }
 impl BasicTimerClass_FrameTimerClass_ {
-    pub unsafe fn Value(this: *const Self) -> u64 {
-        return (((unsafe { FrameTimerClass::operator_call(&raw const (*this).Timer) }) as u64)
+    pub unsafe fn Value(this: *const Self) -> u32 {
+        return (((unsafe { FrameTimerClass::operator_call(&raw const (*this).Timer) }) as u32)
             .wrapping_sub((*this).Started));
     }
 }
@@ -31,20 +39,21 @@ impl BasicTimerClass_FrameTimerClass_ {
 #[derive(Clone)]
 pub struct CDTimerClass_FrameTimerClass_ {
     pub Timer: FrameTimerClass,
-    pub Started: u64,
-    pub DelayTime: u64,
+    pub Started: u32,
+
+    pub DelayTime: u32,
     pub WasStarted: bool,
 }
 impl CDTimerClass_FrameTimerClass_ {
-    pub unsafe fn to_u64(this: *const Self) -> u64 {
-        let mut remain: u64 = (*this).DelayTime;
-        if (((*this).Started) != (4294967295_u64)) {
-            let mut value: u64 =
+    pub unsafe fn to_u32(this: *const Self) -> u32 {
+        let mut remain: u32 = (*this).DelayTime;
+        if (((*this).Started) != (4294967295_u32)) {
+            let mut value: u32 =
                 (unsafe { BasicTimerClass_FrameTimerClass_::Value((this).cast()) });
             if ((value) < (remain)) {
                 return ((remain).wrapping_sub(value));
             } else {
-                return ((0) as u64);
+                return ((0) as u32);
             }
         }
         return (remain);
@@ -55,10 +64,10 @@ impl BasicTimerClass_FrameTimerClass_ {
     ///
     /// Starts counting from `Frame - set`, which is what makes a timer whose
     /// value was captured earlier still read correctly.
-    pub unsafe fn construct_1(this: *mut Self, mut set: u64) {
+    pub unsafe fn construct_1(this: *mut Self, mut set: u32) {
         (&raw mut (*this).Timer).write(Default::default());
         (&raw mut (*this).Started).write(
-            ((unsafe { FrameTimerClass::operator_call(&raw const (*this).Timer) }) as u64)
+            ((unsafe { FrameTimerClass::operator_call(&raw const (*this).Timer) }) as u32)
                 .wrapping_sub(set));
     }
 
@@ -79,8 +88,8 @@ impl CDTimerClass_FrameTimerClass_ {
     ///
     /// The base is constructed with 0 (so it counts from now), the remaining
     /// ticks are `set`, and the timer has not been started.
-    pub unsafe fn construct_1(this: *mut Self, mut set: u64) {
-        BasicTimerClass_FrameTimerClass_::construct_1(this.cast(), 0_u64);
+    pub unsafe fn construct_1(this: *mut Self, mut set: u32) {
+        BasicTimerClass_FrameTimerClass_::construct_1(this.cast(), 0_u32);
         (&raw mut (*this).DelayTime).write(set);
         (&raw mut (*this).WasStarted).write(false);
     }
@@ -90,7 +99,7 @@ impl CDTimerClass_FrameTimerClass_ {
     /// The base is left uninitialised, and the timer has not been started.
     pub unsafe fn construct_2(this: *mut Self, x: *const NoInitClass) {
         BasicTimerClass_FrameTimerClass_::construct_2(this.cast(), x);
-        (&raw mut (*this).DelayTime).write(0_u64);
+        (&raw mut (*this).DelayTime).write(0_u32);
         (&raw mut (*this).WasStarted).write(false);
     }
 
@@ -103,12 +112,12 @@ impl CDTimerClass_FrameTimerClass_ {
     /// and what is left is the difference; once it has run past the end the
     /// answer is zero, and a stopped timer still holds exactly what `Stop()`
     /// stored in it.
-    pub unsafe fn operator_call(this: *const Self) -> u64 {
-        let mut remain: u64 = (*this).DelayTime;
+    pub unsafe fn operator_call(this: *const Self) -> u32 {
+        let mut remain: u32 = (*this).DelayTime;
         if (((unsafe { BasicTimerClass_FrameTimerClass_::Value((this).cast()) }))
             != (0))
         {
-            let mut value: u64 = unsafe {
+            let mut value: u32 = unsafe {
                 BasicTimerClass_FrameTimerClass_::Value((this).cast())
             };
             if ((value) < (remain)) {
@@ -128,7 +137,7 @@ impl CDTimerClass_FrameTimerClass_ {
     pub unsafe fn Stop(this: *mut Self) {
         if (((unsafe { BasicTimerClass_FrameTimerClass_::Value((this).cast()) })) != (0)) {
             (*this).DelayTime = unsafe { CDTimerClass_FrameTimerClass_::operator_call((this).cast_const()) };
-            unsafe { (&raw mut (*(this as *mut BasicTimerClass_FrameTimerClass_)).Started).write(4294967295_u64) };
+            unsafe { (&raw mut (*(this as *mut BasicTimerClass_FrameTimerClass_)).Started).write(4294967295_u32) };
         }
     }
 
@@ -139,17 +148,17 @@ impl CDTimerClass_FrameTimerClass_ {
     pub unsafe fn Start(this: *mut Self) {
         (*this).WasStarted = true;
         let started = unsafe { (*this.cast::<BasicTimerClass_FrameTimerClass_>()).Started };
-        if (started == (4294967295_u64)) {
+        if (started == (4294967295_u32)) {
             unsafe {
                 (*this.cast::<BasicTimerClass_FrameTimerClass_>()).Started =
-                    ((unsafe { FrameTimerClass::operator_call(&raw const (*this.cast::<BasicTimerClass_FrameTimerClass_>()).Timer) }) as u64);
+                    ((unsafe { FrameTimerClass::operator_call(&raw const (*this.cast::<BasicTimerClass_FrameTimerClass_>()).Timer) }) as u32);
             }
         }
     }
 
     /// `CDTimerClass<T>::Is_Active()` — is the countdown running?
     pub unsafe fn Is_Active(this: *const Self) -> bool {
-        return (unsafe { (*this.cast::<BasicTimerClass_FrameTimerClass_>()).Started } != (4294967295_u64));
+        return (unsafe { (*this.cast::<BasicTimerClass_FrameTimerClass_>()).Started } != (4294967295_u32));
     }
 }
 
@@ -179,15 +188,15 @@ impl StageClass {
         (*this).Timer = {
             let mut __v: CDTimerClass_FrameTimerClass_ =
                 std::mem::zeroed();
-            CDTimerClass_FrameTimerClass_::construct_1(&raw mut __v, (rate as u64));
+            CDTimerClass_FrameTimerClass_::construct_1(&raw mut __v, (rate as u32));
             __v
         };
         (*this).Rate = rate;
     }
     pub unsafe fn AI(this: *mut Self) {}
     pub unsafe fn About_To_Change(this: *const Self) -> bool {
-        return (((unsafe { CDTimerClass_FrameTimerClass_::to_u64(&raw const (*this).Timer) })
-            == (0_u64))
+        return (((unsafe { CDTimerClass_FrameTimerClass_::to_u32(&raw const (*this).Timer) })
+            == (0_u32))
             && (((*this).Rate) != (0)));
     }
     pub unsafe fn Graphic_Logic(this: *mut Self) -> bool {
@@ -196,7 +205,7 @@ impl StageClass {
             (*this).Timer = {
                 let mut __v: CDTimerClass_FrameTimerClass_ =
                     std::mem::zeroed();
-                CDTimerClass_FrameTimerClass_::construct_1(&raw mut __v, ((*this).Rate as u64));
+                CDTimerClass_FrameTimerClass_::construct_1(&raw mut __v, ((*this).Rate as u32));
                 __v
             };
             return (true);
@@ -226,7 +235,7 @@ impl DoorClass {
         // rate-zero countdown timer.
         let __c = &mut *(&raw mut (*this).Control);
         let mut __t: CDTimerClass_FrameTimerClass_ = std::mem::zeroed();
-        CDTimerClass_FrameTimerClass_::construct_1(&raw mut __t, 0_u64);
+        CDTimerClass_FrameTimerClass_::construct_1(&raw mut __t, 0_u32);
         __c.Stage = 0_u32;
         __c.Timer = __t;
         __c.Rate = 0_i32;
@@ -344,7 +353,23 @@ pub unsafe fn Door_Stage(this: *const Self) -> i32 {
         return (0);
     }
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
@@ -356,17 +381,17 @@ impl<T> std::ops::Deref for Frame_0_SyncCell<T> {
 unsafe impl<T> Sync for Frame_0_SyncCell<T> {}
 unsafe impl<T> Send for Frame_0_SyncCell<T> {}
 
-unsafe fn __static_init_Frame_0() -> Frame_0_SyncCell<i64> {
-    Frame_0_SyncCell(unsafe {  0_i64 
+unsafe fn __static_init_Frame_0() -> Frame_0_SyncCell<i32> {
+    Frame_0_SyncCell(unsafe {  0
     })
 }
 
 /// The static, initialised exactly once.
-pub static Frame_0: std::sync::OnceLock<Frame_0_SyncCell<i64>> = std::sync::OnceLock::new();
+pub static Frame_0: std::sync::OnceLock<Frame_0_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn Frame_0_get() -> &'static i64 {
+pub unsafe fn Frame_0_get() -> &'static i32 {
     &Frame_0.get_or_init(|| unsafe { __static_init_Frame_0() }).0
 }
 
@@ -374,9 +399,9 @@ pub unsafe fn Frame_0_get() -> &'static i64 {
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn Frame_0_get_mut() -> &'static mut i64 {
+pub unsafe fn Frame_0_get_mut() -> &'static mut i32 {
     let cell = Frame_0.get_or_init(|| unsafe { __static_init_Frame_0() });
-    &mut (*(cell as *const Frame_0_SyncCell<i64> as *mut Frame_0_SyncCell<i64>)).0
+    &mut (*(cell as *const Frame_0_SyncCell<i32> as *mut Frame_0_SyncCell<i32>)).0
 }
 pub unsafe fn __cpp2rust_init_globals() {
     *Frame_0_get();

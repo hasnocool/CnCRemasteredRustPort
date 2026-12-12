@@ -34,7 +34,7 @@ impl Default for Straw {
         unsafe {
             {
                 let mut __v: Straw = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -75,7 +75,7 @@ impl Default for Pipe {
         unsafe {
             {
                 let mut __v: Pipe = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -92,7 +92,7 @@ impl Default for ObjectClass {
         unsafe {
             {
                 let mut __v: ObjectClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -109,7 +109,7 @@ impl Default for MissionClass {
         unsafe {
             {
                 let mut __v: MissionClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -127,7 +127,7 @@ impl Default for RadioClass {
         unsafe {
             {
                 let mut __v: RadioClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -143,7 +143,7 @@ impl Default for CargoClass {
         unsafe {
             {
                 let mut __v: CargoClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -162,7 +162,7 @@ impl Default for TechnoClass {
         unsafe {
             {
                 let mut __v: TechnoClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -183,7 +183,7 @@ impl Default for FootClass {
         unsafe {
             {
                 let mut __v: FootClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -201,7 +201,7 @@ impl Default for BulletClass {
         unsafe {
             {
                 let mut __v: BulletClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -217,7 +217,7 @@ impl Default for TeamClass {
         unsafe {
             {
                 let mut __v: TeamClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -233,7 +233,7 @@ impl Default for TechnoTypeClass {
         unsafe {
             {
                 let mut __v: TechnoTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -256,7 +256,7 @@ impl Default for TeamTypeClass {
         unsafe {
             {
                 let mut __v: TeamTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -273,7 +273,7 @@ impl Default for TActionClass {
         unsafe {
             {
                 let mut __v: TActionClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -290,7 +290,7 @@ impl Default for TriggerTypeClass {
         unsafe {
             {
                 let mut __v: TriggerTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -306,7 +306,7 @@ impl Default for HouseTypeClass {
         unsafe {
             {
                 let mut __v: HouseTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -326,7 +326,7 @@ impl Default for HouseClass {
         unsafe {
             {
                 let mut __v: HouseClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -343,7 +343,7 @@ impl Default for FactoryClass {
         unsafe {
             {
                 let mut __v: FactoryClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -360,7 +360,7 @@ impl Default for TimerStub {
         unsafe {
             {
                 let mut __v: TimerStub = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -376,7 +376,7 @@ impl Default for ScoreClass {
         unsafe {
             {
                 let mut __v: ScoreClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -393,7 +393,7 @@ impl Default for LayerClass {
         unsafe {
             {
                 let mut __v: LayerClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -411,7 +411,7 @@ unsafe impl<T> Sync for RegObjects_0_SyncCell<T> {}
 unsafe impl<T> Send for RegObjects_0_SyncCell<T> {}
 
 unsafe fn __static_init_RegObjects_0() -> RegObjects_0_SyncCell<[*mut ObjectClass; 128]> {
-    RegObjects_0_SyncCell(unsafe {  [std::ptr::null_mut(); 128] 
+    RegObjects_0_SyncCell(unsafe {  [std::ptr::null_mut(); 128]
     })
 }
 
@@ -444,7 +444,7 @@ unsafe impl<T> Sync for RegTechnos_1_SyncCell<T> {}
 unsafe impl<T> Send for RegTechnos_1_SyncCell<T> {}
 
 unsafe fn __static_init_RegTechnos_1() -> RegTechnos_1_SyncCell<[*mut TechnoClass; 128]> {
-    RegTechnos_1_SyncCell(unsafe {  [std::ptr::null_mut(); 128] 
+    RegTechnos_1_SyncCell(unsafe {  [std::ptr::null_mut(); 128]
     })
 }
 
@@ -477,7 +477,7 @@ unsafe impl<T> Sync for RegTypes_2_SyncCell<T> {}
 unsafe impl<T> Send for RegTypes_2_SyncCell<T> {}
 
 unsafe fn __static_init_RegTypes_2() -> RegTypes_2_SyncCell<[*mut TechnoTypeClass; 128]> {
-    RegTypes_2_SyncCell(unsafe {  [std::ptr::null_mut(); 128] 
+    RegTypes_2_SyncCell(unsafe {  [std::ptr::null_mut(); 128]
     })
 }
 
@@ -510,7 +510,7 @@ unsafe impl<T> Sync for RegHouses_3_SyncCell<T> {}
 unsafe impl<T> Send for RegHouses_3_SyncCell<T> {}
 
 unsafe fn __static_init_RegHouses_3() -> RegHouses_3_SyncCell<[*mut HouseClass; 16]> {
-    RegHouses_3_SyncCell(unsafe {  [std::ptr::null_mut(); 16] 
+    RegHouses_3_SyncCell(unsafe {  [std::ptr::null_mut(); 16]
     })
 }
 

@@ -1,3 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // The closure `REDALERT/CCDDE.CPP` needs beyond its own header -- the
 // Red Alert copy.
 //
@@ -77,18 +82,18 @@ class TimerClass {
 	public:
 		TimerClass(BaseTimerEnum timer = BT_SYSTEM, BOOL start = FALSE);
 		~TimerClass(void) {}
-		long Time(void);
-		long Start(void);
-		long Stop(void);
-		long Set(long value, BOOL start = TRUE);
+		cnc_long Time(void);
+		cnc_long Start(void);
+		cnc_long Stop(void);
+		cnc_long Set(cnc_long value, BOOL start = TRUE);
 
 	protected:
-		long Started;
-		long Accumulated;
+		cnc_long Started;
+		cnc_long Accumulated;
 
 	private:
 		BaseTimerEnum TickType;
-		long Get_Ticks(void);
+		cnc_long Get_Ticks(void);
 };
 
 extern BOOL TimerSystemOn;
@@ -103,10 +108,10 @@ struct CNC_CCDDE_Record {
 	int DebugCalls;
 	char DebugMsgs[8][128];
 	int UninitCalls;
-	unsigned long UninitId;
+	cnc_ulong UninitId;
 	int UninitResult;
 	int ConnectCalls;
-	unsigned long ConnectId;
+	cnc_ulong ConnectId;
 	void *ConnectName;
 	void *ConnectTopic;
 	void *ConnectContext;
@@ -115,12 +120,12 @@ struct CNC_CCDDE_Record {
 	void *DisconnectHandle;
 	int DisconnectResult;
 	int TransactCalls;
-	unsigned long TransactLen;
+	cnc_ulong TransactLen;
 	void *TransactConv;
 	void *TransactTopic;
 	unsigned TransactFormat;
 	unsigned TransactType;
-	unsigned long TransactTimeout;
+	cnc_ulong TransactTimeout;
 	void *TransactResult;
 	unsigned char TransactData[64];
 	int TransactDataLen;
@@ -129,7 +134,7 @@ struct CNC_CCDDE_Record {
 	char InstCtorName2[32];
 	int EnableCbCalls;
 	int EnableCbLast;
-	long TimerTicks;
+	cnc_long TimerTicks;
 };
 
 extern "C" {
@@ -139,7 +144,7 @@ void CNC_CCDDE_Connect_Result_Set(void *handle);
 void CNC_CCDDE_Transact_Result_Set(void *result);
 void CNC_CCDDE_Disconnect_Result_Set(int result);
 void CNC_CCDDE_Uninit_Result_Set(int result);
-void CNC_CCDDE_Timer_Ticks_Set(long ticks);
+void CNC_CCDDE_Timer_Ticks_Set(cnc_long ticks);
 void CNC_CCDDE_GameTimerInUse_Set(int in_use);
 }
 

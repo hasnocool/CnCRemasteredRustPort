@@ -1,3 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 #include "initstub.h"
 
 
@@ -156,7 +161,7 @@ bool PlayerLoses = false;
 bool IsTanyaDead = false;
 bool SaveTanya = false;
 int BuildLevel = 0;
-long Seed = 0;
+cnc_long Seed = 0;
 unsigned short CustomSeed = 0;
 HousesType Whom = HOUSE_GOOD;
 bool AntsEnabled = false;
@@ -247,21 +252,21 @@ int FindNextFile(HANDLE handle, WIN32_FIND_DATA * data)
 	return 0;
 }
 int FindClose(HANDLE handle) { (void)handle; return 1; }
-long RegOpenKeyEx(HKEY key, char const * subkey, DWORD options, DWORD sam, HKEY * result)
+cnc_long RegOpenKeyEx(HKEY key, char const * subkey, DWORD options, DWORD sam, HKEY * result)
 {
 	(void)key; (void)subkey; (void)options; (void)sam;
 	if (!StubRecord.RegInstalled) return 1;
 	if (result) *result = (HKEY)(intptr_t)1;
 	return 0;
 }
-long RegQueryValueEx(HKEY key, char const * name, DWORD * reserved, DWORD * type, LPBYTE data, DWORD * size)
+cnc_long RegQueryValueEx(HKEY key, char const * name, DWORD * reserved, DWORD * type, LPBYTE data, DWORD * size)
 {
 	(void)key; (void)name; (void)reserved; (void)type;
 	if (!StubRecord.RegInstalled) return 1;
 	if (data && size && *size >= sizeof(DWORD)) *(DWORD *)data = StubRecord.RegValue;
 	return 0;
 }
-long RegCloseKey(HKEY key) { (void)key; return 0; }
+cnc_long RegCloseKey(HKEY key) { (void)key; return 0; }
 
 void Hide_Mouse(void) {}
 void Show_Mouse(void) {}
@@ -280,7 +285,7 @@ void Fancy_Text_Print(int text, int x, int y, RemapControlType * scheme, int col
 	(void)text; (void)x; (void)y; (void)scheme; (void)color; (void)flags;
 }
 void Set_Font(char const * font) { (void)font; }
-void Set_Shape_Buffer(unsigned char * buffer, long size) { (void)buffer; (void)size; }
+void Set_Shape_Buffer(unsigned char * buffer, cnc_long size) { (void)buffer; (void)size; }
 void Play_Movie(VQType movie, ThemeType theme, bool captions)
 {
 	(void)captions;
@@ -352,8 +357,8 @@ CommProtocolType CommProtocol = COMM_PROTOCOL_SINGLE_NO_COMP;
 int PlaybackGame = 0;
 int RecordGame = 0;
 int AllowAttract = 0;
-unsigned long FrameSendRate = 0;
-unsigned long MPlayerMaxAhead = 0;
+cnc_ulong FrameSendRate = 0;
+cnc_ulong MPlayerMaxAhead = 0;
 char VersionText[16];
 void const * Green12FontPtr = NULL;
 void const * Green12GradFontPtr = NULL;
@@ -405,7 +410,7 @@ void Fade_Palette_To(unsigned char * palette, int fade, void (*callback)(void))
 }
 void Blit_Hid_Page_To_Seen_Buff(void) {}
 void Clear_KeyBuffer(void) {}
-long Load_Uncompress(CCFileClass file, GraphicBufferClass & uncomp_buff, GraphicBufferClass & dest_buff, void * reserved_data)
+cnc_long Load_Uncompress(CCFileClass file, GraphicBufferClass & uncomp_buff, GraphicBufferClass & dest_buff, void * reserved_data)
 {
 	(void)file; (void)uncomp_buff; (void)dest_buff; (void)reserved_data;
 	return(0);
@@ -431,7 +436,7 @@ void Set_Logic_Page(GraphicBufferClass & page) { (void)page; }
 
 void MixFileClass::Cache(char const * name) { (void)name; StubRecord.MFCDCache++; }
 void Play_Movie(char const * name) { (void)name; StubRecord.PlayMovie++; }
-unsigned long timeGetTime(void) { return(0); }
+cnc_ulong timeGetTime(void) { return(0); }
 void Wait_Vert_Blank(void) {}
 void WWDOS_Shutdown(void) {}
 void Read_Scenario_Descriptions(void) {}

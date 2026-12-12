@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // REDALERT/TEAMTYPE.H verbatim apart from de-virtualisation.
 #ifndef TEAMTYPE_H
 #define TEAMTYPE_H
@@ -62,7 +65,7 @@ class TeamTypeClass : public AbstractTypeClass {
 		void Detach(TARGET target, bool all=true);
 		static char const *Name_From_Mission(TeamMissionType order);
 		static TeamMissionType Mission_From_Name(char const *name);
-		static TeamTypeClass const *Suggested_New_Team(HouseClass * house, long atypes, long utypes, long itypes, long vtypes, bool alerted);
+		static TeamTypeClass const *Suggested_New_Team(HouseClass * house, cnc_long atypes, cnc_long utypes, cnc_long itypes, cnc_long vtypes, bool alerted);
 		static TeamTypeClass *From_Name(char const * name);
 		unsigned IsActive:1;
 		unsigned IsRoundAbout:1;

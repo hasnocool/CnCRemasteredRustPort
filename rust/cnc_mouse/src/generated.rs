@@ -1,4 +1,12 @@
 use std::ffi::{c_char, c_void};
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub type MouseType = u8;
 pub const MouseType_MOUSE_NORMAL: MouseType = 0;
 pub const MouseType_MOUSE_N: MouseType = 1;
@@ -56,10 +64,10 @@ pub struct Pipe {}
 #[derive(Copy, Clone, Default)]
 pub struct SystemTimerClass {}
 impl SystemTimerClass {
-    pub unsafe fn operator_call(this: *const Self) -> i64 {
+    pub unsafe fn operator_call(this: *const Self) -> i32 {
         return (unsafe { Get_Ticks_0() });
     }
-    pub unsafe fn to_i64(this: *const Self) -> i64 {
+    pub unsafe fn to_i32(this: *const Self) -> i32 {
         return (unsafe { Get_Ticks_0() });
     }
 }
@@ -72,7 +80,7 @@ pub struct CDTimerClass_SystemTimerClass_ {
     WasStarted: bool,
 }
 impl CDTimerClass_SystemTimerClass_ {
-    pub unsafe fn construct(this: *mut Self, mut set: u64) {
+    pub unsafe fn construct(this: *mut Self, mut set: u32) {
         (&raw mut (*this).Timer).write(<SystemTimerClass>::default());
         (&raw mut (*this).DelayTime).write((set as u32));
         (&raw mut (*this).Started).write(
@@ -95,8 +103,8 @@ impl CDTimerClass_SystemTimerClass_ {
         }
         return (remain);
     }
-    pub unsafe fn to_u64(this: *const Self) -> u64 {
-        return ((unsafe { CDTimerClass_SystemTimerClass_::Value(this) }) as u64);
+    pub unsafe fn to_u32(this: *const Self) -> u32 {
+        return (unsafe { CDTimerClass_SystemTimerClass_::Value(this) });
     }
 }
 #[repr(C)]
@@ -107,7 +115,7 @@ impl Default for ScrollClass {
         unsafe {
             {
                 let mut __v: ScrollClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -137,17 +145,31 @@ pub struct MouseClass_MouseStruct {
 #[repr(C)]
 #[derive(Copy, Clone)]
 pub struct MouseClass {
-    pub IsSmall: u32,
+    /// Packed bitfields: IsSmall bits 0..1.
+    pub Bits: u32,
     pub CurrentMouseShape: MouseType,
     pub NormalMouseShape: MouseType,
     pub Frame: i32,
 }
+impl MouseClass {
+    #[inline]
+    pub fn get_IsSmall(&self) -> u32 {
+        (((self.Bits >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsSmall(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+}
+
 impl Default for MouseClass {
     fn default() -> Self {
         unsafe {
             {
                 let mut __v: MouseClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -165,7 +187,7 @@ unsafe impl<T> Sync for startup_7_SyncCell<T> {}
 unsafe impl<T> Send for startup_7_SyncCell<T> {}
 
 unsafe fn __static_init_startup_7() -> startup_7_SyncCell<bool> {
-    startup_7_SyncCell(unsafe {  false 
+    startup_7_SyncCell(unsafe {  false
     })
 }
 
@@ -198,7 +220,7 @@ unsafe impl<T> Sync for MouseShapes_1_SyncCell<T> {}
 unsafe impl<T> Send for MouseShapes_1_SyncCell<T> {}
 
 unsafe fn __static_init_MouseShapes_1() -> MouseShapes_1_SyncCell<*const c_void> {
-    MouseShapes_1_SyncCell(unsafe {  std::ptr::null() 
+    MouseShapes_1_SyncCell(unsafe {  std::ptr::null()
     })
 }
 
@@ -231,14 +253,14 @@ unsafe impl<T> Sync for Timer_3_SyncCell<T> {}
 unsafe impl<T> Send for Timer_3_SyncCell<T> {}
 
 unsafe fn __static_init_Timer_3() -> Timer_3_SyncCell<CDTimerClass_SystemTimerClass_> {
-    Timer_3_SyncCell(unsafe { 
+    Timer_3_SyncCell(unsafe {
         {
             let mut __v: CDTimerClass_SystemTimerClass_ =
                 std::mem::zeroed();
-            CDTimerClass_SystemTimerClass_::construct(&raw mut __v, 0_u64);
+            CDTimerClass_SystemTimerClass_::construct(&raw mut __v, 0_u32);
             __v
         }
-    
+
     })
 }
 
@@ -276,10 +298,10 @@ pub unsafe fn Mouse_Small(&mut self, mut wsmall: bool) {
             (&mut (*MouseControl_2_get_mut())
                 [(self.CurrentMouseShape) as usize] as *mut MouseClass_MouseStruct)
                 .cast_const();
-        if ((self.IsSmall as i32) == (wsmall as i32)) {
+        if ((self.get_IsSmall() as i32) == (wsmall as i32)) {
             return;
         }
-        self.IsSmall = (wsmall as u32);
+        self.set_IsSmall( (wsmall as u32));
         if wsmall {
             if (((*control).SmallFrame) != (-1_i32)) {
                 (unsafe {
@@ -341,7 +363,7 @@ pub unsafe fn Override_Mouse_Shape(&mut self, mouse: MouseType, mut wsmall: bool
         if (!(*startup_7_get_mut()))
             || ((!(*MouseShapes_1_get_mut()).is_null())
                 && (((mouse as i32) != (self.CurrentMouseShape as i32))
-                    || ((wsmall as i32) != (self.IsSmall as i32))))
+                    || ((wsmall as i32) != (self.get_IsSmall() as i32))))
         {
             (*startup_7_get_mut()) = true;
             (*Timer_3_get_mut()) = {
@@ -349,7 +371,7 @@ pub unsafe fn Override_Mouse_Shape(&mut self, mouse: MouseType, mut wsmall: bool
                     std::mem::zeroed();
                 CDTimerClass_SystemTimerClass_::construct(
                     &raw mut __v,
-                    ((*control).FrameRate as u64),
+                    ((*control).FrameRate as u32),
                 );
                 __v
             };
@@ -377,7 +399,7 @@ pub unsafe fn Override_Mouse_Shape(&mut self, mouse: MouseType, mut wsmall: bool
                 )
             });
             self.CurrentMouseShape = mouse;
-            self.IsSmall = (wsmall as u32);
+            self.set_IsSmall( (wsmall as u32));
             return (true);
         }
         return (false);
@@ -396,7 +418,7 @@ pub unsafe fn One_Time(&mut self) {
     }
 pub unsafe fn Init_Clear(&mut self) {
         crate::rec_scroll_init_clear();
-        self.IsSmall = (false as u32);
+        self.set_IsSmall( (false as u32));
         self.NormalMouseShape = MouseType_MOUSE_NORMAL;
     }
 pub unsafe fn AI(&mut self, input: *mut KeyNumType, x: i32, y: i32) {
@@ -406,10 +428,10 @@ pub unsafe fn AI(&mut self, input: *mut KeyNumType, x: i32, y: i32) {
                 .cast_const();
         if ((*control).FrameRate != 0)
             && ((unsafe {
-                CDTimerClass_SystemTimerClass_::to_u64(
+                CDTimerClass_SystemTimerClass_::to_u32(
                     &raw const (*Timer_3_get_mut()),
                 )
-            }) == (0_u64))
+            }) == (0_u32))
         {
             self.Frame.postfix_inc();
             self.Frame %= (*control).FrameCount;
@@ -418,12 +440,12 @@ pub unsafe fn AI(&mut self, input: *mut KeyNumType, x: i32, y: i32) {
                     std::mem::zeroed();
                 CDTimerClass_SystemTimerClass_::construct(
                     &raw mut __v,
-                    ((*control).FrameRate as u64),
+                    ((*control).FrameRate as u32),
                 );
                 __v
             };
-            if (!(self.IsSmall != 0)) || (((*control).SmallFrame) != (-1_i32)) {
-                let mut baseframe: i32 = if ((self.IsSmall) != 0) {
+            if (!(self.get_IsSmall() != 0)) || (((*control).SmallFrame) != (-1_i32)) {
+                let mut baseframe: i32 = if ((self.get_IsSmall()) != 0) {
                     (*control).SmallFrame
                 } else {
                     (*control).StartFrame
@@ -466,7 +488,7 @@ unsafe impl<T> Sync for MouseControl_2_SyncCell<T> {}
 unsafe impl<T> Send for MouseControl_2_SyncCell<T> {}
 
 unsafe fn __static_init_MouseControl_2() -> MouseControl_2_SyncCell<[MouseClass_MouseStruct; 42]> {
-    MouseControl_2_SyncCell(unsafe { 
+    MouseControl_2_SyncCell(unsafe {
         [
             MouseClass_MouseStruct {
                 StartFrame: 0,
@@ -805,7 +827,7 @@ unsafe fn __static_init_MouseControl_2() -> MouseControl_2_SyncCell<[MouseClass_
                 Y: ((23) / (2)),
             },
         ]
-    
+
     })
 }
 
@@ -839,8 +861,8 @@ pub unsafe fn __cpp2rust_init_globals() {
 // reference. These route the translated calls onto the crate's recorders.
 // ---------------------------------------------------------------------------
 
-unsafe fn Get_Ticks_0() -> i64 {
-    crate::rec_ticks()
+unsafe fn Get_Ticks_0() -> i32 {
+    crate::rec_ticks() as i32
 }
 
 unsafe fn Load_Alloc_Data_4(_file: *mut RawFileClass) -> *mut c_void {
@@ -880,7 +902,10 @@ impl MFCD {
 /// stores. The shipped constructor does not touch the animation timer.
 impl MouseClass {
     pub unsafe fn construct(this: *mut Self) {
-        (*this).IsSmall = 0_u32;
+        // `MOUSE.H:101`'s `IsSmall:1` lives in the packed `Bits` word
+        // (see the --bitfields manifest in prepare_mouse.py), so the
+        // constructor clears it through the generated setter.
+        (*this).set_IsSmall(0_u32);
         (*this).CurrentMouseShape = 0;
         (*this).NormalMouseShape = 0;
         (*this).Frame = 0_i32;
@@ -901,7 +926,7 @@ impl MouseClass {
     }
 
     pub unsafe fn is_small(&self) -> u32 {
-        self.IsSmall
+        self.get_IsSmall()
     }
 
     pub unsafe fn frame(&self) -> i32 {
@@ -914,7 +939,7 @@ impl MouseClass {
 /// C++ harness's `Timer = CDTimerClass<SystemTimerClass>()` both construct.
 pub unsafe fn test_reset_timer() {
     let mut value: CDTimerClass_SystemTimerClass_ = std::mem::zeroed();
-    CDTimerClass_SystemTimerClass_::construct(&raw mut value, 0_u64);
+    CDTimerClass_SystemTimerClass_::construct(&raw mut value, 0_u32);
     *Timer_3_get_mut() = value;
 }
 

@@ -73,6 +73,32 @@ pub struct ColorListClass {
     Style: ColorListClass_SelectEnum,
     SelectColor: i32,
 }"""
+STRUCT_RAW_FLAT = """#[repr(C)]
+#[derive(Clone)]
+pub struct ColorListClass {
+    pub X: i32,
+    pub Y: i32,
+    pub Width: i32,
+    pub Height: i32,
+    pub Flags: u32,
+    pub IsToRepaint: u32,
+    pub IsSticky: u32,
+    pub IsDisabled: u32,
+    pub ID: u32,
+
+    pub TextFlags: u16,
+    pub Tabs: *const i32,
+    pub List: DynamicVectorClass_const_char_ptr_,
+    pub LineHeight: i32,
+    pub LineCount: i32,
+    pub IsScrollActive: u32,
+    pub SelectedIndex: i32,
+    pub CurrentTopIndex: i32,
+
+    pub Colors: DynamicVectorClass_char_,
+    Style: ColorListClass_SelectEnum,
+    SelectColor: i32,
+}"""
 
 STRUCT_NEW = """#[repr(C)]
 #[derive(Copy, Clone, Default)]
@@ -122,7 +148,7 @@ LIST_CONSTRUCT_NEW = """    ) {
 """
 
 DERIVED_CONSTRUCT_OLD = """    ) {
-        
+
         (&raw mut (*this).Style).write(0_u32);
 """
 DERIVED_CONSTRUCT_NEW = """    ) {
@@ -258,7 +284,11 @@ def main() -> int:
     assert_shape(text)
 
     for old, new, why in (
-            (STRUCT_OLD, STRUCT_NEW, "the ColorListClass struct is not the expected shape"),
+            # Either raw flattening is accepted: the derived-only struct (STRUCT_OLD)
+        # from older cpp2rust builds, or the already-flat struct (STRUCT_RAW_FLAT)
+        # from current builds. Only a raw that matches neither fails below.
+            (STRUCT_OLD if text.count(STRUCT_OLD) == 1 else STRUCT_RAW_FLAT, STRUCT_NEW,
+             "the ColorListClass struct is not the expected shape"),
             (LIST_CONSTRUCT_OLD, LIST_CONSTRUCT_NEW, "the ListClass constructor is not the expected shape"),
             (DERIVED_CONSTRUCT_OLD, DERIVED_CONSTRUCT_NEW, "the ColorListClass constructor is not the expected shape"),
             (ADD_CHAR_BASE_OLD, ADD_CHAR_BASE_NEW, "the base Add_Item(char const *) call is not the expected shape"),

@@ -868,6 +868,18 @@ impl fixed {
 }
 static mut buffer_35: std::cell::LazyCell<[libc::c_char; 32]> =
     std::cell::LazyCell::new(|| unsafe { [(0 as libc::c_char); 32] });
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub type ColorType = u16;
 pub const ColorType_TBLACK: ColorType = 0;
 pub const ColorType_PURPLE: ColorType = 1;
@@ -3281,8 +3293,8 @@ impl TTimerClass_SystemTimerClass_ {
 }
 pub static mut IsVQ640_38: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { false });
-pub static mut GameVersion_39: std::cell::LazyCell<u64> =
-    std::cell::LazyCell::new(|| unsafe { 0_u64 });
+pub static mut GameVersion_39: std::cell::LazyCell<u32> =
+    std::cell::LazyCell::new(|| unsafe { 0_u32 });
 pub static mut Debug_MotionCapture_40: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { false });
 pub static mut Debug_Rotate_41: std::cell::LazyCell<bool> =
@@ -3616,8 +3628,8 @@ pub static mut TimeQuake_105: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { false });
 pub static mut PendingTimeQuake_106: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { false });
-pub static mut TimeQuakeCenter_107: std::cell::LazyCell<i64> =
-    std::cell::LazyCell::new(|| unsafe { 0_i64 });
+pub static mut TimeQuakeCenter_107: std::cell::LazyCell<i32> =
+    std::cell::LazyCell::new(|| unsafe { 0_i32 });
 pub static mut QuakeUnitDamage_108: std::cell::LazyCell<fixed> =
     std::cell::LazyCell::new(|| unsafe {
         {
@@ -3792,7 +3804,7 @@ pub static mut ScoresPresent_147: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { false });
 pub static mut AllowVoice_148: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { true });
-pub static mut Frame_149: std::cell::LazyCell<i64> = std::cell::LazyCell::new(|| unsafe { 0_i64 });
+pub static mut Frame_149: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut PlayerWins_150: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { false });
 pub static mut PlayerLoses_151: std::cell::LazyCell<bool> =
@@ -3807,16 +3819,16 @@ pub static mut SpeechRecord_155: std::cell::LazyCell<[VoxType; 2]> =
     std::cell::LazyCell::new(|| unsafe { [(0 as libc::c_char); 2] });
 pub static mut TheaterBuffer_156: std::cell::LazyCell<*mut Buffer> =
     std::cell::LazyCell::new(|| unsafe { std::ptr::null_mut() });
-pub static mut SpareTicks_157: std::cell::LazyCell<i64> =
-    std::cell::LazyCell::new(|| unsafe { 0_i64 });
-pub static mut PathCount_158: std::cell::LazyCell<i64> =
-    std::cell::LazyCell::new(|| unsafe { 0_i64 });
-pub static mut CellCount_159: std::cell::LazyCell<i64> =
-    std::cell::LazyCell::new(|| unsafe { 0_i64 });
-pub static mut TargetScan_160: std::cell::LazyCell<i64> =
-    std::cell::LazyCell::new(|| unsafe { 0_i64 });
-pub static mut SidebarRedraws_161: std::cell::LazyCell<i64> =
-    std::cell::LazyCell::new(|| unsafe { 0_i64 });
+pub static mut SpareTicks_157: std::cell::LazyCell<i32> =
+    std::cell::LazyCell::new(|| unsafe { 0_i32 });
+pub static mut PathCount_158: std::cell::LazyCell<i32> =
+    std::cell::LazyCell::new(|| unsafe { 0_i32 });
+pub static mut CellCount_159: std::cell::LazyCell<i32> =
+    std::cell::LazyCell::new(|| unsafe { 0_i32 });
+pub static mut TargetScan_160: std::cell::LazyCell<i32> =
+    std::cell::LazyCell::new(|| unsafe { 0_i32 });
+pub static mut SidebarRedraws_161: std::cell::LazyCell<i32> =
+    std::cell::LazyCell::new(|| unsafe { 0_i32 });
 pub static mut MonoArray_162: std::cell::LazyCell<[MonoClass; 4]> =
     std::cell::LazyCell::new(|| unsafe {
         std::array::from_fn::<_, 4, _>(|_| {
@@ -3907,7 +3919,7 @@ pub static mut DebugStrings_183: std::cell::LazyCell<*const libc::c_char> =
     std::cell::LazyCell::new(|| unsafe { std::ptr::null() });
 pub static mut GameActive_184: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { false });
-pub static mut LParam_185: std::cell::LazyCell<i64> = std::cell::LazyCell::new(|| unsafe { 0_i64 });
+pub static mut LParam_185: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0_i32 });
 pub static mut Metal12FontPtr_186: std::cell::LazyCell<*const ::libc::c_void> =
     std::cell::LazyCell::new(|| unsafe { std::ptr::null() });
 pub static mut MapFontPtr_187: std::cell::LazyCell<*const ::libc::c_void> =
@@ -4072,8 +4084,8 @@ pub static mut Base_211: std::cell::LazyCell<BaseClass> = std::cell::LazyCell::n
 });
 pub static mut Carryover_212: std::cell::LazyCell<*mut CarryoverClass> =
     std::cell::LazyCell::new(|| unsafe { std::ptr::null_mut() });
-pub static mut ScenarioCRC_213: std::cell::LazyCell<u64> =
-    std::cell::LazyCell::new(|| unsafe { 0_u64 });
+pub static mut ScenarioCRC_213: std::cell::LazyCell<u32> =
+    std::cell::LazyCell::new(|| unsafe { 0_u32 });
 pub static mut Session_214: std::cell::LazyCell<SessionClass> =
     std::cell::LazyCell::new(|| unsafe {
         {
@@ -4275,10 +4287,10 @@ pub static mut CurrentCD_234: std::cell::LazyCell<i32> =
 pub static mut MouseInstalled_235: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0_i32 });
 pub static mut LogLevel_236: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
-pub static mut LogLevelTime_237: std::cell::LazyCell<[u64; 10]> =
-    std::cell::LazyCell::new(|| unsafe { [0_u64; 10] });
-pub static mut LogLastTime_238: std::cell::LazyCell<u64> =
-    std::cell::LazyCell::new(|| unsafe { 0_u64 });
+pub static mut LogLevelTime_237: std::cell::LazyCell<[u32; 10]> =
+    std::cell::LazyCell::new(|| unsafe { [0_u32; 10] });
+pub static mut LogLastTime_238: std::cell::LazyCell<u32> =
+    std::cell::LazyCell::new(|| unsafe { 0_u32 });
 pub static mut LogDump_Print_239: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { false });
 pub static mut TickCount_240: std::cell::LazyCell<TTimerClass_SystemTimerClass_> =

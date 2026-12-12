@@ -11,7 +11,7 @@ unsafe impl<T> Sync for Common_0_SyncCell<T> {}
 unsafe impl<T> Send for Common_0_SyncCell<T> {}
 
 unsafe fn __static_init_Common_0() -> Common_0_SyncCell<[c_char; 16]> {
-    Common_0_SyncCell(unsafe { 
+    Common_0_SyncCell(unsafe {
         [
             (' ' as c_char),
             ('e' as c_char),
@@ -30,7 +30,7 @@ unsafe fn __static_init_Common_0() -> Common_0_SyncCell<[c_char; 16]> {
             ('p' as c_char),
             ('m' as c_char),
         ]
-    
+
     })
 }
 
@@ -63,7 +63,7 @@ unsafe impl<T> Sync for Dipthong_1_SyncCell<T> {}
 unsafe impl<T> Send for Dipthong_1_SyncCell<T> {}
 
 unsafe fn __static_init_Dipthong_1() -> Dipthong_1_SyncCell<[[c_char; 8]; 16]> {
-    Dipthong_1_SyncCell(unsafe { 
+    Dipthong_1_SyncCell(unsafe {
         [
             [
                 ('t' as c_char),
@@ -226,7 +226,7 @@ unsafe fn __static_init_Dipthong_1() -> Dipthong_1_SyncCell<[[c_char; 8]; 16]> {
                 ('m' as c_char),
             ],
         ]
-    
+
     })
 }
 
@@ -247,6 +247,10 @@ pub unsafe fn Dipthong_1_get_mut() -> &'static mut [[c_char; 8]; 16] {
     let cell = Dipthong_1.get_or_init(|| unsafe { __static_init_Dipthong_1() });
     &mut (*(cell as *const Dipthong_1_SyncCell<[[c_char; 8]; 16]> as *mut Dipthong_1_SyncCell<[[c_char; 8]; 16]>)).0
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub unsafe fn Fixup_Text(mut source: *const c_char, mut dest: *mut c_char) {
     if (!(source).is_null()) && (!(dest).is_null()) {
         let mut src: *const c_char = std::ptr::null();
@@ -270,7 +274,7 @@ pub unsafe fn Dip_Text(mut source: *const c_char, mut dest: *mut c_char) -> i32 
     let mut next: u8 = 0_u8;
     let mut common: i32 = 0_i32;
     let mut dipthong: i32 = 0_i32;
-    let mut length: u64 = 0_u64;
+    let mut length: u32 = 0_u32;
     first = ((*source.postfix_inc()) as u8);
     next = ((*source) as u8);
     'loop_: while (first != 0) {
@@ -352,7 +356,7 @@ unsafe impl<T> Sync for InternetTxt_5_SyncCell<T> {}
 unsafe impl<T> Send for InternetTxt_5_SyncCell<T> {}
 
 unsafe fn __static_init_InternetTxt_5() -> InternetTxt_5_SyncCell<[[c_char; 40]; 22]> {
-    InternetTxt_5_SyncCell(unsafe { 
+    InternetTxt_5_SyncCell(unsafe {
         [
             std::mem::transmute(
                 *b"Internet H2H\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0",
@@ -395,7 +399,7 @@ unsafe fn __static_init_InternetTxt_5() -> InternetTxt_5_SyncCell<[[c_char; 40];
             ),
             std::mem::transmute(*b"Resolving address of host...\0\0\0\0\0\0\0\0\0\0\0\0"),
         ]
-    
+
     })
 }
 

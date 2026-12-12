@@ -4,16 +4,16 @@ static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 /* $Header: /CounterStrike/MAP.CPP 3     3/14/97 5:15p Joe_b $ */
@@ -337,7 +337,7 @@ void MapClass::Sight_From(CELL cell, int sightrange, HouseClass * house, bool in
 		**	adjacent cells as well. For full scans, just update
 		**	the cell itself.
 		*/
-		//if (!(*this)[newcell].IsMapped) {  // ST - 8/7/2019 10:31AM		
+		//if (!(*this)[newcell].IsMapped) {  // ST - 8/7/2019 10:31AM
 		Map.Map_Cell(newcell, house, true, true);
 	}
 }
@@ -491,9 +491,9 @@ void MapClass::Jam_From(CELL cell, int jamrange, HouseClass * house)
 		if (!house->IsPlayerControl) {
 			Map.Constrained_Look(Cell_Coord(cell), Rule.GapShroudRadius * CELL_LEPTON_W, PlayerPtr);
 		}
-		
+
 	} else {
-		
+
 		for (int i = 0; i < Session.Players.Count(); i++) {
 			HouseClass *player_house = HouseClass::As_Pointer(Session.Players[i]->Player.ID);
 			if (player_house->IsHuman && player_house != house) {
@@ -1037,7 +1037,7 @@ void MapClass::Logic(void)
 		if (Session.Options.Tiberium > 1) {
 			subcount *= Session.Options.Tiberium;
 		}
-	}		 
+	}
 
 	subcount = max(subcount, 1);
 	int index;
@@ -1967,7 +1967,7 @@ bool MapClass::Destroy_Bridge_At(CELL cell)
 						ttype++;
 						Add_Cell_Update(cell_updates, update_count, ttype, cell);
 						break;
-		 		}
+				}
 
 				/*
 				** If we were a middle piece that just got blown up, update the
@@ -2225,9 +2225,9 @@ void MapClass::Shroud_The_Map(HouseClass *house)
 	for (CELL cell = 0; cell < MAP_CELL_TOTAL; cell++) {
 		CellClass * cellptr = &Map[cell];
 		if (cellptr->Is_Mapped(house) || cellptr->Is_Visible(house)) {
-			
+
 			cellptr->Redraw_Objects();
-			
+
 			/*
 			** BG: remove "ring of darkness" around edge of map.
 			*/

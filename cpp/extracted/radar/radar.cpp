@@ -1,16 +1,16 @@
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 /* $Header: /CounterStrike/RADAR.CPP 3     3/12/97 2:35p Joe_bostic $ */
@@ -477,7 +477,7 @@ void RadarClass::Draw_It(bool forced)
 
 	if (Map.IsSidebarActive) {
 		if (IsRadarActive) {
-			
+
 			if (RunningAsDLL) {
 				BEnd(BENCH_RADAR);
 				return;
@@ -498,7 +498,7 @@ void RadarClass::Draw_It(bool forced)
 					if (LogicPage->Lock()) {
 						for (int index = 0; index < (int)PixelPtr; index++) {
 							CELL cell = PixelStack[index];
-					  		if (Cell_On_Radar(cell)) {
+							if (Cell_On_Radar(cell)) {
 								(*this)[cell].IsPlot = false;
 								Plot_Radar_Pixel(cell);
 								RadarCursorRedraw |= (*this)[cell].IsRadarCursor;
@@ -517,7 +517,7 @@ void RadarClass::Draw_It(bool forced)
 						for (int y = 0; y < MapCellHeight; y++) {
 							for (int x = 0; x < MapCellWidth; x++) {
 								CELL cell = XY_Cell(MapCellX + x, MapCellY + y);
-							  	if (Cell_On_Radar(cell)) {
+								if (Cell_On_Radar(cell)) {
 
 									if ((*this)[cell].IsPlot) {
 										PixelStack[PixelPtr++] = cell;
@@ -805,7 +805,7 @@ void RadarClass::Render_Overlay(CELL cell, int x, int y, int size)
 	//int lpx,lpy;
 
 	OverlayType overlay = (*this)[cell].Overlay;
- 	if (overlay != OVERLAY_NONE) {
+	if (overlay != OVERLAY_NONE) {
 		OverlayTypeClass const * otype = &OverlayTypeClass::As_Reference(overlay);
 
 		if (otype->IsRadarVisible) {
@@ -1049,31 +1049,31 @@ void RadarClass::Plot_Radar_Pixel(CELL cell)
 	bool usjamming = false;
 	if (LogicPage->Lock()) {
 		CellClass * cellptr = &(*this)[cell];
- 		x = RadX + RadOffX + BaseX + (x * ZoomFactor);
- 		y = RadY + RadOffY + BaseY + (y * ZoomFactor);
+		x = RadX + RadOffX + BaseX + (x * ZoomFactor);
+		y = RadY + RadOffY + BaseY + (y * ZoomFactor);
 
- 		/*
- 		**	Determine what (if any) vehicle or unit should be rendered in this blip.
- 		*/
+		/*
+		**	Determine what (if any) vehicle or unit should be rendered in this blip.
+		*/
 		int color=TBLACK;		// Color of the pixel to plot.
 		int housebit = (1 << PlayerPtr->Class->House);
 		int celljammed = (*this)[cell].Jammed;
 		int jammed = celljammed & (0xFFFF - housebit);
- 		if (!jammed && ((*this)[cell].IsMapped || Debug_Unshroud)) {
+		if (!jammed && ((*this)[cell].IsMapped || Debug_Unshroud)) {
 // 		if (!jammed && ((*this)[cell].IsVisible || Debug_Unshroud)) {
- 			color = cellptr->Cell_Color(true);
+			color = cellptr->Cell_Color(true);
 			if ( (celljammed & housebit) && (color == TBLACK) ) {
 				color = BLACK;//FadingWayDark[color];
 				usjamming = true;
 			}
- 		} else  {
- 			color = BLACK;
- 		}
+		} else  {
+			color = BLACK;
+		}
 
- 		/*
- 		**	If no color override occurs for this cell, then render the underlying
- 		**	terrain.
- 		*/
+		/*
+		**	If no color override occurs for this cell, then render the underlying
+		**	terrain.
+		*/
 		if (color == TBLACK) {
 			if (ZoomFactor > 1) {
 				void const * ptr = NULL;
@@ -1120,7 +1120,7 @@ void RadarClass::Plot_Radar_Pixel(CELL cell)
 		}
 		if (color != BLACK) {
 			Render_Overlay(cell, x, y, ZoomFactor);
-	 		Render_Terrain(cell, x, y, ZoomFactor);
+			Render_Terrain(cell, x, y, ZoomFactor);
 			Render_Infantry(cell, x, y, ZoomFactor);
 		} else {
 			if(usjamming) {
@@ -1398,22 +1398,22 @@ bool RadarClass::Jam_Cell(CELL cell, HouseClass * house/*KO, bool shadeit*/)
 {
 	unsigned short jam = 1 << house->Class->House;
 	(*this)[cell].Jammed |= jam;
-	
+
 	/*
 	** Updated for client/server multiplayer. ST - 8/12/2019 11:00AM
 	*/
 	if (Session.Type != GAME_GLYPHX_MULTIPLAYER) {
 		if (house != PlayerPtr) Shroud_Cell(cell, PlayerPtr/*KO, shadeit*/);
-	
+
 	} else {
-		
+
 		for (int i = 0; i < Session.Players.Count(); i++) {
 			HouseClass *player_house = HouseClass::As_Pointer(Session.Players[i]->Player.ID);
 			if (player_house->IsHuman && player_house != house && !house->Is_Ally(player_house)) {
 				Shroud_Cell(cell, player_house);
 			}
 		}
-	}	
+	}
 
 	Radar_Pixel(cell);
 	return(true);
@@ -1990,7 +1990,7 @@ void RadarClass::Set_Radar_Position(CELL cell)
 	newcell	= XY_Cell(newx, newy);
 
 	if (RadarCell != newcell) {
-   	int forced = FALSE;
+	int forced = FALSE;
 		int xmod = newx;
 		int ymod = newy;
 
@@ -2312,7 +2312,7 @@ bool RadarClass::Spy_Next_House(void)
 	}
 
 	if (IsHouseSpy) {
-	 	house = (HousesType)(SpyingOn+1);
+		house = (HousesType)(SpyingOn+1);
 	} else {
 		house = firsthouse;
 	}

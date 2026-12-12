@@ -63,7 +63,7 @@ STUB_REQUIRED = (
     "class MapClass",
     "class CCFileClass",
     "CNC_INI_READ_TEAMTYPE",
-    "inline void Add_CRC(unsigned long *crc, unsigned long val)",
+    "inline void Add_CRC(cnc_ulong *crc, cnc_ulong val)",
 )
 
 CLANG = ("clang++", "-x", "c++", "-std=gnu++14", "-fms-extensions", "-w",
@@ -119,8 +119,12 @@ def assert_closure(root: Path) -> None:
 def main(argv):
     root = Path(argv[1]) if len(argv) > 1 else DEFAULT
     route(root)
-    compile_all(root)
+    from cnc_long import pin_long_file
+    for f in sorted(root.rglob("*")):
+        if f.suffix in (".cpp", ".h", ".hpp") and f.is_file():
+            pin_long_file(f)
     assert_closure(root)
+    compile_all(root)
     print("prepare_ini_td: ok")
 
 

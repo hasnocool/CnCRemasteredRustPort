@@ -265,22 +265,6 @@ def main() -> int:
     if "pub unsafe fn Build_Fading_Table_" in text:
         fail("the fading-table helper was translated; it is a closure seam")
 
-    # --- flatten the FileClass base into CCFileClass ----------------------
-    old = ("pub struct CCFileClass {\n"
-           "    pub Name: [c_char; 64],\n"
-           "}")
-    new = ("pub struct CCFileClass {\n"
-           "    pub Data: *const u8,\n"
-           "    pub DataSize: i32,\n"
-           "    pub Position: i32,\n"
-           "    pub OpenFlag: i32,\n"
-           "    pub Rights: i32,\n"
-           "    pub Name: [c_char; 64],\n"
-           "}")
-    if text.count(old) != 1:
-        fail("the CCFileClass struct moved; the flatten is no longer anchored")
-    text = text.replace(old, new)
-
     # --- Load_Picture passes a CCFileClass where a FileClass is expected --
     old = "Load_Uncompress_16(\n            &mut file,"
     if old not in text:

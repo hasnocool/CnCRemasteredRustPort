@@ -54,17 +54,17 @@ pub fn recorder_reset() {
 }
 pub fn recorder_set_tick(v: i64) {
     unsafe {
-        generated::CNC_DELAY_W32_SetTick(v);
+        generated::CNC_DELAY_W32_SetTick(v as i32);
     }
 }
 pub fn recorder_tick() -> i64 {
-    unsafe { generated::CNC_DELAY_W32_Tick() }
+    unsafe { generated::CNC_DELAY_W32_Tick().into() }
 }
 pub fn recorder_time_calls() -> i64 {
-    unsafe { generated::CNC_DELAY_W32_TimeCalls() }
+    unsafe { generated::CNC_DELAY_W32_TimeCalls().into() }
 }
 pub fn recorder_ctor_count() -> i64 {
-    unsafe { generated::CNC_DELAY_W32_CtorCount() }
+    unsafe { generated::CNC_DELAY_W32_CtorCount().into() }
 }
 
 #[no_mangle]

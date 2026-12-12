@@ -1,3 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 #include "saveload_td.h"
 MapClass Map;
 LogicClass Logic;
@@ -7,7 +12,7 @@ HeapStub Houses, TeamTypes, Teams, Triggers, Aircraft, Anims, Buildings, Bullets
 SelectedObjectsType CurrentObject;
 HouseClass *PlayerPtr = 0;
 unsigned Scenario = 0;
-long Frame = 0;
+cnc_long Frame = 0;
 char WinMovie[_MAX_FNAME+_MAX_EXT] = {0};
 char LoseMovie[_MAX_FNAME+_MAX_EXT] = {0};
 char BriefMovie[_MAX_FNAME+_MAX_EXT] = {0};
@@ -166,7 +171,7 @@ extern "C" void CNC_Heap_FailClear(void) {
 	for (int i=0;i<15;i++) { h[i]->FailSave=false; h[i]->FailLoad=false; }
 }
 // ---- in-memory files ----
-struct MemFile { char Name[64]; unsigned char Data[262144]; long Len; bool Used; };
+struct MemFile { char Name[64]; unsigned char Data[262144]; cnc_long Len; bool Used; };
 static MemFile MemFiles[16];
 static int FailOpenFlag = 0;
 static int FailWriteFlag = 0;
@@ -178,16 +183,16 @@ static MemFile *FindFile(const char *name, bool create) {
 	for (int i = 0; i < 16; i++) if (!MemFiles[i].Used) { MemFiles[i].Used = true; MemFiles[i].Len = 0; strncpy(MemFiles[i].Name, name, 63); MemFiles[i].Name[63]='\0'; return &MemFiles[i]; }
 	return 0;
 }
-void CNC_File_Put(const char *name, const unsigned char *data, long len) {
+void CNC_File_Put(const char *name, const unsigned char *data, cnc_long len) {
 	MemFile *f = FindFile(name, true);
 	if (!f) return;
 	if (len > 262144) len = 262144;
 	memcpy(f->Data, data, len); f->Len = len;
 }
-long CNC_File_Get(const char *name, unsigned char *buf, long cap) {
+cnc_long CNC_File_Get(const char *name, unsigned char *buf, cnc_long cap) {
 	MemFile *f = FindFile(name, false);
 	if (!f) return -1;
-	long n = f->Len < cap ? f->Len : cap;
+	cnc_long n = f->Len < cap ? f->Len : cap;
 	memcpy(buf, f->Data, n);
 	return f->Len;
 }
@@ -204,12 +209,12 @@ int FileClass::Open(char const *filename, int rights) {
 	return 1;
 }
 int FileClass::Open(int rights) { return Open("SAVEGAME.000", rights); }
-long FileClass::Seek(long pos, int dir) { if (dir == SEEK_CUR) Pos += pos; else Pos = pos; return Pos; }
-long FileClass::Size(void) { MemFile *f = FindFile(Name, false); return f ? f->Len : 0; }
+cnc_long FileClass::Seek(cnc_long pos, int dir) { if (dir == SEEK_CUR) Pos += pos; else Pos = pos; return Pos; }
+cnc_long FileClass::Size(void) { MemFile *f = FindFile(Name, false); return f ? f->Len : 0; }
 int FileClass::Read(void *buf, int size) {
 	MemFile *f = FindFile(Name, false);
 	if (!f || !IsOpen) return 0;
-	long avail = f->Len - Pos;
+	cnc_long avail = f->Len - Pos;
 	if (avail < 0) avail = 0;
 	int n = size < avail ? size : (int)avail;
 	memcpy(buf, f->Data + Pos, n);
@@ -227,8 +232,8 @@ int FileClass::Write(const void *buf, int size) {
 	return size;
 }
 void FileClass::Close(void) { IsOpen = false; }
-unsigned long CNC_SaveVersion(void) {
-	return (unsigned long)(DESCRIP_MAX + 0x01000003 + (
+cnc_ulong CNC_SaveVersion(void) {
+	return (cnc_ulong)(DESCRIP_MAX + 0x01000003 + (
 		sizeof(AircraftClass) + sizeof(AircraftTypeClass) + sizeof(AnimClass) + sizeof(AnimTypeClass) +
 		sizeof(BuildingClass) + sizeof(BuildingTypeClass) + sizeof(BulletClass) + sizeof(BulletTypeClass) +
 		sizeof(HouseClass) + sizeof(HouseTypeClass) + sizeof(InfantryClass) + sizeof(InfantryTypeClass) +

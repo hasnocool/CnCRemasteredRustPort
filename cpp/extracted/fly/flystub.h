@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // The closure `FLY.CPP` needs from the object model.
 //
 // `REDALERT/FLY.CPP` is `FlyClass`: the vector physics a flying object does
@@ -32,7 +35,7 @@
 
 /* `DEFINES.H`'s spellings. */
 typedef unsigned short LEPTON;
-typedef unsigned long COORDINATE;
+typedef cnc_ulong COORDINATE;
 typedef signed short CELL;
 #define HIGH_COORD_MASK 0xF0000000L
 

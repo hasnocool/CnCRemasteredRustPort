@@ -29,7 +29,7 @@ import re
 import sys
 from pathlib import Path
 
-IMPL_STRAW_OPEN = re.compile(r"impl Straw \n(\s*pub unsafe fn Get_From_4)")
+IMPL_STRAW_OPEN = re.compile(r"impl Straw\n(\s*pub unsafe fn Get_From_4)")
 
 
 def restore_base_impl(text: str) -> str:
@@ -143,7 +143,7 @@ impl CacheStraw {
     }
 
     /// The staging capacity, in bytes.
-    pub unsafe fn capacity(this: *const Self) -> i64 {
+    pub unsafe fn capacity(this: *const Self) -> i32 {
         Buffer::Get_Size(&(*this).BufferPtr)
     }
 

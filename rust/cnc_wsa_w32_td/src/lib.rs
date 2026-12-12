@@ -48,7 +48,7 @@ use std::ffi::{c_char, c_void};
 pub fn open_animation(
     name: *const c_char,
     user_buffer: *mut c_char,
-    user_buffer_size: i64,
+    user_buffer_size: i32,
     user_flags: WSAOpenType,
     palette: *mut u8,
 ) -> *mut c_void {
@@ -100,7 +100,7 @@ pub fn anim_height(handle: *const c_void) -> i32 {
 pub fn anim_palette(handle: *const c_void) -> i32 {
     unsafe { generated::Get_Animation_Palette(handle) }
 }
-pub fn anim_size(handle: *const c_void) -> u64 {
+pub fn anim_size(handle: *const c_void) -> u32 {
     unsafe { generated::Get_Animation_Size(handle) }
 }
 
@@ -109,17 +109,17 @@ pub fn reset() {
         generated::CNC_WSA_W32_TD_Reset();
     }
 }
-pub fn set_file(name: *const c_char, data: *const c_void, length: i64) {
+pub fn set_file(name: *const c_char, data: *const c_void, length: i32) {
     unsafe {
         generated::CNC_WSA_W32_TD_SetFile(name, data, length);
     }
 }
-pub fn set_ram_free(value: i64) {
+pub fn set_ram_free(value: i32) {
     unsafe {
         generated::CNC_WSA_W32_TD_SetRamFree(value);
     }
 }
-pub fn set_frame_pixels(value: i64) {
+pub fn set_frame_pixels(value: i32) {
     unsafe {
         generated::CNC_WSA_W32_TD_SetFramePixels(value);
     }
@@ -130,7 +130,7 @@ pub fn alloc_count() -> i32 {
 pub fn free_count() -> i32 {
     unsafe { generated::CNC_WSA_W32_TD_FreeCount() }
 }
-pub fn last_alloc_size() -> u64 {
+pub fn last_alloc_size() -> u32 {
     unsafe { generated::CNC_WSA_W32_TD_LastAllocSize() }
 }
 pub fn open_count() -> i32 {
@@ -165,7 +165,7 @@ pub fn unlock_count() -> i32 {
 pub extern "C" fn cnc_wsa_w32_td_open_animation(
     name: *const c_char,
     user_buffer: *mut c_char,
-    user_buffer_size: i64,
+    user_buffer_size: i32,
     user_flags: WSAOpenType,
     palette: *mut u8,
 ) -> *mut c_void {
@@ -234,7 +234,7 @@ pub extern "C" fn cnc_wsa_w32_td_anim_palette(handle: *const c_void) -> i32 {
     anim_palette(handle)
 }
 #[no_mangle]
-pub extern "C" fn cnc_wsa_w32_td_anim_size(handle: *const c_void) -> u64 {
+pub extern "C" fn cnc_wsa_w32_td_anim_size(handle: *const c_void) -> u32 {
     anim_size(handle)
 }
 #[no_mangle]
@@ -242,15 +242,15 @@ pub extern "C" fn cnc_wsa_w32_td_reset() {
     reset();
 }
 #[no_mangle]
-pub extern "C" fn cnc_wsa_w32_td_set_file(name: *const c_char, data: *const c_void, length: i64) {
+pub extern "C" fn cnc_wsa_w32_td_set_file(name: *const c_char, data: *const c_void, length: i32) {
     set_file(name, data, length);
 }
 #[no_mangle]
-pub extern "C" fn cnc_wsa_w32_td_set_ram_free(value: i64) {
+pub extern "C" fn cnc_wsa_w32_td_set_ram_free(value: i32) {
     set_ram_free(value);
 }
 #[no_mangle]
-pub extern "C" fn cnc_wsa_w32_td_set_frame_pixels(value: i64) {
+pub extern "C" fn cnc_wsa_w32_td_set_frame_pixels(value: i32) {
     set_frame_pixels(value);
 }
 #[no_mangle]
@@ -262,7 +262,7 @@ pub extern "C" fn cnc_wsa_w32_td_free_count() -> i32 {
     free_count()
 }
 #[no_mangle]
-pub extern "C" fn cnc_wsa_w32_td_last_alloc_size() -> u64 {
+pub extern "C" fn cnc_wsa_w32_td_last_alloc_size() -> u32 {
     last_alloc_size()
 }
 #[no_mangle]

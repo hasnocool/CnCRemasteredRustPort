@@ -59,8 +59,8 @@ HOOKS = '''
 // reference. These route the translated calls onto the crate's recorders.
 // ---------------------------------------------------------------------------
 
-unsafe fn Get_Ticks_0() -> i64 {
-    crate::rec_ticks()
+unsafe fn Get_Ticks_0() -> i32 {
+    crate::rec_ticks() as i32
 }
 
 unsafe fn Load_Alloc_Data_5(_file: *mut RawFileClass) -> *mut c_void {

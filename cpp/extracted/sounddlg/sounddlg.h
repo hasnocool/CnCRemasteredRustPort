@@ -18,10 +18,10 @@ class SoundControlsClass
 		OPTION_WIDTH=292,
 #endif
 		OPTION_HEIGHT=146,
-		
+
 		OPTION_X=((320 - OPTION_WIDTH) / 2),
 		OPTION_Y=(200 - OPTION_HEIGHT) / 2,
-		
+
 		LISTBOX_X=17,
 		LISTBOX_Y=54,
 		LISTBOX_W=OPTION_WIDTH-(LISTBOX_X*2),
@@ -85,10 +85,10 @@ class SoundControlsClass
 
 		int	Option_Width;
 		int	Option_Height;
-		
+
 		int	Option_X;
 		int	Option_Y;
-		
+
 		int	Listbox_X;
 		int	Listbox_Y;
 		int	Listbox_W;

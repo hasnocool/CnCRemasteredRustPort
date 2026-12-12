@@ -1,16 +1,16 @@
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 #ifdef WOLAPI_INTEGRATION
@@ -80,17 +80,17 @@ class IconListClass : public ListClass
 
 		virtual int Add_Item( char const * text );
 		virtual int Add_Item( const char* text, const char* szHelp,
-								void* pIcon0, ICONKIND IconKind0, const char* szExtraDataString = NULL, 
+								void* pIcon0, ICONKIND IconKind0, const char* szExtraDataString = NULL,
 								void* pvExtraDataPtr = NULL, RemapControlType* pColorRemap = NULL,
-								void* pIcon1 = NULL, ICONKIND IconKind1 = ICON_SHAPE, 
+								void* pIcon1 = NULL, ICONKIND IconKind1 = ICON_SHAPE,
 								void* pIcon2 = NULL, ICONKIND IconKind2 = ICON_SHAPE,
 								void* pFixedIcon = NULL, ICONKIND FixedIconKind = ICON_SHAPE, int iXFixedIcon = 0, int iYFixedIcon = 0, int iFixedIconWidth = -1 );
 
 		virtual int Add_Item( int text );
 		virtual int Add_Item( int text, const char* szHelp,
-								void* pIcon0, ICONKIND IconKind0, const char* szExtraDataString = NULL, 
+								void* pIcon0, ICONKIND IconKind0, const char* szExtraDataString = NULL,
 								void* pvExtraDataPtr = NULL, RemapControlType* pColorRemap = NULL,
-								void* pIcon1 = NULL, ICONKIND IconKind1 = ICON_SHAPE, 
+								void* pIcon1 = NULL, ICONKIND IconKind1 = ICON_SHAPE,
 								void* pIcon2 = NULL, ICONKIND IconKind2 = ICON_SHAPE,
 								void* pFixedIcon = NULL, ICONKIND FixedIconKind = ICON_SHAPE, int iXFixedIcon = 0, int iYFixedIcon = 0, int iFixedIconWidth = -1 );
 
@@ -168,7 +168,7 @@ class IconListClass : public ListClass
 		virtual void Draw_Entry( int index, int x, int y, int width, int selected );
 
 		virtual int  Add_Item_Detail( const char* szToken, const char* szHelp,
-										void* pIcon0, ICONKIND IconKind0, const char* szExtraDataString, 
+										void* pIcon0, ICONKIND IconKind0, const char* szExtraDataString,
 										void* pvExtraData, RemapControlType* pColorRemap,
 										void* pIcon1, ICONKIND IconKind1, void* pIcon2, ICONKIND IconKind2,
 										void* pFixedIcon, ICONKIND FixedIconKind, int iXFixedIcon, int iYFixedIcon, int iFixedIconWidth );

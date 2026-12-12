@@ -826,7 +826,7 @@ unsafe impl<T> Sync for Enabled_2_SyncCell<T> {}
 unsafe impl<T> Send for Enabled_2_SyncCell<T> {}
 
 unsafe fn __static_init_Enabled_2() -> Enabled_2_SyncCell<bool> {
-    Enabled_2_SyncCell(unsafe {  false 
+    Enabled_2_SyncCell(unsafe {  false
     })
 }
 
@@ -859,7 +859,7 @@ unsafe impl<T> Sync for PageUsage_1_SyncCell<T> {}
 unsafe impl<T> Send for PageUsage_1_SyncCell<T> {}
 
 unsafe fn __static_init_PageUsage_1() -> PageUsage_1_SyncCell<[*mut MonoClass; 16]> {
-    PageUsage_1_SyncCell(unsafe {  [std::ptr::null_mut(); 16] 
+    PageUsage_1_SyncCell(unsafe {  [std::ptr::null_mut(); 16]
     })
 }
 
@@ -892,7 +892,7 @@ unsafe impl<T> Sync for CharData_0_SyncCell<T> {}
 unsafe impl<T> Send for CharData_0_SyncCell<T> {}
 
 unsafe fn __static_init_CharData_0() -> CharData_0_SyncCell<[MonoClass_BoxDataType; 4]> {
-    CharData_0_SyncCell(unsafe { 
+    CharData_0_SyncCell(unsafe {
         [
             MonoClass_BoxDataType {
                 UpperLeft: 218_u8,
@@ -935,7 +935,7 @@ unsafe fn __static_init_CharData_0() -> CharData_0_SyncCell<[MonoClass_BoxDataTy
                 LeftEdge: 186_u8,
             },
         ]
-    
+
     })
 }
 
@@ -964,7 +964,7 @@ pub unsafe fn Mono_Set_Cursor_6(mut x: i32, mut y: i32) {
             mono = {
                 let __p: *mut MonoClass = Box::leak(Box::new(std::mem::zeroed()));
                 MonoClass::construct(__p);
-                
+
                 __p
             };
             (unsafe { MonoClass::View(&raw mut (*mono)) });
@@ -982,7 +982,7 @@ pub unsafe fn Mono_Printf_7(mut string: *const c_char, __args: Box<[VaArg]>) -> 
             mono = {
                 let __p: *mut MonoClass = Box::leak(Box::new(std::mem::zeroed()));
                 MonoClass::construct(__p);
-                
+
                 __p
             };
             (unsafe { MonoClass::View(&raw mut (*mono)) });
@@ -1000,7 +1000,7 @@ pub unsafe fn Mono_Clear_Screen_8() {
             mono = {
                 let __p: *mut MonoClass = Box::leak(Box::new(std::mem::zeroed()));
                 MonoClass::construct(__p);
-                
+
                 __p
             };
             (unsafe { MonoClass::View(&raw mut (*mono)) });
@@ -1020,7 +1020,7 @@ pub unsafe fn Mono_Text_Print_9(
             mono = {
                 let __p: *mut MonoClass = Box::leak(Box::new(std::mem::zeroed()));
                 MonoClass::construct(__p);
-                
+
                 __p
             };
             (unsafe { MonoClass::View(&raw mut (*mono)) });
@@ -1050,7 +1050,7 @@ pub unsafe fn Mono_Draw_Rect_10(
             mono = {
                 let __p: *mut MonoClass = Box::leak(Box::new(std::mem::zeroed()));
                 MonoClass::construct(__p);
-                
+
                 __p
             };
             (unsafe { MonoClass::View(&raw mut (*mono)) });
@@ -1075,7 +1075,7 @@ pub unsafe fn Mono_Print_11(mut text: *const c_void) {
             mono = {
                 let __p: *mut MonoClass = Box::leak(Box::new(std::mem::zeroed()));
                 MonoClass::construct(__p);
-                
+
                 __p
             };
             (unsafe { MonoClass::View(&raw mut (*mono)) });
@@ -1090,7 +1090,7 @@ pub unsafe fn Mono_X_12() -> i32 {
             mono = {
                 let __p: *mut MonoClass = Box::leak(Box::new(std::mem::zeroed()));
                 MonoClass::construct(__p);
-                
+
                 __p
             };
             (unsafe { MonoClass::View(&raw mut (*mono)) });
@@ -1106,7 +1106,7 @@ pub unsafe fn Mono_Y_13() -> i32 {
             mono = {
                 let __p: *mut MonoClass = Box::leak(Box::new(std::mem::zeroed()));
                 MonoClass::construct(__p);
-                
+
                 __p
             };
             (unsafe { MonoClass::View(&raw mut (*mono)) });
@@ -1128,7 +1128,7 @@ pub unsafe fn Mono_Printf_17(mut string: i32, __args: Box<[VaArg]>) -> i32 {
             mono = {
                 let __p: *mut MonoClass = Box::leak(Box::new(std::mem::zeroed()));
                 MonoClass::construct(__p);
-                
+
                 __p
             };
             (unsafe { MonoClass::View(&raw mut (*mono)) });

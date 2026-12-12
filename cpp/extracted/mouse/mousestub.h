@@ -1,3 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // The closure `REDALERT/MOUSE.CPP` needs from the object model.
 //
 // `REDALERT/MOUSE.CPP` includes `function.h`, the umbrella that pulls in the
@@ -105,12 +110,12 @@ class Pipe {
 
 /* `JSHELL.H:356-372`'s frame clock the timer reads. The harness owns the
 ** counter; the countdown arithmetic below is the shipped one. */
-long Get_Ticks(void);
+cnc_long Get_Ticks(void);
 
 class SystemTimerClass {
 	public:
-		long operator () (void) const {return(Get_Ticks());};
-		operator long (void) const {return(Get_Ticks());};
+		cnc_long operator () (void) const {return(Get_Ticks());};
+		operator cnc_long (void) const {return(Get_Ticks());};
 };
 
 /* `FTIMER.H:100-150`'s `BasicTimerClass<T>` and `FTIMER.H:460-730`'s
@@ -122,7 +127,7 @@ class SystemTimerClass {
 template<class T>
 class CDTimerClass {
 	public:
-		CDTimerClass(unsigned long set=0)
+		CDTimerClass(cnc_ulong set=0)
 			: DelayTime((uint32_t)set)
 			, Started((uint32_t)(int)Timer())
 			, WasStarted(false)
@@ -142,7 +147,7 @@ class CDTimerClass {
 			return (remain);
 		}
 
-		operator unsigned long(void) const {return (Value());}
+		operator cnc_ulong(void) const {return (Value());}
 
 	private:
 		T Timer;

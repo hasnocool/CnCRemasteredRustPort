@@ -2,8 +2,8 @@
 """Post-cpp2rust fixes for REDALERT/AADATA.CPP (AircraftTypeClass).
 
 Asserts shipped shape, then:
-1. hoists base fields (Abstract->Object/Techno/Aircraft, Object->Techno/Aircraft,
-   Techno->Aircraft) since cpp2rust drops base data and its ctor calls;
+Base fields are hoisted by normalize_cpp2rust.py via hierarchy.json
+  (hoist_only pairs in prepare_aadata.py); this pass then:
 2. restores base-ctor assignments inside ObjectTypeClass::construct_2,
    TechnoTypeClass::construct_2 and AircraftTypeClass::construct_2 (shipped
    ABSTRACT.CPP:131-138 over OBJECT.CPP:2173-2204, TECHNO.CPP:6332-6400 and
@@ -25,23 +25,6 @@ from pathlib import Path
 def fail(msg):
     print(f"patch_aadata: {msg}", file=sys.stderr); raise SystemExit(1)
 
-def struct_fields(text, name):
-    m = re.search(rf"pub struct {name} \{{", text)
-    if not m: fail(f"struct {name} not found")
-    brace = m.end()-1; depth=0
-    for i in range(brace, len(text)):
-        if text[i]=='{': depth+=1
-        elif text[i]=='}':
-            depth-=1
-            if depth==0: return text[brace+1:i], m.end()
-    fail(f"struct {name} unterminated")
-
-def field_lines(body):
-    out=[]
-    for line in body.splitlines():
-        mm=re.match(r"\s*(pub\s+)?(\w+)\s*:", line)
-        if mm: out.append((mm.group(2), line.strip().rstrip(",")))
-    return out
 
 def insert_after_sig(text, impl_name, sig_frag, insertion):
     im = re.search(rf"impl {impl_name} \{{", text)
@@ -62,24 +45,6 @@ def main():
         if needle not in text: fail(f"missing shipped marker: {needle}")
     # 4 (early). rename the heap global to the numbering lib.rs addresses
     text = text.replace("AircraftTypes_6", "AircraftTypes_7")
-    # 1. hoist fields, base-first order
-    hoists = {
-        "ObjectTypeClass": ["AbstractTypeClass"],
-        "TechnoTypeClass": ["AbstractTypeClass","ObjectTypeClass"],
-        "AircraftTypeClass": ["AbstractTypeClass","ObjectTypeClass","TechnoTypeClass"],
-    }
-    bodies = {n: struct_fields(text,n)[0] for n in ["AbstractTypeClass","ObjectTypeClass","TechnoTypeClass","AircraftTypeClass"]}
-    fl = {n: field_lines(b) for n,b in bodies.items()}
-    for derived, bases in hoists.items():
-        have = {n for n,_ in fl[derived]}
-        additions=[]
-        for base in bases:
-            for fname, fline in fl[base]:
-                if fname not in have:
-                    additions.append(fline); have.add(fname)
-        marker = f"pub struct {derived} {{"
-        at = text.index(marker)+len(marker)
-        text = text[:at] + "\n    " + ",\n    ".join(additions) + ",\n" + text[at:]
     # 2. base-ctor assignments
     def abstract_assign(rtti, id_, fullname, ini):
         return f"""

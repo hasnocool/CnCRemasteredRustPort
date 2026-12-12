@@ -527,6 +527,10 @@ impl Pipe {
         return (0);
     }
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 #[repr(C)]
 #[derive(
     FnPtrArg,
@@ -541,7 +545,7 @@ impl Pipe {
 #[cpp_into(*mut libc::c_char , to_pmutlibcc_char)]
 pub struct Buffer {
     BufferPtr: *mut ::libc::c_void,
-    Size: i64,
+    Size: i32,
     IsAllocated: bool,
 }
 impl Buffer {
@@ -554,7 +558,7 @@ impl Buffer {
     pub unsafe fn Get_Buffer(this: *const Self) -> *mut ::libc::c_void {
         return ((*this).BufferPtr);
     }
-    pub unsafe fn Get_Size(this: *const Self) -> i64 {
+    pub unsafe fn Get_Size(this: *const Self) -> i32 {
         return ((*this).Size);
     }
     pub unsafe fn Is_Valid(this: *const Self) -> bool {
@@ -581,7 +585,7 @@ impl BufferPipe {
         (&raw mut (*this).Index).write(0);
     }
     pub unsafe fn construct_2(this: *mut Self, mut buffer: *mut ::libc::c_void, mut length: i32) {
-        Buffer::construct_1(&raw mut (*this).BufferPtr, buffer, (length as i64));
+        Buffer::construct_1(&raw mut (*this).BufferPtr, buffer, length);
         (&raw mut (*this).Index).write(0);
     }
     unsafe fn Is_Valid(this: *mut Self) -> bool {
@@ -625,10 +629,9 @@ unsafe impl Pipe for BufferPipe {
             && ((slen) > (0))
         {
             let len: i32 = slen;
-            if ((unsafe { Buffer::Get_Size(&raw const self.BufferPtr) }) != (0_i64)) {
+            if ((unsafe { Buffer::Get_Size(&raw const self.BufferPtr) }) != (0)) {
                 let theoretical_max: i32 =
-                    (((unsafe { Buffer::Get_Size(&raw const self.BufferPtr) })
-                        - (self.Index as i64)) as i32);
+                    ((unsafe { Buffer::Get_Size(&raw const self.BufferPtr) }) - (self.Index));
                 len = if ((slen) < (theoretical_max)) {
                     slen
                 } else {
@@ -661,10 +664,9 @@ unsafe impl Pipe for BufferPipe {
             && ((slen) > (0))
         {
             let len: i32 = slen;
-            if ((unsafe { Buffer::Get_Size(&raw const self.BufferPtr) }) != (0_i64)) {
+            if ((unsafe { Buffer::Get_Size(&raw const self.BufferPtr) }) != (0)) {
                 let theoretical_max: i32 =
-                    (((unsafe { Buffer::Get_Size(&raw const self.BufferPtr) })
-                        - (self.Index as i64)) as i32);
+                    ((unsafe { Buffer::Get_Size(&raw const self.BufferPtr) }) - (self.Index));
                 len = if ((slen) < (theoretical_max)) {
                     slen
                 } else {

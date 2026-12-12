@@ -43,8 +43,8 @@ import sys
 from pathlib import Path
 
 FIELDS = (
-    ("Credits", "i64"),
-    ("Current", "i64"),
+    ("Credits", "i32"),
+    ("Current", "i32"),
     ("IsToRedraw", "u32"),
     ("IsUp", "u32"),
     ("IsAudible", "u32"),
@@ -104,22 +104,22 @@ TIMER_ACTIVE_OLD = """            if (unsafe {
             }) {"""
 TIMER_ACTIVE_NEW = """            if crate::timer_is_active() {"""
 
-TIMER_VALUE_OLD = """                let mut secs: i64 = (((unsafe {
-                    CDTimerClass::to_u64(
+TIMER_VALUE_OLD = """                let mut secs: i32 = (((unsafe {
+                    CDTimerClass::to_u32(
                         &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut Scen_6))
                             .MissionTimer,
                     )
                 })
-                .wrapping_div(15_u64)) as i64);"""
-TIMER_VALUE_NEW = """                let mut secs: i64 = (((crate::timer_value())
-                .wrapping_div(15_u64)) as i64);"""
+                .wrapping_div(15_u32)) as i32);"""
+TIMER_VALUE_NEW = """                let mut secs: i32 = (((crate::timer_value())
+                .wrapping_div(15_u64)) as i32);"""
 
 TIMER_TEST_OLD = """        if (unsafe {
             CDTimerClass::Is_Active(
                 &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut Scen_6)).MissionTimer,
             )
         }) || ((unsafe {
-            CDTimerClass::to_u64(
+            CDTimerClass::to_u32(
                 &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut Scen_6)).MissionTimer,
             )
         }) != 0)
@@ -171,17 +171,17 @@ def assert_shape(text: str) -> None:
             ("adder >>= 3;", "the shipped shift is missing"),
             ("Bound_11(adder, 1, ((71) + (72)))",
              "the shipped Bound(1, 71+72) is missing"),
-            ("max_2((*this).Credits, 0_i64)",
+            ("max_2((*this).Credits, 0)",
              "the shipped zero floor is missing"),
             ("ABS_1(adder)", "the shipped magnitude step is missing"),
-            ("if ((((*this).Current) - (adder as i64)) != ((*this).Current)) {",
+            ("if ((((*this).Current) - (adder)) != ((*this).Current)) {",
              "the shipped post-step comparison is missing"),
             ("(*this).Countdown = 1;", "the shipped one-tick delay is missing"),
             ("- ((120) * (2))", "the shipped 120*RESFACTOR origin is missing"),
             ("xx += ((80) * (2));", "the shipped 80*RESFACTOR WIN32 offset is missing"),
             ("fixed::construct(&raw mut __v, 1, 2)", "the shipped fixed(1, 2) is missing"),
             ("HouseClass::Available_Money", "the shipped money read is missing"),
-            ("(((*this).Started) != (4294967295_u64))",
+            ("(((*this).Started) != (4294967295_u32))",
              "the shipped timer-active test is missing")):
         if needle not in text:
             raise SystemExit("patch_credits_output: " + why)
@@ -229,7 +229,7 @@ def main() -> int:
     text = text.replace(TIMER_TEST_OLD, TIMER_TEST_NEW)
     text = text.replace(MAP_OLD, MAP_NEW)
     while FRAME in text:
-        text = text.replace(FRAME, "crate::frame()")
+        text = text.replace(FRAME, "(crate::frame() as i32)")
 
     text = text.replace(
         "Bound_11((adder), 1_i32, ((71) + (72)))",
@@ -240,7 +240,7 @@ def main() -> int:
 
     for leftover in ("Sound_Effect_9", "GraphicViewPortClass::Get_Width",
                      "MouseClass::Flag_To_Redraw", "CDTimerClass::Is_Active(",
-                     "CDTimerClass::to_u64(", "Bound_11", "SeenBuff_4",
+                     "CDTimerClass::to_u32(", "Bound_11", "SeenBuff_4",
                      "Scen_6", "Map_7", "Frame_5"):
         if leftover in text:
             raise SystemExit(

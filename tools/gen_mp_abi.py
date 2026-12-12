@@ -110,7 +110,7 @@ def main() -> int:
         body = BODY.format(
             name=name, snake=snake(name), c_params=c_params,
             c_ret=c_ret, args=args,
-            precision_bytes="precision * 8" if has_ptr else "its declared length",
+            precision_bytes="precision * 4" if has_ptr else "its declared length",
         )
         parts.append(body)
 

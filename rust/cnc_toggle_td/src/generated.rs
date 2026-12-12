@@ -87,10 +87,42 @@ pub struct ToggleClass {
     pub IsSticky: u32,
     pub IsDisabled: u32,
 
-    pub IsPressed: u32,
-    pub IsOn: u32,
-    pub IsToggleType: u32,
+    /// Packed bitfields: IsPressed bits 0..1, IsOn bits 1..2, IsToggleType bits 2..3.
+    pub Bits: u32,
 }
+impl ToggleClass {
+    #[inline]
+    pub fn get_IsPressed(&self) -> u32 {
+        (((self.Bits >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsPressed(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsOn(&self) -> u32 {
+        (((self.Bits >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsOn(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsToggleType(&self) -> u32 {
+        (((self.Bits >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsToggleType(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+}
+
 impl ToggleClass {
 pub unsafe fn construct(
         this: *mut Self,
@@ -104,19 +136,19 @@ pub unsafe fn construct(
         //   : ControlClass(id, x, y, w, h, LEFTPRESS|LEFTRELEASE, true)
         // from `TOGGLE.CPP:62-67`; the flattened layout is identical.
         ControlClass::construct(this as *mut ControlClass, id, x, y, w, h, 5_u32, 1);
-        (&raw mut (*this).IsPressed).write(0_u32);
-        (&raw mut (*this).IsOn).write(0_u32);
-        (&raw mut (*this).IsToggleType).write(0_u32);
-        (*this).IsPressed = (false as u32);
-        (*this).IsOn = (false as u32);
-        (*this).IsToggleType = (false as u32);
+        (*this).set_IsPressed(0_u32);
+        (*this).set_IsOn(0_u32);
+        (*this).set_IsToggleType(0_u32);
+        (*this).set_IsPressed( (false as u32));
+        (*this).set_IsOn( (false as u32));
+        (*this).set_IsToggleType( (false as u32));
     }
 pub unsafe fn Turn_On(&mut self) {
-        self.IsOn = (true as u32);
+        self.set_IsOn( (true as u32));
         (unsafe { self.Flag_To_Redraw() });
     }
 pub unsafe fn Turn_Off(&mut self) {
-        self.IsOn = (false as u32);
+        self.set_IsOn( (false as u32));
         (unsafe { self.Flag_To_Redraw() });
     }
 pub unsafe fn Action(&mut self, mut flags: u32, key: *mut i32) -> i32 {
@@ -124,20 +156,20 @@ pub unsafe fn Action(&mut self, mut flags: u32, key: *mut i32) -> i32 {
             if ((((unsafe { Get_Mouse_X_1() }) - (self.X)) as u32) < (self.Width as u32))
                 && ((((unsafe { Get_Mouse_Y_2() }) - (self.Y)) as u32) < (self.Height as u32))
             {
-                if !(self.IsPressed != 0) {
-                    self.IsPressed = (true as u32);
+                if !(self.get_IsPressed() != 0) {
+                    self.set_IsPressed( (true as u32));
                     (unsafe { self.Flag_To_Redraw() });
                 }
             } else {
-                if (self.IsPressed != 0) {
-                    self.IsPressed = (false as u32);
+                if (self.get_IsPressed() != 0) {
+                    self.set_IsPressed( (false as u32));
                     (unsafe { self.Flag_To_Redraw() });
                 }
             }
         }
         (unsafe { self.Sticky_Process(flags) });
         if (((flags) & (1_u32)) != 0) {
-            self.IsPressed = (true as u32);
+            self.set_IsPressed( (true as u32));
             (unsafe { self.Flag_To_Redraw() });
             flags &= (!1 as u32);
             (unsafe { ControlClass::Action(&mut *(self as *mut ToggleClass as *mut ControlClass), flags, key) });
@@ -145,11 +177,11 @@ pub unsafe fn Action(&mut self, mut flags: u32, key: *mut i32) -> i32 {
             return ((true) as i32);
         }
         if (((flags) & (4_u32)) != 0) {
-            if (self.IsPressed != 0) {
-                if (self.IsToggleType != 0) {
-                    self.IsOn = (((self.IsOn as i32) == (false as i32)) as u32);
+            if (self.get_IsPressed() != 0) {
+                if (self.get_IsToggleType() != 0) {
+                    self.set_IsOn( (((self.get_IsOn() as i32) == (false as i32)) as u32));
                 }
-                self.IsPressed = (false as u32);
+                self.set_IsPressed( (false as u32));
             } else {
                 flags &= (!4 as u32);
             }
@@ -170,7 +202,7 @@ unsafe impl<T> Sync for StuckOn_0_SyncCell<T> {}
 unsafe impl<T> Send for StuckOn_0_SyncCell<T> {}
 
 unsafe fn __static_init_StuckOn_0() -> StuckOn_0_SyncCell<*mut ControlClass> {
-    StuckOn_0_SyncCell(unsafe {  std::ptr::null_mut() 
+    StuckOn_0_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -203,7 +235,7 @@ unsafe impl<T> Sync for CNC_Toggle_MouseX_3_SyncCell<T> {}
 unsafe impl<T> Send for CNC_Toggle_MouseX_3_SyncCell<T> {}
 
 unsafe fn __static_init_CNC_Toggle_MouseX_3() -> CNC_Toggle_MouseX_3_SyncCell<i32> {
-    CNC_Toggle_MouseX_3_SyncCell(unsafe {  0 
+    CNC_Toggle_MouseX_3_SyncCell(unsafe {  0
     })
 }
 
@@ -236,7 +268,7 @@ unsafe impl<T> Sync for CNC_Toggle_MouseY_4_SyncCell<T> {}
 unsafe impl<T> Send for CNC_Toggle_MouseY_4_SyncCell<T> {}
 
 unsafe fn __static_init_CNC_Toggle_MouseY_4() -> CNC_Toggle_MouseY_4_SyncCell<i32> {
-    CNC_Toggle_MouseY_4_SyncCell(unsafe {  0 
+    CNC_Toggle_MouseY_4_SyncCell(unsafe {  0
     })
 }
 

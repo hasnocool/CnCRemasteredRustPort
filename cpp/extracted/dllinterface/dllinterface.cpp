@@ -1,28 +1,31 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 
 /*
 ** DLLInterfac.cpp
-** 
-**	This is where we implement the API expected by the Instance Server. 
-** 
+**
+**	This is where we implement the API expected by the Instance Server.
+**
 ** The Instance Server will pass in requests for loading and starting maps, control input from players,
 ** and requests for game simulation and rendering states.
-** 
-** 
+**
+**
 */
 
 // Exception handling isn't enabled
@@ -54,31 +57,31 @@ typedef void (__cdecl* CNC_Event_Callback_Type)(const EventCallbackStruct &event
 typedef unsigned __int64 uint64;
 typedef __int64 int64;
 
-		  
+
 
 
 /*
 ** Audio defines
-** 
-** 
-** 
-** 
-** 
+**
+**
+**
+**
+**
 */
 // For compatibility with Watcom in audio enums
 #pragma warning (disable : 4091)
 
-// From RedAlert\Audio.cpp 
+// From RedAlert\Audio.cpp
 extern struct SoundEffectNameStruct {
 	char const *Name;			// Digitized voice file name.
 	int			Priority;	// Playback priority of this sample.
 	ContextType	Where;		// In what game context does this sample exist.
 } SoundEffectName[VOC_COUNT];
 
-// From RedAlert\Audio.cpp 
+// From RedAlert\Audio.cpp
 extern char const* Speech[VOX_COUNT];
 
-// From RedAlert\Audio.cpp 
+// From RedAlert\Audio.cpp
 typedef enum {
 	IN_NOVAR,			// No variation or alterations allowed.
 	IN_VAR				// Infantry variance response modification.
@@ -89,11 +92,11 @@ typedef enum {
 
 /*
 ** Misc defines
-** 
-** 
-** 
-** 
-** 
+**
+**
+**
+**
+**
 */
 #define GAME_TO_PLAY Session.Type
 #define MULTIPLAYER_COUNT Session.Players.Count()
@@ -107,11 +110,11 @@ typedef enum {
 
 /*
 **  DLL Interface
-** 
-** 
-** 
-** 
-** 
+**
+**
+**
+**
+**
 */
 extern "C" __declspec(dllexport) unsigned int __cdecl CNC_Version(unsigned int version_in);
 extern "C" __declspec(dllexport) void __cdecl CNC_Init(const char *command_line, CNC_Event_Callback_Type event_callback);
@@ -152,15 +155,15 @@ extern "C" __declspec(dllexport) bool __cdecl CNC_Get_Start_Game_Info(uint64 pla
 
 /*
 ** Class to implement the interface, and contain additional game state required by the conversion from peer/peer to client/server
-** 
-** 
-** 
-** 
-** 
+**
+**
+**
+**
+**
 */
 class DLLExportClass {
 	public:
-	
+
 		static void Init(void);
 		static void Shutdown(void);
 		static void Config(const CNCRulesDataStruct& rules);
@@ -177,7 +180,7 @@ class DLLExportClass {
 		static BuildingClass *Get_Pending_Placement_Object(uint64 player_id, int buildable_type, int buildable_id);
 		static bool Get_Placement_State(uint64 player_id, unsigned char *buffer_in, unsigned int buffer_size);
 		static void Convert_Type(const ObjectClass *object, CNCObjectStruct &object_out);
-		static void DLL_Draw_Intercept(int shape_number, int x, int y, int width, int height, int flags, const ObjectClass *object, DirType rotation, long scale, const char *shape_file_name = NULL, char override_owner = HOUSE_NONE);
+		static void DLL_Draw_Intercept(int shape_number, int x, int y, int width, int height, int flags, const ObjectClass *object, DirType rotation, cnc_long scale, const char *shape_file_name = NULL, char override_owner = HOUSE_NONE);
 		static void DLL_Draw_Pip_Intercept(const ObjectClass* object, int pip);
 		static bool Place(uint64 player_id, int buildable_type, int buildable_id, short cell_x, short cell_y);
 		static bool Cancel_Placement(uint64 player_id, int buildable_type, int buildable_id);
@@ -243,7 +246,7 @@ class DLLExportClass {
 		static void Store_Carryover_Objects();
 
 		static void Force_Human_Team_Wins(uint64 quitting_player_id);
-		
+
 		/*
 		** Player context switching for input/output
 		*/
@@ -256,7 +259,7 @@ class DLLExportClass {
 		static __int64 Get_GlyphX_Player_ID(const HouseClass *house);
 
 		static void Recalculate_Placement_Distances();
-				
+
 		static void Reset_Sidebars(void);
 
 		static SidebarGlyphxClass *Get_Current_Context_Sidebar(HouseClass *player_ptr = NULL);
@@ -285,9 +288,9 @@ class DLLExportClass {
 	private:
 		static void Calculate_Single_Player_Score(EventCallbackStruct&);
 
-  		static int RA_Calculate_Leadership( HousesType player_house, int units_lost, int buildings_lost );
-		static int RA_Calculate_Economy( long available_money, int stolen_buildings_credits, unsigned harvested_credits, long initial_credits );
-  	  	static int RA_Calculate_Score( int uspoints, int leadership, int economy );
+		static int RA_Calculate_Leadership( HousesType player_house, int units_lost, int buildings_lost );
+		static int RA_Calculate_Economy( cnc_long available_money, int stolen_buildings_credits, unsigned harvested_credits, cnc_long initial_credits );
+		static int RA_Calculate_Score( int uspoints, int leadership, int economy );
 
 		static void Convert_Action_Type(ActionType type, ObjectClass* object, TARGET target, DllActionTypeEnum& dll_type);
 		static void Convert_Special_Weapon_Type(SpecialWeaponType weapon_type, DllSuperweaponTypeEnum& dll_weapon_type, char* weapon_name);
@@ -335,11 +338,11 @@ class DLLExportClass {
 
 /*
 ** DLLExportClass static data
-** 
-** 
-** 
-** 
-** 
+**
+**
+**
+**
+**
 */
 int DLLExportClass::CurrentDrawCount = 0;
 int DLLExportClass::TotalObjectCount = 0;
@@ -361,11 +364,11 @@ bool DLLExportClass::GameOver = false;
 
 /*
 ** Global variables
-** 
-** 
-** 
-** 
-** 
+**
+**
+**
+**
+**
 */
 int DLLForceMouseX = 0;
 int DLLForceMouseY = 0;
@@ -428,7 +431,7 @@ void On_Sound_Effect(int sound_index, int variation, COORDINATE coord, int house
 		*/
 		char const * ext = ""; // ".AUD";
 		if (SoundEffectName[voc].Where == IN_VAR) {
-	
+
 			/*
 			**	If there is no forced  house, then use the current player
 			**	act like house.
@@ -436,12 +439,12 @@ void On_Sound_Effect(int sound_index, int variation, COORDINATE coord, int house
 			if (house == HOUSE_NONE) {
 				house = PlayerPtr->ActLike;
 			}
-	
+
 			/*
 			**	Change the extension based on the variation and house accent requested.
 			*/
 			if (((1 << house) & HOUSEF_ALLIES) != 0) {
-	
+
 				/*
 				**	For infantry, use a variation on the response. For vehicles, always
 				**	use the vehicle response table.
@@ -476,7 +479,7 @@ void On_Sound_Effect(int sound_index, int variation, COORDINATE coord, int house
 			}
 		}
 	#endif
-	// END MBL 
+	// END MBL
 
 	DLLExportClass::On_Sound_Effect(PlayerPtr, sound_index, ext, variation, coord);
 
@@ -518,7 +521,7 @@ void On_Sound_Effect(int sound_index, int variation, COORDINATE coord, int house
 #ifdef TIBERIAN_DAWN
 	}
 #endif
-	// END MBL 
+	// END MBL
 
 	DLLExportClass::On_Sound_Effect(PlayerPtr, sound_index, ext, variation, coord);
 #endif
@@ -570,7 +573,7 @@ void GlyphX_Debug_Print(const char *debug_text)
 void On_Achievement_Event(const HouseClass* player_ptr, const char *achievement_type, const char *achievement_reason)
 {
 	DLLExportClass::On_Achievement(player_ptr, achievement_type, achievement_reason);
-}			  
+}
 
 
 
@@ -611,7 +614,7 @@ extern "C" __declspec(dllexport) unsigned int __cdecl CNC_Version(unsigned int v
 extern "C" __declspec(dllexport) void __cdecl CNC_Init(const char *command_line, CNC_Event_Callback_Type event_callback)
 {
 	DLLExportClass::Set_Content_Directory(NULL);
-		  
+
 	DLL_Startup(command_line);
 
 	DLLExportClass::Set_Event_Callback( event_callback );
@@ -624,7 +627,7 @@ extern "C" __declspec(dllexport) void __cdecl CNC_Init(const char *command_line,
 /**************************************************************************************************
 * DLL_Shutdown -- Shutdown the .DLL
 *
-* In:   
+* In:
 *
 * Out:
 *
@@ -714,7 +717,7 @@ extern "C" __declspec(dllexport) bool __cdecl CNC_Get_Visible_Page(unsigned char
 	}
 
 	unsigned char *raw_buffer = (unsigned char*) gbuffer->Get_Buffer();
-	long raw_size = gbuffer->Get_Size();
+	cnc_long raw_size = gbuffer->Get_Size();
 	if (raw_buffer == NULL || gbuffer->Get_Width() < view_port_width || gbuffer->Get_Height() < view_port_height) {
 		return false;
 	}
@@ -755,11 +758,11 @@ extern "C" __declspec(dllexport) bool __cdecl CNC_Get_Palette(unsigned char(&pal
 **************************************************************************************************/
 extern "C" __declspec(dllexport) bool __cdecl CNC_Set_Multiplayer_Data(int scenario_index, CNCMultiplayerOptionsStruct &game_options, int num_players, CNCPlayerInfoStruct *player_list, int max_players)
 {
-	
+
 	if (num_players <= 0) {
 		return false;
 	}
-	
+
 	if (num_players > min(MAX_PLAYERS, max_players)) {
 		return false;
 	}
@@ -807,7 +810,7 @@ extern "C" __declspec(dllexport) bool __cdecl CNC_Set_Multiplayer_Data(int scena
 		delete Session.Players[0];
 		Session.Players.Delete(Session.Players[0]);
 	}
-	
+
 	for (int i=0 ; i<num_players ; i++) {
 		CNCPlayerInfoStruct &player_info = player_list[i];
 
@@ -979,9 +982,9 @@ extern "C" __declspec(dllexport) bool __cdecl CNC_Select_Object(uint64 player_id
 /**************************************************************************************************
 * GlyphX_Assign_Houses -- Replacement for Assign_Houses in INI.CPP / SCNEARIO.CPP
 *
-* In:   
+* In:
 *
-* Out:  
+* Out:
 *
 *
 *
@@ -1152,7 +1155,7 @@ void GlyphX_Assign_Houses(void)
 	}
 
 	for (i = 0; i < Session.Players.Count(); i++) {
-		
+
 		house = Session.Players[i]->Player.ID;
 		housep = HouseClass::As_Pointer(house);
 
@@ -1161,11 +1164,11 @@ void GlyphX_Assign_Houses(void)
 			int team = MPlayerTeamIDs[i];
 
 			for (int j=0 ; j < Session.Players.Count(); j++) {
-			
+
 				if (i != j) {
 
 					if (team == MPlayerTeamIDs[j]) {
-						
+
 						house2 = Session.Players[j]->Player.ID;
 						housep2 = HouseClass::As_Pointer(house2);
 
@@ -1196,7 +1199,7 @@ extern "C" __declspec(dllexport) void __cdecl CNC_Set_Home_Cell(int x, int y, ui
 /**************************************************************************************************
 * CNC_Start_Instance -- Load and start a cnc map -> WITHOUT SPECIFYING A SCENARIO VARIATION (SCEN_VAR)
 *
-* In:   Map initialization parameters 
+* In:   Map initialization parameters
 *
 * Out:  false if map load failed
 *
@@ -1242,7 +1245,7 @@ extern "C" __declspec(dllexport) bool __cdecl CNC_Start_Instance_Variation(int s
 		scen_player = SCEN_PLAYER_SPAIN;
 		Whom = HOUSE_GOOD;
 	}
-	
+
 	if (stricmp(faction, "GREECE") == 0 || stricmp(faction, "ALLY") == 0) {
 		scen_player = SCEN_PLAYER_GREECE;
 		Whom = HOUSE_GOOD;
@@ -1332,8 +1335,8 @@ extern "C" __declspec(dllexport) bool __cdecl CNC_Start_Instance_Variation(int s
 			Rule.SpyPlaneTechLevel = 100;
 			Rule.ParaBombTechLevel = 100;
 			Rule.ChronoTechLevel = 100;
-		}	
-	}	
+		}
+	}
 
 	/*
 	**	Hide the SeenBuff; force the map to render one frame.  The caller can
@@ -1347,21 +1350,21 @@ extern "C" __declspec(dllexport) bool __cdecl CNC_Start_Instance_Variation(int s
 	HiddenPage.Clear();
 	VisiblePage.Clear();
 	Set_Logic_Page(SeenBuff);
-	
+
 	/*
 	** Sidebar is always active in hi-res.
 	*/
 	if (!Debug_Map) {
 		Map.SidebarClass::Activate(1);
 	}
-	
+
 	Map.Flag_To_Redraw(true);
 
 	Set_Palette(GamePalette.Get_Data());
 	Map.Render();
 
 	Set_Palette(GamePalette.Get_Data());
-	
+
 	return true;
 }
 
@@ -1386,7 +1389,7 @@ extern "C" __declspec(dllexport) bool __cdecl CNC_Read_INI(int scenario_index, i
 
 	Scen.Scenario = scenario_index;
 	ScenarioDirType scen_dir = (ScenarioDirType)scenario_direction;
-	
+
 	GAME_TO_PLAY = GAME_GLYPHX_MULTIPLAYER;
 	ScenarioPlayerType scen_player = SCEN_PLAYER_MPLAYER;
 
@@ -1418,10 +1421,10 @@ extern "C" __declspec(dllexport) bool __cdecl CNC_Read_INI(int scenario_index, i
 		return(false);
 
 	} else {
-		
+
 		GlyphX_Debug_Print("Opened scenario file");
 		GlyphX_Debug_Print(Scen.ScenarioName);
-		
+
 		int bytes_read = file.Read(ini_buffer, _ini_buffer_size-1);
 		if (bytes_read == _ini_buffer_size - 1) {
 			GlyphX_Debug_Print("INI file buffer is too small");
@@ -1438,7 +1441,7 @@ extern "C" __declspec(dllexport) bool __cdecl CNC_Read_INI(int scenario_index, i
 	}
 
 	return true;
-}			  
+}
 
 
 /**************************************************************************************************
@@ -1484,7 +1487,7 @@ extern "C" __declspec(dllexport) bool __cdecl CNC_Start_Custom_Instance(const ch
 		GAME_TO_PLAY = GAME_GLYPHX_MULTIPLAYER;
 	} else {
 		GAME_TO_PLAY = GAME_NORMAL;
-	}	
+	}
 	scen_player = SCEN_PLAYER_MPLAYER;
 
 	//Scen.Scenario = scenario_index;
@@ -1597,7 +1600,7 @@ extern "C" __declspec(dllexport) bool __cdecl CNC_Start_Custom_Instance(const ch
 
 
 bool Debug_Write_Shape_Type(const ObjectTypeClass *type, int shapenum)
-{		
+{
 	char	fullname[_MAX_FNAME+_MAX_EXT];
 	char	buffer[_MAX_FNAME];
 	CCFileClass	file;
@@ -1644,7 +1647,7 @@ bool Debug_Write_Shape(const char *file_name, void const * shapefile, int shapen
 		Buffer_Frame_To_Page(0, 0, width, height, shape_pointer, temp_viewport, SHAPE_NORMAL|SHAPE_WIN_REL|_shape_trans);	//, ghostdata, predoffset);
 	} else {
 		Buffer_Frame_To_Page(0, 0, width, height, shape_pointer, temp_viewport, flags, ghostdata);
-	}	
+	}
 	Write_PCX_File((char*)file_name, temp_viewport, (unsigned char*)GamePalette.Get_Data());
 	return true;
 }
@@ -1654,7 +1657,7 @@ bool Debug_Write_Shape(const char *file_name, void const * shapefile, int shapen
 /**************************************************************************************************
 * CNC_Advance_Instance -- Process one logic frame
 *
-* In:   
+* In:
 *
 * Out:  Is game still playing?
 *
@@ -1693,7 +1696,7 @@ extern "C" __declspec(dllexport) bool __cdecl CNC_Advance_Instance(uint64 player
 #else
 	TimeQuake = false;
 #endif
-			
+
 	/*
 	** Allocate extra memory for uncompressed shapes as needed
 	*/
@@ -1879,8 +1882,8 @@ extern "C" __declspec(dllexport) bool __cdecl CNC_Advance_Instance(uint64 player
 	//Sync_Delay();
 	//DLLExportClass::Set_Event_Callback(NULL);
 	Color_Cycle();
-	
-	
+
+
 	/*
 	** Don't respect GameActive. Game will end in multiplayer on win/loss
 	*/
@@ -1896,7 +1899,7 @@ extern "C" __declspec(dllexport) bool __cdecl CNC_Advance_Instance(uint64 player
 /**************************************************************************************************
 * CNC_Save_Load -- Process a save or load game action
 *
-* In:   
+* In:
 *
 * Out:  Success?
 *
@@ -1907,15 +1910,15 @@ extern "C" __declspec(dllexport) bool __cdecl CNC_Advance_Instance(uint64 player
 extern "C" __declspec(dllexport) bool __cdecl CNC_Save_Load(bool save, const char *file_path_and_name, const char *game_type)
 {
 	bool result = false;
-	
+
 	if (save) {
 		result = Save_Game(file_path_and_name, "internal");
 	} else {
-		
+
 		if (game_type == NULL) {
 			return false;
 		}
-	
+
 		if (stricmp(game_type, "GAME_NORMAL") == 0) {
 			GAME_TO_PLAY = GAME_NORMAL;
 		} else {
@@ -1931,14 +1934,14 @@ extern "C" __declspec(dllexport) bool __cdecl CNC_Save_Load(bool save, const cha
 			delete Session.Players[0];
 			Session.Players.Delete(Session.Players[0]);
 		}
-		
+
 		result = Load_Game(file_path_and_name);
 
 		if (result == false)
 		{
 			return false;
 		}
-		
+
 		DLLExportClass::Set_Player_Context(DLLExportClass::GlyphxPlayerIDs[0], true);
 		DLLExportClass::Cancel_Placement(DLLExportClass::GlyphxPlayerIDs[0], -1, -1);
 		Set_Logic_Page(SeenBuff);
@@ -2015,9 +2018,9 @@ extern "C" __declspec(dllexport) void __cdecl CNC_Restore_Carryover_Objects(cons
 * CNC_Handle_Player_Switch_To_AI -- Renamed 3/9/2020 - LLL
 * CNC_Handle_Player_Disconnect -- Handle player disconnected during multiplayer game
 *
-* In:   
+* In:
 *
-* Out:  
+* Out:
 *
 *
 *
@@ -2030,7 +2033,7 @@ extern "C" __declspec(dllexport) void __cdecl CNC_Handle_Player_Switch_To_AI(uin
 	}
 
 	GlyphX_Debug_Print("CNC_Handle_Player_Switch_To_AI");
-	
+
 	if (GAME_TO_PLAY == GAME_NORMAL) {
 		return;
 	}
@@ -2051,10 +2054,10 @@ extern "C" __declspec(dllexport) void __cdecl CNC_Handle_Player_Switch_To_AI(uin
 #else //KILL_PLAYER_ON_DISCONNECT
 
 	if (player_id != 0) {
-		
+
 		HousesType house;
-  		HouseClass *ptr;
-	
+		HouseClass *ptr;
+
 		DLLExportClass::Set_Player_Context(player_id);
 
 		if (PlayerPtr) {
@@ -2150,7 +2153,7 @@ extern "C" __declspec(dllexport) bool __cdecl CNC_Get_Start_Game_Info(uint64 pla
 	if (!DLLExportClass::Set_Player_Context(player_id)) {
 		return false;
 	}
-	
+
 	start_location_waypoint_index = PlayerPtr->StartLocationOverride;
 	return true;
 }
@@ -2159,9 +2162,9 @@ extern "C" __declspec(dllexport) bool __cdecl CNC_Get_Start_Game_Info(uint64 pla
 /**************************************************************************************************
 * Is_Legacy_Render_Enabled -- Is the legacy rendering enabled?
 *
-* In:   
+* In:
 *
-* Out: True if only one human player 
+* Out: True if only one human player
 *
 *
 *
@@ -2176,9 +2179,9 @@ bool Is_Legacy_Render_Enabled(void)
 /**************************************************************************************************
 * DLLExportClass::Init -- Init the class
 *
-* In:   
+* In:
 *
-* Out:  
+* Out:
 *
 *
 *
@@ -2204,9 +2207,9 @@ void DLLExportClass::Init(void)
 /**************************************************************************************************
 * DLLExportClass::Shutdown -- Shutdown
 *
-* In:   
+* In:
 *
-* Out:  
+* Out:
 *
 *
 *
@@ -2230,9 +2233,9 @@ void DLLExportClass::Shutdown(void)
 /**************************************************************************************************
 * DLLExportClass::Add_Mod_Path -- Add a path to load mod files from
 *
-* In: Mod path  
+* In: Mod path
 *
-* Out:  
+* Out:
 *
 *
 *
@@ -2243,7 +2246,7 @@ void DLLExportClass::Add_Mod_Path(const char *mod_path)
 	char *copy_path = strdup(mod_path);
 	ModSearchPaths.Add(copy_path);
 }
-	
+
 
 
 
@@ -2252,7 +2255,7 @@ void DLLExportClass::Add_Mod_Path(const char *mod_path)
 *
 * In: Main (official) content directory
 *
-* Out:  
+* Out:
 *
 *
 *
@@ -2375,7 +2378,7 @@ void DLLExportClass::On_Display_Briefing_Text()
 /**************************************************************************************************
 * DLLExportClass::On_Sound_Effect -- Called when C&C wants to play a sound effect
 *
-* In:   
+* In:
 *
 * Out:
 *
@@ -2397,12 +2400,12 @@ void DLLExportClass::On_Sound_Effect(const HouseClass* player_ptr, int sound_eff
 	new_event.SoundEffect.Variation = variation;
 
 	new_event.GlyphXPlayerID = 0;
-	if ( player_ptr != NULL ) 
+	if ( player_ptr != NULL )
 	{
 		new_event.GlyphXPlayerID = Get_GlyphX_Player_ID(player_ptr);
 	}
 
-	if ( coord == 0 ) 
+	if ( coord == 0 )
 	{
 		new_event.SoundEffect.PixelX = -1;
 		new_event.SoundEffect.PixelY = -1;
@@ -2414,10 +2417,10 @@ void DLLExportClass::On_Sound_Effect(const HouseClass* player_ptr, int sound_eff
 		new_event.SoundEffect.PixelY = Lepton_To_Pixel(Coord_Y(coord));
 	}
 
-	if ( sound_effect_index >= VOC_FIRST && sound_effect_index < VOC_COUNT )	
+	if ( sound_effect_index >= VOC_FIRST && sound_effect_index < VOC_COUNT )
 	{
 		strncpy( new_event.SoundEffect.SoundEffectName, SoundEffectName[ sound_effect_index ].Name , 16);
-		if ( extension != NULL ) 
+		if ( extension != NULL )
 		{
 			strncat( new_event.SoundEffect.SoundEffectName, extension , 16);
 		}
@@ -2435,11 +2438,11 @@ void DLLExportClass::On_Sound_Effect(const HouseClass* player_ptr, int sound_eff
 }
 
 
-	  
+
 /**************************************************************************************************
 * DLLExportClass::On_Speech -- Called when C&C wants to play a speech line
 *
-* In:   
+* In:
 *
 * Out:
 *
@@ -2511,7 +2514,7 @@ int DLLExportClass::RA_Calculate_Leadership( HousesType player_house, int units_
 *
 * History: 10.30.2019 MBL (Based on LLL's Calculate_Single_Player_Score())
 **************************************************************************************************/
-int DLLExportClass::RA_Calculate_Economy( long available_money, int stolen_buildings_credits, unsigned harvested_credits, long initial_credits )
+int DLLExportClass::RA_Calculate_Economy( cnc_long available_money, int stolen_buildings_credits, unsigned harvested_credits, cnc_long initial_credits )
 {
 	int economy = 100 * fixed((unsigned)available_money + 1 + stolen_buildings_credits, harvested_credits + (unsigned)initial_credits + 1);
 	economy = min(economy, 150);
@@ -2890,14 +2893,14 @@ void DLLExportClass::On_Multiplayer_Game_Over(void)
 	event.EventType = CALLBACK_EVENT_GAME_OVER;
 
 	// Includes AI's for skirmish
-	int player_count = Session.Players.Count(); 
+	int player_count = Session.Players.Count();
 
 	// Multiplayer players data for debrief stats
 
 	event.GameOver.Multiplayer = true;
 	event.GameOver.MultiPlayerTotalPlayers = player_count;
 
-	for ( int player_index = 0; player_index < player_count; player_index ++ ) 
+	for ( int player_index = 0; player_index < player_count; player_index ++ )
 	{
 		HouseClass* player_ptr = HouseClass::As_Pointer(Session.Players[ player_index ]->Player.ID);
 		if ( player_ptr != NULL )
@@ -2921,11 +2924,11 @@ void DLLExportClass::On_Multiplayer_Game_Over(void)
 					case DIFF_EASY:
 					uspoints += 500;
 					break;
-			
+
 					case DIFF_NORMAL:
 					uspoints += 1500;
 					break;
-			
+
 					case DIFF_HARD:
 					uspoints += 3500;
 					break;
@@ -2934,17 +2937,17 @@ void DLLExportClass::On_Multiplayer_Game_Over(void)
 
 			int leadership = RA_Calculate_Leadership( player_ptr->Class->House, player_ptr->UnitsLost, player_ptr->BuildingsLost );
 			int economy = RA_Calculate_Economy( player_ptr->Available_Money(), player_ptr->StolenBuildingsCredits, player_ptr->HarvestedCredits, player_ptr->Control.InitialCredits );
-		  	int total_score = RA_Calculate_Score( uspoints, leadership, economy );
+			int total_score = RA_Calculate_Score( uspoints, leadership, economy );
 
 			int units_killed = 0;
 			int structures_killed = 0;
-			for ( unsigned int house_index = 0; house_index < HOUSE_COUNT; house_index ++ ) 
+			for ( unsigned int house_index = 0; house_index < HOUSE_COUNT; house_index ++ )
 			{
 				units_killed += player_ptr->UnitsKilled[ house_index ];
 				structures_killed += player_ptr->BuildingsKilled[ house_index ];
 			}
 
-			// Populate and copy the multiplayer player data structure 
+			// Populate and copy the multiplayer player data structure
 
 			GameOverMultiPlayerStatsStruct multi_player_data;
 
@@ -2958,13 +2961,13 @@ void DLLExportClass::On_Multiplayer_Game_Over(void)
 			multi_player_data.TotalUnitsKilled = units_killed;
 			multi_player_data.TotalStructuresKilled = structures_killed;
 
-			if ( player_index < GAME_OVER_MULTIPLAYER_MAX_PLAYERS_TRACKED ) 
+			if ( player_index < GAME_OVER_MULTIPLAYER_MAX_PLAYERS_TRACKED )
 			{
 				event.GameOver.MultiPlayerPlayersData[ player_index ] = multi_player_data;
 			}
 		}
 	}
-	for ( int player_index = player_count; player_index < GAME_OVER_MULTIPLAYER_MAX_PLAYERS_TRACKED; player_index ++ ) 
+	for ( int player_index = player_count; player_index < GAME_OVER_MULTIPLAYER_MAX_PLAYERS_TRACKED; player_index ++ )
 	{
 		memset( &event.GameOver.MultiPlayerPlayersData[ player_index ], 0, sizeof( GameOverMultiPlayerStatsStruct ) );
 	}
@@ -3042,7 +3045,7 @@ void DLLExportClass::On_Achievement(const HouseClass* player_ptr, const char *ac
 	}
 
 	EventCallback(new_event);
-}			  
+}
 
 
 void DLLExportClass::On_Center_Camera(const HouseClass* player_ptr, int coord_x, int coord_y)
@@ -3144,15 +3147,15 @@ extern "C" __declspec(dllexport) bool __cdecl CNC_Get_Game_State(GameStateReques
 	bool got_state = false;
 
 	switch (state_type) {
-		
+
 		case GAME_STATE_LAYERS:
 		{
 			got_state = DLLExportClass::Get_Layer_State(player_id, buffer_in, buffer_size);
 			break;
-		}		 
+		}
 
 		case GAME_STATE_SIDEBAR:
-		{	
+		{
 			got_state = DLLExportClass::Get_Sidebar_State(player_id, buffer_in, buffer_size);
 			break;
 		}
@@ -3161,8 +3164,8 @@ extern "C" __declspec(dllexport) bool __cdecl CNC_Get_Game_State(GameStateReques
 		{
 			got_state = DLLExportClass::Get_Placement_State(player_id, buffer_in, buffer_size);
 			break;
-		}			
-		
+		}
+
 		case GAME_STATE_DYNAMIC_MAP:
 			got_state = DLLExportClass::Get_Dynamic_Map_State(player_id, buffer_in, buffer_size);
 			break;
@@ -3180,7 +3183,7 @@ extern "C" __declspec(dllexport) bool __cdecl CNC_Get_Game_State(GameStateReques
 			break;
 
 		case GAME_STATE_STATIC_MAP:
-		{	
+		{
 			if (buffer_size < sizeof(CNCMapDataStruct)) {
 				got_state = false;
 				break;
@@ -3192,7 +3195,7 @@ extern "C" __declspec(dllexport) bool __cdecl CNC_Get_Game_State(GameStateReques
 			int map_cell_height = Map.MapCellHeight;
 
 			CNCMapDataStruct *map_data = (CNCMapDataStruct *)buffer_in;
-			
+
 			map_data->OriginalMapCellX = map_cell_x;
 			map_data->OriginalMapCellY = map_cell_y;
 			map_data->OriginalMapCellWidth = map_cell_width;
@@ -3231,7 +3234,7 @@ extern "C" __declspec(dllexport) bool __cdecl CNC_Get_Game_State(GameStateReques
 			int cell_index = 0;
 			char cell_name[_MAX_PATH];
 			char icon_number[32];
-				
+
 			for (int y = 0 ; y < map_cell_height ; y++) {
 				for (int x = 0 ; x < map_cell_width ; x++) {
 					CELL cell = XY_Cell(map_cell_x+x, map_cell_y+y);
@@ -3252,7 +3255,7 @@ extern "C" __declspec(dllexport) bool __cdecl CNC_Get_Game_State(GameStateReques
 					}
 				}
 			}
-				
+
 			got_state = true;
 			break;
 		}
@@ -3304,14 +3307,14 @@ extern "C" __declspec(dllexport) void __cdecl CNC_Handle_Game_Settings_Request(i
 }
 
 
-	
 
-	
 
-void DLL_Draw_Intercept(int shape_number, int x, int y, int width, int height, int flags, const ObjectClass *object, DirType rotation, long scale, const char *shape_file_name, char override_owner)
+
+
+void DLL_Draw_Intercept(int shape_number, int x, int y, int width, int height, int flags, const ObjectClass *object, DirType rotation, cnc_long scale, const char *shape_file_name, char override_owner)
 {
 	DLLExportClass::DLL_Draw_Intercept(shape_number, x, y, width, height, flags, object, rotation, scale, shape_file_name, override_owner);
-}			  
+}
 
 
 void DLL_Draw_Pip_Intercept(const ObjectClass* object, int pip)
@@ -3320,7 +3323,7 @@ void DLL_Draw_Pip_Intercept(const ObjectClass* object, int pip)
 }
 
 
-void DLLExportClass::DLL_Draw_Intercept(int shape_number, int x, int y, int width, int height, int flags, const ObjectClass *object, DirType rotation, long scale, const char *shape_file_name, char override_owner)
+void DLLExportClass::DLL_Draw_Intercept(int shape_number, int x, int y, int width, int height, int flags, const ObjectClass *object, DirType rotation, cnc_long scale, const char *shape_file_name, char override_owner)
 {
 	CNCObjectStruct& new_object = ObjectList->Objects[TotalObjectCount + CurrentDrawCount];
 	memset(&new_object, 0, sizeof(new_object));
@@ -3347,7 +3350,7 @@ void DLLExportClass::DLL_Draw_Intercept(int shape_number, int x, int y, int widt
 		new_object.SortOrder = (ExportLayer << 29) + (object->Sort_Y() >> 3);
 	} else {
 		new_object.SortOrder = ObjectList->Objects[TotalObjectCount].SortOrder + CurrentDrawCount;
-	}	
+	}
 
 	strncpy(new_object.TypeName, object->Class_Of().IniName, CNC_OBJECT_ASSET_NAME_LENGTH);
 
@@ -3695,9 +3698,9 @@ void DLLExportClass::DLL_Draw_Pip_Intercept(const ObjectClass* object, int pip)
 /**************************************************************************************************
 * DLLExportClass::Get_Layer_State -- Get game objects from the layers
 *
-* In:   
+* In:
 *
-* Out:  
+* Out:
 *
 *
 *
@@ -3733,20 +3736,20 @@ bool DLLExportClass::Get_Layer_State(uint64 player_id, unsigned char *buffer_in,
 	**	Get the ground layer first and then followed by all the layers in increasing altitude.
 	*/
 	for (int layer = 0; layer < DLL_LAYER_COUNT; layer++) {
-		
+
 		ExportLayer = layer;
-		
+
 		for (int index = 0; index < Map.Layer[layer].Count(); index++) {
-			
+
 			ObjectClass *object = Map.Layer[layer][index];
 			if (object->IsActive) {
-				
+
 				unsigned int memory_needed = sizeof(CNCObjectListStruct);
 				memory_needed += (TotalObjectCount + 10) * sizeof(CNCObjectStruct);
 				if (memory_needed >= buffer_size) {
 					return false;
 				}
-				
+
 				if (object->Is_Techno()) {
 					/*
 					**  Skip units tethered to buildings, since the building will draw them itself
@@ -3768,7 +3771,7 @@ bool DLLExportClass::Get_Layer_State(uint64 player_id, unsigned char *buffer_in,
 				if (Debug_Map || Debug_Unshroud || (object->IsDown && !object->IsInLimbo)) {
 					int	x, y;
 					Map.Coord_To_Pixel(object->Render_Coord(), x, y);
-					
+
 					/*
 					** Call to Draw_It can result in multiple callbacks to the draw intercept
 					*/
@@ -3855,16 +3858,16 @@ bool DLLExportClass::Get_Layer_State(uint64 player_id, unsigned char *buffer_in,
 
 
 void DLLExportClass::Convert_Type(const ObjectClass *object, CNCObjectStruct &object_out)
-{	
+{
 	object_out.Type = UNKNOWN;
 	object_out.ID = -1;
-	
+
 	if (object == NULL) {
 		return;
-	}	  
+	}
 
 	RTTIType type = object->What_Am_I();
-	
+
 	switch (type) {
 		default:
 			break;
@@ -3878,17 +3881,17 @@ void DLLExportClass::Convert_Type(const ObjectClass *object, CNCObjectStruct &ob
 			object_out.Type = INFANTRY;
 			object_out.ID = Infantry.ID((InfantryClass*)object);
 			break;
-						
+
 		case RTTI_UNIT:
 			object_out.Type = UNIT;
 			object_out.ID = Units.ID((UnitClass*)object);
 			break;
-						
+
 		case RTTI_AIRCRAFT:
 			object_out.Type = AIRCRAFT;
 			object_out.ID = Aircraft.ID((AircraftClass*)object);
 			break;
-					
+
 		case RTTI_BUILDING:
 			object_out.Type = BUILDING;
 			object_out.ID = Buildings.ID((BuildingClass*)object);
@@ -3924,10 +3927,10 @@ void DLLExportClass::Convert_Type(const ObjectClass *object, CNCObjectStruct &ob
 /**************************************************************************************************
 * CNC_Handle_Input -- Process input to the game
 *
-* In:   
-*       
-*       
-*       
+* In:
+*
+*
+*
 *
 * Out:  Game state returned in buffer
 *
@@ -3937,7 +3940,7 @@ void DLLExportClass::Convert_Type(const ObjectClass *object, CNCObjectStruct &ob
 **************************************************************************************************/
 extern "C" __declspec(dllexport) void __cdecl CNC_Handle_Input(InputRequestEnum input_event, unsigned char special_key_flags, uint64 player_id, int x1, int y1, int x2, int y2)
 {
-	
+
 	if (!DLLExportClass::Set_Player_Context(player_id)) {
 		return;
 	}
@@ -3957,11 +3960,11 @@ extern "C" __declspec(dllexport) void __cdecl CNC_Handle_Input(InputRequestEnum 
 		** The mouse is moving
 		*/
 		case INPUT_REQUEST_MOUSE_MOVE:
-		{	
+		{
 			if (!DLLExportClass::Legacy_Render_Enabled()) {
 				break;
 			}
-			
+
 			DLLForceMouseX = x1;
 			DLLForceMouseY = y1;
 			KEYBOARD->MouseQX = x1;
@@ -3989,7 +3992,7 @@ extern "C" __declspec(dllexport) void __cdecl CNC_Handle_Input(InputRequestEnum 
 		case INPUT_REQUEST_MOUSE_LEFT_CLICK:
 		{
 			DLLExportClass::Adjust_Internal_View();
-			
+
 			DLLForceMouseX = x1;
 			DLLForceMouseY = y1;
 			KEYBOARD->MouseQX = x1;
@@ -4002,15 +4005,15 @@ extern "C" __declspec(dllexport) void __cdecl CNC_Handle_Input(InputRequestEnum 
 				DisplayClass::TacButton.Clicked_On(key, GadgetClass::LEFTRELEASE, 100, 100);
 			}
 			break;
-		}	
-		
+		}
+
 		/*
 		** Player right-clicked (on up)
 		*/
 		case INPUT_REQUEST_MOUSE_RIGHT_CLICK:
 		{
 			DLLExportClass::Adjust_Internal_View();
-			
+
 			DLLForceMouseX = x1;
 			DLLForceMouseY = y1;
 			KEYBOARD->MouseQX = x1;
@@ -4023,7 +4026,7 @@ extern "C" __declspec(dllexport) void __cdecl CNC_Handle_Input(InputRequestEnum 
 				DisplayClass::TacButton.Clicked_On(key, GadgetClass::RIGHTRELEASE, 100, 100);
 			}
 			break;
-		}	
+		}
 
 		/*
 		** Player right button down
@@ -4031,7 +4034,7 @@ extern "C" __declspec(dllexport) void __cdecl CNC_Handle_Input(InputRequestEnum 
 		case INPUT_REQUEST_MOUSE_RIGHT_DOWN:
 		{
 			DLLExportClass::Adjust_Internal_View();
-			
+
 			DLLForceMouseX = x1;
 			DLLForceMouseY = y1;
 			KEYBOARD->MouseQX = x1;
@@ -4044,9 +4047,9 @@ extern "C" __declspec(dllexport) void __cdecl CNC_Handle_Input(InputRequestEnum 
 				DisplayClass::TacButton.Clicked_On(key, GadgetClass::RIGHTPRESS, 100, 100);
 			}
 			break;
-		}	
+		}
 
-			
+
 		/*
 		** Player drag selected
 		*/
@@ -4149,7 +4152,7 @@ extern "C" __declspec(dllexport) void __cdecl CNC_Handle_Input(InputRequestEnum 
 		default:
 			break;
 	}
-}			
+}
 
 
 
@@ -4173,15 +4176,15 @@ extern "C" __declspec(dllexport) void __cdecl CNC_Handle_Structure_Request(Struc
 		return;
 	}
 
-	switch (request_type) 
+	switch (request_type)
 	{
-	case INPUT_STRUCTURE_REPAIR_START: 
+	case INPUT_STRUCTURE_REPAIR_START:
 		DLLExportClass::Repair_Mode(player_id);
 		break;
 	case INPUT_STRUCTURE_REPAIR:
 		DLLExportClass::Repair(player_id, object_id);
 		break;
-	case INPUT_STRUCTURE_SELL_START: 
+	case INPUT_STRUCTURE_SELL_START:
 		DLLExportClass::Sell_Mode(player_id);
 		break;
 	case INPUT_STRUCTURE_SELL:
@@ -4253,9 +4256,9 @@ extern "C" __declspec(dllexport) void __cdecl CNC_Handle_Unit_Request(UnitReques
 /**************************************************************************************************
 * CNC_Handle_Sidebar_Request -- Process an input request to the sidebar
 *
-* In:   
-*       
-*       
+* In:
+*
+*
 * Out:
 *
 *
@@ -4267,21 +4270,21 @@ extern "C" __declspec(dllexport) void __cdecl CNC_Handle_Sidebar_Request(Sidebar
 	if (!DLLExportClass::Set_Player_Context(player_id)) {
 		return;
 	}
-	
+
 	switch (request_type) {
-		
-		// Changing right-click support for first put building on hold, and then subsequenct right-clicks to decrement that queue count for 1x or 5x; Then, 1x or 5x Left click will resume from hold		
-		// Handle and fall through to start construction (from hold state) below  
+
+		// Changing right-click support for first put building on hold, and then subsequenct right-clicks to decrement that queue count for 1x or 5x; Then, 1x or 5x Left click will resume from hold
+		// Handle and fall through to start construction (from hold state) below
 		case SIDEBAR_REQUEST_START_CONSTRUCTION_MULTI:
 
 		case SIDEBAR_REQUEST_START_CONSTRUCTION:
 			DLLExportClass::Start_Construction(player_id, buildable_type, buildable_id);
 			break;
-			
+
 		case SIDEBAR_REQUEST_HOLD_CONSTRUCTION:
 			DLLExportClass::Hold_Construction(player_id, buildable_type, buildable_id);
 			break;
-			
+
 		case SIDEBAR_REQUEST_CANCEL_CONSTRUCTION:
 			DLLExportClass::Cancel_Construction(player_id, buildable_type, buildable_id);
 			break;
@@ -4289,7 +4292,7 @@ extern "C" __declspec(dllexport) void __cdecl CNC_Handle_Sidebar_Request(Sidebar
 		case SIDEBAR_REQUEST_START_PLACEMENT:
 			DLLExportClass::Start_Placement(player_id, buildable_type, buildable_id);
 			break;
-			
+
 		case SIDEBAR_REQUEST_PLACE:
 			DLLExportClass::Place(player_id, buildable_type, buildable_id, cell_x, cell_y);
 			break;
@@ -4301,7 +4304,7 @@ extern "C" __declspec(dllexport) void __cdecl CNC_Handle_Sidebar_Request(Sidebar
 		default:
 			break;
 	}
-}			  
+}
 
 /**************************************************************************************************
 * CNC_Handle_SuperWeapon_Request
@@ -4369,9 +4372,9 @@ extern "C" __declspec(dllexport) void __cdecl CNC_Handle_ControlGroup_Request(Co
 /**************************************************************************************************
 * DLLExportClass::Get_Layer_State -- Get a snapshot of the sidebar state
 *
-* In:   
+* In:
 *
-* Out:  
+* Out:
 *
 *
 *
@@ -4387,9 +4390,9 @@ bool DLLExportClass::Get_Sidebar_State(uint64 player_id, unsigned char *buffer_i
 	}
 
 	CNCSidebarStruct *sidebar = (CNCSidebarStruct*) buffer_in;
-	
+
 	unsigned int memory_needed = sizeof(*sidebar);	// Base amount needed. Will need more depending on how many entries there are
-	
+
 	int entry_index = 0;
 
 	sidebar->Credits = 0;
@@ -4410,9 +4413,9 @@ bool DLLExportClass::Get_Sidebar_State(uint64 player_id, unsigned char *buffer_i
 	sidebar->TotalHarvestedCredits = 0;
 
 	if (PlayerPtr) {
-		sidebar->Credits = PlayerPtr->Credits; 
+		sidebar->Credits = PlayerPtr->Credits;
 		sidebar->CreditsCounter = PlayerPtr->VisibleCredits.Current; 		// Timed display
-		// sidebar->CreditsCounter = PlayerPtr->VisibleCredits.Credits;	// Actual 
+		// sidebar->CreditsCounter = PlayerPtr->VisibleCredits.Credits;	// Actual
 		sidebar->Tiberium = PlayerPtr->Tiberium;
 		sidebar->MaxTiberium = PlayerPtr->Capacity;
 		sidebar->PowerProduced = PlayerPtr->Power;
@@ -4484,14 +4487,14 @@ bool DLLExportClass::Get_Sidebar_State(uint64 player_id, unsigned char *buffer_i
 		** Get each sidebar column
 		*/
 		for (int c = 0 ; c < 2 ; c++) {
-		
+
 			sidebar->EntryCount[c] = Map.Column[c].BuildableCount;
-				
+
 			/*
 			** Each production slot in the column
 			*/
 			for (int b=0 ; b < Map.Column[c].BuildableCount ; b++) {
-			
+
 				CNCSidebarEntryStruct &sidebar_entry = sidebar->Entries[entry_index++];
 				if ((entry_index + 1) * sizeof(CNCSidebarEntryStruct) + memory_needed > buffer_size) {
 					return false;
@@ -4507,7 +4510,7 @@ bool DLLExportClass::Get_Sidebar_State(uint64 player_id, unsigned char *buffer_i
 			   sidebar_entry.Fake = false;
 
 				TechnoTypeClass const * tech = Fetch_Techno_Type(Map.Column[c].Buildables[b].BuildableType, Map.Column[c].Buildables[b].BuildableID);
-				
+
 				sidebar_entry.SuperWeaponType = SW_NONE;
 
 				if (tech) {
@@ -4518,10 +4521,10 @@ bool DLLExportClass::Get_Sidebar_State(uint64 player_id, unsigned char *buffer_i
 				} else {
 					sidebar_entry.Cost = 0;
 					sidebar_entry.AssetName[0] = 0;
-				}	
-				
+				}
+
 				SuperClass* super_weapon = nullptr;
-				
+
 				bool isbusy = false;
 
 				switch (Map.Column[c].Buildables[b].BuildableType) {
@@ -4530,19 +4533,19 @@ bool DLLExportClass::Get_Sidebar_State(uint64 player_id, unsigned char *buffer_i
 						isbusy = (PlayerPtr->InfantryFactory != -1);
 						isbusy |= Infantry.Avail() <= 0;
 						break;
-						
+
 					case RTTI_UNITTYPE:
 						isbusy = (PlayerPtr->UnitFactory != -1);
 						isbusy |= Units.Avail() <= 0;
 						sidebar_entry.Type = UNIT_TYPE;
 						break;
-						
+
 					case RTTI_AIRCRAFTTYPE:
 						isbusy = (PlayerPtr->AircraftFactory != -1);
 						isbusy |= Aircraft.Avail() <= 0;
 						sidebar_entry.Type = AIRCRAFT_TYPE;
 						break;
-					
+
 					case RTTI_BUILDINGTYPE:
 					{
 						isbusy = (PlayerPtr->BuildingFactory != -1);
@@ -4551,7 +4554,7 @@ bool DLLExportClass::Get_Sidebar_State(uint64 player_id, unsigned char *buffer_i
 
 						const BuildingTypeClass* build_type = static_cast<const BuildingTypeClass*>(tech);
 						sidebar_entry.PowerProvided = build_type->Power - build_type->Drain;
-			   		sidebar_entry.Fake = build_type->IsFake;
+					sidebar_entry.Fake = build_type->IsFake;
 					}
 						break;
 
@@ -4629,26 +4632,26 @@ bool DLLExportClass::Get_Sidebar_State(uint64 player_id, unsigned char *buffer_i
 				}
 			}
 		}
-	
+
 	} else {
-		
-		
+
+
 		if (GAME_TO_PLAY == GAME_GLYPHX_MULTIPLAYER) {
-			
+
 			SidebarGlyphxClass *context_sidebar = DLLExportClass::Get_Current_Context_Sidebar();
-			
+
 			/*
 			** Get each sidebar column
 			*/
 			for (int c = 0 ; c < 2 ; c++) {
-		
+
 				sidebar->EntryCount[c] = context_sidebar->Column[c].BuildableCount;
-				
+
 				/*
 				** Each production slot in the column
 				*/
 				for (int b=0 ; b < context_sidebar->Column[c].BuildableCount ; b++) {
-			
+
 					CNCSidebarEntryStruct &sidebar_entry = sidebar->Entries[entry_index++];
 					if ((entry_index + 1) * sizeof(CNCSidebarEntryStruct) + memory_needed > buffer_size) {
 						return false;
@@ -4661,10 +4664,10 @@ bool DLLExportClass::Get_Sidebar_State(uint64 player_id, unsigned char *buffer_i
 					sidebar_entry.BuildableID = context_sidebar->Column[c].Buildables[b].BuildableID;
 					sidebar_entry.BuildableType = context_sidebar->Column[c].Buildables[b].BuildableType;
 					sidebar_entry.BuildableViaCapture = context_sidebar->Column[c].Buildables[b].BuildableViaCapture;
-			   	sidebar_entry.Fake = false;
-			
+				sidebar_entry.Fake = false;
+
 					TechnoTypeClass const * tech = Fetch_Techno_Type(context_sidebar->Column[c].Buildables[b].BuildableType, context_sidebar->Column[c].Buildables[b].BuildableID);
-				
+
 					sidebar_entry.SuperWeaponType = SW_NONE;
 
 					if (tech) {
@@ -4681,8 +4684,8 @@ bool DLLExportClass::Get_Sidebar_State(uint64 player_id, unsigned char *buffer_i
 					} else {
 						sidebar_entry.Cost = 0;
 						sidebar_entry.AssetName[0] = 0;
-					}	
-					
+					}
+
 					SuperClass* super_weapon = nullptr;
 					bool isbusy = false;
 
@@ -4692,28 +4695,28 @@ bool DLLExportClass::Get_Sidebar_State(uint64 player_id, unsigned char *buffer_i
 							isbusy = (PlayerPtr->InfantryFactory != -1);
 							isbusy |= Infantry.Avail() <= 0;
 							break;
-						
+
 						case RTTI_UNITTYPE:
 							isbusy = (PlayerPtr->UnitFactory != -1);
 							isbusy |= Units.Avail() <= 0;
 							sidebar_entry.Type = UNIT_TYPE;
 							break;
-						
+
 						case RTTI_AIRCRAFTTYPE:
 							isbusy = (PlayerPtr->AircraftFactory != -1);
 							isbusy |= Aircraft.Avail() <= 0;
 							sidebar_entry.Type = AIRCRAFT_TYPE;
 							break;
-					
+
 						case RTTI_BUILDINGTYPE:
-						{	
+						{
 							isbusy = (PlayerPtr->BuildingFactory != -1);
 							isbusy |= Buildings.Avail() <= 0;
 							sidebar_entry.Type = BUILDING_TYPE;
 
 							const BuildingTypeClass* build_type = static_cast<const BuildingTypeClass*>(tech);
 							sidebar_entry.PowerProvided = build_type->Power - build_type->Drain;
-			   			sidebar_entry.Fake = build_type->IsFake;
+						sidebar_entry.Fake = build_type->IsFake;
 							break;
 						}
 
@@ -4750,14 +4753,14 @@ bool DLLExportClass::Get_Sidebar_State(uint64 player_id, unsigned char *buffer_i
 						if (tech && fnumber != -1) {
 							factory = Factories.Raw_Ptr(fnumber);
 						}
-			
+
 						sidebar_entry.Completed = false;
 						sidebar_entry.Constructing = false;
 						sidebar_entry.ConstructionOnHold = false;
 						sidebar_entry.Progress = 0.0f;
 						sidebar_entry.Busy = isbusy;
 						sidebar_entry.PlacementListLength = 0;
-			  
+
 						if (factory) {
 							if (factory->Is_Building()) {
 								sidebar_entry.Constructing = true;
@@ -4868,7 +4871,7 @@ void DLLExportClass::Convert_Action_Type(ActionType type, ObjectClass* object, T
 
 void DLLExportClass::Convert_Special_Weapon_Type(SpecialWeaponType weapon_type, DllSuperweaponTypeEnum& dll_weapon_type, char* weapon_name)
 {
-	switch (weapon_type) 
+	switch (weapon_type)
 	{
 	case SPC_SONAR_PULSE:
 		dll_weapon_type = SW_SONAR_PULSE;
@@ -4948,7 +4951,7 @@ void DLLExportClass::Fill_Sidebar_Entry_From_Special_Weapon(CNCSidebarEntryStruc
 {
 	sidebar_entry_out.Type = SPECIAL;
 
-	switch (weapon_type) 
+	switch (weapon_type)
 	{
 	case SPC_SONAR_PULSE:
 	case SPC_NUCLEAR_BOMB:
@@ -5049,9 +5052,9 @@ void DLLExportClass::Recalculate_Placement_Distances()
 /**************************************************************************************************
 * DLLExportClass::Get_Placement_State -- Get a snapshot of legal validity of placing a structure on all map cells
 *
-* In:   
+* In:
 *
-* Out:  
+* Out:
 *
 *
 *
@@ -5071,7 +5074,7 @@ bool DLLExportClass::Get_Placement_State(uint64 player_id, unsigned char *buffer
 	}
 
 	CNCPlacementInfoStruct *placement_info = (CNCPlacementInfoStruct*) buffer_in;
-	
+
 	unsigned int memory_needed = sizeof(*placement_info);	// Base amount needed. Will need more depending on how many entries there are
 
 	int map_cell_x = Map.MapCellX;
@@ -5119,7 +5122,7 @@ bool DLLExportClass::Get_Placement_State(uint64 player_id, unsigned char *buffer
 			CNCPlacementCellInfoStruct &placement_cell_info = placement_info->CellInfo[index++];
 			placement_cell_info.PassesProximityCheck = pass;
 			placement_cell_info.GenerallyClear = clear;
-		}	
+		}
 	}
 
 	Map.ZoneOffset = 0;
@@ -5130,14 +5133,14 @@ bool DLLExportClass::Get_Placement_State(uint64 player_id, unsigned char *buffer
 
 bool DLLExportClass::Passes_Proximity_Check(CELL cell_in, BuildingTypeClass *placement_type, unsigned char* placement_distance)
 {
-			  
+
 	/*
 	**	Scan through all cells that the building foundation would cover. If any adjacent
 	**	cells to these are of friendly persuasion, then consider the proximity check to
 	**	have been a success.
 	*/
 	short const *occupy_list = placement_type->Occupy_List(true);
-	
+
 	while (*occupy_list != REFRESH_EOL) {
 
 		CELL center_cell = cell_in + *occupy_list++;
@@ -5158,9 +5161,9 @@ bool DLLExportClass::Passes_Proximity_Check(CELL cell_in, BuildingTypeClass *pla
 /**************************************************************************************************
 * DLLExportClass::Start_Construction -- Start sidebar construction
 *
-* In:   
+* In:
 *
-* Out:  
+* Out:
 *
 *
 *
@@ -5234,34 +5237,34 @@ bool DLLExportClass::Cancel_Construction(uint64 player_id, int buildable_type, i
 /**************************************************************************************************
 * DLLExportClass::Construction_Action -- Reproduce actions on the sidebar
 *
-* In:   
+* In:
 *
-* Out:  
+* Out:
 *
 *
 *
 * History: 1/29/2019 11:37AM - ST
 **************************************************************************************************/
 bool DLLExportClass::Construction_Action(SidebarRequestEnum construction_action, uint64 player_id, int buildable_type, int buildable_id)
-{		
-		
+{
+
 	/*
-	** 
+	**
 	** Based on SidebarClass::StripClass::SelectClass::Action
-	** 
+	**
 	** Most of this code is validating that the game is in the correct state to be able to act on a sidebar icon
-	** 
+	**
 	*/
-			
+
 	for (int c = 0 ; c < 2 ; c++) {
-		
+
 		/*
 		** Each production slot in the column
 		*/
 		for (int b=0 ; b < Map.Column[c].BuildableCount ; b++) {
 			if (Map.Column[c].Buildables[b].BuildableID == buildable_id) {
 				if (Map.Column[c].Buildables[b].BuildableType == buildable_type) {
-					
+
 					int fnumber = Map.Column[c].Buildables[b].Factory;
 					int spc = 0;
 					ObjectTypeClass const * choice = NULL;
@@ -5360,7 +5363,7 @@ bool DLLExportClass::Construction_Action(SidebarRequestEnum construction_action,
 										**	normally.
 										*/
 										if (construction_action == SIDEBAR_REQUEST_START_CONSTRUCTION) {
-											if ((RTTIType)buildable_type == RTTI_INFANTRYTYPE) 
+											if ((RTTIType)buildable_type == RTTI_INFANTRYTYPE)
 											{
 												On_Speech(PlayerPtr, VOX_TRAINING); // Speak(VOX_TRAINING);
 											}
@@ -5411,7 +5414,7 @@ bool DLLExportClass::Construction_Action(SidebarRequestEnum construction_action,
 		}
 	}
 	return false;
-}			  
+}
 
 
 
@@ -5419,36 +5422,36 @@ bool DLLExportClass::Construction_Action(SidebarRequestEnum construction_action,
 /**************************************************************************************************
 * DLLExportClass::MP_Construction_Action -- Reproduce actions on the sidebar
 *
-* In:   
+* In:
 *
-* Out:  
+* Out:
 *
 *
 *
 * History: 3/26/2019 1:02PM - ST
 **************************************************************************************************/
 bool DLLExportClass::MP_Construction_Action(SidebarRequestEnum construction_action, uint64 player_id, int buildable_type, int buildable_id)
-{		
-		
+{
+
 	/*
-	** 
+	**
 	** Based on SidebarClass::StripClass::SelectClass::Action
-	** 
+	**
 	** Most of this code is validating that the game is in the correct state to be able to act on a sidebar icon
-	** 
+	**
 	*/
-			
+
 	SidebarGlyphxClass *context_sidebar = DLLExportClass::Get_Current_Context_Sidebar();
-	
+
 	for (int c = 0 ; c < 2 ; c++) {
-		
+
 		/*
 		** Each production slot in the column
 		*/
 		for (int b=0 ; b < context_sidebar->Column[c].BuildableCount ; b++) {
 			if (context_sidebar->Column[c].Buildables[b].BuildableID == buildable_id) {
 				if (context_sidebar->Column[c].Buildables[b].BuildableType == buildable_type) {
-					
+
 					int genfactory = -1;
 					switch (buildable_type) {
 						case RTTI_INFANTRYTYPE:
@@ -5581,7 +5584,7 @@ bool DLLExportClass::MP_Construction_Action(SidebarRequestEnum construction_acti
 										**	normally.
 										*/
 										if (construction_action == SIDEBAR_REQUEST_START_CONSTRUCTION) {
-											if ((RTTIType)buildable_type == RTTI_INFANTRYTYPE) 
+											if ((RTTIType)buildable_type == RTTI_INFANTRYTYPE)
 											{
 												On_Speech(PlayerPtr, VOX_TRAINING); // Speak(VOX_TRAINING);
 											}
@@ -5633,7 +5636,7 @@ bool DLLExportClass::MP_Construction_Action(SidebarRequestEnum construction_acti
 		}
 	}
 	return false;
-}			  
+}
 
 
 
@@ -5642,9 +5645,9 @@ bool DLLExportClass::MP_Construction_Action(SidebarRequestEnum construction_acti
 /**************************************************************************************************
 * DLLExportClass::Start_Placement -- Start placing a completed structure
 *
-* In:   
+* In:
 *
-* Out:  
+* Out:
 *
 *
 *
@@ -5659,10 +5662,10 @@ bool DLLExportClass::Start_Placement(uint64 player_id, int buildable_type, int b
 		return false;
 	}
 
-	BuildingClass *building = Get_Pending_Placement_Object(player_id, buildable_type, buildable_id);	
+	BuildingClass *building = Get_Pending_Placement_Object(player_id, buildable_type, buildable_id);
 
 	if (building) {
-		
+
 		TechnoTypeClass const * tech = Fetch_Techno_Type((RTTIType)buildable_type, buildable_id);
 
 		if (tech) {
@@ -5685,9 +5688,9 @@ bool DLLExportClass::Start_Placement(uint64 player_id, int buildable_type, int b
 /**************************************************************************************************
 * DLLExportClass::Cancel_Placement -- Cancel placing a completed structure
 *
-* In:   
+* In:
 *
-* Out:  
+* Out:
 *
 *
 *
@@ -5712,15 +5715,15 @@ bool DLLExportClass::Cancel_Placement(uint64 player_id, int buildable_type, int 
 
 	return true;
 }
-			
+
 
 
 /**************************************************************************************************
 * DLLExportClass::Place -- Place a completed structure down
 *
-* In:   
+* In:
 *
-* Out:  
+* Out:
 *
 *
 *
@@ -5734,13 +5737,13 @@ bool DLLExportClass::Place(uint64 player_id, int buildable_type, int buildable_i
 	if (!DLLExportClass::Set_Player_Context(player_id)) {
 		return false;
 	}
-	
+
 	static const int _map_width_shift_bits = 7;
 
-	BuildingClass *building = Get_Pending_Placement_Object(player_id, buildable_type, buildable_id);	
+	BuildingClass *building = Get_Pending_Placement_Object(player_id, buildable_type, buildable_id);
 
 	if (building) {
-		
+
 		TechnoTypeClass const * tech = Fetch_Techno_Type((RTTIType)buildable_type, buildable_id);
 
 		if (tech) {
@@ -5775,36 +5778,36 @@ bool DLLExportClass::Place(uint64 player_id, int buildable_type, int buildable_i
 			*/
 			if (PlayerPtr->Place_Object(building->What_Am_I(), cell + Map.ZoneOffset)) {
 				PlacementType[CurrentLocalPlayerIndex] = NULL;
-			}	
+			}
 		}
 	}
 	return true;
 
-}			  
+}
 
 
 
 
 BuildingClass *DLLExportClass::Get_Pending_Placement_Object(uint64 player_id, int buildable_type, int buildable_id)
-{		
+{
 	/*
-	** 
+	**
 	** Based on SidebarClass::StripClass::SelectClass::Action
-	** 
-	** 
+	**
+	**
 	*/
 	if (GAME_TO_PLAY == GAME_NORMAL) {
-	
+
 		for (int c = 0 ; c < 2 ; c++) {
-		
+
 			/*
 			** Each production slot in the column
 			*/
 			for (int b=0 ; b < Map.Column[c].BuildableCount ; b++) {
 				if (Map.Column[c].Buildables[b].BuildableID == buildable_id) {
 					if (Map.Column[c].Buildables[b].BuildableType == buildable_type) {
-					
-					
+
+
 						int genfactory = -1;
 						switch (buildable_type) {
 							case RTTI_INFANTRYTYPE:
@@ -5855,7 +5858,7 @@ BuildingClass *DLLExportClass::Get_Pending_Placement_Object(uint64 player_id, in
 								**	the factory or go into placement mode.
 								*/
 								if (factory->Has_Completed()) {
-								
+
 									TechnoClass * pending = factory->Get_Object();
 									if (!pending && factory->Get_Special_Item()) {
 										//Map.IsTargettingMode = true;
@@ -5874,7 +5877,7 @@ BuildingClass *DLLExportClass::Get_Pending_Placement_Object(uint64 player_id, in
 											*/
 											if (pending->What_Am_I() == RTTI_BUILDING) {
 												return (BuildingClass*)pending;
-										 		//PlayerPtr->Manual_Place(builder, (BuildingClass *)pending);
+												//PlayerPtr->Manual_Place(builder, (BuildingClass *)pending);
 											}
 										}
 									}
@@ -5887,22 +5890,22 @@ BuildingClass *DLLExportClass::Get_Pending_Placement_Object(uint64 player_id, in
 		}
 
 	} else {
-		
+
 		if (GAME_TO_PLAY == GAME_GLYPHX_MULTIPLAYER) {
-			
-			
+
+
 			SidebarGlyphxClass *context_sidebar = DLLExportClass::Get_Current_Context_Sidebar();
-		
+
 			for (int c = 0 ; c < 2 ; c++) {
-		
+
 				/*
 				** Each production slot in the column
 				*/
 				for (int b=0 ; b < context_sidebar->Column[c].BuildableCount ; b++) {
 					if (context_sidebar->Column[c].Buildables[b].BuildableID == buildable_id) {
 						if (context_sidebar->Column[c].Buildables[b].BuildableType == buildable_type) {
-					
-					
+
+
 							int genfactory = -1;
 							switch (buildable_type) {
 								case RTTI_INFANTRYTYPE:
@@ -5953,7 +5956,7 @@ BuildingClass *DLLExportClass::Get_Pending_Placement_Object(uint64 player_id, in
 									**	the factory or go into placement mode.
 									*/
 									if (factory->Has_Completed()) {
-								
+
 										TechnoClass * pending = factory->Get_Object();
 										if (!pending && factory->Get_Special_Item()) {
 											//Map.IsTargettingMode = true;
@@ -5972,7 +5975,7 @@ BuildingClass *DLLExportClass::Get_Pending_Placement_Object(uint64 player_id, in
 												*/
 												if (pending->What_Am_I() == RTTI_BUILDING) {
 													return (BuildingClass*)pending;
-											 		//PlayerPtr->Manual_Place(builder, (BuildingClass *)pending);
+													//PlayerPtr->Manual_Place(builder, (BuildingClass *)pending);
 												}
 											}
 										}
@@ -5984,9 +5987,9 @@ BuildingClass *DLLExportClass::Get_Pending_Placement_Object(uint64 player_id, in
 				}
 			}
 		}
-	}	
+	}
 	return NULL;
-}			  
+}
 
 /**************************************************************************************************
 * DLLExportClass::Place_Super_Weapon
@@ -6050,9 +6053,9 @@ bool DLLExportClass::Toggle_Control_Group_Selection(unsigned char control_group_
 /**************************************************************************************************
 * DLLExportClass::Get_Shroud_State -- Get a snapshot of the shroud for the given player
 *
-* In:   
+* In:
 *
-* Out:  
+* Out:
 *
 *
 *
@@ -6063,7 +6066,7 @@ bool DLLExportClass::Get_Shroud_State(uint64 player_id, unsigned char *buffer_in
 	if (!DLLExportClass::Set_Player_Context(player_id)) {
 		return false;
 	}
-	
+
 	/*
 	** Apply mobile gap generators
 	*/
@@ -6081,7 +6084,7 @@ bool DLLExportClass::Get_Shroud_State(uint64 player_id, unsigned char *buffer_in
 	}
 
 	CNCShroudStruct *shroud = (CNCShroudStruct*) buffer_in;
-	
+
 	unsigned int memory_needed = sizeof(*shroud) + 256;		// Base amount needed. Will need more depending on how many entries there are
 
 	int entry_index = 0;
@@ -6163,9 +6166,9 @@ bool DLLExportClass::Get_Shroud_State(uint64 player_id, unsigned char *buffer_in
 			}
 		}
 	}
-	
+
 	return true;
-}	
+}
 
 
 
@@ -6256,9 +6259,9 @@ bool DLLExportClass::Get_Occupier_State(uint64 player_id, unsigned char *buffer_
 /**************************************************************************************************
 * DLLExportClass::Get_Player_Info_State -- Get the multiplayer info for this player
 *
-* In:   
+* In:
 *
-* Out:  
+* Out:
 *
 *
 *
@@ -6269,15 +6272,15 @@ bool DLLExportClass::Get_Player_Info_State(uint64 player_id, unsigned char *buff
 	if (!DLLExportClass::Set_Player_Context(player_id)) {
 		return false;
 	}
-	
+
 	CNCPlayerInfoStruct *player_info = (CNCPlayerInfoStruct*) buffer_in;
-	
+
 	unsigned int memory_needed = sizeof(*player_info) + 32;  // A little extra for no reason
 
 	if (memory_needed >= buffer_size) {
 		return false;
 	}
-	
+
 	player_info->GlyphxPlayerID = 0;
 
 	if (PlayerPtr == NULL) {
@@ -6287,17 +6290,17 @@ bool DLLExportClass::Get_Player_Info_State(uint64 player_id, unsigned char *buff
 	if (Session.Players.Count() > CurrentLocalPlayerIndex) {
 		strncpy(&player_info->Name[0], Session.Players[CurrentLocalPlayerIndex]->Name, MPLAYER_NAME_MAX);
 	}
-	
+
 	player_info->Name[MPLAYER_NAME_MAX - 1] = 0;			// Make sure it's terminated
 	player_info->House = PlayerPtr->Class->House;
 	player_info->AllyFlags = PlayerPtr->Get_Ally_Flags();
-	
+
 	if (Session.Players.Count() > CurrentLocalPlayerIndex) {
 		player_info->ColorIndex = Session.Players[CurrentLocalPlayerIndex]->Player.Color;
 	}	else {
 		player_info->ColorIndex = (PlayerPtr->Class->House == HOUSE_USSR) ? 2 : 1; // Fudge to a sensible color in campaign; 2 = red, 1 = blue
 	}
-	
+
 	player_info->GlyphxPlayerID = player_id;
 	player_info->HomeCellX = Cell_X(MultiplayerStartPositions[CurrentLocalPlayerIndex]);
 	player_info->HomeCellY = Cell_Y(MultiplayerStartPositions[CurrentLocalPlayerIndex]);
@@ -6396,9 +6399,9 @@ bool DLLExportClass::Get_Player_Info_State(uint64 player_id, unsigned char *buff
 /**************************************************************************************************
 * DLLExportClass::Get_Dynamic_Map_State -- Get a snapshot of the smudges and overlays on the terrain
 *
-* In:   
+* In:
 *
-* Out:  
+* Out:
 *
 *
 *
@@ -6414,16 +6417,16 @@ bool DLLExportClass::Get_Dynamic_Map_State(uint64 player_id, unsigned char *buff
 	static int _call_count = 0;
 
 	CNCDynamicMapStruct *dynamic_map = (CNCDynamicMapStruct*) buffer_in;
-	
+
 	unsigned int memory_needed = sizeof(*dynamic_map) + 256;		// Base amount needed. Will need more depending on how many entries there are
 
 	int entry_index = 0;
 
 	/*
-	** 
+	**
 	**  Based loosely on DisplayClass::Redraw_Icons
-	** 
-	** 
+	**
+	**
 	*/
 	int map_cell_x = Map.MapCellX;
 	int map_cell_y = Map.MapCellY;
@@ -6454,7 +6457,7 @@ bool DLLExportClass::Get_Dynamic_Map_State(uint64 player_id, unsigned char *buff
 	//if (_call_count == 20) {
 		//debug_output = true;
 	//}
-				
+
 	// Need to ignore view constraints for dynamic map updates, so the radar map
 	// has the latest tiberium state for cells outside the tactical view
 	DLLExportClass::Adjust_Internal_View(true);
@@ -6522,9 +6525,9 @@ bool DLLExportClass::Get_Dynamic_Map_State(uint64 player_id, unsigned char *buff
 /**************************************************************************************************
 * DLLExportClass::Cell_Class_Draw_It -- Go through the motions of drawing a cell to get the smudge and overlay info
 *
-* In:   
+* In:
 *
-* Out:  
+* Out:
 *
 *
 *
@@ -6533,10 +6536,10 @@ bool DLLExportClass::Get_Dynamic_Map_State(uint64 player_id, unsigned char *buff
 void DLLExportClass::Cell_Class_Draw_It(CNCDynamicMapStruct *dynamic_map, int &entry_index, CellClass *cell_ptr, int xpixel, int ypixel, bool debug_output)
 {
 	/*
-	** 
+	**
 	**  Based on CellClass::Draw_It and SmudgeTypeClass::Draw_It
-	** 
-	** 
+	**
+	**
 	*/
 
 	CELL	cell = cell_ptr->Cell_Number();
@@ -6546,7 +6549,7 @@ void DLLExportClass::Cell_Class_Draw_It(CNCDynamicMapStruct *dynamic_map, int &e
 	*/
 	if (cell_ptr->Smudge != SMUDGE_NONE) {
 		//SmudgeTypeClass::As_Reference(Smudge).Draw_It(x, y, SmudgeData);
-		
+
 		const SmudgeTypeClass &smudge_type = SmudgeTypeClass::As_Reference(cell_ptr->Smudge);
 
 		if (smudge_type.Get_Image_Data() != NULL) {
@@ -6556,7 +6559,7 @@ if (debug_output) {
 	Debug_Write_Shape_Type(&smudge_type, 0);
 	IsTheaterShape = false;
 }
-			
+
 			CNCDynamicMapEntryStruct &smudge_entry = dynamic_map->Entries[entry_index++];
 
 			strncpy(smudge_entry.AssetName, smudge_type.IniName, CNC_OBJECT_ASSET_NAME_LENGTH);
@@ -6587,11 +6590,11 @@ if (debug_output) {
 		//IsTheaterShape = (bool)otype.IsTheater;
 		//CC_Draw_Shape(otype.Get_Image_Data(), OverlayData, (x+(CELL_PIXEL_W>>1)), (y+(CELL_PIXEL_H>>1)), WINDOW_TACTICAL, SHAPE_CENTER|SHAPE_WIN_REL|SHAPE_GHOST, NULL, Map.UnitShadow);
 		//IsTheaterShape = false;
-		
+
 		const OverlayTypeClass &overlay_type = OverlayTypeClass::As_Reference(cell_ptr->Overlay);
 
 		if (overlay_type.Get_Image_Data() != NULL) {
-			
+
 			CNCDynamicMapEntryStruct &overlay_entry = dynamic_map->Entries[entry_index++];
 
 
@@ -6650,8 +6653,8 @@ if (debug_output) {
 		}
 
 	}
-		  
-}			  
+
+}
 
 
 
@@ -6659,9 +6662,9 @@ if (debug_output) {
 /**************************************************************************************************
 * DLLExportClass::Glyphx_Queue_AI -- Special queue processing for Glyphx multiplayer mode
 *
-* In:   
+* In:
 *
-* Out:  
+* Out:
 *
 *
 *
@@ -6669,7 +6672,7 @@ if (debug_output) {
 **************************************************************************************************/
 void DLLExportClass::Glyphx_Queue_AI(void)
 {
-	
+
 	//------------------------------------------------------------------------
 	//	Move events from the OutList (events generated by this player) into the
 	//	DoList (the list of events to execute).
@@ -6684,11 +6687,11 @@ void DLLExportClass::Glyphx_Queue_AI(void)
 
 	/*
 	** Based on Execute_DoList in queue.cpp
-	** 
+	**
 	** The events have the ID of the player encoded in them, so no special per-player processing should be needed.
 	** When the event is created, the 'local player' is assumed to be the originator of the event, so PlayerPtr will need
 	** to be swapped out to represent the real originating player prior to any events being created as a result of GlyphX input
-	** 
+	**
 	** ST - 3/12/2019 10:51AM
 	*/
 
@@ -6698,7 +6701,7 @@ void DLLExportClass::Glyphx_Queue_AI(void)
 		HouseClass *housep;
 
 		house = Session.Players[i]->Player.ID;
-		
+
 		housep= HouseClass::As_Pointer (house);
 
 		//.....................................................................
@@ -6918,9 +6921,9 @@ void DLLExportClass::Store_Carryover_Objects()
 /**************************************************************************************************
 * DLLExportClass::Reset_Sidebars -- Init the multiplayer sidebars
 *
-* In:   
+* In:
 *
-* Out:  
+* Out:
 *
 *
 *
@@ -6938,7 +6941,7 @@ void DLLExportClass::Reset_Sidebars(void)
 		HouseClass *player_ptr = HouseClass::As_Pointer(Session.Players[i]->Player.ID);
 		MultiplayerSidebars[i].Init_Clear(player_ptr);
 	}
-}			  
+}
 
 
 
@@ -6946,9 +6949,9 @@ void DLLExportClass::Reset_Sidebars(void)
 /**************************************************************************************************
 * DLLExportClass::Set_Player_Context -- Switch the C&C local player context
 *
-* In:   
+* In:
 *
-* Out:  
+* Out:
 *
 *
 *
@@ -6965,18 +6968,18 @@ bool DLLExportClass::Set_Player_Context(uint64 glyphx_player_id, bool force)
 		}
 		return true;
 	}
-		 
+
 	/*
-	** C&C relies a lot on PlayerPtr, which is a pointer to the 'local' player's house. Historically, in a peer-to-peer 
+	** C&C relies a lot on PlayerPtr, which is a pointer to the 'local' player's house. Historically, in a peer-to-peer
 	** multiplayer game, each player's PlayerPtr pointed to their own local player.
-	** 
+	**
 	** Since much of the IO logic depends on PlayerPtr being the player performing the action, we need to set PlayerPtr
 	** correctly depending on which player generated input or needs output
 	*/
 
 	for (int i=0 ; i<MULTIPLAYER_COUNT ; i++) {
 		if (GlyphxPlayerIDs[i] == glyphx_player_id) {
-			
+
 			if (!force && i == CurrentLocalPlayerIndex) {
 				return true;
 			}
@@ -6984,7 +6987,7 @@ bool DLLExportClass::Set_Player_Context(uint64 glyphx_player_id, bool force)
 			PlayerPtr = HouseClass::As_Pointer(Session.Players[i]->Player.ID);
 			CurrentObject.Set_Active_Context(PlayerPtr->Class->House);
 			CurrentLocalPlayerIndex = i;
-			
+
 			Refresh_Player_Control_Flags();
 
 			return true;
@@ -6999,9 +7002,9 @@ bool DLLExportClass::Set_Player_Context(uint64 glyphx_player_id, bool force)
 /**************************************************************************************************
 * DLLExportClass::Reset_Player_Context -- Clear out old player context data
 *
-* In:   
+* In:
 *
-* Out:  
+* Out:
 *
 *
 *
@@ -7019,9 +7022,9 @@ void DLLExportClass::Reset_Player_Context(void)
 * DLLExportClass::Refresh_Player_Control_Flags -- Set the IsPlayerControl flags so that the player
 *																  in context has IsPlayerControl
 *
-* In:   
+* In:
 *
-* Out:  
+* Out:
 *
 *
 *
@@ -7034,7 +7037,7 @@ void DLLExportClass::Refresh_Player_Control_Flags(void)
 		HouseClass *player_ptr = HouseClass::As_Pointer(Session.Players[i]->Player.ID);
 
 		if (player_ptr) {
-			  
+
 			if (i == CurrentLocalPlayerIndex && player_ptr->IsHuman) {
 				player_ptr->IsPlayerControl = true;
 			} else {
@@ -7042,15 +7045,15 @@ void DLLExportClass::Refresh_Player_Control_Flags(void)
 			}
 		}
 	}
-}			  
+}
 
 
 /**************************************************************************************************
 * Logic_Switch_Player_Context -- Called when the internal game locic needs to switch player context
 *
-* In:   
+* In:
 *
-* Out:  
+* Out:
 *
 *
 *
@@ -7065,9 +7068,9 @@ void Logic_Switch_Player_Context(ObjectClass *object)
 /**************************************************************************************************
 * DLLExportClass::Logic_Switch_Player_Context -- Called when the internal game locic needs to switch player context
 *
-* In:   
+* In:
 *
-* Out:  
+* Out:
 *
 *
 *
@@ -7078,28 +7081,28 @@ void DLLExportClass::Logic_Switch_Player_Context(ObjectClass *object)
 	if (object == NULL) {
 		return;
 	}
-	 
+
 	/*
 	** If it's not a techno, it can't be owned.
 	*/
 	if (!object->Is_Techno()) {
 		return;
 	}
-		
+
 	TechnoClass *tech = static_cast<TechnoClass*>(object);
 
 	//HousesType house = tech->House->Class->House;
 	DLLExportClass::Logic_Switch_Player_Context(tech->House);
-}	
-		
-		
-		
+}
+
+
+
 /**************************************************************************************************
 * Logic_Switch_Player_Context -- Called when the internal game locic needs to switch player context
 *
-* In:   
+* In:
 *
-* Out:  
+* Out:
 *
 *
 *
@@ -7114,9 +7117,9 @@ void Logic_Switch_Player_Context(HouseClass *object)
 /**************************************************************************************************
 * DLLExportClass::Logic_Switch_Player_Context -- Called when the internal game locic needs to switch player context
 *
-* In:   
+* In:
 *
-* Out:  
+* Out:
 *
 *
 *
@@ -7132,11 +7135,11 @@ void DLLExportClass::Logic_Switch_Player_Context(HouseClass *house)
 	if (house == NULL) {
 		return;
 	}
-	 
+
 	/*
-	** C&C relies a lot on PlayerPtr, which is a pointer to the 'local' player's house. Historically, in a peer-to-peer 
+	** C&C relies a lot on PlayerPtr, which is a pointer to the 'local' player's house. Historically, in a peer-to-peer
 	** multiplayer game, each player's PlayerPtr pointed to their own local player.
-	** 
+	**
 	** Since much of the IO logic depends on PlayerPtr being the player performing the action, we need to set PlayerPtr
 	** correctly depending on which player generated input or needs output
 	*/
@@ -7144,9 +7147,9 @@ void DLLExportClass::Logic_Switch_Player_Context(HouseClass *house)
 	HousesType house_type = house->Class->House;
 
 	for (int i=0 ; i<MULTIPLAYER_COUNT ; i++) {
-		
+
 		if (house_type == Session.Players[i]->Player.ID) {
-		
+
 			if (i == CurrentLocalPlayerIndex) {
 				return;
 			}
@@ -7165,9 +7168,9 @@ void DLLExportClass::Logic_Switch_Player_Context(HouseClass *house)
 /**************************************************************************************************
 * DLLExportClass::Calculate_Start_Positions -- Calculate the initial view positions for the players
 *
-* In:   
+* In:
 *
-* Out:  
+* Out:
 *
 *
 *
@@ -7181,13 +7184,13 @@ void DLLExportClass::Calculate_Start_Positions(void)
 	}
 
 	HouseClass *player_ptr = PlayerPtr;
-	
+
 	ScenarioInit++;
 	COORDINATE old_tac = Map.TacticalCoord;
 	for (int i=0 ; i< MULTIPLAYER_COUNT; i++) {
 		PlayerPtr = HouseClass::As_Pointer(Session.Players[i]->Player.ID);
 		if (PlayerPtr) {
-			long x, y;
+			cnc_long x, y;
 			Map.Compute_Start_Pos(x, y);
 			MultiplayerStartPositions[i] = XY_Cell(x, y);
 		}
@@ -7204,9 +7207,9 @@ void DLLExportClass::Calculate_Start_Positions(void)
 * DLLExportClass::Get_GlyphX_Player_ID -- Get the external GlyphX player ID from the C&C house/player pointer
 *                                         Returns 0 in single player or if player ID isn't found
 *
-* In:   
+* In:
 *
-* Out:  
+* Out:
 *
 *
 *
@@ -7215,13 +7218,13 @@ void DLLExportClass::Calculate_Start_Positions(void)
 __int64 DLLExportClass::Get_GlyphX_Player_ID(const HouseClass *house)
 {
 	/*
-	** C&C relies a lot on PlayerPtr, which is a pointer to the 'local' player's house. Historically, in a peer-to-peer 
+	** C&C relies a lot on PlayerPtr, which is a pointer to the 'local' player's house. Historically, in a peer-to-peer
 	** multiplayer game, each player's PlayerPtr pointed to their own local player.
-	** 
+	**
 	** Since much of the IO logic depends on PlayerPtr being the player performing the action, we need to set PlayerPtr
 	** correctly depending on which player generated input or needs output
 	*/
-	
+
 	if (GAME_TO_PLAY == GAME_NORMAL) {
 		return 0;
 	}
@@ -7229,7 +7232,7 @@ __int64 DLLExportClass::Get_GlyphX_Player_ID(const HouseClass *house)
 	if (house == NULL) {
 		return 0;
 	}
-	 
+
 	HousesType house_type = house->Class->House;
 
 	for (int i=0 ; i<MULTIPLAYER_COUNT ; i++) {
@@ -7250,9 +7253,9 @@ __int64 DLLExportClass::Get_GlyphX_Player_ID(const HouseClass *house)
 /**************************************************************************************************
 * DLLExportClass::Adjust_Internal_View -- Set the internal tactical view to encompass the input coordinates
 *
-* In:   
+* In:
 *
-* Out:  
+* Out:
 *
 *
 *
@@ -7265,7 +7268,7 @@ void DLLExportClass::Adjust_Internal_View(bool force_ignore_view_constraints)
 	** fall outside the engine's tactical view. In this case, we need to adjust the tactical view before the
 	** input will behave as expected.
 	*/
-	
+
 	if (!force_ignore_view_constraints && Legacy_Render_Enabled()) {
 		/*
 		** Render view should already be tracking the player's local view
@@ -7275,7 +7278,7 @@ void DLLExportClass::Adjust_Internal_View(bool force_ignore_view_constraints)
 	}
 
 	DisplayClass::IgnoreViewConstraints = true;
-}			  
+}
 
 
 
@@ -7284,9 +7287,9 @@ void DLLExportClass::Adjust_Internal_View(bool force_ignore_view_constraints)
 /**************************************************************************************************
 * DLLExportClass::Get_Current_Context_Sidebar -- Get the sidebar data for the current player context
 *
-* In:   
+* In:
 *
-* Out:  
+* Out:
 *
 *
 *
@@ -7295,7 +7298,7 @@ void DLLExportClass::Adjust_Internal_View(bool force_ignore_view_constraints)
 SidebarGlyphxClass *DLLExportClass::Get_Current_Context_Sidebar(HouseClass *player_ptr)
 {
 	if (player_ptr) {
-		
+
 		for (int i=0 ; i<MULTIPLAYER_COUNT ; i++) {
 			if (player_ptr == HouseClass::As_Pointer(Session.Players[i]->Player.ID)) {
 				return &MultiplayerSidebars[i];
@@ -7303,7 +7306,7 @@ SidebarGlyphxClass *DLLExportClass::Get_Current_Context_Sidebar(HouseClass *play
 		}
 	}
 	return &MultiplayerSidebars[CurrentLocalPlayerIndex];
-}			  
+}
 
 
 SidebarGlyphxClass *Get_Current_Context_Sidebar(HouseClass *player_ptr)
@@ -7605,7 +7608,7 @@ void DLLExportClass::Units_Queued_Movement_Toggle(uint64 player_id, bool toggle)
 		return;
 	}
 
-	if (PlayerPtr != NULL) 
+	if (PlayerPtr != NULL)
 	{
 		PlayerPtr->IsQueuedMovementToggle = toggle;
 	}
@@ -7617,7 +7620,7 @@ void DLLExportClass::Units_Queued_Movement_Toggle(uint64 player_id, bool toggle)
 * History: 03.03.2020 MBL
 **************************************************************************************************/
 // extern void Toggle_Formation(void); // Code\RedAlert\Conquer.cpp
-extern char FormationEvent; // Code\RedAlert\Conquer.cpp 
+extern char FormationEvent; // Code\RedAlert\Conquer.cpp
 void DLLExportClass::Team_Units_Formation_Toggle_On(uint64 player_id)
 {
 	/*
@@ -7633,8 +7636,8 @@ void DLLExportClass::Team_Units_Formation_Toggle_On(uint64 player_id)
 	//
 
 	int team = MAX_TEAMS;
-	long minx = 0x7FFFFFFFL, miny = 0x7FFFFFFFL;
-	long maxx = 0, maxy = 0;
+	cnc_long minx = 0x7FFFFFFFL, miny = 0x7FFFFFFFL;
+	cnc_long maxx = 0, maxy = 0;
 	int index;
 	bool setform = 0;
 
@@ -7723,8 +7726,8 @@ void DLLExportClass::Team_Units_Formation_Toggle_On(uint64 player_id)
 		if (obj && !obj->IsInLimbo && obj->House == PlayerPtr && obj->Group == team) {
 			obj->Mark(MARK_CHANGE);
 			if (setform) {
-				long xc = Cell_X(Coord_Cell(obj->Center_Coord()));
-				long yc = Cell_Y(Coord_Cell(obj->Center_Coord()));
+				cnc_long xc = Cell_X(Coord_Cell(obj->Center_Coord()));
+				cnc_long yc = Cell_Y(Coord_Cell(obj->Center_Coord()));
 				if (xc < minx) minx = xc;
 				if (xc > maxx) maxx = xc;
 				if (yc < miny) miny = yc;
@@ -7744,8 +7747,8 @@ void DLLExportClass::Team_Units_Formation_Toggle_On(uint64 player_id)
 		if (obj && !obj->IsInLimbo && obj->House == PlayerPtr && obj->Group == team) {
 			obj->Mark(MARK_CHANGE);
 			if (setform) {
-				long xc = Cell_X(Coord_Cell(obj->Center_Coord()));
-				long yc = Cell_Y(Coord_Cell(obj->Center_Coord()));
+				cnc_long xc = Cell_X(Coord_Cell(obj->Center_Coord()));
+				cnc_long yc = Cell_Y(Coord_Cell(obj->Center_Coord()));
 				if (xc < minx) minx = xc;
 				if (xc > maxx) maxx = xc;
 				if (yc < miny) miny = yc;
@@ -7764,8 +7767,8 @@ void DLLExportClass::Team_Units_Formation_Toggle_On(uint64 player_id)
 		if (obj && !obj->IsInLimbo && obj->House == PlayerPtr && obj->Group == team) {
 			obj->Mark(MARK_CHANGE);
 			if (setform) {
-				long xc = Cell_X(Coord_Cell(obj->Center_Coord()));
-				long yc = Cell_Y(Coord_Cell(obj->Center_Coord()));
+				cnc_long xc = Cell_X(Coord_Cell(obj->Center_Coord()));
+				cnc_long yc = Cell_Y(Coord_Cell(obj->Center_Coord()));
 				if (xc < minx) minx = xc;
 				if (xc > maxx) maxx = xc;
 				if (yc < miny) miny = yc;
@@ -7791,8 +7794,8 @@ void DLLExportClass::Team_Units_Formation_Toggle_On(uint64 player_id)
 		for (index = 0; index < Units.Count(); index++) {
 			UnitClass * obj = Units.Ptr(index);
 			if (obj && !obj->IsInLimbo && obj->House == PlayerPtr && obj->Group == team) {
-				long xc = Cell_X(Coord_Cell(obj->Center_Coord()));
-				long yc = Cell_Y(Coord_Cell(obj->Center_Coord()));
+				cnc_long xc = Cell_X(Coord_Cell(obj->Center_Coord()));
+				cnc_long yc = Cell_Y(Coord_Cell(obj->Center_Coord()));
 
 				obj->XFormOffset = xc - centerx;
 				obj->YFormOffset = yc - centery;
@@ -7802,8 +7805,8 @@ void DLLExportClass::Team_Units_Formation_Toggle_On(uint64 player_id)
 		for (index = 0; index < Infantry.Count(); index++) {
 			InfantryClass * obj = Infantry.Ptr(index);
 			if (obj && !obj->IsInLimbo && obj->House == PlayerPtr && obj->Group == team ) {
-				long xc = Cell_X(Coord_Cell(obj->Center_Coord()));
-				long yc = Cell_Y(Coord_Cell(obj->Center_Coord()));
+				cnc_long xc = Cell_X(Coord_Cell(obj->Center_Coord()));
+				cnc_long yc = Cell_Y(Coord_Cell(obj->Center_Coord()));
 
 				obj->XFormOffset = xc - centerx;
 				obj->YFormOffset = yc - centery;
@@ -7813,8 +7816,8 @@ void DLLExportClass::Team_Units_Formation_Toggle_On(uint64 player_id)
 		for (index = 0; index < Vessels.Count(); index++) {
 			VesselClass * obj = Vessels.Ptr(index);
 			if (obj && !obj->IsInLimbo && obj->House == PlayerPtr && obj->Group == team ) {
-				long xc = Cell_X(Coord_Cell(obj->Center_Coord()));
-				long yc = Cell_Y(Coord_Cell(obj->Center_Coord()));
+				cnc_long xc = Cell_X(Coord_Cell(obj->Center_Coord()));
+				cnc_long yc = Cell_Y(Coord_Cell(obj->Center_Coord()));
 
 				obj->XFormOffset = xc - centerx;
 				obj->YFormOffset = yc - centery;
@@ -7827,8 +7830,8 @@ void DLLExportClass::Team_Units_Formation_Toggle_On(uint64 player_id)
 /**************************************************************************************************
 * CNC_Handle_Debug_Request -- Process a debug input request
 *
-* In:   
-*       
+* In:
+*
 *
 * Out:
 *
@@ -7840,9 +7843,9 @@ extern "C" __declspec(dllexport) void __cdecl CNC_Handle_Debug_Request(DebugRequ
 	if (!DLLExportClass::Set_Player_Context(player_id)) {
 		return;
 	}
-	
+
 	switch (debug_request_type) {
-		
+
 		case DEBUG_REQUEST_SPAWN_OBJECT:
 			DLLExportClass::Debug_Spawn_Unit(object_name, x, y, enemy);
 			break;
@@ -7885,16 +7888,16 @@ extern "C" __declspec(dllexport) void __cdecl CNC_Handle_Debug_Request(DebugRequ
 				PlayerPtr->SuperWeapon[i].Forced_Charge(true);
 			}
 			break;
-			
+
 		case DEBUG_REQUEST_END_PRODUCTION:
-			{	
+			{
 				for (int index = 0; index < Factories.Count(); index++) {
 					FactoryClass* factory = Factories.Ptr(index);
 					if (factory->Get_House()->IsHuman) {
 						Factories.Ptr(index)->Force_Complete();
 					}
 				}
-			}	
+			}
 			break;
 
 		case DEBUG_REQUEST_ADD_RESOURCES:
@@ -7905,8 +7908,8 @@ extern "C" __declspec(dllexport) void __cdecl CNC_Handle_Debug_Request(DebugRequ
 					if (PlayerPtr->Credits < 0) {
 						PlayerPtr->Credits = 0;
 					}
-				}			
-			}		 
+				}
+			}
 			break;
 
 		case DEBUG_REQUEST_UNLOCK_BUILDABLES:
@@ -7921,7 +7924,7 @@ extern "C" __declspec(dllexport) void __cdecl CNC_Handle_Debug_Request(DebugRequ
 		default:
 			break;
 	}
-}			  
+}
 
 
 extern "C" __declspec(dllexport) void __cdecl CNC_Handle_Beacon_Request(BeaconRequestEnum beacon_request_type, uint64 player_id, int pixel_x, int pixel_y)
@@ -7973,23 +7976,23 @@ extern "C" __declspec(dllexport) void __cdecl CNC_Handle_Beacon_Request(BeaconRe
 bool DLLExportClass::Try_Debug_Spawn_Unlimbo(TechnoClass *techno, int &cell_x, int &cell_y)
 {
 	if (techno) {
-		
+
 		int map_cell_x = Map.MapCellX;
 		int map_cell_y = Map.MapCellY;
 		int map_cell_right = map_cell_x + Map.MapCellWidth;
 		int map_cell_bottom = map_cell_y + Map.MapCellHeight;
 
 		map_cell_right = min(map_cell_right, cell_x + 26);		// Generally try to prevent the objects from spawing off the right of the screen
-		
+
 		int try_x = cell_x;
 		int try_y = cell_y;
-					
+
 		while (try_y < map_cell_bottom) {
-					
+
 			CELL cell = XY_Cell(try_x, try_y);
-					
+
 			if (techno->Unlimbo(Cell_Coord(cell))) {
-				
+
 				try_x++;
 				if (try_x > map_cell_right - 2) {
 					try_x = cell_x;	//map_cell_x + 2;
@@ -8012,15 +8015,15 @@ bool DLLExportClass::Try_Debug_Spawn_Unlimbo(TechnoClass *techno, int &cell_x, i
 		cell_y = try_y;
 	}
 	return false;
-}			  
+}
 
 
 /**************************************************************************************************
 * DLLExportClass::Debug_Spawn_All -- Debug spawn all buildable units and structures
 *
-* In:   
+* In:
 *
-* Out:  
+* Out:
 *
 *
 *
@@ -8047,25 +8050,25 @@ void DLLExportClass::Debug_Spawn_All(int x, int y)
 
 	HousesType house = PlayerPtr->Class->House;
 
-		
+
 	for (StructType sindex = STRUCT_FIRST; sindex < STRUCT_COUNT; sindex++) {
 		BuildingTypeClass const & building_type = BuildingTypeClass::As_Reference(sindex);
 
 		if (building_type.Get_Ownable() && building_type.Level != -1) {
-				
+
 			BuildingClass * building = new BuildingClass(building_type, house);
 			if (building) {
-				
+
 				try_x = origin_x;
 				try_y = origin_y;
-					
+
 				while (try_y < map_cell_bottom) {
 					if (Try_Debug_Spawn_Unlimbo(building, try_x, try_y)) {
 						break;
 					}
 				}
 			}
-		}	
+		}
 	}
 
 
@@ -8076,19 +8079,19 @@ void DLLExportClass::Debug_Spawn_All(int x, int y)
 		**	Fetch the sidebar cameo image for this building.
 		*/
 		if (unit_type.Get_Ownable() && unit_type.Level != -1) {
-				
+
 			UnitClass * unit = (UnitClass*) unit_type.Create_One_Of(PlayerPtr);
 			if (unit) {
-				
+
 				try_x = origin_x;
 				try_y = origin_y;
-					  
+
 				while (try_y < map_cell_bottom) {
 					if (Try_Debug_Spawn_Unlimbo(unit, try_x, try_y)) {
 						break;
 					}
 				}
-			}		
+			}
 		}
 	}
 
@@ -8100,19 +8103,19 @@ void DLLExportClass::Debug_Spawn_All(int x, int y)
 		**	Fetch the sidebar cameo image for this building.
 		*/
 		if (infantry_type.Get_Ownable() && infantry_type.Level != -1) {
-				
+
 			InfantryClass * inf = (InfantryClass*) infantry_type.Create_One_Of(PlayerPtr);
 			if (inf) {
-				
+
 				try_x = origin_x;
 				try_y = origin_y;
-				
+
 				while (try_y < map_cell_bottom) {
 					if (Try_Debug_Spawn_Unlimbo(inf, try_x, try_y)) {
 						break;
 					}
 				}
-			}		
+			}
 		}
 	}
 
@@ -8123,19 +8126,19 @@ void DLLExportClass::Debug_Spawn_All(int x, int y)
 		**	Fetch the sidebar cameo image for this building.
 		*/
 		if (aircraft_type.Get_Ownable() && aircraft_type.Level != -1) {
-				
+
 			AircraftClass * air = (AircraftClass*) aircraft_type.Create_One_Of(PlayerPtr);
 			if (air) {
-				
+
 				try_x = origin_x;
 				try_y = origin_y;
-					  
+
 				while (try_y < map_cell_bottom) {
 					if (Try_Debug_Spawn_Unlimbo(air, try_x, try_y)) {
 						break;
 					}
 				}
-			}		
+			}
 		}
 	}
 
@@ -8147,22 +8150,22 @@ void DLLExportClass::Debug_Spawn_All(int x, int y)
 		**	Fetch the sidebar cameo image for this building.
 		*/
 		if (vessel_type.Get_Ownable() && vessel_type.Level != -1) {
-				
+
 			VesselClass * boat = (VesselClass*) vessel_type.Create_One_Of(PlayerPtr);
 			if (boat) {
-				
+
 				try_x = origin_x;
 				try_y = origin_y;
-					  
+
 				while (try_y < map_cell_bottom) {
 					if (Try_Debug_Spawn_Unlimbo(boat, try_x, try_y)) {
 						break;
 					}
 				}
-			}		
+			}
 		}
 	}
-}			  
+}
 
 
 
@@ -8172,9 +8175,9 @@ void DLLExportClass::Debug_Spawn_All(int x, int y)
 /**************************************************************************************************
 * DLLExportClass::Debug_Spawn_Unit -- Debug spawn a unit at the specified location
 *
-* In:   
+* In:
 *
-* Out:  
+* Out:
 *
 *
 *
@@ -8185,7 +8188,7 @@ void DLLExportClass::Debug_Spawn_Unit(const char *object_name, int x, int y, boo
 	if (object_name == NULL) {
 		return;
 	}
-	
+
 	if (strlen(object_name) == 0) {
 		return;
 	}
@@ -8225,15 +8228,15 @@ void DLLExportClass::Debug_Spawn_Unit(const char *object_name, int x, int y, boo
 
 	StructType structure_type = BuildingTypeClass::From_Name(object_name);
 	if (structure_type != STRUCT_NONE) {
-		
+
 		BuildingClass * building = new BuildingClass(structure_type, house);
 		if (building) {
 			if (!building->Unlimbo(Cell_Coord(cell))) {
 				delete building;
 			}
 		}
-		
-#if (0)		 
+
+#if (0)
 		Map.PendingObject = &BuildingTypeClass::As_Reference(structure_type);
 		Map.PendingHouse = PlayerPtr->ActLike;
 		Map.PendingObjectPtr = Map.PendingObject->Create_One_Of(PlayerPtr);
@@ -8243,26 +8246,26 @@ void DLLExportClass::Debug_Spawn_Unit(const char *object_name, int x, int y, boo
 
 			//OutList.Add(EventClass(EventClass::PLACE, RTTI_BUILDING, (CELL)(cell + Map.ZoneOffset)));
 		}
-#endif		
+#endif
 		return;
 	}
 
-	
+
 	UnitType unit_type = UnitTypeClass::From_Name(object_name);
 	if (unit_type != UNIT_NONE) {
-		
+
 		UnitClass * unit = new UnitClass(unit_type, house);
 		if (unit) {
 			unit->Unlimbo(Map.Pixel_To_Coord(x, y), DIR_N);
 		}
-		
+
 		return;
 	}
 
 
 	InfantryType infantry_type = InfantryTypeClass::From_Name(object_name);
 	if (infantry_type != INFANTRY_NONE) {
-		
+
 		InfantryClass * inf = new InfantryClass(infantry_type, house);
 		if (inf) {
 			inf->Unlimbo(Map.Pixel_To_Coord(x, y), DIR_N);
@@ -8282,15 +8285,15 @@ void DLLExportClass::Debug_Spawn_Unit(const char *object_name, int x, int y, boo
 
 	VesselType vessel_type = VesselTypeClass::From_Name(object_name);
 	if (vessel_type != VESSEL_NONE) {
-		
+
 		VesselClass *boat = new VesselClass(vessel_type, house);
 		if (boat != NULL) {
-			
+
 			if (boat->Unlimbo(Map.Pixel_To_Coord(x, y), DIR_N)) {
 				boat->Enter_Idle_Mode();
 			} else {
 				delete boat;
-			}	
+			}
 		}
 	}
 
@@ -8302,15 +8305,15 @@ void DLLExportClass::Debug_Spawn_Unit(const char *object_name, int x, int y, boo
 		return;
 	}
 
-}			  
+}
 
 
 /**************************************************************************************************
 * DLLExportClass::Debug_Kill_Unit -- Kill a unit at the specified location
 *
-* In:   
+* In:
 *
-* Out:  
+* Out:
 *
 *
 *
@@ -8348,7 +8351,7 @@ void DLLExportClass::Debug_Kill_Unit(int x, int y)
 			}
 		}
 	}
-}			  
+}
 
 void DLLExportClass::Debug_Heal_Unit(int x, int y)
 {
@@ -8438,9 +8441,9 @@ void DLLExportClass::Debug_Heal_Unit(int x, int y)
 /**************************************************************************************************
 * DLLExportClass::Legacy_Render_Enabled -- Is the legacy rendering enabled?
 *
-* In:   
+* In:
 *
-* Out:  
+* Out:
 *
 *
 *
@@ -8620,7 +8623,7 @@ bool DLLExportClass::Save(Pipe & pipe)
 	*/
 	unsigned int version = CNC_DLL_API_VERSION;
 	pipe.Put(&version, sizeof(version));
-	
+
 	pipe.Put(MultiplayerStartPositions, sizeof(MultiplayerStartPositions));
 
 	pipe.Put(GlyphxPlayerIDs, sizeof(GlyphxPlayerIDs));
@@ -8645,7 +8648,7 @@ bool DLLExportClass::Save(Pipe & pipe)
 			pipe.Put(Session.Players[i], sizeof(NodeNameType));
 		} else {
 			pipe.Put(&has_player, sizeof(has_player));
-		}	
+		}
 	}
 
 	pipe.Put(&Special, sizeof(Special));
@@ -8661,13 +8664,13 @@ bool DLLExportClass::Save(Pipe & pipe)
 	*/
 	unsigned char padding[4095];
 	memset(padding, 0, sizeof(padding));
-	
+
 	pipe.Put(padding, sizeof(padding));
 
 
 	return true;
 }
-	 
+
 
 /**************************************************************************************************
 * DLLExportClass::Load --
@@ -8687,7 +8690,7 @@ bool DLLExportClass::Load(Straw & file)
 	if (file.Get(&version, sizeof(version)) != sizeof(version)) {
 		return false;
 	}
-	
+
 	if (file.Get(MultiplayerStartPositions, sizeof(MultiplayerStartPositions)) != sizeof(MultiplayerStartPositions)) {
 		return false;
 	}
@@ -8695,7 +8698,7 @@ bool DLLExportClass::Load(Straw & file)
 	if (file.Get(GlyphxPlayerIDs, sizeof(GlyphxPlayerIDs)) != sizeof(GlyphxPlayerIDs)) {
 		return false;
 	}
-	
+
 	if (file.Get(&GlyphXClientSidebarWidthInLeptons, sizeof(GlyphXClientSidebarWidthInLeptons)) != sizeof(GlyphXClientSidebarWidthInLeptons)) {
 		return false;
 	}
@@ -8711,7 +8714,7 @@ bool DLLExportClass::Load(Straw & file)
 	if (file.Get(PlacementType, sizeof(PlacementType)) != sizeof(PlacementType)) {
 		return false;
 	}
-	
+
 	if (file.Get(&OverrideNewUnitsEnabled, sizeof(OverrideNewUnitsEnabled)) != sizeof(OverrideNewUnitsEnabled)) {
 		return false;
 	}
@@ -8720,7 +8723,7 @@ bool DLLExportClass::Load(Straw & file)
 		if (Session.Type == GAME_SKIRMISH || Session.Type == GAME_GLYPHX_MULTIPLAYER) {
 			bAftermathMultiplayer = NewUnitsEnabled = OverrideNewUnitsEnabled;
 		}
-	}	
+	}
 
 	Session.NumPlayers = 0;
 
@@ -8729,7 +8732,7 @@ bool DLLExportClass::Load(Straw & file)
 
 		int has_player = false;
 		file.Get(&has_player, sizeof(has_player));
-		
+
 		if (has_player) {
 			NodeNameType *who = new NodeNameType;
 			file.Get(who, sizeof(NodeNameType));
@@ -8759,7 +8762,7 @@ bool DLLExportClass::Load(Straw & file)
 	MPSuperWeaponDisable = !not_allow_super_weapons;
 
 	unsigned char padding[4095];
-	
+
 	if (file.Get(padding, sizeof(padding)) != sizeof(padding)) {
 		return false;
 	}
@@ -8785,14 +8788,14 @@ void DLLExportClass::Code_Pointers(void)
 {
 	for (int i=0 ; i<MAX_PLAYERS ; i++) {
 		Sidebar_Glyphx_Code_Pointers(&MultiplayerSidebars[i]);
-		
+
 		if (PlacementType[i]) {
 			PlacementType[i] = (BuildingTypeClass *) PlacementType[i]->Type;
 		}
 	}
 }
 
-	 
+
 
 /**************************************************************************************************
 * DLLExportClass::Decode_Pointers --
@@ -8814,7 +8817,7 @@ void DLLExportClass::Decode_Pointers(void)
 			StructType type = (StructType) reinterpret_cast<unsigned int>(PlacementType[i]);
 			PlacementType[i] = NULL;
 			if (type >= STRUCT_FIRST && type < STRUCT_COUNT) {
-				
+
 				TechnoTypeClass const * tech = Fetch_Techno_Type(RTTI_BUILDINGTYPE, type);
 				if (tech) {
 					BuildingTypeClass* build_type = (BuildingTypeClass*)(tech);

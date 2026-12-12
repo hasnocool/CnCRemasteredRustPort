@@ -6,6 +6,18 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub type ColorType = u32;
 pub const ColorType_TBLACK: ColorType = 0;
 pub const ColorType_PURPLE: ColorType = 1;
@@ -39,10 +51,10 @@ pub type VocType = libc::c_char;
 pub const VocType_VOC_NONE: VocType = -1;
 pub const VocType_VOC_UP: VocType = 69;
 pub const VocType_VOC_DOWN: VocType = 70;
-pub unsafe fn ABS_1(mut a: i64) -> i64 {
-    return if ((a) < (0_i64)) { -a } else { a };
+pub unsafe fn ABS_1(mut a: i32) -> i32 {
+    return if ((a) < (0)) { -a } else { a };
 }
-pub unsafe fn MAX_2(mut a: i64, mut b: i64) -> i64 {
+pub unsafe fn MAX_2(mut a: i32, mut b: i32) -> i32 {
     return if ((b) > (a)) { b } else { a };
 }
 #[repr(C)]
@@ -71,11 +83,11 @@ pub struct GraphicViewPortClass {
     Default,
 )]
 pub struct HouseClass {
-    pub Tiberium: i64,
-    pub Credits: i64,
+    pub Tiberium: i32,
+    pub Credits: i32,
 }
 impl HouseClass {
-    pub unsafe fn Available_Money(this: *const Self) -> i64 {
+    pub unsafe fn Available_Money(this: *const Self) -> i32 {
         return (((*this).Tiberium) + ((*this).Credits));
     }
 }
@@ -106,8 +118,8 @@ pub struct TabClass {}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
 pub struct CreditClass {
-    pub Credits: i64,
-    pub Current: i64,
+    pub Credits: i32,
+    pub Current: i32,
     pub IsToRedraw: u32,
     pub IsUp: u32,
     pub IsAudible: u32,
@@ -115,8 +127,8 @@ pub struct CreditClass {
 }
 impl DefaultConstructibleUnsafe for CreditClass {
     unsafe fn default_constructor(this: *mut Self) {
-        (&raw mut (*this).Credits).write(0_i64);
-        (&raw mut (*this).Current).write(0_i64);
+        (&raw mut (*this).Credits).write(0_i32);
+        (&raw mut (*this).Current).write(0_i32);
         (&raw mut (*this).IsToRedraw).write(0_u32);
         (&raw mut (*this).IsUp).write(0_u32);
         (&raw mut (*this).IsAudible).write(0_u32);
@@ -124,8 +136,8 @@ impl DefaultConstructibleUnsafe for CreditClass {
         (*this).IsToRedraw = (false as u32);
         (*this).IsUp = (false as u32);
         (*this).IsAudible = (false as u32);
-        (*this).Credits = 0_i64;
-        (*this).Current = 0_i64;
+        (*this).Credits = 0;
+        (*this).Current = 0;
         (*this).Countdown = 0;
     }
 }
@@ -193,7 +205,7 @@ impl CreditClass {
         }
         (*this).Credits =
             (unsafe { HouseClass::Available_Money(&raw const (*(player_ptr).cast_const())) });
-        (*this).Credits = (unsafe { MAX_2((*this).Credits, 0_i64) });
+        (*this).Credits = (unsafe { MAX_2((*this).Credits, 0) });
         if (((*this).Current) == ((*this).Credits)) {
             return;
         }
@@ -207,10 +219,10 @@ impl CreditClass {
             if ((*this).Countdown != 0) {
                 return;
             }
-            let mut adder: i64 = (((*this).Credits) - ((*this).Current));
+            let mut adder: i32 = (((*this).Credits) - ((*this).Current));
             adder = (unsafe { ABS_1(adder) });
             adder >>= 5;
-            adder = ((unsafe { Bound_9((adder as i32), 1_i32, ((71) + (72))) }) as i64);
+            adder = (unsafe { Bound_9(adder, 1_i32, ((71) + (72))) });
             if (((*this).Current) > ((*this).Credits)) {
                 adder = -adder;
             }
@@ -218,7 +230,7 @@ impl CreditClass {
             (*this).Countdown = 1;
             if ((((*this).Current) - (adder)) != ((*this).Current)) {
                 (*this).IsAudible = (true as u32);
-                (*this).IsUp = (((adder) > (0_i64)) as u32);
+                (*this).IsUp = (((adder) > (0)) as u32);
             }
         }
         (*this).IsToRedraw = (true as u32);

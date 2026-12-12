@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // The closure `overlay.cpp` needs from the object model.
 //
 // `REDALERT/OVERLAY.CPP` is `OverlayClass`: `Init`, the pool `new`/`delete`,
@@ -415,7 +418,7 @@ class CellClass {
 
 		/* `CELL.CPP:2094-...`'s reached effect on this unit: the tiberium
 		** overlay data step. The scenario's ore values are not this unit. */
-		long Tiberium_Adjust(bool pregame=false)
+		cnc_long Tiberium_Adjust(bool pregame=false)
 		{
 			(void)pregame;
 			TiberiumAdjustCount++;

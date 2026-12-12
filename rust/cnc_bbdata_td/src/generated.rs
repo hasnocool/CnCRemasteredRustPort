@@ -155,7 +155,7 @@ impl Default for FileClass {
         unsafe {
             {
                 let mut __v: FileClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -186,7 +186,7 @@ impl Default for RawFileClass {
         unsafe {
             {
                 let mut __v: RawFileClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -457,7 +457,7 @@ unsafe impl<T> Sync for ClassSniper_4_SyncCell<T> {}
 unsafe impl<T> Send for ClassSniper_4_SyncCell<T> {}
 
 unsafe fn __static_init_ClassSniper_4() -> ClassSniper_4_SyncCell<BulletTypeClass> {
-    ClassSniper_4_SyncCell(unsafe { 
+    ClassSniper_4_SyncCell(unsafe {
         {
             let mut __v: BulletTypeClass = std::mem::zeroed();
             BulletTypeClass::construct(
@@ -485,7 +485,7 @@ unsafe fn __static_init_ClassSniper_4() -> ClassSniper_4_SyncCell<BulletTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -518,7 +518,7 @@ unsafe impl<T> Sync for ClassBullet_5_SyncCell<T> {}
 unsafe impl<T> Send for ClassBullet_5_SyncCell<T> {}
 
 unsafe fn __static_init_ClassBullet_5() -> ClassBullet_5_SyncCell<BulletTypeClass> {
-    ClassBullet_5_SyncCell(unsafe { 
+    ClassBullet_5_SyncCell(unsafe {
         {
             let mut __v: BulletTypeClass = std::mem::zeroed();
             BulletTypeClass::construct(
@@ -546,7 +546,7 @@ unsafe fn __static_init_ClassBullet_5() -> ClassBullet_5_SyncCell<BulletTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -579,7 +579,7 @@ unsafe impl<T> Sync for ClassSpreadfire_6_SyncCell<T> {}
 unsafe impl<T> Send for ClassSpreadfire_6_SyncCell<T> {}
 
 unsafe fn __static_init_ClassSpreadfire_6() -> ClassSpreadfire_6_SyncCell<BulletTypeClass> {
-    ClassSpreadfire_6_SyncCell(unsafe { 
+    ClassSpreadfire_6_SyncCell(unsafe {
         {
             let mut __v: BulletTypeClass = std::mem::zeroed();
             BulletTypeClass::construct(
@@ -607,7 +607,7 @@ unsafe fn __static_init_ClassSpreadfire_6() -> ClassSpreadfire_6_SyncCell<Bullet
             );
             __v
         }
-    
+
     })
 }
 
@@ -640,7 +640,7 @@ unsafe impl<T> Sync for ClassAPDS_7_SyncCell<T> {}
 unsafe impl<T> Send for ClassAPDS_7_SyncCell<T> {}
 
 unsafe fn __static_init_ClassAPDS_7() -> ClassAPDS_7_SyncCell<BulletTypeClass> {
-    ClassAPDS_7_SyncCell(unsafe { 
+    ClassAPDS_7_SyncCell(unsafe {
         {
             let mut __v: BulletTypeClass = std::mem::zeroed();
             BulletTypeClass::construct(
@@ -668,7 +668,7 @@ unsafe fn __static_init_ClassAPDS_7() -> ClassAPDS_7_SyncCell<BulletTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -701,7 +701,7 @@ unsafe impl<T> Sync for Class120mm_8_SyncCell<T> {}
 unsafe impl<T> Send for Class120mm_8_SyncCell<T> {}
 
 unsafe fn __static_init_Class120mm_8() -> Class120mm_8_SyncCell<BulletTypeClass> {
-    Class120mm_8_SyncCell(unsafe { 
+    Class120mm_8_SyncCell(unsafe {
         {
             let mut __v: BulletTypeClass = std::mem::zeroed();
             BulletTypeClass::construct(
@@ -729,7 +729,7 @@ unsafe fn __static_init_Class120mm_8() -> Class120mm_8_SyncCell<BulletTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -762,7 +762,7 @@ unsafe impl<T> Sync for ClassMissile_9_SyncCell<T> {}
 unsafe impl<T> Send for ClassMissile_9_SyncCell<T> {}
 
 unsafe fn __static_init_ClassMissile_9() -> ClassMissile_9_SyncCell<BulletTypeClass> {
-    ClassMissile_9_SyncCell(unsafe { 
+    ClassMissile_9_SyncCell(unsafe {
         {
             let mut __v: BulletTypeClass = std::mem::zeroed();
             BulletTypeClass::construct(
@@ -790,7 +790,7 @@ unsafe fn __static_init_ClassMissile_9() -> ClassMissile_9_SyncCell<BulletTypeCl
             );
             __v
         }
-    
+
     })
 }
 
@@ -823,7 +823,7 @@ unsafe impl<T> Sync for ClassMissile2_10_SyncCell<T> {}
 unsafe impl<T> Send for ClassMissile2_10_SyncCell<T> {}
 
 unsafe fn __static_init_ClassMissile2_10() -> ClassMissile2_10_SyncCell<BulletTypeClass> {
-    ClassMissile2_10_SyncCell(unsafe { 
+    ClassMissile2_10_SyncCell(unsafe {
         {
             let mut __v: BulletTypeClass = std::mem::zeroed();
             BulletTypeClass::construct(
@@ -851,7 +851,7 @@ unsafe fn __static_init_ClassMissile2_10() -> ClassMissile2_10_SyncCell<BulletTy
             );
             __v
         }
-    
+
     })
 }
 
@@ -884,7 +884,7 @@ unsafe impl<T> Sync for ClassPatriot_11_SyncCell<T> {}
 unsafe impl<T> Send for ClassPatriot_11_SyncCell<T> {}
 
 unsafe fn __static_init_ClassPatriot_11() -> ClassPatriot_11_SyncCell<BulletTypeClass> {
-    ClassPatriot_11_SyncCell(unsafe { 
+    ClassPatriot_11_SyncCell(unsafe {
         {
             let mut __v: BulletTypeClass = std::mem::zeroed();
             BulletTypeClass::construct(
@@ -912,7 +912,7 @@ unsafe fn __static_init_ClassPatriot_11() -> ClassPatriot_11_SyncCell<BulletType
             );
             __v
         }
-    
+
     })
 }
 
@@ -945,7 +945,7 @@ unsafe impl<T> Sync for ClassDragon_12_SyncCell<T> {}
 unsafe impl<T> Send for ClassDragon_12_SyncCell<T> {}
 
 unsafe fn __static_init_ClassDragon_12() -> ClassDragon_12_SyncCell<BulletTypeClass> {
-    ClassDragon_12_SyncCell(unsafe { 
+    ClassDragon_12_SyncCell(unsafe {
         {
             let mut __v: BulletTypeClass = std::mem::zeroed();
             BulletTypeClass::construct(
@@ -973,7 +973,7 @@ unsafe fn __static_init_ClassDragon_12() -> ClassDragon_12_SyncCell<BulletTypeCl
             );
             __v
         }
-    
+
     })
 }
 
@@ -1006,7 +1006,7 @@ unsafe impl<T> Sync for ClassFlame_13_SyncCell<T> {}
 unsafe impl<T> Send for ClassFlame_13_SyncCell<T> {}
 
 unsafe fn __static_init_ClassFlame_13() -> ClassFlame_13_SyncCell<BulletTypeClass> {
-    ClassFlame_13_SyncCell(unsafe { 
+    ClassFlame_13_SyncCell(unsafe {
         {
             let mut __v: BulletTypeClass = std::mem::zeroed();
             BulletTypeClass::construct(
@@ -1034,7 +1034,7 @@ unsafe fn __static_init_ClassFlame_13() -> ClassFlame_13_SyncCell<BulletTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -1067,7 +1067,7 @@ unsafe impl<T> Sync for ClassChem_14_SyncCell<T> {}
 unsafe impl<T> Send for ClassChem_14_SyncCell<T> {}
 
 unsafe fn __static_init_ClassChem_14() -> ClassChem_14_SyncCell<BulletTypeClass> {
-    ClassChem_14_SyncCell(unsafe { 
+    ClassChem_14_SyncCell(unsafe {
         {
             let mut __v: BulletTypeClass = std::mem::zeroed();
             BulletTypeClass::construct(
@@ -1095,7 +1095,7 @@ unsafe fn __static_init_ClassChem_14() -> ClassChem_14_SyncCell<BulletTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -1128,7 +1128,7 @@ unsafe impl<T> Sync for ClassNapalm_15_SyncCell<T> {}
 unsafe impl<T> Send for ClassNapalm_15_SyncCell<T> {}
 
 unsafe fn __static_init_ClassNapalm_15() -> ClassNapalm_15_SyncCell<BulletTypeClass> {
-    ClassNapalm_15_SyncCell(unsafe { 
+    ClassNapalm_15_SyncCell(unsafe {
         {
             let mut __v: BulletTypeClass = std::mem::zeroed();
             BulletTypeClass::construct(
@@ -1156,7 +1156,7 @@ unsafe fn __static_init_ClassNapalm_15() -> ClassNapalm_15_SyncCell<BulletTypeCl
             );
             __v
         }
-    
+
     })
 }
 
@@ -1189,7 +1189,7 @@ unsafe impl<T> Sync for ClassGrenade_16_SyncCell<T> {}
 unsafe impl<T> Send for ClassGrenade_16_SyncCell<T> {}
 
 unsafe fn __static_init_ClassGrenade_16() -> ClassGrenade_16_SyncCell<BulletTypeClass> {
-    ClassGrenade_16_SyncCell(unsafe { 
+    ClassGrenade_16_SyncCell(unsafe {
         {
             let mut __v: BulletTypeClass = std::mem::zeroed();
             BulletTypeClass::construct(
@@ -1217,7 +1217,7 @@ unsafe fn __static_init_ClassGrenade_16() -> ClassGrenade_16_SyncCell<BulletType
             );
             __v
         }
-    
+
     })
 }
 
@@ -1250,7 +1250,7 @@ unsafe impl<T> Sync for ClassLaser_17_SyncCell<T> {}
 unsafe impl<T> Send for ClassLaser_17_SyncCell<T> {}
 
 unsafe fn __static_init_ClassLaser_17() -> ClassLaser_17_SyncCell<BulletTypeClass> {
-    ClassLaser_17_SyncCell(unsafe { 
+    ClassLaser_17_SyncCell(unsafe {
         {
             let mut __v: BulletTypeClass = std::mem::zeroed();
             BulletTypeClass::construct(
@@ -1278,7 +1278,7 @@ unsafe fn __static_init_ClassLaser_17() -> ClassLaser_17_SyncCell<BulletTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -1311,7 +1311,7 @@ unsafe impl<T> Sync for ClassNukeUp_18_SyncCell<T> {}
 unsafe impl<T> Send for ClassNukeUp_18_SyncCell<T> {}
 
 unsafe fn __static_init_ClassNukeUp_18() -> ClassNukeUp_18_SyncCell<BulletTypeClass> {
-    ClassNukeUp_18_SyncCell(unsafe { 
+    ClassNukeUp_18_SyncCell(unsafe {
         {
             let mut __v: BulletTypeClass = std::mem::zeroed();
             BulletTypeClass::construct(
@@ -1339,7 +1339,7 @@ unsafe fn __static_init_ClassNukeUp_18() -> ClassNukeUp_18_SyncCell<BulletTypeCl
             );
             __v
         }
-    
+
     })
 }
 
@@ -1372,7 +1372,7 @@ unsafe impl<T> Sync for ClassNukeDown_19_SyncCell<T> {}
 unsafe impl<T> Send for ClassNukeDown_19_SyncCell<T> {}
 
 unsafe fn __static_init_ClassNukeDown_19() -> ClassNukeDown_19_SyncCell<BulletTypeClass> {
-    ClassNukeDown_19_SyncCell(unsafe { 
+    ClassNukeDown_19_SyncCell(unsafe {
         {
             let mut __v: BulletTypeClass = std::mem::zeroed();
             BulletTypeClass::construct(
@@ -1400,7 +1400,7 @@ unsafe fn __static_init_ClassNukeDown_19() -> ClassNukeDown_19_SyncCell<BulletTy
             );
             __v
         }
-    
+
     })
 }
 
@@ -1433,7 +1433,7 @@ unsafe impl<T> Sync for ClassHonestJohn_20_SyncCell<T> {}
 unsafe impl<T> Send for ClassHonestJohn_20_SyncCell<T> {}
 
 unsafe fn __static_init_ClassHonestJohn_20() -> ClassHonestJohn_20_SyncCell<BulletTypeClass> {
-    ClassHonestJohn_20_SyncCell(unsafe { 
+    ClassHonestJohn_20_SyncCell(unsafe {
         {
             let mut __v: BulletTypeClass = std::mem::zeroed();
             BulletTypeClass::construct(
@@ -1461,7 +1461,7 @@ unsafe fn __static_init_ClassHonestJohn_20() -> ClassHonestJohn_20_SyncCell<Bull
             );
             __v
         }
-    
+
     })
 }
 
@@ -1494,7 +1494,7 @@ unsafe impl<T> Sync for ClassHeadButt_21_SyncCell<T> {}
 unsafe impl<T> Send for ClassHeadButt_21_SyncCell<T> {}
 
 unsafe fn __static_init_ClassHeadButt_21() -> ClassHeadButt_21_SyncCell<BulletTypeClass> {
-    ClassHeadButt_21_SyncCell(unsafe { 
+    ClassHeadButt_21_SyncCell(unsafe {
         {
             let mut __v: BulletTypeClass = std::mem::zeroed();
             BulletTypeClass::construct(
@@ -1522,7 +1522,7 @@ unsafe fn __static_init_ClassHeadButt_21() -> ClassHeadButt_21_SyncCell<BulletTy
             );
             __v
         }
-    
+
     })
 }
 
@@ -1555,7 +1555,7 @@ unsafe impl<T> Sync for ClassTRexBite_22_SyncCell<T> {}
 unsafe impl<T> Send for ClassTRexBite_22_SyncCell<T> {}
 
 unsafe fn __static_init_ClassTRexBite_22() -> ClassTRexBite_22_SyncCell<BulletTypeClass> {
-    ClassTRexBite_22_SyncCell(unsafe { 
+    ClassTRexBite_22_SyncCell(unsafe {
         {
             let mut __v: BulletTypeClass = std::mem::zeroed();
             BulletTypeClass::construct(
@@ -1583,7 +1583,7 @@ unsafe fn __static_init_ClassTRexBite_22() -> ClassTRexBite_22_SyncCell<BulletTy
             );
             __v
         }
-    
+
     })
 }
 
@@ -1616,7 +1616,7 @@ unsafe impl<T> Sync for Pointers_3_SyncCell<T> {}
 unsafe impl<T> Send for Pointers_3_SyncCell<T> {}
 
 unsafe fn __static_init_Pointers_3() -> Pointers_3_SyncCell<[*const BulletTypeClass; 19]> {
-    Pointers_3_SyncCell(unsafe { 
+    Pointers_3_SyncCell(unsafe {
         [
             (&raw const (*ClassSniper_4_get_mut())
                 as *const BulletTypeClass),
@@ -1657,7 +1657,7 @@ unsafe fn __static_init_Pointers_3() -> Pointers_3_SyncCell<[*const BulletTypeCl
             (&raw const (*ClassTRexBite_22_get_mut())
                 as *const BulletTypeClass),
         ]
-    
+
     })
 }
 

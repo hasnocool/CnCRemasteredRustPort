@@ -142,7 +142,7 @@ PK_CHAIN_CASTS = (
 
 def restore_base_impl(text: str) -> str:
     """Put back the braces `patch_pipe_dispatch.py` dropped."""
-    text, n = re.subn(r"impl Straw \n(\s*pub unsafe fn Get_From_4)",
+    text, n = re.subn(r"impl Straw\n(\s*pub unsafe fn Get_From_4)",
                       r"impl Straw {\n\1", text, count=1)
     if n != 1:
         raise SystemExit("patch_mixfile_output: base impl open brace not found")
@@ -174,14 +174,6 @@ def emit_dispatch_shims(text: str) -> str:
             "patch_mixfile_output: emitted %d of %d dispatch shims"
             % (emitted, len(DISPATCHED_STRAWS)))
     return text
-
-
-def hoist_node_fields(text: str) -> str:
-    """Put the base's two links at the front of the derived struct."""
-    at = text.index(STRUCT)
-    at = text.index("{", at) + 1
-    return text[:at] + ("\n    pub NextNode: *mut GenericNode,\n"
-                        "    pub PrevNode: *mut GenericNode,") + text[at:]
 
 
 def init_node_links(text: str) -> str:
@@ -225,11 +217,11 @@ def fix_static_list(text: str) -> str:
         text = text.replace(old_init, new_init, 1)
     elif new_init in text:
         pass
-    elif "List_14_SyncCell(unsafe {  <List_MixFileClass_>::default() \n    })" in text:
+    elif "List_14_SyncCell(unsafe {  <List_MixFileClass_>::default()\n    })" in text:
         # The plain `default()` lowering, from before the two sentinels had a
         # linker to call.
         text = text.replace(
-            "List_14_SyncCell(unsafe {  <List_MixFileClass_>::default() \n    })",
+            "List_14_SyncCell(unsafe {  <List_MixFileClass_>::default()\n    })",
             new_init, 1)
     else:
         raise SystemExit("patch_mixfile_output: the static List body is unrecognised")
@@ -712,7 +704,15 @@ def main() -> int:
     text = emit_dispatch_shims(text)
 
     # 3/4/5. the base's links, the node prefix, and the list's sentinels.
-    text = hoist_node_fields(text)
+    # NextNode/PrevNode hoisted by normalize --hierarchy (explicit GenericNode
+    # pair); publish them as the old reinjection did (lib.rs reads them).
+    for _field in ("NextNode", "PrevNode"):
+        text, _n = re.subn(
+            r"(pub struct MixFileClass \{[^}]*?\n\s*)%s:" % _field,
+            r"\1pub %s:" % _field, text, count=1, flags=re.S)
+        if _n != 1:
+            raise SystemExit(
+                "patch_mixfile_output: MixFileClass.%s not hoisted exactly once" % _field)
     node_impl_at = text.index("impl Node_MixFileClass_ {")
     node_end = text.index("\n}\n", text.index("{", node_impl_at))
     text = text[:node_end] + "\n" + NODE_EXTRA + text[node_end + 3:]

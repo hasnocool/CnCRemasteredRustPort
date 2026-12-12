@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // The closure `terrain.cpp` (Tiberian Dawn) needs from the object model.
 //
 // `TIBERIANDAWN/TERRAIN.CPP` includes `function.h` (the umbrella) and
@@ -285,7 +288,7 @@ inline ShapeFlags_Type operator|(ShapeFlags_Type a, ShapeFlags_Type b)
 extern bool GameActive;
 extern bool Debug_Map;
 extern bool IsTheaterShape;
-extern long Frame;
+extern cnc_long Frame;
 
 inline COORDINATE XY_Coord(int x, int y)
 {
@@ -400,8 +403,8 @@ class StageClass {
 	public:
 		unsigned Stage;
 		int Rate;
-		long TimerStarted;
-		long TimerDelay;
+		cnc_long TimerStarted;
+		cnc_long TimerDelay;
 
 		StageClass(void) : Stage(0), Rate(0), TimerStarted(Frame), TimerDelay(0) {}
 		int Fetch_Stage(void) const { return (int)Stage; }
@@ -412,8 +415,8 @@ class StageClass {
 			TimerDelay = rate;
 			Rate = rate;
 		}
-		long Timer_Time(void) const {
-			long remain = TimerDelay - (Frame - TimerStarted);
+		cnc_long Timer_Time(void) const {
+			cnc_long remain = TimerDelay - (Frame - TimerStarted);
 			if (remain < 0) remain = 0;
 			return remain;
 		}
@@ -540,7 +543,7 @@ class MapClass {
 extern MapClass Map;
 
 struct RuleStub {
-	long GrowthRate;
+	cnc_long GrowthRate;
 };
 extern RuleStub Rule;
 
@@ -581,7 +584,7 @@ struct OptionsStub {
 	int Normalize_Delay(int delay);
 };
 extern OptionsStub Options;
-extern long ShapeBufferSize;
+extern cnc_long ShapeBufferSize;
 
 int Random(void);
 int IRandom(int minval, int maxval);

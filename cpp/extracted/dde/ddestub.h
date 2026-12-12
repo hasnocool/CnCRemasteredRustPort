@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // The Win32 DDEML surface `REDALERT/DDE.CPP` reaches -- the Red Alert copy.
 //
 // `DDE.CPP` includes <windows.h> (the repo shim, type-only) and "dde.h".
@@ -52,10 +55,10 @@ HDDEDATA DdeClientTransaction(LPBYTE pData, DWORD cbDataSize, HCONV hConv,
 ** identical tokens). */
 struct CNC_DDE_Record {
 	int UninitCalls;
-	unsigned long UninitId;
+	cnc_ulong UninitId;
 	int UninitResult;
 	int ConnectCalls;
-	unsigned long ConnectId;
+	cnc_ulong ConnectId;
 	void *ConnectName;
 	void *ConnectTopic;
 	void *ConnectContext;
@@ -64,12 +67,12 @@ struct CNC_DDE_Record {
 	void *DisconnectHandle;
 	int DisconnectResult;
 	int TransactCalls;
-	unsigned long TransactLen;
+	cnc_ulong TransactLen;
 	void *TransactConv;
 	void *TransactTopic;
 	unsigned TransactFormat;
 	unsigned TransactType;
-	unsigned long TransactTimeout;
+	cnc_ulong TransactTimeout;
 	void *TransactResult;
 	unsigned char TransactData[64];
 	int TransactDataLen;

@@ -13,7 +13,7 @@ cd "$root"
 # cpp2rust shells out to rustfmt; make sure cargo's bin dir is on PATH.
 export PATH="$HOME/.cargo/bin:$PATH"
 
-cpp2rust="${CPP2RUST:-/tmp/opencode/cpp2rust/build/cpp2rust/cpp2rust}"
+cpp2rust="${CPP2RUST:-$root/tools/run_cpp2rust.sh}"
 if [[ ! -x "$cpp2rust" ]]; then
   echo "cpp2rust not found at $cpp2rust (set CPP2RUST=...)" >&2
   exit 1
@@ -35,6 +35,7 @@ json.dump(
 PY
 
 echo "==> translating"
+find "$root/cpp/extracted/random" \( -name '*.cpp' -o -name '*.h' -o -name '*.hpp' \) -print0 | xargs -0 -r python3 "$root/tools/cnc_long.py"
 rm -f random.raw.rs
 "$cpp2rust" --model=unsafe --dir=. -o random.raw.rs
 cd "$root"

@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // The closure `mapsel_td.cpp` needs from the object model -- the Tiberian
 // Dawn copy.
 //
@@ -469,7 +472,7 @@ struct CNC_MapselTD_Record {
 	int MouseStateCalls;
 	int Overflow;
 	int DelayCalls;
-	long DelayTotal;
+	cnc_long DelayTotal;
 	int CallbackCalls;
 	int KeyboardClears;
 	int KeyboardChecks;
@@ -649,7 +652,7 @@ int Get_Mouse_X(void);
 int Get_Mouse_Y(void);
 int Get_Mouse_State(void);
 void Play_Sample(void const * sample, int volume, int priority);
-void * Open_Animation(char const * name, char * buffer, long size, WSAOpenType flags, unsigned char * pal);
+void * Open_Animation(char const * name, char * buffer, cnc_long size, WSAOpenType flags, unsigned char * pal);
 int Get_Animation_Frame_Count(void * handle);
 void Animate_Frame(void * handle, GraphicBufferClass & page, int frame);
 void Close_Animation(void * handle);

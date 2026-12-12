@@ -29,7 +29,7 @@ impl Default for LinkClass {
         unsafe {
             {
                 let mut __v: LinkClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -209,7 +209,7 @@ pub unsafe fn Delete_List(&mut self) {
             {
                 let mut __p = temp;
                 if !__p.is_null() {
-                    
+
                     ::std::mem::drop(Box::from_raw(__p))
                 }
             };
@@ -440,7 +440,7 @@ unsafe impl<T> Sync for StuckOn_4_SyncCell<T> {}
 unsafe impl<T> Send for StuckOn_4_SyncCell<T> {}
 
 pub unsafe fn __static_init_StuckOn_4() -> StuckOn_4_SyncCell<*mut GadgetClass> {
-    StuckOn_4_SyncCell(unsafe {  std::ptr::null_mut() 
+    StuckOn_4_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -473,7 +473,7 @@ unsafe impl<T> Sync for LastList_5_SyncCell<T> {}
 unsafe impl<T> Send for LastList_5_SyncCell<T> {}
 
 pub unsafe fn __static_init_LastList_5() -> LastList_5_SyncCell<*mut GadgetClass> {
-    LastList_5_SyncCell(unsafe {  std::ptr::null_mut() 
+    LastList_5_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -506,7 +506,7 @@ unsafe impl<T> Sync for Focused_6_SyncCell<T> {}
 unsafe impl<T> Send for Focused_6_SyncCell<T> {}
 
 pub unsafe fn __static_init_Focused_6() -> Focused_6_SyncCell<*mut GadgetClass> {
-    Focused_6_SyncCell(unsafe {  std::ptr::null_mut() 
+    Focused_6_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 

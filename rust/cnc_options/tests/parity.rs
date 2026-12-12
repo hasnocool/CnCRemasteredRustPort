@@ -27,6 +27,7 @@ fn the_constructor_pins_the_shipped_defaults() {
     assert_eq!(options.scroll_rate(), 3);
     assert_eq!(options.volume_raw(), VOLUME_RAW);
     assert_eq!(options.score_volume_raw(), SCORE_VOLUME_RAW);
+    assert_eq!(options.multi_score_volume_raw(), 0);
     assert_eq!(options.brightness_raw(), FIXED_HALF_RAW);
     assert_eq!(options.tint_raw(), FIXED_HALF_RAW);
     assert_eq!(options.saturation_raw(), FIXED_HALF_RAW);
@@ -149,11 +150,11 @@ fn load_settings_reads_the_ini_even_without_a_file() {
     let _guard = serial();
     let mut options = Options::new();
     // `OPTIONS.CPP:564-567` loads the file unconditionally: there is no
-    // `Is_Available` early return, so all 62 keys are read either way.
+    // `Is_Available` early return, so all 63 keys are read either way.
     set_file_available(false);
     options.load_settings();
     assert_eq!(options.game_speed(), 3);
-    assert_eq!(cnc_options::record().IniReads, 62);
+    assert_eq!(cnc_options::record().IniReads, 63);
     assert_eq!(cnc_options::record().IniLoads, 1);
 }
 
@@ -179,9 +180,9 @@ fn load_settings_round_trips_the_ini_values() {
     assert!(!options.is_score_shuffle());
     assert!(options.is_palette_scroll());
     assert_eq!(slow_palette(), 0);
-    // `OPTIONS.CPP:564-712`: 13 `Options` keys + 49 `DOSHotkeys` keys (the
-    // two `FIXIT_VERSION_3` reads are not compiled in) = 62.
-    assert_eq!(cnc_options::record().IniReads, 62);
+    // `OPTIONS.CPP:564-712`: 13 `Options` keys + 49 `DOSHotkeys` keys +
+    // the `FIXIT_VERSION_3` `MultiplayerScoreVolume` read = 63.
+    assert_eq!(cnc_options::record().IniReads, 63);
     assert_eq!(cnc_options::record().IniLoads, 1);
 }
 
@@ -215,10 +216,10 @@ fn save_settings_writes_the_shipped_keys() {
     set_file_available(false);
     options.save_settings();
 
-    // `OPTIONS.CPP:716-820`: 2 ints + 6 fixed + 4 bools + 49 hotkeys = 61.
-    // (The `FIXIT_VERSION_3` duplicate ScoreVolume put and the
-    // MultiplayerScoreVolume put are not compiled in.)
-    assert_eq!(cnc_options::record().IniPuts, 61);
+    // `OPTIONS.CPP:716-820`: 2 ints + 7 fixed + 4 bools + 49 hotkeys = 62.
+    // (Under the default GAME_NORMAL session the FIXIT_VERSION_3
+    // ScoreVolume put and the MultiplayerScoreVolume put both run.)
+    assert_eq!(cnc_options::record().IniPuts, 62);
     assert_eq!(cnc_options::record().IniSaves, 1);
     assert_eq!(ini_lookup_int("Options", "GameSpeed"), 3);
     assert_eq!(ini_lookup_int("Options", "ScrollRate"), 3);
@@ -227,6 +228,8 @@ fn save_settings_writes_the_shipped_keys() {
         ini_lookup_fixed_raw("Options", "ScoreVolume"),
         SCORE_VOLUME_RAW
     );
+    // FIXIT_VERSION_3: the multiplayer score volume default ("0").
+    assert_eq!(ini_lookup_fixed_raw("Options", "MultiplayerScoreVolume"), 0);
     assert_eq!(
         ini_lookup_fixed_raw("Options", "Brightness"),
         FIXED_HALF_RAW

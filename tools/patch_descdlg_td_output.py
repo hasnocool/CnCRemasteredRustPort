@@ -11,26 +11,21 @@ constructor bodies, the shipped ``Add_Tail``/``Draw_All``/``Draw_Me`` bodies,
 the ``AllSurfaces.SurfacesRestored`` redraw, and a scripted key source in
 place of the game input loop.
 
-cpp2rust does not emit the base/derived markers that
-``normalize_cpp2rust.py`` hoists fields from, so this post-pass performs the
-same flatten at the Rust level for the four derived gadget classes, then
+``normalize_cpp2rust.py`` hoists fields from via ``hierarchy.json``
+(hoist_only pairs in ``prepare_descdlg_td.py``), so this post-pass
 restores the base initialisers the translation cannot see:
 
-1. **The flattened prefixes.** ``ControlClass`` gets the whole
-   ``GadgetClass`` prefix; ``ToggleClass`` gets ``ControlClass``'s; and
-   ``TextButtonClass``/``EditClass`` get theirs. The field order is the shipped
-   base-then-owned order, so a derived pointer is a valid base pointer.
-2. **The base initialisers.** The raw ``construct`` functions only initialise
+1. **The base initialisers.** The raw ``construct`` functions only initialise
    the struct's own fields. Each gets its shipped base-constructor call,
    transcribed: ``ControlClass`` -> ``GadgetClass``; ``ToggleClass`` ->
    ``ControlClass(id, x, y, w, h, LEFTPRESS|LEFTRELEASE, true)``;
    ``TextButtonClass`` -> ``ToggleClass(id, x, y, w, h)``; ``EditClass`` ->
    ``ControlClass(id, x, y, w, h, LEFTPRESS)``.
-3. **The qualified base calls.** The flattened layout is identical, so the
+2. **The qualified base calls.** The flattened layout is identical, so the
    ``GadgetClass::Flag_To_Redraw`` calls inside the two ``Set_Text`` bodies and
    every ``Add_Tail``/``Draw_All``/``Input`` call in ``Process`` simply cast
    the derived pointer to the base pointer.
-4. **The closure.** The window layer, the display surface
+3. **The closure.** The window layer, the display surface
    (``SeenBuff.Get_Width()``/``Get_Height()`` and
    ``AllSurfaces.SurfacesRestored``), the font measurements, the text resource
    lookup, ``strtrim`` and the input source are routed onto the crate's
@@ -50,54 +45,6 @@ import re
 import sys
 from pathlib import Path
 
-# The flattened base prefixes, in shipped base-then-owned order.
-GADGET_FIELDS = (
-    "    pub X: i32,\n"
-    "    pub Y: i32,\n"
-    "    pub Width: i32,\n"
-    "    pub Height: i32,\n"
-    "    pub Flags: u32,\n"
-    "    pub IsToRepaint: u32,\n"
-    "    pub IsSticky: u32,\n"
-    "    pub IsDisabled: u32,\n"
-    "    pub Next: *mut GadgetClass,\n"
-    "    pub Prev: *mut GadgetClass,\n"
-    "    pub CNC_Kind: u32,\n"
-    "    pub CNC_ID: u32,\n"
-)
-
-CONTROL_FIELDS = GADGET_FIELDS + (
-    "    pub ID: u32,\n"
-    "    pub Peer: *mut GadgetClass,\n"
-)
-
-TOGGLE_EXTRA = (
-    "    pub IsPressed: u32,\n"
-    "    pub IsOn: u32,\n"
-    "    pub IsToggleType: u32,\n"
-)
-
-TOGGLE_FIELDS = CONTROL_FIELDS + TOGGLE_EXTRA
-
-TEXTBUTTON_EXTRA = (
-    "    pub IsBlackBorder: u32,\n"
-    "    pub String: *const c_char,\n"
-    "    pub PrintFlags: u16,\n"
-)
-
-TEXTBUTTON_FIELDS = TOGGLE_FIELDS + TEXTBUTTON_EXTRA
-
-EDIT_EXTRA = (
-    "    pub TextFlags: u16,\n"
-    "    pub EditFlags: EditClass_EditStyle,\n"
-    "    pub String: *mut c_char,\n"
-    "    pub MaxLength: i32,\n"
-    "    pub Length: i32,\n"
-    "    pub Color: i32,\n"
-    "    pub IsReadOnly: i32,\n"
-)
-
-EDIT_FIELDS = CONTROL_FIELDS + EDIT_EXTRA
 
 RECORDER_REPLACEMENTS = (
     (r"CNC_Record_AddTail_\d+", "crate::rec_add_tail"),
@@ -129,15 +76,6 @@ def replace_once(text: str, old: str, new: str, what: str) -> str:
     return text.replace(old, new, 1)
 
 
-def replace_struct(text: str, name: str, fields: str) -> str:
-    pattern = re.compile(
-        r"pub struct %s \{\n(?:    (?:pub )?[^\n]*\n)*\}" % name)
-    matches = pattern.findall(text)
-    if len(matches) != 1:
-        raise SystemExit(
-            "patch_descdlg_td_output: the %s struct occurs %d times, expected once"
-            % (name, len(matches)))
-    return pattern.sub("pub struct %s {\n%s}" % (name, fields), text, count=1)
 
 
 def assert_shape(text: str) -> None:
@@ -207,12 +145,6 @@ def assert_shape(text: str) -> None:
             "patch_descdlg_td_output: expected exactly one Input call")
 
 
-def flatten_structs(text: str) -> str:
-    text = replace_struct(text, "ControlClass", CONTROL_FIELDS)
-    text = replace_struct(text, "ToggleClass", TOGGLE_FIELDS)
-    text = replace_struct(text, "TextButtonClass", TEXTBUTTON_FIELDS)
-    text = replace_struct(text, "EditClass", EDIT_FIELDS)
-    return text
 
 
 def restore_base_constructors(text: str) -> str:
@@ -363,7 +295,6 @@ def main() -> int:
     source = Path(sys.argv[1])
     text = source.read_text()
     assert_shape(text)
-    text = flatten_structs(text)
     text = restore_base_constructors(text)
     text = fix_gadget_constructor(text)
     text = flatten_calls(text)

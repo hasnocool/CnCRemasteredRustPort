@@ -868,6 +868,10 @@ impl fixed {
 }
 static mut buffer_35: std::cell::LazyCell<[libc::c_char; 32]> =
     std::cell::LazyCell::new(|| unsafe { [(0 as libc::c_char); 32] });
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub type GameType = libc::c_char;
 pub const GameType_GAME_NORMAL: GameType = 0;
 pub const GameType_GAME_LAN: GameType = 1;
@@ -896,8 +900,8 @@ pub unsafe fn Cell_Y_37(mut c: i16) -> i32 {
 pub unsafe fn XY_Cell_38(mut x: i32, mut y: i32) -> i16 {
     return (((((((y) & (127)) as u16) as i32) << (7)) | ((((x) & (127)) as u16) as i32)) as i16);
 }
-pub unsafe fn Cell_Coord_39(mut c: i16) -> u64 {
-    return (c as u64);
+pub unsafe fn Cell_Coord_39(mut c: i16) -> u32 {
+    return (c as u32);
 }
 pub type VQType = i32;
 pub const VQType_VQ_NONE: VQType = -1;
@@ -1797,7 +1801,7 @@ pub unsafe fn _stricmp_86(mut a: *const libc::c_char, mut b: *const libc::c_char
 #[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
 pub struct ObjectClass {
     pub CNC_UnlimboCalls: i32,
-    pub CNC_LastUnlimboCoord: u64,
+    pub CNC_LastUnlimboCoord: u32,
     pub IsInLimbo: bool,
     pub Strength: i32,
 }
@@ -1805,7 +1809,7 @@ impl ObjectClass {
     pub unsafe fn What_Am_I(this: *mut Self) -> i32 {
         return 0;
     }
-    pub unsafe fn Unlimbo(this: *mut Self, mut c: u64, mut _a1: DirType) -> bool {
+    pub unsafe fn Unlimbo(this: *mut Self, mut c: u32, mut _a1: DirType) -> bool {
         (*this).CNC_UnlimboCalls.postfix_inc();
         (*this).CNC_LastUnlimboCoord = c;
         return false;
@@ -1815,7 +1819,7 @@ impl ObjectClass {
 impl DefaultConstructibleUnsafe for ObjectClass {
     unsafe fn default_constructor(this: *mut Self) {
         (&raw mut (*this).CNC_UnlimboCalls).write(0);
-        (&raw mut (*this).CNC_LastUnlimboCoord).write(0_u64);
+        (&raw mut (*this).CNC_LastUnlimboCoord).write(0_u32);
         (&raw mut (*this).IsInLimbo).write(false);
         (&raw mut (*this).Strength).write(0);
     }
@@ -1909,7 +1913,7 @@ pub struct HouseClass {
     pub IsStarted: bool,
     pub IQ: i32,
     pub IsDefeated: bool,
-    pub Center: u64,
+    pub Center: u32,
 }
 impl HouseClass {
     pub unsafe fn Assign_Handicap(this: *mut Self, mut d: DiffType) {
@@ -1962,7 +1966,7 @@ impl DefaultConstructibleUnsafe for HouseClass {
         (&raw mut (*this).IsStarted).write(false);
         (&raw mut (*this).IQ).write(0);
         (&raw mut (*this).IsDefeated).write(false);
-        (&raw mut (*this).Center).write(0_u64);
+        (&raw mut (*this).Center).write(0_u32);
     }
 }
 impl Default for HouseClass {
@@ -2321,7 +2325,7 @@ impl BuildingClass {
     pub unsafe fn What_Am_I(this: *mut Self) -> i32 {
         return (RTTIType_RTTI_BUILDING as i32);
     }
-    pub unsafe fn Unlimbo(this: *mut Self, mut _a0: u64, mut _a1: DirType) -> bool {
+    pub unsafe fn Unlimbo(this: *mut Self, mut _a0: u32, mut _a1: DirType) -> bool {
         return false;
     }
 }
@@ -3106,11 +3110,11 @@ impl CDTimerClass_FrameTimerClass_ {}
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
 pub struct RandomClass {
-    pub Seed: u64,
+    pub Seed: u32,
 }
 impl DefaultConstructibleUnsafe for RandomClass {
     unsafe fn default_constructor(this: *mut Self) {
-        (&raw mut (*this).Seed).write(0_u64);
+        (&raw mut (*this).Seed).write(0_u32);
     }
 }
 impl Default for RandomClass {
@@ -3341,7 +3345,7 @@ impl MapClass {
         return 0_i16;
     }
     pub unsafe fn Init_Clear(this: *mut Self) {}
-    pub unsafe fn Set_Tactical_Position(this: *mut Self, mut _a0: u64) {}
+    pub unsafe fn Set_Tactical_Position(this: *mut Self, mut _a0: u32) {}
     pub unsafe fn All_To_Look(this: *mut Self, mut _a0: *mut HouseClass, mut _a1: bool) {}
     pub unsafe fn operator_index(this: *mut Self, mut c: i16) -> *mut CellClass {
         return &mut (*this).cells[(c as u16) as usize];
@@ -4093,6 +4097,14 @@ pub static mut RunningAsDLL_54: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { false });
 pub static mut NewINIFormat_74: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0_i32 });
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 impl HeapStub_BuildingClass_ptr_ {
     pub unsafe fn Count(this: *mut Self) -> i32 {
         return (*this).count;

@@ -167,6 +167,7 @@ pub struct GaugeClass {
     pub IsToRepaint: u32,
     pub IsSticky: u32,
     pub IsDisabled: u32,
+
     pub ID: u32,
     pub Peer: *mut GadgetClass,
 
@@ -451,8 +452,10 @@ pub struct TriColorGaugeClass {
     pub IsToRepaint: u32,
     pub IsSticky: u32,
     pub IsDisabled: u32,
+
     pub ID: u32,
     pub Peer: *mut GadgetClass,
+
     pub IsColorized: u32,
     pub HasThumb: u32,
     pub IsHorizontal: u32,
@@ -724,7 +727,7 @@ unsafe impl<T> Sync for StuckOn_5_SyncCell<T> {}
 unsafe impl<T> Send for StuckOn_5_SyncCell<T> {}
 
 unsafe fn __static_init_StuckOn_5() -> StuckOn_5_SyncCell<*mut GadgetClass> {
-    StuckOn_5_SyncCell(unsafe {  std::ptr::null_mut() 
+    StuckOn_5_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -757,7 +760,7 @@ unsafe impl<T> Sync for SeenBuff_1_SyncCell<T> {}
 unsafe impl<T> Send for SeenBuff_1_SyncCell<T> {}
 
 unsafe fn __static_init_SeenBuff_1() -> SeenBuff_1_SyncCell<GraphicViewPortClass> {
-    SeenBuff_1_SyncCell(unsafe {  <GraphicViewPortClass>::default() 
+    SeenBuff_1_SyncCell(unsafe {  <GraphicViewPortClass>::default()
     })
 }
 
@@ -790,7 +793,7 @@ unsafe impl<T> Sync for OtherPage_11_SyncCell<T> {}
 unsafe impl<T> Send for OtherPage_11_SyncCell<T> {}
 
 unsafe fn __static_init_OtherPage_11() -> OtherPage_11_SyncCell<GraphicViewPortClass> {
-    OtherPage_11_SyncCell(unsafe {  <GraphicViewPortClass>::default() 
+    OtherPage_11_SyncCell(unsafe {  <GraphicViewPortClass>::default()
     })
 }
 
@@ -823,10 +826,10 @@ unsafe impl<T> Sync for LogicPage_0_SyncCell<T> {}
 unsafe impl<T> Send for LogicPage_0_SyncCell<T> {}
 
 unsafe fn __static_init_LogicPage_0() -> LogicPage_0_SyncCell<*mut GraphicViewPortClass> {
-    LogicPage_0_SyncCell(unsafe { 
+    LogicPage_0_SyncCell(unsafe {
         (&raw mut (*SeenBuff_1_get_mut())
             as *mut GraphicViewPortClass)
-    
+
     })
 }
 
@@ -859,7 +862,7 @@ unsafe impl<T> Sync for CNC_Gauge_MouseX_12_SyncCell<T> {}
 unsafe impl<T> Send for CNC_Gauge_MouseX_12_SyncCell<T> {}
 
 unsafe fn __static_init_CNC_Gauge_MouseX_12() -> CNC_Gauge_MouseX_12_SyncCell<i32> {
-    CNC_Gauge_MouseX_12_SyncCell(unsafe {  0 
+    CNC_Gauge_MouseX_12_SyncCell(unsafe {  0
     })
 }
 
@@ -892,7 +895,7 @@ unsafe impl<T> Sync for CNC_Gauge_MouseY_13_SyncCell<T> {}
 unsafe impl<T> Send for CNC_Gauge_MouseY_13_SyncCell<T> {}
 
 unsafe fn __static_init_CNC_Gauge_MouseY_13() -> CNC_Gauge_MouseY_13_SyncCell<i32> {
-    CNC_Gauge_MouseY_13_SyncCell(unsafe {  0 
+    CNC_Gauge_MouseY_13_SyncCell(unsafe {  0
     })
 }
 
@@ -950,7 +953,7 @@ unsafe impl<T> Sync for Record_14_SyncCell<T> {}
 unsafe impl<T> Send for Record_14_SyncCell<T> {}
 
 unsafe fn __static_init_Record_14() -> Record_14_SyncCell<CNC_Gauge_Record> {
-    Record_14_SyncCell(unsafe {  <CNC_Gauge_Record>::default() 
+    Record_14_SyncCell(unsafe {  <CNC_Gauge_Record>::default()
     })
 }
 

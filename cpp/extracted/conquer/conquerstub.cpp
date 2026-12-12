@@ -1,3 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // Closure definitions for REDALERT/CONQUER.CPP (cnc_conquer).
 #include "conquerstub.h"
 int CNC_Rec_Select = 0;
@@ -91,8 +96,8 @@ bool ConnectionLost = false;
 bool SpawnedFromWChat = false;
 bool IsVQ640 = false;
 int SampleType = 0;
-unsigned long Frame = 0;
-unsigned long TickCount = 0;
+cnc_ulong Frame = 0;
+cnc_ulong TickCount = 0;
 int FrameTimer = 0;
 int SpareTicks = 0;
 SpecialDialogType SpecialDialog = SDLG_NONE;
@@ -323,18 +328,18 @@ bool Spawn_WChat(bool) { return false; }
 int Get_Build_Frame_Width(void const *) { return 0; }
 int Get_Build_Frame_Height(void const *) { return 0; }
 int Get_Build_Frame_Count(void const *) { return 0; }
-unsigned long Build_Frame(void const *, int, void *) { return 0; }
+cnc_ulong Build_Frame(void const *, int, void *) { return 0; }
 void Buffer_Frame_To_Page(int, int, int, int, unsigned char *, GraphicViewPortClass &, int, void const *, void const *, int, int) {}
 void Buffer_Frame_To_Page(int, int, int, int, unsigned char *, GraphicViewPortClass &, int, void const *, int, int) {}
 void Buffer_Frame_To_Page(int, int, int, int, unsigned char *, GraphicViewPortClass &, int, void const *, int) {}
 void Buffer_Frame_To_Page(int, int, int, int, unsigned char *, GraphicViewPortClass &, int, int) {}
-BOOL GetVolumeInformation(char const *, char *, unsigned long, unsigned long *, unsigned long *, unsigned long *, char *, unsigned long) { return 0; }
-HANDLE CreateFile(char const *, unsigned long, unsigned long, void *, unsigned long, unsigned long, HANDLE) { return INVALID_HANDLE_VALUE; }
+BOOL GetVolumeInformation(char const *, char *, cnc_ulong, cnc_ulong *, cnc_ulong *, cnc_ulong *, char *, cnc_ulong) { return 0; }
+HANDLE CreateFile(char const *, cnc_ulong, cnc_ulong, void *, cnc_ulong, cnc_ulong, HANDLE) { return INVALID_HANDLE_VALUE; }
 BOOL CloseHandle(HANDLE) { return 1; }
-unsigned long GetLastError(void) { return 0; }
-extern void DLL_Draw_Intercept(int, int, int, int, int, int, ObjectClass const *, DirType, long, char const *, char);
+cnc_ulong GetLastError(void) { return 0; }
+extern void DLL_Draw_Intercept(int, int, int, int, int, int, ObjectClass const *, DirType, cnc_long, char const *, char);
 extern void DLL_Draw_Pip_Intercept(ObjectClass const *, int);
-void DLL_Draw_Intercept(int, int, int, int, int, int, ObjectClass const *, DirType, long, char const *, char) { CNC_Rec_DLLDraw++; }
+void DLL_Draw_Intercept(int, int, int, int, int, int, ObjectClass const *, DirType, cnc_long, char const *, char) { CNC_Rec_DLLDraw++; }
 void DLL_Draw_Pip_Intercept(ObjectClass const *, int) { CNC_Rec_DLLDraw++; }
 
 void * Get_Shape_Header_Data(void * ptr) { return ptr; }

@@ -273,7 +273,7 @@ pub fn set_record_techno_can_demolish_return(value: i32) {
 
 pub fn rec_set_frame(value: i64) {
     unsafe {
-        *std::cell::LazyCell::force_mut(&mut *&raw mut generated::Frame_17) = value;
+        *std::cell::LazyCell::force_mut(&mut *&raw mut generated::Frame_17) = value as i32;
     }
 }
 pub fn rec_set_player_ptr(value: *mut HouseClass) {
@@ -767,7 +767,7 @@ impl FootOutList {
             r.OutListAdd_LastType = (*event).Type as i32;
             r.OutListAdd_LastHouse = (*event).House as i32;
             r.OutListAdd_LastCoord = (*event).Coord;
-            r.OutListAdd_LastData = (*event).Data;
+            r.OutListAdd_LastData = (*event).Data as i64;
         }
     }
 }
@@ -805,9 +805,9 @@ impl FootClass {
         (&raw mut (*this).Group).write(0_u8);
         (&raw mut (*this).Member).write(std::ptr::null_mut());
         (&raw mut (*this).Path).write([(0 as c_char); 9]);
-        TCountDownTimerClass::construct(&raw mut (*this).PathDelay, 0_i64);
+        TCountDownTimerClass::construct(&raw mut (*this).PathDelay, 0_i32);
         (&raw mut (*this).TryTryAgain).write(0_i32);
-        TCountDownTimerClass::construct(&raw mut (*this).BaseAttackTimer, 0_i64);
+        TCountDownTimerClass::construct(&raw mut (*this).BaseAttackTimer, 0_i32);
         (&raw mut (*this).HeadToCoord).write(0_u32);
         (*this).IsDriving = false as u32;
         (*this).IsInitiated = false as u32;
@@ -825,7 +825,7 @@ impl FootClass {
         (*this).Team = std::ptr::null_mut();
         (*this).PathDelay = {
             let mut t: TCountDownTimerClass = std::mem::zeroed();
-            TCountDownTimerClass::construct(&raw mut t, 0_i64);
+            TCountDownTimerClass::construct(&raw mut t, 0_i32);
             t
         };
         (*this).TryTryAgain = 10;
@@ -852,9 +852,9 @@ impl FootClass {
         (&raw mut (*this).Group).write(0_u8);
         (&raw mut (*this).Member).write(std::ptr::null_mut());
         (&raw mut (*this).Path).write([(0 as c_char); 9]);
-        TCountDownTimerClass::construct(&raw mut (*this).PathDelay, 0_i64);
+        TCountDownTimerClass::construct(&raw mut (*this).PathDelay, 0_i32);
         (&raw mut (*this).TryTryAgain).write(0_i32);
-        TCountDownTimerClass::construct(&raw mut (*this).BaseAttackTimer, 0_i64);
+        TCountDownTimerClass::construct(&raw mut (*this).BaseAttackTimer, 0_i32);
         (&raw mut (*this).HeadToCoord).write(0_u32);
         (*this).Member = std::ptr::null_mut();
         (*this).Team = std::ptr::null_mut();
@@ -872,7 +872,7 @@ impl FootClass {
         (*this).HeadToCoord = 0_u32;
         (*this).PathDelay = {
             let mut t: TCountDownTimerClass = std::mem::zeroed();
-            TCountDownTimerClass::construct(&raw mut t, 0_i64);
+            TCountDownTimerClass::construct(&raw mut t, 0_i32);
             t
         };
         (*this).Group = -1_i32 as u8;
@@ -1602,8 +1602,8 @@ pub unsafe extern "C" fn cnc_drive_td_house_set_blitz_time(
     started: i64,
     delay: i64,
 ) {
-    (*house).BlitzTime.Started = started;
-    (*house).BlitzTime.DelayTime = delay;
+    (*house).BlitzTime.Started = started as i32;
+    (*house).BlitzTime.DelayTime = delay as i32;
 }
 
 #[no_mangle]

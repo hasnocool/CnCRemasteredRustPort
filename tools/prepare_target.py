@@ -30,6 +30,7 @@ Idempotent: every rewrite is guarded and the *post* state is asserted.
 
 Usage: prepare_target.py [DIR]
 """
+import json
 import re
 import subprocess
 import sys
@@ -362,6 +363,45 @@ def main() -> int:
     assert_closure(root)
     compile_one(root, "target.cpp")
     compile_one(root, "targetstub.cpp")
+    # Bitfield manifest for normalize_cpp2rust --bitfields: scan the
+    # extracted headers. TARGET_COMPOSITE spells its widths with the
+    # TARGET_MANTISSA/TARGET_EXPONENT macros, which the scanner's
+    # literal-width grammar cannot read, so numeric #define widths are
+    # substituted before scanning that header. The shared pass lowers
+    # both composites to one Bits word with get_/set_ accessors,
+    # replacing the hand packing patch_target_output.py carried.
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import scan_bitfields
+    scanned = []
+    for name in ("target.h", "targetstub.h"):
+        header = root / name
+        if not header.exists():
+            continue
+        text = header.read_text()
+        defines = dict(re.findall(
+            r"#define\s+([A-Z_][A-Z0-9_]*)\s+(\d+)\s*$", text, re.M))
+        text = re.sub(
+            r":\s*([A-Z_][A-Z0-9_]*)",
+            lambda m: ":" + defines[m.group(1)]
+            if m.group(1) in defines else m.group(0), text)
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td) / header.name
+            tmp.write_text(text)
+            entries = scan_bitfields.scan(tmp)
+        for entry in entries:
+            entry["source"] = str(header)
+        scanned += entries
+    wanted = ("TARGET_COMPOSITE", "CELL_COMPOSITE")
+    manifest = [e for e in scanned if e["union_name"] in wanted]
+    bad = [(e["union_name"], e["status"]) for e in manifest
+           if e["status"] != "ok"]
+    ok = [e["union_name"] for e in manifest if e["status"] == "ok"]
+    if bad or sorted(ok) != sorted(wanted):
+        raise SystemExit(
+            "prepare_target: expected one ok entry each for "
+            "TARGET_COMPOSITE and CELL_COMPOSITE, got ok=%s bad=%s"
+            % (ok, bad))
+    (root / "bitfields.json").write_text(json.dumps(manifest, indent=2) + "\n")
     print("prepare_target: prepared %s" % root)
     return 0
 

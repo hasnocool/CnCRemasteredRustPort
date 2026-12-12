@@ -33,7 +33,7 @@ BASE_INIT = """        // Shipped base initialisation restored: `ObjectClass(RTT
         (&raw mut (*this).Stage).write(0_u32);
         (&raw mut (*this).Rate).write(0_i32);
         (&raw mut (*this).TimerStarted).write(crate::rec_frame());
-        (&raw mut (*this).TimerDelay).write(0_i64);
+        (&raw mut (*this).TimerDelay).write(0_i32);  // cnc_long pin: long -> i32
         (&raw mut (*this).ID).write(crate::rec_pool_id(this.cast_const()));
         (&raw mut (*this).RTTI).write(RTTIType_RTTI_TERRAIN);
         (&raw mut (*this).IsInLimbo).write(1_u32);
@@ -213,13 +213,13 @@ def main():
     if "pub unsafe fn construct(this: *mut Self, mut type_: TerrainType, mut cell: i16)" not in text:
         raise SystemExit("patch_terrain: construct shape changed")
 
-    # 1. Stage fields + base init.
-    old_struct = "pub struct TerrainClass {\n    pub ID: i32,"
+    # 1. Stage fields + base init. cnc_long pin: normalised output now
+    # carries the StageClass fields itself (TimerStarted/TimerDelay i32);
+    # assert that head instead of inserting the fields.
+    old_struct = ("pub struct TerrainClass {\n    pub Stage: u32,\n    pub Rate: i32,\n"
+        "    pub TimerStarted: i32,\n    pub TimerDelay: i32,\n\n    pub ID: i32,")
     if old_struct not in text:
         raise SystemExit("patch_terrain: TerrainClass head changed")
-    text = text.replace(old_struct,
-        "pub struct TerrainClass {\n    pub Stage: u32,\n    pub Rate: i32,\n"
-        "    pub TimerStarted: i64,\n    pub TimerDelay: i64,\n    pub ID: i32,", 1)
     anchor = "pub unsafe fn construct(this: *mut Self, mut type_: TerrainType, mut cell: i16) {\n"
     text = text.replace(anchor, anchor + BASE_INIT, 1)
 

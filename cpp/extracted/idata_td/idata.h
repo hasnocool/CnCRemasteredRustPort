@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // TIBERIANDAWN/IDATA.CPP's declarations: `TYPE.H:232-270`'s
 // `AbstractTypeClass`, `TYPE.H:272-365`'s `ObjectTypeClass`,
 // `TYPE.H:395-620`'s `TechnoTypeClass` and `TYPE.H:1074-1160`'s
@@ -112,7 +115,7 @@ class TechnoTypeClass : public ObjectTypeClass
 		int Cost;
 		unsigned char Scenario;
 		unsigned char Level;
-		long Pre;
+		cnc_long Pre;
 		int Risk,Reward;
 		MPHType MaxSpeed;
 		int MaxAmmo;
@@ -125,7 +128,7 @@ class TechnoTypeClass : public ObjectTypeClass
 				int name,
 				char const *ininame,
 				unsigned char level,
-				long pre,
+				cnc_long pre,
 				bool is_leader,
 				bool is_scanner,
 				bool is_nominal,
@@ -165,7 +168,7 @@ inline TechnoTypeClass::TechnoTypeClass(
 		int name,
 		char const *ininame,
 		unsigned char level,
-		long pre,
+		cnc_long pre,
 		bool is_leader,
 		bool is_scanner,
 		bool is_nominal,
@@ -263,7 +266,7 @@ class InfantryTypeClass : public TechnoTypeClass
 						int name,
 						char const *ininame,
 						unsigned char level,
-						long pre,
+						cnc_long pre,
 						bool is_female,
 						bool is_leader,
 						bool is_crawling,

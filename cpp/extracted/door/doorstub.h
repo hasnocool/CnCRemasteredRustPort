@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // The closure `door.cpp` needs from the object model.
 //
 // `REDALERT/DOOR.CPP` is `DoorClass`: a door's state machine driven by a
@@ -19,13 +22,13 @@
 
 // `Frame` first: `FrameTimerClass`'s bodies read it, and `STAGE.H` needs the
 // class.
-extern long Frame;
+extern cnc_long Frame;
 
 class FrameTimerClass
 {
 	public:
-		long operator () (void) const {return(Frame);};
-		operator long (void) const {return(Frame);};
+		cnc_long operator () (void) const {return(Frame);};
+		operator cnc_long (void) const {return(Frame);};
 };
 
 // `NoInitClass`, `FTIMER.H`'s, spelled first: the header's own definition comes

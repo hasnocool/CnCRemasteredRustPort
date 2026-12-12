@@ -239,7 +239,7 @@ def main():
     # flattened MouseClass fields.
     text = replace_n(text,
         "            MapEditClass {\n                Objects: [std::ptr::null(); 64],",
-        "            MapEditClass {\n                TacticalCoord: 0_i64,\n                ZoneCell: 0_i32,\n                ZoneOffset: 0_i16,\n                TacPixelX: 0_i32,\n                TacPixelY: 0_i32,\n                TacLeptonWidth: 0_i16,\n                TacLeptonHeight: 0_i16,\n                PendingObjectPtr: std::ptr::null_mut(),\n                PendingObject: std::ptr::null(),\n                PendingHouse: (0 as c_char),\n                TotalValue: 0_i64,\n                CurrentCell: 0_i32,\n                Objects: [std::ptr::null(); 64],",
+        "            MapEditClass {\n                TacticalCoord: 0_i32,\n                ZoneCell: 0_i32,\n                ZoneOffset: 0_i16,\n                TacPixelX: 0_i32,\n                TacPixelY: 0_i32,\n                TacLeptonWidth: 0_i16,\n                TacLeptonHeight: 0_i16,\n                PendingObjectPtr: std::ptr::null_mut(),\n                PendingObject: std::ptr::null(),\n                PendingHouse: (0 as c_char),\n                TotalValue: 0_i32,\n                CurrentCell: 0_i32,\n                Objects: [std::ptr::null(); 64],",
         1, "MapEditClass Default fields")
     # Delete comparison: field-wise (no PartialEq on BaseNodeClass).
     text = replace_n(text,
@@ -285,8 +285,16 @@ def main():
         "ObjectTypeClass::What_Am_I(&raw const (*objtype))",
         "ObjectTypeClass::What_Am_I(&raw const (*objtype) as *const ObjectTypeClass)",
         2, "What_Am_I upcast")
-    text = replace_n(text, "if !((new_coord).is_null()) {",
-                     "if ((new_coord) != 0) {", 1, "new_coord null check")
+    # cnc_long pin: COORDINATE now i32, normalize spells `(new_coord as i64)`; accept either spelling.
+    if text.count("if !((new_coord).is_null()) {") == 1:
+        text = replace_n(text, "if !((new_coord).is_null()) {",
+                         "if ((new_coord) != 0) {", 1, "new_coord null check")
+    else:
+        text = replace_n(text, "if !((new_coord as i64).is_null()) {",
+                         "if ((new_coord) != 0) {", 1, "new_coord null check")
+    # cnc_long pin: `(Default::default() as i32)` cannot infer; shipped spelling infers from target.
+    text = replace_n(text, "new_coord = (Default::default() as i32);",
+                     "new_coord = Default::default();", 2, "new_coord Default fallback")
 
     # Remaining upcasts + visibility for the virtual methods
     # lib.rs calls (generated as private inherent methods).
@@ -303,6 +311,8 @@ def main():
         "GaugeClass::Get_Value(&raw const (*self.HealthGauge))",
         "GaugeClass::Get_Value((&raw const (*self.HealthGauge)) as *const GaugeClass)")
     text = text.replace("TickCountClass::to_u64(", "TickCountClass::to_u64_2(")
+    # cnc_long pin: TickCount now cnc_ulong -> to_u32_2 definition, unsuffixed call.
+    text = text.replace("TickCountClass::to_u32(", "TickCountClass::to_u32_2(")
     text = replace_n(text, "(tptr).into(),", "CrtArg::Str(tptr),", 1, "sprintf %s arg")
     text, n = re.subn(
         r"(?m)^(\s*)unsafe fn (One_Time|Init_IO|AI|Draw_It|Scroll_Map|Read_INI|Write_INI|Detach)\(",

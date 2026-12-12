@@ -6,12 +6,20 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
 pub struct GraphicViewPortClass {
     pub Width: i32,
     pub XAdd: i32,
-    pub Offset: i64,
+    pub Offset: i32,
 }
 impl GraphicViewPortClass {
     pub unsafe fn Get_Width(this: *mut Self) -> i32 {
@@ -20,7 +28,7 @@ impl GraphicViewPortClass {
     pub unsafe fn Get_XAdd(this: *mut Self) -> i32 {
         return ((*this).XAdd);
     }
-    pub unsafe fn Get_Offset(this: *mut Self) -> i64 {
+    pub unsafe fn Get_Offset(this: *mut Self) -> i32 {
         return ((*this).Offset);
     }
 }
@@ -28,10 +36,10 @@ impl DefaultConstructibleUnsafe for GraphicViewPortClass {
     unsafe fn default_constructor(this: *mut Self) {
         (&raw mut (*this).Width).write(0_i32);
         (&raw mut (*this).XAdd).write(0_i32);
-        (&raw mut (*this).Offset).write(0_i64);
+        (&raw mut (*this).Offset).write(0_i32);
         (*this).Width = 0;
         (*this).XAdd = 0;
-        (*this).Offset = 0_i64;
+        (*this).Offset = 0;
     }
 }
 impl Default for GraphicViewPortClass {
@@ -66,9 +74,29 @@ pub unsafe fn CNC_FONT_W32_TD_GetWidthBlockPtr_6() -> *mut ::libc::c_void {
     return ((*std::cell::LazyCell::force_mut(&mut *&raw mut FontWidthBlockPtr_0))
         as *mut ::libc::c_void);
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub unsafe fn MAX_7(mut a: u16, mut b: u16) -> u16 {
     return if ((b as i32) > (a as i32)) { b } else { a };
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub unsafe fn Char_Pixel_Width_8(mut chr: libc::c_char) -> i32 {
     let mut width: i32 = 0_i32;
     width = ((((*((*std::cell::LazyCell::force_mut(&mut *&raw mut FontWidthBlockPtr_0))
@@ -98,7 +126,7 @@ pub unsafe fn String_Pixel_Width_9(mut string: *const libc::c_char) -> u32 {
 }
 pub unsafe fn Get_Next_Text_Print_XY_10(
     gp: *mut GraphicViewPortClass,
-    mut offset: u64,
+    mut offset: u32,
     mut x: *mut i32,
     mut y: *mut i32,
 ) {
@@ -107,9 +135,9 @@ pub unsafe fn Get_Next_Text_Print_XY_10(
         buffwidth = ((unsafe { GraphicViewPortClass::Get_Width(&raw mut (*gp)) })
             + (unsafe { GraphicViewPortClass::Get_XAdd(&raw mut (*gp)) }));
         offset = (offset)
-            .wrapping_sub(((unsafe { GraphicViewPortClass::Get_Offset(&raw mut (*gp)) }) as u64));
-        (*x) = (((offset).wrapping_rem((buffwidth as u64))) as i32);
-        (*y) = (((offset).wrapping_div((buffwidth as u64))) as i32);
+            .wrapping_sub(((unsafe { GraphicViewPortClass::Get_Offset(&raw mut (*gp)) }) as u32));
+        (*x) = (((offset).wrapping_rem((buffwidth as u32))) as i32);
+        (*y) = (((offset).wrapping_div((buffwidth as u32))) as i32);
     } else {
         (*x) = {
             (*y) = 0;

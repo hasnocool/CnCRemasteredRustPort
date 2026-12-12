@@ -10,7 +10,7 @@ unsafe impl<T> Sync for PacketTransport_0_SyncCell<T> {}
 unsafe impl<T> Send for PacketTransport_0_SyncCell<T> {}
 
 unsafe fn __static_init_PacketTransport_0() -> PacketTransport_0_SyncCell<*mut WinsockInterfaceClass> {
-    PacketTransport_0_SyncCell(unsafe {  std::ptr::null_mut() 
+    PacketTransport_0_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 

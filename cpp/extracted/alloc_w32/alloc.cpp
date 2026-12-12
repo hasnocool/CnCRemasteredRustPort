@@ -1,16 +1,21 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 /***************************************************************************
@@ -47,7 +52,7 @@
 #include "alloc_w32.h"
 
 
-extern "C" unsigned long Largest_Mem_Block ( void ) ;
+extern "C" cnc_ulong Largest_Mem_Block ( void ) ;
 
 /*
 ** Define the equates necessary to call a DPMI interrupt.
@@ -63,10 +68,10 @@ extern "C" unsigned long Largest_Mem_Block ( void ) ;
 
 /*= = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = =*/
 
-unsigned long MinRam=0L;		// Record of least memory at worst case.
-unsigned long MaxRam=0L;		// Record of total allocated at worst case.
-static unsigned long TotalRam = 0L;
-static unsigned long Memory_Calls = 0L;
+cnc_ulong MinRam=0L;		// Record of least memory at worst case.
+cnc_ulong MaxRam=0L;		// Record of total allocated at worst case.
+static cnc_ulong TotalRam = 0L;
+static cnc_ulong Memory_Calls = 0L;
 
 void (*Memory_Error)(void) = NULL;
 extern void (*Memory_Error_Exit)(char *string)=NULL;
@@ -93,7 +98,7 @@ extern "C"{
  *   06/23/1995 PWG : Created.                                             *
  *=========================================================================*/
 #include "alloc_w32.h"
-void DPMI_Lock(VOID const *, long const )
+void DPMI_Lock(VOID const *, cnc_long const )
 {
 }
 
@@ -109,7 +114,7 @@ void DPMI_Lock(VOID const *, long const )
  * HISTORY:                                                                *
  *   06/23/1995 PWG : Created.                                             *
  *=========================================================================*/
-void DPMI_Unlock(void const *, long const )
+void DPMI_Unlock(void const *, cnc_long const )
 {
 }
 
@@ -142,7 +147,7 @@ void DPMI_Unlock(void const *, long const )
  *   03/09/1995 JLB : Fixed                                                *
  *   09/28/1995 ST  : Simplified for win95                                                                      *
  *=========================================================================*/
-void *Alloc(unsigned long bytes_to_alloc, MemoryFlagType flags)
+void *Alloc(cnc_ulong bytes_to_alloc, MemoryFlagType flags)
 {
 
 #ifdef WIN32
@@ -165,16 +170,16 @@ void *Alloc(unsigned long bytes_to_alloc, MemoryFlagType flags)
 
 #ifdef MEM_CHECK
 	mem_ptr = (void*)((char*)mem_ptr + 16);
-	unsigned long *magic_ptr =(unsigned long*) ( ((char *)mem_ptr) - 16 );
-	*magic_ptr++ = (unsigned long)mem_ptr;
-	*magic_ptr++ = (unsigned long)mem_ptr;
-	*magic_ptr++ = (unsigned long)mem_ptr;
+	cnc_ulong *magic_ptr =(cnc_ulong*) ( ((char *)mem_ptr) - 16 );
+	*magic_ptr++ = (cnc_ulong)mem_ptr;
+	*magic_ptr++ = (cnc_ulong)mem_ptr;
+	*magic_ptr++ = (cnc_ulong)mem_ptr;
 	*magic_ptr 	 = bytes_to_alloc - 32;
-	magic_ptr = (unsigned long*) ( ((char*)mem_ptr) + bytes_to_alloc - 32 );
-	*magic_ptr++ = (unsigned long)mem_ptr;
-	*magic_ptr++ = (unsigned long)mem_ptr;
-	*magic_ptr++ = (unsigned long)mem_ptr;
-	*magic_ptr 	 = (unsigned long)mem_ptr;
+	magic_ptr = (cnc_ulong*) ( ((char*)mem_ptr) + bytes_to_alloc - 32 );
+	*magic_ptr++ = (cnc_ulong)mem_ptr;
+	*magic_ptr++ = (cnc_ulong)mem_ptr;
+	*magic_ptr++ = (cnc_ulong)mem_ptr;
+	*magic_ptr 	 = (cnc_ulong)mem_ptr;
 #endif	//MEM_CHECK
 
 	Memory_Calls++;
@@ -187,9 +192,9 @@ void *Alloc(unsigned long bytes_to_alloc, MemoryFlagType flags)
 	union REGS		regs ;
 	struct SREGS 	sregs ;
 	unsigned char *retval=NULL;	// Pointer to allocated block.
-	unsigned long	original_size;	// Original allocation size.
-	unsigned long	bytesfree;		// Number of free bytes.
-	long 				*longptr=NULL;	// Pointer used to store selector
+	cnc_ulong	original_size;	// Original allocation size.
+	cnc_ulong	bytesfree;		// Number of free bytes.
+	cnc_long 				*longptr=NULL;	// Pointer used to store selector
 
 	/*
 	** Save the original allocated space size so that we can clear the
@@ -238,7 +243,7 @@ void *Alloc(unsigned long bytes_to_alloc, MemoryFlagType flags)
 			if (regs.x.cflag)
 				retval = NULL;
 			else {
-				longptr		= (long *)(((regs.x.eax & 0xFFFF) << 4)+ 1);
+				longptr		= (cnc_long *)(((regs.x.eax & 0xFFFF) << 4)+ 1);
 				*longptr++	= regs.x.edx & 0xFFFF;
 				retval		= (unsigned char *)longptr;
 			}
@@ -255,7 +260,7 @@ void *Alloc(unsigned long bytes_to_alloc, MemoryFlagType flags)
 	// If the memory needs to be DPMI locked then we should store the
 	// original size in the header before we store the flags.
 	if (flags & MEM_LOCK) {
-		longptr		= (long *)retval;
+		longptr		= (cnc_long *)retval;
 		*longptr++	= original_size;
 		retval		= (unsigned char *)longptr;
 	}
@@ -321,21 +326,21 @@ void Free(void const *pointer)
 
 #ifdef MEM_CHECK
 
-		unsigned long	*magic_ptr = (unsigned long*) ( ((char*)pointer) - 16 );
+		cnc_ulong	*magic_ptr = (cnc_ulong*) ( ((char*)pointer) - 16 );
 
-		if (*magic_ptr++ != (unsigned long)pointer ||
-		 	*magic_ptr++ != (unsigned long)pointer ||
-		 	*magic_ptr++ != (unsigned long)pointer ){
-		 	Int3();
+		if (*magic_ptr++ != (cnc_ulong)pointer ||
+			*magic_ptr++ != (cnc_ulong)pointer ||
+			*magic_ptr++ != (cnc_ulong)pointer ){
+			Int3();
 		}
 
-		magic_ptr = (unsigned long*) ( ((char*)pointer) + *magic_ptr );
+		magic_ptr = (cnc_ulong*) ( ((char*)pointer) + *magic_ptr );
 
-		if (*magic_ptr++ != (unsigned long)pointer ||
-		 	*magic_ptr++ != (unsigned long)pointer ||
-		 	*magic_ptr++ != (unsigned long)pointer ||
-		 	*magic_ptr++ != (unsigned long)pointer ){
-		 	Int3();
+		if (*magic_ptr++ != (cnc_ulong)pointer ||
+			*magic_ptr++ != (cnc_ulong)pointer ||
+			*magic_ptr++ != (cnc_ulong)pointer ||
+			*magic_ptr++ != (cnc_ulong)pointer ){
+			Int3();
 		}
 
 		pointer = (void*) (((char*)pointer)-16);
@@ -364,7 +369,7 @@ void Free(void const *pointer)
 		** Check to see if this was locked me and if it was unlock it.
 		*/
 		if (*byteptr & MEM_LOCK) {
-			long *longptr = ((long *)byteptr) - 1;
+			cnc_long *longptr = ((cnc_long *)byteptr) - 1;
 			DPMI_Unlock(pointer, *longptr);
 			pointer = (void *)longptr;
 		} else
@@ -376,7 +381,7 @@ void Free(void const *pointer)
 		// use DPMI to free it.
 		if (*byteptr & MEM_REAL) {
 			regs.x.eax	= 0x101;
-			regs.x.edx	= *(((long *)pointer) - 1);
+			regs.x.edx	= *(((cnc_long *)pointer) - 1);
 			segread ( & sregs ) ;
 			int386x(0x31, &regs, &regs, &sregs);
 		} else {
@@ -407,15 +412,15 @@ void Free(void const *pointer)
  * HISTORY:                                                                *
  *   02/01/1992 JLB : Commented.                                           *
  *=========================================================================*/
-void *Resize_Alloc(void *original_ptr, unsigned long new_size_in_bytes)
+void *Resize_Alloc(void *original_ptr, cnc_ulong new_size_in_bytes)
 {
 
-	unsigned long *temp;
+	cnc_ulong *temp;
 
-	temp = (unsigned long*)original_ptr;
+	temp = (cnc_ulong*)original_ptr;
 
 	/* ReAlloc the space */
-	temp = (unsigned long *)realloc(temp, new_size_in_bytes);
+	temp = (cnc_ulong *)realloc(temp, new_size_in_bytes);
 	if (temp == NULL) {
 		if(Memory_Error != NULL)
 			Memory_Error();
@@ -442,7 +447,7 @@ void *Resize_Alloc(void *original_ptr, unsigned long new_size_in_bytes)
  * HISTORY:                                                                *
  *   09/03/1991 JLB : Commented.                                           *
  *=========================================================================*/
-long Ram_Free(MemoryFlagType)
+cnc_long Ram_Free(MemoryFlagType)
 {
 //	return(_memmax());
 #if(0)
@@ -469,7 +474,7 @@ long Ram_Free(MemoryFlagType)
  * HISTORY:                                                                *
  *   06/21/1994 SKB : Created.                                             *
  *=========================================================================*/
-long Heap_Size(MemoryFlagType )
+cnc_long Heap_Size(MemoryFlagType )
 {
 	if (!TotalRam) {
 		TotalRam = Total_Ram_Free(MEM_NORMAL);
@@ -493,7 +498,7 @@ long Heap_Size(MemoryFlagType )
  *   06/21/1994 SKB : Created.                                             *
  *   03/09/1995 JLB : Uses prerecorded heap size maximum.                  *
  *=========================================================================*/
-long Total_Ram_Free(MemoryFlagType )
+cnc_long Total_Ram_Free(MemoryFlagType )
 {
 #if(0)
 	MEMORYSTATUS	mem_info;

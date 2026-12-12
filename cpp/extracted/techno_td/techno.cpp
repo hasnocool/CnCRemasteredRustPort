@@ -1,16 +1,19 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 /* $Header:   F:\projects\c&c\vcs\code\techno.cpv   2.13   02 Aug 1995 17:01:08   JOE_BOSTIC  $ */
@@ -118,8 +121,8 @@
 #define	MAX_UNCLOAK_STAGE		38
 #define	UNCLOAK_VIS_TIME		(1*TICKS_PER_SECOND)
 
-//Added for getting the input for special character keys from the client 
-// - 6/26/2019 JAS 
+//Added for getting the input for special character keys from the client
+// - 6/26/2019 JAS
 extern bool DLL_Export_Get_Input_Key_State(KeyNumType key);
 
 
@@ -148,7 +151,7 @@ TechnoTypeClass::TechnoTypeClass(
 		int name,
 		char const *ininame,
 		unsigned char level,
-		long pre,
+		cnc_long pre,
 		bool is_leader,
 		bool is_scanner,
 		bool is_nominal,
@@ -570,7 +573,7 @@ bool TechnoClass::Revealed(HouseClass * house)
 		if (GameToPlay == GAME_NORMAL) {
 			if (house == PlayerPtr) {
 				if (!IsOwnedByPlayer) {
-					
+
 					/*
 					**	If there is a trigger event associated with this object, then process
 					**	it for discovery purposes.
@@ -583,7 +586,7 @@ bool TechnoClass::Revealed(HouseClass * house)
 					**	Alert the enemy house to presence of the friendly side.
 					*/
 					House->IsDiscovered = true;
-				
+
 					if (house->IsHuman) {
 						Set_Discovered_By_Player(house);
 					} else {
@@ -591,24 +594,24 @@ bool TechnoClass::Revealed(HouseClass * house)
 					}
 
 				} else {
-					
+
 					if (house->IsHuman) {
 						Set_Discovered_By_Player(house);
 					} else {
 						IsDiscoveredByComputer = true;
 					}
 					Look();
-					  
-				}	
+
+				}
 			}
 		} else {
-			
+
 			if (house->IsHuman) {
 				Set_Discovered_By_Player(house);
 			} else {
 				IsDiscoveredByComputer = true;
 			}
-			
+
 			Look();
 		}
 
@@ -769,7 +772,7 @@ bool TechnoClass::Mark(MarkType mark)
  *   10/17/1994 JLB : Created.                                                                 *
  *   06/17/1995 JLB : Handles tether contact messages.                                         *
  *=============================================================================================*/
-RadioMessageType TechnoClass::Receive_Message(RadioClass * from, RadioMessageType message, long & param)
+RadioMessageType TechnoClass::Receive_Message(RadioClass * from, RadioMessageType message, cnc_long & param)
 {
 	switch (message) {
 
@@ -913,7 +916,7 @@ TechnoClass::TechnoClass(HousesType house) :
 	IsALemon = false;
 	IsALoaner = false;
 	IsDiscoveredByComputer = false;
-	//IsOwnedByPlayer = (house == PlayerPtr->Class->House);  // ST - 4/24/2019 10:41AM		
+	//IsOwnedByPlayer = (house == PlayerPtr->Class->House);  // ST - 4/24/2019 10:41AM
 	IsDiscoveredByPlayer = false;
 	IsInRecoilState = false;
 	IsLeader = false;
@@ -1123,10 +1126,10 @@ void TechnoClass::Draw_It(int x, int y, WindowNumberType window)
 		}
 	}
 
-	// MBL 04.21.2020 
+	// MBL 04.21.2020
 	bool selected = Is_Selected_By_Player() || Special.ResourceBarDisplayMode == SpecialClass::RB_ALWAYS;
-	// if ((window == WINDOW_VIRTUAL) || (Is_Selected_By_Player() && House->Is_Ally(PlayerPtr))) 
-	if ((window == WINDOW_VIRTUAL) || (selected && House->Is_Ally(PlayerPtr))) 
+	// if ((window == WINDOW_VIRTUAL) || (Is_Selected_By_Player() && House->Is_Ally(PlayerPtr)))
+	if ((window == WINDOW_VIRTUAL) || (selected && House->Is_Ally(PlayerPtr)))
 	{
 		Draw_Pips((x-lx)+5, y+ly-3, window);
 	}
@@ -1193,10 +1196,10 @@ bool TechnoClass::In_Range(TARGET target, int which, bool reciprocal_check) cons
 		if (MAX(0, ::Distance(data.Center, As_Coord(target)) - data.Distance) <= range) {
 			return(true);
 		}
-		
+
 		/*
 		** There's a longstanding bug where enemy units aligned north/south may have different perceptions of whether they
-		** are in range of each other due to the turrets offset on the unit. This check will say that if either considers the 
+		** are in range of each other due to the turrets offset on the unit. This check will say that if either considers the
 		** the other to be in range, then they both do. ST - 3/18/2020 10:44AM
 		*/
 		if (reciprocal_check && !building) {
@@ -1247,10 +1250,10 @@ bool TechnoClass::In_Range(ObjectClass const * target, int which, bool reciproca
 		if (MAX(0, ::Distance(data.Center, target->Center_Coord()) - data.Distance) <= range) {
 			return(true);
 		}
-		
+
 		/*
 		** There's a longstanding bug where enemy units aligned north/south may have different perceptions of whether they
-		** are in range of each other due to the turrets offset on the unit. This check will say that if either considers the 
+		** are in range of each other due to the turrets offset on the unit. This check will say that if either considers the
 		** the other to be in range, then they both do. ST - 3/18/2020 10:44AM
 		*/
 		if (reciprocal_check) {
@@ -1786,7 +1789,7 @@ TARGET TechnoClass::Greatest_Threat(ThreatType method) const
 	**	of it.
 	*/
 	if (bestobject) {
-		
+
 		/*
 		** If there's only one, return that. Otherwise pick from the equal contenders
 		*/
@@ -2178,7 +2181,7 @@ void TechnoClass::Stun(void)
 	Detach_All();
 	//Unselect();
 	//When an object is stunned it needs to be deselected from all players, not just the current PlayerPtr.
-	// - 8/18/2019 JAS 
+	// - 8/18/2019 JAS
 	Unselect_All_Players();
 }
 
@@ -2333,7 +2336,7 @@ BulletClass * TechnoClass::Fire_At(TARGET target, int which)
 	**	created.
 	*/
 	int firepower = (weapon->Attack > 0) ? ((int)weapon->Attack * House->FirepowerBias) : 0;
- 	bullet = new BulletClass(weapon->Fires);
+	bullet = new BulletClass(weapon->Fires);
 	if (bullet) {
 		bullet->Assign_Target(target);
 		bullet->Payback = this;
@@ -2548,8 +2551,8 @@ ActionType TechnoClass::What_Action(ObjectClass * object) const
 		//bool altdown = (Keyboard::Down(KN_LALT) || Keyboard::Down(KN_RALT));
 		//bool ctrldown = (Keyboard::Down(KN_LCTRL) || Keyboard::Down(KN_RCTRL));
 		//bool shiftdown = (Keyboard::Down(KN_LSHIFT) || Keyboard::Down(KN_RSHIFT));
-		//Added for getting the input for special character keys from the client 
-		// - 6/26/2019 JAS 
+		//Added for getting the input for special character keys from the client
+		// - 6/26/2019 JAS
 		bool altdown = DLL_Export_Get_Input_Key_State(KN_LALT);
 		bool ctrldown = DLL_Export_Get_Input_Key_State(KN_LCTRL);
 		bool shiftdown = DLL_Export_Get_Input_Key_State(KN_LSHIFT);
@@ -2655,8 +2658,8 @@ ActionType TechnoClass::What_Action(CELL cell) const
 	//bool ctrldown = Keyboard::Down(KN_LCTRL) || Keyboard::Down(KN_RCTRL);
 	//bool shiftdown = Keyboard::Down(KN_LSHIFT) || Keyboard::Down(KN_RSHIFT);
 	//bool altdown = (Keyboard::Down(KN_LALT) || Keyboard::Down(KN_RALT));
-	//Added for getting the input for special character keys from the client 
-	// - 6/26/2019 JAS 
+	//Added for getting the input for special character keys from the client
+	// - 6/26/2019 JAS
 	bool altdown = DLL_Export_Get_Input_Key_State(KN_LALT);
 	bool ctrldown = DLL_Export_Get_Input_Key_State(KN_LCTRL);
 	bool shiftdown = DLL_Export_Get_Input_Key_State(KN_LSHIFT);
@@ -3024,7 +3027,7 @@ ResultType TechnoClass::Take_Damage(int & damage, int distance, WarheadType warh
 					if (what == RTTI_AIRCRAFT || what == RTTI_INFANTRY || what == RTTI_UNIT) {
 						On_Achievement_Event(source->House, "UNIT_DESTROYED", object_type->IniName);
 					}
-				}			
+				}
 			}
 			break;
 
@@ -3480,7 +3483,7 @@ void TechnoClass::Techno_Draw_Object_Virtual(void const * shapefile, int shapenu
 		Techno_Draw_Object(shapefile, shapenum, x, y, window);
 		return;
 	}
-	
+
 	if (shapefile) {
 		VisualType visual = Visual_Character();
 		void const * remap = Remap_Table();
@@ -3782,7 +3785,7 @@ void TechnoClass::Base_Is_Attacked(TechnoClass const *enemy)
 	*/
 	int index;
 	for (index = 0; index < Infantry.Count() && desired > 0; index++) {
-	 	InfantryClass * infantry = Infantry.Ptr(index);
+		InfantryClass * infantry = Infantry.Ptr(index);
 		if (infantry && infantry->Owner() == Owner()) {
 
 			/*
@@ -3844,7 +3847,7 @@ void TechnoClass::Base_Is_Attacked(TechnoClass const *enemy)
 	** on a rescue mission.
 	*/
 	for (index = 0; index < Units.Count() && desired > 0; index++) {
-	 	UnitClass * unit = Units.Ptr(index);
+		UnitClass * unit = Units.Ptr(index);
 		if (unit && unit->Owner() == Owner()) {
 
 			/*
@@ -4513,11 +4516,11 @@ int TechnoClass::Refund_Amount(void) const
 
 /*
 **  Additions to TechnoClass to track discovery per-player. ST - 3/6/2019 11:18AM
-** 
-** 
-** 
-** 
-** 
+**
+**
+**
+**
+**
 */
 
 
@@ -4541,10 +4544,10 @@ bool TechnoClass::Is_Discovered_By_Player(HouseClass *player) const
 	} else {
 		int shift = (int) PlayerPtr->Class->House;
 		return (IsDiscoveredByPlayerMask & (1 << shift)) ? true : false;
-	}	
+	}
 	return false;
 }
-	
+
 
 /***********************************************************************************************
  * TechnoClass::Set_Discovered_By_Player -- Mark that this object been disovered by the player *
@@ -4565,7 +4568,7 @@ void TechnoClass::Set_Discovered_By_Player(HouseClass *player)
 		shift = (int) player->Class->House;
 	} else {
 		shift = (int)PlayerPtr->Class->House;
-	}	
+	}
 	IsDiscoveredByPlayerMask |= (1 << shift);
 
 	if (GameToPlay == GAME_NORMAL && player == PlayerPtr) {
@@ -4613,7 +4616,7 @@ bool TechnoClass::Is_Owned_By_Player(HouseClass *player) const
 		return (House == PlayerPtr) ? true : false;
 	}
 	return (House == player) ? true : false;
-}			  
+}
 
 
 bool TechnoClass::Is_Cloaked(HousesType house) const

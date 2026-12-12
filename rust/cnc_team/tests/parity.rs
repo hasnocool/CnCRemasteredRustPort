@@ -96,9 +96,9 @@ fn ctor_defaults() {
     }
     let t = team_new(tt, h);
     unsafe {
-        assert_eq!((*t).IsUnderStrength, 1);
-        assert_eq!((*t).IsAltered, 1);
-        assert_eq!((*t).IsNextMission, 1);
+        assert_eq!((*t).get_IsUnderStrength(), 1);
+        assert_eq!((*t).get_IsAltered(), 1);
+        assert_eq!((*t).get_IsNextMission(), 1);
         assert_eq!((*t).IsActive, 1);
         assert_eq!((*t).Total, 0);
         assert_eq!((*t).Zone, 0);
@@ -263,7 +263,7 @@ fn assign_mission_target_clears() {
     }
     assert_eq!(rec_count(), 3);
     assert_eq!(rec_kind(0), 1); // Assign_Mission(GUARD)
-    assert_eq!(rec_a(0), MissionType_MISSION_GUARD as i64);
+    assert_eq!(rec_a(0), MissionType_MISSION_GUARD as i32);
     assert_eq!(rec_kind(1), 3); // Assign_Destination(NONE)
     assert_eq!(rec_kind(2), 2); // Assign_Target(NONE)
                                 // override: legal Target != MissionTarget -> only MissionTarget changes
@@ -300,7 +300,7 @@ fn calc_center_values() {
         (*f2).IsInitiated = 1;
         (*t).Target = as_target_cell(xy_cell(20, 10));
     }
-    let (mut center, mut close) = (0i64, 0i64);
+    let (mut center, mut close) = (0i32, 0i32);
     unsafe {
         TeamClass::Calc_Center(t, &mut center, &mut close);
     }
@@ -332,7 +332,7 @@ fn ai_recruit_and_formation() {
     infantry_register(f2 as *mut InfantryClass);
     // suspended gate: AI is a no-op while timer runs
     unsafe {
-        (*t).Suspended = 1;
+        (*t).set_Suspended(1);
         (*t).SuspendTimer.DelayTime = 1000;
         (*t).SuspendTimer.Started = 0;
         (*t).SuspendTimer.WasStarted = true;
@@ -396,8 +396,8 @@ fn detach_scan_limit_enter_leave() {
     unsafe {
         (*trg).TargetVal = dt;
         (*t).Trigger.Ptr = trg;
-        (*t).IsMoving = 1;
-        (*t).IsNextMission = 1;
+        (*t).set_IsMoving(1);
+        (*t).set_IsNextMission(1);
         (*t).CurrentMission = 0;
         (*t).Target = dt;
         (*t).MissionTarget = dt;
@@ -442,10 +442,10 @@ fn took_damage_switches_target() {
         (*src).House.Ptr = h;
         (*src).TypePtr = it as *const TechnoTypeClass;
         (*src).Coord = xy_coord(15 * 256 + 128, 15 * 256 + 128);
-        (*t).IsMoving = 1;
+        (*t).set_IsMoving(1);
         (*t).Target = 0;
         TeamClass::Took_Damage(t, f, ResultType_RESULT_LIGHT, src as *mut TechnoClass);
-        assert_eq!((*t).Target, ((28i64) << 24) | 610);
+        assert_eq!((*t).Target, ((28i32) << 24) | 610);
     }
     // suicide teams never switch
     unsafe {
@@ -478,10 +478,10 @@ fn suspend_teams_priority() {
         TeamClass::Suspend_Teams(5, h);
     }
     unsafe {
-        assert_eq!((*low).Suspended, 1);
+        assert_eq!((*low).get_Suspended(), 1);
         assert_eq!((*low).Total, 0);
         assert_eq!((*low).SuspendTimer.DelayTime, 3 * 900);
-        assert_eq!((*high).Suspended, 0);
+        assert_eq!((*high).get_Suspended(), 0);
         assert_eq!((*high).Total, 1);
         assert_eq!((*lf).Team.Ptr, std::ptr::null_mut());
     }
@@ -498,7 +498,7 @@ fn empty_team_deleted_by_ai() {
     assert!(unsafe { TeamClass::Add(t, f) });
     assert!(unsafe { TeamClass::Remove(t, f, -1) });
     unsafe {
-        (*t).IsHasBeen = 1;
+        (*t).set_IsHasBeen(1);
     }
     assert_eq!(teams_count(), 1);
     unsafe {

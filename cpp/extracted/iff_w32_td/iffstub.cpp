@@ -1,3 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 #include "iff_w32_td.h"
 #include <stdlib.h>
 #include <string.h>
@@ -5,11 +10,11 @@
 static FILE *Files[16];
 static int OpenCalls = 0;
 
-long __cdecl Reverse_Long(long number)
+cnc_long __cdecl Reverse_Long(cnc_long number)
 {
-	unsigned long n = (unsigned long)number;
-	unsigned long r = ((n & 0x000000FFUL) << 24) | ((n & 0x0000FF00UL) << 8) | ((n & 0x00FF0000UL) >> 8) | ((n & 0xFF000000UL) >> 24);
-	return((long)r);
+	cnc_ulong n = (cnc_ulong)number;
+	cnc_ulong r = ((n & 0x000000FFUL) << 24) | ((n & 0x0000FF00UL) << 8) | ((n & 0x00FF0000UL) >> 8) | ((n & 0xFF000000UL) >> 24);
+	return((cnc_long)r);
 }
 
 int __cdecl Open_File(char const *file_name, int mode)
@@ -42,23 +47,23 @@ void __cdecl Close_File(int handle)
 	}
 }
 
-long __cdecl Read_File(int handle, void *buf, unsigned long bytes)
+cnc_long __cdecl Read_File(int handle, void *buf, cnc_ulong bytes)
 {
 	if (handle < 0 || handle >= 16 || !Files[handle]) return(0);
-	return((long)fread(buf, 1, bytes, Files[handle]));
+	return((cnc_long)fread(buf, 1, bytes, Files[handle]));
 }
 
-long __cdecl Write_File(int handle, void const *buf, unsigned long bytes)
+cnc_long __cdecl Write_File(int handle, void const *buf, cnc_ulong bytes)
 {
 	if (handle < 0 || handle >= 16 || !Files[handle]) return(0);
-	return((long)fwrite(buf, 1, bytes, Files[handle]));
+	return((cnc_long)fwrite(buf, 1, bytes, Files[handle]));
 }
 
-unsigned long __cdecl Seek_File(int handle, long offset, int starting)
+cnc_ulong __cdecl Seek_File(int handle, cnc_long offset, int starting)
 {
 	if (handle < 0 || handle >= 16 || !Files[handle]) return(0);
 	fseek(Files[handle], offset, starting);
-	return((unsigned long)ftell(Files[handle]));
+	return((cnc_ulong)ftell(Files[handle]));
 }
 
 void CNC_IFF_W32_TD_Reset(void)

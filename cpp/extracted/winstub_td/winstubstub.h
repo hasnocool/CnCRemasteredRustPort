@@ -1,3 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // Stub closure for WINSTUB.CPP (TIBERIANDAWN): focus/sound/palette leaves,
 // the message-box and mouse/keyboard hooks Memory_Error_Handler
 // drives, and the PCX file/buffer types Read_PCX_File decodes into.
@@ -36,12 +41,18 @@
 typedef void *HANDLE;
 typedef void *HWND;
 typedef unsigned int UINT;
-typedef uintptr_t WPARAM;
-typedef intptr_t LPARAM;
+// Win32 UINT_PTR (WPARAM) and LONG_PTR (LPARAM) are 32-bit on Win32;
+// uintptr_t/intptr_t would silently give the host's 64-bit widths.
+// DLGPROC is a pointer-sized dialog proc, not an integer.
+typedef uint32_t WPARAM;
+typedef int32_t LPARAM;
 typedef int BOOL;
 typedef unsigned char BYTE;
 typedef char const *LPCTSTR;
-typedef intptr_t DLGPROC;
+typedef void *DLGPROC;
+static_assert(sizeof(WPARAM) == 4, "WPARAM must be Win32 32-bit");
+static_assert(sizeof(LPARAM) == 4, "LPARAM must be Win32 32-bit");
+static_assert(sizeof(DLGPROC) == sizeof(void *), "DLGPROC must be pointer-sized");
 
 #define INVALID_HANDLE_VALUE ((HANDLE)(intptr_t)-1)
 #define WM_DESTROY 0x0002
@@ -103,9 +114,9 @@ public:
 	int Width;
 	int Height;
 	unsigned char *Buffer;
-	long Size;
+	cnc_long Size;
 	bool Owned;
-	GraphicBufferClass(int width, int height, unsigned char *buffer, long size);
+	GraphicBufferClass(int width, int height, unsigned char *buffer, cnc_long size);
 	~GraphicBufferClass(void);
 	unsigned char *Get_Buffer(void);
 	void Blit(GraphicViewPortClass &dst);
@@ -123,7 +134,7 @@ public:
 	bool Is_Available(void);
 	int Open(FileAccessType mode);
 	int Read(void *buf, int len);
-	int Seek(long offset, int whence);
+	int Seek(cnc_long offset, int whence);
 	void Close(void);
 };
 

@@ -26,10 +26,14 @@ What this pre-pass does, idempotently:
 
 Idempotent: every rewrite is guarded and the post state is asserted.
 """
+import json
 import re
 import subprocess
 import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from class_hierarchy import scan_hierarchy
 
 REPO = Path(__file__).resolve().parent.parent
 DEFAULT = REPO / "cpp" / "extracted" / "loaddlg_td"
@@ -189,11 +193,35 @@ def assert_post_state(root: Path) -> None:
             % errors)
 
 
+HOIST_ONLY_PAIRS = [
+    ("GraphicBufferClass", "GraphicViewPortClass"),
+    ("ControlClass", "GadgetClass"),
+    ("ToggleClass", "ControlClass"),
+    ("TextButtonClass", "ToggleClass"),
+    ("EditClass", "ControlClass"),
+    ("ListClass", "ControlClass"),
+]
+
+def write_hierarchy(root: Path) -> None:
+    """Write hierarchy.json from the module headers for normalize."""
+    texts = {
+        h.name: h.read_text(errors="replace")
+        for h in sorted(root.glob("*.h"))
+    }
+    manifest = scan_hierarchy(texts, hoist_only_pairs=HOIST_ONLY_PAIRS)
+    keep = set(HOIST_ONLY_PAIRS)
+    manifest["pairs"] = [
+        p for p in manifest["pairs"]
+        if (p["derived"], p["base"]) in keep]
+    (root / "hierarchy.json").write_text(
+        json.dumps(manifest, indent=2) + "\n")
+
 def main() -> int:
     root = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT
     route_umbrella(root)
     insert_stub(root)
     assert_post_state(root)
+    write_hierarchy(root)
     print("prepare_loaddlg_td: %s is prepared (0 compile errors)" % root)
     return 0
 

@@ -182,10 +182,13 @@ impl Radio {
         message: RadioMessageType,
         param: &mut i64,
     ) -> RadioMessageType {
-        unsafe {
+        let mut p = *param as i32;
+        let r = unsafe {
             self.raw
-                .Receive_Message(from as *mut generated::RadioClass, message, param)
-        }
+                .Receive_Message(from as *mut generated::RadioClass, message, &mut p)
+        };
+        *param = p as i64;
+        r
     }
 
     /// `Transmit_Message(message, param, to)`. A null `to` means the object it
@@ -198,10 +201,13 @@ impl Radio {
         param: &mut i64,
         to: *mut Radio,
     ) -> RadioMessageType {
-        unsafe {
+        let mut p = *param as i32;
+        let r = unsafe {
             self.raw
-                .Transmit_Message_7(message, param, to as *mut generated::RadioClass)
-        }
+                .Transmit_Message_7(message, &mut p, to as *mut generated::RadioClass)
+        };
+        *param = p as i64;
+        r
     }
 
     /// `Transmit_Message(message, to)`: the overload that forwards the global
@@ -257,12 +263,12 @@ pub fn game_active() -> bool {
 
 /// `LParam`, the default parameter of the second `Transmit_Message` overload.
 pub fn set_lparam(value: i64) {
-    unsafe { generated::LParam_1 = value };
+    unsafe { generated::LParam_1 = value as i32 };
 }
 
 /// `LParam`.
 pub fn lparam() -> i64 {
-    unsafe { generated::LParam_1 }
+    unsafe { generated::LParam_1 as i64 }
 }
 
 // ---------------------------------------------------------------------------

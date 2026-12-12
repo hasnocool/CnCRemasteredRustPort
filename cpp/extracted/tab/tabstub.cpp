@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // The behaviour the tab's closure carries -- recorders, not paint.
 //
 // `REDALERT/TAB.CPP`'s own bodies are the module: the redraw flag, the credits
@@ -151,9 +154,9 @@ bool MissionTimerClass::Is_Active(void) const
 	return Record.MissionTimerActive != 0;
 }
 
-MissionTimerClass::operator unsigned long(void) const
+MissionTimerClass::operator cnc_ulong(void) const
 {
-	return (unsigned long)Record.MissionTimerValue;
+	return (cnc_ulong)Record.MissionTimerValue;
 }
 
 bool Override_Mouse_Shape(MouseType mouse, bool wsmall)

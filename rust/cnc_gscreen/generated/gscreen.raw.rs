@@ -736,19 +736,29 @@ impl GScreenClass {
         (unsafe { BEnd_27((anon_4_BENCH_BLIT_DISPLAY as i32)) });
     }
 }
-pub static mut RECORD_29: std::cell::LazyCell<CNC_GScreen_Record> =
+impl GScreenClass {
+    unsafe fn AI(&mut self, key: *mut i32, _a1: i32, _a2: i32) {
+        (unsafe { CNC_Record_AI_29(((*key) as i32)) });
+    }
+}
+impl GScreenClass {
+    unsafe fn Draw_It(&mut self, forced: bool) {
+        (unsafe { CNC_Record_DrawIt_30((forced as i32)) });
+    }
+}
+pub static mut RECORD_31: std::cell::LazyCell<CNC_GScreen_Record> =
     std::cell::LazyCell::new(|| unsafe { <CNC_GScreen_Record>::default() });
-pub static mut KEY_QUEUE_30: std::cell::LazyCell<[i32; 16]> =
+pub static mut KEY_QUEUE_32: std::cell::LazyCell<[i32; 16]> =
     std::cell::LazyCell::new(|| unsafe { [0_i32; 16] });
-pub static mut KEY_HEAD_31: std::cell::LazyCell<i32> =
+pub static mut KEY_HEAD_33: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0_i32 });
-pub static mut KEY_TAIL_32: std::cell::LazyCell<i32> =
+pub static mut KEY_TAIL_34: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0_i32 });
-pub static mut INPUT_QUEUE_33: std::cell::LazyCell<[i32; 16]> =
+pub static mut INPUT_QUEUE_35: std::cell::LazyCell<[i32; 16]> =
     std::cell::LazyCell::new(|| unsafe { [0_i32; 16] });
-pub static mut INPUT_HEAD_34: std::cell::LazyCell<i32> =
+pub static mut INPUT_HEAD_36: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0_i32 });
-pub static mut INPUT_TAIL_35: std::cell::LazyCell<i32> =
+pub static mut INPUT_TAIL_37: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0_i32 });
 pub static mut SeenBuff_1: std::cell::LazyCell<GraphicViewPortClass> =
     std::cell::LazyCell::new(|| unsafe { <GraphicViewPortClass>::default() });
@@ -776,13 +786,13 @@ pub static mut Map_7: std::cell::LazyCell<MapClass> =
     std::cell::LazyCell::new(|| unsafe { <MapClass>::default() });
 pub static mut Session_8: std::cell::LazyCell<SessionClass> =
     std::cell::LazyCell::new(|| unsafe { <SessionClass>::default() });
-pub static mut KEYBOARD_36: std::cell::LazyCell<KeyboardClass> =
+pub static mut KEYBOARD_38: std::cell::LazyCell<KeyboardClass> =
     std::cell::LazyCell::new(|| unsafe { <KeyboardClass>::default() });
-pub static mut MOUSE_37: std::cell::LazyCell<MouseClass> =
+pub static mut MOUSE_39: std::cell::LazyCell<MouseClass> =
     std::cell::LazyCell::new(|| unsafe { <MouseClass>::default() });
-pub static mut LOGIC_PAGE_38: std::cell::LazyCell<*mut GraphicViewPortClass> =
+pub static mut LOGIC_PAGE_40: std::cell::LazyCell<*mut GraphicViewPortClass> =
     std::cell::LazyCell::new(|| unsafe { std::ptr::null_mut() });
-pub unsafe fn Init_Pages_39() {
+pub unsafe fn Init_Pages_41() {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut SeenBuff_1)).Width = 320;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut SeenBuff_1)).Height = 200;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut SeenBuff_1)).CNC_ID = 0;
@@ -793,11 +803,11 @@ pub unsafe fn Init_Pages_39() {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut SeenPage_3)).Height = 200;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut SeenPage_3)).CNC_ID = 2;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut Keyboard_5)) =
-        (&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut KEYBOARD_36))
+        (&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut KEYBOARD_38))
             as *mut KeyboardClass);
     (*std::cell::LazyCell::force_mut(&mut *&raw mut WWMouse_6)) =
-        (&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut MOUSE_37)) as *mut MouseClass);
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut LOGIC_PAGE_38)) =
+        (&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut MOUSE_39)) as *mut MouseClass);
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut LOGIC_PAGE_40)) =
         (&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut SeenBuff_1))
             as *mut GraphicViewPortClass);
     (*std::cell::LazyCell::force_mut(&mut *&raw mut Map_7)).TacLeptonWidth = 24;
@@ -806,88 +816,88 @@ pub unsafe fn Init_Pages_39() {
         .Count = 1;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut Session_8)).Type = 0;
 }
-pub unsafe fn CNC_GScreen_Record_Get_40() -> *const CNC_GScreen_Record {
-    return (&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_29))
+pub unsafe fn CNC_GScreen_Record_Get_42() -> *const CNC_GScreen_Record {
+    return (&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_31))
         as *mut CNC_GScreen_Record)
         .cast_const();
 }
-pub unsafe fn CNC_GScreen_Record_Reset_41() {
-    (unsafe { Init_Pages_39() });
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_29)) = <CNC_GScreen_Record>::default();
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut KEY_HEAD_31)) = 0;
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut KEY_TAIL_32)) = 0;
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut INPUT_HEAD_34)) = 0;
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut INPUT_TAIL_35)) = 0;
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut LOGIC_PAGE_38)) =
+pub unsafe fn CNC_GScreen_Record_Reset_43() {
+    (unsafe { Init_Pages_41() });
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_31)) = <CNC_GScreen_Record>::default();
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut KEY_HEAD_33)) = 0;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut KEY_TAIL_34)) = 0;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut INPUT_HEAD_36)) = 0;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut INPUT_TAIL_37)) = 0;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut LOGIC_PAGE_40)) =
         (&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut SeenBuff_1))
             as *mut GraphicViewPortClass);
 }
-pub unsafe fn CNC_GScreen_Push_Key_42(mut key: i32) {
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut KEY_QUEUE_30))
-        [((*std::cell::LazyCell::force_mut(&mut *&raw mut KEY_TAIL_32)) % (16)) as usize] = key;
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut KEY_TAIL_32)).postfix_inc();
+pub unsafe fn CNC_GScreen_Push_Key_44(mut key: i32) {
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut KEY_QUEUE_32))
+        [((*std::cell::LazyCell::force_mut(&mut *&raw mut KEY_TAIL_34)) % (16)) as usize] = key;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut KEY_TAIL_34)).postfix_inc();
 }
-pub unsafe fn CNC_GScreen_Push_Input_43(mut key: i32) {
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut INPUT_QUEUE_33))
-        [((*std::cell::LazyCell::force_mut(&mut *&raw mut INPUT_TAIL_35)) % (16)) as usize] = key;
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut INPUT_TAIL_35)).postfix_inc();
+pub unsafe fn CNC_GScreen_Push_Input_45(mut key: i32) {
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut INPUT_QUEUE_35))
+        [((*std::cell::LazyCell::force_mut(&mut *&raw mut INPUT_TAIL_37)) % (16)) as usize] = key;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut INPUT_TAIL_37)).postfix_inc();
 }
-pub unsafe fn CNC_Peek_Key_44() -> i32 {
-    if ((*std::cell::LazyCell::force_mut(&mut *&raw mut KEY_HEAD_31))
-        == (*std::cell::LazyCell::force_mut(&mut *&raw mut KEY_TAIL_32)))
+pub unsafe fn CNC_Peek_Key_46() -> i32 {
+    if ((*std::cell::LazyCell::force_mut(&mut *&raw mut KEY_HEAD_33))
+        == (*std::cell::LazyCell::force_mut(&mut *&raw mut KEY_TAIL_34)))
     {
         return (0);
     }
-    return ((*std::cell::LazyCell::force_mut(&mut *&raw mut KEY_QUEUE_30))
-        [((*std::cell::LazyCell::force_mut(&mut *&raw mut KEY_HEAD_31)) % (16)) as usize]);
+    return ((*std::cell::LazyCell::force_mut(&mut *&raw mut KEY_QUEUE_32))
+        [((*std::cell::LazyCell::force_mut(&mut *&raw mut KEY_HEAD_33)) % (16)) as usize]);
 }
-pub unsafe fn CNC_Next_Key_45() -> i32 {
-    if ((*std::cell::LazyCell::force_mut(&mut *&raw mut KEY_HEAD_31))
-        == (*std::cell::LazyCell::force_mut(&mut *&raw mut KEY_TAIL_32)))
+pub unsafe fn CNC_Next_Key_47() -> i32 {
+    if ((*std::cell::LazyCell::force_mut(&mut *&raw mut KEY_HEAD_33))
+        == (*std::cell::LazyCell::force_mut(&mut *&raw mut KEY_TAIL_34)))
     {
         return (0);
     }
-    let mut key: i32 = (*std::cell::LazyCell::force_mut(&mut *&raw mut KEY_QUEUE_30))
-        [((*std::cell::LazyCell::force_mut(&mut *&raw mut KEY_HEAD_31)) % (16)) as usize];
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut KEY_HEAD_31)).postfix_inc();
+    let mut key: i32 = (*std::cell::LazyCell::force_mut(&mut *&raw mut KEY_QUEUE_32))
+        [((*std::cell::LazyCell::force_mut(&mut *&raw mut KEY_HEAD_33)) % (16)) as usize];
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut KEY_HEAD_33)).postfix_inc();
     return (key);
 }
 pub unsafe fn CNC_Next_Input_17() -> i32 {
-    if ((*std::cell::LazyCell::force_mut(&mut *&raw mut INPUT_HEAD_34))
-        == (*std::cell::LazyCell::force_mut(&mut *&raw mut INPUT_TAIL_35)))
+    if ((*std::cell::LazyCell::force_mut(&mut *&raw mut INPUT_HEAD_36))
+        == (*std::cell::LazyCell::force_mut(&mut *&raw mut INPUT_TAIL_37)))
     {
         return (0);
     }
-    let mut key: i32 = (*std::cell::LazyCell::force_mut(&mut *&raw mut INPUT_QUEUE_33))
-        [((*std::cell::LazyCell::force_mut(&mut *&raw mut INPUT_HEAD_34)) % (16)) as usize];
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut INPUT_HEAD_34)).postfix_inc();
+    let mut key: i32 = (*std::cell::LazyCell::force_mut(&mut *&raw mut INPUT_QUEUE_35))
+        [((*std::cell::LazyCell::force_mut(&mut *&raw mut INPUT_HEAD_36)) % (16)) as usize];
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut INPUT_HEAD_36)).postfix_inc();
     return (key);
 }
 pub unsafe fn CNC_Record_NewShadow_0(mut w: i32, mut h: i32) {
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_29))
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_31))
         .NewShadowCalls
         .postfix_inc();
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_29)).ShadowW = w;
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_29)).ShadowH = h;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_31)).ShadowW = w;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_31)).ShadowH = h;
 }
 pub unsafe fn CNC_Record_Clear_9(mut page: i32) {
     if ((page) == (1)) {
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_29))
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_31))
             .HidClears
             .postfix_inc();
     } else {
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_29))
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_31))
             .ShadowClears
             .postfix_inc();
     }
 }
-pub unsafe fn CNC_Record_SetLogicPage_46(mut page: i32) {
-    if (((*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_29)).SetLogicCalls) < (8)) {
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_29)).SetLogicPages
-            [((*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_29)).SetLogicCalls)
+pub unsafe fn CNC_Record_SetLogicPage_48(mut page: i32) {
+    if (((*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_31)).SetLogicCalls) < (8)) {
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_31)).SetLogicPages
+            [((*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_31)).SetLogicCalls)
                 as usize] = page;
     }
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_29))
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_31))
         .SetLogicCalls
         .postfix_inc();
 }
@@ -897,178 +907,178 @@ pub unsafe fn CNC_Record_AddTail_12(
     mut list_kind: i32,
     mut list_id: i32,
 ) {
-    if (((*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_29)).AddTailCalls) < (8)) {
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_29)).AddTailThisID
-            [((*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_29)).AddTailCalls) as usize] =
+    if (((*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_31)).AddTailCalls) < (8)) {
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_31)).AddTailThisID
+            [((*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_31)).AddTailCalls) as usize] =
             this_id;
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_29)).AddTailListID
-            [((*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_29)).AddTailCalls) as usize] =
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_31)).AddTailListID
+            [((*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_31)).AddTailCalls) as usize] =
             list_id;
     }
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_29))
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_31))
         .AddTailCalls
         .postfix_inc();
 }
 pub unsafe fn CNC_Record_Remove_13(mut page: i32) {
-    if (((*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_29)).RemoveCalls) < (8)) {
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_29)).RemoveID
-            [((*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_29)).RemoveCalls) as usize] =
+    if (((*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_31)).RemoveCalls) < (8)) {
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_31)).RemoveID
+            [((*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_31)).RemoveCalls) as usize] =
             page;
     }
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_29))
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_31))
         .RemoveCalls
         .postfix_inc();
 }
 pub unsafe fn CNC_Record_DrawAll_15(mut forced: i32) {
-    if (((*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_29)).DrawAllCalls) < (8)) {
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_29)).DrawAllForced
-            [((*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_29)).DrawAllCalls) as usize] =
+    if (((*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_31)).DrawAllCalls) < (8)) {
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_31)).DrawAllForced
+            [((*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_31)).DrawAllCalls) as usize] =
             forced;
     }
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_29))
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_31))
         .DrawAllCalls
         .postfix_inc();
 }
 pub unsafe fn CNC_Record_DrawVisit_16(mut _a0: i32, mut _a1: i32, mut _a2: i32, mut _a3: i32) {
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_29))
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_31))
         .VisitCalls
         .postfix_inc();
 }
 pub unsafe fn CNC_Record_Input_18(mut key: i32) {
-    if (((*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_29)).InputCalls) < (8)) {
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_29)).InputKeys
-            [((*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_29)).InputCalls) as usize] =
+    if (((*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_31)).InputCalls) < (8)) {
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_31)).InputKeys
+            [((*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_31)).InputCalls) as usize] =
             key;
     }
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_29))
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_31))
         .InputCalls
         .postfix_inc();
 }
 pub unsafe fn CNC_Record_IsList_14(mut result: i32) {
-    if (((*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_29)).IsListCalls) < (8)) {
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_29)).IsListResult
-            [((*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_29)).IsListCalls) as usize] =
+    if (((*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_31)).IsListCalls) < (8)) {
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_31)).IsListResult
+            [((*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_31)).IsListCalls) as usize] =
             result;
     }
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_29))
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_31))
         .IsListCalls
         .postfix_inc();
 }
-pub unsafe fn CNC_Record_KeyCheck_47(mut key: i32) {
-    if (((*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_29)).KeyCheckCalls) < (8)) {
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_29)).KeyCheckResult
-            [((*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_29)).KeyCheckCalls)
+pub unsafe fn CNC_Record_KeyCheck_49(mut key: i32) {
+    if (((*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_31)).KeyCheckCalls) < (8)) {
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_31)).KeyCheckResult
+            [((*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_31)).KeyCheckCalls)
                 as usize] = key;
     }
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_29))
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_31))
         .KeyCheckCalls
         .postfix_inc();
 }
-pub unsafe fn CNC_Record_KeyGet_48(mut key: i32) {
-    if (((*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_29)).KeyGetCalls) < (8)) {
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_29)).KeyGetResult
-            [((*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_29)).KeyGetCalls) as usize] =
+pub unsafe fn CNC_Record_KeyGet_50(mut key: i32) {
+    if (((*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_31)).KeyGetCalls) < (8)) {
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_31)).KeyGetResult
+            [((*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_31)).KeyGetCalls) as usize] =
             key;
     }
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_29))
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_31))
         .KeyGetCalls
         .postfix_inc();
 }
-pub unsafe fn CNC_Record_MouseX_49(mut _a0: i32) {
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_29))
+pub unsafe fn CNC_Record_MouseX_51(mut _a0: i32) {
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_31))
         .MouseXCalls
         .postfix_inc();
 }
-pub unsafe fn CNC_Record_MouseY_50(mut _a0: i32) {
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_29))
+pub unsafe fn CNC_Record_MouseY_52(mut _a0: i32) {
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_31))
         .MouseYCalls
         .postfix_inc();
 }
-pub unsafe fn CNC_Record_DrawIt_51(mut forced: i32) {
-    if (((*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_29)).DrawItCalls) < (8)) {
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_29)).DrawItForced
-            [((*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_29)).DrawItCalls) as usize] =
+pub unsafe fn CNC_Record_DrawIt_30(mut forced: i32) {
+    if (((*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_31)).DrawItCalls) < (8)) {
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_31)).DrawItForced
+            [((*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_31)).DrawItCalls) as usize] =
             forced;
     }
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_29))
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_31))
         .DrawItCalls
         .postfix_inc();
 }
-pub unsafe fn CNC_Record_AI_52(mut key: i32) {
-    if (((*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_29)).AICalls) < (8)) {
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_29)).AIKeys
-            [((*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_29)).AICalls) as usize] = key;
+pub unsafe fn CNC_Record_AI_29(mut key: i32) {
+    if (((*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_31)).AICalls) < (8)) {
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_31)).AIKeys
+            [((*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_31)).AICalls) as usize] = key;
     }
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_29))
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_31))
         .AICalls
         .postfix_inc();
 }
 pub unsafe fn CNC_Record_MapFlag_53(mut _a0: bool) {
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_29))
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_31))
         .MapFlagCalls
         .postfix_inc();
 }
 pub unsafe fn CNC_Record_MapRender_54() {
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_29))
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_31))
         .MapRenderCalls
         .postfix_inc();
 }
 pub unsafe fn CNC_Record_MsgWidth_55(mut width: i32) {
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_29))
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_31))
         .MsgWidthCalls
         .postfix_inc();
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_29)).MsgWidth = width;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_31)).MsgWidth = width;
 }
 pub unsafe fn CNC_Record_MsgDraw_56(mut _a0: i32) {
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_29))
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_31))
         .MsgDrawCalls
         .postfix_inc();
 }
 pub unsafe fn CNC_Record_HideMouse_57() {
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_29))
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_31))
         .HideMouseCalls
         .postfix_inc();
 }
 pub unsafe fn CNC_Record_ShowMouse_58() {
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_29))
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_31))
         .ShowMouseCalls
         .postfix_inc();
 }
 pub unsafe fn CNC_Record_ToBuffer_10(mut page: i32, mut dest: i32) {
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_29))
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_31))
         .ToBufferCalls
         .postfix_inc();
 }
 pub unsafe fn CNC_Record_ShadowBlit_11(mut src: i32, mut dst: i32) {
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_29))
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_31))
         .ShadowBlitCalls
         .postfix_inc();
 }
 pub unsafe fn CNC_Record_BStart_59(mut _a0: i32) {
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_29))
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_31))
         .BStartCalls
         .postfix_inc();
 }
 pub unsafe fn CNC_Record_BEnd_60(mut _a0: i32) {
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_29))
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut RECORD_31))
         .BEndCalls
         .postfix_inc();
 }
 pub unsafe fn Set_Logic_Page_21(page: *mut GraphicViewPortClass) -> *mut GraphicBufferClass {
-    (unsafe { CNC_Record_SetLogicPage_46((*page).CNC_ID) });
+    (unsafe { CNC_Record_SetLogicPage_48((*page).CNC_ID) });
     let mut old: *mut GraphicViewPortClass =
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut LOGIC_PAGE_38));
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut LOGIC_PAGE_38)) = (page);
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut LOGIC_PAGE_40));
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut LOGIC_PAGE_40)) = (page);
     return (old as *mut GraphicBufferClass);
 }
 pub unsafe fn Set_Logic_Page_22(mut page: *mut GraphicViewPortClass) -> *mut GraphicBufferClass {
     if (page).is_null() {
         return std::ptr::null_mut();
     }
-    (unsafe { CNC_Record_SetLogicPage_46((*page).CNC_ID) });
+    (unsafe { CNC_Record_SetLogicPage_48((*page).CNC_ID) });
     let mut old: *mut GraphicViewPortClass =
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut LOGIC_PAGE_38));
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut LOGIC_PAGE_38)) = page;
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut LOGIC_PAGE_40));
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut LOGIC_PAGE_40)) = page;
     return (old as *mut GraphicBufferClass);
 }
 pub unsafe fn Shadow_Blit_28(
@@ -1100,27 +1110,27 @@ pub unsafe fn Show_Mouse_25() {
 }
 impl KeyboardClass {
     pub unsafe fn Check() -> i32 {
-        let mut key: i32 = (unsafe { CNC_Peek_Key_44() });
-        (unsafe { CNC_Record_KeyCheck_47((key as i32)) });
+        let mut key: i32 = (unsafe { CNC_Peek_Key_46() });
+        (unsafe { CNC_Record_KeyCheck_49((key as i32)) });
         return (key);
     }
 }
 impl KeyboardClass {
     pub unsafe fn Get() -> i32 {
-        let mut key: i32 = (unsafe { CNC_Next_Key_45() });
-        (unsafe { CNC_Record_KeyGet_48((key as i32)) });
+        let mut key: i32 = (unsafe { CNC_Next_Key_47() });
+        (unsafe { CNC_Record_KeyGet_50((key as i32)) });
         return (key);
     }
 }
 impl KeyboardClass {
     pub unsafe fn Mouse_X() -> i32 {
-        (unsafe { CNC_Record_MouseX_49(10) });
+        (unsafe { CNC_Record_MouseX_51(10) });
         return (10);
     }
 }
 impl KeyboardClass {
     pub unsafe fn Mouse_Y() -> i32 {
-        (unsafe { CNC_Record_MouseY_50(20) });
+        (unsafe { CNC_Record_MouseY_52(20) });
         return (20);
     }
 }
@@ -1156,13 +1166,13 @@ impl MessageListClass {
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const Buttons_19);
     std::cell::LazyCell::force(&*&raw const ShadowPage_20);
-    std::cell::LazyCell::force(&*&raw const RECORD_29);
-    std::cell::LazyCell::force(&*&raw const KEY_QUEUE_30);
-    std::cell::LazyCell::force(&*&raw const KEY_HEAD_31);
-    std::cell::LazyCell::force(&*&raw const KEY_TAIL_32);
-    std::cell::LazyCell::force(&*&raw const INPUT_QUEUE_33);
-    std::cell::LazyCell::force(&*&raw const INPUT_HEAD_34);
-    std::cell::LazyCell::force(&*&raw const INPUT_TAIL_35);
+    std::cell::LazyCell::force(&*&raw const RECORD_31);
+    std::cell::LazyCell::force(&*&raw const KEY_QUEUE_32);
+    std::cell::LazyCell::force(&*&raw const KEY_HEAD_33);
+    std::cell::LazyCell::force(&*&raw const KEY_TAIL_34);
+    std::cell::LazyCell::force(&*&raw const INPUT_QUEUE_35);
+    std::cell::LazyCell::force(&*&raw const INPUT_HEAD_36);
+    std::cell::LazyCell::force(&*&raw const INPUT_TAIL_37);
     std::cell::LazyCell::force(&*&raw const SeenBuff_1);
     std::cell::LazyCell::force(&*&raw const HidPage_2);
     std::cell::LazyCell::force(&*&raw const SeenPage_3);
@@ -1170,7 +1180,7 @@ pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const WWMouse_6);
     std::cell::LazyCell::force(&*&raw const Map_7);
     std::cell::LazyCell::force(&*&raw const Session_8);
-    std::cell::LazyCell::force(&*&raw const KEYBOARD_36);
-    std::cell::LazyCell::force(&*&raw const MOUSE_37);
-    std::cell::LazyCell::force(&*&raw const LOGIC_PAGE_38);
+    std::cell::LazyCell::force(&*&raw const KEYBOARD_38);
+    std::cell::LazyCell::force(&*&raw const MOUSE_39);
+    std::cell::LazyCell::force(&*&raw const LOGIC_PAGE_40);
 }

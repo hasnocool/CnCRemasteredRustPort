@@ -51,7 +51,7 @@ impl Default for GraphicBufferClass {
         unsafe {
             {
                 let mut __v: GraphicBufferClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -67,7 +67,7 @@ impl Default for PaletteClass {
         unsafe {
             {
                 let mut __v: PaletteClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -83,7 +83,7 @@ impl Default for KeyboardClass {
         unsafe {
             {
                 let mut __v: KeyboardClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -222,7 +222,7 @@ impl Default for ControlClass {
         unsafe {
             {
                 let mut __v: ControlClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -288,7 +288,7 @@ impl Default for MapClass {
         unsafe {
             {
                 let mut __v: MapClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -304,7 +304,7 @@ impl Default for AllSurfacesClass {
         unsafe {
             {
                 let mut __v: AllSurfacesClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -320,7 +320,7 @@ impl Default for SessionClass {
         unsafe {
             {
                 let mut __v: SessionClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -339,7 +339,7 @@ impl Default for ListClass {
         unsafe {
             {
                 let mut __v: ListClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -355,7 +355,7 @@ impl Default for NodeNameType {
         unsafe {
             {
                 let mut __v: NodeNameType = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -371,7 +371,7 @@ impl Default for IPXClass {
         unsafe {
             {
                 let mut __v: IPXClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -497,7 +497,7 @@ unsafe impl<T> Sync for StubRecord_1_SyncCell<T> {}
 unsafe impl<T> Send for StubRecord_1_SyncCell<T> {}
 
 unsafe fn __static_init_StubRecord_1() -> StubRecord_1_SyncCell<MplayerStubRecord> {
-    StubRecord_1_SyncCell(unsafe {  <MplayerStubRecord>::default() 
+    StubRecord_1_SyncCell(unsafe {  <MplayerStubRecord>::default()
     })
 }
 
@@ -530,7 +530,7 @@ unsafe impl<T> Sync for StubKeys_11_SyncCell<T> {}
 unsafe impl<T> Send for StubKeys_11_SyncCell<T> {}
 
 unsafe fn __static_init_StubKeys_11() -> StubKeys_11_SyncCell<[i32; 64]> {
-    StubKeys_11_SyncCell(unsafe {  [0_i32; 64] 
+    StubKeys_11_SyncCell(unsafe {  [0_i32; 64]
     })
 }
 
@@ -563,7 +563,7 @@ unsafe impl<T> Sync for StubKeyCount_12_SyncCell<T> {}
 unsafe impl<T> Send for StubKeyCount_12_SyncCell<T> {}
 
 unsafe fn __static_init_StubKeyCount_12() -> StubKeyCount_12_SyncCell<i32> {
-    StubKeyCount_12_SyncCell(unsafe {  0_i32 
+    StubKeyCount_12_SyncCell(unsafe {  0_i32
     })
 }
 
@@ -596,7 +596,7 @@ unsafe impl<T> Sync for StubKeyIndex_13_SyncCell<T> {}
 unsafe impl<T> Send for StubKeyIndex_13_SyncCell<T> {}
 
 unsafe fn __static_init_StubKeyIndex_13() -> StubKeyIndex_13_SyncCell<i32> {
-    StubKeyIndex_13_SyncCell(unsafe {  0_i32 
+    StubKeyIndex_13_SyncCell(unsafe {  0_i32
     })
 }
 
@@ -629,7 +629,7 @@ unsafe impl<T> Sync for StubMainLoopResults_14_SyncCell<T> {}
 unsafe impl<T> Send for StubMainLoopResults_14_SyncCell<T> {}
 
 unsafe fn __static_init_StubMainLoopResults_14() -> StubMainLoopResults_14_SyncCell<[i32; 16]> {
-    StubMainLoopResults_14_SyncCell(unsafe {  [0_i32; 16] 
+    StubMainLoopResults_14_SyncCell(unsafe {  [0_i32; 16]
     })
 }
 
@@ -662,7 +662,7 @@ unsafe impl<T> Sync for StubMainLoopResultCount_15_SyncCell<T> {}
 unsafe impl<T> Send for StubMainLoopResultCount_15_SyncCell<T> {}
 
 unsafe fn __static_init_StubMainLoopResultCount_15() -> StubMainLoopResultCount_15_SyncCell<i32> {
-    StubMainLoopResultCount_15_SyncCell(unsafe {  0_i32 
+    StubMainLoopResultCount_15_SyncCell(unsafe {  0_i32
     })
 }
 
@@ -695,7 +695,7 @@ unsafe impl<T> Sync for StubMainLoopResultIndex_16_SyncCell<T> {}
 unsafe impl<T> Send for StubMainLoopResultIndex_16_SyncCell<T> {}
 
 unsafe fn __static_init_StubMainLoopResultIndex_16() -> StubMainLoopResultIndex_16_SyncCell<i32> {
-    StubMainLoopResultIndex_16_SyncCell(unsafe {  0_i32 
+    StubMainLoopResultIndex_16_SyncCell(unsafe {  0_i32
     })
 }
 
@@ -728,7 +728,7 @@ unsafe impl<T> Sync for StubSerialResult_17_SyncCell<T> {}
 unsafe impl<T> Send for StubSerialResult_17_SyncCell<T> {}
 
 unsafe fn __static_init_StubSerialResult_17() -> StubSerialResult_17_SyncCell<i32> {
-    StubSerialResult_17_SyncCell(unsafe {  0_i32 
+    StubSerialResult_17_SyncCell(unsafe {  0_i32
     })
 }
 
@@ -761,7 +761,7 @@ unsafe impl<T> Sync for StubColorScheme_18_SyncCell<T> {}
 unsafe impl<T> Send for StubColorScheme_18_SyncCell<T> {}
 
 unsafe fn __static_init_StubColorScheme_18() -> StubColorScheme_18_SyncCell<i32> {
-    StubColorScheme_18_SyncCell(unsafe {  0_i32 
+    StubColorScheme_18_SyncCell(unsafe {  0_i32
     })
 }
 
@@ -794,13 +794,13 @@ unsafe impl<T> Sync for VisiblePage_2_SyncCell<T> {}
 unsafe impl<T> Send for VisiblePage_2_SyncCell<T> {}
 
 unsafe fn __static_init_VisiblePage_2() -> VisiblePage_2_SyncCell<GraphicBufferClass> {
-    VisiblePage_2_SyncCell(unsafe { 
+    VisiblePage_2_SyncCell(unsafe {
         {
             let mut __v: GraphicBufferClass = std::mem::zeroed();
-            
+
             __v
         }
-    
+
     })
 }
 
@@ -833,13 +833,13 @@ unsafe impl<T> Sync for SeenBuff_3_SyncCell<T> {}
 unsafe impl<T> Send for SeenBuff_3_SyncCell<T> {}
 
 unsafe fn __static_init_SeenBuff_3() -> SeenBuff_3_SyncCell<GraphicBufferClass> {
-    SeenBuff_3_SyncCell(unsafe { 
+    SeenBuff_3_SyncCell(unsafe {
         {
             let mut __v: GraphicBufferClass = std::mem::zeroed();
-            
+
             __v
         }
-    
+
     })
 }
 
@@ -872,13 +872,13 @@ unsafe impl<T> Sync for HidPage_4_SyncCell<T> {}
 unsafe impl<T> Send for HidPage_4_SyncCell<T> {}
 
 unsafe fn __static_init_HidPage_4() -> HidPage_4_SyncCell<GraphicBufferClass> {
-    HidPage_4_SyncCell(unsafe { 
+    HidPage_4_SyncCell(unsafe {
         {
             let mut __v: GraphicBufferClass = std::mem::zeroed();
-            
+
             __v
         }
-    
+
     })
 }
 
@@ -911,13 +911,13 @@ unsafe impl<T> Sync for CCPalette_5_SyncCell<T> {}
 unsafe impl<T> Send for CCPalette_5_SyncCell<T> {}
 
 unsafe fn __static_init_CCPalette_5() -> CCPalette_5_SyncCell<PaletteClass> {
-    CCPalette_5_SyncCell(unsafe { 
+    CCPalette_5_SyncCell(unsafe {
         {
             let mut __v: PaletteClass = std::mem::zeroed();
-            
+
             __v
         }
-    
+
     })
 }
 
@@ -950,7 +950,7 @@ unsafe impl<T> Sync for Keyboard_6_SyncCell<T> {}
 unsafe impl<T> Send for Keyboard_6_SyncCell<T> {}
 
 unsafe fn __static_init_Keyboard_6() -> Keyboard_6_SyncCell<*mut KeyboardClass> {
-    Keyboard_6_SyncCell(unsafe {  std::ptr::null_mut() 
+    Keyboard_6_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -983,10 +983,10 @@ unsafe impl<T> Sync for Map_7_SyncCell<T> {}
 unsafe impl<T> Send for Map_7_SyncCell<T> {}
 
 unsafe fn __static_init_Map_7() -> Map_7_SyncCell<MapClass> {
-    Map_7_SyncCell(unsafe { 
+    Map_7_SyncCell(unsafe {
     {
         let mut __v: MapClass = std::mem::zeroed();
-        
+
         __v
     }
 
@@ -1022,13 +1022,13 @@ unsafe impl<T> Sync for AllSurfaces_8_SyncCell<T> {}
 unsafe impl<T> Send for AllSurfaces_8_SyncCell<T> {}
 
 unsafe fn __static_init_AllSurfaces_8() -> AllSurfaces_8_SyncCell<AllSurfacesClass> {
-    AllSurfaces_8_SyncCell(unsafe { 
+    AllSurfaces_8_SyncCell(unsafe {
         {
             let mut __v: AllSurfacesClass = std::mem::zeroed();
-            
+
             __v
         }
-    
+
     })
 }
 
@@ -1061,10 +1061,10 @@ unsafe impl<T> Sync for Session_9_SyncCell<T> {}
 unsafe impl<T> Send for Session_9_SyncCell<T> {}
 
 unsafe fn __static_init_Session_9() -> Session_9_SyncCell<SessionClass> {
-    Session_9_SyncCell(unsafe { 
+    Session_9_SyncCell(unsafe {
     {
         let mut __v: SessionClass = std::mem::zeroed();
-        
+
         __v
     }
 
@@ -1100,10 +1100,10 @@ unsafe impl<T> Sync for Ipx_10_SyncCell<T> {}
 unsafe impl<T> Send for Ipx_10_SyncCell<T> {}
 
 unsafe fn __static_init_Ipx_10() -> Ipx_10_SyncCell<IPXClass> {
-    Ipx_10_SyncCell(unsafe { 
+    Ipx_10_SyncCell(unsafe {
     {
         let mut __v: IPXClass = std::mem::zeroed();
-        
+
         __v
     }
 
@@ -1215,7 +1215,7 @@ pub unsafe fn Stub_ListAdd_24(mut list: *mut ListClass, mut text: *const c_char)
 pub unsafe fn Stub_NewNodeName_26(mut name: *const c_char) -> *mut NodeNameType {
     let mut node: *mut NodeNameType = {
         let mut __p: *mut NodeNameType = Box::leak(Box::new(std::mem::zeroed()));
-        
+
         __p
     };
     (unsafe {
@@ -1446,7 +1446,7 @@ unsafe impl<T> Sync for buffer_37_SyncCell<T> {}
 unsafe impl<T> Send for buffer_37_SyncCell<T> {}
 
 unsafe fn __static_init_buffer_37() -> buffer_37_SyncCell<[c_char; 64]> {
-    buffer_37_SyncCell(unsafe {  [(0 as c_char); 64] 
+    buffer_37_SyncCell(unsafe {  [(0 as c_char); 64]
     })
 }
 
@@ -1525,7 +1525,7 @@ pub unsafe fn Select_MPlayer_Game_39() -> GameEnum {
     let mut d_cancel_x: i32 = ((d_dialog_cx) - ((d_cancel_w) / (2)));
     let mut d_cancel_y: i32 = (((d_ipx_y) + (d_ipx_h)) + (d_margin));
     let mut seen_buff_save: GraphicBufferClass = std::mem::zeroed();
-    GraphicBufferClass::construct_1(&raw mut seen_buff_save, 
+    GraphicBufferClass::construct_1(&raw mut seen_buff_save,
             (unsafe {
                 GraphicBufferClass::Get_Width(
                     &raw mut (*VisiblePage_2_get_mut()),
@@ -1557,7 +1557,7 @@ pub unsafe fn Select_MPlayer_Game_39() -> GameEnum {
     let mut buttons: [*mut TextButtonClass; 4] = [std::ptr::null_mut(); 4];
     let mut commands: *mut ControlClass = std::ptr::null_mut();
     let mut modemserialbtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct(&raw mut modemserialbtn, 
+    TextButtonClass::construct(&raw mut modemserialbtn,
             (anon_40_BUTTON_MODEMSERIAL as u32),
             187,
             (((256) | (6)) | (16)),
@@ -1567,7 +1567,7 @@ pub unsafe fn Select_MPlayer_Game_39() -> GameEnum {
             d_modemserial_h
         );
     let mut skirmishbtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct(&raw mut skirmishbtn, 
+    TextButtonClass::construct(&raw mut skirmishbtn,
             (anon_40_BUTTON_SKIRMISH as u32),
             482,
             (((256) | (6)) | (16)),
@@ -1577,7 +1577,7 @@ pub unsafe fn Select_MPlayer_Game_39() -> GameEnum {
             d_skirmish_h
         );
     let mut ipxbtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct(&raw mut ipxbtn, 
+    TextButtonClass::construct(&raw mut ipxbtn,
             (anon_40_BUTTON_IPX as u32),
             188,
             (((256) | (6)) | (16)),
@@ -1594,7 +1594,7 @@ pub unsafe fn Select_MPlayer_Game_39() -> GameEnum {
         d_dialog_h -= d_cancel_h;
     }
     let mut cancelbtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct(&raw mut cancelbtn, 
+    TextButtonClass::construct(&raw mut cancelbtn,
             (anon_40_BUTTON_CANCEL as u32),
             19,
             (((256) | (6)) | (16)),
@@ -1851,7 +1851,7 @@ pub unsafe fn Computer_Message_43() {}
 pub unsafe fn Surrender_Dialog_44(mut text: i32) -> i32 {
     let mut commands: *mut ControlClass = std::ptr::null_mut();
     let mut okbtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct(&raw mut okbtn, 
+    TextButtonClass::construct(&raw mut okbtn,
             (anon_46_BUTTON_OK as u32),
             23,
             (((256) | (6)) | (16)),
@@ -1861,7 +1861,7 @@ pub unsafe fn Surrender_Dialog_44(mut text: i32) -> i32 {
             (anon_45_D_OK_H as i32)
         );
     let mut cancelbtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct(&raw mut cancelbtn, 
+    TextButtonClass::construct(&raw mut cancelbtn,
             (anon_46_BUTTON_CANCEL as u32),
             19,
             (((256) | (6)) | (16)),
@@ -2013,7 +2013,7 @@ pub const anon_46_BUTTON_CANCEL: anon_46 = 101;
 pub unsafe fn Abort_Dialog_47() -> i32 {
     let mut commands: *mut ControlClass = std::ptr::null_mut();
     let mut yesbtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct(&raw mut yesbtn, 
+    TextButtonClass::construct(&raw mut yesbtn,
             (anon_49_BUTTON_YES as u32),
             13,
             (((256) | (6)) | (16)),
@@ -2023,7 +2023,7 @@ pub unsafe fn Abort_Dialog_47() -> i32 {
             (anon_48_D_YES_H as i32)
         );
     let mut nobtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct(&raw mut nobtn, 
+    TextButtonClass::construct(&raw mut nobtn,
             (anon_49_BUTTON_NO as u32),
             14,
             (((256) | (6)) | (16)),

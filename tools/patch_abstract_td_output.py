@@ -18,11 +18,11 @@ sides. ``patch_abstract_td_output.py`` asserts each one.
 
 What the translation still needs:
 
-1. **The de-virtualised virtuals.** cpp2rust does not emit bodies for virtual
-   inline members of the module's own class; it emits ``(*this).Center_Coord()``
-   calls with no method to answer them. The five shipped bodies are appended:
-   ``Center_Coord``/``Target_Coord`` return ``Coord``, ``Owner`` returns
-   ``HOUSE_NONE``, ``Can_Enter_Cell`` returns ``MOVE_OK``, ``AI`` is empty.
+1. **The de-virtualised virtuals.** ``prepare_abstract_td.py`` moves the five
+   inline virtual bodies (``Owner``/``Center_Coord``/``Target_Coord``/
+   ``Can_Enter_Cell``/``AI``) out-of-line into ``abstract.cpp``
+   (``tools/inline_virtuals.py``), so cpp2rust emits them itself; this patch
+   asserts all five are present on ``AbstractClass`` and publishes them.
 2. **The private one-line virtuals.** ``What_Am_I``, ``Coord_Fixup``,
    ``Full_Name`` and ``Get_Ownable`` are translated private; they are published
    so the crate wrapper and parity tests can drive them.
@@ -47,38 +47,7 @@ VIRTUAL_METHODS = (
     "unsafe fn Get_Ownable(&self) -> u16 {",
 )
 
-APPENDIX = """
-// ---------------------------------------------------------------------------
-// The module's own virtual members, de-virtualised as their shipped bodies.
-// cpp2rust leaves a virtual inline member of the module's own class as a
-// method call with no body; these are `ABSTRACT.H:86-104`'s bodies.
-// ---------------------------------------------------------------------------
-
-impl AbstractClass {
-    /// `ABSTRACT.H:93`: the virtual centre coordinate is the object's `Coord`.
-    pub unsafe fn Center_Coord(&self) -> u32 {
-        self.Coord
-    }
-
-    /// `ABSTRACT.H:94`: the virtual target coordinate is the same point.
-    pub unsafe fn Target_Coord(&self) -> u32 {
-        self.Coord
-    }
-
-    /// `ABSTRACT.H:86`: the base owner is `HOUSE_NONE`.
-    pub unsafe fn Owner(&self) -> HousesType {
-        HousesType_HOUSE_NONE
-    }
-
-    /// `ABSTRACT.H:110`: the base refuses nothing.
-    pub unsafe fn Can_Enter_Cell(&self, _cell: i16, _facing: FacingType) -> MoveType {
-        MoveType_MOVE_OK
-    }
-
-    /// `ABSTRACT.H:115`: the base has no AI.
-    pub unsafe fn AI(&mut self) {}
-}
-
+STABLE_APPENDIX = """
 // ---------------------------------------------------------------------------
 // Stable names for the lowered closure. cpp2rust numbers functions per
 // translation unit, and the crate wrapper must not depend on those numbers.
@@ -201,11 +170,24 @@ def main() -> int:
                 "patch_abstract_td_output: the private method `%s` changed" % old)
         text = text.replace(old, old.replace("unsafe fn ", "pub unsafe fn ", 1))
 
-    # The virtual methods the header declares but cpp2rust does not emit.
-    for marker in ("pub unsafe fn Center_Coord(", "pub unsafe fn Target_Coord("):
-        if marker in text:
+    # The five virtuals prepare moved out-of-line: cpp2rust must now emit
+    # each exactly once on AbstractClass.
+    for marker in ("fn Center_Coord(", "fn Target_Coord(", "fn Owner(",
+                   "fn Can_Enter_Cell(", "fn AI("):
+        if text.count(marker) != 1:
             raise SystemExit(
-                "patch_abstract_td_output: `%s` already exists" % marker)
+                "patch_abstract_td_output: `%s` is not emitted exactly once"
+                % marker)
+
+    # cpp2rust emits them private; publish like VIRTUAL_METHODS above so
+    # the crate wrapper can drive them.
+    for name in ("Owner", "Center_Coord", "Target_Coord",
+                 "Can_Enter_Cell", "AI"):
+        pattern = re.compile(r"(?m)^([ \t]*)unsafe fn %s\(" % name)
+        if len(pattern.findall(text)) != 1:
+            raise SystemExit(
+                "patch_abstract_td_output: the private method `%s` changed" % name)
+        text = pattern.sub(r"\1pub unsafe fn %s(" % name, text, count=1)
 
     init = "pub unsafe fn __cpp2rust_init_globals() {"
     if text.count(init) != 1:
@@ -213,7 +195,7 @@ def main() -> int:
             "patch_abstract_td_output: the global initialiser is missing")
     start = text.index(init)
     end = text.index("\n}\n", start) + len("\n}\n")
-    text = text[:end] + "\n" + APPENDIX + text[end:]
+    text = text[:end] + "\n" + STABLE_APPENDIX + text[end:]
 
     for needle, why in (
             ("pub unsafe fn cnc_world_reset()",

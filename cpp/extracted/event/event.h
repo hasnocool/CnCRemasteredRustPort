@@ -1,16 +1,19 @@
+#include <stdint.h>
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 /* $Header: /CounterStrike/EVENT.H 1     3/03/97 10:24a Joe_bostic $ */
@@ -191,7 +194,7 @@ class EventClass
 			** Delay: sender's propagation delay value for this frame
 			*/
 			struct {
-				unsigned long CRC;
+				cnc_ulong CRC;
 				unsigned short CommandCount;	// # commands sent so far
 				unsigned char Delay;				// propagation delay used this frame
 														// (Frame - Delay = sender's current frame #)
@@ -204,7 +207,7 @@ class EventClass
 			*/
 			struct {
 				void * Pointer;
-				unsigned long Size;
+				cnc_ulong Size;
 			} Variable;
 
 			//
@@ -243,8 +246,8 @@ class EventClass
 		EventClass(EventType type, RTTIType object, CELL cell);
 		EventClass(EventType type, int id, CELL cell);
 		EventClass(AnimType anim, HousesType owner, COORDINATE coord, int visible = -1);
-		EventClass(void *ptr, unsigned long size);
-		EventClass(EventType type, void *ptr, unsigned long size);
+		EventClass(void *ptr, cnc_ulong size);
+		EventClass(EventType type, void *ptr, cnc_ulong size);
 
 		// Process the event.
 		void Execute(void);

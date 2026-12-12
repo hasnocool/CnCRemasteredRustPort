@@ -1,4 +1,8 @@
 use std::ffi::{c_char, c_void};
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub type TheaterType = c_char;
 pub const TheaterType_THEATER_NONE: TheaterType = -1;
 pub const TheaterType_THEATER_TEMPERATE: TheaterType = 0;
@@ -53,7 +57,7 @@ impl Default for AnimClass {
         unsafe {
             {
                 let mut __v: AnimClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -63,7 +67,7 @@ impl Default for AnimClass {
 #[derive(Copy, Clone)]
 pub struct ObjectClass {
     pub IsActive: bool,
-    pub TargetValue: i64,
+    pub TargetValue: i32,
     pub Id: i32,
 }
 impl Default for ObjectClass {
@@ -71,7 +75,7 @@ impl Default for ObjectClass {
         unsafe {
             {
                 let mut __v: ObjectClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -111,7 +115,7 @@ impl Default for VectorClass_CellClass_ {
         unsafe {
             {
                 let mut __v: VectorClass_CellClass_ = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -128,7 +132,7 @@ impl Default for GScreenClass {
         unsafe {
             {
                 let mut __v: GScreenClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -141,7 +145,7 @@ pub struct MapClass {
     pub MapCellY: i32,
     pub MapCellWidth: i32,
     pub MapCellHeight: i32,
-    pub TotalValue: i64,
+    pub TotalValue: i32,
     pub Array: VectorClass_CellClass_,
     pub XSize: i32,
     pub YSize: i32,
@@ -154,7 +158,7 @@ pub unsafe fn construct_1(this: *mut Self, x: *const NoInitClass) {
         (&raw mut (*this).MapCellY).write(0_i32);
         (&raw mut (*this).MapCellWidth).write(0_i32);
         (&raw mut (*this).MapCellHeight).write(0_i32);
-        (&raw mut (*this).TotalValue).write(0_i64);
+        (&raw mut (*this).TotalValue).write(0_i32);
         VectorClass_CellClass_::construct_1(&raw mut (*this).Array, x);
         (&raw mut (*this).XSize).write(0_i32);
         (&raw mut (*this).YSize).write(0_i32);
@@ -219,7 +223,7 @@ impl Default for MapClass {
         unsafe {
             {
                 let mut __v: MapClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -232,7 +236,7 @@ pub struct DisplayClass {
     pub MapCellY: i32,
     pub MapCellWidth: i32,
     pub MapCellHeight: i32,
-    pub TotalValue: i64,
+    pub TotalValue: i32,
     pub Array: VectorClass_CellClass_,
     pub XSize: i32,
     pub YSize: i32,
@@ -284,7 +288,7 @@ pub unsafe fn Code_Pointers(this: *mut Self) {
 pub unsafe fn Decode_Pointers(this: *mut Self) {
         if !((*this).PendingObjectPtr).is_null() {
             (*this).PendingObjectPtr =
-                (unsafe { As_Object(((*this).PendingObjectPtr as i64), false) });
+                (unsafe { As_Object(((*this).PendingObjectPtr as i32), false) });
             ();
         }
         if !((*this).CursorSize).is_null() {
@@ -298,7 +302,7 @@ impl Default for DisplayClass {
         unsafe {
             {
                 let mut __v: DisplayClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -311,7 +315,7 @@ pub struct MouseClass {
     pub MapCellY: i32,
     pub MapCellWidth: i32,
     pub MapCellHeight: i32,
-    pub TotalValue: i64,
+    pub TotalValue: i32,
     pub Array: VectorClass_CellClass_,
     pub XSize: i32,
     pub YSize: i32,
@@ -500,7 +504,7 @@ impl Default for MouseClass {
         unsafe {
             {
                 let mut __v: MouseClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -516,7 +520,7 @@ impl Default for ScenarioClass {
         unsafe {
             {
                 let mut __v: ScenarioClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -626,7 +630,7 @@ pub unsafe fn Code_Pointers(this: *mut Self) {
     }
 pub unsafe fn Decode_Pointers(this: *mut Self) {
         if !(((*this).OccupierPtr).is_null()) {
-            (*this).OccupierPtr = (unsafe { As_Object(((*this).OccupierPtr as i64), false) });
+            (*this).OccupierPtr = (unsafe { As_Object(((*this).OccupierPtr as i32), false) });
             ();
         }
         {
@@ -638,7 +642,7 @@ pub unsafe fn Decode_Pointers(this: *mut Self) {
                 'for_body: {
                     if !(((*this).Overlapper[(index) as usize]).is_null()) {
                         (*this).Overlapper[(index) as usize] = (unsafe {
-                            As_Object(((*this).Overlapper[(index) as usize] as i64), false)
+                            As_Object(((*this).Overlapper[(index) as usize] as i32), false)
                         });
                         ();
                     }
@@ -661,10 +665,10 @@ unsafe impl<T> Sync for _identity_cell_3_SyncCell<T> {}
 unsafe impl<T> Send for _identity_cell_3_SyncCell<T> {}
 
 unsafe fn __static_init__identity_cell_3() -> _identity_cell_3_SyncCell<CellClass> {
-    _identity_cell_3_SyncCell(unsafe { 
+    _identity_cell_3_SyncCell(unsafe {
     {
         let mut __v: CellClass = std::mem::zeroed();
-        
+
         __v
     }
 

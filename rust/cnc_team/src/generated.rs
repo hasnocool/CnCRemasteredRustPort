@@ -1,4 +1,16 @@
 use std::ffi::{c_char, c_void};
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub type RTTIType = u8;
 pub const RTTIType_RTTI_NONE: RTTIType = 0;
 pub const RTTIType_RTTI_AIRCRAFT: RTTIType = 1;
@@ -380,30 +392,30 @@ pub const TEventType_TEVENT_ALL_BRIDGES_DESTROYED: TEventType = 31;
 pub const TEventType_TEVENT_BUILDING_EXISTS: TEventType = 32;
 pub const TEventType_TEVENT_COUNT: TEventType = 33;
 pub const TEventType_TEVENT_FIRST: TEventType = 0;
-pub unsafe fn Build_Target_1(mut kind: RTTIType, mut value: i32) -> i64 {
-    return ((((kind as u8) as i64) << (24)) | ((value as i64) & (16777215_i64)));
+pub unsafe fn Build_Target_1(mut kind: RTTIType, mut value: i32) -> i32 {
+    return (((((kind as u8) as i32) << (24)) | ((value as i32) & (16777215))) as i32);
 }
-pub unsafe fn Target_Value_2(mut t: i64) -> i32 {
-    return (((t) & (16777215_i64)) as i32);
+pub unsafe fn Target_Value_2(mut t: i32) -> i32 {
+    return ((t) & (16777215));
 }
-pub unsafe fn Target_Kind_3(mut t: i64) -> RTTIType {
+pub unsafe fn Target_Kind_3(mut t: i32) -> RTTIType {
     return ((((t) >> (24)) as u8) as RTTIType);
 }
-pub unsafe fn Is_Target_Cell_4(mut t: i64) -> bool {
+pub unsafe fn Is_Target_Cell_4(mut t: i32) -> bool {
     return (((unsafe { Target_Kind_3(t) }) as i32) == (RTTIType_RTTI_CELL as i32));
 }
-pub unsafe fn Is_Target_Object_5(mut t: i64) -> bool {
-    return ((t) != (0_i64))
+pub unsafe fn Is_Target_Object_5(mut t: i32) -> bool {
+    return ((t) != (0 as i32))
         && (((unsafe { Target_Kind_3(t) }) as i32) != (RTTIType_RTTI_CELL as i32));
 }
-pub unsafe fn Coord_X_6(mut c: u64) -> i32 {
-    return (((c) & (65535_u64)) as i32);
+pub unsafe fn Coord_X_6(mut c: u32) -> i32 {
+    return (((c) & (65535_u32)) as i32);
 }
-pub unsafe fn Coord_Y_7(mut c: u64) -> i32 {
-    return ((((c) >> (16)) & (65535_u64)) as i32);
+pub unsafe fn Coord_Y_7(mut c: u32) -> i32 {
+    return ((((c) >> (16)) & (65535_u32)) as i32);
 }
-pub unsafe fn XY_Coord_8(mut x: i32, mut y: i32) -> u64 {
-    return (((((x) & (65535)) as u64) | ((((y) & (65535)) as u64) << (16))) as u64);
+pub unsafe fn XY_Coord_8(mut x: i32, mut y: i32) -> u32 {
+    return (((((x) & (65535)) as u32) | ((((y) & (65535)) as u32) << (16))) as u32);
 }
 pub unsafe fn Cell_X_9(mut cell: i16) -> i32 {
     return ((cell as i32) & (127));
@@ -414,21 +426,21 @@ pub unsafe fn Cell_Y_10(mut cell: i16) -> i32 {
 pub unsafe fn XY_Cell_11(mut x: i32, mut y: i32) -> i16 {
     return ((((x) & (127)) | (((y) & (127)) << (7))) as i16);
 }
-pub unsafe fn Cell_Coord_12(mut cell: i16) -> u64 {
+pub unsafe fn Cell_Coord_12(mut cell: i16) -> u32 {
     return (unsafe {
         let _x: i32 = (((unsafe { Cell_X_9(cell) }) * (256)) + ((256) / (2)));
         let _y: i32 = (((unsafe { Cell_Y_10(cell) }) * (256)) + ((256) / (2)));
         XY_Coord_8(_x, _y)
     });
 }
-pub unsafe fn Coord_Cell_13(mut coord: u64) -> i16 {
+pub unsafe fn Coord_Cell_13(mut coord: u32) -> i16 {
     return (unsafe {
         let _x: i32 = (((unsafe { Coord_X_6(coord) }) >> (8)) & (255));
         let _y: i32 = (((unsafe { Coord_Y_7(coord) }) >> (8)) & (255));
         XY_Cell_11(_x, _y)
     });
 }
-pub unsafe fn Distance_14(mut a: u64, mut b: u64) -> i32 {
+pub unsafe fn Distance_14(mut a: u32, mut b: u32) -> i32 {
     let mut dx: i32 = ((unsafe { Coord_X_6(a) }) - (unsafe { Coord_X_6(b) }));
     let mut dy: i32 = ((unsafe { Coord_Y_7(a) }) - (unsafe { Coord_Y_7(b) }));
     return (((unsafe { sqrt_15(((((dx) * (dx)) + ((dy) * (dy))) as f64)) }) / (256_f64)) as i32);
@@ -444,10 +456,10 @@ impl NoInitClass {
 pub struct CNCRec {
     pub Kind: i32,
     pub Obj: *mut c_void,
-    pub A: i64,
-    pub B: i64,
+    pub A: i32,
+    pub B: i32,
 }
-pub unsafe fn CNC_Record_21(mut kind: i32, mut obj: *mut c_void, mut a: i64, mut b: i64) {
+pub unsafe fn CNC_Record_21(mut kind: i32, mut obj: *mut c_void, mut a: i32, mut b: i32) {
     if ((*std::cell::LazyCell::force_mut(&mut *&raw mut CNC_RecN_20)) < (512)) {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut CNC_Rec_19))
             [(*std::cell::LazyCell::force_mut(&mut *&raw mut CNC_RecN_20)) as usize]
@@ -468,11 +480,11 @@ pub unsafe fn CNC_Record_21(mut kind: i32, mut obj: *mut c_void, mut a: i64, mut
 #[derive(Copy, Clone)]
 pub struct FrameTimerClass {}
 impl FrameTimerClass {
-    pub unsafe fn operator_call(this: *const Self) -> u64 {
-        return ((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_16)) as u64);
+    pub unsafe fn operator_call(this: *const Self) -> u32 {
+        return ((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_16)) as u32);
     }
-    pub unsafe fn to_u64(this: *const Self) -> u64 {
-        return ((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_16)) as u64);
+    pub unsafe fn to_u32(this: *const Self) -> u32 {
+        return ((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_16)) as u32);
     }
 }
 impl Default for FrameTimerClass {
@@ -480,7 +492,7 @@ impl Default for FrameTimerClass {
         unsafe {
             {
                 let mut __v: FrameTimerClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -489,44 +501,44 @@ impl Default for FrameTimerClass {
 #[repr(C)]
 #[derive(Copy, Clone, Default)]
 pub struct CDTimerClass_FrameTimerClass_ {
-    pub DelayTime: u64,
-    pub Started: u64,
+    pub DelayTime: u32,
+    pub Started: u32,
     pub WasStarted: bool,
 }
 impl CDTimerClass_FrameTimerClass_ {
-    pub unsafe fn construct_1(this: *mut Self, mut set: u64) {
+    pub unsafe fn construct_1(this: *mut Self, mut set: u32) {
         (&raw mut (*this).DelayTime).write(set);
         (&raw mut (*this).Started)
-            .write(((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_16)) as u64));
+            .write(((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_16)) as u32));
         (&raw mut (*this).WasStarted).write(false);
     }
     pub unsafe fn construct_2(this: *mut Self, _a0: *const NoInitClass) {
-        (&raw mut (*this).DelayTime).write(0_u64);
-        (&raw mut (*this).Started).write(0_u64);
+        (&raw mut (*this).DelayTime).write(0_u32);
+        (&raw mut (*this).Started).write(0_u32);
         (&raw mut (*this).WasStarted).write(false);
     }
-    pub unsafe fn Value(this: *const Self) -> u64 {
-        let mut remain: u64 = (*this).DelayTime;
-        if (((*this).Started) != (4294967295_u64)) {
-            let mut value: u64 = ((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_16))
-                as u64)
+    pub unsafe fn Value(this: *const Self) -> u32 {
+        let mut remain: u32 = (*this).DelayTime;
+        if (((*this).Started) != (4294967295_u32)) {
+            let mut value: u32 = ((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_16))
+                as u32)
                 .wrapping_sub((*this).Started);
             if ((value) < (remain)) {
                 return ((remain).wrapping_sub(value));
             }
-            return 0_u64;
+            return 0_u32;
         }
         return remain;
     }
-    pub unsafe fn to_u64(this: *const Self) -> u64 {
+    pub unsafe fn to_u32(this: *const Self) -> u32 {
         return (unsafe { CDTimerClass_FrameTimerClass_::Value(this) });
     }
     pub unsafe fn operator_assign_6(
         this: *mut Self,
-        mut set: u64,
+        mut set: u32,
     ) -> *mut CDTimerClass_FrameTimerClass_ {
         (*this).DelayTime = set;
-        (*this).Started = ((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_16)) as u64);
+        (*this).Started = ((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_16)) as u32);
         (*this).WasStarted = true;
         return &mut (*this);
     }
@@ -546,7 +558,7 @@ impl Default for CCPtr_TriggerTypeClass_ {
         unsafe {
             {
                 let mut __v: CCPtr_TriggerTypeClass_ = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -696,7 +708,7 @@ impl Default for WeaponTypeClass {
         unsafe {
             {
                 let mut __v: WeaponTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -726,7 +738,7 @@ impl Default for TechnoTypeClass {
         unsafe {
             {
                 let mut __v: TechnoTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -749,7 +761,7 @@ impl Default for InfantryTypeClass {
         unsafe {
             {
                 let mut __v: InfantryTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -771,7 +783,7 @@ impl Default for UnitTypeClass {
         unsafe {
             {
                 let mut __v: UnitTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -794,7 +806,7 @@ impl Default for AircraftTypeClass {
         unsafe {
             {
                 let mut __v: AircraftTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -816,7 +828,7 @@ impl Default for VesselTypeClass {
         unsafe {
             {
                 let mut __v: VesselTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -838,7 +850,7 @@ impl Default for BuildingTypeClass {
         unsafe {
             {
                 let mut __v: BuildingTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -852,7 +864,7 @@ impl Default for TriggerTypeClass {
         unsafe {
             {
                 let mut __v: TriggerTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -882,7 +894,7 @@ impl Default for TeamMissionClass {
         unsafe {
             {
                 let mut __v: TeamMissionClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -899,7 +911,7 @@ impl Default for TeamMemberClass {
         unsafe {
             {
                 let mut __v: TeamMemberClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -915,7 +927,7 @@ impl Default for HouseTypeClass {
         unsafe {
             {
                 let mut __v: HouseTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -955,7 +967,7 @@ impl Default for TeamTypeClass {
         unsafe {
             {
                 let mut __v: TeamTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -979,7 +991,7 @@ impl Default for HouseClass {
         unsafe {
             {
                 let mut __v: HouseClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -989,20 +1001,20 @@ impl Default for HouseClass {
 #[derive(Copy, Clone)]
 pub struct TriggerClass {
     pub AttachCount: i32,
-    pub TargetVal: i64,
+    pub TargetVal: i32,
     pub SpringResult: bool,
 }
 impl TriggerClass {
     pub unsafe fn construct_1(this: *mut Self, t: *const CCPtr_TriggerTypeClass_) {
         (&raw mut (*this).AttachCount).write(0);
-        (&raw mut (*this).TargetVal).write((0_i64));
+        (&raw mut (*this).TargetVal).write((0 as i32));
         (&raw mut (*this).SpringResult).write(false);
-        (unsafe { CNC_Record_21(20, (this as *mut c_void), 0_i64, 0_i64) });
+        (unsafe { CNC_Record_21(20, (this as *mut c_void), 0, 0) });
     }
     pub unsafe fn Spring(this: *mut Self, mut ev: TEventType) -> bool {
         return (*this).SpringResult;
     }
-    pub unsafe fn As_Target(this: *const Self) -> i64 {
+    pub unsafe fn As_Target(this: *const Self) -> i32 {
         return (*this).TargetVal;
     }
 }
@@ -1011,7 +1023,7 @@ impl Default for TriggerClass {
         unsafe {
             {
                 let mut __v: TriggerClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1042,17 +1054,17 @@ impl AbstractClass {
     pub unsafe fn Set_Active(this: *mut Self) {
         (*this).IsActive = 1_u32;
     }
-    pub unsafe fn As_Target(this: *const Self) -> i64 {
+    pub unsafe fn As_Target(this: *const Self) -> i32 {
         return (unsafe {
             let _kind: RTTIType = (*this).RTTI;
             let _value: i32 = (*this).ID;
             Build_Target_1(_kind, _value)
         });
     }
-    pub unsafe fn Center_Coord(this: *const Self) -> u64 {
-        return 0_u64;
+    pub unsafe fn Center_Coord(this: *const Self) -> u32 {
+        return 0_u32;
     }
-    pub unsafe fn Target_Coord(this: *const Self) -> u64 {
+    pub unsafe fn Target_Coord(this: *const Self) -> u32 {
         return (unsafe { AbstractClass::Center_Coord(this as *mut AbstractClass) });
     }
 }
@@ -1063,7 +1075,7 @@ pub struct ObjectClass {
     pub ID: i32,
     pub IsActive: u32,
     pub RTTIPad: u32,
-    pub Coord: u64,
+    pub Coord: u32,
     pub Strength: i32,
     pub IsInLimbo: u32,
     pub IsLocked: u32,
@@ -1074,7 +1086,7 @@ pub struct ObjectClass {
 impl ObjectClass {
     pub unsafe fn construct_2(this: *mut Self, mut rtti: RTTIType, mut id: i32) {
         AbstractClass::construct_2(this as *mut AbstractClass, rtti, id);
-        (&raw mut (*this).Coord).write(0_u64);
+        (&raw mut (*this).Coord).write(0_u32);
         (&raw mut (*this).Strength).write(0);
         (&raw mut (*this).IsInLimbo).write(0_u32);
         (&raw mut (*this).IsLocked).write(0_u32);
@@ -1084,7 +1096,7 @@ impl ObjectClass {
     }
     pub unsafe fn construct_1(this: *mut Self, mut x: *const NoInitClass) {
         AbstractClass::construct_1(this as *mut AbstractClass, x);
-        (&raw mut (*this).Coord).write(0_u64);
+        (&raw mut (*this).Coord).write(0_u32);
         (&raw mut (*this).Strength).write(0);
         (&raw mut (*this).IsInLimbo).write(0_u32);
         (&raw mut (*this).IsLocked).write(0_u32);
@@ -1092,17 +1104,17 @@ impl ObjectClass {
         (&raw mut (*this).Next).write(std::ptr::null_mut());
         (&raw mut (*this).OwnerHouse).write(HousesType_HOUSE_NONE);
     }
-    pub unsafe fn Center_Coord(this: *const Self) -> u64 {
+    pub unsafe fn Center_Coord(this: *const Self) -> u32 {
         return (*this).Coord;
     }
-    pub unsafe fn Target_Coord(this: *const Self) -> u64 {
+    pub unsafe fn Target_Coord(this: *const Self) -> u32 {
         return (*this).Coord;
     }
     pub unsafe fn Owner(this: *const Self) -> HousesType {
         return (*this).OwnerHouse;
     }
     pub unsafe fn Mark(this: *mut Self, mut mark: MarkType) -> bool {
-        (unsafe { CNC_Record_21(9, (this as *mut c_void), (mark as i64), 0_i64) });
+        (unsafe { CNC_Record_21(9, (this as *mut c_void), (mark as i32), 0) });
         return true;
     }
 }
@@ -1113,7 +1125,7 @@ pub struct MissionClass {
     pub ID: i32,
     pub IsActive: u32,
     pub RTTIPad: u32,
-    pub Coord: u64,
+    pub Coord: u32,
     pub Strength: i32,
     pub IsInLimbo: u32,
     pub IsLocked: u32,
@@ -1142,10 +1154,10 @@ impl MissionClass {
     }
     pub unsafe fn Assign_Mission(this: *mut Self, mut m: MissionType) {
         (*this).Mission = m;
-        (unsafe { CNC_Record_21(1, (this as *mut c_void), (m as i64), 0_i64) });
+        (unsafe { CNC_Record_21(1, (this as *mut c_void), (m as i32), 0) });
     }
     pub unsafe fn Commence(this: *mut Self) {
-        (unsafe { CNC_Record_21(6, (this as *mut c_void), 0_i64, 0_i64) });
+        (unsafe { CNC_Record_21(6, (this as *mut c_void), 0, 0) });
     }
     pub unsafe fn Is_Recruitable_Mission(mut m: MissionType) -> bool {
         if ((m as i32) == (MissionType_MISSION_NONE as i32)) {
@@ -1165,7 +1177,7 @@ pub struct TechnoClass {
     pub ID: i32,
     pub IsActive: u32,
     pub RTTIPad: u32,
-    pub Coord: u64,
+    pub Coord: u32,
     pub Strength: i32,
     pub IsInLimbo: u32,
     pub IsLocked: u32,
@@ -1177,8 +1189,8 @@ pub struct TechnoClass {
     pub MissionQueue: MissionType,
     pub Status: i32,
     pub House: CCPtr_HouseClass_,
-    pub TarCom: i64,
-    pub SuspendedTarCom: i64,
+    pub TarCom: i32,
+    pub SuspendedTarCom: i32,
     pub Ammo: i32,
     pub TypePtr: *const TechnoTypeClass,
 }
@@ -1186,16 +1198,16 @@ impl TechnoClass {
     pub unsafe fn construct_2(this: *mut Self, mut rtti: RTTIType, mut id: i32) {
         MissionClass::construct_2(this as *mut MissionClass, rtti, id);
         CCPtr_HouseClass_::construct_2(&raw mut (*this).House, std::ptr::null_mut());
-        (&raw mut (*this).TarCom).write((0_i64));
-        (&raw mut (*this).SuspendedTarCom).write((0_i64));
+        (&raw mut (*this).TarCom).write((0 as i32));
+        (&raw mut (*this).SuspendedTarCom).write((0 as i32));
         (&raw mut (*this).Ammo).write(0);
         (&raw mut (*this).TypePtr).write(std::ptr::null());
     }
     pub unsafe fn construct_1(this: *mut Self, mut x: *const NoInitClass) {
         MissionClass::construct_1(this as *mut MissionClass, x);
         CCPtr_HouseClass_::construct_2(&raw mut (*this).House, std::ptr::null_mut());
-        (&raw mut (*this).TarCom).write((0_i64));
-        (&raw mut (*this).SuspendedTarCom).write((0_i64));
+        (&raw mut (*this).TarCom).write((0 as i32));
+        (&raw mut (*this).SuspendedTarCom).write((0 as i32));
         (&raw mut (*this).Ammo).write(0);
         (&raw mut (*this).TypePtr).write(std::ptr::null());
     }
@@ -1205,11 +1217,11 @@ impl TechnoClass {
     pub unsafe fn Techno_Type_Class(this: *const Self) -> *const TechnoTypeClass {
         return (*this).TypePtr;
     }
-    pub unsafe fn Assign_Target(this: *mut Self, mut t: i64) {
+    pub unsafe fn Assign_Target(this: *mut Self, mut t: i32) {
         (*this).TarCom = t;
-        (unsafe { CNC_Record_21(2, (this as *mut c_void), (t as i64), 0_i64) });
+        (unsafe { CNC_Record_21(2, (this as *mut c_void), (t as i32), 0) });
     }
-    pub unsafe fn In_Range(this: *const Self, mut coord: u64, mut which: i32) -> bool {
+    pub unsafe fn In_Range(this: *const Self, mut coord: u32, mut which: i32) -> bool {
         return false;
     }
     pub unsafe fn In_Radio_Contact(this: *const Self) -> bool {
@@ -1226,7 +1238,7 @@ pub struct FootClass {
     pub ID: i32,
     pub IsActive: u32,
     pub RTTIPad: u32,
-    pub Coord: u64,
+    pub Coord: u32,
     pub Strength: i32,
     pub IsInLimbo: u32,
     pub IsLocked: u32,
@@ -1238,13 +1250,13 @@ pub struct FootClass {
     pub MissionQueue: MissionType,
     pub Status: i32,
     pub House: CCPtr_HouseClass_,
-    pub TarCom: i64,
-    pub SuspendedTarCom: i64,
+    pub TarCom: i32,
+    pub SuspendedTarCom: i32,
     pub Ammo: i32,
     pub TypePtr: *const TechnoTypeClass,
-    pub NavCom: i64,
-    pub SuspendedNavCom: i64,
-    pub ArchiveTarget: i64,
+    pub NavCom: i32,
+    pub SuspendedNavCom: i32,
+    pub ArchiveTarget: i32,
     pub Team: CCPtr_TeamClass_,
     pub Member: *mut FootClass,
     pub Trigger: CCPtr_TriggerClass_,
@@ -1263,7 +1275,7 @@ pub struct FootClass {
     pub RiskVal: i32,
     pub InRadio: bool,
     pub WeaponEquipped: bool,
-    pub GreatestThreatVal: i64,
+    pub GreatestThreatVal: i32,
     pub CanEnterResult: MoveType,
     pub SafetyCell: i16,
     pub AdjustDestCell: i16,
@@ -1273,9 +1285,9 @@ pub struct FootClass {
 impl FootClass {
     pub unsafe fn construct_2(this: *mut Self, mut rtti: RTTIType, mut id: i32) {
         TechnoClass::construct_2(this as *mut TechnoClass, rtti, id);
-        (&raw mut (*this).NavCom).write((0_i64));
-        (&raw mut (*this).SuspendedNavCom).write((0_i64));
-        (&raw mut (*this).ArchiveTarget).write((0_i64));
+        (&raw mut (*this).NavCom).write((0 as i32));
+        (&raw mut (*this).SuspendedNavCom).write((0 as i32));
+        (&raw mut (*this).ArchiveTarget).write((0 as i32));
         CCPtr_TeamClass_::construct_1(&raw mut (*this).Team, std::ptr::null_mut());
         (&raw mut (*this).Member).write(std::ptr::null_mut());
         CCPtr_TriggerClass_::construct_2(&raw mut (*this).Trigger, std::ptr::null_mut());
@@ -1294,7 +1306,7 @@ impl FootClass {
         (&raw mut (*this).RiskVal).write(0);
         (&raw mut (*this).InRadio).write(false);
         (&raw mut (*this).WeaponEquipped).write(false);
-        (&raw mut (*this).GreatestThreatVal).write((0_i64));
+        (&raw mut (*this).GreatestThreatVal).write((0 as i32));
         (&raw mut (*this).CanEnterResult).write(MoveType_MOVE_OK);
         (&raw mut (*this).SafetyCell).write((-1_i32 as i16));
         (&raw mut (*this).AdjustDestCell).write((-1_i32 as i16));
@@ -1303,9 +1315,9 @@ impl FootClass {
     }
     pub unsafe fn construct_1(this: *mut Self, mut x: *const NoInitClass) {
         TechnoClass::construct_1(this as *mut TechnoClass, x);
-        (&raw mut (*this).NavCom).write((0_i64));
-        (&raw mut (*this).SuspendedNavCom).write((0_i64));
-        (&raw mut (*this).ArchiveTarget).write((0_i64));
+        (&raw mut (*this).NavCom).write((0 as i32));
+        (&raw mut (*this).SuspendedNavCom).write((0 as i32));
+        (&raw mut (*this).ArchiveTarget).write((0 as i32));
         CCPtr_TeamClass_::construct_1(&raw mut (*this).Team, std::ptr::null_mut());
         (&raw mut (*this).Member).write(std::ptr::null_mut());
         CCPtr_TriggerClass_::construct_2(&raw mut (*this).Trigger, std::ptr::null_mut());
@@ -1324,20 +1336,20 @@ impl FootClass {
         (&raw mut (*this).RiskVal).write(0);
         (&raw mut (*this).InRadio).write(false);
         (&raw mut (*this).WeaponEquipped).write(false);
-        (&raw mut (*this).GreatestThreatVal).write((0_i64));
+        (&raw mut (*this).GreatestThreatVal).write((0 as i32));
         (&raw mut (*this).CanEnterResult).write(MoveType_MOVE_OK);
         (&raw mut (*this).SafetyCell).write((-1_i32 as i16));
         (&raw mut (*this).AdjustDestCell).write((-1_i32 as i16));
         (&raw mut (*this).HasAdjustDest).write(false);
         (&raw mut (*this).Attached).write(std::ptr::null_mut());
     }
-    pub unsafe fn Assign_Destination(this: *mut Self, mut t: i64) {
+    pub unsafe fn Assign_Destination(this: *mut Self, mut t: i32) {
         (*this).NavCom = t;
-        (unsafe { CNC_Record_21(3, (this as *mut c_void), (t as i64), 0_i64) });
+        (unsafe { CNC_Record_21(3, (this as *mut c_void), (t as i32), 0) });
     }
     pub unsafe fn Enter_Idle_Mode(this: *mut Self) {
         (*this).Mission = MissionType_MISSION_GUARD;
-        (unsafe { CNC_Record_21(4, (this as *mut c_void), 0_i64, 0_i64) });
+        (unsafe { CNC_Record_21(4, (this as *mut c_void), 0, 0) });
     }
     pub unsafe fn Attach_Trigger(this: *mut Self, mut t: CCPtr_TriggerClass_) {
         (*this).Trigger = t;
@@ -1345,8 +1357,8 @@ impl FootClass {
             CNC_Record_21(
                 5,
                 (this as *mut c_void),
-                ((t.Ptr as *mut c_void) as i64),
-                0_i64,
+                ((t.Ptr as *mut c_void) as i32),
+                0,
             )
         });
     }
@@ -1362,7 +1374,7 @@ impl FootClass {
     pub unsafe fn Risk(this: *const Self) -> i32 {
         return (*this).RiskVal;
     }
-    pub unsafe fn Greatest_Threat(this: *const Self, mut threat: ThreatType) -> i64 {
+    pub unsafe fn Greatest_Threat(this: *const Self, mut threat: ThreatType) -> i32 {
         return (*this).GreatestThreatVal;
     }
     pub unsafe fn Is_Weapon_Equipped(this: *const Self) -> bool {
@@ -1388,7 +1400,7 @@ impl FootClass {
         };
     }
     pub unsafe fn Transmit_Message(this: *mut Self, mut msg: RadioMessageType) {
-        (unsafe { CNC_Record_21(8, (this as *mut c_void), (msg as i64), 0_i64) });
+        (unsafe { CNC_Record_21(8, (this as *mut c_void), (msg as i32), 0) });
     }
 }
 #[repr(C)]
@@ -1398,7 +1410,7 @@ pub struct InfantryClass {
     pub ID: i32,
     pub IsActive: u32,
     pub RTTIPad: u32,
-    pub Coord: u64,
+    pub Coord: u32,
     pub Strength: i32,
     pub IsInLimbo: u32,
     pub IsLocked: u32,
@@ -1410,13 +1422,13 @@ pub struct InfantryClass {
     pub MissionQueue: MissionType,
     pub Status: i32,
     pub House: CCPtr_HouseClass_,
-    pub TarCom: i64,
-    pub SuspendedTarCom: i64,
+    pub TarCom: i32,
+    pub SuspendedTarCom: i32,
     pub Ammo: i32,
     pub TypePtr: *const TechnoTypeClass,
-    pub NavCom: i64,
-    pub SuspendedNavCom: i64,
-    pub ArchiveTarget: i64,
+    pub NavCom: i32,
+    pub SuspendedNavCom: i32,
+    pub ArchiveTarget: i32,
     pub Team: CCPtr_TeamClass_,
     pub Member: *mut FootClass,
     pub Trigger: CCPtr_TriggerClass_,
@@ -1435,7 +1447,7 @@ pub struct InfantryClass {
     pub RiskVal: i32,
     pub InRadio: bool,
     pub WeaponEquipped: bool,
-    pub GreatestThreatVal: i64,
+    pub GreatestThreatVal: i32,
     pub CanEnterResult: MoveType,
     pub SafetyCell: i16,
     pub AdjustDestCell: i16,
@@ -1457,7 +1469,7 @@ impl InfantryClass {
         return (((*this).Type as i32) != (t as i32));
     }
     pub unsafe fn Do_Action(this: *mut Self, mut action: DoType) {
-        (unsafe { CNC_Record_21(7, (this as *mut c_void), (action as i64), 0_i64) });
+        (unsafe { CNC_Record_21(7, (this as *mut c_void), (action as i32), 0) });
     }
 }
 #[repr(C)]
@@ -1467,7 +1479,7 @@ pub struct UnitClass {
     pub ID: i32,
     pub IsActive: u32,
     pub RTTIPad: u32,
-    pub Coord: u64,
+    pub Coord: u32,
     pub Strength: i32,
     pub IsInLimbo: u32,
     pub IsLocked: u32,
@@ -1479,13 +1491,13 @@ pub struct UnitClass {
     pub MissionQueue: MissionType,
     pub Status: i32,
     pub House: CCPtr_HouseClass_,
-    pub TarCom: i64,
-    pub SuspendedTarCom: i64,
+    pub TarCom: i32,
+    pub SuspendedTarCom: i32,
     pub Ammo: i32,
     pub TypePtr: *const TechnoTypeClass,
-    pub NavCom: i64,
-    pub SuspendedNavCom: i64,
-    pub ArchiveTarget: i64,
+    pub NavCom: i32,
+    pub SuspendedNavCom: i32,
+    pub ArchiveTarget: i32,
     pub Team: CCPtr_TeamClass_,
     pub Member: *mut FootClass,
     pub Trigger: CCPtr_TriggerClass_,
@@ -1504,7 +1516,7 @@ pub struct UnitClass {
     pub RiskVal: i32,
     pub InRadio: bool,
     pub WeaponEquipped: bool,
-    pub GreatestThreatVal: i64,
+    pub GreatestThreatVal: i32,
     pub CanEnterResult: MoveType,
     pub SafetyCell: i16,
     pub AdjustDestCell: i16,
@@ -1527,7 +1539,7 @@ impl UnitClass {
     }
     pub unsafe fn Teleport_To(this: *mut Self, mut cell: i16) {
         (*this).Coord = (unsafe { Cell_Coord_12(cell) });
-        (unsafe { CNC_Record_21(11, (this as *mut c_void), (cell as i64), 0_i64) });
+        (unsafe { CNC_Record_21(11, (this as *mut c_void), (cell as i32), 0) });
     }
 }
 #[repr(C)]
@@ -1537,7 +1549,7 @@ pub struct AircraftClass {
     pub ID: i32,
     pub IsActive: u32,
     pub RTTIPad: u32,
-    pub Coord: u64,
+    pub Coord: u32,
     pub Strength: i32,
     pub IsInLimbo: u32,
     pub IsLocked: u32,
@@ -1549,13 +1561,13 @@ pub struct AircraftClass {
     pub MissionQueue: MissionType,
     pub Status: i32,
     pub House: CCPtr_HouseClass_,
-    pub TarCom: i64,
-    pub SuspendedTarCom: i64,
+    pub TarCom: i32,
+    pub SuspendedTarCom: i32,
     pub Ammo: i32,
     pub TypePtr: *const TechnoTypeClass,
-    pub NavCom: i64,
-    pub SuspendedNavCom: i64,
-    pub ArchiveTarget: i64,
+    pub NavCom: i32,
+    pub SuspendedNavCom: i32,
+    pub ArchiveTarget: i32,
     pub Team: CCPtr_TeamClass_,
     pub Member: *mut FootClass,
     pub Trigger: CCPtr_TriggerClass_,
@@ -1574,7 +1586,7 @@ pub struct AircraftClass {
     pub RiskVal: i32,
     pub InRadio: bool,
     pub WeaponEquipped: bool,
-    pub GreatestThreatVal: i64,
+    pub GreatestThreatVal: i32,
     pub CanEnterResult: MoveType,
     pub SafetyCell: i16,
     pub AdjustDestCell: i16,
@@ -1597,7 +1609,7 @@ pub struct VesselClass {
     pub ID: i32,
     pub IsActive: u32,
     pub RTTIPad: u32,
-    pub Coord: u64,
+    pub Coord: u32,
     pub Strength: i32,
     pub IsInLimbo: u32,
     pub IsLocked: u32,
@@ -1609,13 +1621,13 @@ pub struct VesselClass {
     pub MissionQueue: MissionType,
     pub Status: i32,
     pub House: CCPtr_HouseClass_,
-    pub TarCom: i64,
-    pub SuspendedTarCom: i64,
+    pub TarCom: i32,
+    pub SuspendedTarCom: i32,
     pub Ammo: i32,
     pub TypePtr: *const TechnoTypeClass,
-    pub NavCom: i64,
-    pub SuspendedNavCom: i64,
-    pub ArchiveTarget: i64,
+    pub NavCom: i32,
+    pub SuspendedNavCom: i32,
+    pub ArchiveTarget: i32,
     pub Team: CCPtr_TeamClass_,
     pub Member: *mut FootClass,
     pub Trigger: CCPtr_TriggerClass_,
@@ -1634,7 +1646,7 @@ pub struct VesselClass {
     pub RiskVal: i32,
     pub InRadio: bool,
     pub WeaponEquipped: bool,
-    pub GreatestThreatVal: i64,
+    pub GreatestThreatVal: i32,
     pub CanEnterResult: MoveType,
     pub SafetyCell: i16,
     pub AdjustDestCell: i16,
@@ -1663,7 +1675,7 @@ pub struct BuildingClass {
     pub ID: i32,
     pub IsActive: u32,
     pub RTTIPad: u32,
-    pub Coord: u64,
+    pub Coord: u32,
     pub Strength: i32,
     pub IsInLimbo: u32,
     pub IsLocked: u32,
@@ -1675,8 +1687,8 @@ pub struct BuildingClass {
     pub MissionQueue: MissionType,
     pub Status: i32,
     pub House: CCPtr_HouseClass_,
-    pub TarCom: i64,
-    pub SuspendedTarCom: i64,
+    pub TarCom: i32,
+    pub SuspendedTarCom: i32,
     pub Ammo: i32,
     pub TypePtr: *const TechnoTypeClass,
     pub Type: StructType,
@@ -1717,7 +1729,7 @@ impl Default for CellClass {
         unsafe {
             {
                 let mut __v: CellClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1735,11 +1747,11 @@ impl MapClass {
     pub unsafe fn operator_index_3(this: *const Self, mut cell: i16) -> *const CellClass {
         return &(*this).Cells[(((cell as u16) as i32) & (16383)) as usize];
     }
-    pub unsafe fn operator_index_4(this: *mut Self, mut coord: u64) -> *mut CellClass {
+    pub unsafe fn operator_index_4(this: *mut Self, mut coord: u32) -> *mut CellClass {
         return &mut (*this).Cells
             [((((unsafe { Coord_Cell_13(coord) }) as u16) as i32) & (16383)) as usize];
     }
-    pub unsafe fn operator_index_5(this: *const Self, mut coord: u64) -> *const CellClass {
+    pub unsafe fn operator_index_5(this: *const Self, mut coord: u32) -> *const CellClass {
         return &(*this).Cells
             [((((unsafe { Coord_Cell_13(coord) }) as u16) as i32) & (16383)) as usize];
     }
@@ -1758,7 +1770,7 @@ impl Default for MapClass {
         unsafe {
             {
                 let mut __v: MapClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1775,13 +1787,13 @@ impl ScenarioClass {
             CNC_Record_21(
                 10,
                 (this as *mut c_void),
-                (v as i64),
-                (if on { 1 } else { 0 } as i64),
+                (v as i32),
+                if on { 1 } else { 0 },
             )
         });
     }
     pub unsafe fn Do_BW_Fade(this: *mut Self) -> bool {
-        (unsafe { CNC_Record_21(12, (this as *mut c_void), 0_i64, 0_i64) });
+        (unsafe { CNC_Record_21(12, (this as *mut c_void), 0, 0) });
         return true;
     }
 }
@@ -1790,7 +1802,7 @@ impl Default for ScenarioClass {
         unsafe {
             {
                 let mut __v: ScenarioClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1809,7 +1821,7 @@ impl Default for RulesClass {
         unsafe {
             {
                 let mut __v: RulesClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1825,7 +1837,7 @@ impl Default for SessionClass {
         unsafe {
             {
                 let mut __v: SessionClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1841,7 +1853,7 @@ impl Default for TeamHeap {
         unsafe {
             {
                 let mut __v: TeamHeap = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -2016,22 +2028,11 @@ pub struct TeamClass {
     pub RTTIPad: u32,
     pub Class: CCPtr_TeamTypeClass_,
     pub House: CCPtr_HouseClass_,
-    pub IsForcedActive: u32,
-    pub IsHasBeen: u32,
-    pub IsFullStrength: u32,
-    pub IsUnderStrength: u32,
-    pub IsReforming: u32,
-    pub IsLagging: u32,
-    pub IsAltered: u32,
-    pub JustAltered: u32,
-    pub IsMoving: u32,
-    pub IsNextMission: u32,
-    pub IsLeaveMap: u32,
-    pub Suspended: u32,
-    pub Zone: i64,
-    pub ClosestMember: i64,
-    pub MissionTarget: i64,
-    pub Target: i64,
+    pub Bits: u32,
+    pub Zone: i32,
+    pub ClosestMember: i32,
+    pub MissionTarget: i32,
+    pub Target: i32,
     pub Total: i32,
     pub Risk: i32,
     pub Formation: FormationType,
@@ -2044,6 +2045,129 @@ pub struct TeamClass {
     pub SaveLoadPadding: [u8; 32],
 }
 impl TeamClass {
+    #[inline]
+    pub fn get_IsForcedActive(&self) -> u32 {
+        (((self.Bits >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsForcedActive(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsHasBeen(&self) -> u32 {
+        (((self.Bits >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsHasBeen(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsFullStrength(&self) -> u32 {
+        (((self.Bits >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsFullStrength(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsUnderStrength(&self) -> u32 {
+        (((self.Bits >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsUnderStrength(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+    #[inline]
+    pub fn get_IsReforming(&self) -> u32 {
+        (((self.Bits >> 4) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsReforming(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 4)) | ((((value & 0x1u32) as u32)) << 4);
+    }
+
+    #[inline]
+    pub fn get_IsLagging(&self) -> u32 {
+        (((self.Bits >> 5) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsLagging(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 5)) | ((((value & 0x1u32) as u32)) << 5);
+    }
+
+    #[inline]
+    pub fn get_IsAltered(&self) -> u32 {
+        (((self.Bits >> 6) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsAltered(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 6)) | ((((value & 0x1u32) as u32)) << 6);
+    }
+
+    #[inline]
+    pub fn get_JustAltered(&self) -> u32 {
+        (((self.Bits >> 7) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_JustAltered(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 7)) | ((((value & 0x1u32) as u32)) << 7);
+    }
+
+    #[inline]
+    pub fn get_IsMoving(&self) -> u32 {
+        (((self.Bits >> 8) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsMoving(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 8)) | ((((value & 0x1u32) as u32)) << 8);
+    }
+
+    #[inline]
+    pub fn get_IsNextMission(&self) -> u32 {
+        (((self.Bits >> 9) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsNextMission(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 9)) | ((((value & 0x1u32) as u32)) << 9);
+    }
+
+    #[inline]
+    pub fn get_IsLeaveMap(&self) -> u32 {
+        (((self.Bits >> 10) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsLeaveMap(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 10)) | ((((value & 0x1u32) as u32)) << 10);
+    }
+
+    #[inline]
+    pub fn get_Suspended(&self) -> u32 {
+        (((self.Bits >> 11) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_Suspended(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 11)) | ((((value & 0x1u32) as u32)) << 11);
+    }
+
+}
+
+impl TeamClass {
 pub unsafe fn construct_2(
         this: *mut Self,
         mut type_: *const TeamTypeClass,
@@ -2052,29 +2176,29 @@ pub unsafe fn construct_2(
         AbstractClass::construct_2(this as *mut AbstractClass, RTTIType_RTTI_TEAM, TeamHeap::ID(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut Teams_31)), this as *const TeamClass));
         CCPtr_TeamTypeClass_::construct_2(&raw mut (*this).Class, (type_ as *mut TeamTypeClass));
         CCPtr_HouseClass_::construct_2(&raw mut (*this).House, owner);
-        (&raw mut (*this).IsForcedActive).write((false as u32));
-        (&raw mut (*this).IsHasBeen).write((false as u32));
-        (&raw mut (*this).IsFullStrength).write((false as u32));
-        (&raw mut (*this).IsUnderStrength).write((true as u32));
-        (&raw mut (*this).IsReforming).write((false as u32));
-        (&raw mut (*this).IsLagging).write((false as u32));
-        (&raw mut (*this).IsAltered).write((true as u32));
-        (&raw mut (*this).JustAltered).write((false as u32));
-        (&raw mut (*this).IsMoving).write((false as u32));
-        (&raw mut (*this).IsNextMission).write((true as u32));
-        (&raw mut (*this).IsLeaveMap).write((false as u32));
-        (&raw mut (*this).Suspended).write((false as u32));
-        (&raw mut (*this).Zone).write((0_i64));
-        (&raw mut (*this).ClosestMember).write((0_i64));
-        (&raw mut (*this).MissionTarget).write((0_i64));
-        (&raw mut (*this).Target).write((0_i64));
+        (*this).set_IsForcedActive((false as u32));
+        (*this).set_IsHasBeen((false as u32));
+        (*this).set_IsFullStrength((false as u32));
+        (*this).set_IsUnderStrength((true as u32));
+        (*this).set_IsReforming((false as u32));
+        (*this).set_IsLagging((false as u32));
+        (*this).set_IsAltered((true as u32));
+        (*this).set_JustAltered((false as u32));
+        (*this).set_IsMoving((false as u32));
+        (*this).set_IsNextMission((true as u32));
+        (*this).set_IsLeaveMap((false as u32));
+        (*this).set_Suspended((false as u32));
+        (&raw mut (*this).Zone).write((0 as i32));
+        (&raw mut (*this).ClosestMember).write((0 as i32));
+        (&raw mut (*this).MissionTarget).write((0 as i32));
+        (&raw mut (*this).Target).write((0 as i32));
         (&raw mut (*this).Total).write(0);
         (&raw mut (*this).Risk).write(0);
         (&raw mut (*this).Formation).write(FormationType_FORMATION_NONE);
-        CDTimerClass_FrameTimerClass_::construct_1(&raw mut (*this).SuspendTimer, 0_u64);
+        CDTimerClass_FrameTimerClass_::construct_1(&raw mut (*this).SuspendTimer, 0_u32);
         CCPtr_TriggerClass_::construct_2(&raw mut (*this).Trigger, std::ptr::null_mut());
         (&raw mut (*this).CurrentMission).write(-1_i32);
-        CDTimerClass_FrameTimerClass_::construct_1(&raw mut (*this).TimeOut, 0_u64);
+        CDTimerClass_FrameTimerClass_::construct_1(&raw mut (*this).TimeOut, 0_u32);
         SmartPtr_FootClass_::construct_2(&raw mut (*this).Member, std::ptr::null_mut());
         (&raw mut (*this).Quantity).write([0_u8; 5]);
         (&raw mut (*this).SaveLoadPadding).write([0_u8; 32]);
@@ -2146,22 +2270,22 @@ pub unsafe fn construct_1(this: *mut Self, mut x: *const NoInitClass) {
         AbstractClass::construct_1(this as *mut AbstractClass, x);
         CCPtr_TeamTypeClass_::construct_1(&raw mut (*this).Class, x);
         CCPtr_HouseClass_::construct_1(&raw mut (*this).House, x);
-        (&raw mut (*this).IsForcedActive).write(0_u32);
-        (&raw mut (*this).IsHasBeen).write(0_u32);
-        (&raw mut (*this).IsFullStrength).write(0_u32);
-        (&raw mut (*this).IsUnderStrength).write(0_u32);
-        (&raw mut (*this).IsReforming).write(0_u32);
-        (&raw mut (*this).IsLagging).write(0_u32);
-        (&raw mut (*this).IsAltered).write(0_u32);
-        (&raw mut (*this).JustAltered).write(0_u32);
-        (&raw mut (*this).IsMoving).write(0_u32);
-        (&raw mut (*this).IsNextMission).write(0_u32);
-        (&raw mut (*this).IsLeaveMap).write(0_u32);
-        (&raw mut (*this).Suspended).write(0_u32);
-        (&raw mut (*this).Zone).write(0_i64);
-        (&raw mut (*this).ClosestMember).write(0_i64);
-        (&raw mut (*this).MissionTarget).write(0_i64);
-        (&raw mut (*this).Target).write(0_i64);
+        (*this).set_IsForcedActive(0_u32);
+        (*this).set_IsHasBeen(0_u32);
+        (*this).set_IsFullStrength(0_u32);
+        (*this).set_IsUnderStrength(0_u32);
+        (*this).set_IsReforming(0_u32);
+        (*this).set_IsLagging(0_u32);
+        (*this).set_IsAltered(0_u32);
+        (*this).set_JustAltered(0_u32);
+        (*this).set_IsMoving(0_u32);
+        (*this).set_IsNextMission(0_u32);
+        (*this).set_IsLeaveMap(0_u32);
+        (*this).set_Suspended(0_u32);
+        (&raw mut (*this).Zone).write(0_i32);
+        (&raw mut (*this).ClosestMember).write(0_i32);
+        (&raw mut (*this).MissionTarget).write(0_i32);
+        (&raw mut (*this).Target).write(0_i32);
         (&raw mut (*this).Total).write(0_i32);
         (&raw mut (*this).Risk).write(0_i32);
         (&raw mut (*this).Formation).write(0_u8);
@@ -2185,8 +2309,8 @@ pub unsafe fn Is_Empty(this: *const Self) -> bool {
             .is_null());
     }
 pub unsafe fn Force_Active(this: *mut Self) {
-        (*this).IsForcedActive = (true as u32);
-        (*this).IsUnderStrength = (false as u32);
+        (*this).set_IsForcedActive( (true as u32));
+        (*this).set_IsUnderStrength( (false as u32));
     }
 pub unsafe fn Init() {
         (unsafe {
@@ -2213,12 +2337,12 @@ pub unsafe fn operator_delete(mut ptr: *mut c_void) {
             )
         });
     }
-pub unsafe fn Assign_Mission_Target(this: *mut Self, mut new_target: i64) {
+pub unsafe fn Assign_Mission_Target(this: *mut Self, mut new_target: i32) {
         ();
         ();
         let mut unit: *mut FootClass =
             (unsafe { SmartPtr_FootClass_::to_pmutFootClass(&raw const (*this).Member) });
-        if (((*this).MissionTarget) != (0_i64)) {
+        if (((*this).MissionTarget) != (0 as i32)) {
             'loop_: while !((unit).is_null()) {
                 let mut tar: bool = (((*unit).TarCom) == ((*this).MissionTarget));
                 let mut nav: bool = (((*unit).NavCom) == ((*this).MissionTarget));
@@ -2227,10 +2351,10 @@ pub unsafe fn Assign_Mission_Target(this: *mut Self, mut new_target: i64) {
                         MissionClass::Assign_Mission(&raw mut (*(unit as *mut MissionClass)), MissionType_MISSION_GUARD)
                     });
                     if nav {
-                        (unsafe { FootClass::Assign_Destination(&raw mut (*(unit as *mut FootClass)), (0_i64)) });
+                        (unsafe { FootClass::Assign_Destination(&raw mut (*(unit as *mut FootClass)), (0 as i32)) });
                     }
                     if tar {
-                        (unsafe { TechnoClass::Assign_Target(&raw mut (*(unit as *mut TechnoClass)), (0_i64)) });
+                        (unsafe { TechnoClass::Assign_Target(&raw mut (*(unit as *mut TechnoClass)), (0 as i32)) });
                     }
                 }
                 unit = (*unit).Member;
@@ -2251,17 +2375,17 @@ pub unsafe fn AI(this: *mut Self) {
         ();
         ();
         let mut desired: i32 = 0;
-        let mut old_under: i32 = ((*this).IsUnderStrength as i32);
-        let mut old_full: i32 = ((*this).IsFullStrength as i32);
-        if ((*this).Suspended != 0) {
-            if ((unsafe { CDTimerClass_FrameTimerClass_::to_u64(&raw const (*this).SuspendTimer) })
-                != (0_u64))
+        let mut old_under: i32 = ((*this).get_IsUnderStrength() as i32);
+        let mut old_full: i32 = ((*this).get_IsFullStrength() as i32);
+        if ((*this).get_Suspended() != 0) {
+            if ((unsafe { CDTimerClass_FrameTimerClass_::to_u32(&raw const (*this).SuspendTimer) })
+                != (0_u32))
             {
                 return;
             }
-            (*this).Suspended = (false as u32);
+            (*this).set_Suspended( (false as u32));
         }
-        if ((*this).IsAltered != 0) {
+        if ((*this).get_IsAltered() != 0) {
             {
                 let mut index: i32 = 0;
                 'loop_: while ((index)
@@ -2282,35 +2406,33 @@ pub unsafe fn AI(this: *mut Self) {
             }
             ();
             if ((*this).Total != 0) {
-                (*this).IsFullStrength = ((((*this).Total) == (desired)) as u32);
-                if ((*this).IsFullStrength != 0) {
-                    (*this).IsHasBeen = (true as u32);
+                (*this).set_IsFullStrength( ((((*this).Total) == (desired)) as u32));
+                if ((*this).get_IsFullStrength() != 0) {
+                    (*this).set_IsHasBeen( (true as u32));
                 }
                 if ((*(unsafe { CCPtr_TeamTypeClass_::operator_arrow(&raw const (*this).Class) }))
                     .IsReinforcable
                     != 0)
                 {
                     if ((desired) > (2)) {
-                        (*this).IsUnderStrength = ((((*this).Total) <= ((desired) / (3))) as u32);
+                        (*this).set_IsUnderStrength( ((((*this).Total) <= ((desired) / (3))) as u32));
                     } else {
-                        (*this).IsUnderStrength = ((((*this).Total) < (desired)) as u32);
+                        (*this).set_IsUnderStrength( ((((*this).Total) < (desired)) as u32));
                     }
                 } else {
-                    (*this).IsUnderStrength = (!((*this).IsHasBeen != 0) as u32);
+                    (*this).set_IsUnderStrength( (!((*this).get_IsHasBeen() != 0) as u32));
                 }
-                (*this).IsAltered = {
-                    (*this).JustAltered = (false as u32);
-                    (*this).JustAltered
-                };
+                (*this).set_JustAltered((false as u32));
+                (*this).set_IsAltered((*this).get_JustAltered());
             } else {
-                (*this).IsUnderStrength = (true as u32);
-                (*this).IsFullStrength = (false as u32);
-                (*this).Zone = (0_i64);
-                if ((*this).IsHasBeen != 0)
+                (*this).set_IsUnderStrength( (true as u32));
+                (*this).set_IsFullStrength( (false as u32));
+                (*this).Zone = (0 as i32);
+                if ((*this).get_IsHasBeen() != 0)
                     || (((*std::cell::LazyCell::force_mut(&mut *&raw mut Session_30)).Type as i32)
                         != (GameEnum_GAME_NORMAL as i32))
                 {
-                    if ((*this).IsLeaveMap != 0) {
+                    if ((*this).get_IsLeaveMap() != 0) {
                         {
                             let mut index: i32 = 0;
                             'loop_: while ((index)
@@ -2358,17 +2480,17 @@ pub unsafe fn AI(this: *mut Self) {
                     return;
                 }
             }
-            if ((old_under) != ((*this).IsUnderStrength as i32)) {
-                (*this).IsReforming = (true as u32);
+            if ((old_under) != ((*this).get_IsUnderStrength() as i32)) {
+                (*this).set_IsReforming( (true as u32));
             }
         }
-        if ((*this).IsMoving != 0) && ((*this).IsUnderStrength != 0) {
-            (*this).IsMoving = (false as u32);
+        if ((*this).get_IsMoving() != 0) && ((*this).get_IsUnderStrength() != 0) {
+            (*this).set_IsMoving( (false as u32));
             (*this).CurrentMission = -1_i32;
             if ((*this).Total != 0) {
                 (unsafe {
-                    let _center: *mut i64 = &mut (*this).Zone;
-                    let _obj_center: *mut i64 = &mut (*this).ClosestMember;
+                    let _center: *mut i32 = &mut (*this).Zone;
+                    let _obj_center: *mut i32 = &mut (*this).ClosestMember;
                     TeamClass::Calc_Center((this).cast_const(), _center, _obj_center)
                 });
                 let mut dest: i16 = (unsafe { As_Cell_42((*this).Zone) });
@@ -2458,15 +2580,15 @@ pub unsafe fn AI(this: *mut Self) {
                 (unsafe { TeamClass::Coordinate_Move(this) });
                 return;
             } else {
-                (*this).Zone = (0_i64);
+                (*this).Zone = (0 as i32);
             }
         }
-        if (!((*this).IsMoving != 0))
-            && (((*this).IsFullStrength != 0) || ((*this).IsForcedActive != 0))
+        if (!((*this).get_IsMoving() != 0))
+            && (((*this).get_IsFullStrength() != 0) || ((*this).get_IsForcedActive() != 0))
         {
-            (*this).IsMoving = (true as u32);
-            (*this).IsHasBeen = (true as u32);
-            (*this).IsUnderStrength = (false as u32);
+            (*this).set_IsMoving( (true as u32));
+            (*this).set_IsHasBeen( (true as u32));
+            (*this).set_IsUnderStrength( (false as u32));
             let mut techno: *mut FootClass =
                 (unsafe { SmartPtr_FootClass_::to_pmutFootClass(&raw const (*this).Member) });
             let mut doaction: DoType = if (unsafe { Percent_Chance_44(50) }) {
@@ -2486,25 +2608,26 @@ pub unsafe fn AI(this: *mut Self) {
                         )
                     });
                 }
-                if ((*this).IsReforming != 0) || ((*this).IsForcedActive != 0) {
+                if ((*this).get_IsReforming() != 0) || ((*this).get_IsForcedActive() != 0) {
                     (*techno).IsInitiated = (true as u32);
                 }
                 techno = (*techno).Member;
             }
             (*this).CurrentMission = -1_i32;
-            (*this).IsNextMission = (true as u32);
+            (*this).set_IsNextMission( (true as u32));
         }
-        if ((((*this).IsReforming != 0) || ((*this).IsMoving != 0)) || (((*this).Zone) == (0_i64)))
-            || (((*this).ClosestMember) == (0_i64))
+        if ((((*this).get_IsReforming() != 0) || ((*this).get_IsMoving() != 0))
+            || (((*this).Zone) == (0 as i32)))
+            || (((*this).ClosestMember) == (0 as i32))
         {
             (unsafe {
-                let _center: *mut i64 = &mut (*this).Zone;
-                let _obj_center: *mut i64 = &mut (*this).ClosestMember;
+                let _center: *mut i32 = &mut (*this).Zone;
+                let _obj_center: *mut i32 = &mut (*this).ClosestMember;
                 TeamClass::Calc_Center((this).cast_const(), _center, _obj_center)
             });
         }
-        if ((!((*this).IsMoving != 0))
-            || ((!((*this).IsFullStrength != 0))
+        if ((!((*this).get_IsMoving() != 0))
+            || ((!((*this).get_IsFullStrength() != 0))
                 && ((*(unsafe {
                     CCPtr_TeamTypeClass_::operator_arrow(&raw const (*this).Class)
                 }))
@@ -2513,7 +2636,7 @@ pub unsafe fn AI(this: *mut Self) {
             && (((!((*(unsafe { CCPtr_HouseClass_::operator_arrow(&raw const (*this).House) }))
                 .IsHuman
                 != 0))
-                || (!((*this).IsHasBeen != 0)))
+                || (!((*this).get_IsHasBeen() != 0)))
                 && (((*std::cell::LazyCell::force_mut(&mut *&raw mut Session_30)).Type as i32)
                     == (GameEnum_GAME_NORMAL as i32)))
         {
@@ -2542,9 +2665,9 @@ pub unsafe fn AI(this: *mut Self) {
         }
         if (unsafe {
             SmartPtr_FootClass_::operator_eq(&raw const (*this).Member, std::ptr::null_mut())
-        }) && ((*this).IsHasBeen != 0)
+        }) && ((*this).get_IsHasBeen() != 0)
         {
-            if ((*this).IsLeaveMap != 0) {
+            if ((*this).get_IsLeaveMap() != 0) {
                 {
                     let mut index: i32 = 0;
                     'loop_: while ((index)
@@ -2588,10 +2711,10 @@ pub unsafe fn AI(this: *mut Self) {
             TeamClass::destruct(this); TeamClass::operator_delete(this as *mut c_void);
             return;
         }
-        if (((*this).IsMoving != 0) && (!((*this).IsReforming != 0)))
-            && ((*this).IsNextMission != 0)
+        if (((*this).get_IsMoving() != 0) && (!((*this).get_IsReforming() != 0)))
+            && ((*this).get_IsNextMission() != 0)
         {
-            (*this).IsNextMission = (false as u32);
+            (*this).set_IsNextMission( (false as u32));
             (*this).CurrentMission.postfix_inc();
             if (((*this).CurrentMission)
                 < ((*(unsafe { CCPtr_TeamTypeClass_::operator_arrow(&raw const (*this).Class) }))
@@ -2606,10 +2729,10 @@ pub unsafe fn AI(this: *mut Self) {
                 (unsafe {
                     CDTimerClass_FrameTimerClass_::operator_assign_6(
                         &raw mut (*this).TimeOut,
-                        ((((*mission).Data.Value) * (((15) * (60)) / (10))) as u64),
+                        ((((*mission).Data.Value) * (((15) * (60)) / (10))) as u32),
                     )
                 });
-                (*this).Target = (0_i64);
+                (*this).Target = (0 as i32);
                 'switch: {
                     match { ((*mission).Mission as i32) } {
                         __v if __v == (TeamMissionType_TMISSION_MOVECELL as i32) => {
@@ -2692,15 +2815,12 @@ pub unsafe fn AI(this: *mut Self) {
                         }
                         __v if __v == (TeamMissionType_TMISSION_ATTACKTARCOM as i32) => {
                             (unsafe {
-                                TeamClass::Assign_Mission_Target(
-                                    this,
-                                    ((*mission).Data.Value as i64),
-                                )
+                                TeamClass::Assign_Mission_Target(this, (*mission).Data.Value)
                             });
                             break 'switch;
                         }
                         _ => {
-                            (unsafe { TeamClass::Assign_Mission_Target(this, (0_i64)) });
+                            (unsafe { TeamClass::Assign_Mission_Target(this, (0 as i32)) });
                             break 'switch;
                         }
                     }
@@ -2712,9 +2832,9 @@ pub unsafe fn AI(this: *mut Self) {
         }
         if (((unsafe {
             SmartPtr_FootClass_::operator_ne(&raw const (*this).Member, std::ptr::null_mut())
-        }) && ((*this).IsMoving != 0))
-            && (!((*this).IsReforming != 0)))
-            && (!((*this).IsUnderStrength != 0))
+        }) && ((*this).get_IsMoving() != 0))
+            && (!((*this).get_IsReforming() != 0)))
+            && (!((*this).get_IsUnderStrength() != 0))
         {
             if !(unsafe { Target_Legal_41((*this).Target) }) {
                 (*this).Target = (*this).MissionTarget;
@@ -2777,8 +2897,8 @@ pub unsafe fn AI(this: *mut Self) {
                     }
                     __v if __v == (TeamMissionType_TMISSION_ATT_WAYPT as i32) => {
                         if !(unsafe { Target_Legal_41((*this).MissionTarget) }) {
-                            (unsafe { TeamClass::Assign_Mission_Target(this, (0_i64)) });
-                            (*this).IsNextMission = (true as u32);
+                            (unsafe { TeamClass::Assign_Mission_Target(this, (0 as i32)) });
+                            (*this).set_IsNextMission( (true as u32));
                         } else {
                             (unsafe { TeamClass::Coordinate_Attack(this) });
                         }
@@ -2803,10 +2923,10 @@ pub unsafe fn AI(this: *mut Self) {
                 match { ((*mission).Mission as i32) } {
                     __v if __v == (TeamMissionType_TMISSION_GUARD as i32) => {
                         if ((unsafe {
-                            CDTimerClass_FrameTimerClass_::to_u64(&raw const (*this).TimeOut)
-                        }) == (0_u64))
+                            CDTimerClass_FrameTimerClass_::to_u32(&raw const (*this).TimeOut)
+                        }) == (0_u32))
                         {
-                            (*this).IsNextMission = (true as u32);
+                            (*this).set_IsNextMission( (true as u32));
                         }
                         break 'switch;
                     }
@@ -2814,8 +2934,8 @@ pub unsafe fn AI(this: *mut Self) {
                 }
             };
         } else {
-            if ((*this).IsMoving != 0) {
-                (*this).IsReforming = (!(unsafe { TeamClass::Coordinate_Regroup(this) }) as u32);
+            if ((*this).get_IsMoving() != 0) {
+                (*this).set_IsReforming( (!(unsafe { TeamClass::Coordinate_Regroup(this) }) as u32));
             } else {
                 (unsafe { TeamClass::Coordinate_Move(this) });
             }
@@ -2856,17 +2976,15 @@ pub unsafe fn Add(this: *mut Self, mut obj: *mut FootClass) -> bool {
         }
         (*this).Total.postfix_inc();
         (*this).Risk += (unsafe { FootClass::Risk(&raw const (*(obj).cast_const())) });
-        if (((*this).Zone) == (0_i64)) {
+        if (((*this).Zone) == (0 as i32)) {
             (unsafe {
-                let _center: *mut i64 = &mut (*this).Zone;
-                let _obj_center: *mut i64 = &mut (*this).ClosestMember;
+                let _center: *mut i32 = &mut (*this).Zone;
+                let _obj_center: *mut i32 = &mut (*this).ClosestMember;
                 TeamClass::Calc_Center((this).cast_const(), _center, _obj_center)
             });
         }
-        (*this).IsAltered = {
-            (*this).JustAltered = (true as u32);
-            (*this).JustAltered
-        };
+        (*this).set_JustAltered((true as u32));
+        (*this).set_IsAltered((*this).get_JustAltered());
         return (true);
     }
 pub unsafe fn Can_Add(this: *const Self, mut obj: *mut FootClass, mut typeindex: *mut i32) -> bool {
@@ -3022,8 +3140,8 @@ pub unsafe fn Remove(this: *mut Self, mut obj: *mut FootClass, mut typeindex: i3
                     )
                 });
                 (*curr).SuspendedMission = MissionType_MISSION_NONE;
-                (*curr).SuspendedNavCom = (0_i64);
-                (*curr).SuspendedTarCom = (0_i64);
+                (*curr).SuspendedNavCom = (0 as i32);
+                (*curr).SuspendedTarCom = (0 as i32);
                 curr = temp;
                 (*this).Total.postfix_dec();
                 found = true;
@@ -3042,18 +3160,16 @@ pub unsafe fn Remove(this: *mut Self, mut obj: *mut FootClass, mut typeindex: i3
         {
             (*(unsafe { SmartPtr_FootClass_::operator_arrow(&raw const (*this).Member) }))
                 .IsInitiated = (true as u32);
-            (*this).Zone = (0_i64);
+            (*this).Zone = (0 as i32);
         }
-        (*this).IsAltered = {
-            (*this).JustAltered = (true as u32);
-            (*this).JustAltered
-        };
+        (*this).set_JustAltered((true as u32));
+        (*this).set_IsAltered((*this).get_JustAltered());
         return (true);
     }
 pub unsafe fn Recruit(this: *mut Self, mut typeindex: i32) -> i32 {
         ();
         ();
-        let mut center: u64 = (unsafe { As_Coord_43((*this).Zone) });
+        let mut center: u32 = (unsafe { As_Coord_43((*this).Zone) });
         if (((*(unsafe { CCPtr_TeamTypeClass_::operator_arrow(&raw const (*this).Class) })).Origin)
             != (-1_i32))
         {
@@ -3131,7 +3247,9 @@ pub unsafe fn Recruit(this: *mut Self, mut typeindex: i32) -> i32 {
                                 }
                             }
                             if !(best).is_null() {
-                                (unsafe { TechnoClass::Assign_Target(&raw mut (*(best as *mut TechnoClass)), (0_i64)) });
+                                (unsafe {
+                                    TechnoClass::Assign_Target(&raw mut (*(best as *mut TechnoClass)), (0 as i32))
+                                });
                                 (unsafe { TeamClass::Add(this, (best as *mut FootClass)) });
                                 added.postfix_inc();
                             }
@@ -3184,7 +3302,9 @@ pub unsafe fn Recruit(this: *mut Self, mut typeindex: i32) -> i32 {
                                 }
                             }
                             if !(best).is_null() {
-                                (unsafe { TechnoClass::Assign_Target(&raw mut (*(best as *mut TechnoClass)), (0_i64)) });
+                                (unsafe {
+                                    TechnoClass::Assign_Target(&raw mut (*(best as *mut TechnoClass)), (0 as i32))
+                                });
                                 (unsafe { TeamClass::Add(this, (best as *mut FootClass)) });
                                 added.postfix_inc();
                             }
@@ -3248,7 +3368,7 @@ pub unsafe fn Recruit(this: *mut Self, mut typeindex: i32) -> i32 {
                                         if !(best).is_null() {
                                             (unsafe {
                                                 TechnoClass::Assign_Target(&raw mut (*(best as *mut TechnoClass)),
-                                                    (0_i64),
+                                                    (0 as i32),
                                                 )
                                             });
                                             (unsafe { TeamClass::Add(this, (best as *mut FootClass)) });
@@ -3326,7 +3446,7 @@ pub unsafe fn Recruit(this: *mut Self, mut typeindex: i32) -> i32 {
                                         if !(best).is_null() {
                                             (unsafe {
                                                 TechnoClass::Assign_Target(&raw mut (*(best as *mut TechnoClass)),
-                                                    (0_i64),
+                                                    (0 as i32),
                                                 )
                                             });
                                             (unsafe { TeamClass::Add(this, (best as *mut FootClass)) });
@@ -3353,14 +3473,14 @@ pub unsafe fn Recruit(this: *mut Self, mut typeindex: i32) -> i32 {
         }
         return (added);
     }
-pub unsafe fn Detach(this: *mut Self, mut target: i64, mut _a1: bool) {
+pub unsafe fn Detach(this: *mut Self, mut target: i32, mut _a1: bool) {
         ();
         ();
         if (((*this).Target) == (target)) {
-            (*this).Target = (0_i64);
+            (*this).Target = (0 as i32);
         }
         if (((*this).MissionTarget) == (target)) {
-            (*this).MissionTarget = (0_i64);
+            (*this).MissionTarget = (0 as i32);
         }
         if (unsafe { CCPtr_TriggerClass_::Is_Valid(&raw const (*this).Trigger) })
             && ((unsafe {
@@ -3380,11 +3500,11 @@ pub unsafe fn Detach(this: *mut Self, mut target: i64, mut _a1: bool) {
             });
         }
     }
-pub unsafe fn Calc_Center(this: *const Self, mut center: *mut i64, close_member: *mut i64) {
+pub unsafe fn Calc_Center(this: *const Self, mut center: *mut i32, close_member: *mut i32) {
         ();
         ();
-        (*close_member) = (0_i64);
-        (*center) = (0_i64);
+        (*close_member) = (0 as i32);
+        (*center) = (0 as i32);
         let mut team_member: *const FootClass =
             (unsafe { SmartPtr_FootClass_::to_pmutFootClass(&raw const (*this).Member) })
                 .cast_const();
@@ -3575,15 +3695,15 @@ pub unsafe fn Calc_Center(this: *const Self, mut center: *mut i64, close_member:
                 });
             }
         } else {
-            let mut x: i64 = 0_i64;
-            let mut y: i64 = 0_i64;
+            let mut x: i32 = 0;
+            let mut y: i32 = 0;
             let mut dist: i32 = 0;
             let mut quantity: i32 = 0;
             let mut closest: *const FootClass = std::ptr::null();
             'loop_: while !((team_member).is_null()) {
                 if (unsafe { _Is_It_Playing_40(team_member) }) {
-                    x += ((unsafe { Coord_X_6((*team_member).Coord) }) as i64);
-                    y += ((unsafe { Coord_Y_7((*team_member).Coord) }) as i64);
+                    x += (unsafe { Coord_X_6((*team_member).Coord) });
+                    y += (unsafe { Coord_Y_7((*team_member).Coord) });
                     quantity.postfix_inc();
                     let mut try_dist: i32 = (unsafe {
                         ObjectClass::Distance_5(&raw const (*(team_member as *const ObjectClass)), (*this).Target)
@@ -3596,9 +3716,9 @@ pub unsafe fn Calc_Center(this: *const Self, mut center: *mut i64, close_member:
                 team_member = ((*team_member).Member).cast_const();
             }
             if (quantity != 0) {
-                x /= (quantity as i64);
-                y /= (quantity as i64);
-                let mut coord: u64 = (unsafe { XY_Coord_8((x as i32), (y as i32)) });
+                x /= quantity;
+                y /= quantity;
+                let mut coord: u32 = (unsafe { XY_Coord_8((x as i32), (y as i32)) });
                 (*center) = (unsafe { As_Target_45(coord) });
                 if !((unsafe {
                     FootClass::Can_Enter_Cell(&raw const (*(closest as *const FootClass)),
@@ -3643,7 +3763,7 @@ pub unsafe fn Took_Damage(
                 .IsSuicide
                 != 0))
         {
-            if !((*this).IsMoving != 0) {
+            if !((*this).get_IsMoving() != 0) {
             } else {
                 if ((((!(source).is_null())
                     && (!(unsafe {
@@ -3786,12 +3906,12 @@ pub unsafe fn Coordinate_Attack(this: *mut Self) {
                     && ((tt as i32) != (TemplateType_TEMPLATE_BRIDGE_3A as i32)))
                     && ((tt as i32) != (TemplateType_TEMPLATE_BRIDGE_3B as i32))
                 {
-                    (*this).Target = 0_i64;
+                    (*this).Target = 0;
                 }
             }
         }
         if !(unsafe { Target_Legal_41((*this).Target) }) {
-            (*this).IsNextMission = (true as u32);
+            (*this).set_IsNextMission( (true as u32));
         } else {
             let mut mission: *const TeamMissionClass = (&mut (*(unsafe {
                 CCPtr_TeamTypeClass_::operator_arrow(&raw const (*this).Class)
@@ -3835,8 +3955,10 @@ pub unsafe fn Coordinate_Attack(this: *mut Self) {
                                     MissionType_MISSION_ATTACK,
                                 )
                             });
-                            (unsafe { TechnoClass::Assign_Target(&raw mut (*(unit as *mut TechnoClass)), (0_i64)) });
-                            (unsafe { FootClass::Assign_Destination(&raw mut (*(unit as *mut FootClass)), (0_i64)) });
+                            (unsafe { TechnoClass::Assign_Target(&raw mut (*(unit as *mut TechnoClass)), (0 as i32)) });
+                            (unsafe {
+                                FootClass::Assign_Destination(&raw mut (*(unit as *mut FootClass)), (0 as i32))
+                            });
                         }
                     }
                     if (((*unit).TarCom) != ((*this).Target)) {
@@ -3895,7 +4017,7 @@ pub unsafe fn Coordinate_Regroup(this: *mut Self) -> bool {
                                 MissionType_MISSION_GUARD,
                             )
                         });
-                        (unsafe { FootClass::Assign_Destination(&raw mut (*(unit as *mut FootClass)), (0_i64)) });
+                        (unsafe { FootClass::Assign_Destination(&raw mut (*(unit as *mut FootClass)), (0 as i32)) });
                     }
                 }
             }
@@ -3946,10 +4068,10 @@ pub unsafe fn Coordinate_Do(this: *mut Self) {
                         && (!(unsafe { Target_Legal_41((*unit).NavCom) })))
                         && (((*unit).Mission as i32) != (do_mission as i32))
                     {
-                        (*unit).ArchiveTarget = (0_i64);
+                        (*unit).ArchiveTarget = (0 as i32);
                         (unsafe { MissionClass::Assign_Mission(&raw mut (*(unit as *mut MissionClass)), do_mission) });
-                        (unsafe { TechnoClass::Assign_Target(&raw mut (*(unit as *mut TechnoClass)), (0_i64)) });
-                        (unsafe { FootClass::Assign_Destination(&raw mut (*(unit as *mut FootClass)), (0_i64)) });
+                        (unsafe { TechnoClass::Assign_Target(&raw mut (*(unit as *mut TechnoClass)), (0 as i32)) });
+                        (unsafe { FootClass::Assign_Destination(&raw mut (*(unit as *mut FootClass)), (0 as i32)) });
                     }
                 }
             }
@@ -4000,11 +4122,13 @@ pub unsafe fn Coordinate_Move(this: *mut Self) {
                             }
                             if (unsafe { Target_Legal_41((*unit).TarCom) })
                                 && ((unsafe {
-                                    let _target: i64 = (*unit).TarCom;
+                                    let _target: i32 = (*unit).TarCom;
                                     ObjectClass::Distance_5(&raw const (*(unit as *const ObjectClass)), _target)
                                 }) > (stray))
                             {
-                                (unsafe { TechnoClass::Assign_Target(&raw mut (*(unit as *mut TechnoClass)), (0_i64)) });
+                                (unsafe {
+                                    TechnoClass::Assign_Target(&raw mut (*(unit as *mut TechnoClass)), (0 as i32))
+                                });
                             }
                         }
                         found = true;
@@ -4075,7 +4199,9 @@ pub unsafe fn Coordinate_Move(this: *mut Self) {
                                             )
                                         });
                                         (unsafe {
-                                            FootClass::Assign_Destination(&raw mut (*(unit as *mut FootClass)), (0_i64))
+                                            FootClass::Assign_Destination(&raw mut (*(unit as *mut FootClass)),
+                                                (0 as i32),
+                                            )
                                         });
                                         wasform = true;
                                     }
@@ -4097,7 +4223,7 @@ pub unsafe fn Coordinate_Move(this: *mut Self) {
                                         < (256)))
                             {
                                 (unsafe {
-                                    FootClass::Assign_Destination(&raw mut (*(unit as *mut FootClass)), (0_i64))
+                                    FootClass::Assign_Destination(&raw mut (*(unit as *mut FootClass)), (0 as i32))
                                 });
                                 (unsafe { FootClass::Enter_Idle_Mode(&raw mut (*(unit as *mut FootClass))) });
                             }
@@ -4115,8 +4241,8 @@ pub unsafe fn Coordinate_Move(this: *mut Self) {
         if !(found) {
             finished = false;
         }
-        if (finished) && ((*this).IsMoving != 0) {
-            (*this).IsNextMission = (true as u32);
+        if (finished) && ((*this).get_IsMoving() != 0) {
+            (*this).set_IsNextMission( (true as u32));
         }
     }
 pub unsafe fn Lagging_Units(this: *mut Self) -> bool {
@@ -4126,9 +4252,9 @@ pub unsafe fn Lagging_Units(this: *mut Self) -> bool {
             (unsafe { SmartPtr_FootClass_::to_pmutFootClass(&raw const (*this).Member) });
         let mut lag: bool = false;
         if (!((unit).is_null())) && ((*unit).IsFormationMove != 0) {
-            (*this).IsLagging = (false as u32);
+            (*this).set_IsLagging( (false as u32));
         }
-        if !((*this).IsLagging != 0) {
+        if !((*this).get_IsLagging() != 0) {
             return (false);
         }
         'loop_: while !((unit).is_null()) {
@@ -4159,13 +4285,13 @@ pub unsafe fn Lagging_Units(this: *mut Self) -> bool {
                                 MissionType_MISSION_GUARD,
                             )
                         });
-                        (unsafe { FootClass::Assign_Destination(&raw mut (*(unit as *mut FootClass)), (0_i64)) });
+                        (unsafe { FootClass::Assign_Destination(&raw mut (*(unit as *mut FootClass)), (0 as i32)) });
                     }
                 }
             }
             unit = (*unit).Member;
         }
-        (*this).IsLagging = (lag as u32);
+        (*this).set_IsLagging( (lag as u32));
         return (lag);
     }
 pub unsafe fn TMission_Unload(this: *mut Self) -> i32 {
@@ -4206,8 +4332,8 @@ pub unsafe fn TMission_Unload(this: *mut Self) -> i32 {
                     .is_null())
                         && (((*unit).Mission as i32) != (MissionType_MISSION_UNLOAD as i32))
                     {
-                        (unsafe { FootClass::Assign_Destination(&raw mut (*(unit as *mut FootClass)), (0_i64)) });
-                        (unsafe { TechnoClass::Assign_Target(&raw mut (*(unit as *mut TechnoClass)), (0_i64)) });
+                        (unsafe { FootClass::Assign_Destination(&raw mut (*(unit as *mut FootClass)), (0 as i32)) });
+                        (unsafe { TechnoClass::Assign_Target(&raw mut (*(unit as *mut TechnoClass)), (0 as i32)) });
                         (unsafe {
                             MissionClass::Assign_Mission(&raw mut (*(unit as *mut MissionClass)),
                                 MissionType_MISSION_UNLOAD,
@@ -4230,7 +4356,7 @@ pub unsafe fn TMission_Unload(this: *mut Self) -> i32 {
             unit = (*unit).Member;
         }
         if finished {
-            (*this).IsNextMission = (true as u32);
+            (*this).set_IsNextMission( (true as u32));
         }
         return (1);
     }
@@ -4253,7 +4379,7 @@ pub unsafe fn TMission_Load(this: *mut Self) -> i32 {
             unit = (*unit).Member;
         }
         if (trans).is_null() {
-            (*this).IsNextMission = (true as u32);
+            (*this).set_IsNextMission( (true as u32));
             return (1);
         }
         if (unsafe { FootClass::In_Radio_Contact(&raw const (*(trans).cast_const())) }) {
@@ -4268,7 +4394,7 @@ pub unsafe fn TMission_Load(this: *mut Self) -> i32 {
                     (unsafe {
                         MissionClass::Assign_Mission(&raw mut (*(unit as *mut MissionClass)), MissionType_MISSION_ENTER)
                     });
-                    (unsafe { TechnoClass::Assign_Target(&raw mut (*(unit as *mut TechnoClass)), (0_i64)) });
+                    (unsafe { TechnoClass::Assign_Target(&raw mut (*(unit as *mut TechnoClass)), (0 as i32)) });
                     (unsafe {
                         FootClass::Assign_Destination(&raw mut (*(unit as *mut FootClass)),
                             (unsafe { AbstractClass::As_Target(&raw const (*(trans as *const AbstractClass))) }),
@@ -4282,7 +4408,7 @@ pub unsafe fn TMission_Load(this: *mut Self) -> i32 {
             unit = (*unit).Member;
         }
         if finished {
-            (*this).IsNextMission = (true as u32);
+            (*this).set_IsNextMission( (true as u32));
         }
         return (1);
     }
@@ -4297,7 +4423,7 @@ pub unsafe fn Coordinate_Conscript(this: *mut Self, mut unit: *mut FootClass) ->
                     (unsafe {
                         MissionClass::Assign_Mission(&raw mut (*(unit as *mut MissionClass)), MissionType_MISSION_MOVE)
                     });
-                    (unsafe { TechnoClass::Assign_Target(&raw mut (*(unit as *mut TechnoClass)), (0_i64)) });
+                    (unsafe { TechnoClass::Assign_Target(&raw mut (*(unit as *mut TechnoClass)), (0 as i32)) });
                     (*unit).IsFormationMove = (false as u32);
                     (unsafe { FootClass::Assign_Destination(&raw mut (*(unit as *mut FootClass)), (*this).Zone) });
                 }
@@ -4365,19 +4491,17 @@ pub unsafe fn Suspend_Teams(mut priority: i32, mut house: *const HouseClass) {
                                 TeamClass::Remove(&raw mut (*team), _obj, -1_i32)
                             });
                         }
-                        (*team).IsAltered = {
-                            (*team).JustAltered = (true as u32);
-                            (*team).JustAltered
-                        };
+                        (*team).set_JustAltered((true as u32));
+                        (*team).set_IsAltered((*team).get_JustAltered());
                         (unsafe {
                             CDTimerClass_FrameTimerClass_::operator_assign_6(
                                 &raw mut (*team).SuspendTimer,
                                 ((((*std::cell::LazyCell::force_mut(&mut *&raw mut Rule_29))
                                     .SuspendDelay)
-                                    * ((15) * (60))) as u64),
+                                    * ((15) * (60))) as u32),
                             )
                         });
-                        (*team).Suspended = (true as u32);
+                        (*team).set_Suspended( (true as u32));
                     }
                 }
                 index.postfix_inc();
@@ -4387,7 +4511,7 @@ pub unsafe fn Suspend_Teams(mut priority: i32, mut house: *const HouseClass) {
 pub unsafe fn Is_Leaving_Map(this: *const Self) -> bool {
         ();
         ();
-        if ((*this).IsMoving != 0) && (((*this).CurrentMission) >= (0)) {
+        if ((*this).get_IsMoving() != 0) && (((*this).CurrentMission) >= (0)) {
             let mut mission: *const TeamMissionClass = (&mut (*(unsafe {
                 CCPtr_TeamTypeClass_::operator_arrow(&raw const (*this).Class)
             }))
@@ -4422,11 +4546,11 @@ pub unsafe fn Has_Entered_Map(this: *const Self) -> bool {
         return (ok);
     }
 pub unsafe fn Scan_Limit(this: *mut Self) {
-        (unsafe { TeamClass::Assign_Mission_Target(this, (0_i64)) });
+        (unsafe { TeamClass::Assign_Mission_Target(this, (0 as i32)) });
         let mut foot: *mut FootClass =
             (unsafe { SmartPtr_FootClass_::to_pmutFootClass(&raw const (*this).Member) });
         'loop_: while !((foot).is_null()) {
-            (unsafe { TechnoClass::Assign_Target(&raw mut (*(foot as *mut TechnoClass)), (0_i64)) });
+            (unsafe { TechnoClass::Assign_Target(&raw mut (*(foot as *mut TechnoClass)), (0 as i32)) });
             (*foot).IsScanLimited = (true as u32);
             foot = (*foot).Member;
         }
@@ -4625,7 +4749,7 @@ pub unsafe fn TMission_Formation(this: *mut Self) -> i32 {
                 member = (*member).Member;
             }
         }
-        (*this).IsNextMission = (true as u32);
+        (*this).set_IsNextMission( (true as u32));
         return (1);
     }
 pub unsafe fn TMission_Attack(this: *mut Self) -> i32 {
@@ -4780,7 +4904,7 @@ pub unsafe fn TMission_Attack(this: *mut Self) -> i32 {
                 }
             };
             if !(unsafe { Target_Legal_41((*this).MissionTarget) }) {
-                (*this).IsNextMission = (true as u32);
+                (*this).set_IsNextMission( (true as u32));
             }
         }
         (unsafe { TeamClass::Coordinate_Attack(this) });
@@ -4808,8 +4932,8 @@ pub unsafe fn TMission_Spy(this: *mut Self) -> i32 {
             }
         } else {
             if !(unsafe { Target_Legal_41((*this).MissionTarget) }) {
-                (unsafe { TeamClass::Assign_Mission_Target(this, (0_i64)) });
-                (*this).IsNextMission = (true as u32);
+                (unsafe { TeamClass::Assign_Mission_Target(this, (0 as i32)) });
+                (*this).set_IsNextMission( (true as u32));
             } else {
                 (unsafe { TeamClass::Coordinate_Attack(this) });
             }
@@ -4818,8 +4942,8 @@ pub unsafe fn TMission_Spy(this: *mut Self) -> i32 {
     }
 pub unsafe fn TMission_Follow(this: *mut Self) -> i32 {
         (unsafe {
-            let _center: *mut i64 = &mut (*this).Zone;
-            let _close_member: *mut i64 = &mut (*this).ClosestMember;
+            let _center: *mut i32 = &mut (*this).Zone;
+            let _close_member: *mut i32 = &mut (*this).ClosestMember;
             TeamClass::Calc_Center((this).cast_const(), _center, _close_member)
         });
         (*this).Target = (*this).Zone;
@@ -4833,7 +4957,7 @@ pub unsafe fn TMission_Loop(this: *mut Self) -> i32 {
                 as *mut TeamMissionClass)
                 .cast_const();
         (*this).CurrentMission = (((*mission).Data.Value) - (1));
-        (*this).IsNextMission = (true as u32);
+        (*this).set_IsNextMission( (true as u32));
         return (1);
     }
 pub unsafe fn TMission_Invulnerable(this: *mut Self) -> i32 {
@@ -4846,7 +4970,7 @@ pub unsafe fn TMission_Invulnerable(this: *mut Self) -> i32 {
             (unsafe { ObjectClass::Mark(&raw mut (*(foot as *mut ObjectClass)), MarkType_MARK_CHANGE) });
             foot = (*foot).Member;
         }
-        (*this).IsNextMission = (true as u32);
+        (*this).set_IsNextMission( (true as u32));
         return (1);
     }
 pub unsafe fn TMission_Set_Global(this: *mut Self) -> i32 {
@@ -4862,7 +4986,7 @@ pub unsafe fn TMission_Set_Global(this: *mut Self) -> i32 {
                 true,
             )
         });
-        (*this).IsNextMission = (true as u32);
+        (*this).set_IsNextMission( (true as u32));
         return (1);
     }
 pub unsafe fn TMission_Patrol(this: *mut Self) -> i32 {
@@ -4888,14 +5012,14 @@ pub unsafe fn TMission_Patrol(this: *mut Self) -> i32 {
             }
         }
         if (((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_16))
-            % ((((*std::cell::LazyCell::force_mut(&mut *&raw mut Rule_29)).PatrolTime)
-                * ((15) * (60))) as i64))
-            == (0_i64))
+            % (((*std::cell::LazyCell::force_mut(&mut *&raw mut Rule_29)).PatrolTime)
+                * ((15) * (60))))
+            == (0))
         {
             let mut leader: *mut FootClass =
                 (unsafe { TeamClass::Fetch_A_Leader((this).cast_const()) });
             if !((leader).is_null()) {
-                let mut target: i64 = (unsafe {
+                let mut target: i32 = (unsafe {
                     FootClass::Greatest_Threat(
                         &raw const (*(leader).cast_const()),
                         (unsafe {
@@ -4906,7 +5030,7 @@ pub unsafe fn TMission_Patrol(this: *mut Self) -> i32 {
                 if (unsafe { Target_Legal_41(target) }) {
                     (unsafe { TeamClass::Assign_Mission_Target(this, target) });
                 } else {
-                    (unsafe { TeamClass::Assign_Mission_Target(this, (0_i64)) });
+                    (unsafe { TeamClass::Assign_Mission_Target(this, (0 as i32)) });
                 }
             }
         }
@@ -4936,8 +5060,8 @@ pub unsafe fn TMission_Deploy(this: *mut Self) -> i32 {
                     })
                 {
                     if (((*unit).Mission as i32) != (MissionType_MISSION_UNLOAD as i32)) {
-                        (unsafe { FootClass::Assign_Destination(&raw mut (*(unit as *mut FootClass)), (0_i64)) });
-                        (unsafe { TechnoClass::Assign_Target(&raw mut (*(unit as *mut TechnoClass)), (0_i64)) });
+                        (unsafe { FootClass::Assign_Destination(&raw mut (*(unit as *mut FootClass)), (0 as i32)) });
+                        (unsafe { TechnoClass::Assign_Target(&raw mut (*(unit as *mut TechnoClass)), (0 as i32)) });
                         (unsafe {
                             MissionClass::Assign_Mission(&raw mut (*(unit as *mut MissionClass)),
                                 MissionType_MISSION_UNLOAD,
@@ -4969,8 +5093,8 @@ pub unsafe fn TMission_Deploy(this: *mut Self) -> i32 {
                     .is_null()))
                         && (((*unit).Mission as i32) != (MissionType_MISSION_UNLOAD as i32))
                     {
-                        (unsafe { FootClass::Assign_Destination(&raw mut (*(unit as *mut FootClass)), (0_i64)) });
-                        (unsafe { TechnoClass::Assign_Target(&raw mut (*(unit as *mut TechnoClass)), (0_i64)) });
+                        (unsafe { FootClass::Assign_Destination(&raw mut (*(unit as *mut FootClass)), (0 as i32)) });
+                        (unsafe { TechnoClass::Assign_Target(&raw mut (*(unit as *mut TechnoClass)), (0 as i32)) });
                         (unsafe {
                             MissionClass::Assign_Mission(&raw mut (*(unit as *mut MissionClass)),
                                 MissionType_MISSION_UNLOAD,
@@ -4983,7 +5107,7 @@ pub unsafe fn TMission_Deploy(this: *mut Self) -> i32 {
             unit = (*unit).Member;
         }
         if finished {
-            (*this).IsNextMission = (true as u32);
+            (*this).set_IsNextMission( (true as u32));
         }
         return (1);
     }
@@ -5004,6 +5128,14 @@ pub unsafe fn Fetch_A_Leader(this: *const Self) -> *mut FootClass {
         return (leader);
     }
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub unsafe fn _Is_It_Breathing_39(mut object: *const FootClass) -> bool {
     if (((object).is_null()) || (!((*object).IsActive != 0))) || (((*object).Strength) == (0)) {
         return (false);
@@ -5030,7 +5162,7 @@ pub unsafe fn _Is_It_Playing_40(mut object: *const FootClass) -> bool {
 
 pub unsafe fn __cpp2rust_init_globals() {}
 // ---- globals, heaps, target registry, stub out-of-line methods (patch-restored) ----
-pub static mut Frame_16: std::cell::LazyCell<i64> = std::cell::LazyCell::new(|| 0);
+pub static mut Frame_16: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| 0);
 pub static mut ScenarioInit_18: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| 0);
 pub static mut CNC_Rec_19: std::cell::LazyCell<[CNCRec; 512]> = std::cell::LazyCell::new(|| unsafe { std::mem::zeroed() });
 pub static mut CNC_RecN_20: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| 0);
@@ -5083,38 +5215,38 @@ pub unsafe fn CNC_Register_41(mut obj: *mut ObjectClass) {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut CNC_TargetReg_40))[kind * 1024 + id as usize] = obj;
     }
 }
-pub unsafe fn CNC_FindTarget_42(mut target: i64) -> *mut ObjectClass {
+pub unsafe fn CNC_FindTarget_42(mut target: i32) -> *mut ObjectClass {
     let kind = Target_Kind_3(target) as usize;
     let id = Target_Value_2(target);
     if kind >= 32 || id < 0 || id >= 1024 { return std::ptr::null_mut(); }
     (*std::cell::LazyCell::force_mut(&mut *&raw mut CNC_TargetReg_40))[kind * 1024 + id as usize]
 }
-pub unsafe fn As_Techno_46(mut target: i64, mut check_active: bool) -> *mut TechnoClass {
+pub unsafe fn As_Techno_46(mut target: i32, mut check_active: bool) -> *mut TechnoClass {
     let obj = CNC_FindTarget_42(target);
     if obj.is_null() { return std::ptr::null_mut(); }
     if check_active && (*obj).IsActive == 0 { return std::ptr::null_mut(); }
     obj as *mut TechnoClass
 }
-pub unsafe fn Target_Legal_41(mut target: i64) -> bool {
+pub unsafe fn Target_Legal_41(mut target: i32) -> bool {
     if target == 0 { return false; }
     if Is_Target_Cell_4(target) { return true; }
     let obj = CNC_FindTarget_42(target);
     if !obj.is_null() { return (*obj).IsActive != 0; }
     true
 }
-pub unsafe fn As_Coord_43(mut target: i64) -> u64 {
+pub unsafe fn As_Coord_43(mut target: i32) -> u32 {
     if !Target_Legal_41(target) { return 0; }
     if Is_Target_Cell_4(target) { return Cell_Coord_12(Target_Value_2(target) as i16); }
     let obj = CNC_FindTarget_42(target);
     if !obj.is_null() { return ObjectClass::Target_Coord(&raw const (*(obj as *const ObjectClass))); }
     0
 }
-pub unsafe fn As_Cell_42(mut target: i64) -> i16 { Coord_Cell_13(As_Coord_43(target)) }
-pub unsafe fn As_Target_38(mut cell: i16) -> i64 { Build_Target_1(RTTIType_RTTI_CELL, cell as i32) }
-pub unsafe fn As_Target_45(mut coord: u64) -> i64 { Build_Target_1(RTTIType_RTTI_CELL, Coord_Cell_13(coord) as i32) }
+pub unsafe fn As_Cell_42(mut target: i32) -> i16 { Coord_Cell_13(As_Coord_43(target)) }
+pub unsafe fn As_Target_38(mut cell: i16) -> i32 { Build_Target_1(RTTIType_RTTI_CELL, cell as i32) }
+pub unsafe fn As_Target_45(mut coord: u32) -> i32 { Build_Target_1(RTTIType_RTTI_CELL, Coord_Cell_13(coord) as i32) }
 pub unsafe fn Percent_Chance_44(mut _percent: i32) -> bool { false }
 pub unsafe fn sqrt_15(mut x: f64) -> f64 { x.sqrt() }
-pub unsafe fn Sound_Effect_47(mut _sound: i32, mut _coord: u64) {}
+pub unsafe fn Sound_Effect_47(mut _sound: i32, mut _coord: u32) {}
 impl HouseClass {
     pub unsafe fn As_Pointer(mut h: HousesType) -> *mut HouseClass {
         if (h as i32) < 0 || (h as i32) >= 20 { return std::ptr::null_mut(); }
@@ -5122,15 +5254,15 @@ impl HouseClass {
     }
 }
 impl AbstractClass {
-    pub unsafe fn Distance(this: *const Self, mut target: i64) -> i32 {
+    pub unsafe fn Distance(this: *const Self, mut target: i32) -> i32 {
         Distance_14(0, As_Coord_43(target))
     }
 }
 impl ObjectClass {
-    pub unsafe fn Distance_5(this: *const Self, mut target: i64) -> i32 {
+    pub unsafe fn Distance_5(this: *const Self, mut target: i32) -> i32 {
         Distance_14((*this).Coord, As_Coord_43(target))
     }
-    pub unsafe fn Distance_6(this: *const Self, mut coord: u64) -> i32 {
+    pub unsafe fn Distance_6(this: *const Self, mut coord: u32) -> i32 {
         Distance_14((*this).Coord, coord)
     }
     pub unsafe fn Distance_7(this: *const Self, obj: *const AbstractClass) -> i32 {

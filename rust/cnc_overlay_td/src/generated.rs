@@ -1,4 +1,8 @@
 use std::ffi::{c_char, c_void};
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub type RTTIType = u8;
 pub const RTTIType_RTTI_NONE: RTTIType = 0;
 pub const RTTIType_RTTI_OVERLAY: RTTIType = 15;
@@ -158,7 +162,7 @@ unsafe impl<T> Sync for AdjacentCell_7_SyncCell<T> {}
 unsafe impl<T> Send for AdjacentCell_7_SyncCell<T> {}
 
 unsafe fn __static_init_AdjacentCell_7() -> AdjacentCell_7_SyncCell<[i16; 8]> {
-    AdjacentCell_7_SyncCell(unsafe { 
+    AdjacentCell_7_SyncCell(unsafe {
     [
         (-(128) as i16),
         (-((128) - (1)) as i16),
@@ -207,7 +211,7 @@ impl Default for SpecialClass {
         unsafe {
             {
                 let mut __v: SpecialClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -421,7 +425,7 @@ impl Default for OverlayTypeClass {
         unsafe {
             {
                 let mut __v: OverlayTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -481,7 +485,7 @@ pub unsafe fn Redraw_Objects(this: *mut Self, mut forced: bool) {
 pub unsafe fn Wall_Update(this: *mut Self) {
         (*this).WallUpdateCount.postfix_inc();
     }
-pub unsafe fn Tiberium_Adjust(this: *mut Self, mut pregame: bool) -> i64 {
+pub unsafe fn Tiberium_Adjust(this: *mut Self, mut pregame: bool) -> i32 {
         (*this).TiberiumAdjustCount.postfix_inc();
         if (((*this).Overlay as i32) != (OverlayType_OVERLAY_NONE as i32)) {
             if (((*(unsafe { OverlayTypeClass::As_Reference((*this).Overlay) })).Land as i32)
@@ -508,10 +512,10 @@ pub unsafe fn Tiberium_Adjust(this: *mut Self, mut pregame: bool) -> i64 {
                 }
                 (*this).OverlayData = ((*_adj_23_get_mut())
                     [(count) as usize] as u8);
-                return (((((*this).OverlayData as i32) + (1)) * (25)) as i64);
+                return (((((*this).OverlayData as i32) + (1)) * (25)) as i32);
             }
         }
-        return ((0) as i64);
+        return (0);
     }
 pub unsafe fn Concrete_Calc(this: *mut Self) {
         (*this).ConcreteCalcCount.postfix_inc();
@@ -550,7 +554,7 @@ impl Default for CellClass {
         unsafe {
             {
                 let mut __v: CellClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -613,7 +617,7 @@ impl Default for MapClass {
         unsafe {
             {
                 let mut __v: MapClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -903,7 +907,7 @@ impl Default for OverlayHeapClass {
         unsafe {
             {
                 let mut __v: OverlayHeapClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -922,7 +926,7 @@ unsafe impl<T> Sync for _adj_23_SyncCell<T> {}
 unsafe impl<T> Send for _adj_23_SyncCell<T> {}
 
 unsafe fn __static_init__adj_23() -> _adj_23_SyncCell<[i32; 9]> {
-    _adj_23_SyncCell(unsafe {  [0, 1, 3, 4, 6, 7, 8, 10, 11] 
+    _adj_23_SyncCell(unsafe {  [0, 1, 3, 4, 6, 7, 8, 10, 11]
     })
 }
 
@@ -956,11 +960,11 @@ unsafe impl<T> Sync for dummy_24_SyncCell<T> {}
 unsafe impl<T> Send for dummy_24_SyncCell<T> {}
 
 unsafe fn __static_init_dummy_24() -> dummy_24_SyncCell<ObjectTypeClass> {
-    dummy_24_SyncCell(unsafe { 
+    dummy_24_SyncCell(unsafe {
     {
         let mut __static = {
             let mut __v: ObjectTypeClass = std::mem::zeroed();
-            
+
             __v
         };
         __static
@@ -1083,8 +1087,7 @@ pub unsafe fn Read_INI(mut buffer: *mut c_char) {
                 std::ptr::null(),
                 std::ptr::null(),
                 tbuffer,
-                (((*ShapeBufferSize_11_get_mut())
-                    - (len as i64)) as i32),
+                ((*ShapeBufferSize_11_get_mut()) - (len)),
                 buffer,
             )
         });
@@ -1321,7 +1324,7 @@ unsafe impl<T> Sync for _face_28_SyncCell<T> {}
 unsafe impl<T> Send for _face_28_SyncCell<T> {}
 
 unsafe fn __static_init__face_28() -> _face_28_SyncCell<[FacingType; 4]> {
-    _face_28_SyncCell(unsafe { 
+    _face_28_SyncCell(unsafe {
     [
         FacingType_FACING_N,
         FacingType_FACING_E,
@@ -1361,7 +1364,7 @@ unsafe impl<T> Sync for VTable_26_SyncCell<T> {}
 unsafe impl<T> Send for VTable_26_SyncCell<T> {}
 
 unsafe fn __static_init_VTable_26() -> VTable_26_SyncCell<*mut c_void> {
-    VTable_26_SyncCell(unsafe {  std::ptr::null_mut() 
+    VTable_26_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -1394,7 +1397,7 @@ unsafe impl<T> Sync for ToOwn_25_SyncCell<T> {}
 unsafe impl<T> Send for ToOwn_25_SyncCell<T> {}
 
 unsafe fn __static_init_ToOwn_25() -> ToOwn_25_SyncCell<HousesType> {
-    ToOwn_25_SyncCell(unsafe {  HousesType_HOUSE_NONE 
+    ToOwn_25_SyncCell(unsafe {  HousesType_HOUSE_NONE
     })
 }
 
@@ -1416,6 +1419,14 @@ pub unsafe fn ToOwn_25_get_mut() -> &'static mut HousesType {
     &mut (*(cell as *const ToOwn_25_SyncCell<HousesType> as *mut ToOwn_25_SyncCell<HousesType>)).0
 }
 
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub unsafe fn stub_strupr_33(mut s: *mut c_char) -> *mut c_char {
     {
         let mut p: *mut c_char = s;
@@ -1886,7 +1897,7 @@ unsafe impl<T> Sync for Ground_8_SyncCell<T> {}
 unsafe impl<T> Send for Ground_8_SyncCell<T> {}
 
 unsafe fn __static_init_Ground_8() -> Ground_8_SyncCell<[GroundType; 7]> {
-    Ground_8_SyncCell(unsafe { 
+    Ground_8_SyncCell(unsafe {
         [
             GroundType {
                 Color: 66,
@@ -1924,7 +1935,7 @@ unsafe fn __static_init_Ground_8() -> Ground_8_SyncCell<[GroundType; 7]> {
                 Build: false,
             },
         ]
-    
+
     })
 }
 
@@ -1957,7 +1968,7 @@ unsafe impl<T> Sync for GameActive_9_SyncCell<T> {}
 unsafe impl<T> Send for GameActive_9_SyncCell<T> {}
 
 unsafe fn __static_init_GameActive_9() -> GameActive_9_SyncCell<bool> {
-    GameActive_9_SyncCell(unsafe {  false 
+    GameActive_9_SyncCell(unsafe {  false
     })
 }
 
@@ -1990,7 +2001,7 @@ unsafe impl<T> Sync for ScenarioInit_10_SyncCell<T> {}
 unsafe impl<T> Send for ScenarioInit_10_SyncCell<T> {}
 
 unsafe fn __static_init_ScenarioInit_10() -> ScenarioInit_10_SyncCell<i32> {
-    ScenarioInit_10_SyncCell(unsafe {  0 
+    ScenarioInit_10_SyncCell(unsafe {  0
     })
 }
 
@@ -2022,17 +2033,17 @@ impl<T> std::ops::Deref for ShapeBufferSize_11_SyncCell<T> {
 unsafe impl<T> Sync for ShapeBufferSize_11_SyncCell<T> {}
 unsafe impl<T> Send for ShapeBufferSize_11_SyncCell<T> {}
 
-unsafe fn __static_init_ShapeBufferSize_11() -> ShapeBufferSize_11_SyncCell<i64> {
-    ShapeBufferSize_11_SyncCell(unsafe {  65536_i64 
+unsafe fn __static_init_ShapeBufferSize_11() -> ShapeBufferSize_11_SyncCell<i32> {
+    ShapeBufferSize_11_SyncCell(unsafe {  65536
     })
 }
 
 /// The static, initialised exactly once.
-pub static ShapeBufferSize_11: std::sync::OnceLock<ShapeBufferSize_11_SyncCell<i64>> = std::sync::OnceLock::new();
+pub static ShapeBufferSize_11: std::sync::OnceLock<ShapeBufferSize_11_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn ShapeBufferSize_11_get() -> &'static i64 {
+pub unsafe fn ShapeBufferSize_11_get() -> &'static i32 {
     &ShapeBufferSize_11.get_or_init(|| unsafe { __static_init_ShapeBufferSize_11() }).0
 }
 
@@ -2040,9 +2051,9 @@ pub unsafe fn ShapeBufferSize_11_get() -> &'static i64 {
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn ShapeBufferSize_11_get_mut() -> &'static mut i64 {
+pub unsafe fn ShapeBufferSize_11_get_mut() -> &'static mut i32 {
     let cell = ShapeBufferSize_11.get_or_init(|| unsafe { __static_init_ShapeBufferSize_11() });
-    &mut (*(cell as *const ShapeBufferSize_11_SyncCell<i64> as *mut ShapeBufferSize_11_SyncCell<i64>)).0
+    &mut (*(cell as *const ShapeBufferSize_11_SyncCell<i32> as *mut ShapeBufferSize_11_SyncCell<i32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
@@ -2056,7 +2067,7 @@ unsafe impl<T> Sync for GameToPlay_12_SyncCell<T> {}
 unsafe impl<T> Send for GameToPlay_12_SyncCell<T> {}
 
 unsafe fn __static_init_GameToPlay_12() -> GameToPlay_12_SyncCell<GameType> {
-    GameToPlay_12_SyncCell(unsafe {  GameType_GAME_NORMAL 
+    GameToPlay_12_SyncCell(unsafe {  GameType_GAME_NORMAL
     })
 }
 
@@ -2089,7 +2100,7 @@ unsafe impl<T> Sync for CrateCount_13_SyncCell<T> {}
 unsafe impl<T> Send for CrateCount_13_SyncCell<T> {}
 
 unsafe fn __static_init_CrateCount_13() -> CrateCount_13_SyncCell<i32> {
-    CrateCount_13_SyncCell(unsafe {  0 
+    CrateCount_13_SyncCell(unsafe {  0
     })
 }
 
@@ -2122,13 +2133,13 @@ unsafe impl<T> Sync for Special_14_SyncCell<T> {}
 unsafe impl<T> Send for Special_14_SyncCell<T> {}
 
 unsafe fn __static_init_Special_14() -> Special_14_SyncCell<SpecialClass> {
-    Special_14_SyncCell(unsafe { 
+    Special_14_SyncCell(unsafe {
         {
             let mut __v: SpecialClass = std::mem::zeroed();
-            
+
             __v
         }
-    
+
     })
 }
 
@@ -2161,10 +2172,10 @@ unsafe impl<T> Sync for Map_21_SyncCell<T> {}
 unsafe impl<T> Send for Map_21_SyncCell<T> {}
 
 unsafe fn __static_init_Map_21() -> Map_21_SyncCell<MapClass> {
-    Map_21_SyncCell(unsafe { 
+    Map_21_SyncCell(unsafe {
     {
         let mut __v: MapClass = std::mem::zeroed();
-        
+
         __v
     }
 
@@ -2200,13 +2211,13 @@ unsafe impl<T> Sync for Overlays_22_SyncCell<T> {}
 unsafe impl<T> Send for Overlays_22_SyncCell<T> {}
 
 unsafe fn __static_init_Overlays_22() -> Overlays_22_SyncCell<OverlayHeapClass> {
-    Overlays_22_SyncCell(unsafe { 
+    Overlays_22_SyncCell(unsafe {
         {
             let mut __v: OverlayHeapClass = std::mem::zeroed();
-            
+
             __v
         }
-    
+
     })
 }
 
@@ -2239,7 +2250,7 @@ unsafe impl<T> Sync for OverlayStrtokState_15_SyncCell<T> {}
 unsafe impl<T> Send for OverlayStrtokState_15_SyncCell<T> {}
 
 unsafe fn __static_init_OverlayStrtokState_15() -> OverlayStrtokState_15_SyncCell<*mut c_char> {
-    OverlayStrtokState_15_SyncCell(unsafe {  std::ptr::null_mut() 
+    OverlayStrtokState_15_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -2282,7 +2293,7 @@ unsafe impl<T> Sync for OverlayTypeTable_41_SyncCell<T> {}
 unsafe impl<T> Send for OverlayTypeTable_41_SyncCell<T> {}
 
 unsafe fn __static_init_OverlayTypeTable_41() -> OverlayTypeTable_41_SyncCell<[OverlayTypeInit; 30]> {
-    OverlayTypeTable_41_SyncCell(unsafe { 
+    OverlayTypeTable_41_SyncCell(unsafe {
         [
             OverlayTypeInit {
                 Type: OverlayType_OVERLAY_CONCRETE,
@@ -2525,7 +2536,7 @@ unsafe fn __static_init_OverlayTypeTable_41() -> OverlayTypeTable_41_SyncCell<[O
                 IsCrushable: false,
             },
         ]
-    
+
     })
 }
 
@@ -2558,13 +2569,13 @@ unsafe impl<T> Sync for OverlayTypeRecords_20_SyncCell<T> {}
 unsafe impl<T> Send for OverlayTypeRecords_20_SyncCell<T> {}
 
 unsafe fn __static_init_OverlayTypeRecords_20() -> OverlayTypeRecords_20_SyncCell<[OverlayTypeClass; 30]> {
-    OverlayTypeRecords_20_SyncCell(unsafe { 
+    OverlayTypeRecords_20_SyncCell(unsafe {
         std::array::from_fn::<_, 30, _>(|_| {
             let mut __v: OverlayTypeClass = std::mem::zeroed();
-            
+
             __v
         })
-    
+
     })
 }
 
@@ -2597,7 +2608,7 @@ unsafe impl<T> Sync for OverlayTypesReady_42_SyncCell<T> {}
 unsafe impl<T> Send for OverlayTypesReady_42_SyncCell<T> {}
 
 unsafe fn __static_init_OverlayTypesReady_42() -> OverlayTypesReady_42_SyncCell<bool> {
-    OverlayTypesReady_42_SyncCell(unsafe {  false 
+    OverlayTypesReady_42_SyncCell(unsafe {  false
     })
 }
 
@@ -2682,7 +2693,7 @@ unsafe impl<T> Sync for OverlayPool_44_SyncCell<T> {}
 unsafe impl<T> Send for OverlayPool_44_SyncCell<T> {}
 
 unsafe fn __static_init_OverlayPool_44() -> OverlayPool_44_SyncCell<[u8; 45056]> {
-    OverlayPool_44_SyncCell(unsafe {  [0_u8; 45056] 
+    OverlayPool_44_SyncCell(unsafe {  [0_u8; 45056]
     })
 }
 
@@ -2761,7 +2772,7 @@ pub unsafe fn overlay_pool_mut() -> &'static mut OverlayHeapClass { Overlays_22_
 pub unsafe fn overlay_types_mut() -> &'static mut [OverlayTypeClass; 30] { OverlayTypeRecords_20_get_mut() }
 pub unsafe fn overlay_game_active_mut() -> &'static mut bool { GameActive_9_get_mut() }
 pub unsafe fn overlay_scenario_init_mut() -> &'static mut i32 { ScenarioInit_10_get_mut() }
-pub unsafe fn overlay_shape_buffer_size_mut() -> &'static mut i64 { ShapeBufferSize_11_get_mut() }
+pub unsafe fn overlay_shape_buffer_size_mut() -> &'static mut i32 { ShapeBufferSize_11_get_mut() }
 pub unsafe fn overlay_game_to_play_mut() -> &'static mut GameType { GameToPlay_12_get_mut() }
 pub unsafe fn overlay_crate_count_mut() -> &'static mut i32 { CrateCount_13_get_mut() }
 pub unsafe fn overlay_special_mut() -> &'static mut SpecialClass { Special_14_get_mut() }

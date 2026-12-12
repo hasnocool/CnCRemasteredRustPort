@@ -19,6 +19,7 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from cnc_long import ws_eq
 
 REPO = Path(__file__).resolve().parent.parent
 DEFAULT = REPO / "cpp" / "extracted" / "reinf_td"
@@ -58,7 +59,7 @@ def extract(root: Path) -> bool:
         raise SystemExit("prepare_reinf_td: REINF.CPP is %d bytes, expected %d"
                          % (len(data), VENDOR_CPP_BYTES))
     dst = root / "reinf.cpp"
-    if not dst.exists() or dst.read_bytes() != data:
+    if not ws_eq(not dst.exists() or dst.read_bytes(), data):
         dst.write_bytes(data)
         return True
     return False

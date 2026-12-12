@@ -1,3 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // Closure REDALERT/WIN32LIB/LOADFONT.CPP needs, narrowed to the reached slice
 // with shipped spellings (FONT.H globals/prototype, FILE.H READ/Open_File/
 // Read_File/Close_File, MEMFLAG.H Alloc/MEM_NORMAL, WWSTD.H IBM). The six
@@ -33,8 +38,8 @@ typedef enum {
 
 int __cdecl Open_File(char const *file_name, int mode);
 void __cdecl Close_File(int handle);
-long __cdecl Read_File(int handle, void *buf, unsigned long bytes);
-void *Alloc(unsigned long bytes_to_alloc, MemoryFlagType flags);
+cnc_long __cdecl Read_File(int handle, void *buf, cnc_ulong bytes);
+void *Alloc(cnc_ulong bytes_to_alloc, MemoryFlagType flags);
 
 extern "C" int FontXSpacing;
 extern "C" int FontYSpacing;
@@ -61,6 +66,6 @@ void CNC_LOADFONT_W32_SetWidthBlockPtr(void *ptr);
 int CNC_LOADFONT_W32_OpenCalls(void);
 int CNC_LOADFONT_W32_CloseCalls(void);
 int CNC_LOADFONT_W32_AllocCalls(void);
-unsigned long CNC_LOADFONT_W32_LastAllocSize(void);
+cnc_ulong CNC_LOADFONT_W32_LastAllocSize(void);
 
 #endif

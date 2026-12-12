@@ -1,16 +1,19 @@
+#include <stdint.h>
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 /* $Header: /CounterStrike/IPXMGR.H 1     3/03/97 10:24a Joe_bostic $ */
@@ -163,8 +166,8 @@ class IPXManagerClass : public ConnManClass
 		.....................................................................*/
 		int Init (void);
 		int Is_IPX(void);
-		void Set_Timing (unsigned long retrydelta, unsigned long maxretries,
-			unsigned long timeout);
+		void Set_Timing (cnc_ulong retrydelta, cnc_ulong maxretries,
+			cnc_ulong timeout);
 		void Set_Bridge(NetNumType bridge);
 
 		/*.....................................................................
@@ -223,8 +226,8 @@ class IPXManagerClass : public ConnManClass
 		Routines to return the largest average queue response time, and to
 		reset the response time for all queues.
 		.....................................................................*/
-		unsigned long Response_Time(void);
-		unsigned long Global_Response_Time(void);
+		cnc_ulong Response_Time(void);
+		cnc_ulong Global_Response_Time(void);
 		void Reset_Response_Time(void);
 
 		/*.....................................................................
@@ -291,9 +294,9 @@ class IPXManagerClass : public ConnManClass
 		/*.....................................................................
 		Timing parameters for all connections
 		.....................................................................*/
-		unsigned long RetryDelta;
-		unsigned long MaxRetries;
-		unsigned long Timeout;
+		cnc_ulong RetryDelta;
+		cnc_ulong MaxRetries;
+		cnc_ulong Timeout;
 
 		/*---------------------------------------------------------------------
 		Real-mode memory pointers and such

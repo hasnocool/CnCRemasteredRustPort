@@ -1,4 +1,8 @@
 use std::ffi::{c_char, c_void};
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 #[repr(C)]
 #[derive(Copy, Clone, Default)]
 pub struct NoInitClass {}
@@ -36,7 +40,7 @@ impl Default for TPoint2D {
         unsafe {
             {
                 let mut __v: TPoint2D = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -149,7 +153,7 @@ pub unsafe fn to_HSVClass_3(this: *const Self) -> HSVClass {
 pub unsafe fn Set(this: *const Self, mut color: i32) {
         (unsafe { RGBClass::Raw_Color_Prep((color as u8)) });
         (unsafe { RGBClass::Raw_Set(this) });
-        
+
             (*(&raw const (*(unsafe {
                 PaletteClass::operator_index_4(
                     &raw const (*(*CurrentPalette_3_get_mut())),
@@ -165,7 +169,7 @@ impl Default for RGBClass {
         unsafe {
             {
                 let mut __v: RGBClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -182,7 +186,7 @@ impl PaletteClass {
 pub unsafe fn construct_1(this: *mut Self, rgb: *const RGBClass) {
         (&raw mut (*this).Palette).write(std::array::from_fn::<_, 256, _>(|_| {
             let mut __v: RGBClass = std::mem::zeroed();
-            
+
             __v
         }));
         {
@@ -342,23 +346,23 @@ pub unsafe fn Set(this: *const Self, mut time: i32, mut callback: Option<unsafe 
         let mut timer: CDTimerClass_SystemTimerClass_ = {
             let mut __v: CDTimerClass_SystemTimerClass_ =
                 std::mem::zeroed();
-            CDTimerClass_SystemTimerClass_::construct_1(&raw mut __v, (time as u64));
+            CDTimerClass_SystemTimerClass_::construct_1(&raw mut __v, (time as u32));
             __v
         };
         let mut _dtor_timer = std::mem::DropGuard::new(&raw mut timer, |__p| unsafe {
             });
         let mut original: PaletteClass =
             (*(*CurrentPalette_3_get_mut()));
-        'loop_: while ((unsafe { CDTimerClass_SystemTimerClass_::to_u64(&raw const timer) }) != 0) {
+        'loop_: while ((unsafe { CDTimerClass_SystemTimerClass_::to_u32(&raw const timer) }) != 0) {
             let mut palette: PaletteClass = original;
-            let mut adjust: i32 = (((((time as u64).wrapping_sub(
-                (unsafe { CDTimerClass_SystemTimerClass_::to_u64(&raw const timer) }),
+            let mut adjust: i32 = (((((time as u32).wrapping_sub(
+                (unsafe { CDTimerClass_SystemTimerClass_::to_u32(&raw const timer) }),
             ))
-            .wrapping_mul(256_u64))
-            .wrapping_div((time as u64))) as i32);
+            .wrapping_mul(256_u32))
+            .wrapping_div((time as u32))) as i32);
             (unsafe { PaletteClass::Adjust_11(&raw mut palette, adjust, &(*this)) });
-            let mut holdtime: i64 =
-                ((unsafe { CDTimerClass_SystemTimerClass_::to_u64(&raw const timer) }) as i64);
+            let mut holdtime: i32 =
+                ((unsafe { CDTimerClass_SystemTimerClass_::to_u32(&raw const timer) }) as i32);
             (unsafe {
                 Set_Palette_6(
                     ((&mut (*(unsafe { PaletteClass::operator_index_3(&raw mut palette, 0_u32) }))
@@ -368,9 +372,9 @@ pub unsafe fn Set(this: *const Self, mut time: i32, mut callback: Option<unsafe 
             if !(callback).is_none() {
                 (unsafe { (callback).unwrap()() });
             }
-            'loop__2: while ((unsafe { CDTimerClass_SystemTimerClass_::to_u64(&raw const timer) })
-                == (holdtime as u64))
-                && ((holdtime) != (0_i64))
+            'loop__2: while ((unsafe { CDTimerClass_SystemTimerClass_::to_u32(&raw const timer) })
+                == (holdtime as u32))
+                && ((holdtime) != (0))
             {
                 if !(callback).is_none() {
                     (unsafe { (callback).unwrap()() });
@@ -389,7 +393,7 @@ impl Default for PaletteClass {
         unsafe {
             {
                 let mut __v: PaletteClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -424,15 +428,19 @@ impl Default for WinTimerClass {
         }
     }
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 #[repr(C)]
 #[derive(Clone)]
 pub struct BasicTimerClass_SystemTimerClass_ {
     pub Timer: SystemTimerClass,
-    pub Started: u64,
+    pub Started: u32,
 }
 impl BasicTimerClass_SystemTimerClass_ {
-    pub unsafe fn Value(this: *const Self) -> u64 {
-        return (((unsafe { SystemTimerClass::operator_call(&raw const (*this).Timer) }) as u64)
+    pub unsafe fn Value(this: *const Self) -> u32 {
+        return (((unsafe { SystemTimerClass::operator_call(&raw const (*this).Timer) }) as u32)
             .wrapping_sub((*this).Started));
     }
 }
@@ -440,20 +448,20 @@ impl BasicTimerClass_SystemTimerClass_ {
 #[derive(Clone)]
 pub struct CDTimerClass_SystemTimerClass_ {
     pub Timer: SystemTimerClass,
-    pub Started: u64,
-    pub DelayTime: u64,
+    pub Started: u32,
+    pub DelayTime: u32,
     pub WasStarted: bool,
 }
 impl CDTimerClass_SystemTimerClass_ {
-    pub unsafe fn to_u64(this: *const Self) -> u64 {
-        let mut remain: u64 = (*this).DelayTime;
-        if (((*this).Started) != (4294967295_u64)) {
-            let mut value: u64 =
+    pub unsafe fn to_u32(this: *const Self) -> u32 {
+        let mut remain: u32 = (*this).DelayTime;
+        if (((*this).Started) != (4294967295_u32)) {
+            let mut value: u32 =
                 (unsafe { BasicTimerClass_SystemTimerClass_::Value((this).cast()) });
             if ((value) < (remain)) {
                 return ((remain).wrapping_sub(value));
             } else {
-                return ((0) as u64);
+                return ((0) as u32);
             }
         }
         return (remain);
@@ -465,10 +473,10 @@ impl BasicTimerClass_SystemTimerClass_ {
     /// The member-init list is `Started(Timer()-set)`: it reads the clock
     /// *now* and back-dates the start, so a timer set to `set` reads `set`
     /// until the clock moves.
-    pub unsafe fn construct_1(this: *mut Self, mut set: u64) {
+    pub unsafe fn construct_1(this: *mut Self, mut set: u32) {
         (&raw mut (*this).Timer).write(Default::default());
         (&raw mut (*this).Started).write(
-            ((unsafe { SystemTimerClass::operator_call(&raw const (*this).Timer) }) as u64)
+            ((unsafe { SystemTimerClass::operator_call(&raw const (*this).Timer) }) as u32)
                 .wrapping_sub(set));
     }
 }
@@ -478,8 +486,8 @@ impl CDTimerClass_SystemTimerClass_ {
     ///
     /// The base is constructed with 0 (so it counts from now), the remaining
     /// ticks are `set`, and the timer has not been stopped.
-    pub unsafe fn construct_1(this: *mut Self, mut set: u64) {
-        BasicTimerClass_SystemTimerClass_::construct_1(this.cast(), 0_u64);
+    pub unsafe fn construct_1(this: *mut Self, mut set: u32) {
+        BasicTimerClass_SystemTimerClass_::construct_1(this.cast(), 0_u32);
         (&raw mut (*this).DelayTime).write(set);
         (&raw mut (*this).WasStarted).write(false);
     }
@@ -489,25 +497,25 @@ impl CDTimerClass_SystemTimerClass_ {
 #[derive(Copy, Clone, Default)]
 pub struct SystemTimerClass {}
 impl SystemTimerClass {
-    pub unsafe fn operator_call(this: *const Self) -> i64 {
+    pub unsafe fn operator_call(this: *const Self) -> i32 {
         if !(!(*WindowsTimer_4_get_mut()).is_null()) {
-            return ((0) as i64);
+            return (0);
         }
         return ((unsafe {
             WinTimerClass::Get_System_Tick_Count(
                 &raw mut (*(*WindowsTimer_4_get_mut())),
             )
-        }) as i64);
+        }) as i32);
     }
-    pub unsafe fn to_i64(this: *const Self) -> i64 {
+    pub unsafe fn to_i32(this: *const Self) -> i32 {
         if !(!(*WindowsTimer_4_get_mut()).is_null()) {
-            return ((0) as i64);
+            return (0);
         }
         return ((unsafe {
             WinTimerClass::Get_System_Tick_Count(
                 &raw mut (*(*WindowsTimer_4_get_mut())),
             )
-        }) as i64);
+        }) as i32);
     }
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
@@ -522,10 +530,10 @@ unsafe impl<T> Sync for CurrentPalette_3_SyncCell<T> {}
 unsafe impl<T> Send for CurrentPalette_3_SyncCell<T> {}
 
 unsafe fn __static_init_CurrentPalette_3() -> CurrentPalette_3_SyncCell<*const PaletteClass> {
-    CurrentPalette_3_SyncCell(unsafe { 
+    CurrentPalette_3_SyncCell(unsafe {
         &(*((&mut (*CurrentPalette_5_get_mut())[(0) as usize]
             as *mut u8) as *mut u8 as *mut PaletteClass))
-    
+
     })
 }
 
@@ -577,7 +585,7 @@ impl Default for HSVClass {
         unsafe {
             {
                 let mut __v: HSVClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -595,7 +603,7 @@ unsafe impl<T> Sync for BlackColor_1_SyncCell<T> {}
 unsafe impl<T> Send for BlackColor_1_SyncCell<T> {}
 
 unsafe fn __static_init_BlackColor_1() -> BlackColor_1_SyncCell<RGBClass> {
-    BlackColor_1_SyncCell(unsafe { 
+    BlackColor_1_SyncCell(unsafe {
     {
         let mut __v: RGBClass = std::mem::zeroed();
         RGBClass::construct_1(&raw mut __v, 0_u8, 0_u8, 0_u8);
@@ -635,7 +643,7 @@ unsafe impl<T> Sync for CurrentPalette_5_SyncCell<T> {}
 unsafe impl<T> Send for CurrentPalette_5_SyncCell<T> {}
 
 unsafe fn __static_init_CurrentPalette_5() -> CurrentPalette_5_SyncCell<[u8; 768]> {
-    CurrentPalette_5_SyncCell(unsafe {  [0_u8; 768] 
+    CurrentPalette_5_SyncCell(unsafe {  [0_u8; 768]
     })
 }
 
@@ -668,7 +676,7 @@ unsafe impl<T> Sync for WindowsTimer_4_SyncCell<T> {}
 unsafe impl<T> Send for WindowsTimer_4_SyncCell<T> {}
 
 unsafe fn __static_init_WindowsTimer_4() -> WindowsTimer_4_SyncCell<*mut WinTimerClass> {
-    WindowsTimer_4_SyncCell(unsafe {  std::ptr::null_mut() 
+    WindowsTimer_4_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 

@@ -6,6 +6,10 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 #[repr(C)]
 #[derive(
     Copy,
@@ -180,7 +184,7 @@ pub struct McimovieStubRecord {
     pub SendCalls: i32,
     pub LastDevice: u32,
     pub LastCommand: u32,
-    pub LastFlags: u64,
+    pub LastFlags: u32,
     pub LastParam: u64,
     pub OpenResult: i32,
     pub OpenDeviceID: u32,
@@ -214,7 +218,7 @@ impl Default for McimovieStubRecord {
                 SendCalls: 0_i32,
                 LastDevice: 0_u32,
                 LastCommand: 0_u32,
-                LastFlags: 0_u64,
+                LastFlags: 0_u32,
                 LastParam: 0_u64,
                 OpenResult: 0_i32,
                 OpenDeviceID: 0_u32,
@@ -257,7 +261,7 @@ pub unsafe fn mciSendCommand_1(
         .postfix_inc();
     (*std::cell::LazyCell::force_mut(&mut *&raw mut record_0)).LastDevice = wDeviceID;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut record_0)).LastCommand = wCommand;
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut record_0)).LastFlags = dwFlags;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut record_0)).LastFlags = (dwFlags as u32);
     (*std::cell::LazyCell::force_mut(&mut *&raw mut record_0)).LastParam = (dwParam as u64);
     'switch: {
         match { wCommand } {
@@ -434,6 +438,10 @@ pub unsafe fn CNC_MCIMOVIE_ScreenOffset_Set_16(mut dx: i32, mut dy: i32) {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut record_0)).ScreenOffX = dx;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut record_0)).ScreenOffY = dy;
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 const _: () = assert!(
     ((::std::mem::size_of::<tagPOINT>()) == (8_usize)),
     "sizeof(POINT) == 8"

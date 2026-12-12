@@ -148,7 +148,7 @@ def main():
     # --- placement-new CellClass: run the stub ctor ------------------------
     block = """                    {
                         let mut __p: *mut CellClass = Box::leak(Box::new(std::mem::zeroed()));
-                        
+
                         __p
                     };"""
     if text.count(block) != 1:
@@ -161,7 +161,7 @@ def main():
     # Init_Cells: `Map[index] = CellClass()` zeroed temp -> run the ctor.
     init_block = """                    })) = {
                         let mut __v: CellClass = std::mem::zeroed();
-                        
+
                         __v
                     };"""
     if text.count(init_block) != 1:

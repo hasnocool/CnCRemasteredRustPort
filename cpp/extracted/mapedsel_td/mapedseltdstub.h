@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // Stub closure for TIBERIANDAWN/MAPEDSEL.CPP (cnc_mapedsel_td): the
 // reached slice of the map-editor object model -- MouseClass
 // selection state, the scripted Object/Techno/Building/Infantry
@@ -25,7 +28,7 @@
 #define FALSE 0
 #endif
 
-typedef long COORDINATE;
+typedef cnc_long COORDINATE;
 typedef signed short LEPTON;
 typedef int CELL;
 
@@ -42,7 +45,7 @@ typedef int CELL;
 
 inline COORDINATE XY_Coord(LEPTON x, LEPTON y)
 {
-	return (COORDINATE)(((long)(unsigned short)y << 16) | (unsigned short)x);
+	return (COORDINATE)(((cnc_long)(unsigned short)y << 16) | (unsigned short)x);
 }
 inline LEPTON Coord_X(COORDINATE coord) { return (LEPTON)(short)(coord & 0xFFFF); }
 inline LEPTON Coord_Y(COORDINATE coord) { return (LEPTON)(short)((coord >> 16) & 0xFFFF); }

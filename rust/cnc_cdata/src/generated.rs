@@ -1370,7 +1370,7 @@ impl Default for TemplateHeap {
         unsafe {
             {
                 let mut __v: TemplateHeap = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1388,7 +1388,7 @@ unsafe impl<T> Sync for Empty_12_SyncCell<T> {}
 unsafe impl<T> Send for Empty_12_SyncCell<T> {}
 
 unsafe fn __static_init_Empty_12() -> Empty_12_SyncCell<TemplateTypeClass> {
-    Empty_12_SyncCell(unsafe { 
+    Empty_12_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -1402,7 +1402,7 @@ unsafe fn __static_init_Empty_12() -> Empty_12_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -1435,7 +1435,7 @@ unsafe impl<T> Sync for Clear_13_SyncCell<T> {}
 unsafe impl<T> Send for Clear_13_SyncCell<T> {}
 
 unsafe fn __static_init_Clear_13() -> Clear_13_SyncCell<TemplateTypeClass> {
-    Clear_13_SyncCell(unsafe { 
+    Clear_13_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -1449,7 +1449,7 @@ unsafe fn __static_init_Clear_13() -> Clear_13_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -1482,7 +1482,7 @@ unsafe impl<T> Sync for Road01_14_SyncCell<T> {}
 unsafe impl<T> Send for Road01_14_SyncCell<T> {}
 
 unsafe fn __static_init_Road01_14() -> Road01_14_SyncCell<TemplateTypeClass> {
-    Road01_14_SyncCell(unsafe { 
+    Road01_14_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -1495,7 +1495,7 @@ unsafe fn __static_init_Road01_14() -> Road01_14_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -1528,7 +1528,7 @@ unsafe impl<T> Sync for Road02_15_SyncCell<T> {}
 unsafe impl<T> Send for Road02_15_SyncCell<T> {}
 
 unsafe fn __static_init_Road02_15() -> Road02_15_SyncCell<TemplateTypeClass> {
-    Road02_15_SyncCell(unsafe { 
+    Road02_15_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -1541,7 +1541,7 @@ unsafe fn __static_init_Road02_15() -> Road02_15_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -1574,7 +1574,7 @@ unsafe impl<T> Sync for Road03_16_SyncCell<T> {}
 unsafe impl<T> Send for Road03_16_SyncCell<T> {}
 
 unsafe fn __static_init_Road03_16() -> Road03_16_SyncCell<TemplateTypeClass> {
-    Road03_16_SyncCell(unsafe { 
+    Road03_16_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -1587,7 +1587,7 @@ unsafe fn __static_init_Road03_16() -> Road03_16_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -1620,7 +1620,7 @@ unsafe impl<T> Sync for Road04_17_SyncCell<T> {}
 unsafe impl<T> Send for Road04_17_SyncCell<T> {}
 
 unsafe fn __static_init_Road04_17() -> Road04_17_SyncCell<TemplateTypeClass> {
-    Road04_17_SyncCell(unsafe { 
+    Road04_17_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -1633,7 +1633,7 @@ unsafe fn __static_init_Road04_17() -> Road04_17_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -1666,7 +1666,7 @@ unsafe impl<T> Sync for Road05_18_SyncCell<T> {}
 unsafe impl<T> Send for Road05_18_SyncCell<T> {}
 
 unsafe fn __static_init_Road05_18() -> Road05_18_SyncCell<TemplateTypeClass> {
-    Road05_18_SyncCell(unsafe { 
+    Road05_18_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -1679,7 +1679,7 @@ unsafe fn __static_init_Road05_18() -> Road05_18_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -1712,7 +1712,7 @@ unsafe impl<T> Sync for Road06_19_SyncCell<T> {}
 unsafe impl<T> Send for Road06_19_SyncCell<T> {}
 
 unsafe fn __static_init_Road06_19() -> Road06_19_SyncCell<TemplateTypeClass> {
-    Road06_19_SyncCell(unsafe { 
+    Road06_19_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -1725,7 +1725,7 @@ unsafe fn __static_init_Road06_19() -> Road06_19_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -1758,7 +1758,7 @@ unsafe impl<T> Sync for Road07_20_SyncCell<T> {}
 unsafe impl<T> Send for Road07_20_SyncCell<T> {}
 
 unsafe fn __static_init_Road07_20() -> Road07_20_SyncCell<TemplateTypeClass> {
-    Road07_20_SyncCell(unsafe { 
+    Road07_20_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -1771,7 +1771,7 @@ unsafe fn __static_init_Road07_20() -> Road07_20_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -1804,7 +1804,7 @@ unsafe impl<T> Sync for Road08_21_SyncCell<T> {}
 unsafe impl<T> Send for Road08_21_SyncCell<T> {}
 
 unsafe fn __static_init_Road08_21() -> Road08_21_SyncCell<TemplateTypeClass> {
-    Road08_21_SyncCell(unsafe { 
+    Road08_21_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -1817,7 +1817,7 @@ unsafe fn __static_init_Road08_21() -> Road08_21_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -1850,7 +1850,7 @@ unsafe impl<T> Sync for Road09_22_SyncCell<T> {}
 unsafe impl<T> Send for Road09_22_SyncCell<T> {}
 
 unsafe fn __static_init_Road09_22() -> Road09_22_SyncCell<TemplateTypeClass> {
-    Road09_22_SyncCell(unsafe { 
+    Road09_22_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -1863,7 +1863,7 @@ unsafe fn __static_init_Road09_22() -> Road09_22_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -1896,7 +1896,7 @@ unsafe impl<T> Sync for Road10_23_SyncCell<T> {}
 unsafe impl<T> Send for Road10_23_SyncCell<T> {}
 
 unsafe fn __static_init_Road10_23() -> Road10_23_SyncCell<TemplateTypeClass> {
-    Road10_23_SyncCell(unsafe { 
+    Road10_23_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -1909,7 +1909,7 @@ unsafe fn __static_init_Road10_23() -> Road10_23_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -1942,7 +1942,7 @@ unsafe impl<T> Sync for Road11_24_SyncCell<T> {}
 unsafe impl<T> Send for Road11_24_SyncCell<T> {}
 
 unsafe fn __static_init_Road11_24() -> Road11_24_SyncCell<TemplateTypeClass> {
-    Road11_24_SyncCell(unsafe { 
+    Road11_24_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -1955,7 +1955,7 @@ unsafe fn __static_init_Road11_24() -> Road11_24_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -1988,7 +1988,7 @@ unsafe impl<T> Sync for Road12_25_SyncCell<T> {}
 unsafe impl<T> Send for Road12_25_SyncCell<T> {}
 
 unsafe fn __static_init_Road12_25() -> Road12_25_SyncCell<TemplateTypeClass> {
-    Road12_25_SyncCell(unsafe { 
+    Road12_25_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -2001,7 +2001,7 @@ unsafe fn __static_init_Road12_25() -> Road12_25_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -2034,7 +2034,7 @@ unsafe impl<T> Sync for Road13_26_SyncCell<T> {}
 unsafe impl<T> Send for Road13_26_SyncCell<T> {}
 
 unsafe fn __static_init_Road13_26() -> Road13_26_SyncCell<TemplateTypeClass> {
-    Road13_26_SyncCell(unsafe { 
+    Road13_26_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -2047,7 +2047,7 @@ unsafe fn __static_init_Road13_26() -> Road13_26_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -2080,7 +2080,7 @@ unsafe impl<T> Sync for Road14_27_SyncCell<T> {}
 unsafe impl<T> Send for Road14_27_SyncCell<T> {}
 
 unsafe fn __static_init_Road14_27() -> Road14_27_SyncCell<TemplateTypeClass> {
-    Road14_27_SyncCell(unsafe { 
+    Road14_27_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -2093,7 +2093,7 @@ unsafe fn __static_init_Road14_27() -> Road14_27_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -2126,7 +2126,7 @@ unsafe impl<T> Sync for Road15_28_SyncCell<T> {}
 unsafe impl<T> Send for Road15_28_SyncCell<T> {}
 
 unsafe fn __static_init_Road15_28() -> Road15_28_SyncCell<TemplateTypeClass> {
-    Road15_28_SyncCell(unsafe { 
+    Road15_28_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -2139,7 +2139,7 @@ unsafe fn __static_init_Road15_28() -> Road15_28_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -2172,7 +2172,7 @@ unsafe impl<T> Sync for Road16_29_SyncCell<T> {}
 unsafe impl<T> Send for Road16_29_SyncCell<T> {}
 
 unsafe fn __static_init_Road16_29() -> Road16_29_SyncCell<TemplateTypeClass> {
-    Road16_29_SyncCell(unsafe { 
+    Road16_29_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -2185,7 +2185,7 @@ unsafe fn __static_init_Road16_29() -> Road16_29_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -2218,7 +2218,7 @@ unsafe impl<T> Sync for Road17_30_SyncCell<T> {}
 unsafe impl<T> Send for Road17_30_SyncCell<T> {}
 
 unsafe fn __static_init_Road17_30() -> Road17_30_SyncCell<TemplateTypeClass> {
-    Road17_30_SyncCell(unsafe { 
+    Road17_30_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -2231,7 +2231,7 @@ unsafe fn __static_init_Road17_30() -> Road17_30_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -2264,7 +2264,7 @@ unsafe impl<T> Sync for Road18_31_SyncCell<T> {}
 unsafe impl<T> Send for Road18_31_SyncCell<T> {}
 
 unsafe fn __static_init_Road18_31() -> Road18_31_SyncCell<TemplateTypeClass> {
-    Road18_31_SyncCell(unsafe { 
+    Road18_31_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -2277,7 +2277,7 @@ unsafe fn __static_init_Road18_31() -> Road18_31_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -2310,7 +2310,7 @@ unsafe impl<T> Sync for Road19_32_SyncCell<T> {}
 unsafe impl<T> Send for Road19_32_SyncCell<T> {}
 
 unsafe fn __static_init_Road19_32() -> Road19_32_SyncCell<TemplateTypeClass> {
-    Road19_32_SyncCell(unsafe { 
+    Road19_32_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -2323,7 +2323,7 @@ unsafe fn __static_init_Road19_32() -> Road19_32_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -2356,7 +2356,7 @@ unsafe impl<T> Sync for Road20_33_SyncCell<T> {}
 unsafe impl<T> Send for Road20_33_SyncCell<T> {}
 
 unsafe fn __static_init_Road20_33() -> Road20_33_SyncCell<TemplateTypeClass> {
-    Road20_33_SyncCell(unsafe { 
+    Road20_33_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -2369,7 +2369,7 @@ unsafe fn __static_init_Road20_33() -> Road20_33_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -2402,7 +2402,7 @@ unsafe impl<T> Sync for Road21_34_SyncCell<T> {}
 unsafe impl<T> Send for Road21_34_SyncCell<T> {}
 
 unsafe fn __static_init_Road21_34() -> Road21_34_SyncCell<TemplateTypeClass> {
-    Road21_34_SyncCell(unsafe { 
+    Road21_34_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -2415,7 +2415,7 @@ unsafe fn __static_init_Road21_34() -> Road21_34_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -2448,7 +2448,7 @@ unsafe impl<T> Sync for Road22_35_SyncCell<T> {}
 unsafe impl<T> Send for Road22_35_SyncCell<T> {}
 
 unsafe fn __static_init_Road22_35() -> Road22_35_SyncCell<TemplateTypeClass> {
-    Road22_35_SyncCell(unsafe { 
+    Road22_35_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -2461,7 +2461,7 @@ unsafe fn __static_init_Road22_35() -> Road22_35_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -2494,7 +2494,7 @@ unsafe impl<T> Sync for Road23_36_SyncCell<T> {}
 unsafe impl<T> Send for Road23_36_SyncCell<T> {}
 
 unsafe fn __static_init_Road23_36() -> Road23_36_SyncCell<TemplateTypeClass> {
-    Road23_36_SyncCell(unsafe { 
+    Road23_36_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -2507,7 +2507,7 @@ unsafe fn __static_init_Road23_36() -> Road23_36_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -2540,7 +2540,7 @@ unsafe impl<T> Sync for Road24_37_SyncCell<T> {}
 unsafe impl<T> Send for Road24_37_SyncCell<T> {}
 
 unsafe fn __static_init_Road24_37() -> Road24_37_SyncCell<TemplateTypeClass> {
-    Road24_37_SyncCell(unsafe { 
+    Road24_37_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -2553,7 +2553,7 @@ unsafe fn __static_init_Road24_37() -> Road24_37_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -2586,7 +2586,7 @@ unsafe impl<T> Sync for Road25_38_SyncCell<T> {}
 unsafe impl<T> Send for Road25_38_SyncCell<T> {}
 
 unsafe fn __static_init_Road25_38() -> Road25_38_SyncCell<TemplateTypeClass> {
-    Road25_38_SyncCell(unsafe { 
+    Road25_38_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -2599,7 +2599,7 @@ unsafe fn __static_init_Road25_38() -> Road25_38_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -2632,7 +2632,7 @@ unsafe impl<T> Sync for Road26_39_SyncCell<T> {}
 unsafe impl<T> Send for Road26_39_SyncCell<T> {}
 
 unsafe fn __static_init_Road26_39() -> Road26_39_SyncCell<TemplateTypeClass> {
-    Road26_39_SyncCell(unsafe { 
+    Road26_39_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -2645,7 +2645,7 @@ unsafe fn __static_init_Road26_39() -> Road26_39_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -2678,7 +2678,7 @@ unsafe impl<T> Sync for Road27_40_SyncCell<T> {}
 unsafe impl<T> Send for Road27_40_SyncCell<T> {}
 
 unsafe fn __static_init_Road27_40() -> Road27_40_SyncCell<TemplateTypeClass> {
-    Road27_40_SyncCell(unsafe { 
+    Road27_40_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -2691,7 +2691,7 @@ unsafe fn __static_init_Road27_40() -> Road27_40_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -2724,7 +2724,7 @@ unsafe impl<T> Sync for Road28_41_SyncCell<T> {}
 unsafe impl<T> Send for Road28_41_SyncCell<T> {}
 
 unsafe fn __static_init_Road28_41() -> Road28_41_SyncCell<TemplateTypeClass> {
-    Road28_41_SyncCell(unsafe { 
+    Road28_41_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -2737,7 +2737,7 @@ unsafe fn __static_init_Road28_41() -> Road28_41_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -2770,7 +2770,7 @@ unsafe impl<T> Sync for Road29_42_SyncCell<T> {}
 unsafe impl<T> Send for Road29_42_SyncCell<T> {}
 
 unsafe fn __static_init_Road29_42() -> Road29_42_SyncCell<TemplateTypeClass> {
-    Road29_42_SyncCell(unsafe { 
+    Road29_42_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -2783,7 +2783,7 @@ unsafe fn __static_init_Road29_42() -> Road29_42_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -2816,7 +2816,7 @@ unsafe impl<T> Sync for Road30_43_SyncCell<T> {}
 unsafe impl<T> Send for Road30_43_SyncCell<T> {}
 
 unsafe fn __static_init_Road30_43() -> Road30_43_SyncCell<TemplateTypeClass> {
-    Road30_43_SyncCell(unsafe { 
+    Road30_43_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -2829,7 +2829,7 @@ unsafe fn __static_init_Road30_43() -> Road30_43_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -2862,7 +2862,7 @@ unsafe impl<T> Sync for Road31_44_SyncCell<T> {}
 unsafe impl<T> Send for Road31_44_SyncCell<T> {}
 
 unsafe fn __static_init_Road31_44() -> Road31_44_SyncCell<TemplateTypeClass> {
-    Road31_44_SyncCell(unsafe { 
+    Road31_44_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -2875,7 +2875,7 @@ unsafe fn __static_init_Road31_44() -> Road31_44_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -2908,7 +2908,7 @@ unsafe impl<T> Sync for Road32_45_SyncCell<T> {}
 unsafe impl<T> Send for Road32_45_SyncCell<T> {}
 
 unsafe fn __static_init_Road32_45() -> Road32_45_SyncCell<TemplateTypeClass> {
-    Road32_45_SyncCell(unsafe { 
+    Road32_45_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -2921,7 +2921,7 @@ unsafe fn __static_init_Road32_45() -> Road32_45_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -2954,7 +2954,7 @@ unsafe impl<T> Sync for Road33_46_SyncCell<T> {}
 unsafe impl<T> Send for Road33_46_SyncCell<T> {}
 
 unsafe fn __static_init_Road33_46() -> Road33_46_SyncCell<TemplateTypeClass> {
-    Road33_46_SyncCell(unsafe { 
+    Road33_46_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -2967,7 +2967,7 @@ unsafe fn __static_init_Road33_46() -> Road33_46_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -3000,7 +3000,7 @@ unsafe impl<T> Sync for Road34_47_SyncCell<T> {}
 unsafe impl<T> Send for Road34_47_SyncCell<T> {}
 
 unsafe fn __static_init_Road34_47() -> Road34_47_SyncCell<TemplateTypeClass> {
-    Road34_47_SyncCell(unsafe { 
+    Road34_47_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -3013,7 +3013,7 @@ unsafe fn __static_init_Road34_47() -> Road34_47_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -3046,7 +3046,7 @@ unsafe impl<T> Sync for Road35_48_SyncCell<T> {}
 unsafe impl<T> Send for Road35_48_SyncCell<T> {}
 
 unsafe fn __static_init_Road35_48() -> Road35_48_SyncCell<TemplateTypeClass> {
-    Road35_48_SyncCell(unsafe { 
+    Road35_48_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -3059,7 +3059,7 @@ unsafe fn __static_init_Road35_48() -> Road35_48_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -3092,7 +3092,7 @@ unsafe impl<T> Sync for Road36_49_SyncCell<T> {}
 unsafe impl<T> Send for Road36_49_SyncCell<T> {}
 
 unsafe fn __static_init_Road36_49() -> Road36_49_SyncCell<TemplateTypeClass> {
-    Road36_49_SyncCell(unsafe { 
+    Road36_49_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -3105,7 +3105,7 @@ unsafe fn __static_init_Road36_49() -> Road36_49_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -3138,7 +3138,7 @@ unsafe impl<T> Sync for Road37_50_SyncCell<T> {}
 unsafe impl<T> Send for Road37_50_SyncCell<T> {}
 
 unsafe fn __static_init_Road37_50() -> Road37_50_SyncCell<TemplateTypeClass> {
-    Road37_50_SyncCell(unsafe { 
+    Road37_50_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -3151,7 +3151,7 @@ unsafe fn __static_init_Road37_50() -> Road37_50_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -3184,7 +3184,7 @@ unsafe impl<T> Sync for Road38_51_SyncCell<T> {}
 unsafe impl<T> Send for Road38_51_SyncCell<T> {}
 
 unsafe fn __static_init_Road38_51() -> Road38_51_SyncCell<TemplateTypeClass> {
-    Road38_51_SyncCell(unsafe { 
+    Road38_51_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -3197,7 +3197,7 @@ unsafe fn __static_init_Road38_51() -> Road38_51_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -3230,7 +3230,7 @@ unsafe impl<T> Sync for Road39_52_SyncCell<T> {}
 unsafe impl<T> Send for Road39_52_SyncCell<T> {}
 
 unsafe fn __static_init_Road39_52() -> Road39_52_SyncCell<TemplateTypeClass> {
-    Road39_52_SyncCell(unsafe { 
+    Road39_52_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -3243,7 +3243,7 @@ unsafe fn __static_init_Road39_52() -> Road39_52_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -3276,7 +3276,7 @@ unsafe impl<T> Sync for Road40_53_SyncCell<T> {}
 unsafe impl<T> Send for Road40_53_SyncCell<T> {}
 
 unsafe fn __static_init_Road40_53() -> Road40_53_SyncCell<TemplateTypeClass> {
-    Road40_53_SyncCell(unsafe { 
+    Road40_53_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -3289,7 +3289,7 @@ unsafe fn __static_init_Road40_53() -> Road40_53_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -3322,7 +3322,7 @@ unsafe impl<T> Sync for Road41_54_SyncCell<T> {}
 unsafe impl<T> Send for Road41_54_SyncCell<T> {}
 
 unsafe fn __static_init_Road41_54() -> Road41_54_SyncCell<TemplateTypeClass> {
-    Road41_54_SyncCell(unsafe { 
+    Road41_54_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -3335,7 +3335,7 @@ unsafe fn __static_init_Road41_54() -> Road41_54_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -3368,7 +3368,7 @@ unsafe impl<T> Sync for Road42_55_SyncCell<T> {}
 unsafe impl<T> Send for Road42_55_SyncCell<T> {}
 
 unsafe fn __static_init_Road42_55() -> Road42_55_SyncCell<TemplateTypeClass> {
-    Road42_55_SyncCell(unsafe { 
+    Road42_55_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -3381,7 +3381,7 @@ unsafe fn __static_init_Road42_55() -> Road42_55_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -3414,7 +3414,7 @@ unsafe impl<T> Sync for Road43_56_SyncCell<T> {}
 unsafe impl<T> Send for Road43_56_SyncCell<T> {}
 
 unsafe fn __static_init_Road43_56() -> Road43_56_SyncCell<TemplateTypeClass> {
-    Road43_56_SyncCell(unsafe { 
+    Road43_56_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -3427,7 +3427,7 @@ unsafe fn __static_init_Road43_56() -> Road43_56_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -3460,7 +3460,7 @@ unsafe impl<T> Sync for Road44_57_SyncCell<T> {}
 unsafe impl<T> Send for Road44_57_SyncCell<T> {}
 
 unsafe fn __static_init_Road44_57() -> Road44_57_SyncCell<TemplateTypeClass> {
-    Road44_57_SyncCell(unsafe { 
+    Road44_57_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -3473,7 +3473,7 @@ unsafe fn __static_init_Road44_57() -> Road44_57_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -3506,7 +3506,7 @@ unsafe impl<T> Sync for Road45_58_SyncCell<T> {}
 unsafe impl<T> Send for Road45_58_SyncCell<T> {}
 
 unsafe fn __static_init_Road45_58() -> Road45_58_SyncCell<TemplateTypeClass> {
-    Road45_58_SyncCell(unsafe { 
+    Road45_58_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -3519,7 +3519,7 @@ unsafe fn __static_init_Road45_58() -> Road45_58_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -3552,7 +3552,7 @@ unsafe impl<T> Sync for Water_59_SyncCell<T> {}
 unsafe impl<T> Send for Water_59_SyncCell<T> {}
 
 unsafe fn __static_init_Water_59() -> Water_59_SyncCell<TemplateTypeClass> {
-    Water_59_SyncCell(unsafe { 
+    Water_59_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -3565,7 +3565,7 @@ unsafe fn __static_init_Water_59() -> Water_59_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -3598,7 +3598,7 @@ unsafe impl<T> Sync for Water2_60_SyncCell<T> {}
 unsafe impl<T> Send for Water2_60_SyncCell<T> {}
 
 unsafe fn __static_init_Water2_60() -> Water2_60_SyncCell<TemplateTypeClass> {
-    Water2_60_SyncCell(unsafe { 
+    Water2_60_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -3611,7 +3611,7 @@ unsafe fn __static_init_Water2_60() -> Water2_60_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -3644,7 +3644,7 @@ unsafe impl<T> Sync for Shore01_61_SyncCell<T> {}
 unsafe impl<T> Send for Shore01_61_SyncCell<T> {}
 
 unsafe fn __static_init_Shore01_61() -> Shore01_61_SyncCell<TemplateTypeClass> {
-    Shore01_61_SyncCell(unsafe { 
+    Shore01_61_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -3657,7 +3657,7 @@ unsafe fn __static_init_Shore01_61() -> Shore01_61_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -3690,7 +3690,7 @@ unsafe impl<T> Sync for Shore02_62_SyncCell<T> {}
 unsafe impl<T> Send for Shore02_62_SyncCell<T> {}
 
 unsafe fn __static_init_Shore02_62() -> Shore02_62_SyncCell<TemplateTypeClass> {
-    Shore02_62_SyncCell(unsafe { 
+    Shore02_62_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -3703,7 +3703,7 @@ unsafe fn __static_init_Shore02_62() -> Shore02_62_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -3736,7 +3736,7 @@ unsafe impl<T> Sync for Shore03_63_SyncCell<T> {}
 unsafe impl<T> Send for Shore03_63_SyncCell<T> {}
 
 unsafe fn __static_init_Shore03_63() -> Shore03_63_SyncCell<TemplateTypeClass> {
-    Shore03_63_SyncCell(unsafe { 
+    Shore03_63_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -3749,7 +3749,7 @@ unsafe fn __static_init_Shore03_63() -> Shore03_63_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -3782,7 +3782,7 @@ unsafe impl<T> Sync for Shore04_64_SyncCell<T> {}
 unsafe impl<T> Send for Shore04_64_SyncCell<T> {}
 
 unsafe fn __static_init_Shore04_64() -> Shore04_64_SyncCell<TemplateTypeClass> {
-    Shore04_64_SyncCell(unsafe { 
+    Shore04_64_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -3795,7 +3795,7 @@ unsafe fn __static_init_Shore04_64() -> Shore04_64_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -3828,7 +3828,7 @@ unsafe impl<T> Sync for Shore05_65_SyncCell<T> {}
 unsafe impl<T> Send for Shore05_65_SyncCell<T> {}
 
 unsafe fn __static_init_Shore05_65() -> Shore05_65_SyncCell<TemplateTypeClass> {
-    Shore05_65_SyncCell(unsafe { 
+    Shore05_65_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -3841,7 +3841,7 @@ unsafe fn __static_init_Shore05_65() -> Shore05_65_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -3874,7 +3874,7 @@ unsafe impl<T> Sync for Shore06_66_SyncCell<T> {}
 unsafe impl<T> Send for Shore06_66_SyncCell<T> {}
 
 unsafe fn __static_init_Shore06_66() -> Shore06_66_SyncCell<TemplateTypeClass> {
-    Shore06_66_SyncCell(unsafe { 
+    Shore06_66_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -3887,7 +3887,7 @@ unsafe fn __static_init_Shore06_66() -> Shore06_66_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -3920,7 +3920,7 @@ unsafe impl<T> Sync for Shore07_67_SyncCell<T> {}
 unsafe impl<T> Send for Shore07_67_SyncCell<T> {}
 
 unsafe fn __static_init_Shore07_67() -> Shore07_67_SyncCell<TemplateTypeClass> {
-    Shore07_67_SyncCell(unsafe { 
+    Shore07_67_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -3933,7 +3933,7 @@ unsafe fn __static_init_Shore07_67() -> Shore07_67_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -3966,7 +3966,7 @@ unsafe impl<T> Sync for Shore08_68_SyncCell<T> {}
 unsafe impl<T> Send for Shore08_68_SyncCell<T> {}
 
 unsafe fn __static_init_Shore08_68() -> Shore08_68_SyncCell<TemplateTypeClass> {
-    Shore08_68_SyncCell(unsafe { 
+    Shore08_68_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -3979,7 +3979,7 @@ unsafe fn __static_init_Shore08_68() -> Shore08_68_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -4012,7 +4012,7 @@ unsafe impl<T> Sync for Shore09_69_SyncCell<T> {}
 unsafe impl<T> Send for Shore09_69_SyncCell<T> {}
 
 unsafe fn __static_init_Shore09_69() -> Shore09_69_SyncCell<TemplateTypeClass> {
-    Shore09_69_SyncCell(unsafe { 
+    Shore09_69_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -4025,7 +4025,7 @@ unsafe fn __static_init_Shore09_69() -> Shore09_69_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -4058,7 +4058,7 @@ unsafe impl<T> Sync for Shore10_70_SyncCell<T> {}
 unsafe impl<T> Send for Shore10_70_SyncCell<T> {}
 
 unsafe fn __static_init_Shore10_70() -> Shore10_70_SyncCell<TemplateTypeClass> {
-    Shore10_70_SyncCell(unsafe { 
+    Shore10_70_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -4071,7 +4071,7 @@ unsafe fn __static_init_Shore10_70() -> Shore10_70_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -4104,7 +4104,7 @@ unsafe impl<T> Sync for Shore11_71_SyncCell<T> {}
 unsafe impl<T> Send for Shore11_71_SyncCell<T> {}
 
 unsafe fn __static_init_Shore11_71() -> Shore11_71_SyncCell<TemplateTypeClass> {
-    Shore11_71_SyncCell(unsafe { 
+    Shore11_71_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -4117,7 +4117,7 @@ unsafe fn __static_init_Shore11_71() -> Shore11_71_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -4150,7 +4150,7 @@ unsafe impl<T> Sync for Shore12_72_SyncCell<T> {}
 unsafe impl<T> Send for Shore12_72_SyncCell<T> {}
 
 unsafe fn __static_init_Shore12_72() -> Shore12_72_SyncCell<TemplateTypeClass> {
-    Shore12_72_SyncCell(unsafe { 
+    Shore12_72_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -4163,7 +4163,7 @@ unsafe fn __static_init_Shore12_72() -> Shore12_72_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -4196,7 +4196,7 @@ unsafe impl<T> Sync for Shore13_73_SyncCell<T> {}
 unsafe impl<T> Send for Shore13_73_SyncCell<T> {}
 
 unsafe fn __static_init_Shore13_73() -> Shore13_73_SyncCell<TemplateTypeClass> {
-    Shore13_73_SyncCell(unsafe { 
+    Shore13_73_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -4209,7 +4209,7 @@ unsafe fn __static_init_Shore13_73() -> Shore13_73_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -4242,7 +4242,7 @@ unsafe impl<T> Sync for Shore14_74_SyncCell<T> {}
 unsafe impl<T> Send for Shore14_74_SyncCell<T> {}
 
 unsafe fn __static_init_Shore14_74() -> Shore14_74_SyncCell<TemplateTypeClass> {
-    Shore14_74_SyncCell(unsafe { 
+    Shore14_74_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -4255,7 +4255,7 @@ unsafe fn __static_init_Shore14_74() -> Shore14_74_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -4288,7 +4288,7 @@ unsafe impl<T> Sync for Shore15_75_SyncCell<T> {}
 unsafe impl<T> Send for Shore15_75_SyncCell<T> {}
 
 unsafe fn __static_init_Shore15_75() -> Shore15_75_SyncCell<TemplateTypeClass> {
-    Shore15_75_SyncCell(unsafe { 
+    Shore15_75_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -4301,7 +4301,7 @@ unsafe fn __static_init_Shore15_75() -> Shore15_75_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -4334,7 +4334,7 @@ unsafe impl<T> Sync for Shore16_76_SyncCell<T> {}
 unsafe impl<T> Send for Shore16_76_SyncCell<T> {}
 
 unsafe fn __static_init_Shore16_76() -> Shore16_76_SyncCell<TemplateTypeClass> {
-    Shore16_76_SyncCell(unsafe { 
+    Shore16_76_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -4347,7 +4347,7 @@ unsafe fn __static_init_Shore16_76() -> Shore16_76_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -4380,7 +4380,7 @@ unsafe impl<T> Sync for Shore17_77_SyncCell<T> {}
 unsafe impl<T> Send for Shore17_77_SyncCell<T> {}
 
 unsafe fn __static_init_Shore17_77() -> Shore17_77_SyncCell<TemplateTypeClass> {
-    Shore17_77_SyncCell(unsafe { 
+    Shore17_77_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -4393,7 +4393,7 @@ unsafe fn __static_init_Shore17_77() -> Shore17_77_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -4426,7 +4426,7 @@ unsafe impl<T> Sync for Shore18_78_SyncCell<T> {}
 unsafe impl<T> Send for Shore18_78_SyncCell<T> {}
 
 unsafe fn __static_init_Shore18_78() -> Shore18_78_SyncCell<TemplateTypeClass> {
-    Shore18_78_SyncCell(unsafe { 
+    Shore18_78_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -4439,7 +4439,7 @@ unsafe fn __static_init_Shore18_78() -> Shore18_78_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -4472,7 +4472,7 @@ unsafe impl<T> Sync for Shore19_79_SyncCell<T> {}
 unsafe impl<T> Send for Shore19_79_SyncCell<T> {}
 
 unsafe fn __static_init_Shore19_79() -> Shore19_79_SyncCell<TemplateTypeClass> {
-    Shore19_79_SyncCell(unsafe { 
+    Shore19_79_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -4485,7 +4485,7 @@ unsafe fn __static_init_Shore19_79() -> Shore19_79_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -4518,7 +4518,7 @@ unsafe impl<T> Sync for Shore20_80_SyncCell<T> {}
 unsafe impl<T> Send for Shore20_80_SyncCell<T> {}
 
 unsafe fn __static_init_Shore20_80() -> Shore20_80_SyncCell<TemplateTypeClass> {
-    Shore20_80_SyncCell(unsafe { 
+    Shore20_80_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -4531,7 +4531,7 @@ unsafe fn __static_init_Shore20_80() -> Shore20_80_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -4564,7 +4564,7 @@ unsafe impl<T> Sync for Shore21_81_SyncCell<T> {}
 unsafe impl<T> Send for Shore21_81_SyncCell<T> {}
 
 unsafe fn __static_init_Shore21_81() -> Shore21_81_SyncCell<TemplateTypeClass> {
-    Shore21_81_SyncCell(unsafe { 
+    Shore21_81_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -4577,7 +4577,7 @@ unsafe fn __static_init_Shore21_81() -> Shore21_81_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -4610,7 +4610,7 @@ unsafe impl<T> Sync for Shore22_82_SyncCell<T> {}
 unsafe impl<T> Send for Shore22_82_SyncCell<T> {}
 
 unsafe fn __static_init_Shore22_82() -> Shore22_82_SyncCell<TemplateTypeClass> {
-    Shore22_82_SyncCell(unsafe { 
+    Shore22_82_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -4623,7 +4623,7 @@ unsafe fn __static_init_Shore22_82() -> Shore22_82_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -4656,7 +4656,7 @@ unsafe impl<T> Sync for Shore23_83_SyncCell<T> {}
 unsafe impl<T> Send for Shore23_83_SyncCell<T> {}
 
 unsafe fn __static_init_Shore23_83() -> Shore23_83_SyncCell<TemplateTypeClass> {
-    Shore23_83_SyncCell(unsafe { 
+    Shore23_83_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -4669,7 +4669,7 @@ unsafe fn __static_init_Shore23_83() -> Shore23_83_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -4702,7 +4702,7 @@ unsafe impl<T> Sync for Shore24_84_SyncCell<T> {}
 unsafe impl<T> Send for Shore24_84_SyncCell<T> {}
 
 unsafe fn __static_init_Shore24_84() -> Shore24_84_SyncCell<TemplateTypeClass> {
-    Shore24_84_SyncCell(unsafe { 
+    Shore24_84_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -4715,7 +4715,7 @@ unsafe fn __static_init_Shore24_84() -> Shore24_84_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -4748,7 +4748,7 @@ unsafe impl<T> Sync for Shore25_85_SyncCell<T> {}
 unsafe impl<T> Send for Shore25_85_SyncCell<T> {}
 
 unsafe fn __static_init_Shore25_85() -> Shore25_85_SyncCell<TemplateTypeClass> {
-    Shore25_85_SyncCell(unsafe { 
+    Shore25_85_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -4761,7 +4761,7 @@ unsafe fn __static_init_Shore25_85() -> Shore25_85_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -4794,7 +4794,7 @@ unsafe impl<T> Sync for Shore26_86_SyncCell<T> {}
 unsafe impl<T> Send for Shore26_86_SyncCell<T> {}
 
 unsafe fn __static_init_Shore26_86() -> Shore26_86_SyncCell<TemplateTypeClass> {
-    Shore26_86_SyncCell(unsafe { 
+    Shore26_86_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -4807,7 +4807,7 @@ unsafe fn __static_init_Shore26_86() -> Shore26_86_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -4840,7 +4840,7 @@ unsafe impl<T> Sync for Shore27_87_SyncCell<T> {}
 unsafe impl<T> Send for Shore27_87_SyncCell<T> {}
 
 unsafe fn __static_init_Shore27_87() -> Shore27_87_SyncCell<TemplateTypeClass> {
-    Shore27_87_SyncCell(unsafe { 
+    Shore27_87_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -4853,7 +4853,7 @@ unsafe fn __static_init_Shore27_87() -> Shore27_87_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -4886,7 +4886,7 @@ unsafe impl<T> Sync for Shore28_88_SyncCell<T> {}
 unsafe impl<T> Send for Shore28_88_SyncCell<T> {}
 
 unsafe fn __static_init_Shore28_88() -> Shore28_88_SyncCell<TemplateTypeClass> {
-    Shore28_88_SyncCell(unsafe { 
+    Shore28_88_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -4899,7 +4899,7 @@ unsafe fn __static_init_Shore28_88() -> Shore28_88_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -4932,7 +4932,7 @@ unsafe impl<T> Sync for Shore29_89_SyncCell<T> {}
 unsafe impl<T> Send for Shore29_89_SyncCell<T> {}
 
 unsafe fn __static_init_Shore29_89() -> Shore29_89_SyncCell<TemplateTypeClass> {
-    Shore29_89_SyncCell(unsafe { 
+    Shore29_89_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -4945,7 +4945,7 @@ unsafe fn __static_init_Shore29_89() -> Shore29_89_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -4978,7 +4978,7 @@ unsafe impl<T> Sync for Shore30_90_SyncCell<T> {}
 unsafe impl<T> Send for Shore30_90_SyncCell<T> {}
 
 unsafe fn __static_init_Shore30_90() -> Shore30_90_SyncCell<TemplateTypeClass> {
-    Shore30_90_SyncCell(unsafe { 
+    Shore30_90_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -4991,7 +4991,7 @@ unsafe fn __static_init_Shore30_90() -> Shore30_90_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -5024,7 +5024,7 @@ unsafe impl<T> Sync for Shore31_91_SyncCell<T> {}
 unsafe impl<T> Send for Shore31_91_SyncCell<T> {}
 
 unsafe fn __static_init_Shore31_91() -> Shore31_91_SyncCell<TemplateTypeClass> {
-    Shore31_91_SyncCell(unsafe { 
+    Shore31_91_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -5037,7 +5037,7 @@ unsafe fn __static_init_Shore31_91() -> Shore31_91_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -5070,7 +5070,7 @@ unsafe impl<T> Sync for Shore32_92_SyncCell<T> {}
 unsafe impl<T> Send for Shore32_92_SyncCell<T> {}
 
 unsafe fn __static_init_Shore32_92() -> Shore32_92_SyncCell<TemplateTypeClass> {
-    Shore32_92_SyncCell(unsafe { 
+    Shore32_92_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -5083,7 +5083,7 @@ unsafe fn __static_init_Shore32_92() -> Shore32_92_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -5116,7 +5116,7 @@ unsafe impl<T> Sync for Shore33_93_SyncCell<T> {}
 unsafe impl<T> Send for Shore33_93_SyncCell<T> {}
 
 unsafe fn __static_init_Shore33_93() -> Shore33_93_SyncCell<TemplateTypeClass> {
-    Shore33_93_SyncCell(unsafe { 
+    Shore33_93_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -5129,7 +5129,7 @@ unsafe fn __static_init_Shore33_93() -> Shore33_93_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -5162,7 +5162,7 @@ unsafe impl<T> Sync for Shore34_94_SyncCell<T> {}
 unsafe impl<T> Send for Shore34_94_SyncCell<T> {}
 
 unsafe fn __static_init_Shore34_94() -> Shore34_94_SyncCell<TemplateTypeClass> {
-    Shore34_94_SyncCell(unsafe { 
+    Shore34_94_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -5175,7 +5175,7 @@ unsafe fn __static_init_Shore34_94() -> Shore34_94_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -5208,7 +5208,7 @@ unsafe impl<T> Sync for Shore35_95_SyncCell<T> {}
 unsafe impl<T> Send for Shore35_95_SyncCell<T> {}
 
 unsafe fn __static_init_Shore35_95() -> Shore35_95_SyncCell<TemplateTypeClass> {
-    Shore35_95_SyncCell(unsafe { 
+    Shore35_95_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -5221,7 +5221,7 @@ unsafe fn __static_init_Shore35_95() -> Shore35_95_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -5254,7 +5254,7 @@ unsafe impl<T> Sync for Shore36_96_SyncCell<T> {}
 unsafe impl<T> Send for Shore36_96_SyncCell<T> {}
 
 unsafe fn __static_init_Shore36_96() -> Shore36_96_SyncCell<TemplateTypeClass> {
-    Shore36_96_SyncCell(unsafe { 
+    Shore36_96_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -5267,7 +5267,7 @@ unsafe fn __static_init_Shore36_96() -> Shore36_96_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -5300,7 +5300,7 @@ unsafe impl<T> Sync for Shore37_97_SyncCell<T> {}
 unsafe impl<T> Send for Shore37_97_SyncCell<T> {}
 
 unsafe fn __static_init_Shore37_97() -> Shore37_97_SyncCell<TemplateTypeClass> {
-    Shore37_97_SyncCell(unsafe { 
+    Shore37_97_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -5313,7 +5313,7 @@ unsafe fn __static_init_Shore37_97() -> Shore37_97_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -5346,7 +5346,7 @@ unsafe impl<T> Sync for Shore38_98_SyncCell<T> {}
 unsafe impl<T> Send for Shore38_98_SyncCell<T> {}
 
 unsafe fn __static_init_Shore38_98() -> Shore38_98_SyncCell<TemplateTypeClass> {
-    Shore38_98_SyncCell(unsafe { 
+    Shore38_98_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -5359,7 +5359,7 @@ unsafe fn __static_init_Shore38_98() -> Shore38_98_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -5392,7 +5392,7 @@ unsafe impl<T> Sync for Shore39_99_SyncCell<T> {}
 unsafe impl<T> Send for Shore39_99_SyncCell<T> {}
 
 unsafe fn __static_init_Shore39_99() -> Shore39_99_SyncCell<TemplateTypeClass> {
-    Shore39_99_SyncCell(unsafe { 
+    Shore39_99_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -5405,7 +5405,7 @@ unsafe fn __static_init_Shore39_99() -> Shore39_99_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -5438,7 +5438,7 @@ unsafe impl<T> Sync for Shore40_100_SyncCell<T> {}
 unsafe impl<T> Send for Shore40_100_SyncCell<T> {}
 
 unsafe fn __static_init_Shore40_100() -> Shore40_100_SyncCell<TemplateTypeClass> {
-    Shore40_100_SyncCell(unsafe { 
+    Shore40_100_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -5451,7 +5451,7 @@ unsafe fn __static_init_Shore40_100() -> Shore40_100_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -5484,7 +5484,7 @@ unsafe impl<T> Sync for Shore41_101_SyncCell<T> {}
 unsafe impl<T> Send for Shore41_101_SyncCell<T> {}
 
 unsafe fn __static_init_Shore41_101() -> Shore41_101_SyncCell<TemplateTypeClass> {
-    Shore41_101_SyncCell(unsafe { 
+    Shore41_101_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -5497,7 +5497,7 @@ unsafe fn __static_init_Shore41_101() -> Shore41_101_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -5530,7 +5530,7 @@ unsafe impl<T> Sync for Shore42_102_SyncCell<T> {}
 unsafe impl<T> Send for Shore42_102_SyncCell<T> {}
 
 unsafe fn __static_init_Shore42_102() -> Shore42_102_SyncCell<TemplateTypeClass> {
-    Shore42_102_SyncCell(unsafe { 
+    Shore42_102_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -5543,7 +5543,7 @@ unsafe fn __static_init_Shore42_102() -> Shore42_102_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -5576,7 +5576,7 @@ unsafe impl<T> Sync for Shore43_103_SyncCell<T> {}
 unsafe impl<T> Send for Shore43_103_SyncCell<T> {}
 
 unsafe fn __static_init_Shore43_103() -> Shore43_103_SyncCell<TemplateTypeClass> {
-    Shore43_103_SyncCell(unsafe { 
+    Shore43_103_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -5589,7 +5589,7 @@ unsafe fn __static_init_Shore43_103() -> Shore43_103_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -5622,7 +5622,7 @@ unsafe impl<T> Sync for Shore44_104_SyncCell<T> {}
 unsafe impl<T> Send for Shore44_104_SyncCell<T> {}
 
 unsafe fn __static_init_Shore44_104() -> Shore44_104_SyncCell<TemplateTypeClass> {
-    Shore44_104_SyncCell(unsafe { 
+    Shore44_104_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -5635,7 +5635,7 @@ unsafe fn __static_init_Shore44_104() -> Shore44_104_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -5668,7 +5668,7 @@ unsafe impl<T> Sync for Shore45_105_SyncCell<T> {}
 unsafe impl<T> Send for Shore45_105_SyncCell<T> {}
 
 unsafe fn __static_init_Shore45_105() -> Shore45_105_SyncCell<TemplateTypeClass> {
-    Shore45_105_SyncCell(unsafe { 
+    Shore45_105_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -5681,7 +5681,7 @@ unsafe fn __static_init_Shore45_105() -> Shore45_105_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -5714,7 +5714,7 @@ unsafe impl<T> Sync for Shore46_106_SyncCell<T> {}
 unsafe impl<T> Send for Shore46_106_SyncCell<T> {}
 
 unsafe fn __static_init_Shore46_106() -> Shore46_106_SyncCell<TemplateTypeClass> {
-    Shore46_106_SyncCell(unsafe { 
+    Shore46_106_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -5727,7 +5727,7 @@ unsafe fn __static_init_Shore46_106() -> Shore46_106_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -5760,7 +5760,7 @@ unsafe impl<T> Sync for Shore47_107_SyncCell<T> {}
 unsafe impl<T> Send for Shore47_107_SyncCell<T> {}
 
 unsafe fn __static_init_Shore47_107() -> Shore47_107_SyncCell<TemplateTypeClass> {
-    Shore47_107_SyncCell(unsafe { 
+    Shore47_107_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -5773,7 +5773,7 @@ unsafe fn __static_init_Shore47_107() -> Shore47_107_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -5806,7 +5806,7 @@ unsafe impl<T> Sync for Shore48_108_SyncCell<T> {}
 unsafe impl<T> Send for Shore48_108_SyncCell<T> {}
 
 unsafe fn __static_init_Shore48_108() -> Shore48_108_SyncCell<TemplateTypeClass> {
-    Shore48_108_SyncCell(unsafe { 
+    Shore48_108_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -5819,7 +5819,7 @@ unsafe fn __static_init_Shore48_108() -> Shore48_108_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -5852,7 +5852,7 @@ unsafe impl<T> Sync for Shore49_109_SyncCell<T> {}
 unsafe impl<T> Send for Shore49_109_SyncCell<T> {}
 
 unsafe fn __static_init_Shore49_109() -> Shore49_109_SyncCell<TemplateTypeClass> {
-    Shore49_109_SyncCell(unsafe { 
+    Shore49_109_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -5865,7 +5865,7 @@ unsafe fn __static_init_Shore49_109() -> Shore49_109_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -5898,7 +5898,7 @@ unsafe impl<T> Sync for Shore50_110_SyncCell<T> {}
 unsafe impl<T> Send for Shore50_110_SyncCell<T> {}
 
 unsafe fn __static_init_Shore50_110() -> Shore50_110_SyncCell<TemplateTypeClass> {
-    Shore50_110_SyncCell(unsafe { 
+    Shore50_110_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -5911,7 +5911,7 @@ unsafe fn __static_init_Shore50_110() -> Shore50_110_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -5944,7 +5944,7 @@ unsafe impl<T> Sync for Shore51_111_SyncCell<T> {}
 unsafe impl<T> Send for Shore51_111_SyncCell<T> {}
 
 unsafe fn __static_init_Shore51_111() -> Shore51_111_SyncCell<TemplateTypeClass> {
-    Shore51_111_SyncCell(unsafe { 
+    Shore51_111_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -5957,7 +5957,7 @@ unsafe fn __static_init_Shore51_111() -> Shore51_111_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -5990,7 +5990,7 @@ unsafe impl<T> Sync for Shore52_112_SyncCell<T> {}
 unsafe impl<T> Send for Shore52_112_SyncCell<T> {}
 
 unsafe fn __static_init_Shore52_112() -> Shore52_112_SyncCell<TemplateTypeClass> {
-    Shore52_112_SyncCell(unsafe { 
+    Shore52_112_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -6003,7 +6003,7 @@ unsafe fn __static_init_Shore52_112() -> Shore52_112_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -6036,7 +6036,7 @@ unsafe impl<T> Sync for Shore53_113_SyncCell<T> {}
 unsafe impl<T> Send for Shore53_113_SyncCell<T> {}
 
 unsafe fn __static_init_Shore53_113() -> Shore53_113_SyncCell<TemplateTypeClass> {
-    Shore53_113_SyncCell(unsafe { 
+    Shore53_113_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -6049,7 +6049,7 @@ unsafe fn __static_init_Shore53_113() -> Shore53_113_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -6082,7 +6082,7 @@ unsafe impl<T> Sync for Shore54_114_SyncCell<T> {}
 unsafe impl<T> Send for Shore54_114_SyncCell<T> {}
 
 unsafe fn __static_init_Shore54_114() -> Shore54_114_SyncCell<TemplateTypeClass> {
-    Shore54_114_SyncCell(unsafe { 
+    Shore54_114_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -6095,7 +6095,7 @@ unsafe fn __static_init_Shore54_114() -> Shore54_114_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -6128,7 +6128,7 @@ unsafe impl<T> Sync for Shore55_115_SyncCell<T> {}
 unsafe impl<T> Send for Shore55_115_SyncCell<T> {}
 
 unsafe fn __static_init_Shore55_115() -> Shore55_115_SyncCell<TemplateTypeClass> {
-    Shore55_115_SyncCell(unsafe { 
+    Shore55_115_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -6141,7 +6141,7 @@ unsafe fn __static_init_Shore55_115() -> Shore55_115_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -6174,7 +6174,7 @@ unsafe impl<T> Sync for Shore56_116_SyncCell<T> {}
 unsafe impl<T> Send for Shore56_116_SyncCell<T> {}
 
 unsafe fn __static_init_Shore56_116() -> Shore56_116_SyncCell<TemplateTypeClass> {
-    Shore56_116_SyncCell(unsafe { 
+    Shore56_116_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -6187,7 +6187,7 @@ unsafe fn __static_init_Shore56_116() -> Shore56_116_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -6220,7 +6220,7 @@ unsafe impl<T> Sync for Boulder1_117_SyncCell<T> {}
 unsafe impl<T> Send for Boulder1_117_SyncCell<T> {}
 
 unsafe fn __static_init_Boulder1_117() -> Boulder1_117_SyncCell<TemplateTypeClass> {
-    Boulder1_117_SyncCell(unsafe { 
+    Boulder1_117_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -6233,7 +6233,7 @@ unsafe fn __static_init_Boulder1_117() -> Boulder1_117_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -6266,7 +6266,7 @@ unsafe impl<T> Sync for Boulder2_118_SyncCell<T> {}
 unsafe impl<T> Send for Boulder2_118_SyncCell<T> {}
 
 unsafe fn __static_init_Boulder2_118() -> Boulder2_118_SyncCell<TemplateTypeClass> {
-    Boulder2_118_SyncCell(unsafe { 
+    Boulder2_118_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -6279,7 +6279,7 @@ unsafe fn __static_init_Boulder2_118() -> Boulder2_118_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -6312,7 +6312,7 @@ unsafe impl<T> Sync for Boulder3_119_SyncCell<T> {}
 unsafe impl<T> Send for Boulder3_119_SyncCell<T> {}
 
 unsafe fn __static_init_Boulder3_119() -> Boulder3_119_SyncCell<TemplateTypeClass> {
-    Boulder3_119_SyncCell(unsafe { 
+    Boulder3_119_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -6325,7 +6325,7 @@ unsafe fn __static_init_Boulder3_119() -> Boulder3_119_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -6358,7 +6358,7 @@ unsafe impl<T> Sync for Boulder4_120_SyncCell<T> {}
 unsafe impl<T> Send for Boulder4_120_SyncCell<T> {}
 
 unsafe fn __static_init_Boulder4_120() -> Boulder4_120_SyncCell<TemplateTypeClass> {
-    Boulder4_120_SyncCell(unsafe { 
+    Boulder4_120_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -6371,7 +6371,7 @@ unsafe fn __static_init_Boulder4_120() -> Boulder4_120_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -6404,7 +6404,7 @@ unsafe impl<T> Sync for Boulder5_121_SyncCell<T> {}
 unsafe impl<T> Send for Boulder5_121_SyncCell<T> {}
 
 unsafe fn __static_init_Boulder5_121() -> Boulder5_121_SyncCell<TemplateTypeClass> {
-    Boulder5_121_SyncCell(unsafe { 
+    Boulder5_121_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -6417,7 +6417,7 @@ unsafe fn __static_init_Boulder5_121() -> Boulder5_121_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -6450,7 +6450,7 @@ unsafe impl<T> Sync for Boulder6_122_SyncCell<T> {}
 unsafe impl<T> Send for Boulder6_122_SyncCell<T> {}
 
 unsafe fn __static_init_Boulder6_122() -> Boulder6_122_SyncCell<TemplateTypeClass> {
-    Boulder6_122_SyncCell(unsafe { 
+    Boulder6_122_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -6463,7 +6463,7 @@ unsafe fn __static_init_Boulder6_122() -> Boulder6_122_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -6496,7 +6496,7 @@ unsafe impl<T> Sync for Slope01_123_SyncCell<T> {}
 unsafe impl<T> Send for Slope01_123_SyncCell<T> {}
 
 unsafe fn __static_init_Slope01_123() -> Slope01_123_SyncCell<TemplateTypeClass> {
-    Slope01_123_SyncCell(unsafe { 
+    Slope01_123_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -6509,7 +6509,7 @@ unsafe fn __static_init_Slope01_123() -> Slope01_123_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -6542,7 +6542,7 @@ unsafe impl<T> Sync for Slope02_124_SyncCell<T> {}
 unsafe impl<T> Send for Slope02_124_SyncCell<T> {}
 
 unsafe fn __static_init_Slope02_124() -> Slope02_124_SyncCell<TemplateTypeClass> {
-    Slope02_124_SyncCell(unsafe { 
+    Slope02_124_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -6555,7 +6555,7 @@ unsafe fn __static_init_Slope02_124() -> Slope02_124_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -6588,7 +6588,7 @@ unsafe impl<T> Sync for Slope03_125_SyncCell<T> {}
 unsafe impl<T> Send for Slope03_125_SyncCell<T> {}
 
 unsafe fn __static_init_Slope03_125() -> Slope03_125_SyncCell<TemplateTypeClass> {
-    Slope03_125_SyncCell(unsafe { 
+    Slope03_125_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -6601,7 +6601,7 @@ unsafe fn __static_init_Slope03_125() -> Slope03_125_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -6634,7 +6634,7 @@ unsafe impl<T> Sync for Slope04_126_SyncCell<T> {}
 unsafe impl<T> Send for Slope04_126_SyncCell<T> {}
 
 unsafe fn __static_init_Slope04_126() -> Slope04_126_SyncCell<TemplateTypeClass> {
-    Slope04_126_SyncCell(unsafe { 
+    Slope04_126_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -6647,7 +6647,7 @@ unsafe fn __static_init_Slope04_126() -> Slope04_126_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -6680,7 +6680,7 @@ unsafe impl<T> Sync for Slope05_127_SyncCell<T> {}
 unsafe impl<T> Send for Slope05_127_SyncCell<T> {}
 
 unsafe fn __static_init_Slope05_127() -> Slope05_127_SyncCell<TemplateTypeClass> {
-    Slope05_127_SyncCell(unsafe { 
+    Slope05_127_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -6693,7 +6693,7 @@ unsafe fn __static_init_Slope05_127() -> Slope05_127_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -6726,7 +6726,7 @@ unsafe impl<T> Sync for Slope06_128_SyncCell<T> {}
 unsafe impl<T> Send for Slope06_128_SyncCell<T> {}
 
 unsafe fn __static_init_Slope06_128() -> Slope06_128_SyncCell<TemplateTypeClass> {
-    Slope06_128_SyncCell(unsafe { 
+    Slope06_128_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -6739,7 +6739,7 @@ unsafe fn __static_init_Slope06_128() -> Slope06_128_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -6772,7 +6772,7 @@ unsafe impl<T> Sync for Slope07_129_SyncCell<T> {}
 unsafe impl<T> Send for Slope07_129_SyncCell<T> {}
 
 unsafe fn __static_init_Slope07_129() -> Slope07_129_SyncCell<TemplateTypeClass> {
-    Slope07_129_SyncCell(unsafe { 
+    Slope07_129_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -6785,7 +6785,7 @@ unsafe fn __static_init_Slope07_129() -> Slope07_129_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -6818,7 +6818,7 @@ unsafe impl<T> Sync for Slope08_130_SyncCell<T> {}
 unsafe impl<T> Send for Slope08_130_SyncCell<T> {}
 
 unsafe fn __static_init_Slope08_130() -> Slope08_130_SyncCell<TemplateTypeClass> {
-    Slope08_130_SyncCell(unsafe { 
+    Slope08_130_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -6831,7 +6831,7 @@ unsafe fn __static_init_Slope08_130() -> Slope08_130_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -6864,7 +6864,7 @@ unsafe impl<T> Sync for Slope09_131_SyncCell<T> {}
 unsafe impl<T> Send for Slope09_131_SyncCell<T> {}
 
 unsafe fn __static_init_Slope09_131() -> Slope09_131_SyncCell<TemplateTypeClass> {
-    Slope09_131_SyncCell(unsafe { 
+    Slope09_131_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -6877,7 +6877,7 @@ unsafe fn __static_init_Slope09_131() -> Slope09_131_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -6910,7 +6910,7 @@ unsafe impl<T> Sync for Slope10_132_SyncCell<T> {}
 unsafe impl<T> Send for Slope10_132_SyncCell<T> {}
 
 unsafe fn __static_init_Slope10_132() -> Slope10_132_SyncCell<TemplateTypeClass> {
-    Slope10_132_SyncCell(unsafe { 
+    Slope10_132_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -6923,7 +6923,7 @@ unsafe fn __static_init_Slope10_132() -> Slope10_132_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -6956,7 +6956,7 @@ unsafe impl<T> Sync for Slope11_133_SyncCell<T> {}
 unsafe impl<T> Send for Slope11_133_SyncCell<T> {}
 
 unsafe fn __static_init_Slope11_133() -> Slope11_133_SyncCell<TemplateTypeClass> {
-    Slope11_133_SyncCell(unsafe { 
+    Slope11_133_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -6969,7 +6969,7 @@ unsafe fn __static_init_Slope11_133() -> Slope11_133_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -7002,7 +7002,7 @@ unsafe impl<T> Sync for Slope12_134_SyncCell<T> {}
 unsafe impl<T> Send for Slope12_134_SyncCell<T> {}
 
 unsafe fn __static_init_Slope12_134() -> Slope12_134_SyncCell<TemplateTypeClass> {
-    Slope12_134_SyncCell(unsafe { 
+    Slope12_134_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -7015,7 +7015,7 @@ unsafe fn __static_init_Slope12_134() -> Slope12_134_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -7048,7 +7048,7 @@ unsafe impl<T> Sync for Slope13_135_SyncCell<T> {}
 unsafe impl<T> Send for Slope13_135_SyncCell<T> {}
 
 unsafe fn __static_init_Slope13_135() -> Slope13_135_SyncCell<TemplateTypeClass> {
-    Slope13_135_SyncCell(unsafe { 
+    Slope13_135_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -7061,7 +7061,7 @@ unsafe fn __static_init_Slope13_135() -> Slope13_135_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -7094,7 +7094,7 @@ unsafe impl<T> Sync for Slope14_136_SyncCell<T> {}
 unsafe impl<T> Send for Slope14_136_SyncCell<T> {}
 
 unsafe fn __static_init_Slope14_136() -> Slope14_136_SyncCell<TemplateTypeClass> {
-    Slope14_136_SyncCell(unsafe { 
+    Slope14_136_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -7107,7 +7107,7 @@ unsafe fn __static_init_Slope14_136() -> Slope14_136_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -7140,7 +7140,7 @@ unsafe impl<T> Sync for Slope15_137_SyncCell<T> {}
 unsafe impl<T> Send for Slope15_137_SyncCell<T> {}
 
 unsafe fn __static_init_Slope15_137() -> Slope15_137_SyncCell<TemplateTypeClass> {
-    Slope15_137_SyncCell(unsafe { 
+    Slope15_137_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -7153,7 +7153,7 @@ unsafe fn __static_init_Slope15_137() -> Slope15_137_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -7186,7 +7186,7 @@ unsafe impl<T> Sync for Slope16_138_SyncCell<T> {}
 unsafe impl<T> Send for Slope16_138_SyncCell<T> {}
 
 unsafe fn __static_init_Slope16_138() -> Slope16_138_SyncCell<TemplateTypeClass> {
-    Slope16_138_SyncCell(unsafe { 
+    Slope16_138_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -7199,7 +7199,7 @@ unsafe fn __static_init_Slope16_138() -> Slope16_138_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -7232,7 +7232,7 @@ unsafe impl<T> Sync for Slope17_139_SyncCell<T> {}
 unsafe impl<T> Send for Slope17_139_SyncCell<T> {}
 
 unsafe fn __static_init_Slope17_139() -> Slope17_139_SyncCell<TemplateTypeClass> {
-    Slope17_139_SyncCell(unsafe { 
+    Slope17_139_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -7245,7 +7245,7 @@ unsafe fn __static_init_Slope17_139() -> Slope17_139_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -7278,7 +7278,7 @@ unsafe impl<T> Sync for Slope18_140_SyncCell<T> {}
 unsafe impl<T> Send for Slope18_140_SyncCell<T> {}
 
 unsafe fn __static_init_Slope18_140() -> Slope18_140_SyncCell<TemplateTypeClass> {
-    Slope18_140_SyncCell(unsafe { 
+    Slope18_140_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -7291,7 +7291,7 @@ unsafe fn __static_init_Slope18_140() -> Slope18_140_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -7324,7 +7324,7 @@ unsafe impl<T> Sync for Slope19_141_SyncCell<T> {}
 unsafe impl<T> Send for Slope19_141_SyncCell<T> {}
 
 unsafe fn __static_init_Slope19_141() -> Slope19_141_SyncCell<TemplateTypeClass> {
-    Slope19_141_SyncCell(unsafe { 
+    Slope19_141_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -7337,7 +7337,7 @@ unsafe fn __static_init_Slope19_141() -> Slope19_141_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -7370,7 +7370,7 @@ unsafe impl<T> Sync for Slope20_142_SyncCell<T> {}
 unsafe impl<T> Send for Slope20_142_SyncCell<T> {}
 
 unsafe fn __static_init_Slope20_142() -> Slope20_142_SyncCell<TemplateTypeClass> {
-    Slope20_142_SyncCell(unsafe { 
+    Slope20_142_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -7383,7 +7383,7 @@ unsafe fn __static_init_Slope20_142() -> Slope20_142_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -7416,7 +7416,7 @@ unsafe impl<T> Sync for Slope21_143_SyncCell<T> {}
 unsafe impl<T> Send for Slope21_143_SyncCell<T> {}
 
 unsafe fn __static_init_Slope21_143() -> Slope21_143_SyncCell<TemplateTypeClass> {
-    Slope21_143_SyncCell(unsafe { 
+    Slope21_143_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -7429,7 +7429,7 @@ unsafe fn __static_init_Slope21_143() -> Slope21_143_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -7462,7 +7462,7 @@ unsafe impl<T> Sync for Slope22_144_SyncCell<T> {}
 unsafe impl<T> Send for Slope22_144_SyncCell<T> {}
 
 unsafe fn __static_init_Slope22_144() -> Slope22_144_SyncCell<TemplateTypeClass> {
-    Slope22_144_SyncCell(unsafe { 
+    Slope22_144_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -7475,7 +7475,7 @@ unsafe fn __static_init_Slope22_144() -> Slope22_144_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -7508,7 +7508,7 @@ unsafe impl<T> Sync for Slope23_145_SyncCell<T> {}
 unsafe impl<T> Send for Slope23_145_SyncCell<T> {}
 
 unsafe fn __static_init_Slope23_145() -> Slope23_145_SyncCell<TemplateTypeClass> {
-    Slope23_145_SyncCell(unsafe { 
+    Slope23_145_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -7521,7 +7521,7 @@ unsafe fn __static_init_Slope23_145() -> Slope23_145_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -7554,7 +7554,7 @@ unsafe impl<T> Sync for Slope24_146_SyncCell<T> {}
 unsafe impl<T> Send for Slope24_146_SyncCell<T> {}
 
 unsafe fn __static_init_Slope24_146() -> Slope24_146_SyncCell<TemplateTypeClass> {
-    Slope24_146_SyncCell(unsafe { 
+    Slope24_146_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -7567,7 +7567,7 @@ unsafe fn __static_init_Slope24_146() -> Slope24_146_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -7600,7 +7600,7 @@ unsafe impl<T> Sync for Slope25_147_SyncCell<T> {}
 unsafe impl<T> Send for Slope25_147_SyncCell<T> {}
 
 unsafe fn __static_init_Slope25_147() -> Slope25_147_SyncCell<TemplateTypeClass> {
-    Slope25_147_SyncCell(unsafe { 
+    Slope25_147_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -7613,7 +7613,7 @@ unsafe fn __static_init_Slope25_147() -> Slope25_147_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -7646,7 +7646,7 @@ unsafe impl<T> Sync for Slope26_148_SyncCell<T> {}
 unsafe impl<T> Send for Slope26_148_SyncCell<T> {}
 
 unsafe fn __static_init_Slope26_148() -> Slope26_148_SyncCell<TemplateTypeClass> {
-    Slope26_148_SyncCell(unsafe { 
+    Slope26_148_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -7659,7 +7659,7 @@ unsafe fn __static_init_Slope26_148() -> Slope26_148_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -7692,7 +7692,7 @@ unsafe impl<T> Sync for Slope27_149_SyncCell<T> {}
 unsafe impl<T> Send for Slope27_149_SyncCell<T> {}
 
 unsafe fn __static_init_Slope27_149() -> Slope27_149_SyncCell<TemplateTypeClass> {
-    Slope27_149_SyncCell(unsafe { 
+    Slope27_149_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -7705,7 +7705,7 @@ unsafe fn __static_init_Slope27_149() -> Slope27_149_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -7738,7 +7738,7 @@ unsafe impl<T> Sync for Slope28_150_SyncCell<T> {}
 unsafe impl<T> Send for Slope28_150_SyncCell<T> {}
 
 unsafe fn __static_init_Slope28_150() -> Slope28_150_SyncCell<TemplateTypeClass> {
-    Slope28_150_SyncCell(unsafe { 
+    Slope28_150_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -7751,7 +7751,7 @@ unsafe fn __static_init_Slope28_150() -> Slope28_150_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -7784,7 +7784,7 @@ unsafe impl<T> Sync for Slope29_151_SyncCell<T> {}
 unsafe impl<T> Send for Slope29_151_SyncCell<T> {}
 
 unsafe fn __static_init_Slope29_151() -> Slope29_151_SyncCell<TemplateTypeClass> {
-    Slope29_151_SyncCell(unsafe { 
+    Slope29_151_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -7797,7 +7797,7 @@ unsafe fn __static_init_Slope29_151() -> Slope29_151_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -7830,7 +7830,7 @@ unsafe impl<T> Sync for Slope30_152_SyncCell<T> {}
 unsafe impl<T> Send for Slope30_152_SyncCell<T> {}
 
 unsafe fn __static_init_Slope30_152() -> Slope30_152_SyncCell<TemplateTypeClass> {
-    Slope30_152_SyncCell(unsafe { 
+    Slope30_152_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -7843,7 +7843,7 @@ unsafe fn __static_init_Slope30_152() -> Slope30_152_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -7876,7 +7876,7 @@ unsafe impl<T> Sync for Slope31_153_SyncCell<T> {}
 unsafe impl<T> Send for Slope31_153_SyncCell<T> {}
 
 unsafe fn __static_init_Slope31_153() -> Slope31_153_SyncCell<TemplateTypeClass> {
-    Slope31_153_SyncCell(unsafe { 
+    Slope31_153_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -7889,7 +7889,7 @@ unsafe fn __static_init_Slope31_153() -> Slope31_153_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -7922,7 +7922,7 @@ unsafe impl<T> Sync for Slope32_154_SyncCell<T> {}
 unsafe impl<T> Send for Slope32_154_SyncCell<T> {}
 
 unsafe fn __static_init_Slope32_154() -> Slope32_154_SyncCell<TemplateTypeClass> {
-    Slope32_154_SyncCell(unsafe { 
+    Slope32_154_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -7935,7 +7935,7 @@ unsafe fn __static_init_Slope32_154() -> Slope32_154_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -7968,7 +7968,7 @@ unsafe impl<T> Sync for Slope33_155_SyncCell<T> {}
 unsafe impl<T> Send for Slope33_155_SyncCell<T> {}
 
 unsafe fn __static_init_Slope33_155() -> Slope33_155_SyncCell<TemplateTypeClass> {
-    Slope33_155_SyncCell(unsafe { 
+    Slope33_155_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -7981,7 +7981,7 @@ unsafe fn __static_init_Slope33_155() -> Slope33_155_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -8014,7 +8014,7 @@ unsafe impl<T> Sync for Slope34_156_SyncCell<T> {}
 unsafe impl<T> Send for Slope34_156_SyncCell<T> {}
 
 unsafe fn __static_init_Slope34_156() -> Slope34_156_SyncCell<TemplateTypeClass> {
-    Slope34_156_SyncCell(unsafe { 
+    Slope34_156_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -8027,7 +8027,7 @@ unsafe fn __static_init_Slope34_156() -> Slope34_156_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -8060,7 +8060,7 @@ unsafe impl<T> Sync for Slope35_157_SyncCell<T> {}
 unsafe impl<T> Send for Slope35_157_SyncCell<T> {}
 
 unsafe fn __static_init_Slope35_157() -> Slope35_157_SyncCell<TemplateTypeClass> {
-    Slope35_157_SyncCell(unsafe { 
+    Slope35_157_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -8073,7 +8073,7 @@ unsafe fn __static_init_Slope35_157() -> Slope35_157_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -8106,7 +8106,7 @@ unsafe impl<T> Sync for Slope36_158_SyncCell<T> {}
 unsafe impl<T> Send for Slope36_158_SyncCell<T> {}
 
 unsafe fn __static_init_Slope36_158() -> Slope36_158_SyncCell<TemplateTypeClass> {
-    Slope36_158_SyncCell(unsafe { 
+    Slope36_158_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -8119,7 +8119,7 @@ unsafe fn __static_init_Slope36_158() -> Slope36_158_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -8152,7 +8152,7 @@ unsafe impl<T> Sync for Slope37_159_SyncCell<T> {}
 unsafe impl<T> Send for Slope37_159_SyncCell<T> {}
 
 unsafe fn __static_init_Slope37_159() -> Slope37_159_SyncCell<TemplateTypeClass> {
-    Slope37_159_SyncCell(unsafe { 
+    Slope37_159_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -8165,7 +8165,7 @@ unsafe fn __static_init_Slope37_159() -> Slope37_159_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -8198,7 +8198,7 @@ unsafe impl<T> Sync for Slope38_160_SyncCell<T> {}
 unsafe impl<T> Send for Slope38_160_SyncCell<T> {}
 
 unsafe fn __static_init_Slope38_160() -> Slope38_160_SyncCell<TemplateTypeClass> {
-    Slope38_160_SyncCell(unsafe { 
+    Slope38_160_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -8211,7 +8211,7 @@ unsafe fn __static_init_Slope38_160() -> Slope38_160_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -8244,7 +8244,7 @@ unsafe impl<T> Sync for Patch01_161_SyncCell<T> {}
 unsafe impl<T> Send for Patch01_161_SyncCell<T> {}
 
 unsafe fn __static_init_Patch01_161() -> Patch01_161_SyncCell<TemplateTypeClass> {
-    Patch01_161_SyncCell(unsafe { 
+    Patch01_161_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -8257,7 +8257,7 @@ unsafe fn __static_init_Patch01_161() -> Patch01_161_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -8290,7 +8290,7 @@ unsafe impl<T> Sync for Patch02_162_SyncCell<T> {}
 unsafe impl<T> Send for Patch02_162_SyncCell<T> {}
 
 unsafe fn __static_init_Patch02_162() -> Patch02_162_SyncCell<TemplateTypeClass> {
-    Patch02_162_SyncCell(unsafe { 
+    Patch02_162_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -8303,7 +8303,7 @@ unsafe fn __static_init_Patch02_162() -> Patch02_162_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -8336,7 +8336,7 @@ unsafe impl<T> Sync for Patch03_163_SyncCell<T> {}
 unsafe impl<T> Send for Patch03_163_SyncCell<T> {}
 
 unsafe fn __static_init_Patch03_163() -> Patch03_163_SyncCell<TemplateTypeClass> {
-    Patch03_163_SyncCell(unsafe { 
+    Patch03_163_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -8349,7 +8349,7 @@ unsafe fn __static_init_Patch03_163() -> Patch03_163_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -8382,7 +8382,7 @@ unsafe impl<T> Sync for Patch04_164_SyncCell<T> {}
 unsafe impl<T> Send for Patch04_164_SyncCell<T> {}
 
 unsafe fn __static_init_Patch04_164() -> Patch04_164_SyncCell<TemplateTypeClass> {
-    Patch04_164_SyncCell(unsafe { 
+    Patch04_164_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -8395,7 +8395,7 @@ unsafe fn __static_init_Patch04_164() -> Patch04_164_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -8428,7 +8428,7 @@ unsafe impl<T> Sync for Patch07_165_SyncCell<T> {}
 unsafe impl<T> Send for Patch07_165_SyncCell<T> {}
 
 unsafe fn __static_init_Patch07_165() -> Patch07_165_SyncCell<TemplateTypeClass> {
-    Patch07_165_SyncCell(unsafe { 
+    Patch07_165_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -8441,7 +8441,7 @@ unsafe fn __static_init_Patch07_165() -> Patch07_165_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -8474,7 +8474,7 @@ unsafe impl<T> Sync for Patch08_166_SyncCell<T> {}
 unsafe impl<T> Send for Patch08_166_SyncCell<T> {}
 
 unsafe fn __static_init_Patch08_166() -> Patch08_166_SyncCell<TemplateTypeClass> {
-    Patch08_166_SyncCell(unsafe { 
+    Patch08_166_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -8487,7 +8487,7 @@ unsafe fn __static_init_Patch08_166() -> Patch08_166_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -8520,7 +8520,7 @@ unsafe impl<T> Sync for Patch13_167_SyncCell<T> {}
 unsafe impl<T> Send for Patch13_167_SyncCell<T> {}
 
 unsafe fn __static_init_Patch13_167() -> Patch13_167_SyncCell<TemplateTypeClass> {
-    Patch13_167_SyncCell(unsafe { 
+    Patch13_167_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -8533,7 +8533,7 @@ unsafe fn __static_init_Patch13_167() -> Patch13_167_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -8566,7 +8566,7 @@ unsafe impl<T> Sync for Patch14_168_SyncCell<T> {}
 unsafe impl<T> Send for Patch14_168_SyncCell<T> {}
 
 unsafe fn __static_init_Patch14_168() -> Patch14_168_SyncCell<TemplateTypeClass> {
-    Patch14_168_SyncCell(unsafe { 
+    Patch14_168_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -8579,7 +8579,7 @@ unsafe fn __static_init_Patch14_168() -> Patch14_168_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -8612,7 +8612,7 @@ unsafe impl<T> Sync for Patch15_169_SyncCell<T> {}
 unsafe impl<T> Send for Patch15_169_SyncCell<T> {}
 
 unsafe fn __static_init_Patch15_169() -> Patch15_169_SyncCell<TemplateTypeClass> {
-    Patch15_169_SyncCell(unsafe { 
+    Patch15_169_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -8625,7 +8625,7 @@ unsafe fn __static_init_Patch15_169() -> Patch15_169_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -8658,7 +8658,7 @@ unsafe impl<T> Sync for River01_170_SyncCell<T> {}
 unsafe impl<T> Send for River01_170_SyncCell<T> {}
 
 unsafe fn __static_init_River01_170() -> River01_170_SyncCell<TemplateTypeClass> {
-    River01_170_SyncCell(unsafe { 
+    River01_170_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -8671,7 +8671,7 @@ unsafe fn __static_init_River01_170() -> River01_170_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -8704,7 +8704,7 @@ unsafe impl<T> Sync for River02_171_SyncCell<T> {}
 unsafe impl<T> Send for River02_171_SyncCell<T> {}
 
 unsafe fn __static_init_River02_171() -> River02_171_SyncCell<TemplateTypeClass> {
-    River02_171_SyncCell(unsafe { 
+    River02_171_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -8717,7 +8717,7 @@ unsafe fn __static_init_River02_171() -> River02_171_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -8750,7 +8750,7 @@ unsafe impl<T> Sync for River03_172_SyncCell<T> {}
 unsafe impl<T> Send for River03_172_SyncCell<T> {}
 
 unsafe fn __static_init_River03_172() -> River03_172_SyncCell<TemplateTypeClass> {
-    River03_172_SyncCell(unsafe { 
+    River03_172_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -8763,7 +8763,7 @@ unsafe fn __static_init_River03_172() -> River03_172_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -8796,7 +8796,7 @@ unsafe impl<T> Sync for River04_173_SyncCell<T> {}
 unsafe impl<T> Send for River04_173_SyncCell<T> {}
 
 unsafe fn __static_init_River04_173() -> River04_173_SyncCell<TemplateTypeClass> {
-    River04_173_SyncCell(unsafe { 
+    River04_173_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -8809,7 +8809,7 @@ unsafe fn __static_init_River04_173() -> River04_173_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -8842,7 +8842,7 @@ unsafe impl<T> Sync for River05_174_SyncCell<T> {}
 unsafe impl<T> Send for River05_174_SyncCell<T> {}
 
 unsafe fn __static_init_River05_174() -> River05_174_SyncCell<TemplateTypeClass> {
-    River05_174_SyncCell(unsafe { 
+    River05_174_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -8855,7 +8855,7 @@ unsafe fn __static_init_River05_174() -> River05_174_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -8888,7 +8888,7 @@ unsafe impl<T> Sync for River06_175_SyncCell<T> {}
 unsafe impl<T> Send for River06_175_SyncCell<T> {}
 
 unsafe fn __static_init_River06_175() -> River06_175_SyncCell<TemplateTypeClass> {
-    River06_175_SyncCell(unsafe { 
+    River06_175_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -8901,7 +8901,7 @@ unsafe fn __static_init_River06_175() -> River06_175_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -8934,7 +8934,7 @@ unsafe impl<T> Sync for River07_176_SyncCell<T> {}
 unsafe impl<T> Send for River07_176_SyncCell<T> {}
 
 unsafe fn __static_init_River07_176() -> River07_176_SyncCell<TemplateTypeClass> {
-    River07_176_SyncCell(unsafe { 
+    River07_176_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -8947,7 +8947,7 @@ unsafe fn __static_init_River07_176() -> River07_176_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -8980,7 +8980,7 @@ unsafe impl<T> Sync for River08_177_SyncCell<T> {}
 unsafe impl<T> Send for River08_177_SyncCell<T> {}
 
 unsafe fn __static_init_River08_177() -> River08_177_SyncCell<TemplateTypeClass> {
-    River08_177_SyncCell(unsafe { 
+    River08_177_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -8993,7 +8993,7 @@ unsafe fn __static_init_River08_177() -> River08_177_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -9026,7 +9026,7 @@ unsafe impl<T> Sync for River09_178_SyncCell<T> {}
 unsafe impl<T> Send for River09_178_SyncCell<T> {}
 
 unsafe fn __static_init_River09_178() -> River09_178_SyncCell<TemplateTypeClass> {
-    River09_178_SyncCell(unsafe { 
+    River09_178_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -9039,7 +9039,7 @@ unsafe fn __static_init_River09_178() -> River09_178_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -9072,7 +9072,7 @@ unsafe impl<T> Sync for River10_179_SyncCell<T> {}
 unsafe impl<T> Send for River10_179_SyncCell<T> {}
 
 unsafe fn __static_init_River10_179() -> River10_179_SyncCell<TemplateTypeClass> {
-    River10_179_SyncCell(unsafe { 
+    River10_179_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -9085,7 +9085,7 @@ unsafe fn __static_init_River10_179() -> River10_179_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -9118,7 +9118,7 @@ unsafe impl<T> Sync for River11_180_SyncCell<T> {}
 unsafe impl<T> Send for River11_180_SyncCell<T> {}
 
 unsafe fn __static_init_River11_180() -> River11_180_SyncCell<TemplateTypeClass> {
-    River11_180_SyncCell(unsafe { 
+    River11_180_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -9131,7 +9131,7 @@ unsafe fn __static_init_River11_180() -> River11_180_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -9164,7 +9164,7 @@ unsafe impl<T> Sync for River12_181_SyncCell<T> {}
 unsafe impl<T> Send for River12_181_SyncCell<T> {}
 
 unsafe fn __static_init_River12_181() -> River12_181_SyncCell<TemplateTypeClass> {
-    River12_181_SyncCell(unsafe { 
+    River12_181_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -9177,7 +9177,7 @@ unsafe fn __static_init_River12_181() -> River12_181_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -9210,7 +9210,7 @@ unsafe impl<T> Sync for River13_182_SyncCell<T> {}
 unsafe impl<T> Send for River13_182_SyncCell<T> {}
 
 unsafe fn __static_init_River13_182() -> River13_182_SyncCell<TemplateTypeClass> {
-    River13_182_SyncCell(unsafe { 
+    River13_182_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -9223,7 +9223,7 @@ unsafe fn __static_init_River13_182() -> River13_182_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -9256,7 +9256,7 @@ unsafe impl<T> Sync for River14_183_SyncCell<T> {}
 unsafe impl<T> Send for River14_183_SyncCell<T> {}
 
 unsafe fn __static_init_River14_183() -> River14_183_SyncCell<TemplateTypeClass> {
-    River14_183_SyncCell(unsafe { 
+    River14_183_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -9269,7 +9269,7 @@ unsafe fn __static_init_River14_183() -> River14_183_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -9302,7 +9302,7 @@ unsafe impl<T> Sync for River15_184_SyncCell<T> {}
 unsafe impl<T> Send for River15_184_SyncCell<T> {}
 
 unsafe fn __static_init_River15_184() -> River15_184_SyncCell<TemplateTypeClass> {
-    River15_184_SyncCell(unsafe { 
+    River15_184_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -9315,7 +9315,7 @@ unsafe fn __static_init_River15_184() -> River15_184_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -9348,7 +9348,7 @@ unsafe impl<T> Sync for Ford1_185_SyncCell<T> {}
 unsafe impl<T> Send for Ford1_185_SyncCell<T> {}
 
 unsafe fn __static_init_Ford1_185() -> Ford1_185_SyncCell<TemplateTypeClass> {
-    Ford1_185_SyncCell(unsafe { 
+    Ford1_185_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -9361,7 +9361,7 @@ unsafe fn __static_init_Ford1_185() -> Ford1_185_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -9394,7 +9394,7 @@ unsafe impl<T> Sync for Ford2_186_SyncCell<T> {}
 unsafe impl<T> Send for Ford2_186_SyncCell<T> {}
 
 unsafe fn __static_init_Ford2_186() -> Ford2_186_SyncCell<TemplateTypeClass> {
-    Ford2_186_SyncCell(unsafe { 
+    Ford2_186_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -9407,7 +9407,7 @@ unsafe fn __static_init_Ford2_186() -> Ford2_186_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -9440,7 +9440,7 @@ unsafe impl<T> Sync for Falls1_187_SyncCell<T> {}
 unsafe impl<T> Send for Falls1_187_SyncCell<T> {}
 
 unsafe fn __static_init_Falls1_187() -> Falls1_187_SyncCell<TemplateTypeClass> {
-    Falls1_187_SyncCell(unsafe { 
+    Falls1_187_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -9453,7 +9453,7 @@ unsafe fn __static_init_Falls1_187() -> Falls1_187_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -9486,7 +9486,7 @@ unsafe impl<T> Sync for Falls1a_188_SyncCell<T> {}
 unsafe impl<T> Send for Falls1a_188_SyncCell<T> {}
 
 unsafe fn __static_init_Falls1a_188() -> Falls1a_188_SyncCell<TemplateTypeClass> {
-    Falls1a_188_SyncCell(unsafe { 
+    Falls1a_188_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -9499,7 +9499,7 @@ unsafe fn __static_init_Falls1a_188() -> Falls1a_188_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -9532,7 +9532,7 @@ unsafe impl<T> Sync for Falls2_189_SyncCell<T> {}
 unsafe impl<T> Send for Falls2_189_SyncCell<T> {}
 
 unsafe fn __static_init_Falls2_189() -> Falls2_189_SyncCell<TemplateTypeClass> {
-    Falls2_189_SyncCell(unsafe { 
+    Falls2_189_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -9545,7 +9545,7 @@ unsafe fn __static_init_Falls2_189() -> Falls2_189_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -9578,7 +9578,7 @@ unsafe impl<T> Sync for Falls2a_190_SyncCell<T> {}
 unsafe impl<T> Send for Falls2a_190_SyncCell<T> {}
 
 unsafe fn __static_init_Falls2a_190() -> Falls2a_190_SyncCell<TemplateTypeClass> {
-    Falls2a_190_SyncCell(unsafe { 
+    Falls2a_190_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -9591,7 +9591,7 @@ unsafe fn __static_init_Falls2a_190() -> Falls2a_190_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -9624,7 +9624,7 @@ unsafe impl<T> Sync for Bridge1x_191_SyncCell<T> {}
 unsafe impl<T> Send for Bridge1x_191_SyncCell<T> {}
 
 unsafe fn __static_init_Bridge1x_191() -> Bridge1x_191_SyncCell<TemplateTypeClass> {
-    Bridge1x_191_SyncCell(unsafe { 
+    Bridge1x_191_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -9637,7 +9637,7 @@ unsafe fn __static_init_Bridge1x_191() -> Bridge1x_191_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -9670,7 +9670,7 @@ unsafe impl<T> Sync for Bridge1_192_SyncCell<T> {}
 unsafe impl<T> Send for Bridge1_192_SyncCell<T> {}
 
 unsafe fn __static_init_Bridge1_192() -> Bridge1_192_SyncCell<TemplateTypeClass> {
-    Bridge1_192_SyncCell(unsafe { 
+    Bridge1_192_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -9683,7 +9683,7 @@ unsafe fn __static_init_Bridge1_192() -> Bridge1_192_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -9716,7 +9716,7 @@ unsafe impl<T> Sync for Bridge1h_193_SyncCell<T> {}
 unsafe impl<T> Send for Bridge1h_193_SyncCell<T> {}
 
 unsafe fn __static_init_Bridge1h_193() -> Bridge1h_193_SyncCell<TemplateTypeClass> {
-    Bridge1h_193_SyncCell(unsafe { 
+    Bridge1h_193_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -9729,7 +9729,7 @@ unsafe fn __static_init_Bridge1h_193() -> Bridge1h_193_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -9762,7 +9762,7 @@ unsafe impl<T> Sync for Bridge1d_194_SyncCell<T> {}
 unsafe impl<T> Send for Bridge1d_194_SyncCell<T> {}
 
 unsafe fn __static_init_Bridge1d_194() -> Bridge1d_194_SyncCell<TemplateTypeClass> {
-    Bridge1d_194_SyncCell(unsafe { 
+    Bridge1d_194_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -9775,7 +9775,7 @@ unsafe fn __static_init_Bridge1d_194() -> Bridge1d_194_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -9808,7 +9808,7 @@ unsafe impl<T> Sync for Bridge2x_195_SyncCell<T> {}
 unsafe impl<T> Send for Bridge2x_195_SyncCell<T> {}
 
 unsafe fn __static_init_Bridge2x_195() -> Bridge2x_195_SyncCell<TemplateTypeClass> {
-    Bridge2x_195_SyncCell(unsafe { 
+    Bridge2x_195_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -9821,7 +9821,7 @@ unsafe fn __static_init_Bridge2x_195() -> Bridge2x_195_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -9854,7 +9854,7 @@ unsafe impl<T> Sync for Bridge2_196_SyncCell<T> {}
 unsafe impl<T> Send for Bridge2_196_SyncCell<T> {}
 
 unsafe fn __static_init_Bridge2_196() -> Bridge2_196_SyncCell<TemplateTypeClass> {
-    Bridge2_196_SyncCell(unsafe { 
+    Bridge2_196_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -9867,7 +9867,7 @@ unsafe fn __static_init_Bridge2_196() -> Bridge2_196_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -9900,7 +9900,7 @@ unsafe impl<T> Sync for Bridge2h_197_SyncCell<T> {}
 unsafe impl<T> Send for Bridge2h_197_SyncCell<T> {}
 
 unsafe fn __static_init_Bridge2h_197() -> Bridge2h_197_SyncCell<TemplateTypeClass> {
-    Bridge2h_197_SyncCell(unsafe { 
+    Bridge2h_197_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -9913,7 +9913,7 @@ unsafe fn __static_init_Bridge2h_197() -> Bridge2h_197_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -9946,7 +9946,7 @@ unsafe impl<T> Sync for Bridge2d_198_SyncCell<T> {}
 unsafe impl<T> Send for Bridge2d_198_SyncCell<T> {}
 
 unsafe fn __static_init_Bridge2d_198() -> Bridge2d_198_SyncCell<TemplateTypeClass> {
-    Bridge2d_198_SyncCell(unsafe { 
+    Bridge2d_198_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -9959,7 +9959,7 @@ unsafe fn __static_init_Bridge2d_198() -> Bridge2d_198_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -9992,7 +9992,7 @@ unsafe impl<T> Sync for Bridge1ax_199_SyncCell<T> {}
 unsafe impl<T> Send for Bridge1ax_199_SyncCell<T> {}
 
 unsafe fn __static_init_Bridge1ax_199() -> Bridge1ax_199_SyncCell<TemplateTypeClass> {
-    Bridge1ax_199_SyncCell(unsafe { 
+    Bridge1ax_199_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -10005,7 +10005,7 @@ unsafe fn __static_init_Bridge1ax_199() -> Bridge1ax_199_SyncCell<TemplateTypeCl
             );
             __v
         }
-    
+
     })
 }
 
@@ -10038,7 +10038,7 @@ unsafe impl<T> Sync for Bridge1a_200_SyncCell<T> {}
 unsafe impl<T> Send for Bridge1a_200_SyncCell<T> {}
 
 unsafe fn __static_init_Bridge1a_200() -> Bridge1a_200_SyncCell<TemplateTypeClass> {
-    Bridge1a_200_SyncCell(unsafe { 
+    Bridge1a_200_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -10051,7 +10051,7 @@ unsafe fn __static_init_Bridge1a_200() -> Bridge1a_200_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -10084,7 +10084,7 @@ unsafe impl<T> Sync for Bridge1b_201_SyncCell<T> {}
 unsafe impl<T> Send for Bridge1b_201_SyncCell<T> {}
 
 unsafe fn __static_init_Bridge1b_201() -> Bridge1b_201_SyncCell<TemplateTypeClass> {
-    Bridge1b_201_SyncCell(unsafe { 
+    Bridge1b_201_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -10097,7 +10097,7 @@ unsafe fn __static_init_Bridge1b_201() -> Bridge1b_201_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -10130,7 +10130,7 @@ unsafe impl<T> Sync for Bridge1c_202_SyncCell<T> {}
 unsafe impl<T> Send for Bridge1c_202_SyncCell<T> {}
 
 unsafe fn __static_init_Bridge1c_202() -> Bridge1c_202_SyncCell<TemplateTypeClass> {
-    Bridge1c_202_SyncCell(unsafe { 
+    Bridge1c_202_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -10143,7 +10143,7 @@ unsafe fn __static_init_Bridge1c_202() -> Bridge1c_202_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -10176,7 +10176,7 @@ unsafe impl<T> Sync for Bridge2ax_203_SyncCell<T> {}
 unsafe impl<T> Send for Bridge2ax_203_SyncCell<T> {}
 
 unsafe fn __static_init_Bridge2ax_203() -> Bridge2ax_203_SyncCell<TemplateTypeClass> {
-    Bridge2ax_203_SyncCell(unsafe { 
+    Bridge2ax_203_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -10189,7 +10189,7 @@ unsafe fn __static_init_Bridge2ax_203() -> Bridge2ax_203_SyncCell<TemplateTypeCl
             );
             __v
         }
-    
+
     })
 }
 
@@ -10222,7 +10222,7 @@ unsafe impl<T> Sync for Bridge2a_204_SyncCell<T> {}
 unsafe impl<T> Send for Bridge2a_204_SyncCell<T> {}
 
 unsafe fn __static_init_Bridge2a_204() -> Bridge2a_204_SyncCell<TemplateTypeClass> {
-    Bridge2a_204_SyncCell(unsafe { 
+    Bridge2a_204_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -10235,7 +10235,7 @@ unsafe fn __static_init_Bridge2a_204() -> Bridge2a_204_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -10268,7 +10268,7 @@ unsafe impl<T> Sync for Bridge2b_205_SyncCell<T> {}
 unsafe impl<T> Send for Bridge2b_205_SyncCell<T> {}
 
 unsafe fn __static_init_Bridge2b_205() -> Bridge2b_205_SyncCell<TemplateTypeClass> {
-    Bridge2b_205_SyncCell(unsafe { 
+    Bridge2b_205_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -10281,7 +10281,7 @@ unsafe fn __static_init_Bridge2b_205() -> Bridge2b_205_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -10314,7 +10314,7 @@ unsafe impl<T> Sync for Bridge2c_206_SyncCell<T> {}
 unsafe impl<T> Send for Bridge2c_206_SyncCell<T> {}
 
 unsafe fn __static_init_Bridge2c_206() -> Bridge2c_206_SyncCell<TemplateTypeClass> {
-    Bridge2c_206_SyncCell(unsafe { 
+    Bridge2c_206_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -10327,7 +10327,7 @@ unsafe fn __static_init_Bridge2c_206() -> Bridge2c_206_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -10360,7 +10360,7 @@ unsafe impl<T> Sync for Bridge3a_207_SyncCell<T> {}
 unsafe impl<T> Send for Bridge3a_207_SyncCell<T> {}
 
 unsafe fn __static_init_Bridge3a_207() -> Bridge3a_207_SyncCell<TemplateTypeClass> {
-    Bridge3a_207_SyncCell(unsafe { 
+    Bridge3a_207_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -10373,7 +10373,7 @@ unsafe fn __static_init_Bridge3a_207() -> Bridge3a_207_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -10406,7 +10406,7 @@ unsafe impl<T> Sync for Bridge3b_208_SyncCell<T> {}
 unsafe impl<T> Send for Bridge3b_208_SyncCell<T> {}
 
 unsafe fn __static_init_Bridge3b_208() -> Bridge3b_208_SyncCell<TemplateTypeClass> {
-    Bridge3b_208_SyncCell(unsafe { 
+    Bridge3b_208_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -10419,7 +10419,7 @@ unsafe fn __static_init_Bridge3b_208() -> Bridge3b_208_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -10452,7 +10452,7 @@ unsafe impl<T> Sync for Bridge3c_209_SyncCell<T> {}
 unsafe impl<T> Send for Bridge3c_209_SyncCell<T> {}
 
 unsafe fn __static_init_Bridge3c_209() -> Bridge3c_209_SyncCell<TemplateTypeClass> {
-    Bridge3c_209_SyncCell(unsafe { 
+    Bridge3c_209_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -10465,7 +10465,7 @@ unsafe fn __static_init_Bridge3c_209() -> Bridge3c_209_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -10498,7 +10498,7 @@ unsafe impl<T> Sync for Bridge3d_210_SyncCell<T> {}
 unsafe impl<T> Send for Bridge3d_210_SyncCell<T> {}
 
 unsafe fn __static_init_Bridge3d_210() -> Bridge3d_210_SyncCell<TemplateTypeClass> {
-    Bridge3d_210_SyncCell(unsafe { 
+    Bridge3d_210_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -10511,7 +10511,7 @@ unsafe fn __static_init_Bridge3d_210() -> Bridge3d_210_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -10544,7 +10544,7 @@ unsafe impl<T> Sync for Bridge3e_211_SyncCell<T> {}
 unsafe impl<T> Send for Bridge3e_211_SyncCell<T> {}
 
 unsafe fn __static_init_Bridge3e_211() -> Bridge3e_211_SyncCell<TemplateTypeClass> {
-    Bridge3e_211_SyncCell(unsafe { 
+    Bridge3e_211_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -10557,7 +10557,7 @@ unsafe fn __static_init_Bridge3e_211() -> Bridge3e_211_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -10590,7 +10590,7 @@ unsafe impl<T> Sync for Bridge3f_212_SyncCell<T> {}
 unsafe impl<T> Send for Bridge3f_212_SyncCell<T> {}
 
 unsafe fn __static_init_Bridge3f_212() -> Bridge3f_212_SyncCell<TemplateTypeClass> {
-    Bridge3f_212_SyncCell(unsafe { 
+    Bridge3f_212_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -10603,7 +10603,7 @@ unsafe fn __static_init_Bridge3f_212() -> Bridge3f_212_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -10636,7 +10636,7 @@ unsafe impl<T> Sync for ShoreCliff01_213_SyncCell<T> {}
 unsafe impl<T> Send for ShoreCliff01_213_SyncCell<T> {}
 
 unsafe fn __static_init_ShoreCliff01_213() -> ShoreCliff01_213_SyncCell<TemplateTypeClass> {
-    ShoreCliff01_213_SyncCell(unsafe { 
+    ShoreCliff01_213_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -10649,7 +10649,7 @@ unsafe fn __static_init_ShoreCliff01_213() -> ShoreCliff01_213_SyncCell<Template
             );
             __v
         }
-    
+
     })
 }
 
@@ -10682,7 +10682,7 @@ unsafe impl<T> Sync for ShoreCliff02_214_SyncCell<T> {}
 unsafe impl<T> Send for ShoreCliff02_214_SyncCell<T> {}
 
 unsafe fn __static_init_ShoreCliff02_214() -> ShoreCliff02_214_SyncCell<TemplateTypeClass> {
-    ShoreCliff02_214_SyncCell(unsafe { 
+    ShoreCliff02_214_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -10695,7 +10695,7 @@ unsafe fn __static_init_ShoreCliff02_214() -> ShoreCliff02_214_SyncCell<Template
             );
             __v
         }
-    
+
     })
 }
 
@@ -10728,7 +10728,7 @@ unsafe impl<T> Sync for ShoreCliff03_215_SyncCell<T> {}
 unsafe impl<T> Send for ShoreCliff03_215_SyncCell<T> {}
 
 unsafe fn __static_init_ShoreCliff03_215() -> ShoreCliff03_215_SyncCell<TemplateTypeClass> {
-    ShoreCliff03_215_SyncCell(unsafe { 
+    ShoreCliff03_215_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -10741,7 +10741,7 @@ unsafe fn __static_init_ShoreCliff03_215() -> ShoreCliff03_215_SyncCell<Template
             );
             __v
         }
-    
+
     })
 }
 
@@ -10774,7 +10774,7 @@ unsafe impl<T> Sync for ShoreCliff04_216_SyncCell<T> {}
 unsafe impl<T> Send for ShoreCliff04_216_SyncCell<T> {}
 
 unsafe fn __static_init_ShoreCliff04_216() -> ShoreCliff04_216_SyncCell<TemplateTypeClass> {
-    ShoreCliff04_216_SyncCell(unsafe { 
+    ShoreCliff04_216_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -10787,7 +10787,7 @@ unsafe fn __static_init_ShoreCliff04_216() -> ShoreCliff04_216_SyncCell<Template
             );
             __v
         }
-    
+
     })
 }
 
@@ -10820,7 +10820,7 @@ unsafe impl<T> Sync for ShoreCliff05_217_SyncCell<T> {}
 unsafe impl<T> Send for ShoreCliff05_217_SyncCell<T> {}
 
 unsafe fn __static_init_ShoreCliff05_217() -> ShoreCliff05_217_SyncCell<TemplateTypeClass> {
-    ShoreCliff05_217_SyncCell(unsafe { 
+    ShoreCliff05_217_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -10833,7 +10833,7 @@ unsafe fn __static_init_ShoreCliff05_217() -> ShoreCliff05_217_SyncCell<Template
             );
             __v
         }
-    
+
     })
 }
 
@@ -10866,7 +10866,7 @@ unsafe impl<T> Sync for ShoreCliff06_218_SyncCell<T> {}
 unsafe impl<T> Send for ShoreCliff06_218_SyncCell<T> {}
 
 unsafe fn __static_init_ShoreCliff06_218() -> ShoreCliff06_218_SyncCell<TemplateTypeClass> {
-    ShoreCliff06_218_SyncCell(unsafe { 
+    ShoreCliff06_218_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -10879,7 +10879,7 @@ unsafe fn __static_init_ShoreCliff06_218() -> ShoreCliff06_218_SyncCell<Template
             );
             __v
         }
-    
+
     })
 }
 
@@ -10912,7 +10912,7 @@ unsafe impl<T> Sync for ShoreCliff07_219_SyncCell<T> {}
 unsafe impl<T> Send for ShoreCliff07_219_SyncCell<T> {}
 
 unsafe fn __static_init_ShoreCliff07_219() -> ShoreCliff07_219_SyncCell<TemplateTypeClass> {
-    ShoreCliff07_219_SyncCell(unsafe { 
+    ShoreCliff07_219_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -10925,7 +10925,7 @@ unsafe fn __static_init_ShoreCliff07_219() -> ShoreCliff07_219_SyncCell<Template
             );
             __v
         }
-    
+
     })
 }
 
@@ -10958,7 +10958,7 @@ unsafe impl<T> Sync for ShoreCliff08_220_SyncCell<T> {}
 unsafe impl<T> Send for ShoreCliff08_220_SyncCell<T> {}
 
 unsafe fn __static_init_ShoreCliff08_220() -> ShoreCliff08_220_SyncCell<TemplateTypeClass> {
-    ShoreCliff08_220_SyncCell(unsafe { 
+    ShoreCliff08_220_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -10971,7 +10971,7 @@ unsafe fn __static_init_ShoreCliff08_220() -> ShoreCliff08_220_SyncCell<Template
             );
             __v
         }
-    
+
     })
 }
 
@@ -11004,7 +11004,7 @@ unsafe impl<T> Sync for ShoreCliff09_221_SyncCell<T> {}
 unsafe impl<T> Send for ShoreCliff09_221_SyncCell<T> {}
 
 unsafe fn __static_init_ShoreCliff09_221() -> ShoreCliff09_221_SyncCell<TemplateTypeClass> {
-    ShoreCliff09_221_SyncCell(unsafe { 
+    ShoreCliff09_221_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -11017,7 +11017,7 @@ unsafe fn __static_init_ShoreCliff09_221() -> ShoreCliff09_221_SyncCell<Template
             );
             __v
         }
-    
+
     })
 }
 
@@ -11050,7 +11050,7 @@ unsafe impl<T> Sync for ShoreCliff10_222_SyncCell<T> {}
 unsafe impl<T> Send for ShoreCliff10_222_SyncCell<T> {}
 
 unsafe fn __static_init_ShoreCliff10_222() -> ShoreCliff10_222_SyncCell<TemplateTypeClass> {
-    ShoreCliff10_222_SyncCell(unsafe { 
+    ShoreCliff10_222_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -11063,7 +11063,7 @@ unsafe fn __static_init_ShoreCliff10_222() -> ShoreCliff10_222_SyncCell<Template
             );
             __v
         }
-    
+
     })
 }
 
@@ -11096,7 +11096,7 @@ unsafe impl<T> Sync for ShoreCliff11_223_SyncCell<T> {}
 unsafe impl<T> Send for ShoreCliff11_223_SyncCell<T> {}
 
 unsafe fn __static_init_ShoreCliff11_223() -> ShoreCliff11_223_SyncCell<TemplateTypeClass> {
-    ShoreCliff11_223_SyncCell(unsafe { 
+    ShoreCliff11_223_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -11109,7 +11109,7 @@ unsafe fn __static_init_ShoreCliff11_223() -> ShoreCliff11_223_SyncCell<Template
             );
             __v
         }
-    
+
     })
 }
 
@@ -11142,7 +11142,7 @@ unsafe impl<T> Sync for ShoreCliff12_224_SyncCell<T> {}
 unsafe impl<T> Send for ShoreCliff12_224_SyncCell<T> {}
 
 unsafe fn __static_init_ShoreCliff12_224() -> ShoreCliff12_224_SyncCell<TemplateTypeClass> {
-    ShoreCliff12_224_SyncCell(unsafe { 
+    ShoreCliff12_224_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -11155,7 +11155,7 @@ unsafe fn __static_init_ShoreCliff12_224() -> ShoreCliff12_224_SyncCell<Template
             );
             __v
         }
-    
+
     })
 }
 
@@ -11188,7 +11188,7 @@ unsafe impl<T> Sync for ShoreCliff13_225_SyncCell<T> {}
 unsafe impl<T> Send for ShoreCliff13_225_SyncCell<T> {}
 
 unsafe fn __static_init_ShoreCliff13_225() -> ShoreCliff13_225_SyncCell<TemplateTypeClass> {
-    ShoreCliff13_225_SyncCell(unsafe { 
+    ShoreCliff13_225_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -11201,7 +11201,7 @@ unsafe fn __static_init_ShoreCliff13_225() -> ShoreCliff13_225_SyncCell<Template
             );
             __v
         }
-    
+
     })
 }
 
@@ -11234,7 +11234,7 @@ unsafe impl<T> Sync for ShoreCliff14_226_SyncCell<T> {}
 unsafe impl<T> Send for ShoreCliff14_226_SyncCell<T> {}
 
 unsafe fn __static_init_ShoreCliff14_226() -> ShoreCliff14_226_SyncCell<TemplateTypeClass> {
-    ShoreCliff14_226_SyncCell(unsafe { 
+    ShoreCliff14_226_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -11247,7 +11247,7 @@ unsafe fn __static_init_ShoreCliff14_226() -> ShoreCliff14_226_SyncCell<Template
             );
             __v
         }
-    
+
     })
 }
 
@@ -11280,7 +11280,7 @@ unsafe impl<T> Sync for ShoreCliff15_227_SyncCell<T> {}
 unsafe impl<T> Send for ShoreCliff15_227_SyncCell<T> {}
 
 unsafe fn __static_init_ShoreCliff15_227() -> ShoreCliff15_227_SyncCell<TemplateTypeClass> {
-    ShoreCliff15_227_SyncCell(unsafe { 
+    ShoreCliff15_227_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -11293,7 +11293,7 @@ unsafe fn __static_init_ShoreCliff15_227() -> ShoreCliff15_227_SyncCell<Template
             );
             __v
         }
-    
+
     })
 }
 
@@ -11326,7 +11326,7 @@ unsafe impl<T> Sync for ShoreCliff16_228_SyncCell<T> {}
 unsafe impl<T> Send for ShoreCliff16_228_SyncCell<T> {}
 
 unsafe fn __static_init_ShoreCliff16_228() -> ShoreCliff16_228_SyncCell<TemplateTypeClass> {
-    ShoreCliff16_228_SyncCell(unsafe { 
+    ShoreCliff16_228_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -11339,7 +11339,7 @@ unsafe fn __static_init_ShoreCliff16_228() -> ShoreCliff16_228_SyncCell<Template
             );
             __v
         }
-    
+
     })
 }
 
@@ -11372,7 +11372,7 @@ unsafe impl<T> Sync for ShoreCliff17_229_SyncCell<T> {}
 unsafe impl<T> Send for ShoreCliff17_229_SyncCell<T> {}
 
 unsafe fn __static_init_ShoreCliff17_229() -> ShoreCliff17_229_SyncCell<TemplateTypeClass> {
-    ShoreCliff17_229_SyncCell(unsafe { 
+    ShoreCliff17_229_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -11385,7 +11385,7 @@ unsafe fn __static_init_ShoreCliff17_229() -> ShoreCliff17_229_SyncCell<Template
             );
             __v
         }
-    
+
     })
 }
 
@@ -11418,7 +11418,7 @@ unsafe impl<T> Sync for ShoreCliff18_230_SyncCell<T> {}
 unsafe impl<T> Send for ShoreCliff18_230_SyncCell<T> {}
 
 unsafe fn __static_init_ShoreCliff18_230() -> ShoreCliff18_230_SyncCell<TemplateTypeClass> {
-    ShoreCliff18_230_SyncCell(unsafe { 
+    ShoreCliff18_230_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -11431,7 +11431,7 @@ unsafe fn __static_init_ShoreCliff18_230() -> ShoreCliff18_230_SyncCell<Template
             );
             __v
         }
-    
+
     })
 }
 
@@ -11464,7 +11464,7 @@ unsafe impl<T> Sync for ShoreCliff19_231_SyncCell<T> {}
 unsafe impl<T> Send for ShoreCliff19_231_SyncCell<T> {}
 
 unsafe fn __static_init_ShoreCliff19_231() -> ShoreCliff19_231_SyncCell<TemplateTypeClass> {
-    ShoreCliff19_231_SyncCell(unsafe { 
+    ShoreCliff19_231_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -11477,7 +11477,7 @@ unsafe fn __static_init_ShoreCliff19_231() -> ShoreCliff19_231_SyncCell<Template
             );
             __v
         }
-    
+
     })
 }
 
@@ -11510,7 +11510,7 @@ unsafe impl<T> Sync for ShoreCliff20_232_SyncCell<T> {}
 unsafe impl<T> Send for ShoreCliff20_232_SyncCell<T> {}
 
 unsafe fn __static_init_ShoreCliff20_232() -> ShoreCliff20_232_SyncCell<TemplateTypeClass> {
-    ShoreCliff20_232_SyncCell(unsafe { 
+    ShoreCliff20_232_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -11523,7 +11523,7 @@ unsafe fn __static_init_ShoreCliff20_232() -> ShoreCliff20_232_SyncCell<Template
             );
             __v
         }
-    
+
     })
 }
 
@@ -11556,7 +11556,7 @@ unsafe impl<T> Sync for ShoreCliff21_233_SyncCell<T> {}
 unsafe impl<T> Send for ShoreCliff21_233_SyncCell<T> {}
 
 unsafe fn __static_init_ShoreCliff21_233() -> ShoreCliff21_233_SyncCell<TemplateTypeClass> {
-    ShoreCliff21_233_SyncCell(unsafe { 
+    ShoreCliff21_233_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -11569,7 +11569,7 @@ unsafe fn __static_init_ShoreCliff21_233() -> ShoreCliff21_233_SyncCell<Template
             );
             __v
         }
-    
+
     })
 }
 
@@ -11602,7 +11602,7 @@ unsafe impl<T> Sync for ShoreCliff22_234_SyncCell<T> {}
 unsafe impl<T> Send for ShoreCliff22_234_SyncCell<T> {}
 
 unsafe fn __static_init_ShoreCliff22_234() -> ShoreCliff22_234_SyncCell<TemplateTypeClass> {
-    ShoreCliff22_234_SyncCell(unsafe { 
+    ShoreCliff22_234_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -11615,7 +11615,7 @@ unsafe fn __static_init_ShoreCliff22_234() -> ShoreCliff22_234_SyncCell<Template
             );
             __v
         }
-    
+
     })
 }
 
@@ -11648,7 +11648,7 @@ unsafe impl<T> Sync for ShoreCliff23_235_SyncCell<T> {}
 unsafe impl<T> Send for ShoreCliff23_235_SyncCell<T> {}
 
 unsafe fn __static_init_ShoreCliff23_235() -> ShoreCliff23_235_SyncCell<TemplateTypeClass> {
-    ShoreCliff23_235_SyncCell(unsafe { 
+    ShoreCliff23_235_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -11661,7 +11661,7 @@ unsafe fn __static_init_ShoreCliff23_235() -> ShoreCliff23_235_SyncCell<Template
             );
             __v
         }
-    
+
     })
 }
 
@@ -11694,7 +11694,7 @@ unsafe impl<T> Sync for ShoreCliff24_236_SyncCell<T> {}
 unsafe impl<T> Send for ShoreCliff24_236_SyncCell<T> {}
 
 unsafe fn __static_init_ShoreCliff24_236() -> ShoreCliff24_236_SyncCell<TemplateTypeClass> {
-    ShoreCliff24_236_SyncCell(unsafe { 
+    ShoreCliff24_236_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -11707,7 +11707,7 @@ unsafe fn __static_init_ShoreCliff24_236() -> ShoreCliff24_236_SyncCell<Template
             );
             __v
         }
-    
+
     })
 }
 
@@ -11740,7 +11740,7 @@ unsafe impl<T> Sync for ShoreCliff25_237_SyncCell<T> {}
 unsafe impl<T> Send for ShoreCliff25_237_SyncCell<T> {}
 
 unsafe fn __static_init_ShoreCliff25_237() -> ShoreCliff25_237_SyncCell<TemplateTypeClass> {
-    ShoreCliff25_237_SyncCell(unsafe { 
+    ShoreCliff25_237_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -11753,7 +11753,7 @@ unsafe fn __static_init_ShoreCliff25_237() -> ShoreCliff25_237_SyncCell<Template
             );
             __v
         }
-    
+
     })
 }
 
@@ -11786,7 +11786,7 @@ unsafe impl<T> Sync for ShoreCliff26_238_SyncCell<T> {}
 unsafe impl<T> Send for ShoreCliff26_238_SyncCell<T> {}
 
 unsafe fn __static_init_ShoreCliff26_238() -> ShoreCliff26_238_SyncCell<TemplateTypeClass> {
-    ShoreCliff26_238_SyncCell(unsafe { 
+    ShoreCliff26_238_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -11799,7 +11799,7 @@ unsafe fn __static_init_ShoreCliff26_238() -> ShoreCliff26_238_SyncCell<Template
             );
             __v
         }
-    
+
     })
 }
 
@@ -11832,7 +11832,7 @@ unsafe impl<T> Sync for ShoreCliff27_239_SyncCell<T> {}
 unsafe impl<T> Send for ShoreCliff27_239_SyncCell<T> {}
 
 unsafe fn __static_init_ShoreCliff27_239() -> ShoreCliff27_239_SyncCell<TemplateTypeClass> {
-    ShoreCliff27_239_SyncCell(unsafe { 
+    ShoreCliff27_239_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -11845,7 +11845,7 @@ unsafe fn __static_init_ShoreCliff27_239() -> ShoreCliff27_239_SyncCell<Template
             );
             __v
         }
-    
+
     })
 }
 
@@ -11878,7 +11878,7 @@ unsafe impl<T> Sync for ShoreCliff28_240_SyncCell<T> {}
 unsafe impl<T> Send for ShoreCliff28_240_SyncCell<T> {}
 
 unsafe fn __static_init_ShoreCliff28_240() -> ShoreCliff28_240_SyncCell<TemplateTypeClass> {
-    ShoreCliff28_240_SyncCell(unsafe { 
+    ShoreCliff28_240_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -11891,7 +11891,7 @@ unsafe fn __static_init_ShoreCliff28_240() -> ShoreCliff28_240_SyncCell<Template
             );
             __v
         }
-    
+
     })
 }
 
@@ -11924,7 +11924,7 @@ unsafe impl<T> Sync for ShoreCliff29_241_SyncCell<T> {}
 unsafe impl<T> Send for ShoreCliff29_241_SyncCell<T> {}
 
 unsafe fn __static_init_ShoreCliff29_241() -> ShoreCliff29_241_SyncCell<TemplateTypeClass> {
-    ShoreCliff29_241_SyncCell(unsafe { 
+    ShoreCliff29_241_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -11937,7 +11937,7 @@ unsafe fn __static_init_ShoreCliff29_241() -> ShoreCliff29_241_SyncCell<Template
             );
             __v
         }
-    
+
     })
 }
 
@@ -11970,7 +11970,7 @@ unsafe impl<T> Sync for ShoreCliff30_242_SyncCell<T> {}
 unsafe impl<T> Send for ShoreCliff30_242_SyncCell<T> {}
 
 unsafe fn __static_init_ShoreCliff30_242() -> ShoreCliff30_242_SyncCell<TemplateTypeClass> {
-    ShoreCliff30_242_SyncCell(unsafe { 
+    ShoreCliff30_242_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -11983,7 +11983,7 @@ unsafe fn __static_init_ShoreCliff30_242() -> ShoreCliff30_242_SyncCell<Template
             );
             __v
         }
-    
+
     })
 }
 
@@ -12016,7 +12016,7 @@ unsafe impl<T> Sync for ShoreCliff31_243_SyncCell<T> {}
 unsafe impl<T> Send for ShoreCliff31_243_SyncCell<T> {}
 
 unsafe fn __static_init_ShoreCliff31_243() -> ShoreCliff31_243_SyncCell<TemplateTypeClass> {
-    ShoreCliff31_243_SyncCell(unsafe { 
+    ShoreCliff31_243_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -12029,7 +12029,7 @@ unsafe fn __static_init_ShoreCliff31_243() -> ShoreCliff31_243_SyncCell<Template
             );
             __v
         }
-    
+
     })
 }
 
@@ -12062,7 +12062,7 @@ unsafe impl<T> Sync for ShoreCliff32_244_SyncCell<T> {}
 unsafe impl<T> Send for ShoreCliff32_244_SyncCell<T> {}
 
 unsafe fn __static_init_ShoreCliff32_244() -> ShoreCliff32_244_SyncCell<TemplateTypeClass> {
-    ShoreCliff32_244_SyncCell(unsafe { 
+    ShoreCliff32_244_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -12075,7 +12075,7 @@ unsafe fn __static_init_ShoreCliff32_244() -> ShoreCliff32_244_SyncCell<Template
             );
             __v
         }
-    
+
     })
 }
 
@@ -12108,7 +12108,7 @@ unsafe impl<T> Sync for ShoreCliff33_245_SyncCell<T> {}
 unsafe impl<T> Send for ShoreCliff33_245_SyncCell<T> {}
 
 unsafe fn __static_init_ShoreCliff33_245() -> ShoreCliff33_245_SyncCell<TemplateTypeClass> {
-    ShoreCliff33_245_SyncCell(unsafe { 
+    ShoreCliff33_245_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -12121,7 +12121,7 @@ unsafe fn __static_init_ShoreCliff33_245() -> ShoreCliff33_245_SyncCell<Template
             );
             __v
         }
-    
+
     })
 }
 
@@ -12154,7 +12154,7 @@ unsafe impl<T> Sync for ShoreCliff34_246_SyncCell<T> {}
 unsafe impl<T> Send for ShoreCliff34_246_SyncCell<T> {}
 
 unsafe fn __static_init_ShoreCliff34_246() -> ShoreCliff34_246_SyncCell<TemplateTypeClass> {
-    ShoreCliff34_246_SyncCell(unsafe { 
+    ShoreCliff34_246_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -12167,7 +12167,7 @@ unsafe fn __static_init_ShoreCliff34_246() -> ShoreCliff34_246_SyncCell<Template
             );
             __v
         }
-    
+
     })
 }
 
@@ -12200,7 +12200,7 @@ unsafe impl<T> Sync for ShoreCliff35_247_SyncCell<T> {}
 unsafe impl<T> Send for ShoreCliff35_247_SyncCell<T> {}
 
 unsafe fn __static_init_ShoreCliff35_247() -> ShoreCliff35_247_SyncCell<TemplateTypeClass> {
-    ShoreCliff35_247_SyncCell(unsafe { 
+    ShoreCliff35_247_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -12213,7 +12213,7 @@ unsafe fn __static_init_ShoreCliff35_247() -> ShoreCliff35_247_SyncCell<Template
             );
             __v
         }
-    
+
     })
 }
 
@@ -12246,7 +12246,7 @@ unsafe impl<T> Sync for ShoreCliff36_248_SyncCell<T> {}
 unsafe impl<T> Send for ShoreCliff36_248_SyncCell<T> {}
 
 unsafe fn __static_init_ShoreCliff36_248() -> ShoreCliff36_248_SyncCell<TemplateTypeClass> {
-    ShoreCliff36_248_SyncCell(unsafe { 
+    ShoreCliff36_248_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -12259,7 +12259,7 @@ unsafe fn __static_init_ShoreCliff36_248() -> ShoreCliff36_248_SyncCell<Template
             );
             __v
         }
-    
+
     })
 }
 
@@ -12292,7 +12292,7 @@ unsafe impl<T> Sync for ShoreCliff37_249_SyncCell<T> {}
 unsafe impl<T> Send for ShoreCliff37_249_SyncCell<T> {}
 
 unsafe fn __static_init_ShoreCliff37_249() -> ShoreCliff37_249_SyncCell<TemplateTypeClass> {
-    ShoreCliff37_249_SyncCell(unsafe { 
+    ShoreCliff37_249_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -12305,7 +12305,7 @@ unsafe fn __static_init_ShoreCliff37_249() -> ShoreCliff37_249_SyncCell<Template
             );
             __v
         }
-    
+
     })
 }
 
@@ -12338,7 +12338,7 @@ unsafe impl<T> Sync for ShoreCliff38_250_SyncCell<T> {}
 unsafe impl<T> Send for ShoreCliff38_250_SyncCell<T> {}
 
 unsafe fn __static_init_ShoreCliff38_250() -> ShoreCliff38_250_SyncCell<TemplateTypeClass> {
-    ShoreCliff38_250_SyncCell(unsafe { 
+    ShoreCliff38_250_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -12351,7 +12351,7 @@ unsafe fn __static_init_ShoreCliff38_250() -> ShoreCliff38_250_SyncCell<Template
             );
             __v
         }
-    
+
     })
 }
 
@@ -12384,7 +12384,7 @@ unsafe impl<T> Sync for Rough01_251_SyncCell<T> {}
 unsafe impl<T> Send for Rough01_251_SyncCell<T> {}
 
 unsafe fn __static_init_Rough01_251() -> Rough01_251_SyncCell<TemplateTypeClass> {
-    Rough01_251_SyncCell(unsafe { 
+    Rough01_251_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -12397,7 +12397,7 @@ unsafe fn __static_init_Rough01_251() -> Rough01_251_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -12430,7 +12430,7 @@ unsafe impl<T> Sync for Rough02_252_SyncCell<T> {}
 unsafe impl<T> Send for Rough02_252_SyncCell<T> {}
 
 unsafe fn __static_init_Rough02_252() -> Rough02_252_SyncCell<TemplateTypeClass> {
-    Rough02_252_SyncCell(unsafe { 
+    Rough02_252_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -12443,7 +12443,7 @@ unsafe fn __static_init_Rough02_252() -> Rough02_252_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -12476,7 +12476,7 @@ unsafe impl<T> Sync for Rough03_253_SyncCell<T> {}
 unsafe impl<T> Send for Rough03_253_SyncCell<T> {}
 
 unsafe fn __static_init_Rough03_253() -> Rough03_253_SyncCell<TemplateTypeClass> {
-    Rough03_253_SyncCell(unsafe { 
+    Rough03_253_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -12489,7 +12489,7 @@ unsafe fn __static_init_Rough03_253() -> Rough03_253_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -12522,7 +12522,7 @@ unsafe impl<T> Sync for Rough04_254_SyncCell<T> {}
 unsafe impl<T> Send for Rough04_254_SyncCell<T> {}
 
 unsafe fn __static_init_Rough04_254() -> Rough04_254_SyncCell<TemplateTypeClass> {
-    Rough04_254_SyncCell(unsafe { 
+    Rough04_254_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -12535,7 +12535,7 @@ unsafe fn __static_init_Rough04_254() -> Rough04_254_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -12568,7 +12568,7 @@ unsafe impl<T> Sync for Rough05_255_SyncCell<T> {}
 unsafe impl<T> Send for Rough05_255_SyncCell<T> {}
 
 unsafe fn __static_init_Rough05_255() -> Rough05_255_SyncCell<TemplateTypeClass> {
-    Rough05_255_SyncCell(unsafe { 
+    Rough05_255_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -12581,7 +12581,7 @@ unsafe fn __static_init_Rough05_255() -> Rough05_255_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -12614,7 +12614,7 @@ unsafe impl<T> Sync for Rough06_256_SyncCell<T> {}
 unsafe impl<T> Send for Rough06_256_SyncCell<T> {}
 
 unsafe fn __static_init_Rough06_256() -> Rough06_256_SyncCell<TemplateTypeClass> {
-    Rough06_256_SyncCell(unsafe { 
+    Rough06_256_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -12627,7 +12627,7 @@ unsafe fn __static_init_Rough06_256() -> Rough06_256_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -12660,7 +12660,7 @@ unsafe impl<T> Sync for Rough07_257_SyncCell<T> {}
 unsafe impl<T> Send for Rough07_257_SyncCell<T> {}
 
 unsafe fn __static_init_Rough07_257() -> Rough07_257_SyncCell<TemplateTypeClass> {
-    Rough07_257_SyncCell(unsafe { 
+    Rough07_257_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -12673,7 +12673,7 @@ unsafe fn __static_init_Rough07_257() -> Rough07_257_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -12706,7 +12706,7 @@ unsafe impl<T> Sync for Rough08_258_SyncCell<T> {}
 unsafe impl<T> Send for Rough08_258_SyncCell<T> {}
 
 unsafe fn __static_init_Rough08_258() -> Rough08_258_SyncCell<TemplateTypeClass> {
-    Rough08_258_SyncCell(unsafe { 
+    Rough08_258_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -12719,7 +12719,7 @@ unsafe fn __static_init_Rough08_258() -> Rough08_258_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -12752,7 +12752,7 @@ unsafe impl<T> Sync for Rough09_259_SyncCell<T> {}
 unsafe impl<T> Send for Rough09_259_SyncCell<T> {}
 
 unsafe fn __static_init_Rough09_259() -> Rough09_259_SyncCell<TemplateTypeClass> {
-    Rough09_259_SyncCell(unsafe { 
+    Rough09_259_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -12765,7 +12765,7 @@ unsafe fn __static_init_Rough09_259() -> Rough09_259_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -12798,7 +12798,7 @@ unsafe impl<T> Sync for Rough10_260_SyncCell<T> {}
 unsafe impl<T> Send for Rough10_260_SyncCell<T> {}
 
 unsafe fn __static_init_Rough10_260() -> Rough10_260_SyncCell<TemplateTypeClass> {
-    Rough10_260_SyncCell(unsafe { 
+    Rough10_260_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -12811,7 +12811,7 @@ unsafe fn __static_init_Rough10_260() -> Rough10_260_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -12844,7 +12844,7 @@ unsafe impl<T> Sync for Rough11_261_SyncCell<T> {}
 unsafe impl<T> Send for Rough11_261_SyncCell<T> {}
 
 unsafe fn __static_init_Rough11_261() -> Rough11_261_SyncCell<TemplateTypeClass> {
-    Rough11_261_SyncCell(unsafe { 
+    Rough11_261_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -12857,7 +12857,7 @@ unsafe fn __static_init_Rough11_261() -> Rough11_261_SyncCell<TemplateTypeClass>
             );
             __v
         }
-    
+
     })
 }
 
@@ -12890,7 +12890,7 @@ unsafe impl<T> Sync for RiverCliff01_262_SyncCell<T> {}
 unsafe impl<T> Send for RiverCliff01_262_SyncCell<T> {}
 
 unsafe fn __static_init_RiverCliff01_262() -> RiverCliff01_262_SyncCell<TemplateTypeClass> {
-    RiverCliff01_262_SyncCell(unsafe { 
+    RiverCliff01_262_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -12903,7 +12903,7 @@ unsafe fn __static_init_RiverCliff01_262() -> RiverCliff01_262_SyncCell<Template
             );
             __v
         }
-    
+
     })
 }
 
@@ -12936,7 +12936,7 @@ unsafe impl<T> Sync for RiverCliff02_263_SyncCell<T> {}
 unsafe impl<T> Send for RiverCliff02_263_SyncCell<T> {}
 
 unsafe fn __static_init_RiverCliff02_263() -> RiverCliff02_263_SyncCell<TemplateTypeClass> {
-    RiverCliff02_263_SyncCell(unsafe { 
+    RiverCliff02_263_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -12949,7 +12949,7 @@ unsafe fn __static_init_RiverCliff02_263() -> RiverCliff02_263_SyncCell<Template
             );
             __v
         }
-    
+
     })
 }
 
@@ -12982,7 +12982,7 @@ unsafe impl<T> Sync for RiverCliff03_264_SyncCell<T> {}
 unsafe impl<T> Send for RiverCliff03_264_SyncCell<T> {}
 
 unsafe fn __static_init_RiverCliff03_264() -> RiverCliff03_264_SyncCell<TemplateTypeClass> {
-    RiverCliff03_264_SyncCell(unsafe { 
+    RiverCliff03_264_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -12995,7 +12995,7 @@ unsafe fn __static_init_RiverCliff03_264() -> RiverCliff03_264_SyncCell<Template
             );
             __v
         }
-    
+
     })
 }
 
@@ -13028,7 +13028,7 @@ unsafe impl<T> Sync for RiverCliff04_265_SyncCell<T> {}
 unsafe impl<T> Send for RiverCliff04_265_SyncCell<T> {}
 
 unsafe fn __static_init_RiverCliff04_265() -> RiverCliff04_265_SyncCell<TemplateTypeClass> {
-    RiverCliff04_265_SyncCell(unsafe { 
+    RiverCliff04_265_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -13041,7 +13041,7 @@ unsafe fn __static_init_RiverCliff04_265() -> RiverCliff04_265_SyncCell<Template
             );
             __v
         }
-    
+
     })
 }
 
@@ -13074,7 +13074,7 @@ unsafe impl<T> Sync for F01_266_SyncCell<T> {}
 unsafe impl<T> Send for F01_266_SyncCell<T> {}
 
 unsafe fn __static_init_F01_266() -> F01_266_SyncCell<TemplateTypeClass> {
-    F01_266_SyncCell(unsafe { 
+    F01_266_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -13087,7 +13087,7 @@ unsafe fn __static_init_F01_266() -> F01_266_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -13120,7 +13120,7 @@ unsafe impl<T> Sync for F02_267_SyncCell<T> {}
 unsafe impl<T> Send for F02_267_SyncCell<T> {}
 
 unsafe fn __static_init_F02_267() -> F02_267_SyncCell<TemplateTypeClass> {
-    F02_267_SyncCell(unsafe { 
+    F02_267_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -13133,7 +13133,7 @@ unsafe fn __static_init_F02_267() -> F02_267_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -13166,7 +13166,7 @@ unsafe impl<T> Sync for F03_268_SyncCell<T> {}
 unsafe impl<T> Send for F03_268_SyncCell<T> {}
 
 unsafe fn __static_init_F03_268() -> F03_268_SyncCell<TemplateTypeClass> {
-    F03_268_SyncCell(unsafe { 
+    F03_268_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -13179,7 +13179,7 @@ unsafe fn __static_init_F03_268() -> F03_268_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -13212,7 +13212,7 @@ unsafe impl<T> Sync for F04_269_SyncCell<T> {}
 unsafe impl<T> Send for F04_269_SyncCell<T> {}
 
 unsafe fn __static_init_F04_269() -> F04_269_SyncCell<TemplateTypeClass> {
-    F04_269_SyncCell(unsafe { 
+    F04_269_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -13225,7 +13225,7 @@ unsafe fn __static_init_F04_269() -> F04_269_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -13258,7 +13258,7 @@ unsafe impl<T> Sync for F05_270_SyncCell<T> {}
 unsafe impl<T> Send for F05_270_SyncCell<T> {}
 
 unsafe fn __static_init_F05_270() -> F05_270_SyncCell<TemplateTypeClass> {
-    F05_270_SyncCell(unsafe { 
+    F05_270_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -13271,7 +13271,7 @@ unsafe fn __static_init_F05_270() -> F05_270_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -13304,7 +13304,7 @@ unsafe impl<T> Sync for F06_271_SyncCell<T> {}
 unsafe impl<T> Send for F06_271_SyncCell<T> {}
 
 unsafe fn __static_init_F06_271() -> F06_271_SyncCell<TemplateTypeClass> {
-    F06_271_SyncCell(unsafe { 
+    F06_271_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -13317,7 +13317,7 @@ unsafe fn __static_init_F06_271() -> F06_271_SyncCell<TemplateTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -13350,7 +13350,7 @@ unsafe impl<T> Sync for ARRO0001_272_SyncCell<T> {}
 unsafe impl<T> Send for ARRO0001_272_SyncCell<T> {}
 
 unsafe fn __static_init_ARRO0001_272() -> ARRO0001_272_SyncCell<TemplateTypeClass> {
-    ARRO0001_272_SyncCell(unsafe { 
+    ARRO0001_272_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -13362,7 +13362,7 @@ unsafe fn __static_init_ARRO0001_272() -> ARRO0001_272_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -13395,7 +13395,7 @@ unsafe impl<T> Sync for ARRO0002_273_SyncCell<T> {}
 unsafe impl<T> Send for ARRO0002_273_SyncCell<T> {}
 
 unsafe fn __static_init_ARRO0002_273() -> ARRO0002_273_SyncCell<TemplateTypeClass> {
-    ARRO0002_273_SyncCell(unsafe { 
+    ARRO0002_273_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -13407,7 +13407,7 @@ unsafe fn __static_init_ARRO0002_273() -> ARRO0002_273_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -13440,7 +13440,7 @@ unsafe impl<T> Sync for ARRO0003_274_SyncCell<T> {}
 unsafe impl<T> Send for ARRO0003_274_SyncCell<T> {}
 
 unsafe fn __static_init_ARRO0003_274() -> ARRO0003_274_SyncCell<TemplateTypeClass> {
-    ARRO0003_274_SyncCell(unsafe { 
+    ARRO0003_274_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -13452,7 +13452,7 @@ unsafe fn __static_init_ARRO0003_274() -> ARRO0003_274_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -13485,7 +13485,7 @@ unsafe impl<T> Sync for ARRO0004_275_SyncCell<T> {}
 unsafe impl<T> Send for ARRO0004_275_SyncCell<T> {}
 
 unsafe fn __static_init_ARRO0004_275() -> ARRO0004_275_SyncCell<TemplateTypeClass> {
-    ARRO0004_275_SyncCell(unsafe { 
+    ARRO0004_275_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -13497,7 +13497,7 @@ unsafe fn __static_init_ARRO0004_275() -> ARRO0004_275_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -13530,7 +13530,7 @@ unsafe impl<T> Sync for ARRO0005_276_SyncCell<T> {}
 unsafe impl<T> Send for ARRO0005_276_SyncCell<T> {}
 
 unsafe fn __static_init_ARRO0005_276() -> ARRO0005_276_SyncCell<TemplateTypeClass> {
-    ARRO0005_276_SyncCell(unsafe { 
+    ARRO0005_276_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -13542,7 +13542,7 @@ unsafe fn __static_init_ARRO0005_276() -> ARRO0005_276_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -13575,7 +13575,7 @@ unsafe impl<T> Sync for ARRO0006_277_SyncCell<T> {}
 unsafe impl<T> Send for ARRO0006_277_SyncCell<T> {}
 
 unsafe fn __static_init_ARRO0006_277() -> ARRO0006_277_SyncCell<TemplateTypeClass> {
-    ARRO0006_277_SyncCell(unsafe { 
+    ARRO0006_277_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -13587,7 +13587,7 @@ unsafe fn __static_init_ARRO0006_277() -> ARRO0006_277_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -13620,7 +13620,7 @@ unsafe impl<T> Sync for ARRO0007_278_SyncCell<T> {}
 unsafe impl<T> Send for ARRO0007_278_SyncCell<T> {}
 
 unsafe fn __static_init_ARRO0007_278() -> ARRO0007_278_SyncCell<TemplateTypeClass> {
-    ARRO0007_278_SyncCell(unsafe { 
+    ARRO0007_278_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -13632,7 +13632,7 @@ unsafe fn __static_init_ARRO0007_278() -> ARRO0007_278_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -13665,7 +13665,7 @@ unsafe impl<T> Sync for ARRO0008_279_SyncCell<T> {}
 unsafe impl<T> Send for ARRO0008_279_SyncCell<T> {}
 
 unsafe fn __static_init_ARRO0008_279() -> ARRO0008_279_SyncCell<TemplateTypeClass> {
-    ARRO0008_279_SyncCell(unsafe { 
+    ARRO0008_279_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -13677,7 +13677,7 @@ unsafe fn __static_init_ARRO0008_279() -> ARRO0008_279_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -13710,7 +13710,7 @@ unsafe impl<T> Sync for ARRO0009_280_SyncCell<T> {}
 unsafe impl<T> Send for ARRO0009_280_SyncCell<T> {}
 
 unsafe fn __static_init_ARRO0009_280() -> ARRO0009_280_SyncCell<TemplateTypeClass> {
-    ARRO0009_280_SyncCell(unsafe { 
+    ARRO0009_280_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -13722,7 +13722,7 @@ unsafe fn __static_init_ARRO0009_280() -> ARRO0009_280_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -13755,7 +13755,7 @@ unsafe impl<T> Sync for ARRO0010_281_SyncCell<T> {}
 unsafe impl<T> Send for ARRO0010_281_SyncCell<T> {}
 
 unsafe fn __static_init_ARRO0010_281() -> ARRO0010_281_SyncCell<TemplateTypeClass> {
-    ARRO0010_281_SyncCell(unsafe { 
+    ARRO0010_281_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -13767,7 +13767,7 @@ unsafe fn __static_init_ARRO0010_281() -> ARRO0010_281_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -13800,7 +13800,7 @@ unsafe impl<T> Sync for ARRO0011_282_SyncCell<T> {}
 unsafe impl<T> Send for ARRO0011_282_SyncCell<T> {}
 
 unsafe fn __static_init_ARRO0011_282() -> ARRO0011_282_SyncCell<TemplateTypeClass> {
-    ARRO0011_282_SyncCell(unsafe { 
+    ARRO0011_282_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -13812,7 +13812,7 @@ unsafe fn __static_init_ARRO0011_282() -> ARRO0011_282_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -13845,7 +13845,7 @@ unsafe impl<T> Sync for ARRO0012_283_SyncCell<T> {}
 unsafe impl<T> Send for ARRO0012_283_SyncCell<T> {}
 
 unsafe fn __static_init_ARRO0012_283() -> ARRO0012_283_SyncCell<TemplateTypeClass> {
-    ARRO0012_283_SyncCell(unsafe { 
+    ARRO0012_283_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -13857,7 +13857,7 @@ unsafe fn __static_init_ARRO0012_283() -> ARRO0012_283_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -13890,7 +13890,7 @@ unsafe impl<T> Sync for ARRO0013_284_SyncCell<T> {}
 unsafe impl<T> Send for ARRO0013_284_SyncCell<T> {}
 
 unsafe fn __static_init_ARRO0013_284() -> ARRO0013_284_SyncCell<TemplateTypeClass> {
-    ARRO0013_284_SyncCell(unsafe { 
+    ARRO0013_284_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -13902,7 +13902,7 @@ unsafe fn __static_init_ARRO0013_284() -> ARRO0013_284_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -13935,7 +13935,7 @@ unsafe impl<T> Sync for ARRO0014_285_SyncCell<T> {}
 unsafe impl<T> Send for ARRO0014_285_SyncCell<T> {}
 
 unsafe fn __static_init_ARRO0014_285() -> ARRO0014_285_SyncCell<TemplateTypeClass> {
-    ARRO0014_285_SyncCell(unsafe { 
+    ARRO0014_285_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -13947,7 +13947,7 @@ unsafe fn __static_init_ARRO0014_285() -> ARRO0014_285_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -13980,7 +13980,7 @@ unsafe impl<T> Sync for ARRO0015_286_SyncCell<T> {}
 unsafe impl<T> Send for ARRO0015_286_SyncCell<T> {}
 
 unsafe fn __static_init_ARRO0015_286() -> ARRO0015_286_SyncCell<TemplateTypeClass> {
-    ARRO0015_286_SyncCell(unsafe { 
+    ARRO0015_286_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -13992,7 +13992,7 @@ unsafe fn __static_init_ARRO0015_286() -> ARRO0015_286_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -14025,7 +14025,7 @@ unsafe impl<T> Sync for FLOR0001_287_SyncCell<T> {}
 unsafe impl<T> Send for FLOR0001_287_SyncCell<T> {}
 
 unsafe fn __static_init_FLOR0001_287() -> FLOR0001_287_SyncCell<TemplateTypeClass> {
-    FLOR0001_287_SyncCell(unsafe { 
+    FLOR0001_287_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -14037,7 +14037,7 @@ unsafe fn __static_init_FLOR0001_287() -> FLOR0001_287_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -14070,7 +14070,7 @@ unsafe impl<T> Sync for FLOR0002_288_SyncCell<T> {}
 unsafe impl<T> Send for FLOR0002_288_SyncCell<T> {}
 
 unsafe fn __static_init_FLOR0002_288() -> FLOR0002_288_SyncCell<TemplateTypeClass> {
-    FLOR0002_288_SyncCell(unsafe { 
+    FLOR0002_288_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -14082,7 +14082,7 @@ unsafe fn __static_init_FLOR0002_288() -> FLOR0002_288_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -14115,7 +14115,7 @@ unsafe impl<T> Sync for FLOR0003_289_SyncCell<T> {}
 unsafe impl<T> Send for FLOR0003_289_SyncCell<T> {}
 
 unsafe fn __static_init_FLOR0003_289() -> FLOR0003_289_SyncCell<TemplateTypeClass> {
-    FLOR0003_289_SyncCell(unsafe { 
+    FLOR0003_289_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -14127,7 +14127,7 @@ unsafe fn __static_init_FLOR0003_289() -> FLOR0003_289_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -14160,7 +14160,7 @@ unsafe impl<T> Sync for FLOR0004_290_SyncCell<T> {}
 unsafe impl<T> Send for FLOR0004_290_SyncCell<T> {}
 
 unsafe fn __static_init_FLOR0004_290() -> FLOR0004_290_SyncCell<TemplateTypeClass> {
-    FLOR0004_290_SyncCell(unsafe { 
+    FLOR0004_290_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -14172,7 +14172,7 @@ unsafe fn __static_init_FLOR0004_290() -> FLOR0004_290_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -14205,7 +14205,7 @@ unsafe impl<T> Sync for FLOR0005_291_SyncCell<T> {}
 unsafe impl<T> Send for FLOR0005_291_SyncCell<T> {}
 
 unsafe fn __static_init_FLOR0005_291() -> FLOR0005_291_SyncCell<TemplateTypeClass> {
-    FLOR0005_291_SyncCell(unsafe { 
+    FLOR0005_291_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -14217,7 +14217,7 @@ unsafe fn __static_init_FLOR0005_291() -> FLOR0005_291_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -14250,7 +14250,7 @@ unsafe impl<T> Sync for FLOR0006_292_SyncCell<T> {}
 unsafe impl<T> Send for FLOR0006_292_SyncCell<T> {}
 
 unsafe fn __static_init_FLOR0006_292() -> FLOR0006_292_SyncCell<TemplateTypeClass> {
-    FLOR0006_292_SyncCell(unsafe { 
+    FLOR0006_292_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -14262,7 +14262,7 @@ unsafe fn __static_init_FLOR0006_292() -> FLOR0006_292_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -14295,7 +14295,7 @@ unsafe impl<T> Sync for FLOR0007_293_SyncCell<T> {}
 unsafe impl<T> Send for FLOR0007_293_SyncCell<T> {}
 
 unsafe fn __static_init_FLOR0007_293() -> FLOR0007_293_SyncCell<TemplateTypeClass> {
-    FLOR0007_293_SyncCell(unsafe { 
+    FLOR0007_293_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -14307,7 +14307,7 @@ unsafe fn __static_init_FLOR0007_293() -> FLOR0007_293_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -14340,7 +14340,7 @@ unsafe impl<T> Sync for GFLR0001_294_SyncCell<T> {}
 unsafe impl<T> Send for GFLR0001_294_SyncCell<T> {}
 
 unsafe fn __static_init_GFLR0001_294() -> GFLR0001_294_SyncCell<TemplateTypeClass> {
-    GFLR0001_294_SyncCell(unsafe { 
+    GFLR0001_294_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -14352,7 +14352,7 @@ unsafe fn __static_init_GFLR0001_294() -> GFLR0001_294_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -14385,7 +14385,7 @@ unsafe impl<T> Sync for GFLR0002_295_SyncCell<T> {}
 unsafe impl<T> Send for GFLR0002_295_SyncCell<T> {}
 
 unsafe fn __static_init_GFLR0002_295() -> GFLR0002_295_SyncCell<TemplateTypeClass> {
-    GFLR0002_295_SyncCell(unsafe { 
+    GFLR0002_295_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -14397,7 +14397,7 @@ unsafe fn __static_init_GFLR0002_295() -> GFLR0002_295_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -14430,7 +14430,7 @@ unsafe impl<T> Sync for GFLR0003_296_SyncCell<T> {}
 unsafe impl<T> Send for GFLR0003_296_SyncCell<T> {}
 
 unsafe fn __static_init_GFLR0003_296() -> GFLR0003_296_SyncCell<TemplateTypeClass> {
-    GFLR0003_296_SyncCell(unsafe { 
+    GFLR0003_296_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -14442,7 +14442,7 @@ unsafe fn __static_init_GFLR0003_296() -> GFLR0003_296_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -14475,7 +14475,7 @@ unsafe impl<T> Sync for GFLR0004_297_SyncCell<T> {}
 unsafe impl<T> Send for GFLR0004_297_SyncCell<T> {}
 
 unsafe fn __static_init_GFLR0004_297() -> GFLR0004_297_SyncCell<TemplateTypeClass> {
-    GFLR0004_297_SyncCell(unsafe { 
+    GFLR0004_297_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -14487,7 +14487,7 @@ unsafe fn __static_init_GFLR0004_297() -> GFLR0004_297_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -14520,7 +14520,7 @@ unsafe impl<T> Sync for GFLR0005_298_SyncCell<T> {}
 unsafe impl<T> Send for GFLR0005_298_SyncCell<T> {}
 
 unsafe fn __static_init_GFLR0005_298() -> GFLR0005_298_SyncCell<TemplateTypeClass> {
-    GFLR0005_298_SyncCell(unsafe { 
+    GFLR0005_298_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -14532,7 +14532,7 @@ unsafe fn __static_init_GFLR0005_298() -> GFLR0005_298_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -14565,7 +14565,7 @@ unsafe impl<T> Sync for GSTR0001_299_SyncCell<T> {}
 unsafe impl<T> Send for GSTR0001_299_SyncCell<T> {}
 
 unsafe fn __static_init_GSTR0001_299() -> GSTR0001_299_SyncCell<TemplateTypeClass> {
-    GSTR0001_299_SyncCell(unsafe { 
+    GSTR0001_299_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -14577,7 +14577,7 @@ unsafe fn __static_init_GSTR0001_299() -> GSTR0001_299_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -14610,7 +14610,7 @@ unsafe impl<T> Sync for GSTR0002_300_SyncCell<T> {}
 unsafe impl<T> Send for GSTR0002_300_SyncCell<T> {}
 
 unsafe fn __static_init_GSTR0002_300() -> GSTR0002_300_SyncCell<TemplateTypeClass> {
-    GSTR0002_300_SyncCell(unsafe { 
+    GSTR0002_300_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -14622,7 +14622,7 @@ unsafe fn __static_init_GSTR0002_300() -> GSTR0002_300_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -14655,7 +14655,7 @@ unsafe impl<T> Sync for GSTR0003_301_SyncCell<T> {}
 unsafe impl<T> Send for GSTR0003_301_SyncCell<T> {}
 
 unsafe fn __static_init_GSTR0003_301() -> GSTR0003_301_SyncCell<TemplateTypeClass> {
-    GSTR0003_301_SyncCell(unsafe { 
+    GSTR0003_301_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -14667,7 +14667,7 @@ unsafe fn __static_init_GSTR0003_301() -> GSTR0003_301_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -14700,7 +14700,7 @@ unsafe impl<T> Sync for GSTR0004_302_SyncCell<T> {}
 unsafe impl<T> Send for GSTR0004_302_SyncCell<T> {}
 
 unsafe fn __static_init_GSTR0004_302() -> GSTR0004_302_SyncCell<TemplateTypeClass> {
-    GSTR0004_302_SyncCell(unsafe { 
+    GSTR0004_302_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -14712,7 +14712,7 @@ unsafe fn __static_init_GSTR0004_302() -> GSTR0004_302_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -14745,7 +14745,7 @@ unsafe impl<T> Sync for GSTR0005_303_SyncCell<T> {}
 unsafe impl<T> Send for GSTR0005_303_SyncCell<T> {}
 
 unsafe fn __static_init_GSTR0005_303() -> GSTR0005_303_SyncCell<TemplateTypeClass> {
-    GSTR0005_303_SyncCell(unsafe { 
+    GSTR0005_303_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -14757,7 +14757,7 @@ unsafe fn __static_init_GSTR0005_303() -> GSTR0005_303_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -14790,7 +14790,7 @@ unsafe impl<T> Sync for GSTR0006_304_SyncCell<T> {}
 unsafe impl<T> Send for GSTR0006_304_SyncCell<T> {}
 
 unsafe fn __static_init_GSTR0006_304() -> GSTR0006_304_SyncCell<TemplateTypeClass> {
-    GSTR0006_304_SyncCell(unsafe { 
+    GSTR0006_304_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -14802,7 +14802,7 @@ unsafe fn __static_init_GSTR0006_304() -> GSTR0006_304_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -14835,7 +14835,7 @@ unsafe impl<T> Sync for GSTR0007_305_SyncCell<T> {}
 unsafe impl<T> Send for GSTR0007_305_SyncCell<T> {}
 
 unsafe fn __static_init_GSTR0007_305() -> GSTR0007_305_SyncCell<TemplateTypeClass> {
-    GSTR0007_305_SyncCell(unsafe { 
+    GSTR0007_305_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -14847,7 +14847,7 @@ unsafe fn __static_init_GSTR0007_305() -> GSTR0007_305_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -14880,7 +14880,7 @@ unsafe impl<T> Sync for GSTR0008_306_SyncCell<T> {}
 unsafe impl<T> Send for GSTR0008_306_SyncCell<T> {}
 
 unsafe fn __static_init_GSTR0008_306() -> GSTR0008_306_SyncCell<TemplateTypeClass> {
-    GSTR0008_306_SyncCell(unsafe { 
+    GSTR0008_306_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -14892,7 +14892,7 @@ unsafe fn __static_init_GSTR0008_306() -> GSTR0008_306_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -14925,7 +14925,7 @@ unsafe impl<T> Sync for GSTR0009_307_SyncCell<T> {}
 unsafe impl<T> Send for GSTR0009_307_SyncCell<T> {}
 
 unsafe fn __static_init_GSTR0009_307() -> GSTR0009_307_SyncCell<TemplateTypeClass> {
-    GSTR0009_307_SyncCell(unsafe { 
+    GSTR0009_307_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -14937,7 +14937,7 @@ unsafe fn __static_init_GSTR0009_307() -> GSTR0009_307_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -14970,7 +14970,7 @@ unsafe impl<T> Sync for GSTR0010_308_SyncCell<T> {}
 unsafe impl<T> Send for GSTR0010_308_SyncCell<T> {}
 
 unsafe fn __static_init_GSTR0010_308() -> GSTR0010_308_SyncCell<TemplateTypeClass> {
-    GSTR0010_308_SyncCell(unsafe { 
+    GSTR0010_308_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -14982,7 +14982,7 @@ unsafe fn __static_init_GSTR0010_308() -> GSTR0010_308_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -15015,7 +15015,7 @@ unsafe impl<T> Sync for GSTR0011_309_SyncCell<T> {}
 unsafe impl<T> Send for GSTR0011_309_SyncCell<T> {}
 
 unsafe fn __static_init_GSTR0011_309() -> GSTR0011_309_SyncCell<TemplateTypeClass> {
-    GSTR0011_309_SyncCell(unsafe { 
+    GSTR0011_309_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -15027,7 +15027,7 @@ unsafe fn __static_init_GSTR0011_309() -> GSTR0011_309_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -15060,7 +15060,7 @@ unsafe impl<T> Sync for LWAL0001_310_SyncCell<T> {}
 unsafe impl<T> Send for LWAL0001_310_SyncCell<T> {}
 
 unsafe fn __static_init_LWAL0001_310() -> LWAL0001_310_SyncCell<TemplateTypeClass> {
-    LWAL0001_310_SyncCell(unsafe { 
+    LWAL0001_310_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -15072,7 +15072,7 @@ unsafe fn __static_init_LWAL0001_310() -> LWAL0001_310_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -15105,7 +15105,7 @@ unsafe impl<T> Sync for LWAL0002_311_SyncCell<T> {}
 unsafe impl<T> Send for LWAL0002_311_SyncCell<T> {}
 
 unsafe fn __static_init_LWAL0002_311() -> LWAL0002_311_SyncCell<TemplateTypeClass> {
-    LWAL0002_311_SyncCell(unsafe { 
+    LWAL0002_311_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -15117,7 +15117,7 @@ unsafe fn __static_init_LWAL0002_311() -> LWAL0002_311_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -15150,7 +15150,7 @@ unsafe impl<T> Sync for LWAL0003_312_SyncCell<T> {}
 unsafe impl<T> Send for LWAL0003_312_SyncCell<T> {}
 
 unsafe fn __static_init_LWAL0003_312() -> LWAL0003_312_SyncCell<TemplateTypeClass> {
-    LWAL0003_312_SyncCell(unsafe { 
+    LWAL0003_312_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -15162,7 +15162,7 @@ unsafe fn __static_init_LWAL0003_312() -> LWAL0003_312_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -15195,7 +15195,7 @@ unsafe impl<T> Sync for LWAL0004_313_SyncCell<T> {}
 unsafe impl<T> Send for LWAL0004_313_SyncCell<T> {}
 
 unsafe fn __static_init_LWAL0004_313() -> LWAL0004_313_SyncCell<TemplateTypeClass> {
-    LWAL0004_313_SyncCell(unsafe { 
+    LWAL0004_313_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -15207,7 +15207,7 @@ unsafe fn __static_init_LWAL0004_313() -> LWAL0004_313_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -15240,7 +15240,7 @@ unsafe impl<T> Sync for LWAL0005_314_SyncCell<T> {}
 unsafe impl<T> Send for LWAL0005_314_SyncCell<T> {}
 
 unsafe fn __static_init_LWAL0005_314() -> LWAL0005_314_SyncCell<TemplateTypeClass> {
-    LWAL0005_314_SyncCell(unsafe { 
+    LWAL0005_314_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -15252,7 +15252,7 @@ unsafe fn __static_init_LWAL0005_314() -> LWAL0005_314_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -15285,7 +15285,7 @@ unsafe impl<T> Sync for LWAL0006_315_SyncCell<T> {}
 unsafe impl<T> Send for LWAL0006_315_SyncCell<T> {}
 
 unsafe fn __static_init_LWAL0006_315() -> LWAL0006_315_SyncCell<TemplateTypeClass> {
-    LWAL0006_315_SyncCell(unsafe { 
+    LWAL0006_315_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -15297,7 +15297,7 @@ unsafe fn __static_init_LWAL0006_315() -> LWAL0006_315_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -15330,7 +15330,7 @@ unsafe impl<T> Sync for LWAL0007_316_SyncCell<T> {}
 unsafe impl<T> Send for LWAL0007_316_SyncCell<T> {}
 
 unsafe fn __static_init_LWAL0007_316() -> LWAL0007_316_SyncCell<TemplateTypeClass> {
-    LWAL0007_316_SyncCell(unsafe { 
+    LWAL0007_316_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -15342,7 +15342,7 @@ unsafe fn __static_init_LWAL0007_316() -> LWAL0007_316_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -15375,7 +15375,7 @@ unsafe impl<T> Sync for LWAL0008_317_SyncCell<T> {}
 unsafe impl<T> Send for LWAL0008_317_SyncCell<T> {}
 
 unsafe fn __static_init_LWAL0008_317() -> LWAL0008_317_SyncCell<TemplateTypeClass> {
-    LWAL0008_317_SyncCell(unsafe { 
+    LWAL0008_317_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -15387,7 +15387,7 @@ unsafe fn __static_init_LWAL0008_317() -> LWAL0008_317_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -15420,7 +15420,7 @@ unsafe impl<T> Sync for LWAL0009_318_SyncCell<T> {}
 unsafe impl<T> Send for LWAL0009_318_SyncCell<T> {}
 
 unsafe fn __static_init_LWAL0009_318() -> LWAL0009_318_SyncCell<TemplateTypeClass> {
-    LWAL0009_318_SyncCell(unsafe { 
+    LWAL0009_318_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -15432,7 +15432,7 @@ unsafe fn __static_init_LWAL0009_318() -> LWAL0009_318_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -15465,7 +15465,7 @@ unsafe impl<T> Sync for LWAL0010_319_SyncCell<T> {}
 unsafe impl<T> Send for LWAL0010_319_SyncCell<T> {}
 
 unsafe fn __static_init_LWAL0010_319() -> LWAL0010_319_SyncCell<TemplateTypeClass> {
-    LWAL0010_319_SyncCell(unsafe { 
+    LWAL0010_319_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -15477,7 +15477,7 @@ unsafe fn __static_init_LWAL0010_319() -> LWAL0010_319_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -15510,7 +15510,7 @@ unsafe impl<T> Sync for LWAL0011_320_SyncCell<T> {}
 unsafe impl<T> Send for LWAL0011_320_SyncCell<T> {}
 
 unsafe fn __static_init_LWAL0011_320() -> LWAL0011_320_SyncCell<TemplateTypeClass> {
-    LWAL0011_320_SyncCell(unsafe { 
+    LWAL0011_320_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -15522,7 +15522,7 @@ unsafe fn __static_init_LWAL0011_320() -> LWAL0011_320_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -15555,7 +15555,7 @@ unsafe impl<T> Sync for LWAL0012_321_SyncCell<T> {}
 unsafe impl<T> Send for LWAL0012_321_SyncCell<T> {}
 
 unsafe fn __static_init_LWAL0012_321() -> LWAL0012_321_SyncCell<TemplateTypeClass> {
-    LWAL0012_321_SyncCell(unsafe { 
+    LWAL0012_321_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -15567,7 +15567,7 @@ unsafe fn __static_init_LWAL0012_321() -> LWAL0012_321_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -15600,7 +15600,7 @@ unsafe impl<T> Sync for LWAL0013_322_SyncCell<T> {}
 unsafe impl<T> Send for LWAL0013_322_SyncCell<T> {}
 
 unsafe fn __static_init_LWAL0013_322() -> LWAL0013_322_SyncCell<TemplateTypeClass> {
-    LWAL0013_322_SyncCell(unsafe { 
+    LWAL0013_322_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -15612,7 +15612,7 @@ unsafe fn __static_init_LWAL0013_322() -> LWAL0013_322_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -15645,7 +15645,7 @@ unsafe impl<T> Sync for LWAL0014_323_SyncCell<T> {}
 unsafe impl<T> Send for LWAL0014_323_SyncCell<T> {}
 
 unsafe fn __static_init_LWAL0014_323() -> LWAL0014_323_SyncCell<TemplateTypeClass> {
-    LWAL0014_323_SyncCell(unsafe { 
+    LWAL0014_323_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -15657,7 +15657,7 @@ unsafe fn __static_init_LWAL0014_323() -> LWAL0014_323_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -15690,7 +15690,7 @@ unsafe impl<T> Sync for LWAL0015_324_SyncCell<T> {}
 unsafe impl<T> Send for LWAL0015_324_SyncCell<T> {}
 
 unsafe fn __static_init_LWAL0015_324() -> LWAL0015_324_SyncCell<TemplateTypeClass> {
-    LWAL0015_324_SyncCell(unsafe { 
+    LWAL0015_324_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -15702,7 +15702,7 @@ unsafe fn __static_init_LWAL0015_324() -> LWAL0015_324_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -15735,7 +15735,7 @@ unsafe impl<T> Sync for LWAL0016_325_SyncCell<T> {}
 unsafe impl<T> Send for LWAL0016_325_SyncCell<T> {}
 
 unsafe fn __static_init_LWAL0016_325() -> LWAL0016_325_SyncCell<TemplateTypeClass> {
-    LWAL0016_325_SyncCell(unsafe { 
+    LWAL0016_325_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -15747,7 +15747,7 @@ unsafe fn __static_init_LWAL0016_325() -> LWAL0016_325_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -15780,7 +15780,7 @@ unsafe impl<T> Sync for LWAL0017_326_SyncCell<T> {}
 unsafe impl<T> Send for LWAL0017_326_SyncCell<T> {}
 
 unsafe fn __static_init_LWAL0017_326() -> LWAL0017_326_SyncCell<TemplateTypeClass> {
-    LWAL0017_326_SyncCell(unsafe { 
+    LWAL0017_326_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -15792,7 +15792,7 @@ unsafe fn __static_init_LWAL0017_326() -> LWAL0017_326_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -15825,7 +15825,7 @@ unsafe impl<T> Sync for LWAL0018_327_SyncCell<T> {}
 unsafe impl<T> Send for LWAL0018_327_SyncCell<T> {}
 
 unsafe fn __static_init_LWAL0018_327() -> LWAL0018_327_SyncCell<TemplateTypeClass> {
-    LWAL0018_327_SyncCell(unsafe { 
+    LWAL0018_327_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -15837,7 +15837,7 @@ unsafe fn __static_init_LWAL0018_327() -> LWAL0018_327_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -15870,7 +15870,7 @@ unsafe impl<T> Sync for LWAL0019_328_SyncCell<T> {}
 unsafe impl<T> Send for LWAL0019_328_SyncCell<T> {}
 
 unsafe fn __static_init_LWAL0019_328() -> LWAL0019_328_SyncCell<TemplateTypeClass> {
-    LWAL0019_328_SyncCell(unsafe { 
+    LWAL0019_328_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -15882,7 +15882,7 @@ unsafe fn __static_init_LWAL0019_328() -> LWAL0019_328_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -15915,7 +15915,7 @@ unsafe impl<T> Sync for LWAL0020_329_SyncCell<T> {}
 unsafe impl<T> Send for LWAL0020_329_SyncCell<T> {}
 
 unsafe fn __static_init_LWAL0020_329() -> LWAL0020_329_SyncCell<TemplateTypeClass> {
-    LWAL0020_329_SyncCell(unsafe { 
+    LWAL0020_329_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -15927,7 +15927,7 @@ unsafe fn __static_init_LWAL0020_329() -> LWAL0020_329_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -15960,7 +15960,7 @@ unsafe impl<T> Sync for LWAL0021_330_SyncCell<T> {}
 unsafe impl<T> Send for LWAL0021_330_SyncCell<T> {}
 
 unsafe fn __static_init_LWAL0021_330() -> LWAL0021_330_SyncCell<TemplateTypeClass> {
-    LWAL0021_330_SyncCell(unsafe { 
+    LWAL0021_330_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -15972,7 +15972,7 @@ unsafe fn __static_init_LWAL0021_330() -> LWAL0021_330_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -16005,7 +16005,7 @@ unsafe impl<T> Sync for LWAL0022_331_SyncCell<T> {}
 unsafe impl<T> Send for LWAL0022_331_SyncCell<T> {}
 
 unsafe fn __static_init_LWAL0022_331() -> LWAL0022_331_SyncCell<TemplateTypeClass> {
-    LWAL0022_331_SyncCell(unsafe { 
+    LWAL0022_331_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -16017,7 +16017,7 @@ unsafe fn __static_init_LWAL0022_331() -> LWAL0022_331_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -16050,7 +16050,7 @@ unsafe impl<T> Sync for LWAL0023_332_SyncCell<T> {}
 unsafe impl<T> Send for LWAL0023_332_SyncCell<T> {}
 
 unsafe fn __static_init_LWAL0023_332() -> LWAL0023_332_SyncCell<TemplateTypeClass> {
-    LWAL0023_332_SyncCell(unsafe { 
+    LWAL0023_332_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -16062,7 +16062,7 @@ unsafe fn __static_init_LWAL0023_332() -> LWAL0023_332_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -16095,7 +16095,7 @@ unsafe impl<T> Sync for LWAL0024_333_SyncCell<T> {}
 unsafe impl<T> Send for LWAL0024_333_SyncCell<T> {}
 
 unsafe fn __static_init_LWAL0024_333() -> LWAL0024_333_SyncCell<TemplateTypeClass> {
-    LWAL0024_333_SyncCell(unsafe { 
+    LWAL0024_333_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -16107,7 +16107,7 @@ unsafe fn __static_init_LWAL0024_333() -> LWAL0024_333_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -16140,7 +16140,7 @@ unsafe impl<T> Sync for LWAL0025_334_SyncCell<T> {}
 unsafe impl<T> Send for LWAL0025_334_SyncCell<T> {}
 
 unsafe fn __static_init_LWAL0025_334() -> LWAL0025_334_SyncCell<TemplateTypeClass> {
-    LWAL0025_334_SyncCell(unsafe { 
+    LWAL0025_334_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -16152,7 +16152,7 @@ unsafe fn __static_init_LWAL0025_334() -> LWAL0025_334_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -16185,7 +16185,7 @@ unsafe impl<T> Sync for LWAL0026_335_SyncCell<T> {}
 unsafe impl<T> Send for LWAL0026_335_SyncCell<T> {}
 
 unsafe fn __static_init_LWAL0026_335() -> LWAL0026_335_SyncCell<TemplateTypeClass> {
-    LWAL0026_335_SyncCell(unsafe { 
+    LWAL0026_335_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -16197,7 +16197,7 @@ unsafe fn __static_init_LWAL0026_335() -> LWAL0026_335_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -16230,7 +16230,7 @@ unsafe impl<T> Sync for LWAL0027_336_SyncCell<T> {}
 unsafe impl<T> Send for LWAL0027_336_SyncCell<T> {}
 
 unsafe fn __static_init_LWAL0027_336() -> LWAL0027_336_SyncCell<TemplateTypeClass> {
-    LWAL0027_336_SyncCell(unsafe { 
+    LWAL0027_336_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -16242,7 +16242,7 @@ unsafe fn __static_init_LWAL0027_336() -> LWAL0027_336_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -16275,7 +16275,7 @@ unsafe impl<T> Sync for STRP0001_337_SyncCell<T> {}
 unsafe impl<T> Send for STRP0001_337_SyncCell<T> {}
 
 unsafe fn __static_init_STRP0001_337() -> STRP0001_337_SyncCell<TemplateTypeClass> {
-    STRP0001_337_SyncCell(unsafe { 
+    STRP0001_337_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -16287,7 +16287,7 @@ unsafe fn __static_init_STRP0001_337() -> STRP0001_337_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -16320,7 +16320,7 @@ unsafe impl<T> Sync for STRP0002_338_SyncCell<T> {}
 unsafe impl<T> Send for STRP0002_338_SyncCell<T> {}
 
 unsafe fn __static_init_STRP0002_338() -> STRP0002_338_SyncCell<TemplateTypeClass> {
-    STRP0002_338_SyncCell(unsafe { 
+    STRP0002_338_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -16332,7 +16332,7 @@ unsafe fn __static_init_STRP0002_338() -> STRP0002_338_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -16365,7 +16365,7 @@ unsafe impl<T> Sync for STRP0003_339_SyncCell<T> {}
 unsafe impl<T> Send for STRP0003_339_SyncCell<T> {}
 
 unsafe fn __static_init_STRP0003_339() -> STRP0003_339_SyncCell<TemplateTypeClass> {
-    STRP0003_339_SyncCell(unsafe { 
+    STRP0003_339_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -16377,7 +16377,7 @@ unsafe fn __static_init_STRP0003_339() -> STRP0003_339_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -16410,7 +16410,7 @@ unsafe impl<T> Sync for STRP0004_340_SyncCell<T> {}
 unsafe impl<T> Send for STRP0004_340_SyncCell<T> {}
 
 unsafe fn __static_init_STRP0004_340() -> STRP0004_340_SyncCell<TemplateTypeClass> {
-    STRP0004_340_SyncCell(unsafe { 
+    STRP0004_340_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -16422,7 +16422,7 @@ unsafe fn __static_init_STRP0004_340() -> STRP0004_340_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -16455,7 +16455,7 @@ unsafe impl<T> Sync for STRP0005_341_SyncCell<T> {}
 unsafe impl<T> Send for STRP0005_341_SyncCell<T> {}
 
 unsafe fn __static_init_STRP0005_341() -> STRP0005_341_SyncCell<TemplateTypeClass> {
-    STRP0005_341_SyncCell(unsafe { 
+    STRP0005_341_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -16467,7 +16467,7 @@ unsafe fn __static_init_STRP0005_341() -> STRP0005_341_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -16500,7 +16500,7 @@ unsafe impl<T> Sync for STRP0006_342_SyncCell<T> {}
 unsafe impl<T> Send for STRP0006_342_SyncCell<T> {}
 
 unsafe fn __static_init_STRP0006_342() -> STRP0006_342_SyncCell<TemplateTypeClass> {
-    STRP0006_342_SyncCell(unsafe { 
+    STRP0006_342_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -16512,7 +16512,7 @@ unsafe fn __static_init_STRP0006_342() -> STRP0006_342_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -16545,7 +16545,7 @@ unsafe impl<T> Sync for STRP0007_343_SyncCell<T> {}
 unsafe impl<T> Send for STRP0007_343_SyncCell<T> {}
 
 unsafe fn __static_init_STRP0007_343() -> STRP0007_343_SyncCell<TemplateTypeClass> {
-    STRP0007_343_SyncCell(unsafe { 
+    STRP0007_343_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -16557,7 +16557,7 @@ unsafe fn __static_init_STRP0007_343() -> STRP0007_343_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -16590,7 +16590,7 @@ unsafe impl<T> Sync for STRP0008_344_SyncCell<T> {}
 unsafe impl<T> Send for STRP0008_344_SyncCell<T> {}
 
 unsafe fn __static_init_STRP0008_344() -> STRP0008_344_SyncCell<TemplateTypeClass> {
-    STRP0008_344_SyncCell(unsafe { 
+    STRP0008_344_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -16602,7 +16602,7 @@ unsafe fn __static_init_STRP0008_344() -> STRP0008_344_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -16635,7 +16635,7 @@ unsafe impl<T> Sync for STRP0009_345_SyncCell<T> {}
 unsafe impl<T> Send for STRP0009_345_SyncCell<T> {}
 
 unsafe fn __static_init_STRP0009_345() -> STRP0009_345_SyncCell<TemplateTypeClass> {
-    STRP0009_345_SyncCell(unsafe { 
+    STRP0009_345_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -16647,7 +16647,7 @@ unsafe fn __static_init_STRP0009_345() -> STRP0009_345_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -16680,7 +16680,7 @@ unsafe impl<T> Sync for STRP0010_346_SyncCell<T> {}
 unsafe impl<T> Send for STRP0010_346_SyncCell<T> {}
 
 unsafe fn __static_init_STRP0010_346() -> STRP0010_346_SyncCell<TemplateTypeClass> {
-    STRP0010_346_SyncCell(unsafe { 
+    STRP0010_346_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -16692,7 +16692,7 @@ unsafe fn __static_init_STRP0010_346() -> STRP0010_346_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -16725,7 +16725,7 @@ unsafe impl<T> Sync for STRP0011_347_SyncCell<T> {}
 unsafe impl<T> Send for STRP0011_347_SyncCell<T> {}
 
 unsafe fn __static_init_STRP0011_347() -> STRP0011_347_SyncCell<TemplateTypeClass> {
-    STRP0011_347_SyncCell(unsafe { 
+    STRP0011_347_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -16737,7 +16737,7 @@ unsafe fn __static_init_STRP0011_347() -> STRP0011_347_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -16770,7 +16770,7 @@ unsafe impl<T> Sync for WALL0001_348_SyncCell<T> {}
 unsafe impl<T> Send for WALL0001_348_SyncCell<T> {}
 
 unsafe fn __static_init_WALL0001_348() -> WALL0001_348_SyncCell<TemplateTypeClass> {
-    WALL0001_348_SyncCell(unsafe { 
+    WALL0001_348_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -16782,7 +16782,7 @@ unsafe fn __static_init_WALL0001_348() -> WALL0001_348_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -16815,7 +16815,7 @@ unsafe impl<T> Sync for WALL0002_349_SyncCell<T> {}
 unsafe impl<T> Send for WALL0002_349_SyncCell<T> {}
 
 unsafe fn __static_init_WALL0002_349() -> WALL0002_349_SyncCell<TemplateTypeClass> {
-    WALL0002_349_SyncCell(unsafe { 
+    WALL0002_349_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -16827,7 +16827,7 @@ unsafe fn __static_init_WALL0002_349() -> WALL0002_349_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -16860,7 +16860,7 @@ unsafe impl<T> Sync for WALL0003_350_SyncCell<T> {}
 unsafe impl<T> Send for WALL0003_350_SyncCell<T> {}
 
 unsafe fn __static_init_WALL0003_350() -> WALL0003_350_SyncCell<TemplateTypeClass> {
-    WALL0003_350_SyncCell(unsafe { 
+    WALL0003_350_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -16872,7 +16872,7 @@ unsafe fn __static_init_WALL0003_350() -> WALL0003_350_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -16905,7 +16905,7 @@ unsafe impl<T> Sync for WALL0004_351_SyncCell<T> {}
 unsafe impl<T> Send for WALL0004_351_SyncCell<T> {}
 
 unsafe fn __static_init_WALL0004_351() -> WALL0004_351_SyncCell<TemplateTypeClass> {
-    WALL0004_351_SyncCell(unsafe { 
+    WALL0004_351_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -16917,7 +16917,7 @@ unsafe fn __static_init_WALL0004_351() -> WALL0004_351_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -16950,7 +16950,7 @@ unsafe impl<T> Sync for WALL0005_352_SyncCell<T> {}
 unsafe impl<T> Send for WALL0005_352_SyncCell<T> {}
 
 unsafe fn __static_init_WALL0005_352() -> WALL0005_352_SyncCell<TemplateTypeClass> {
-    WALL0005_352_SyncCell(unsafe { 
+    WALL0005_352_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -16962,7 +16962,7 @@ unsafe fn __static_init_WALL0005_352() -> WALL0005_352_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -16995,7 +16995,7 @@ unsafe impl<T> Sync for WALL0006_353_SyncCell<T> {}
 unsafe impl<T> Send for WALL0006_353_SyncCell<T> {}
 
 unsafe fn __static_init_WALL0006_353() -> WALL0006_353_SyncCell<TemplateTypeClass> {
-    WALL0006_353_SyncCell(unsafe { 
+    WALL0006_353_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -17007,7 +17007,7 @@ unsafe fn __static_init_WALL0006_353() -> WALL0006_353_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -17040,7 +17040,7 @@ unsafe impl<T> Sync for WALL0007_354_SyncCell<T> {}
 unsafe impl<T> Send for WALL0007_354_SyncCell<T> {}
 
 unsafe fn __static_init_WALL0007_354() -> WALL0007_354_SyncCell<TemplateTypeClass> {
-    WALL0007_354_SyncCell(unsafe { 
+    WALL0007_354_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -17052,7 +17052,7 @@ unsafe fn __static_init_WALL0007_354() -> WALL0007_354_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -17085,7 +17085,7 @@ unsafe impl<T> Sync for WALL0008_355_SyncCell<T> {}
 unsafe impl<T> Send for WALL0008_355_SyncCell<T> {}
 
 unsafe fn __static_init_WALL0008_355() -> WALL0008_355_SyncCell<TemplateTypeClass> {
-    WALL0008_355_SyncCell(unsafe { 
+    WALL0008_355_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -17097,7 +17097,7 @@ unsafe fn __static_init_WALL0008_355() -> WALL0008_355_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -17130,7 +17130,7 @@ unsafe impl<T> Sync for WALL0009_356_SyncCell<T> {}
 unsafe impl<T> Send for WALL0009_356_SyncCell<T> {}
 
 unsafe fn __static_init_WALL0009_356() -> WALL0009_356_SyncCell<TemplateTypeClass> {
-    WALL0009_356_SyncCell(unsafe { 
+    WALL0009_356_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -17142,7 +17142,7 @@ unsafe fn __static_init_WALL0009_356() -> WALL0009_356_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -17175,7 +17175,7 @@ unsafe impl<T> Sync for WALL0010_357_SyncCell<T> {}
 unsafe impl<T> Send for WALL0010_357_SyncCell<T> {}
 
 unsafe fn __static_init_WALL0010_357() -> WALL0010_357_SyncCell<TemplateTypeClass> {
-    WALL0010_357_SyncCell(unsafe { 
+    WALL0010_357_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -17187,7 +17187,7 @@ unsafe fn __static_init_WALL0010_357() -> WALL0010_357_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -17220,7 +17220,7 @@ unsafe impl<T> Sync for WALL0011_358_SyncCell<T> {}
 unsafe impl<T> Send for WALL0011_358_SyncCell<T> {}
 
 unsafe fn __static_init_WALL0011_358() -> WALL0011_358_SyncCell<TemplateTypeClass> {
-    WALL0011_358_SyncCell(unsafe { 
+    WALL0011_358_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -17232,7 +17232,7 @@ unsafe fn __static_init_WALL0011_358() -> WALL0011_358_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -17265,7 +17265,7 @@ unsafe impl<T> Sync for WALL0012_359_SyncCell<T> {}
 unsafe impl<T> Send for WALL0012_359_SyncCell<T> {}
 
 unsafe fn __static_init_WALL0012_359() -> WALL0012_359_SyncCell<TemplateTypeClass> {
-    WALL0012_359_SyncCell(unsafe { 
+    WALL0012_359_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -17277,7 +17277,7 @@ unsafe fn __static_init_WALL0012_359() -> WALL0012_359_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -17310,7 +17310,7 @@ unsafe impl<T> Sync for WALL0013_360_SyncCell<T> {}
 unsafe impl<T> Send for WALL0013_360_SyncCell<T> {}
 
 unsafe fn __static_init_WALL0013_360() -> WALL0013_360_SyncCell<TemplateTypeClass> {
-    WALL0013_360_SyncCell(unsafe { 
+    WALL0013_360_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -17322,7 +17322,7 @@ unsafe fn __static_init_WALL0013_360() -> WALL0013_360_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -17355,7 +17355,7 @@ unsafe impl<T> Sync for WALL0014_361_SyncCell<T> {}
 unsafe impl<T> Send for WALL0014_361_SyncCell<T> {}
 
 unsafe fn __static_init_WALL0014_361() -> WALL0014_361_SyncCell<TemplateTypeClass> {
-    WALL0014_361_SyncCell(unsafe { 
+    WALL0014_361_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -17367,7 +17367,7 @@ unsafe fn __static_init_WALL0014_361() -> WALL0014_361_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -17400,7 +17400,7 @@ unsafe impl<T> Sync for WALL0015_362_SyncCell<T> {}
 unsafe impl<T> Send for WALL0015_362_SyncCell<T> {}
 
 unsafe fn __static_init_WALL0015_362() -> WALL0015_362_SyncCell<TemplateTypeClass> {
-    WALL0015_362_SyncCell(unsafe { 
+    WALL0015_362_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -17412,7 +17412,7 @@ unsafe fn __static_init_WALL0015_362() -> WALL0015_362_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -17445,7 +17445,7 @@ unsafe impl<T> Sync for WALL0016_363_SyncCell<T> {}
 unsafe impl<T> Send for WALL0016_363_SyncCell<T> {}
 
 unsafe fn __static_init_WALL0016_363() -> WALL0016_363_SyncCell<TemplateTypeClass> {
-    WALL0016_363_SyncCell(unsafe { 
+    WALL0016_363_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -17457,7 +17457,7 @@ unsafe fn __static_init_WALL0016_363() -> WALL0016_363_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -17490,7 +17490,7 @@ unsafe impl<T> Sync for WALL0017_364_SyncCell<T> {}
 unsafe impl<T> Send for WALL0017_364_SyncCell<T> {}
 
 unsafe fn __static_init_WALL0017_364() -> WALL0017_364_SyncCell<TemplateTypeClass> {
-    WALL0017_364_SyncCell(unsafe { 
+    WALL0017_364_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -17502,7 +17502,7 @@ unsafe fn __static_init_WALL0017_364() -> WALL0017_364_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -17535,7 +17535,7 @@ unsafe impl<T> Sync for WALL0018_365_SyncCell<T> {}
 unsafe impl<T> Send for WALL0018_365_SyncCell<T> {}
 
 unsafe fn __static_init_WALL0018_365() -> WALL0018_365_SyncCell<TemplateTypeClass> {
-    WALL0018_365_SyncCell(unsafe { 
+    WALL0018_365_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -17547,7 +17547,7 @@ unsafe fn __static_init_WALL0018_365() -> WALL0018_365_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -17580,7 +17580,7 @@ unsafe impl<T> Sync for WALL0019_366_SyncCell<T> {}
 unsafe impl<T> Send for WALL0019_366_SyncCell<T> {}
 
 unsafe fn __static_init_WALL0019_366() -> WALL0019_366_SyncCell<TemplateTypeClass> {
-    WALL0019_366_SyncCell(unsafe { 
+    WALL0019_366_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -17592,7 +17592,7 @@ unsafe fn __static_init_WALL0019_366() -> WALL0019_366_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -17625,7 +17625,7 @@ unsafe impl<T> Sync for WALL0020_367_SyncCell<T> {}
 unsafe impl<T> Send for WALL0020_367_SyncCell<T> {}
 
 unsafe fn __static_init_WALL0020_367() -> WALL0020_367_SyncCell<TemplateTypeClass> {
-    WALL0020_367_SyncCell(unsafe { 
+    WALL0020_367_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -17637,7 +17637,7 @@ unsafe fn __static_init_WALL0020_367() -> WALL0020_367_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -17670,7 +17670,7 @@ unsafe impl<T> Sync for WALL0021_368_SyncCell<T> {}
 unsafe impl<T> Send for WALL0021_368_SyncCell<T> {}
 
 unsafe fn __static_init_WALL0021_368() -> WALL0021_368_SyncCell<TemplateTypeClass> {
-    WALL0021_368_SyncCell(unsafe { 
+    WALL0021_368_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -17682,7 +17682,7 @@ unsafe fn __static_init_WALL0021_368() -> WALL0021_368_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -17715,7 +17715,7 @@ unsafe impl<T> Sync for WALL0022_369_SyncCell<T> {}
 unsafe impl<T> Send for WALL0022_369_SyncCell<T> {}
 
 unsafe fn __static_init_WALL0022_369() -> WALL0022_369_SyncCell<TemplateTypeClass> {
-    WALL0022_369_SyncCell(unsafe { 
+    WALL0022_369_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -17727,7 +17727,7 @@ unsafe fn __static_init_WALL0022_369() -> WALL0022_369_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -17760,7 +17760,7 @@ unsafe impl<T> Sync for WALL0023_370_SyncCell<T> {}
 unsafe impl<T> Send for WALL0023_370_SyncCell<T> {}
 
 unsafe fn __static_init_WALL0023_370() -> WALL0023_370_SyncCell<TemplateTypeClass> {
-    WALL0023_370_SyncCell(unsafe { 
+    WALL0023_370_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -17772,7 +17772,7 @@ unsafe fn __static_init_WALL0023_370() -> WALL0023_370_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -17805,7 +17805,7 @@ unsafe impl<T> Sync for WALL0024_371_SyncCell<T> {}
 unsafe impl<T> Send for WALL0024_371_SyncCell<T> {}
 
 unsafe fn __static_init_WALL0024_371() -> WALL0024_371_SyncCell<TemplateTypeClass> {
-    WALL0024_371_SyncCell(unsafe { 
+    WALL0024_371_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -17817,7 +17817,7 @@ unsafe fn __static_init_WALL0024_371() -> WALL0024_371_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -17850,7 +17850,7 @@ unsafe impl<T> Sync for WALL0025_372_SyncCell<T> {}
 unsafe impl<T> Send for WALL0025_372_SyncCell<T> {}
 
 unsafe fn __static_init_WALL0025_372() -> WALL0025_372_SyncCell<TemplateTypeClass> {
-    WALL0025_372_SyncCell(unsafe { 
+    WALL0025_372_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -17862,7 +17862,7 @@ unsafe fn __static_init_WALL0025_372() -> WALL0025_372_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -17895,7 +17895,7 @@ unsafe impl<T> Sync for WALL0026_373_SyncCell<T> {}
 unsafe impl<T> Send for WALL0026_373_SyncCell<T> {}
 
 unsafe fn __static_init_WALL0026_373() -> WALL0026_373_SyncCell<TemplateTypeClass> {
-    WALL0026_373_SyncCell(unsafe { 
+    WALL0026_373_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -17907,7 +17907,7 @@ unsafe fn __static_init_WALL0026_373() -> WALL0026_373_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -17940,7 +17940,7 @@ unsafe impl<T> Sync for WALL0027_374_SyncCell<T> {}
 unsafe impl<T> Send for WALL0027_374_SyncCell<T> {}
 
 unsafe fn __static_init_WALL0027_374() -> WALL0027_374_SyncCell<TemplateTypeClass> {
-    WALL0027_374_SyncCell(unsafe { 
+    WALL0027_374_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -17952,7 +17952,7 @@ unsafe fn __static_init_WALL0027_374() -> WALL0027_374_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -17985,7 +17985,7 @@ unsafe impl<T> Sync for WALL0028_375_SyncCell<T> {}
 unsafe impl<T> Send for WALL0028_375_SyncCell<T> {}
 
 unsafe fn __static_init_WALL0028_375() -> WALL0028_375_SyncCell<TemplateTypeClass> {
-    WALL0028_375_SyncCell(unsafe { 
+    WALL0028_375_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -17997,7 +17997,7 @@ unsafe fn __static_init_WALL0028_375() -> WALL0028_375_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -18030,7 +18030,7 @@ unsafe impl<T> Sync for WALL0029_376_SyncCell<T> {}
 unsafe impl<T> Send for WALL0029_376_SyncCell<T> {}
 
 unsafe fn __static_init_WALL0029_376() -> WALL0029_376_SyncCell<TemplateTypeClass> {
-    WALL0029_376_SyncCell(unsafe { 
+    WALL0029_376_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -18042,7 +18042,7 @@ unsafe fn __static_init_WALL0029_376() -> WALL0029_376_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -18075,7 +18075,7 @@ unsafe impl<T> Sync for WALL0030_377_SyncCell<T> {}
 unsafe impl<T> Send for WALL0030_377_SyncCell<T> {}
 
 unsafe fn __static_init_WALL0030_377() -> WALL0030_377_SyncCell<TemplateTypeClass> {
-    WALL0030_377_SyncCell(unsafe { 
+    WALL0030_377_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -18087,7 +18087,7 @@ unsafe fn __static_init_WALL0030_377() -> WALL0030_377_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -18120,7 +18120,7 @@ unsafe impl<T> Sync for WALL0031_378_SyncCell<T> {}
 unsafe impl<T> Send for WALL0031_378_SyncCell<T> {}
 
 unsafe fn __static_init_WALL0031_378() -> WALL0031_378_SyncCell<TemplateTypeClass> {
-    WALL0031_378_SyncCell(unsafe { 
+    WALL0031_378_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -18132,7 +18132,7 @@ unsafe fn __static_init_WALL0031_378() -> WALL0031_378_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -18165,7 +18165,7 @@ unsafe impl<T> Sync for WALL0032_379_SyncCell<T> {}
 unsafe impl<T> Send for WALL0032_379_SyncCell<T> {}
 
 unsafe fn __static_init_WALL0032_379() -> WALL0032_379_SyncCell<TemplateTypeClass> {
-    WALL0032_379_SyncCell(unsafe { 
+    WALL0032_379_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -18177,7 +18177,7 @@ unsafe fn __static_init_WALL0032_379() -> WALL0032_379_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -18210,7 +18210,7 @@ unsafe impl<T> Sync for WALL0033_380_SyncCell<T> {}
 unsafe impl<T> Send for WALL0033_380_SyncCell<T> {}
 
 unsafe fn __static_init_WALL0033_380() -> WALL0033_380_SyncCell<TemplateTypeClass> {
-    WALL0033_380_SyncCell(unsafe { 
+    WALL0033_380_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -18222,7 +18222,7 @@ unsafe fn __static_init_WALL0033_380() -> WALL0033_380_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -18255,7 +18255,7 @@ unsafe impl<T> Sync for WALL0034_381_SyncCell<T> {}
 unsafe impl<T> Send for WALL0034_381_SyncCell<T> {}
 
 unsafe fn __static_init_WALL0034_381() -> WALL0034_381_SyncCell<TemplateTypeClass> {
-    WALL0034_381_SyncCell(unsafe { 
+    WALL0034_381_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -18267,7 +18267,7 @@ unsafe fn __static_init_WALL0034_381() -> WALL0034_381_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -18300,7 +18300,7 @@ unsafe impl<T> Sync for WALL0035_382_SyncCell<T> {}
 unsafe impl<T> Send for WALL0035_382_SyncCell<T> {}
 
 unsafe fn __static_init_WALL0035_382() -> WALL0035_382_SyncCell<TemplateTypeClass> {
-    WALL0035_382_SyncCell(unsafe { 
+    WALL0035_382_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -18312,7 +18312,7 @@ unsafe fn __static_init_WALL0035_382() -> WALL0035_382_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -18345,7 +18345,7 @@ unsafe impl<T> Sync for WALL0036_383_SyncCell<T> {}
 unsafe impl<T> Send for WALL0036_383_SyncCell<T> {}
 
 unsafe fn __static_init_WALL0036_383() -> WALL0036_383_SyncCell<TemplateTypeClass> {
-    WALL0036_383_SyncCell(unsafe { 
+    WALL0036_383_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -18357,7 +18357,7 @@ unsafe fn __static_init_WALL0036_383() -> WALL0036_383_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -18390,7 +18390,7 @@ unsafe impl<T> Sync for WALL0037_384_SyncCell<T> {}
 unsafe impl<T> Send for WALL0037_384_SyncCell<T> {}
 
 unsafe fn __static_init_WALL0037_384() -> WALL0037_384_SyncCell<TemplateTypeClass> {
-    WALL0037_384_SyncCell(unsafe { 
+    WALL0037_384_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -18402,7 +18402,7 @@ unsafe fn __static_init_WALL0037_384() -> WALL0037_384_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -18435,7 +18435,7 @@ unsafe impl<T> Sync for WALL0038_385_SyncCell<T> {}
 unsafe impl<T> Send for WALL0038_385_SyncCell<T> {}
 
 unsafe fn __static_init_WALL0038_385() -> WALL0038_385_SyncCell<TemplateTypeClass> {
-    WALL0038_385_SyncCell(unsafe { 
+    WALL0038_385_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -18447,7 +18447,7 @@ unsafe fn __static_init_WALL0038_385() -> WALL0038_385_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -18480,7 +18480,7 @@ unsafe impl<T> Sync for WALL0039_386_SyncCell<T> {}
 unsafe impl<T> Send for WALL0039_386_SyncCell<T> {}
 
 unsafe fn __static_init_WALL0039_386() -> WALL0039_386_SyncCell<TemplateTypeClass> {
-    WALL0039_386_SyncCell(unsafe { 
+    WALL0039_386_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -18492,7 +18492,7 @@ unsafe fn __static_init_WALL0039_386() -> WALL0039_386_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -18525,7 +18525,7 @@ unsafe impl<T> Sync for WALL0040_387_SyncCell<T> {}
 unsafe impl<T> Send for WALL0040_387_SyncCell<T> {}
 
 unsafe fn __static_init_WALL0040_387() -> WALL0040_387_SyncCell<TemplateTypeClass> {
-    WALL0040_387_SyncCell(unsafe { 
+    WALL0040_387_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -18537,7 +18537,7 @@ unsafe fn __static_init_WALL0040_387() -> WALL0040_387_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -18570,7 +18570,7 @@ unsafe impl<T> Sync for WALL0041_388_SyncCell<T> {}
 unsafe impl<T> Send for WALL0041_388_SyncCell<T> {}
 
 unsafe fn __static_init_WALL0041_388() -> WALL0041_388_SyncCell<TemplateTypeClass> {
-    WALL0041_388_SyncCell(unsafe { 
+    WALL0041_388_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -18582,7 +18582,7 @@ unsafe fn __static_init_WALL0041_388() -> WALL0041_388_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -18615,7 +18615,7 @@ unsafe impl<T> Sync for WALL0042_389_SyncCell<T> {}
 unsafe impl<T> Send for WALL0042_389_SyncCell<T> {}
 
 unsafe fn __static_init_WALL0042_389() -> WALL0042_389_SyncCell<TemplateTypeClass> {
-    WALL0042_389_SyncCell(unsafe { 
+    WALL0042_389_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -18627,7 +18627,7 @@ unsafe fn __static_init_WALL0042_389() -> WALL0042_389_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -18660,7 +18660,7 @@ unsafe impl<T> Sync for WALL0043_390_SyncCell<T> {}
 unsafe impl<T> Send for WALL0043_390_SyncCell<T> {}
 
 unsafe fn __static_init_WALL0043_390() -> WALL0043_390_SyncCell<TemplateTypeClass> {
-    WALL0043_390_SyncCell(unsafe { 
+    WALL0043_390_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -18672,7 +18672,7 @@ unsafe fn __static_init_WALL0043_390() -> WALL0043_390_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -18705,7 +18705,7 @@ unsafe impl<T> Sync for WALL0044_391_SyncCell<T> {}
 unsafe impl<T> Send for WALL0044_391_SyncCell<T> {}
 
 unsafe fn __static_init_WALL0044_391() -> WALL0044_391_SyncCell<TemplateTypeClass> {
-    WALL0044_391_SyncCell(unsafe { 
+    WALL0044_391_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -18717,7 +18717,7 @@ unsafe fn __static_init_WALL0044_391() -> WALL0044_391_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -18750,7 +18750,7 @@ unsafe impl<T> Sync for WALL0045_392_SyncCell<T> {}
 unsafe impl<T> Send for WALL0045_392_SyncCell<T> {}
 
 unsafe fn __static_init_WALL0045_392() -> WALL0045_392_SyncCell<TemplateTypeClass> {
-    WALL0045_392_SyncCell(unsafe { 
+    WALL0045_392_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -18762,7 +18762,7 @@ unsafe fn __static_init_WALL0045_392() -> WALL0045_392_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -18795,7 +18795,7 @@ unsafe impl<T> Sync for WALL0046_393_SyncCell<T> {}
 unsafe impl<T> Send for WALL0046_393_SyncCell<T> {}
 
 unsafe fn __static_init_WALL0046_393() -> WALL0046_393_SyncCell<TemplateTypeClass> {
-    WALL0046_393_SyncCell(unsafe { 
+    WALL0046_393_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -18807,7 +18807,7 @@ unsafe fn __static_init_WALL0046_393() -> WALL0046_393_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -18840,7 +18840,7 @@ unsafe impl<T> Sync for WALL0047_394_SyncCell<T> {}
 unsafe impl<T> Send for WALL0047_394_SyncCell<T> {}
 
 unsafe fn __static_init_WALL0047_394() -> WALL0047_394_SyncCell<TemplateTypeClass> {
-    WALL0047_394_SyncCell(unsafe { 
+    WALL0047_394_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -18852,7 +18852,7 @@ unsafe fn __static_init_WALL0047_394() -> WALL0047_394_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -18885,7 +18885,7 @@ unsafe impl<T> Sync for WALL0048_395_SyncCell<T> {}
 unsafe impl<T> Send for WALL0048_395_SyncCell<T> {}
 
 unsafe fn __static_init_WALL0048_395() -> WALL0048_395_SyncCell<TemplateTypeClass> {
-    WALL0048_395_SyncCell(unsafe { 
+    WALL0048_395_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -18897,7 +18897,7 @@ unsafe fn __static_init_WALL0048_395() -> WALL0048_395_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -18930,7 +18930,7 @@ unsafe impl<T> Sync for WALL0049_396_SyncCell<T> {}
 unsafe impl<T> Send for WALL0049_396_SyncCell<T> {}
 
 unsafe fn __static_init_WALL0049_396() -> WALL0049_396_SyncCell<TemplateTypeClass> {
-    WALL0049_396_SyncCell(unsafe { 
+    WALL0049_396_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -18942,7 +18942,7 @@ unsafe fn __static_init_WALL0049_396() -> WALL0049_396_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -18975,7 +18975,7 @@ unsafe impl<T> Sync for Xtra0001_397_SyncCell<T> {}
 unsafe impl<T> Send for Xtra0001_397_SyncCell<T> {}
 
 unsafe fn __static_init_Xtra0001_397() -> Xtra0001_397_SyncCell<TemplateTypeClass> {
-    Xtra0001_397_SyncCell(unsafe { 
+    Xtra0001_397_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -18987,7 +18987,7 @@ unsafe fn __static_init_Xtra0001_397() -> Xtra0001_397_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -19020,7 +19020,7 @@ unsafe impl<T> Sync for Xtra0002_398_SyncCell<T> {}
 unsafe impl<T> Send for Xtra0002_398_SyncCell<T> {}
 
 unsafe fn __static_init_Xtra0002_398() -> Xtra0002_398_SyncCell<TemplateTypeClass> {
-    Xtra0002_398_SyncCell(unsafe { 
+    Xtra0002_398_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -19032,7 +19032,7 @@ unsafe fn __static_init_Xtra0002_398() -> Xtra0002_398_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -19065,7 +19065,7 @@ unsafe impl<T> Sync for Xtra0003_399_SyncCell<T> {}
 unsafe impl<T> Send for Xtra0003_399_SyncCell<T> {}
 
 unsafe fn __static_init_Xtra0003_399() -> Xtra0003_399_SyncCell<TemplateTypeClass> {
-    Xtra0003_399_SyncCell(unsafe { 
+    Xtra0003_399_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -19077,7 +19077,7 @@ unsafe fn __static_init_Xtra0003_399() -> Xtra0003_399_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -19110,7 +19110,7 @@ unsafe impl<T> Sync for Xtra0004_400_SyncCell<T> {}
 unsafe impl<T> Send for Xtra0004_400_SyncCell<T> {}
 
 unsafe fn __static_init_Xtra0004_400() -> Xtra0004_400_SyncCell<TemplateTypeClass> {
-    Xtra0004_400_SyncCell(unsafe { 
+    Xtra0004_400_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -19122,7 +19122,7 @@ unsafe fn __static_init_Xtra0004_400() -> Xtra0004_400_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -19155,7 +19155,7 @@ unsafe impl<T> Sync for Xtra0005_401_SyncCell<T> {}
 unsafe impl<T> Send for Xtra0005_401_SyncCell<T> {}
 
 unsafe fn __static_init_Xtra0005_401() -> Xtra0005_401_SyncCell<TemplateTypeClass> {
-    Xtra0005_401_SyncCell(unsafe { 
+    Xtra0005_401_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -19167,7 +19167,7 @@ unsafe fn __static_init_Xtra0005_401() -> Xtra0005_401_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -19200,7 +19200,7 @@ unsafe impl<T> Sync for Xtra0006_402_SyncCell<T> {}
 unsafe impl<T> Send for Xtra0006_402_SyncCell<T> {}
 
 unsafe fn __static_init_Xtra0006_402() -> Xtra0006_402_SyncCell<TemplateTypeClass> {
-    Xtra0006_402_SyncCell(unsafe { 
+    Xtra0006_402_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -19212,7 +19212,7 @@ unsafe fn __static_init_Xtra0006_402() -> Xtra0006_402_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -19245,7 +19245,7 @@ unsafe impl<T> Sync for Xtra0007_403_SyncCell<T> {}
 unsafe impl<T> Send for Xtra0007_403_SyncCell<T> {}
 
 unsafe fn __static_init_Xtra0007_403() -> Xtra0007_403_SyncCell<TemplateTypeClass> {
-    Xtra0007_403_SyncCell(unsafe { 
+    Xtra0007_403_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -19257,7 +19257,7 @@ unsafe fn __static_init_Xtra0007_403() -> Xtra0007_403_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -19290,7 +19290,7 @@ unsafe impl<T> Sync for Xtra0008_404_SyncCell<T> {}
 unsafe impl<T> Send for Xtra0008_404_SyncCell<T> {}
 
 unsafe fn __static_init_Xtra0008_404() -> Xtra0008_404_SyncCell<TemplateTypeClass> {
-    Xtra0008_404_SyncCell(unsafe { 
+    Xtra0008_404_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -19302,7 +19302,7 @@ unsafe fn __static_init_Xtra0008_404() -> Xtra0008_404_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -19335,7 +19335,7 @@ unsafe impl<T> Sync for Xtra0009_405_SyncCell<T> {}
 unsafe impl<T> Send for Xtra0009_405_SyncCell<T> {}
 
 unsafe fn __static_init_Xtra0009_405() -> Xtra0009_405_SyncCell<TemplateTypeClass> {
-    Xtra0009_405_SyncCell(unsafe { 
+    Xtra0009_405_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -19347,7 +19347,7 @@ unsafe fn __static_init_Xtra0009_405() -> Xtra0009_405_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -19380,7 +19380,7 @@ unsafe impl<T> Sync for Xtra0010_406_SyncCell<T> {}
 unsafe impl<T> Send for Xtra0010_406_SyncCell<T> {}
 
 unsafe fn __static_init_Xtra0010_406() -> Xtra0010_406_SyncCell<TemplateTypeClass> {
-    Xtra0010_406_SyncCell(unsafe { 
+    Xtra0010_406_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -19392,7 +19392,7 @@ unsafe fn __static_init_Xtra0010_406() -> Xtra0010_406_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -19425,7 +19425,7 @@ unsafe impl<T> Sync for Xtra0011_407_SyncCell<T> {}
 unsafe impl<T> Send for Xtra0011_407_SyncCell<T> {}
 
 unsafe fn __static_init_Xtra0011_407() -> Xtra0011_407_SyncCell<TemplateTypeClass> {
-    Xtra0011_407_SyncCell(unsafe { 
+    Xtra0011_407_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -19437,7 +19437,7 @@ unsafe fn __static_init_Xtra0011_407() -> Xtra0011_407_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -19470,7 +19470,7 @@ unsafe impl<T> Sync for Xtra0012_408_SyncCell<T> {}
 unsafe impl<T> Send for Xtra0012_408_SyncCell<T> {}
 
 unsafe fn __static_init_Xtra0012_408() -> Xtra0012_408_SyncCell<TemplateTypeClass> {
-    Xtra0012_408_SyncCell(unsafe { 
+    Xtra0012_408_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -19482,7 +19482,7 @@ unsafe fn __static_init_Xtra0012_408() -> Xtra0012_408_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -19515,7 +19515,7 @@ unsafe impl<T> Sync for Xtra0013_409_SyncCell<T> {}
 unsafe impl<T> Send for Xtra0013_409_SyncCell<T> {}
 
 unsafe fn __static_init_Xtra0013_409() -> Xtra0013_409_SyncCell<TemplateTypeClass> {
-    Xtra0013_409_SyncCell(unsafe { 
+    Xtra0013_409_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -19527,7 +19527,7 @@ unsafe fn __static_init_Xtra0013_409() -> Xtra0013_409_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -19560,7 +19560,7 @@ unsafe impl<T> Sync for Xtra0014_410_SyncCell<T> {}
 unsafe impl<T> Send for Xtra0014_410_SyncCell<T> {}
 
 unsafe fn __static_init_Xtra0014_410() -> Xtra0014_410_SyncCell<TemplateTypeClass> {
-    Xtra0014_410_SyncCell(unsafe { 
+    Xtra0014_410_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -19572,7 +19572,7 @@ unsafe fn __static_init_Xtra0014_410() -> Xtra0014_410_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -19605,7 +19605,7 @@ unsafe impl<T> Sync for Xtra0015_411_SyncCell<T> {}
 unsafe impl<T> Send for Xtra0015_411_SyncCell<T> {}
 
 unsafe fn __static_init_Xtra0015_411() -> Xtra0015_411_SyncCell<TemplateTypeClass> {
-    Xtra0015_411_SyncCell(unsafe { 
+    Xtra0015_411_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -19617,7 +19617,7 @@ unsafe fn __static_init_Xtra0015_411() -> Xtra0015_411_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -19650,7 +19650,7 @@ unsafe impl<T> Sync for Xtra0016_412_SyncCell<T> {}
 unsafe impl<T> Send for Xtra0016_412_SyncCell<T> {}
 
 unsafe fn __static_init_Xtra0016_412() -> Xtra0016_412_SyncCell<TemplateTypeClass> {
-    Xtra0016_412_SyncCell(unsafe { 
+    Xtra0016_412_SyncCell(unsafe {
         {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
             TemplateTypeClass::construct(
@@ -19662,7 +19662,7 @@ unsafe fn __static_init_Xtra0016_412() -> Xtra0016_412_SyncCell<TemplateTypeClas
             );
             __v
         }
-    
+
     })
 }
 
@@ -20081,7 +20081,7 @@ unsafe impl<T> Sync for _land_414_SyncCell<T> {}
 unsafe impl<T> Send for _land_414_SyncCell<T> {}
 
 unsafe fn __static_init__land_414() -> _land_414_SyncCell<[LandType; 16]> {
-    _land_414_SyncCell(unsafe { 
+    _land_414_SyncCell(unsafe {
     [
         LandType_LAND_CLEAR,
         LandType_LAND_CLEAR,
@@ -20134,7 +20134,7 @@ unsafe impl<T> Sync for _occupy_416_SyncCell<T> {}
 unsafe impl<T> Send for _occupy_416_SyncCell<T> {}
 
 unsafe fn __static_init__occupy_416() -> _occupy_416_SyncCell<[i16; 109]> {
-    _occupy_416_SyncCell(unsafe {  [0_i16; 109] 
+    _occupy_416_SyncCell(unsafe {  [0_i16; 109]
     })
 }
 
@@ -20183,7 +20183,7 @@ unsafe impl<T> Sync for Theaters_0_SyncCell<T> {}
 unsafe impl<T> Send for Theaters_0_SyncCell<T> {}
 
 unsafe fn __static_init_Theaters_0() -> Theaters_0_SyncCell<[TheaterDataType; 3]> {
-    Theaters_0_SyncCell(unsafe { 
+    Theaters_0_SyncCell(unsafe {
         [
             TheaterDataType {
                 Name: std::mem::transmute(*b"TEMPERATE\0\0\0\0\0\0\0"),
@@ -20201,7 +20201,7 @@ unsafe fn __static_init_Theaters_0() -> Theaters_0_SyncCell<[TheaterDataType; 3]
                 Suffix: std::mem::transmute(*b"INT\0"),
             },
         ]
-    
+
     })
 }
 
@@ -20234,7 +20234,7 @@ unsafe impl<T> Sync for CDATA_MAP_417_SyncCell<T> {}
 unsafe impl<T> Send for CDATA_MAP_417_SyncCell<T> {}
 
 unsafe fn __static_init_CDATA_MAP_417() -> CDATA_MAP_417_SyncCell<[u8; 104]> {
-    CDATA_MAP_417_SyncCell(unsafe {  [0_u8; 104] 
+    CDATA_MAP_417_SyncCell(unsafe {  [0_u8; 104]
     })
 }
 
@@ -20267,7 +20267,7 @@ unsafe impl<T> Sync for CDATA_CONTROL_418_SyncCell<T> {}
 unsafe impl<T> Send for CDATA_CONTROL_418_SyncCell<T> {}
 
 unsafe fn __static_init_CDATA_CONTROL_418() -> CDATA_CONTROL_418_SyncCell<[u8; 16]> {
-    CDATA_CONTROL_418_SyncCell(unsafe {  [0_u8; 16] 
+    CDATA_CONTROL_418_SyncCell(unsafe {  [0_u8; 16]
     })
 }
 
@@ -20301,16 +20301,16 @@ unsafe impl<T> Sync for TemplateTypes_11_SyncCell<T> {}
 unsafe impl<T> Send for TemplateTypes_11_SyncCell<T> {}
 
 unsafe fn __static_init_TemplateTypes_11() -> TemplateTypes_11_SyncCell<TemplateHeap> {
-    TemplateTypes_11_SyncCell(unsafe { 
+    TemplateTypes_11_SyncCell(unsafe {
         {
             let mut __v: TemplateHeap = std::mem::zeroed();
             for __slot in 0..__v.FreeFlag.len() {
                 __v.FreeFlag[__slot] = true;
             }
-            
+
             __v
         }
-    
+
     })
 }
 
@@ -20344,7 +20344,7 @@ unsafe impl<T> Sync for CdataCreateCalls_7_SyncCell<T> {}
 unsafe impl<T> Send for CdataCreateCalls_7_SyncCell<T> {}
 
 unsafe fn __static_init_CdataCreateCalls_7() -> CdataCreateCalls_7_SyncCell<i32> {
-    CdataCreateCalls_7_SyncCell(unsafe {  0 
+    CdataCreateCalls_7_SyncCell(unsafe {  0
     })
 }
 
@@ -20377,7 +20377,7 @@ unsafe impl<T> Sync for CdataCreateType_8_SyncCell<T> {}
 unsafe impl<T> Send for CdataCreateType_8_SyncCell<T> {}
 
 unsafe fn __static_init_CdataCreateType_8() -> CdataCreateType_8_SyncCell<[i32; 64]> {
-    CdataCreateType_8_SyncCell(unsafe {  [0_i32; 64] 
+    CdataCreateType_8_SyncCell(unsafe {  [0_i32; 64]
     })
 }
 
@@ -20410,7 +20410,7 @@ unsafe impl<T> Sync for CdataCreateCell_9_SyncCell<T> {}
 unsafe impl<T> Send for CdataCreateCell_9_SyncCell<T> {}
 
 unsafe fn __static_init_CdataCreateCell_9() -> CdataCreateCell_9_SyncCell<[i32; 64]> {
-    CdataCreateCell_9_SyncCell(unsafe {  [0_i32; 64] 
+    CdataCreateCell_9_SyncCell(unsafe {  [0_i32; 64]
     })
 }
 

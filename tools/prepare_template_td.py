@@ -21,13 +21,31 @@ What the pre-pass does, idempotently:
 
 Usage: prepare_template_td.py [DIR]
 """
+import json
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from class_hierarchy import scan_hierarchy
 
 DEFAULT = (Path(__file__).resolve().parent.parent
            / "cpp" / "extracted" / "template_td")
+HOIST_ONLY_PAIRS = [
+    ('TemplateTypeClass', 'ObjectTypeClass'),
+]
+def write_hierarchy(root):
+    """Write hierarchy.json from the module headers for normalize."""
+    texts = {
+        "template.h": (root / "template.h").read_text(),
+        "templatestub.h": (root / "templatestub.h").read_text(),
+    }
+    manifest = scan_hierarchy(texts, hoist_only_pairs=HOIST_ONLY_PAIRS)
+    keep = set(HOIST_ONLY_PAIRS)
+    manifest["pairs"] = [
+        p for p in manifest["pairs"]
+        if (p["derived"], p["base"]) in keep]
+    (root / "hierarchy.json").write_text(
+        json.dumps(manifest, indent=2) + "\n")
 
 PROBE = r"""
 #include "template.h"

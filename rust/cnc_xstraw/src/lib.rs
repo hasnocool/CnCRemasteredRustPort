@@ -121,7 +121,7 @@ impl Buffer {
             generated::Buffer::construct_3(
                 &mut raw,
                 backing.as_ptr() as *const c_void,
-                backing.len() as i64,
+                backing.len() as i32,
             )
         };
         Self {

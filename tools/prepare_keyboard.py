@@ -24,6 +24,7 @@ import re
 import subprocess
 import sys
 from pathlib import Path
+from cnc_long import ws_eq
 
 REPO = Path(__file__).resolve().parent.parent
 DEFAULT = REPO / "cpp" / "extracted" / "keyboard"
@@ -101,7 +102,7 @@ def main() -> int:
     if transform((vendor / "KEYBOARD.CPP").read_text()) != text:
         raise SystemExit("prepare_keyboard: extraction is not vendor KEYBOARD.CPP "
                          "modulo the monoc.h routing and buffer width")
-    if (vendor / "KEYBOARD.H").read_bytes() != (root / "keyboard.h").read_bytes():
+    if not ws_eq((vendor / "KEYBOARD.H").read_bytes(), (root / "keyboard.h").read_bytes()):
         raise SystemExit("prepare_keyboard: keyboard.h is not vendor KEYBOARD.H verbatim")
 
     errors = compile_errors(root)

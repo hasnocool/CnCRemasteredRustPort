@@ -1,4 +1,8 @@
 use std::ffi::{c_char, c_void};
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub type RTTIType = u8;
 pub const RTTIType_RTTI_NONE: RTTIType = 0;
 pub const RTTIType_RTTI_INFANTRY: RTTIType = 1;
@@ -354,7 +358,7 @@ impl Default for TemplateTypeClass {
         unsafe {
             {
                 let mut __v: TemplateTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -424,7 +428,7 @@ impl Default for CellClass {
         unsafe {
             {
                 let mut __v: CellClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -691,7 +695,7 @@ impl Default for MapClass {
         unsafe {
             {
                 let mut __v: MapClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -710,11 +714,11 @@ unsafe impl<T> Sync for dummy_21_SyncCell<T> {}
 unsafe impl<T> Send for dummy_21_SyncCell<T> {}
 
 unsafe fn __static_init_dummy_21() -> dummy_21_SyncCell<ObjectTypeClass> {
-    dummy_21_SyncCell(unsafe { 
+    dummy_21_SyncCell(unsafe {
     {
         let mut __static = {
             let mut __v: ObjectTypeClass = std::mem::zeroed();
-            
+
             __v
         };
         __static
@@ -842,7 +846,7 @@ impl Default for TemplateHeapClass {
         unsafe {
             {
                 let mut __v: TemplateHeapClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -908,8 +912,7 @@ pub unsafe fn Read_INI(mut buffer: *mut c_char) {
                 std::ptr::null(),
                 std::ptr::null(),
                 tbuffer,
-                (((*ShapeBufferSize_19_get_mut())
-                    - (len as i64)) as i32),
+                ((*ShapeBufferSize_19_get_mut()) - (len)),
                 buffer,
             )
         });
@@ -1181,7 +1184,7 @@ unsafe impl<T> Sync for noup_24_SyncCell<T> {}
 unsafe impl<T> Send for noup_24_SyncCell<T> {}
 
 unsafe fn __static_init_noup_24() -> noup_24_SyncCell<bool> {
-    noup_24_SyncCell(unsafe {  false 
+    noup_24_SyncCell(unsafe {  false
     })
 }
 
@@ -1214,7 +1217,7 @@ unsafe impl<T> Sync for VTable_23_SyncCell<T> {}
 unsafe impl<T> Send for VTable_23_SyncCell<T> {}
 
 unsafe fn __static_init_VTable_23() -> VTable_23_SyncCell<*mut c_void> {
-    VTable_23_SyncCell(unsafe {  std::ptr::null_mut() 
+    VTable_23_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -1236,6 +1239,14 @@ pub unsafe fn VTable_23_get_mut() -> &'static mut *mut c_void {
     &mut (*(cell as *const VTable_23_SyncCell<*mut c_void> as *mut VTable_23_SyncCell<*mut c_void>)).0
 }
 
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub unsafe fn stub_strupr_30(mut s: *mut c_char) -> *mut c_char {
     {
         let mut p: *mut c_char = s;
@@ -1673,12 +1684,12 @@ unsafe impl<T> Sync for TemplateIconSetData_14_SyncCell<T> {}
 unsafe impl<T> Send for TemplateIconSetData_14_SyncCell<T> {}
 
 unsafe fn __static_init_TemplateIconSetData_14() -> TemplateIconSetData_14_SyncCell<IconSetStub> {
-    TemplateIconSetData_14_SyncCell(unsafe { 
+    TemplateIconSetData_14_SyncCell(unsafe {
         IconSetStub {
             Map: 4,
             Bytes: [0_u8; 256],
         }
-    
+
     })
 }
 
@@ -1711,13 +1722,13 @@ unsafe impl<T> Sync for TemplateTypeRecords_16_SyncCell<T> {}
 unsafe impl<T> Send for TemplateTypeRecords_16_SyncCell<T> {}
 
 unsafe fn __static_init_TemplateTypeRecords_16() -> TemplateTypeRecords_16_SyncCell<[TemplateTypeClass; 32]> {
-    TemplateTypeRecords_16_SyncCell(unsafe { 
+    TemplateTypeRecords_16_SyncCell(unsafe {
         std::array::from_fn::<_, 32, _>(|_| {
             let mut __v: TemplateTypeClass = std::mem::zeroed();
-            
+
             __v
         })
-    
+
     })
 }
 
@@ -1750,7 +1761,7 @@ unsafe impl<T> Sync for TemplateStrtokState_9_SyncCell<T> {}
 unsafe impl<T> Send for TemplateStrtokState_9_SyncCell<T> {}
 
 unsafe fn __static_init_TemplateStrtokState_9() -> TemplateStrtokState_9_SyncCell<*mut c_char> {
-    TemplateStrtokState_9_SyncCell(unsafe {  std::ptr::null_mut() 
+    TemplateStrtokState_9_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -1783,7 +1794,7 @@ unsafe impl<T> Sync for TemplateTypesReady_37_SyncCell<T> {}
 unsafe impl<T> Send for TemplateTypesReady_37_SyncCell<T> {}
 
 unsafe fn __static_init_TemplateTypesReady_37() -> TemplateTypesReady_37_SyncCell<bool> {
-    TemplateTypesReady_37_SyncCell(unsafe {  false 
+    TemplateTypesReady_37_SyncCell(unsafe {  false
     })
 }
 
@@ -1992,7 +2003,7 @@ unsafe impl<T> Sync for GameActive_17_SyncCell<T> {}
 unsafe impl<T> Send for GameActive_17_SyncCell<T> {}
 
 unsafe fn __static_init_GameActive_17() -> GameActive_17_SyncCell<bool> {
-    GameActive_17_SyncCell(unsafe {  false 
+    GameActive_17_SyncCell(unsafe {  false
     })
 }
 
@@ -2025,7 +2036,7 @@ unsafe impl<T> Sync for ScenarioInit_18_SyncCell<T> {}
 unsafe impl<T> Send for ScenarioInit_18_SyncCell<T> {}
 
 unsafe fn __static_init_ScenarioInit_18() -> ScenarioInit_18_SyncCell<i32> {
-    ScenarioInit_18_SyncCell(unsafe {  0 
+    ScenarioInit_18_SyncCell(unsafe {  0
     })
 }
 
@@ -2057,17 +2068,17 @@ impl<T> std::ops::Deref for ShapeBufferSize_19_SyncCell<T> {
 unsafe impl<T> Sync for ShapeBufferSize_19_SyncCell<T> {}
 unsafe impl<T> Send for ShapeBufferSize_19_SyncCell<T> {}
 
-unsafe fn __static_init_ShapeBufferSize_19() -> ShapeBufferSize_19_SyncCell<i64> {
-    ShapeBufferSize_19_SyncCell(unsafe {  65536_i64 
+unsafe fn __static_init_ShapeBufferSize_19() -> ShapeBufferSize_19_SyncCell<i32> {
+    ShapeBufferSize_19_SyncCell(unsafe {  65536
     })
 }
 
 /// The static, initialised exactly once.
-pub static ShapeBufferSize_19: std::sync::OnceLock<ShapeBufferSize_19_SyncCell<i64>> = std::sync::OnceLock::new();
+pub static ShapeBufferSize_19: std::sync::OnceLock<ShapeBufferSize_19_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn ShapeBufferSize_19_get() -> &'static i64 {
+pub unsafe fn ShapeBufferSize_19_get() -> &'static i32 {
     &ShapeBufferSize_19.get_or_init(|| unsafe { __static_init_ShapeBufferSize_19() }).0
 }
 
@@ -2075,9 +2086,9 @@ pub unsafe fn ShapeBufferSize_19_get() -> &'static i64 {
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn ShapeBufferSize_19_get_mut() -> &'static mut i64 {
+pub unsafe fn ShapeBufferSize_19_get_mut() -> &'static mut i32 {
     let cell = ShapeBufferSize_19.get_or_init(|| unsafe { __static_init_ShapeBufferSize_19() });
-    &mut (*(cell as *const ShapeBufferSize_19_SyncCell<i64> as *mut ShapeBufferSize_19_SyncCell<i64>)).0
+    &mut (*(cell as *const ShapeBufferSize_19_SyncCell<i32> as *mut ShapeBufferSize_19_SyncCell<i32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
@@ -2091,13 +2102,13 @@ unsafe impl<T> Sync for Templates_22_SyncCell<T> {}
 unsafe impl<T> Send for Templates_22_SyncCell<T> {}
 
 unsafe fn __static_init_Templates_22() -> Templates_22_SyncCell<TemplateHeapClass> {
-    Templates_22_SyncCell(unsafe { 
+    Templates_22_SyncCell(unsafe {
         {
             let mut __v: TemplateHeapClass = std::mem::zeroed();
-            
+
             __v
         }
-    
+
     })
 }
 
@@ -2130,10 +2141,10 @@ unsafe impl<T> Sync for Map_20_SyncCell<T> {}
 unsafe impl<T> Send for Map_20_SyncCell<T> {}
 
 unsafe fn __static_init_Map_20() -> Map_20_SyncCell<MapClass> {
-    Map_20_SyncCell(unsafe { 
+    Map_20_SyncCell(unsafe {
     {
         let mut __v: MapClass = std::mem::zeroed();
-        
+
         __v
     }
 
@@ -2169,7 +2180,7 @@ unsafe impl<T> Sync for TemplatePool_40_SyncCell<T> {}
 unsafe impl<T> Send for TemplatePool_40_SyncCell<T> {}
 
 unsafe fn __static_init_TemplatePool_40() -> TemplatePool_40_SyncCell<[u8; 22528]> {
-    TemplatePool_40_SyncCell(unsafe {  [0_u8; 22528] 
+    TemplatePool_40_SyncCell(unsafe {  [0_u8; 22528]
     })
 }
 
@@ -2242,7 +2253,7 @@ pub unsafe fn template_pool_mut() -> &'static mut TemplateHeapClass { Templates_
 pub unsafe fn template_types_mut() -> &'static mut [TemplateTypeClass; 32] { TemplateTypeRecords_16_get_mut() }
 pub unsafe fn template_game_active_mut() -> &'static mut bool { GameActive_17_get_mut() }
 pub unsafe fn template_scenario_init_mut() -> &'static mut i32 { ScenarioInit_18_get_mut() }
-pub unsafe fn template_shape_buffer_size_mut() -> &'static mut i64 { ShapeBufferSize_19_get_mut() }
+pub unsafe fn template_shape_buffer_size_mut() -> &'static mut i32 { ShapeBufferSize_19_get_mut() }
 pub unsafe fn template_strtok_state_mut() -> &'static mut *mut c_char { TemplateStrtokState_9_get_mut() }
 pub unsafe fn template_types_ready_mut() -> &'static mut bool { TemplateTypesReady_37_get_mut() }
 

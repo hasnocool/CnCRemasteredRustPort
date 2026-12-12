@@ -294,12 +294,12 @@ fn the_mission_control_defaults_are_the_shipped_ones() {
         control_reset(index);
         let entry = control(index);
         assert_eq!(entry.Mission, MISSION_NONE);
-        assert_eq!(entry.IsNoThreat, 0);
-        assert_eq!(entry.IsZombie, 0);
-        assert_eq!(entry.IsRecruitable, 1);
-        assert_eq!(entry.IsParalyzed, 0);
-        assert_eq!(entry.IsRetaliate, 1);
-        assert_eq!(entry.IsScatter, 1);
+        assert_eq!(entry.get_IsNoThreat(), 0);
+        assert_eq!(entry.get_IsZombie(), 0);
+        assert_eq!(entry.get_IsRecruitable(), 1);
+        assert_eq!(entry.get_IsParalyzed(), 0);
+        assert_eq!(entry.get_IsRetaliate(), 1);
+        assert_eq!(entry.get_IsScatter(), 1);
         // `.016` is 16/1000 in the shipped 16.16 word: 16 * 65536 / 1000.
         assert_eq!(entry.Rate.Raw, 16 * 65536 / 1000);
         assert_eq!(entry.AARate.Raw, 16 * 65536 / 1000);
@@ -322,7 +322,7 @@ fn is_recruitable_reads_the_table() {
         assert!(is_recruitable(mission), "default recruitable");
     }
 
-    control(MISSION_ATTACK as usize).IsRecruitable = 0;
+    control(MISSION_ATTACK as usize).set_IsRecruitable(0);
     assert!(!is_recruitable(MISSION_ATTACK));
     assert!(is_recruitable(MISSION_GUARD));
     // `MISSION_NONE` is always recruitable, before the table lookup.
@@ -361,12 +361,12 @@ fn read_ini_reads_the_present_section_and_falls_back_to_rate() {
     assert!(read);
     {
         let entry = control(0);
-        assert_eq!(entry.IsNoThreat, 1);
-        assert_eq!(entry.IsZombie, 1);
-        assert_eq!(entry.IsRecruitable, 0);
-        assert_eq!(entry.IsParalyzed, 1);
-        assert_eq!(entry.IsRetaliate, 0);
-        assert_eq!(entry.IsScatter, 0);
+        assert_eq!(entry.get_IsNoThreat(), 1);
+        assert_eq!(entry.get_IsZombie(), 1);
+        assert_eq!(entry.get_IsRecruitable(), 0);
+        assert_eq!(entry.get_IsParalyzed(), 1);
+        assert_eq!(entry.get_IsRetaliate(), 0);
+        assert_eq!(entry.get_IsScatter(), 0);
         assert_eq!(entry.Rate.Raw, 20 * 65536 / 1000);
         // `AARate` is absent: the default zero then falls back to `Rate`.
         assert_eq!(entry.AARate.Raw, entry.Rate.Raw);

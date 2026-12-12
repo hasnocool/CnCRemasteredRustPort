@@ -1,4 +1,12 @@
 use std::ffi::{c_char, c_void};
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 #[repr(C)]
 
 pub struct Straw {
@@ -145,7 +153,7 @@ impl Default for CRCStraw {
         unsafe {
             {
                 let mut __v: CRCStraw = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -163,16 +171,16 @@ impl CRCStraw {    pub unsafe fn get_from_shim(this: *mut Self, next: *mut Self)
     pub unsafe fn Get_shim(this: &mut Self, source: *mut c_void, slen: i32) -> i32 {
         Self::Get(this, source, slen)
     }
-    pub unsafe fn result_shim(this: &Self) -> i64 {
+    pub unsafe fn result_shim(this: &Self) -> i32 {
         Self::Result(this as *const Self as *mut Self)
     }
 
-pub unsafe fn Result(this: *const Self) -> i64 {
-        return ((unsafe { CRCEngine::operator_call_2(&raw const (*this).CRC) }) as i64);
+pub unsafe fn Result(this: *const Self) -> i32 {
+        return (unsafe { CRCEngine::operator_call_2(&raw const (*this).CRC) });
     }
 unsafe fn Get(&mut self, source: *mut c_void, slen: i32) -> i32 {
         let chain: *mut Straw = unsafe { std::ptr::from_mut(self).cast::<Straw>() };
-        
+
         if ((source).is_null()) || ((slen) < (1)) {
             return (0);
         }

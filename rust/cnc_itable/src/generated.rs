@@ -10,7 +10,7 @@ unsafe impl<T> Sync for IndexTable_0_SyncCell<T> {}
 unsafe impl<T> Send for IndexTable_0_SyncCell<T> {}
 
 unsafe fn __static_init_IndexTable_0() -> IndexTable_0_SyncCell<[u16; 1424]> {
-    IndexTable_0_SyncCell(unsafe { 
+    IndexTable_0_SyncCell(unsafe {
         [
             0_u16, 0_u16, 0_u16, 0_u16, 32_u16, 64_u16, 96_u16, 128_u16, 0_u16, 0_u16, 0_u16,
             0_u16, 32_u16, 64_u16, 96_u16, 128_u16, 0_u16, 0_u16, 0_u16, 0_u16, 48_u16, 80_u16,
@@ -176,7 +176,7 @@ unsafe fn __static_init_IndexTable_0() -> IndexTable_0_SyncCell<[u16; 1424]> {
             1408_u16, 1392_u16, 1392_u16, 1392_u16, 1392_u16, 1408_u16, 1408_u16, 1408_u16,
             1408_u16,
         ]
-    
+
     })
 }
 

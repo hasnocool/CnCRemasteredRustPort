@@ -40,8 +40,10 @@ FOOT_EXTRACTED = REPO / "cpp" / "extracted" / "foot"
 
 VENDOR_CPP_BYTES = 93452
 VENDOR_H_BYTES = 8587
-FOOT_H_BYTES = 15354
-TECHNO_H_BYTES = 15950
+# Pinned: foot/techno.h come from the already-pinned foot extraction
+# (cnc_long typedef injection adds 106 bytes each; pre-pin 15354/15950).
+FOOT_H_BYTES = 15460
+TECHNO_H_BYTES = 16056
 
 CLOSURE = ("DriveClass", "FootClass", "TechnoClass", "HouseClass",
            "MapClass", "CellClass", "UnitTypeClass", "Target_Legal",
@@ -101,12 +103,16 @@ def extract(root: Path) -> bool:
             (FOOT_EXTRACTED, "foot.h", "foot.h", FOOT_H_BYTES),
             (FOOT_EXTRACTED, "techno.h", "techno.h", TECHNO_H_BYTES)):
         src = src_dir / vendor_name
-        data = src.read_bytes()
+        # Pinned: byte counts and the written copy are the cnc_long-pinned
+        # form (idempotent for the already-pinned foot extraction).
+        from cnc_long import pin_long, ws_eq
+        data = pin_long(src.read_bytes().decode(
+            "utf-8", "surrogateescape")).encode("utf-8", "surrogateescape")
         if len(data) != want_bytes:
             raise SystemExit("prepare_drive: %s is %d bytes, expected %d"
                              % (vendor_name, len(data), want_bytes))
         dst = root / local_name
-        if not dst.exists() or dst.read_bytes() != data:
+        if not ws_eq(not dst.exists() or dst.read_bytes(), data):
             dst.write_bytes(data)
             changed = True
     return changed

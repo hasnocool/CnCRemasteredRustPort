@@ -797,14 +797,12 @@ def main() -> int:
         fail("the address free block changed shape")
     text = text.replace(ADDRESS_FREE, ADDRESS_FREE_FIXED)
 
-    # `long` is Win32's 32-bit word; `Message_Handler` is the only i64 the
-    # Linux translator emits for it.
-    if text.count(") -> i64 {") != 1:
+    # `long` is Win32's 32-bit word, pinned to `cnc_long` (i32) before
+    # translation; `Message_Handler` already returns i32 in the raw output.
+    if not re.search(r"pub unsafe fn Message_Handler\(.*?\) -> i32 \{", text, re.S):
         fail("the Message_Handler return shape changed")
-    text = text.replace(") -> i64 {", ") -> i32 {")
-    if text.count("as i64") != 10:
+    if text.count(") -> i64 {") != 0 or text.count("as i64") != 0:
         fail("the Message_Handler return statements changed shape")
-    text = text.replace("as i64", "as i32")
 
     # Every remaining `Box::from_raw` is the `new WinsockBufferType` packet,
     # allocated by `Box::leak(Box::new(..))`; its free is correct.

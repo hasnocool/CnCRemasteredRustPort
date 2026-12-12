@@ -6,10 +6,8 @@ hierarchy is four classes deep (`GadgetClass` -> `ControlClass` ->
 `ToggleClass` -> `TextButtonClass`). cpp2rust emits each class's own fields
 only and no base-constructor calls, so the patch:
 
-1. **hoists every base's fields to the derived's offset zero**, in C++
-   declaration order. The module casts a `TextButtonClass *` to `ControlClass *`
-   / `ToggleClass *` / `GadgetClass *`, which C++'s single inheritance makes
-   sound and which the Rust structs have to spell.
+1. **base fields hoisted by normalize --hierarchy** (hoist_only pairs
+   written by prepare), in C++ declaration order.
 2. **restores the three base-constructor calls** the shipped constructors
    begin with (`GadgetClass`, `ControlClass` with
    `LEFTPRESS|LEFTRELEASE|sticky`, `ToggleClass`).
@@ -35,31 +33,6 @@ GADGET_FIELDS = ("X", "Y", "Width", "Height", "Flags", "IsToRepaint",
 CONTROL_FIELDS = ("ID", "Peer")
 TOGGLE_FIELDS = ("IsPressed", "IsOn", "IsToggleType")
 TEXTBTN_FIELDS = ("IsBlackBorder", "String", "PrintFlags")
-
-
-def field_lines(text, struct_name):
-    marker = "pub struct %s {" % struct_name
-    i = text.index(marker)
-    body = text[i:text.index("\n}\n", i)]
-    out = []
-    for line in body.splitlines():
-        m = re.match(r"\s*(?:pub\s+)?(\w+)\s*:", line)
-        if m:
-            out.append((m.group(1), line.strip().rstrip(",")))
-    return out
-
-
-def hoist(text, base, derived, expected):
-    fields = field_lines(text, base)
-    if [n for n, _ in fields] != list(expected):
-        raise SystemExit(
-            "patch_menus_output: %s's fields are not the expected %s"
-            % (base, ", ".join(n for n, _ in fields)))
-    marker = "pub struct %s {" % derived
-    i = text.index(marker)
-    hoisted = ["    pub %s: %s," % (name, decl.split(":", 1)[1].strip())
-               for name, decl in fields]
-    return text[:i] + marker + "\n" + "\n".join(hoisted) + text[i + len(marker):]
 
 
 def impl_blocks(text):
@@ -249,19 +222,19 @@ def stable_aliases(text):
         "pub unsafe fn cnc_menus_impl_set_required_cd(cd: i32) { %s(cd) }" % required,
         "pub unsafe fn cnc_menus_impl_set_options_volume(volume: i32) { %s(volume) }" % volume,
         "pub unsafe fn cnc_menus_impl_setup_menu(menu: i32, text: *mut *const c_char, "
-        "field: u64, index: i32, skip: i32) { %s(menu, text, field, index, skip) }" % setup,
+        "field: u32, index: i32, skip: i32) { %s(menu, text, field, index, skip) }" % setup,
         "pub unsafe fn cnc_menus_impl_check_menu(menu: i32, text: *mut *const c_char, "
-        "selection: *mut c_char, field: i64, index: i32) -> i32 { "
+        "selection: *mut c_char, field: i32, index: i32) -> i32 { "
         "%s(menu, text, selection, field, index) }" % check,
         "pub unsafe fn cnc_menus_impl_do_menu(text: *mut *const c_char) -> i32 { %s(text, false) }" % dismiss,
-        "pub unsafe fn cnc_menus_impl_main_menu(timeout: u64) -> i32 { %s(timeout) }" % main_menu,
-        "pub unsafe fn cnc_menus_impl_select(select: i32, bitfield: u64, index: i32) -> i32 { "
+        "pub unsafe fn cnc_menus_impl_main_menu(timeout: u32) -> i32 { %s(timeout) }" % main_menu,
+        "pub unsafe fn cnc_menus_impl_select(select: i32, bitfield: u32, index: i32) -> i32 { "
         "%s(select, bitfield, index) }" % select,
         "pub unsafe fn cnc_menus_impl_coords(x: i32, y: i32, inx1: i32, iny1: i32, "
         "inx2: i32, iny2: i32) -> i32 { %s(x, y, inx1, iny1, inx2, iny2) }" % coords,
         "pub unsafe fn cnc_menus_impl_flash(text: *const c_char, x: i32, y: i32, "
         "nfgc: u32, hfgc: u32, bgc: u32) { %s(text, x, y, nfgc, hfgc, bgc) }" % flash,
-        "pub unsafe fn cnc_menus_tick_count_mut() -> &'static mut u64 { %s() }"
+        "pub unsafe fn cnc_menus_tick_count_mut() -> &'static mut u32 { %s() }"
         % getter("TickCount"),
         "pub unsafe fn cnc_menus_win_x_mut() -> &'static mut u32 { %s() }" % getter("WinX"),
         "pub unsafe fn cnc_menus_win_y_mut() -> &'static mut u32 { %s() }" % getter("WinY"),
@@ -296,11 +269,7 @@ def main():
         if re.search(r"\b%s_\d+\(" % name, text) is None:
             raise SystemExit("patch_menus_output: %s is missing" % name)
 
-    text = hoist(text, "GadgetClass", "ControlClass", GADGET_FIELDS)
-    text = hoist(text, "ControlClass", "ToggleClass",
-                 GADGET_FIELDS + CONTROL_FIELDS)
-    text = hoist(text, "ToggleClass", "TextButtonClass",
-                 GADGET_FIELDS + CONTROL_FIELDS + TOGGLE_FIELDS)
+    # Base fields hoisted by normalize --hierarchy (hoist_only).
     text = restore_constructors(text)
     text = cast_base_receivers(text)
     text = cast_main_menu(text)

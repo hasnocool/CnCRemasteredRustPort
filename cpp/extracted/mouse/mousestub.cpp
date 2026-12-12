@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // The behaviour the mouse's closure carries -- recorders, not a screen.
 //
 // `MOUSE.CPP`'s own bodies animate the pointer and load the shape file. The
@@ -16,12 +19,12 @@
 #include <string.h>
 
 /* The harness-owned clock (`Get_Ticks`) and the three load-path switches. */
-long CNC_Mouse_Ticks = 0;
+cnc_long CNC_Mouse_Ticks = 0;
 int CNC_Mouse_FileAvailable = 0;
 int CNC_Mouse_LoadNull = 0;
 int CNC_Mouse_MixNull = 0;
 
-long Get_Ticks(void)
+cnc_long Get_Ticks(void)
 {
 	return CNC_Mouse_Ticks;
 }

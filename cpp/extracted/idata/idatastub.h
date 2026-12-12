@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // The closure `REDALERT/IDATA.CPP` needs from the object model.
 //
 // IDATA.CPP includes `function.h` and `type.h`, the umbrella that pulls in the
@@ -413,7 +416,7 @@ typedef enum PipEnum : unsigned char {
 #define STRUCTF_NONE 0L
 
 /* `WWSTD.H`'s word spelling, verbatim. */
-#define MAKE_LONG(a,b) (((long)(a) << 16) | (long)((b)&0x0000FFFFL))
+#define MAKE_LONG(a,b) (((cnc_long)(a) << 16) | (cnc_long)((b)&0x0000FFFFL))
 
 /* `INLINE.H:449-459`: the shipped cell-to-coordinate composition. */
 inline COORDINATE Cell_Coord(CELL cell)

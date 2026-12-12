@@ -195,34 +195,34 @@ pub fn building_new(id: i32) -> *mut BuildingClass {
 pub fn register_target(obj: *mut ObjectClass) {
     unsafe { CNC_Register_41(obj) }
 }
-pub fn as_target_cell(cell: i16) -> i64 {
+pub fn as_target_cell(cell: i16) -> i32 {
     unsafe { As_Target_38(cell) }
 }
-pub fn as_target_coord(coord: u64) -> i64 {
+pub fn as_target_coord(coord: u32) -> i32 {
     unsafe { As_Target_45(coord) }
 }
-pub fn as_cell(target: i64) -> i16 {
+pub fn as_cell(target: i32) -> i16 {
     unsafe { As_Cell_42(target) }
 }
-pub fn as_coord(target: i64) -> u64 {
+pub fn as_coord(target: i32) -> u32 {
     unsafe { As_Coord_43(target) }
 }
-pub fn target_legal(target: i64) -> bool {
+pub fn target_legal(target: i32) -> bool {
     unsafe { Target_Legal_41(target) }
 }
-pub fn as_techno(target: i64) -> *mut TechnoClass {
+pub fn as_techno(target: i32) -> *mut TechnoClass {
     unsafe { As_Techno_46(target, true) }
 }
-pub fn xy_coord(x: i32, y: i32) -> u64 {
+pub fn xy_coord(x: i32, y: i32) -> u32 {
     unsafe { XY_Coord_8(x, y) }
 }
 pub fn xy_cell(x: i32, y: i32) -> i16 {
     unsafe { XY_Cell_11(x, y) }
 }
-pub fn cell_coord(cell: i16) -> u64 {
+pub fn cell_coord(cell: i16) -> u32 {
     unsafe { Cell_Coord_12(cell) }
 }
-pub fn coord_cell(coord: u64) -> i16 {
+pub fn coord_cell(coord: u32) -> i16 {
     unsafe { Coord_Cell_13(coord) }
 }
 pub fn teams_count() -> i32 {
@@ -234,12 +234,12 @@ pub fn teams_ptr(i: i32) -> *mut TeamClass {
 pub fn teams_id(p: *const TeamClass) -> i32 {
     unsafe { TeamHeap::ID(&raw const (*lc(&mut *&raw mut Teams_31)), p) }
 }
-pub fn frame_set(v: i64) {
+pub fn frame_set(v: i32) {
     unsafe {
         *lc(&mut *&raw mut Frame_16) = v;
     }
 }
-pub fn frame_get() -> i64 {
+pub fn frame_get() -> i32 {
     unsafe { *lc(&mut *&raw mut Frame_16) }
 }
 pub fn game_active_set(v: bool) {
@@ -295,10 +295,10 @@ pub fn rec_kind(i: usize) -> i32 {
 pub fn rec_obj(i: usize) -> *mut c_void {
     unsafe { (*lc(&mut *&raw mut CNC_Rec_19))[i].Obj }
 }
-pub fn rec_a(i: usize) -> i64 {
+pub fn rec_a(i: usize) -> i32 {
     unsafe { (*lc(&mut *&raw mut CNC_Rec_19))[i].A }
 }
-pub fn rec_b(i: usize) -> i64 {
+pub fn rec_b(i: usize) -> i32 {
     unsafe { (*lc(&mut *&raw mut CNC_Rec_19))[i].B }
 }
 pub fn map_cell(cell: i16) -> *mut CellClass {
@@ -447,40 +447,40 @@ pub const SNAPSHOT_LEN: usize = 24;
 pub unsafe fn snapshot(obj: *const TeamClass) -> [i64; SNAPSHOT_LEN] {
     let t = &*obj;
     let mut flags: i64 = 0;
-    if t.IsForcedActive != 0 {
+    if t.get_IsForcedActive() != 0 {
         flags |= 1;
     }
-    if t.IsHasBeen != 0 {
+    if t.get_IsHasBeen() != 0 {
         flags |= 2;
     }
-    if t.IsFullStrength != 0 {
+    if t.get_IsFullStrength() != 0 {
         flags |= 4;
     }
-    if t.IsUnderStrength != 0 {
+    if t.get_IsUnderStrength() != 0 {
         flags |= 8;
     }
-    if t.IsReforming != 0 {
+    if t.get_IsReforming() != 0 {
         flags |= 16;
     }
-    if t.IsLagging != 0 {
+    if t.get_IsLagging() != 0 {
         flags |= 32;
     }
-    if t.IsAltered != 0 {
+    if t.get_IsAltered() != 0 {
         flags |= 64;
     }
-    if t.JustAltered != 0 {
+    if t.get_JustAltered() != 0 {
         flags |= 128;
     }
-    if t.IsMoving != 0 {
+    if t.get_IsMoving() != 0 {
         flags |= 256;
     }
-    if t.IsNextMission != 0 {
+    if t.get_IsNextMission() != 0 {
         flags |= 512;
     }
-    if t.IsLeaveMap != 0 {
+    if t.get_IsLeaveMap() != 0 {
         flags |= 1024;
     }
-    if t.Suspended != 0 {
+    if t.get_Suspended() != 0 {
         flags |= 2048;
     }
     if t.IsActive != 0 {
@@ -500,10 +500,10 @@ pub unsafe fn snapshot(obj: *const TeamClass) -> [i64; SNAPSHOT_LEN] {
         trig,
         member,
         flags,
-        t.Zone,
-        t.ClosestMember,
-        t.MissionTarget,
-        t.Target,
+        t.Zone as i64,
+        t.ClosestMember as i64,
+        t.MissionTarget as i64,
+        t.Target as i64,
         t.Total as i64,
         t.Risk as i64,
         t.Formation as i64,
@@ -580,11 +580,11 @@ pub unsafe extern "C" fn cnc_team_remove(
     TeamClass::Remove(obj, foot, typeindex) as i32
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_team_detach(obj: *mut TeamClass, target: i64, all: i32) {
+pub unsafe extern "C" fn cnc_team_detach(obj: *mut TeamClass, target: i32, all: i32) {
     TeamClass::Detach(obj, target, all != 0)
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_team_assign_mission_target(obj: *mut TeamClass, t: i64) {
+pub unsafe extern "C" fn cnc_team_assign_mission_target(obj: *mut TeamClass, t: i32) {
     TeamClass::Assign_Mission_Target(obj, t)
 }
 #[no_mangle]
@@ -615,8 +615,8 @@ pub unsafe extern "C" fn cnc_team_suspend_teams(priority: i32, house: *const Hou
 #[no_mangle]
 pub unsafe extern "C" fn cnc_team_calc_center(
     obj: *const TeamClass,
-    out_center: *mut i64,
-    out_close: *mut i64,
+    out_center: *mut i32,
+    out_close: *mut i32,
 ) {
     TeamClass::Calc_Center(obj, out_center, out_close)
 }
@@ -752,31 +752,31 @@ pub unsafe extern "C" fn cnc_team_register_target(obj: *mut c_void) {
     register_target(obj as *mut ObjectClass)
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_team_as_target_cell(cell: i32) -> i64 {
+pub unsafe extern "C" fn cnc_team_as_target_cell(cell: i32) -> i32 {
     as_target_cell(cell as i16)
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_team_as_target_coord(coord: u64) -> i64 {
+pub unsafe extern "C" fn cnc_team_as_target_coord(coord: u32) -> i32 {
     as_target_coord(coord)
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_team_as_cell(target: i64) -> i32 {
+pub unsafe extern "C" fn cnc_team_as_cell(target: i32) -> i32 {
     as_cell(target) as i32
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_team_as_coord(target: i64) -> u64 {
+pub unsafe extern "C" fn cnc_team_as_coord(target: i32) -> u32 {
     as_coord(target)
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_team_target_legal(target: i64) -> i32 {
+pub unsafe extern "C" fn cnc_team_target_legal(target: i32) -> i32 {
     target_legal(target) as i32
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_team_as_techno(target: i64) -> *mut TechnoClass {
+pub unsafe extern "C" fn cnc_team_as_techno(target: i32) -> *mut TechnoClass {
     as_techno(target)
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_team_xy_coord(x: i32, y: i32) -> u64 {
+pub unsafe extern "C" fn cnc_team_xy_coord(x: i32, y: i32) -> u32 {
     xy_coord(x, y)
 }
 #[no_mangle]
@@ -784,19 +784,19 @@ pub unsafe extern "C" fn cnc_team_xy_cell(x: i32, y: i32) -> i32 {
     xy_cell(x, y) as i32
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_team_cell_coord(cell: i32) -> u64 {
+pub unsafe extern "C" fn cnc_team_cell_coord(cell: i32) -> u32 {
     cell_coord(cell as i16)
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_team_coord_cell(coord: u64) -> i32 {
+pub unsafe extern "C" fn cnc_team_coord_cell(coord: u32) -> i32 {
     coord_cell(coord) as i32
 }
 #[no_mangle]
-pub extern "C" fn cnc_team_frame_set(v: i64) {
+pub extern "C" fn cnc_team_frame_set(v: i32) {
     frame_set(v)
 }
 #[no_mangle]
-pub extern "C" fn cnc_team_frame_get() -> i64 {
+pub extern "C" fn cnc_team_frame_get() -> i32 {
     frame_get()
 }
 #[no_mangle]
@@ -844,11 +844,11 @@ pub unsafe extern "C" fn cnc_team_rec_obj(i: i32) -> *mut c_void {
     rec_obj(i as usize)
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_team_rec_a(i: i32) -> i64 {
+pub unsafe extern "C" fn cnc_team_rec_a(i: i32) -> i32 {
     rec_a(i as usize)
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_team_rec_b(i: i32) -> i64 {
+pub unsafe extern "C" fn cnc_team_rec_b(i: i32) -> i32 {
     rec_b(i as usize)
 }
 #[no_mangle]
@@ -969,7 +969,7 @@ pub unsafe extern "C" fn cnc_team_foot_rtti(p: *const FootClass) -> i32 {
     (*p).RTTI as i32
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_team_foot_coord(p: *const FootClass) -> u64 {
+pub unsafe extern "C" fn cnc_team_foot_coord(p: *const FootClass) -> u32 {
     (*p).Coord
 }
 #[no_mangle]
@@ -977,11 +977,11 @@ pub unsafe extern "C" fn cnc_team_foot_mission(p: *const FootClass) -> i32 {
     (*p).Mission as i32
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_team_foot_tarcom(p: *const FootClass) -> i64 {
+pub unsafe extern "C" fn cnc_team_foot_tarcom(p: *const FootClass) -> i32 {
     (*p).TarCom
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_team_foot_navcom(p: *const FootClass) -> i64 {
+pub unsafe extern "C" fn cnc_team_foot_navcom(p: *const FootClass) -> i32 {
     (*p).NavCom
 }
 #[no_mangle]
@@ -1013,7 +1013,7 @@ pub unsafe extern "C" fn cnc_team_foot_is_scan_limited(p: *const FootClass) -> i
     (*p).IsScanLimited as i32
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_team_foot_set_coord(p: *mut FootClass, v: u64) {
+pub unsafe extern "C" fn cnc_team_foot_set_coord(p: *mut FootClass, v: u32) {
     (*p).Coord = v;
 }
 #[no_mangle]
@@ -1045,11 +1045,11 @@ pub unsafe extern "C" fn cnc_team_foot_set_mission(p: *mut FootClass, v: i32) {
     (*p).Mission = v as MissionType;
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_team_foot_set_tarcom(p: *mut FootClass, v: i64) {
+pub unsafe extern "C" fn cnc_team_foot_set_tarcom(p: *mut FootClass, v: i32) {
     (*p).TarCom = v;
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_team_foot_set_navcom(p: *mut FootClass, v: i64) {
+pub unsafe extern "C" fn cnc_team_foot_set_navcom(p: *mut FootClass, v: i32) {
     (*p).NavCom = v;
 }
 #[no_mangle]
@@ -1069,7 +1069,7 @@ pub unsafe extern "C" fn cnc_team_foot_set_weapon(p: *mut FootClass, v: i32) {
     (*p).WeaponEquipped = v != 0;
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_team_foot_set_greatest(p: *mut FootClass, v: i64) {
+pub unsafe extern "C" fn cnc_team_foot_set_greatest(p: *mut FootClass, v: i32) {
     (*p).GreatestThreatVal = v;
 }
 #[no_mangle]
@@ -1242,38 +1242,65 @@ pub unsafe extern "C" fn cnc_team_trigger_set_spring(p: *mut TriggerClass, v: i3
     (*p).SpringResult = v != 0;
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_team_trigger_set_target(p: *mut TriggerClass, v: i64) {
+pub unsafe extern "C" fn cnc_team_trigger_set_target(p: *mut TriggerClass, v: i32) {
     (*p).TargetVal = v;
+}
+/// `sizeof(TeamClass)` on the Rust side.
+///
+/// The Rust struct is flattened without the C++ vptr, so it is exactly
+/// `sizeof(void *)` smaller than the C++ `sizeof(TeamClass)` the harness
+/// measures. `TEAM.H`'s twelve flag members share one packed `Bits: u32`
+/// word, so every field after the flags sits at its shipped offset
+/// (relative to the missing vptr); a translator regression that gave each
+/// flag its own `u32` would inflate the struct by 44 bytes.
+#[no_mangle]
+pub extern "C" fn cnc_team_struct_size() -> usize {
+    std::mem::size_of::<TeamClass>()
+}
+
+/// Byte offset of a named `TeamClass` field on the Rust side (index:
+/// 0 Class, 1 House, 2 Bits, 3 Zone, 4 Total). The harness compares
+/// each against the C++ `offsetof` minus `sizeof(void *)`.
+#[no_mangle]
+pub extern "C" fn cnc_team_field_offset(field: i32) -> usize {
+    match field {
+        0 => std::mem::offset_of!(TeamClass, Class),
+        1 => std::mem::offset_of!(TeamClass, House),
+        2 => std::mem::offset_of!(TeamClass, Bits),
+        3 => std::mem::offset_of!(TeamClass, Zone),
+        4 => std::mem::offset_of!(TeamClass, Total),
+        _ => usize::MAX,
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_team_team_set_flags(p: *mut TeamClass, mask: i64) {
-    (*p).IsForcedActive = (mask & 1 != 0) as u32;
-    (*p).IsHasBeen = (mask & 2 != 0) as u32;
-    (*p).IsFullStrength = (mask & 4 != 0) as u32;
-    (*p).IsUnderStrength = (mask & 8 != 0) as u32;
-    (*p).IsReforming = (mask & 16 != 0) as u32;
-    (*p).IsLagging = (mask & 32 != 0) as u32;
-    (*p).IsAltered = (mask & 64 != 0) as u32;
-    (*p).JustAltered = (mask & 128 != 0) as u32;
-    (*p).IsMoving = (mask & 256 != 0) as u32;
-    (*p).IsNextMission = (mask & 512 != 0) as u32;
-    (*p).IsLeaveMap = (mask & 1024 != 0) as u32;
-    (*p).Suspended = (mask & 2048 != 0) as u32;
+    (*p).set_IsForcedActive((mask & 1 != 0) as u32);
+    (*p).set_IsHasBeen((mask & 2 != 0) as u32);
+    (*p).set_IsFullStrength((mask & 4 != 0) as u32);
+    (*p).set_IsUnderStrength((mask & 8 != 0) as u32);
+    (*p).set_IsReforming((mask & 16 != 0) as u32);
+    (*p).set_IsLagging((mask & 32 != 0) as u32);
+    (*p).set_IsAltered((mask & 64 != 0) as u32);
+    (*p).set_JustAltered((mask & 128 != 0) as u32);
+    (*p).set_IsMoving((mask & 256 != 0) as u32);
+    (*p).set_IsNextMission((mask & 512 != 0) as u32);
+    (*p).set_IsLeaveMap((mask & 1024 != 0) as u32);
+    (*p).set_Suspended((mask & 2048 != 0) as u32);
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_team_team_set_zone(p: *mut TeamClass, v: i64) {
+pub unsafe extern "C" fn cnc_team_team_set_zone(p: *mut TeamClass, v: i32) {
     (*p).Zone = v;
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_team_team_set_target(p: *mut TeamClass, v: i64) {
+pub unsafe extern "C" fn cnc_team_team_set_target(p: *mut TeamClass, v: i32) {
     (*p).Target = v;
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_team_team_set_mission_target(p: *mut TeamClass, v: i64) {
+pub unsafe extern "C" fn cnc_team_team_set_mission_target(p: *mut TeamClass, v: i32) {
     (*p).MissionTarget = v;
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_team_team_set_closest(p: *mut TeamClass, v: i64) {
+pub unsafe extern "C" fn cnc_team_team_set_closest(p: *mut TeamClass, v: i32) {
     (*p).ClosestMember = v;
 }
 #[no_mangle]
@@ -1285,15 +1312,15 @@ pub unsafe extern "C" fn cnc_team_team_set_formation(p: *mut TeamClass, v: i32) 
     (*p).Formation = v as FormationType;
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_team_team_set_suspend_timer(p: *mut TeamClass, delay: u64) {
-    let f = frame_get() as u64;
+pub unsafe extern "C" fn cnc_team_team_set_suspend_timer(p: *mut TeamClass, delay: u32) {
+    let f = frame_get() as u32;
     (*p).SuspendTimer.DelayTime = delay;
     (*p).SuspendTimer.Started = f;
     (*p).SuspendTimer.WasStarted = true;
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_team_team_set_timeout(p: *mut TeamClass, delay: u64) {
-    let f = frame_get() as u64;
+pub unsafe extern "C" fn cnc_team_team_set_timeout(p: *mut TeamClass, delay: u32) {
+    let f = frame_get() as u32;
     (*p).TimeOut.DelayTime = delay;
     (*p).TimeOut.Started = f;
     (*p).TimeOut.WasStarted = true;

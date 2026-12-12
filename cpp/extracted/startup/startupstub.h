@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // The closure `REDALERT/STARTUP.CPP` needs from the game object model.
 //
 // `STARTUP.CPP` includes `function.h`, `ccdde.h` and `ipx95.h`. Measured
@@ -281,9 +284,9 @@ extern "C" {
 	extern bool IsTheaterShape;
 }
 
-long Ram_Free(int type);
+cnc_long Ram_Free(int type);
 bool Parse_Command_Line(int argc, char ** argv);
-long Disk_Space_Available(void);
+cnc_long Disk_Space_Available(void);
 void Create_Main_Window(HINSTANCE instance, int command_show, int width, int height);
 bool Audio_Init(HWND window, int bits, bool stereo, int rate, int param);
 bool Set_Video_Mode(HWND window, int width, int height, int bits);
@@ -347,9 +350,9 @@ struct StartupStubRecord {
 };
 
 extern StartupStubRecord StubRecord;
-extern long StubRamFreeValue;
+extern cnc_long StubRamFreeValue;
 extern bool StubParseResult;
-extern long StubDiskFreeValue;
+extern cnc_long StubDiskFreeValue;
 extern bool StubConfigAvailable;
 extern bool StubAudioResult;
 extern bool StubDDEGameInfo;

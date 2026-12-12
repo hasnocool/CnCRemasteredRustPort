@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // The closure `smudge.cpp` needs from the object model.
 //
 // `TIBERIANDAWN/SMUDGE.CPP` includes `function.h`, the umbrella that expands to
@@ -537,7 +540,7 @@ extern bool GameActive;
 extern int ScenarioInit;
 extern GameType GameToPlay;
 extern int CrateCount;
-extern long ShapeBufferSize;
+extern cnc_long ShapeBufferSize;
 
 /* Forward declarations. */
 class FileClass;

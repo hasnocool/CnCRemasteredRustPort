@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // The closure `object.cpp` needs from the object model -- the Tiberian Dawn
 // copy.
 //
@@ -175,9 +178,9 @@ typedef enum ColorType : int {
 } ColorType;
 
 /* `WWSTD.H` word spellings, verbatim. */
-#define LOW_WORD(a) ((unsigned short)((long)(a) & 0x0000FFFFL))
-#define HIGH_WORD(a) ((unsigned long)(a) >> 16)
-#define MAKE_LONG(a,b) (((long)(a) << 16) | (long)((b)&0x0000FFFFL))
+#define LOW_WORD(a) ((unsigned short)((cnc_long)(a) & 0x0000FFFFL))
+#define HIGH_WORD(a) ((cnc_ulong)(a) >> 16)
+#define MAKE_LONG(a,b) (((cnc_long)(a) << 16) | (cnc_long)((b)&0x0000FFFFL))
 
 /* `FUNCTION.H:743-757`, bodies verbatim. */
 inline int Coord_X(COORDINATE coord) {return (short)(LOW_WORD(coord));}
@@ -507,7 +510,7 @@ class ObjectClass : public AbstractClass
 		int Value(void) const;
 		MissionType Get_Mission(void) const;
 		BuildingClass * Who_Can_Build_Me(bool intheory, bool legal) const;
-		RadioMessageType Receive_Message(RadioClass * from, RadioMessageType message, long & param);
+		RadioMessageType Receive_Message(RadioClass * from, RadioMessageType message, cnc_long & param);
 		bool Revealed(HouseClass * house);
 		void Repair(int );
 		void Sell_Back(int );

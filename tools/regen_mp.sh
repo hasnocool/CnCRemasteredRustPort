@@ -14,10 +14,11 @@
 set -euo pipefail
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
+export REPO_ROOT="$root"
 cd "$root"
 export PATH="$HOME/.cargo/bin:$PATH"
 
-cpp2rust="${CPP2RUST:-/tmp/opencode/cpp2rust/build/cpp2rust/cpp2rust}"
+cpp2rust="${CPP2RUST:-$root/tools/run_cpp2rust.sh}"
 if [[ ! -x "$cpp2rust" ]]; then
   echo "cpp2rust not found at $cpp2rust (set CPP2RUST=...)" >&2
   exit 1
@@ -34,7 +35,7 @@ def args(file):
         "-DTRUE_FALSE_DEFINED", "-DWIN32", "-DNDEBUG", "-D_WINDOWS",
         "-D_USRDLL", "-DREDALERT_EXPORTS", "-I.",
         "-isystem",
-        "/home/hyperion/Projects/CnCRemasteredRustMigration/cpp/win32shim",
+        os.path.join(os.environ["REPO_ROOT"], "cpp", "win32shim"),
         "-c", file, "-o", file + ".o",
     ]
 
@@ -47,6 +48,7 @@ json.dump(
 PY
 
 echo "==> translating"
+find "$root/cpp/extracted/mp" \( -name '*.cpp' -o -name '*.h' -o -name '*.hpp' \) -print0 | xargs -0 -r python3 "$root/tools/cnc_long.py"
 rm -f mp.raw.rs
 "$cpp2rust" --model=unsafe --dir=. -o mp.raw.rs
 cd "$root"

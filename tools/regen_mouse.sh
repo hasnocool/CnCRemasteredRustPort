@@ -20,10 +20,11 @@ root="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$root"
 export PATH="$HOME/.cargo/bin:$PATH"
 
-cpp2rust="${CPP2RUST:-/tmp/opencode/cpp2rust/build/cpp2rust/cpp2rust}"
+cpp2rust="${CPP2RUST:-$root/tools/run_cpp2rust.sh}"
 [[ -x "$cpp2rust" ]] || { echo "cpp2rust not found (set CPP2RUST=...)" >&2; exit 1; }
 
 python3 "$root/tools/prepare_mouse.py" cpp/extracted/mouse
+find "$root/cpp/extracted/mouse" \( -name '*.cpp' -o -name '*.h' -o -name '*.hpp' \) -print0 | xargs -0 -r python3 "$root/tools/cnc_long.py"
 
 cd cpp/extracted/mouse
 cat > compile_commands.json <<JSON
@@ -32,7 +33,7 @@ JSON
 rm -f mouse.raw.rs
 "$cpp2rust" --model=unsafe --dir=. -o mouse.raw.rs
 cd "$root"
-python3 tools/normalize_cpp2rust.py cpp/extracted/mouse/mouse.raw.rs /tmp/cnc_mouse.1.rs
+python3 tools/normalize_cpp2rust.py cpp/extracted/mouse/mouse.raw.rs /tmp/cnc_mouse.1.rs --bitfields cpp/extracted/mouse/bitfields.json
 python3 tools/patch_mouse_output.py /tmp/cnc_mouse.1.rs /tmp/cnc_mouse.2.rs
 cp /tmp/cnc_mouse.2.rs rust/cnc_mouse/src/generated.rs
 cp cpp/extracted/mouse/mouse.raw.rs rust/cnc_mouse/generated/mouse.raw.rs

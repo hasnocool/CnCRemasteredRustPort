@@ -164,7 +164,7 @@ fn globals_and_noop_stubs() {
             std::ptr::null_mut(),
             c"x".as_ptr(),
             std::ptr::null_mut(),
-            0,
+            std::ptr::null_mut(),
         );
         cnc_winstub_td_colour_debug(3);
     }

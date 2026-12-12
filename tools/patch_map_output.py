@@ -145,7 +145,7 @@ def main():
     # second MapClass::Init_Cells.
     block = """                    {
                         let __p: *mut CellClass = Box::leak(Box::new(std::mem::zeroed()));
-                        
+
                         __p
                     };"""
     if text.count(block) != 2:

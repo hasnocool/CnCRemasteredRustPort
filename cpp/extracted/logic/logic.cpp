@@ -1,16 +1,19 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 /* $Header: /CounterStrike/LOGIC.CPP 1     3/03/97 10:25a Joe_bostic $ */
@@ -74,7 +77,7 @@ void LogicClass::Debug_Dump(MonoClass * mono) const
 
 
 	_framecounter++;
-	mono->Set_Cursor(1, 1);mono->Printf("%ld", (long)Scen.Timer);
+	mono->Set_Cursor(1, 1);mono->Printf("%ld", (cnc_long)Scen.Timer);
 	mono->Set_Cursor(10, 1);mono->Printf("%3d", FramesPerSecond);
 	mono->Set_Cursor(1, 3);mono->Printf("%02d:%02d:%02d", Scen.Timer / TICKS_PER_HOUR, (Scen.Timer % TICKS_PER_HOUR)/TICKS_PER_MINUTE, (Scen.Timer % TICKS_PER_MINUTE)/TICKS_PER_SECOND);
 
@@ -91,7 +94,7 @@ void LogicClass::Debug_Dump(MonoClass * mono) const
 	mono->Set_Cursor(1, 21);mono->Printf("%3d", TriggerTypes.Count());
 	mono->Set_Cursor(1, 22);mono->Printf("%3d", Factories.Count());
 
-	SpareTicks = min((long)SpareTicks, (long)TIMER_SECOND);
+	SpareTicks = min((cnc_long)SpareTicks, (cnc_long)TIMER_SECOND);
 
 	/*
 	**	CPU utilization record.
@@ -237,9 +240,9 @@ void LogicClass::AI(void)
 	}
 
 	if (Scen.MissionTimer.Is_Active()) {
-		long secs = Scen.MissionTimer / TICKS_PER_SECOND;
-		long mins = secs / 60;
-		long hours = mins / 60;
+		cnc_long secs = Scen.MissionTimer / TICKS_PER_SECOND;
+		cnc_long mins = secs / 60;
+		cnc_long hours = mins / 60;
 		secs %= 60;
 		mins %= 60;
 
@@ -277,7 +280,7 @@ void LogicClass::AI(void)
 	*/
 	if (Special.IsShadowGrow && Rule.ShroudRate != 0 && Scen.ShroudTimer == 0) {
 		Scen.ShroudTimer = TICKS_PER_MINUTE * Rule.ShroudRate;
-		
+
 		/*
 		** Do this for all players in Client/Server multiplayer. ST - 8/9/2019 10:23AM
 		*/
@@ -290,7 +293,7 @@ void LogicClass::AI(void)
 					Map.Encroach_Shadow(player_ptr);
 				}
 			}
-		}	
+		}
 	}
 
 	/*

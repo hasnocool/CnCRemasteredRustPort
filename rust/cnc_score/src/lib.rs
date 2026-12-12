@@ -478,8 +478,8 @@ pub fn score_palette() -> *mut PaletteClass {
 pub fn noncritical_random_number() -> *mut NonCriticalRandomClass {
     &raw mut NONCRITICAL_OBJ
 }
-pub unsafe fn noncritical_random(_this: *const NonCriticalRandomClass) -> u64 {
-    RANDOM_VALUE
+pub unsafe fn noncritical_random(_this: *const NonCriticalRandomClass) -> u32 {
+    RANDOM_VALUE as u32
 }
 pub fn tick_value() -> i64 {
     unsafe { TICK_VALUE }
@@ -547,62 +547,62 @@ static mut SHAPE_POOL_COUNT: usize = 0;
 // Timers.
 // ---------------------------------------------------------------------------
 
-pub unsafe fn timer_set(this: *mut TimerClass, value: i64, start: i32) -> i64 {
+pub unsafe fn timer_set(this: *mut TimerClass, value: i32, start: i32) -> i32 {
     (*this).Accumulated = value;
-    (*this).StartedTick = TICK_VALUE;
+    (*this).StartedTick = TICK_VALUE as i32;
     (*this).StartedFlag = if start != 0 { 1 } else { 0 };
     timer_time(this)
 }
 
-pub unsafe fn timer_time(this: *mut TimerClass) -> i64 {
+pub unsafe fn timer_time(this: *mut TimerClass) -> i32 {
     if (*this).StartedFlag != 0 {
-        (*this).Accumulated + (TICK_VALUE - (*this).StartedTick)
+        (*this).Accumulated + ((TICK_VALUE as i32) - (*this).StartedTick)
     } else {
         (*this).Accumulated
     }
 }
 
-pub unsafe fn timer_start(this: *mut TimerClass) -> i64 {
+pub unsafe fn timer_start(this: *mut TimerClass) -> i32 {
     if (*this).StartedFlag == 0 {
         (*this).StartedFlag = 1;
-        (*this).StartedTick = TICK_VALUE;
+        (*this).StartedTick = TICK_VALUE as i32;
     }
     timer_time(this)
 }
 
-pub unsafe fn timer_stop(this: *mut TimerClass) -> i64 {
+pub unsafe fn timer_stop(this: *mut TimerClass) -> i32 {
     let t = timer_time(this);
     (*this).Accumulated = t;
     (*this).StartedFlag = 0;
     t
 }
 
-pub unsafe fn cdt_set(this: *mut CountDownTimerClass, value: i64, start: i32) -> i64 {
+pub unsafe fn cdt_set(this: *mut CountDownTimerClass, value: i32, start: i32) -> i32 {
     (*this).DelayTime = value;
     (*this).Accumulated = 0;
-    (*this).StartedTick = TICK_VALUE;
+    (*this).StartedTick = TICK_VALUE as i32;
     (*this).StartedFlag = if start != 0 { 1 } else { 0 };
     cdt_time(this)
 }
 
-pub unsafe fn cdt_time(this: *mut CountDownTimerClass) -> i64 {
+pub unsafe fn cdt_time(this: *mut CountDownTimerClass) -> i32 {
     let elapsed = if (*this).StartedFlag != 0 {
-        TICK_VALUE - (*this).StartedTick
+        (TICK_VALUE as i32) - (*this).StartedTick
     } else {
         0
     };
     let ticks = (*this).DelayTime - elapsed;
-    if ticks < 0 {
+    if ticks.is_negative() {
         0
     } else {
         ticks
     }
 }
 
-pub unsafe fn cdt_start(this: *mut CountDownTimerClass) -> i64 {
+pub unsafe fn cdt_start(this: *mut CountDownTimerClass) -> i32 {
     if (*this).StartedFlag == 0 {
         (*this).StartedFlag = 1;
-        (*this).StartedTick = TICK_VALUE;
+        (*this).StartedTick = TICK_VALUE as i32;
     }
     cdt_time(this)
 }
@@ -978,7 +978,7 @@ pub unsafe fn house_as_pointer(house: i8) -> *mut HouseClass {
     &raw mut HOUSES[index as usize]
 }
 
-pub unsafe fn house_available_money(this: *const HouseClass) -> i64 {
+pub unsafe fn house_available_money(this: *const HouseClass) -> i32 {
     (*this).CNC_AvailableMoney
 }
 
@@ -1599,8 +1599,8 @@ pub unsafe fn set_house_stats(
     house.UnitsLost = units_lost as u32;
     house.BuildingsLost = buildings_lost as u32;
     house.HarvestedCredits = harvested as u32;
-    house.InitialCredits = initial_credits as i64;
-    house.CNC_AvailableMoney = money as i64;
+    house.InitialCredits = initial_credits;
+    house.CNC_AvailableMoney = money;
 }
 
 pub unsafe fn set_logic(count: i32, owners: *const i32) {
@@ -1879,7 +1879,7 @@ pub unsafe extern "C" fn cnc_score_record() -> *const ScoreRecord {
 #[no_mangle]
 pub unsafe extern "C" fn cnc_score_new_score(elapsed: u64) -> *mut ScoreClass {
     let score = Box::leak(Box::new(std::mem::zeroed::<ScoreClass>()));
-    (*score).ElapsedTime = elapsed;
+    (*score).ElapsedTime = elapsed as u32;
     score as *mut ScoreClass
 }
 

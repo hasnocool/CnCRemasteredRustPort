@@ -22,7 +22,7 @@ set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$root"
 export PATH="$HOME/.cargo/bin:$PATH"
-cpp2rust="${CPP2RUST:-/tmp/opencode/cpp2rust/build/cpp2rust/cpp2rust}"
+cpp2rust="${CPP2RUST:-$root/tools/run_cpp2rust.sh}"
 [[ -x "$cpp2rust" ]] || { echo "cpp2rust not found (set CPP2RUST=...)" >&2; exit 1; }
 
 cd cpp/extracted/shapipe
@@ -41,6 +41,7 @@ json.dump(
     open("compile_commands.json", "w"), indent=1,
 )
 PY
+find "$root/cpp/extracted/shapipe" \( -name '*.cpp' -o -name '*.h' -o -name '*.hpp' \) -print0 | xargs -0 -r python3 "$root/tools/cnc_long.py"
 rm -f shapipe.raw.rs
 "$cpp2rust" --model=unsafe --dir=. -o shapipe.raw.rs
 cd "$root"
@@ -135,7 +136,7 @@ ctor = (
     "    /// `Buffer(void *, long)`: a borrowed pointer with a size. cpp2rust\n"
     "    /// numbers the constructors per closure and emitted none here, so the\n"
     "    /// derived `BufferPipe` constructor had nothing to call.\n"
-    "    pub unsafe fn construct_1(this: *mut Self, buffer: *mut c_void, length: i64) {\n"
+    "    pub unsafe fn construct_1(this: *mut Self, buffer: *mut c_void, length: i32) {\n"
     "        (&raw mut (*this).BufferPtr).write(buffer);\n"
     "        (&raw mut (*this).Size).write(length);\n"
     "        (&raw mut (*this).IsAllocated).write(false);\n"
@@ -145,7 +146,7 @@ anchor = "impl Buffer {\n"
 if anchor not in t:
     raise AssertionError("Buffer impl block not found")
 t = t.replace(anchor, anchor + ctor, 1)
-assert "pub unsafe fn construct_1(this: *mut Self, buffer: *mut c_void, length: i64)" in t, \
+assert "pub unsafe fn construct_1(this: *mut Self, buffer: *mut c_void, length: i32)" in t, \
     "Buffer(void *, long) not emitted"
 assert "Buffer::construct_1(&raw mut (*this).BufferPtr" in t, "the call site is gone"
 p.write_text(t)

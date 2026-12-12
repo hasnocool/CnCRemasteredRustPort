@@ -205,7 +205,7 @@ impl RadioClass {
         this: *mut Self,
         _from: *mut RadioClass,
         message: RadioMessageType,
-        _param: *mut i64,
+        _param: *mut i32,
     ) -> RadioMessageType {
         (*this).LastMessage = message;
         RadioMessageType_RADIO_ROGER
@@ -213,7 +213,7 @@ impl RadioClass {
     pub unsafe fn Transmit_Message_1(
         this: *mut Self,
         message: RadioMessageType,
-        _param: *mut i64,
+        _param: *mut i32,
         _to: *mut RadioClass,
     ) -> RadioMessageType {
         Self::Transmit_Message_3(this, message)
@@ -391,7 +391,7 @@ impl HouseClass {
     pub unsafe fn Is_Ally_4(_this: *const Self, _house: *const HouseClass) -> bool {
         false
     }
-    pub unsafe fn Available_Money(_this: *const Self) -> i64 {
+    pub unsafe fn Available_Money(_this: *const Self) -> i32 {
         0
     }
     pub unsafe fn Spend_Money(_this: *mut Self, _money: u32) {}
@@ -459,16 +459,16 @@ impl CCINIClass {
         _this: *mut Self,
         _s: *const c_char,
         _k: *const c_char,
-        def: i64,
-    ) -> i64 {
+        def: i32,
+    ) -> i32 {
         def
     }
     pub unsafe fn Get_Owners(
         _this: *mut Self,
         _s: *const c_char,
         _k: *const c_char,
-        def: i64,
-    ) -> i64 {
+        def: i32,
+    ) -> i32 {
         def
     }
 }

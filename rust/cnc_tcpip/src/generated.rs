@@ -1,4 +1,8 @@
 use std::ffi::{c_char, c_void};
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 #[repr(C)]
 #[derive(Copy, Clone, Default)]
 pub struct in_addr {
@@ -117,7 +121,7 @@ unsafe impl<T> Sync for MainWindow_1_SyncCell<T> {}
 unsafe impl<T> Send for MainWindow_1_SyncCell<T> {}
 
 unsafe fn __static_init_MainWindow_1() -> MainWindow_1_SyncCell<*mut c_void> {
-    MainWindow_1_SyncCell(unsafe {  std::ptr::null_mut() 
+    MainWindow_1_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -150,7 +154,7 @@ unsafe impl<T> Sync for keyboard_instance_2_SyncCell<T> {}
 unsafe impl<T> Send for keyboard_instance_2_SyncCell<T> {}
 
 unsafe fn __static_init_keyboard_instance_2() -> keyboard_instance_2_SyncCell<KeyboardClass> {
-    keyboard_instance_2_SyncCell(unsafe {  <KeyboardClass>::default() 
+    keyboard_instance_2_SyncCell(unsafe {  <KeyboardClass>::default()
     })
 }
 
@@ -183,10 +187,10 @@ unsafe impl<T> Sync for Keyboard_0_SyncCell<T> {}
 unsafe impl<T> Send for Keyboard_0_SyncCell<T> {}
 
 unsafe fn __static_init_Keyboard_0() -> Keyboard_0_SyncCell<*mut KeyboardClass> {
-    Keyboard_0_SyncCell(unsafe { 
+    Keyboard_0_SyncCell(unsafe {
         (&raw mut (*keyboard_instance_2_get_mut())
             as *mut KeyboardClass)
-    
+
     })
 }
 
@@ -219,9 +223,9 @@ unsafe impl<T> Sync for PlanetWestwoodIPAddress_3_SyncCell<T> {}
 unsafe impl<T> Send for PlanetWestwoodIPAddress_3_SyncCell<T> {}
 
 unsafe fn __static_init_PlanetWestwoodIPAddress_3() -> PlanetWestwoodIPAddress_3_SyncCell<[c_char; 40]> {
-    PlanetWestwoodIPAddress_3_SyncCell(unsafe { 
+    PlanetWestwoodIPAddress_3_SyncCell(unsafe {
         std::mem::transmute(*b"206.154.108.87\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0")
-    
+
     })
 }
 
@@ -253,17 +257,17 @@ impl<T> std::ops::Deref for PlanetWestwoodPortNumber_4_SyncCell<T> {
 unsafe impl<T> Sync for PlanetWestwoodPortNumber_4_SyncCell<T> {}
 unsafe impl<T> Send for PlanetWestwoodPortNumber_4_SyncCell<T> {}
 
-unsafe fn __static_init_PlanetWestwoodPortNumber_4() -> PlanetWestwoodPortNumber_4_SyncCell<i64> {
-    PlanetWestwoodPortNumber_4_SyncCell(unsafe {  1234_i64 
+unsafe fn __static_init_PlanetWestwoodPortNumber_4() -> PlanetWestwoodPortNumber_4_SyncCell<i32> {
+    PlanetWestwoodPortNumber_4_SyncCell(unsafe {  1234
     })
 }
 
 /// The static, initialised exactly once.
-pub static PlanetWestwoodPortNumber_4: std::sync::OnceLock<PlanetWestwoodPortNumber_4_SyncCell<i64>> = std::sync::OnceLock::new();
+pub static PlanetWestwoodPortNumber_4: std::sync::OnceLock<PlanetWestwoodPortNumber_4_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn PlanetWestwoodPortNumber_4_get() -> &'static i64 {
+pub unsafe fn PlanetWestwoodPortNumber_4_get() -> &'static i32 {
     &PlanetWestwoodPortNumber_4.get_or_init(|| unsafe { __static_init_PlanetWestwoodPortNumber_4() }).0
 }
 
@@ -271,9 +275,9 @@ pub unsafe fn PlanetWestwoodPortNumber_4_get() -> &'static i64 {
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn PlanetWestwoodPortNumber_4_get_mut() -> &'static mut i64 {
+pub unsafe fn PlanetWestwoodPortNumber_4_get_mut() -> &'static mut i32 {
     let cell = PlanetWestwoodPortNumber_4.get_or_init(|| unsafe { __static_init_PlanetWestwoodPortNumber_4() });
-    &mut (*(cell as *const PlanetWestwoodPortNumber_4_SyncCell<i64> as *mut PlanetWestwoodPortNumber_4_SyncCell<i64>)).0
+    &mut (*(cell as *const PlanetWestwoodPortNumber_4_SyncCell<i32> as *mut PlanetWestwoodPortNumber_4_SyncCell<i32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
@@ -287,7 +291,7 @@ unsafe impl<T> Sync for PlanetWestwoodIsHost_5_SyncCell<T> {}
 unsafe impl<T> Send for PlanetWestwoodIsHost_5_SyncCell<T> {}
 
 unsafe fn __static_init_PlanetWestwoodIsHost_5() -> PlanetWestwoodIsHost_5_SyncCell<bool> {
-    PlanetWestwoodIsHost_5_SyncCell(unsafe {  false 
+    PlanetWestwoodIsHost_5_SyncCell(unsafe {  false
     })
 }
 
@@ -320,7 +324,7 @@ unsafe impl<T> Sync for record_6_SyncCell<T> {}
 unsafe impl<T> Send for record_6_SyncCell<T> {}
 
 unsafe fn __static_init_record_6() -> record_6_SyncCell<CNC_TCPIP_Record> {
-    record_6_SyncCell(unsafe {  <CNC_TCPIP_Record>::default() 
+    record_6_SyncCell(unsafe {  <CNC_TCPIP_Record>::default()
     })
 }
 
@@ -683,7 +687,7 @@ unsafe impl<T> Sync for buf_26_SyncCell<T> {}
 unsafe impl<T> Send for buf_26_SyncCell<T> {}
 
 unsafe fn __static_init_buf_26() -> buf_26_SyncCell<[c_char; 32]> {
-    buf_26_SyncCell(unsafe {  [(0 as c_char); 32] 
+    buf_26_SyncCell(unsafe {  [(0 as c_char); 32]
     })
 }
 
@@ -818,6 +822,14 @@ pub unsafe fn CNC_TCPIP_MainWindow_Set_44(mut window: *mut c_void) {
 pub unsafe fn CNC_TCPIP_MainWindow_Get_45() -> *mut c_void {
     return (*MainWindow_1_get_mut());
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub type TcpipManagerClass_ConnectStatusEnum = u32;
 pub const TcpipManagerClass_ConnectStatusEnum_CONNECTED_OK: TcpipManagerClass_ConnectStatusEnum = 0;
 pub const TcpipManagerClass_ConnectStatusEnum_NOT_CONNECTING: TcpipManagerClass_ConnectStatusEnum =
@@ -1694,24 +1706,24 @@ pub unsafe fn Set_Protocol_UDP(this: *mut Self, mut state: i32) {
         (*this).UseUDP = state;
     }
 pub unsafe fn Clear_Socket_Error(this: *mut Self, mut cnc_tcpip_socket: u32) {
-        let mut error_code: u64 = 0_u64;
+        let mut error_code: u32 = 0_u32;
         let mut length: i32 = 4;
         (unsafe {
             cnc_tcpip_getsockopt_13(
                 cnc_tcpip_socket,
                 65535,
                 4103,
-                ((&mut error_code as *mut u64) as *mut c_char),
+                ((&mut error_code as *mut u32) as *mut c_char),
                 (&mut length as *mut i32),
             )
         });
-        error_code = 0_u64;
+        error_code = 0_u32;
         (unsafe {
             cnc_tcpip_setsockopt_12(
                 cnc_tcpip_socket,
                 65535,
                 4103,
-                ((&mut error_code as *mut u64) as *mut c_char).cast_const(),
+                ((&mut error_code as *mut u32) as *mut c_char).cast_const(),
                 length,
             )
         });
@@ -1729,7 +1741,7 @@ unsafe impl<T> Sync for Server_46_SyncCell<T> {}
 unsafe impl<T> Send for Server_46_SyncCell<T> {}
 
 unsafe fn __static_init_Server_46() -> Server_46_SyncCell<bool> {
-    Server_46_SyncCell(unsafe {  false 
+    Server_46_SyncCell(unsafe {  false
     })
 }
 
@@ -1762,17 +1774,16 @@ unsafe impl<T> Sync for Winsock_47_SyncCell<T> {}
 unsafe impl<T> Send for Winsock_47_SyncCell<T> {}
 
 unsafe fn __static_init_Winsock_47() -> Winsock_47_SyncCell<TcpipManagerClass> {
-    Winsock_47_SyncCell(unsafe { 
+    Winsock_47_SyncCell(unsafe {
         {
             let mut __static = {
                 let mut __v: TcpipManagerClass = std::mem::zeroed();
-                
+
                 __v
             };
-            
             __static
         }
-    
+
     })
 }
 

@@ -1,4 +1,12 @@
 use std::ffi::{c_char, c_void};
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub type HousesType = c_char;
 pub const HousesType_HOUSE_NONE: HousesType = -1;
 pub const HousesType_HOUSE_SPAIN: HousesType = 0;
@@ -211,15 +219,15 @@ pub unsafe fn Is_Available(this: *mut Self, mut forced: i32) -> i32 {
             .postfix_inc();
         return ((*record_8_get_mut()).RawAvailable);
     }
-pub unsafe fn Read(this: *mut Self, mut buffer: *mut c_void, mut size: i64) -> i64 {
-        let mut n: i64 = size;
+pub unsafe fn Read(this: *mut Self, mut buffer: *mut c_void, mut size: i32) -> i32 {
+        let mut n: i32 = size;
         (*record_8_get_mut())
             .RawReadCalls
             .postfix_inc();
-        if ((n) > ((*record_8_get_mut()).RawFillLen as i64)) {
-            n = ((*record_8_get_mut()).RawFillLen as i64);
+        if ((n) > ((*record_8_get_mut()).RawFillLen)) {
+            n = (*record_8_get_mut()).RawFillLen;
         }
-        if (!(buffer).is_null()) && ((n) > (0_i64)) {
+        if (!(buffer).is_null()) && ((n) > (0)) {
             {
                 let mut __tmp_0 = { (n as usize) };
                 if __tmp_0 != 0 {
@@ -236,11 +244,11 @@ pub unsafe fn Read(this: *mut Self, mut buffer: *mut c_void, mut size: i64) -> i
         }
         return (n);
     }
-pub unsafe fn Size(this: *mut Self) -> i64 {
+pub unsafe fn Size(this: *mut Self) -> i32 {
         (*record_8_get_mut())
             .RawSizeCalls
             .postfix_inc();
-        return (((*record_8_get_mut()).RawSizeVal) as i64);
+        return ((*record_8_get_mut()).RawSizeVal);
     }
 }
 impl Default for RawFileClass {
@@ -248,7 +256,7 @@ impl Default for RawFileClass {
         unsafe {
             {
                 let mut __v: RawFileClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -285,16 +293,15 @@ pub unsafe fn Is_Available(this: *mut Self, mut forced: i32) -> i32 {
             .postfix_inc();
         return ((*record_8_get_mut()).CCFileAvailable);
     }
-pub unsafe fn Read(this: *mut Self, mut buffer: *mut c_void, mut size: i64) -> i64 {
-        let mut n: i64 = size;
+pub unsafe fn Read(this: *mut Self, mut buffer: *mut c_void, mut size: i32) -> i32 {
+        let mut n: i32 = size;
         (*record_8_get_mut())
             .CCFileReadCalls
             .postfix_inc();
-        if ((n) > ((*record_8_get_mut()).CCFileFillLen as i64))
-        {
-            n = ((*record_8_get_mut()).CCFileFillLen as i64);
+        if ((n) > ((*record_8_get_mut()).CCFileFillLen)) {
+            n = (*record_8_get_mut()).CCFileFillLen;
         }
-        if (!(buffer).is_null()) && ((n) > (0_i64)) {
+        if (!(buffer).is_null()) && ((n) > (0)) {
             {
                 let mut __tmp_1 = { (n as usize) };
                 if __tmp_1 != 0 {
@@ -328,7 +335,7 @@ impl Default for CCFileClass {
         unsafe {
             {
                 let mut __v: CCFileClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -463,7 +470,7 @@ unsafe impl<T> Sync for Session_0_SyncCell<T> {}
 unsafe impl<T> Send for Session_0_SyncCell<T> {}
 
 unsafe fn __static_init_Session_0() -> Session_0_SyncCell<SessionClass> {
-    Session_0_SyncCell(unsafe {  <SessionClass>::default() 
+    Session_0_SyncCell(unsafe {  <SessionClass>::default()
     })
 }
 
@@ -496,7 +503,7 @@ unsafe impl<T> Sync for Special_1_SyncCell<T> {}
 unsafe impl<T> Send for Special_1_SyncCell<T> {}
 
 unsafe fn __static_init_Special_1() -> Special_1_SyncCell<SpecialClass> {
-    Special_1_SyncCell(unsafe {  <SpecialClass>::default() 
+    Special_1_SyncCell(unsafe {  <SpecialClass>::default()
     })
 }
 
@@ -529,7 +536,7 @@ unsafe impl<T> Sync for Options_2_SyncCell<T> {}
 unsafe impl<T> Send for Options_2_SyncCell<T> {}
 
 unsafe fn __static_init_Options_2() -> Options_2_SyncCell<GameOptionsClass> {
-    Options_2_SyncCell(unsafe {  <GameOptionsClass>::default() 
+    Options_2_SyncCell(unsafe {  <GameOptionsClass>::default()
     })
 }
 
@@ -562,7 +569,7 @@ unsafe impl<T> Sync for BuildLevel_3_SyncCell<T> {}
 unsafe impl<T> Send for BuildLevel_3_SyncCell<T> {}
 
 unsafe fn __static_init_BuildLevel_3() -> BuildLevel_3_SyncCell<i32> {
-    BuildLevel_3_SyncCell(unsafe {  0 
+    BuildLevel_3_SyncCell(unsafe {  0
     })
 }
 
@@ -595,7 +602,7 @@ unsafe impl<T> Sync for Seed_4_SyncCell<T> {}
 unsafe impl<T> Send for Seed_4_SyncCell<T> {}
 
 unsafe fn __static_init_Seed_4() -> Seed_4_SyncCell<i32> {
-    Seed_4_SyncCell(unsafe {  0 
+    Seed_4_SyncCell(unsafe {  0
     })
 }
 
@@ -628,7 +635,7 @@ unsafe impl<T> Sync for UnitBuildPenalty_5_SyncCell<T> {}
 unsafe impl<T> Send for UnitBuildPenalty_5_SyncCell<T> {}
 
 unsafe fn __static_init_UnitBuildPenalty_5() -> UnitBuildPenalty_5_SyncCell<i32> {
-    UnitBuildPenalty_5_SyncCell(unsafe {  0 
+    UnitBuildPenalty_5_SyncCell(unsafe {  0
     })
 }
 
@@ -661,7 +668,7 @@ unsafe impl<T> Sync for RequiredCD_6_SyncCell<T> {}
 unsafe impl<T> Send for RequiredCD_6_SyncCell<T> {}
 
 unsafe fn __static_init_RequiredCD_6() -> RequiredCD_6_SyncCell<i32> {
-    RequiredCD_6_SyncCell(unsafe {  0 
+    RequiredCD_6_SyncCell(unsafe {  0
     })
 }
 
@@ -694,7 +701,7 @@ unsafe impl<T> Sync for RunningAsDLL_7_SyncCell<T> {}
 unsafe impl<T> Send for RunningAsDLL_7_SyncCell<T> {}
 
 unsafe fn __static_init_RunningAsDLL_7() -> RunningAsDLL_7_SyncCell<bool> {
-    RunningAsDLL_7_SyncCell(unsafe {  false 
+    RunningAsDLL_7_SyncCell(unsafe {  false
     })
 }
 
@@ -727,7 +734,7 @@ unsafe impl<T> Sync for DDEServer_10_SyncCell<T> {}
 unsafe impl<T> Send for DDEServer_10_SyncCell<T> {}
 
 unsafe fn __static_init_DDEServer_10() -> DDEServer_10_SyncCell<DDEServerClass> {
-    DDEServer_10_SyncCell(unsafe {  <DDEServerClass>::default() 
+    DDEServer_10_SyncCell(unsafe {  <DDEServerClass>::default()
     })
 }
 
@@ -760,7 +767,7 @@ unsafe impl<T> Sync for record_8_SyncCell<T> {}
 unsafe impl<T> Send for record_8_SyncCell<T> {}
 
 unsafe fn __static_init_record_8() -> record_8_SyncCell<CNC_INTERNET_Record> {
-    record_8_SyncCell(unsafe {  <CNC_INTERNET_Record>::default() 
+    record_8_SyncCell(unsafe {  <CNC_INTERNET_Record>::default()
     })
 }
 
@@ -793,7 +800,7 @@ unsafe impl<T> Sync for scenario_storage_14_SyncCell<T> {}
 unsafe impl<T> Send for scenario_storage_14_SyncCell<T> {}
 
 unsafe fn __static_init_scenario_storage_14() -> scenario_storage_14_SyncCell<[MultiMission; 8]> {
-    scenario_storage_14_SyncCell(unsafe {  [<MultiMission>::default(); 8] 
+    scenario_storage_14_SyncCell(unsafe {  [<MultiMission>::default(); 8]
     })
 }
 
@@ -1256,6 +1263,22 @@ pub unsafe fn CNC_INTERNET_Scenario_Count_Set_36(mut count: i32) {
         .Scenarios
         .ItemCount = count;
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
@@ -1268,7 +1291,7 @@ unsafe impl<T> Sync for PlanetWestwoodHandle_38_SyncCell<T> {}
 unsafe impl<T> Send for PlanetWestwoodHandle_38_SyncCell<T> {}
 
 unsafe fn __static_init_PlanetWestwoodHandle_38() -> PlanetWestwoodHandle_38_SyncCell<[c_char; 7]> {
-    PlanetWestwoodHandle_38_SyncCell(unsafe {  std::mem::transmute(*b"Handle\0") 
+    PlanetWestwoodHandle_38_SyncCell(unsafe {  std::mem::transmute(*b"Handle\0")
     })
 }
 
@@ -1301,7 +1324,7 @@ unsafe impl<T> Sync for PlanetWestwoodPassword_39_SyncCell<T> {}
 unsafe impl<T> Send for PlanetWestwoodPassword_39_SyncCell<T> {}
 
 unsafe fn __static_init_PlanetWestwoodPassword_39() -> PlanetWestwoodPassword_39_SyncCell<[c_char; 9]> {
-    PlanetWestwoodPassword_39_SyncCell(unsafe {  std::mem::transmute(*b"Password\0") 
+    PlanetWestwoodPassword_39_SyncCell(unsafe {  std::mem::transmute(*b"Password\0")
     })
 }
 
@@ -1334,9 +1357,9 @@ unsafe impl<T> Sync for PlanetWestwoodIPAddress_11_SyncCell<T> {}
 unsafe impl<T> Send for PlanetWestwoodIPAddress_11_SyncCell<T> {}
 
 unsafe fn __static_init_PlanetWestwoodIPAddress_11() -> PlanetWestwoodIPAddress_11_SyncCell<[c_char; 40]> {
-    PlanetWestwoodIPAddress_11_SyncCell(unsafe { 
+    PlanetWestwoodIPAddress_11_SyncCell(unsafe {
         std::mem::transmute(*b"206.154.108.87\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0")
-    
+
     })
 }
 
@@ -1368,17 +1391,17 @@ impl<T> std::ops::Deref for PlanetWestwoodPortNumber_12_SyncCell<T> {
 unsafe impl<T> Sync for PlanetWestwoodPortNumber_12_SyncCell<T> {}
 unsafe impl<T> Send for PlanetWestwoodPortNumber_12_SyncCell<T> {}
 
-unsafe fn __static_init_PlanetWestwoodPortNumber_12() -> PlanetWestwoodPortNumber_12_SyncCell<i64> {
-    PlanetWestwoodPortNumber_12_SyncCell(unsafe {  1234_i64 
+unsafe fn __static_init_PlanetWestwoodPortNumber_12() -> PlanetWestwoodPortNumber_12_SyncCell<i32> {
+    PlanetWestwoodPortNumber_12_SyncCell(unsafe {  1234
     })
 }
 
 /// The static, initialised exactly once.
-pub static PlanetWestwoodPortNumber_12: std::sync::OnceLock<PlanetWestwoodPortNumber_12_SyncCell<i64>> = std::sync::OnceLock::new();
+pub static PlanetWestwoodPortNumber_12: std::sync::OnceLock<PlanetWestwoodPortNumber_12_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn PlanetWestwoodPortNumber_12_get() -> &'static i64 {
+pub unsafe fn PlanetWestwoodPortNumber_12_get() -> &'static i32 {
     &PlanetWestwoodPortNumber_12.get_or_init(|| unsafe { __static_init_PlanetWestwoodPortNumber_12() }).0
 }
 
@@ -1386,9 +1409,9 @@ pub unsafe fn PlanetWestwoodPortNumber_12_get() -> &'static i64 {
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn PlanetWestwoodPortNumber_12_get_mut() -> &'static mut i64 {
+pub unsafe fn PlanetWestwoodPortNumber_12_get_mut() -> &'static mut i32 {
     let cell = PlanetWestwoodPortNumber_12.get_or_init(|| unsafe { __static_init_PlanetWestwoodPortNumber_12() });
-    &mut (*(cell as *const PlanetWestwoodPortNumber_12_SyncCell<i64> as *mut PlanetWestwoodPortNumber_12_SyncCell<i64>)).0
+    &mut (*(cell as *const PlanetWestwoodPortNumber_12_SyncCell<i32> as *mut PlanetWestwoodPortNumber_12_SyncCell<i32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
@@ -1402,7 +1425,7 @@ unsafe impl<T> Sync for PlanetWestwoodIsHost_13_SyncCell<T> {}
 unsafe impl<T> Send for PlanetWestwoodIsHost_13_SyncCell<T> {}
 
 unsafe fn __static_init_PlanetWestwoodIsHost_13() -> PlanetWestwoodIsHost_13_SyncCell<bool> {
-    PlanetWestwoodIsHost_13_SyncCell(unsafe {  false 
+    PlanetWestwoodIsHost_13_SyncCell(unsafe {  false
     })
 }
 
@@ -1434,17 +1457,17 @@ impl<T> std::ops::Deref for PlanetWestwoodGameID_40_SyncCell<T> {
 unsafe impl<T> Sync for PlanetWestwoodGameID_40_SyncCell<T> {}
 unsafe impl<T> Send for PlanetWestwoodGameID_40_SyncCell<T> {}
 
-unsafe fn __static_init_PlanetWestwoodGameID_40() -> PlanetWestwoodGameID_40_SyncCell<u64> {
-    PlanetWestwoodGameID_40_SyncCell(unsafe {  0_u64 
+unsafe fn __static_init_PlanetWestwoodGameID_40() -> PlanetWestwoodGameID_40_SyncCell<u32> {
+    PlanetWestwoodGameID_40_SyncCell(unsafe {  0_u32
     })
 }
 
 /// The static, initialised exactly once.
-pub static PlanetWestwoodGameID_40: std::sync::OnceLock<PlanetWestwoodGameID_40_SyncCell<u64>> = std::sync::OnceLock::new();
+pub static PlanetWestwoodGameID_40: std::sync::OnceLock<PlanetWestwoodGameID_40_SyncCell<u32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn PlanetWestwoodGameID_40_get() -> &'static u64 {
+pub unsafe fn PlanetWestwoodGameID_40_get() -> &'static u32 {
     &PlanetWestwoodGameID_40.get_or_init(|| unsafe { __static_init_PlanetWestwoodGameID_40() }).0
 }
 
@@ -1452,9 +1475,9 @@ pub unsafe fn PlanetWestwoodGameID_40_get() -> &'static u64 {
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn PlanetWestwoodGameID_40_get_mut() -> &'static mut u64 {
+pub unsafe fn PlanetWestwoodGameID_40_get_mut() -> &'static mut u32 {
     let cell = PlanetWestwoodGameID_40.get_or_init(|| unsafe { __static_init_PlanetWestwoodGameID_40() });
-    &mut (*(cell as *const PlanetWestwoodGameID_40_SyncCell<u64> as *mut PlanetWestwoodGameID_40_SyncCell<u64>)).0
+    &mut (*(cell as *const PlanetWestwoodGameID_40_SyncCell<u32> as *mut PlanetWestwoodGameID_40_SyncCell<u32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
@@ -1467,17 +1490,17 @@ impl<T> std::ops::Deref for PlanetWestwoodStartTime_41_SyncCell<T> {
 unsafe impl<T> Sync for PlanetWestwoodStartTime_41_SyncCell<T> {}
 unsafe impl<T> Send for PlanetWestwoodStartTime_41_SyncCell<T> {}
 
-unsafe fn __static_init_PlanetWestwoodStartTime_41() -> PlanetWestwoodStartTime_41_SyncCell<u64> {
-    PlanetWestwoodStartTime_41_SyncCell(unsafe {  0_u64 
+unsafe fn __static_init_PlanetWestwoodStartTime_41() -> PlanetWestwoodStartTime_41_SyncCell<u32> {
+    PlanetWestwoodStartTime_41_SyncCell(unsafe {  0_u32
     })
 }
 
 /// The static, initialised exactly once.
-pub static PlanetWestwoodStartTime_41: std::sync::OnceLock<PlanetWestwoodStartTime_41_SyncCell<u64>> = std::sync::OnceLock::new();
+pub static PlanetWestwoodStartTime_41: std::sync::OnceLock<PlanetWestwoodStartTime_41_SyncCell<u32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn PlanetWestwoodStartTime_41_get() -> &'static u64 {
+pub unsafe fn PlanetWestwoodStartTime_41_get() -> &'static u32 {
     &PlanetWestwoodStartTime_41.get_or_init(|| unsafe { __static_init_PlanetWestwoodStartTime_41() }).0
 }
 
@@ -1485,9 +1508,9 @@ pub unsafe fn PlanetWestwoodStartTime_41_get() -> &'static u64 {
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn PlanetWestwoodStartTime_41_get_mut() -> &'static mut u64 {
+pub unsafe fn PlanetWestwoodStartTime_41_get_mut() -> &'static mut u32 {
     let cell = PlanetWestwoodStartTime_41.get_or_init(|| unsafe { __static_init_PlanetWestwoodStartTime_41() });
-    &mut (*(cell as *const PlanetWestwoodStartTime_41_SyncCell<u64> as *mut PlanetWestwoodStartTime_41_SyncCell<u64>)).0
+    &mut (*(cell as *const PlanetWestwoodStartTime_41_SyncCell<u32> as *mut PlanetWestwoodStartTime_41_SyncCell<u32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
@@ -1501,7 +1524,7 @@ unsafe impl<T> Sync for WChatHWND_42_SyncCell<T> {}
 unsafe impl<T> Send for WChatHWND_42_SyncCell<T> {}
 
 unsafe fn __static_init_WChatHWND_42() -> WChatHWND_42_SyncCell<*mut c_void> {
-    WChatHWND_42_SyncCell(unsafe {  std::ptr::null_mut() 
+    WChatHWND_42_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -1534,7 +1557,7 @@ unsafe impl<T> Sync for GameStatisticsPacketSent_43_SyncCell<T> {}
 unsafe impl<T> Send for GameStatisticsPacketSent_43_SyncCell<T> {}
 
 unsafe fn __static_init_GameStatisticsPacketSent_43() -> GameStatisticsPacketSent_43_SyncCell<bool> {
-    GameStatisticsPacketSent_43_SyncCell(unsafe {  false 
+    GameStatisticsPacketSent_43_SyncCell(unsafe {  false
     })
 }
 
@@ -1567,7 +1590,7 @@ unsafe impl<T> Sync for ConnectionLost_44_SyncCell<T> {}
 unsafe impl<T> Send for ConnectionLost_44_SyncCell<T> {}
 
 unsafe fn __static_init_ConnectionLost_44() -> ConnectionLost_44_SyncCell<bool> {
-    ConnectionLost_44_SyncCell(unsafe {  false 
+    ConnectionLost_44_SyncCell(unsafe {  false
     })
 }
 
@@ -1600,7 +1623,7 @@ unsafe impl<T> Sync for WChatMaxAhead_45_SyncCell<T> {}
 unsafe impl<T> Send for WChatMaxAhead_45_SyncCell<T> {}
 
 unsafe fn __static_init_WChatMaxAhead_45() -> WChatMaxAhead_45_SyncCell<i32> {
-    WChatMaxAhead_45_SyncCell(unsafe {  0_i32 
+    WChatMaxAhead_45_SyncCell(unsafe {  0_i32
     })
 }
 
@@ -1633,7 +1656,7 @@ unsafe impl<T> Sync for WChatSendRate_46_SyncCell<T> {}
 unsafe impl<T> Send for WChatSendRate_46_SyncCell<T> {}
 
 unsafe fn __static_init_WChatSendRate_46() -> WChatSendRate_46_SyncCell<i32> {
-    WChatSendRate_46_SyncCell(unsafe {  0_i32 
+    WChatSendRate_46_SyncCell(unsafe {  0_i32
     })
 }
 
@@ -1666,7 +1689,7 @@ unsafe impl<T> Sync for SpawnedFromWChat_37_SyncCell<T> {}
 unsafe impl<T> Send for SpawnedFromWChat_37_SyncCell<T> {}
 
 unsafe fn __static_init_SpawnedFromWChat_37() -> SpawnedFromWChat_37_SyncCell<bool> {
-    SpawnedFromWChat_37_SyncCell(unsafe {  false 
+    SpawnedFromWChat_37_SyncCell(unsafe {  false
     })
 }
 
@@ -1699,7 +1722,7 @@ unsafe impl<T> Sync for ShowCommand_47_SyncCell<T> {}
 unsafe impl<T> Send for ShowCommand_47_SyncCell<T> {}
 
 unsafe fn __static_init_ShowCommand_47() -> ShowCommand_47_SyncCell<i32> {
-    ShowCommand_47_SyncCell(unsafe {  0_i32 
+    ShowCommand_47_SyncCell(unsafe {  0_i32
     })
 }
 
@@ -1743,7 +1766,7 @@ pub unsafe fn Check_From_WChat_48(mut wchat_name: *mut c_char) {
     {
         if !(wchat_name).is_null() {
             (unsafe {
-                let _size: i64 = (unsafe { RawFileClass::Size(&raw mut wchat_file) });
+                let _size: i32 = (unsafe { RawFileClass::Size(&raw mut wchat_file) });
                 RawFileClass::Read(
                     &raw mut wchat_file,
                     (ini_file as *mut c_void),
@@ -1815,7 +1838,7 @@ pub unsafe fn Check_From_WChat_48(mut wchat_name: *mut c_char) {
             return;
         }
         (*PlanetWestwoodPortNumber_12_get_mut()) =
-            (unsafe { cnc_internet_atol((key_string.as_mut_ptr()).cast_const()) });
+            ((unsafe { cnc_internet_atol((key_string.as_mut_ptr()).cast_const()) }) as i32);
         key_string[(0) as usize] = (0 as c_char);
         (unsafe {
             let _retbuffer: *mut c_char = key_string.as_mut_ptr();
@@ -1889,7 +1912,7 @@ pub unsafe fn Read_Game_Options_52(mut name: *mut c_char) -> i32 {
                 CCFileClass::Read(
                     &raw mut file,
                     (buffer as *mut c_void),
-                    (((8192) - (1)) as i64),
+                    ((8192) - (1)),
                 )
             });
             (unsafe { CCFileClass::Close(&raw mut file) });
@@ -2046,7 +2069,7 @@ pub unsafe fn Read_Game_Options_52(mut name: *mut c_char) -> i32 {
             0,
             (buffer).cast_const(),
         )
-    }) as u64);
+    }) as u32);
     (*PlanetWestwoodStartTime_41_get_mut()) = ((unsafe {
         WWGetPrivateProfileInt_18(
             c"Internet".as_ptr(),
@@ -2054,7 +2077,7 @@ pub unsafe fn Read_Game_Options_52(mut name: *mut c_char) -> i32 {
             0,
             (buffer).cast_const(),
         )
-    }) as u64);
+    }) as u32);
     (*WChatHWND_42_get_mut()) = ((unsafe {
         WWGetPrivateProfileInt_18(
             c"Internet".as_ptr(),

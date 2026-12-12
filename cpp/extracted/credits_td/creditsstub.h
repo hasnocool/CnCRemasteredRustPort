@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // The closure `TIBERIANDAWN/CREDITS.CPP` needs from the object model.
 //
 // The shipped unit includes `function.h`, the umbrella that pulls in the whole
@@ -141,13 +144,13 @@ class HouseClass {
 	public:
 		/* `HOUSE.CPP:1748-1752`, with the release build's no-op `Validate`
 		** left out: `return (Tiberium + Credits);`. */
-		long Available_Money(void) const
+		cnc_long Available_Money(void) const
 		{
 			return (Tiberium + Credits);
 		}
 
-		long Tiberium;
-		long Credits;
+		cnc_long Tiberium;
+		cnc_long Credits;
 };
 
 extern HouseClass *PlayerPtr;

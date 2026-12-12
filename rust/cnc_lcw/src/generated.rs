@@ -1,8 +1,12 @@
 use std::ffi::{c_void};
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub unsafe fn LCW_Uncomp_0(
     mut source: *const c_void,
     mut dest: *mut c_void,
-    mut _a2: u64,
+    mut _a2: u32,
 ) -> i32 {
     let mut source_ptr: *mut u8 = std::ptr::null_mut();
     let mut dest_ptr: *mut u8 = std::ptr::null_mut();
@@ -29,7 +33,7 @@ pub unsafe fn LCW_Uncomp_0(
             if !(((op_code as i32) & (64)) != 0) {
                 if ((op_code as i32) == (128)) {
                     return (((((dest_ptr as usize - (dest as *mut u8) as usize)
-                        / ::std::mem::size_of::<u8>()) as i64) as u64)
+                        / ::std::mem::size_of::<u8>()) as i64) as u32)
                         as i32);
                 } else {
                     count = (((op_code as i32) & (63)) as u32);

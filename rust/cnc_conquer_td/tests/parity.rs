@@ -218,7 +218,7 @@ fn fetch_techno_type_shipped() {
 fn misc_pure_shipped() {
     let _g = lock();
     reset();
-    assert_eq!(unsafe { Disk_Space_Available_327() }, 0x7fff_ffffu64);
+    assert_eq!(unsafe { Disk_Space_Available_327() }, 0x7fff_ffffu32);
     assert_eq!(unsafe { Get_CD_Index_318(25, 3) }, -1);
     let mut buf = vec![0u8; 65536];
     buf[5 * 256 + 3] = 77;
@@ -430,9 +430,9 @@ fn trap_object_shipped() {
     let i = obj_new(3);
     let an = obj_new(5);
     unsafe {
-        obj_set_coord(u, XY_Coord_87(100, 200));
-        obj_set_coord(i, XY_Coord_87(500, 600));
-        obj_set_coord(an, XY_Coord_87(300, 400));
+        obj_set_coord(u, XY_Coord_87(100, 200) as u64);
+        obj_set_coord(i, XY_Coord_87(500, 600) as u64);
+        obj_set_coord(an, XY_Coord_87(300, 400) as u64);
     }
     units_set(0, u as *mut UnitClass);
     infantry_set(0, i as *mut InfantryClass);
@@ -440,21 +440,21 @@ fn trap_object_shipped() {
     unsafe {
         trap_set(
             RTTIType_RTTI_UNIT,
-            XY_Coord_87(100, 200),
+            XY_Coord_87(100, 200) as u64,
             std::ptr::null_mut(),
         );
         Trap_Object_267();
         assert_eq!(trap_ptr_unit(), u);
         trap_set(
             RTTIType_RTTI_ANIM,
-            XY_Coord_87(300, 400),
+            XY_Coord_87(300, 400) as u64,
             std::ptr::null_mut(),
         );
         Trap_Object_267();
         assert_eq!(trap_ptr_anim(), an);
         trap_set(
             RTTIType_RTTI_NONE,
-            XY_Coord_87(500, 600),
+            XY_Coord_87(500, 600) as u64,
             std::ptr::null_mut(),
         );
         Trap_Object_267();

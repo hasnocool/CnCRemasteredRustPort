@@ -6,6 +6,10 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub type RTTIType = u32;
 pub const RTTIType_RTTI_NONE: RTTIType = 0;
 pub const RTTIType_RTTI_INFANTRY: RTTIType = 1;
@@ -767,7 +771,7 @@ pub static mut StubStrawGetCount_23: std::cell::LazyCell<i32> =
 pub static mut StubStrawLastLen_24: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut PipShapes_3: std::cell::LazyCell<*const ::libc::c_void> =
-    std::cell::LazyCell::new(|| unsafe { (152109056_u64 as *const ::libc::c_void) });
+    std::cell::LazyCell::new(|| unsafe { (152109056_u32 as *const ::libc::c_void) });
 pub static mut Factories_2: std::cell::LazyCell<FactoryListClass> =
     std::cell::LazyCell::new(|| unsafe { <FactoryListClass>::default() });
 pub static mut OutList_4: std::cell::LazyCell<EventListClass> =
@@ -986,7 +990,7 @@ static mut init_31: std::cell::LazyCell<[i32; 16]> =
     std::cell::LazyCell::new(|| unsafe { [0_i32; 16] });
 impl HouseClass {
     pub unsafe fn Remap_Table(this: *mut Self, mut a: bool, mut remap: i32) -> *mut ::libc::c_void {
-        return ((((65536) + (remap)) as u64) as *mut ::libc::c_void);
+        return ((((65536) + (remap)) as u32) as *mut ::libc::c_void);
     }
 }
 impl HouseClass {

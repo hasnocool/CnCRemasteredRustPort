@@ -6,6 +6,10 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 #[repr(C)]
 #[derive(FnPtrArg, ZeroInitializationUnsafe)]
 pub struct GenericNode {
@@ -187,6 +191,10 @@ impl DefaultConstructibleUnsafe for Pipe {
         (&raw mut (*this).ChainFrom).write(std::ptr::null_mut());
     }
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 #[repr(C)]
 #[derive(FnPtrArg, ZeroInitializationUnsafe, MoveAssignableUnsafe)]
 pub struct Straw {
@@ -233,20 +241,14 @@ pub unsafe fn XMP_Test_Bit_8(mut r: *const u32, mut bit: u32) -> bool {
 #[derive(
     Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, TriviallyCopyableUnsafe,
 )]
-#[cpp_from(u64, construct_1, value)]
+#[cpp_from(u32, construct_1, value)]
 pub struct Int_64_ {
     reg: [u32; 64],
 }
 impl Int_64_ {
-    pub unsafe fn construct_1(this: *mut Self, mut value: u64) {
+    pub unsafe fn construct_1(this: *mut Self, mut value: u32) {
         (&raw mut (*this).reg).write([0_u32; 64]);
-        (unsafe {
-            XMP_Init_13(
-                (&mut (*this).reg[(0) as usize] as *mut u32),
-                (value as u32),
-                64,
-            )
-        });
+        (unsafe { XMP_Init_13((&mut (*this).reg[(0) as usize] as *mut u32), value, 64) });
     }
     pub unsafe fn DEREncode(this: *const Self, mut output: *mut u8) -> i32 {
         return (unsafe {
@@ -282,8 +284,8 @@ impl PKey {
 }
 impl DefaultConstructibleUnsafe for PKey {
     unsafe fn default_constructor(this: *mut Self) {
-        Int_64_::construct_1(&raw mut (*this).Modulus, 0_u64);
-        Int_64_::construct_1(&raw mut (*this).Exponent, 0_u64);
+        Int_64_::construct_1(&raw mut (*this).Modulus, 0_u32);
+        Int_64_::construct_1(&raw mut (*this).Exponent, 0_u32);
         (&raw mut (*this).BitPrecision).write(0);
     }
 }
@@ -1714,6 +1716,10 @@ impl DefaultConstructibleUnsafe for INIClass {
         DefaultConstructibleUnsafe::default_constructor(&raw mut (*this).SectionIndex);
     }
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 #[repr(C)]
 #[derive(
     FnPtrArg,
@@ -1728,7 +1734,7 @@ impl DefaultConstructibleUnsafe for INIClass {
 #[cpp_into(*mut libc::c_char , to_pmutlibcc_char)]
 pub struct Buffer {
     BufferPtr: *mut ::libc::c_void,
-    Size: i64,
+    Size: i32,
     IsAllocated: bool,
 }
 impl Buffer {
@@ -1741,7 +1747,7 @@ impl Buffer {
     pub unsafe fn Get_Buffer(this: *const Self) -> *mut ::libc::c_void {
         return ((*this).BufferPtr);
     }
-    pub unsafe fn Get_Size(this: *const Self) -> i64 {
+    pub unsafe fn Get_Size(this: *const Self) -> i32 {
         return ((*this).Size);
     }
     pub unsafe fn Is_Valid(this: *const Self) -> bool {
@@ -1768,7 +1774,7 @@ impl BufferPipe {
         (&raw mut (*this).Index).write(0);
     }
     pub unsafe fn construct_2(this: *mut Self, mut buffer: *mut ::libc::c_void, mut length: i32) {
-        Buffer::construct_1(&raw mut (*this).BufferPtr, buffer, (length as i64));
+        Buffer::construct_1(&raw mut (*this).BufferPtr, buffer, length);
         (&raw mut (*this).Index).write(0);
     }
     unsafe fn Is_Valid(this: *mut Self) -> bool {
@@ -1802,6 +1808,10 @@ impl Base64Pipe {
         (&raw mut (*this).PBuffer).write([(0 as libc::c_char); 3]);
     }
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 #[repr(C)]
 #[derive(
     FnPtrArg,
@@ -1825,7 +1835,7 @@ impl BufferStraw {
         Buffer::construct_1(
             &raw mut (*this).BufferPtr,
             (buffer as *mut ::libc::c_void),
-            (length as i64),
+            length,
         );
         (&raw mut (*this).Index).write(0);
     }
@@ -2123,9 +2133,9 @@ impl INIClass {
         mut section: *const libc::c_char,
     ) -> *mut INIClass_INISection {
         if !((section).is_null()) {
-            let mut crc: i64 = {
+            let mut crc: i32 = {
                 let mut __tmp_27: CRCEngine = <CRCEngine>::zero_init();
-                ((unsafe {
+                (unsafe {
                     let _buffer: *const ::libc::c_void = (section as *const ::libc::c_void);
                     let _length: i32 = ((libc::strlen(section)) as i32);
                     CRCEngine::operator_call_4(
@@ -2136,18 +2146,18 @@ impl INIClass {
                         _buffer,
                         _length,
                     )
-                }) as i64)
+                })
             };
             if (unsafe {
                 IndexClass_INIClass_INISection_ptr_::Is_Present(
                     &raw const (*this).SectionIndex,
-                    (crc as i32),
+                    crc,
                 )
             }) {
                 return (unsafe {
                     IndexClass_INIClass_INISection_ptr_::Fetch_Index(
                         &raw const (*this).SectionIndex,
-                        (crc as i32),
+                        crc,
                     )
                 });
             }
@@ -2794,7 +2804,7 @@ impl INIClass {
         if fast {
             let mut exp: Int_64_ = {
                 let mut __v: Int_64_ = <Int_64_>::zero_init();
-                Int_64_::construct_1(&raw mut __v, ((unsafe { PKey::Fast_Exponent() }) as u64));
+                Int_64_::construct_1(&raw mut __v, (unsafe { PKey::Fast_Exponent() }));
                 __v
             };
             (unsafe { Int_64_::DEREncode(&raw const exp, (buffer.as_mut_ptr() as *mut u8)) });
@@ -2877,6 +2887,10 @@ impl INIClass {
         }
     }
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub unsafe fn strtrimcpp_57(mut buffer: *mut libc::c_char) {
     if !(buffer).is_null() {
         let mut source: *mut libc::c_char = buffer;
@@ -3026,6 +3040,14 @@ impl Pipe {
         return (0);
     }
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub static mut _pad_61: std::cell::LazyCell<*const libc::c_char> =
     std::cell::LazyCell::new(|| unsafe { c"=".as_ptr() });
 pub static mut _encoder_62: std::cell::LazyCell<*const libc::c_char> =
@@ -3227,27 +3249,35 @@ pub unsafe fn Base64_Decode_60(
     }
     return (total);
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 impl Buffer {
-    pub unsafe fn construct_2(this: *mut Self, mut buffer: *mut libc::c_char, mut size: i64) {
+    pub unsafe fn construct_2(this: *mut Self, mut buffer: *mut libc::c_char, mut size: i32) {
         (&raw mut (*this).BufferPtr).write((buffer as *mut ::libc::c_void));
         (&raw mut (*this).Size).write(size);
         (&raw mut (*this).IsAllocated).write(false);
     }
-    pub unsafe fn construct_1(this: *mut Self, mut buffer: *mut ::libc::c_void, mut size: i64) {
+    pub unsafe fn construct_1(this: *mut Self, mut buffer: *mut ::libc::c_void, mut size: i32) {
         (&raw mut (*this).BufferPtr).write(buffer);
         (&raw mut (*this).Size).write(size);
         (&raw mut (*this).IsAllocated).write(false);
     }
-    pub unsafe fn construct_3(this: *mut Self, mut buffer: *const ::libc::c_void, mut size: i64) {
+    pub unsafe fn construct_3(this: *mut Self, mut buffer: *const ::libc::c_void, mut size: i32) {
         (&raw mut (*this).BufferPtr).write((buffer as *mut ::libc::c_void));
         (&raw mut (*this).Size).write(size);
         (&raw mut (*this).IsAllocated).write(false);
     }
-    pub unsafe fn construct_4(this: *mut Self, mut size: i64) {
+    pub unsafe fn construct_4(this: *mut Self, mut size: i32) {
         (&raw mut (*this).BufferPtr).write(std::ptr::null_mut());
         (&raw mut (*this).Size).write(size);
         (&raw mut (*this).IsAllocated).write(false);
-        if ((size) > (0_i64)) {
+        if ((size) > (0)) {
             (*this).BufferPtr = (Box::leak(
                 (0..(size as usize))
                     .map(|_| (0 as libc::c_char))
@@ -3260,7 +3290,7 @@ impl Buffer {
 impl CopyConstructibleUnsafe for Buffer {
     unsafe fn copy_constructor(this: *mut Self, buffer: *const Buffer) {
         (&raw mut (*this).BufferPtr).write(std::ptr::null_mut());
-        (&raw mut (*this).Size).write(0_i64);
+        (&raw mut (*this).Size).write(0_i32);
         (&raw mut (*this).IsAllocated).write(false);
         (*this).BufferPtr = (*buffer).BufferPtr;
         (*this).Size = (*buffer).Size;
@@ -3314,10 +3344,14 @@ impl Buffer {
             };
         }
         (*this).BufferPtr = std::ptr::null_mut();
-        (*this).Size = 0_i64;
+        (*this).Size = 0;
         (*this).IsAllocated = false;
     }
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 impl Int_64_ {
     pub unsafe fn to_pmutu32(this: *mut Self) -> *mut u32 {
         return (&mut (*this).reg[(0) as usize] as *mut u32);
@@ -3375,6 +3409,10 @@ impl PKey {
         (*this).BitPrecision = ((unsafe { Int_64_::BitCount(&raw const (*this).Modulus) }) - (1));
     }
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub type anon_69 = u32;
 pub const anon_69_SIGNIFICANT_BITS: anon_69 = 15;
 pub type anon_70 = u32;
@@ -3395,7 +3433,7 @@ pub const anon_70_THROW_AWAY_BITS: anon_70 = 10;
 )]
 #[cpp_into(i32, to_i32, mut_ptr)]
 pub struct RandomClass {
-    pub Seed: u64,
+    pub Seed: u32,
 }
 impl RandomClass {
     pub unsafe fn to_i32(this: *mut Self) -> i32 {
@@ -3462,7 +3500,7 @@ impl PKey {
         'loop_: while ((slen) >= (unsafe { PKey::Plain_Block_Size(this) })) {
             let mut temp: Int_64_ = {
                 let mut __v: Int_64_ = <Int_64_>::zero_init();
-                Int_64_::construct_1(&raw mut __v, 0_u64);
+                Int_64_::construct_1(&raw mut __v, 0_u32);
                 __v
             };
             {
@@ -3510,7 +3548,7 @@ impl PKey {
         'loop_: while ((slen) >= (unsafe { PKey::Crypt_Block_Size(this) })) {
             temp = {
                 let mut __v: Int_64_ = <Int_64_>::zero_init();
-                Int_64_::construct_1(&raw mut __v, 0_u64);
+                Int_64_::construct_1(&raw mut __v, 0_u32);
                 __v
             };
             {
@@ -5822,6 +5860,10 @@ pub static mut primeTable_0: std::cell::LazyCell<[u16; 3511]> =
             32647_u16, 32653_u16, 32687_u16, 32693_u16, 32707_u16, 32713_u16, 32717_u16, 32719_u16,
         ]
     });
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 impl DefaultConstructibleUnsafe for RandomStraw {
     unsafe fn default_constructor(this: *mut Self) {
         (&raw mut (*this).SeedBits).write(0);
@@ -6102,18 +6144,26 @@ impl RandomStraw {
         }
     }
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 impl RandomClass {
     pub unsafe fn construct(this: *mut Self, mut seed: u32) {
-        (&raw mut (*this).Seed).write((seed as u64));
+        (&raw mut (*this).Seed).write(seed);
     }
 }
 impl RandomClass {}
 impl RandomClass {
     pub unsafe fn operator_call_3(this: *mut Self) -> i32 {
-        (*this).Seed = (((*this).Seed).wrapping_mul((anon_70_MULT_CONSTANT as u64)))
-            .wrapping_add((anon_70_ADD_CONSTANT as u64));
+        (*this).Seed = (((*this).Seed).wrapping_mul((anon_70_MULT_CONSTANT as u32)))
+            .wrapping_add((anon_70_ADD_CONSTANT as u32));
         return (((((*this).Seed) >> (anon_70_THROW_AWAY_BITS as i32))
-            & ((!((!0) << (anon_69_SIGNIFICANT_BITS as i32))) as u64)) as i32);
+            & ((!((!0) << (anon_69_SIGNIFICANT_BITS as i32))) as u32)) as i32);
     }
 }
 impl RandomClass {
@@ -6665,6 +6715,10 @@ impl CRCEngine {
         return (unsafe { CRCEngine::Value((this).cast_const()) });
     }
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub static mut Error_9: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut Carry_10: std::cell::LazyCell<bool> = std::cell::LazyCell::new(|| unsafe { false });
 pub static mut Borrow_11: std::cell::LazyCell<bool> = std::cell::LazyCell::new(|| unsafe { false });
@@ -6679,6 +6733,10 @@ impl DefaultConstructibleUnsafe for Straw {
         (&raw mut (*this).ChainFrom).write(std::ptr::null_mut());
     }
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 impl Buffer {
     pub unsafe fn to_pmutlibcc_void(this: *const Self) -> *mut ::libc::c_void {
         return ((*this).BufferPtr);
@@ -6689,7 +6747,7 @@ impl Buffer {
     pub unsafe fn Get_Buffer(this: *const Self) -> *mut ::libc::c_void {
         return ((*this).BufferPtr);
     }
-    pub unsafe fn Get_Size(this: *const Self) -> i64 {
+    pub unsafe fn Get_Size(this: *const Self) -> i32 {
         return ((*this).Size);
     }
     pub unsafe fn Is_Valid(this: *const Self) -> bool {
@@ -6715,7 +6773,7 @@ impl CacheStraw {
         (&raw mut (*this).Length).write(0);
     }
     pub unsafe fn construct_2(this: *mut Self, mut length: i32) {
-        Buffer::construct_1(&raw mut (*this).BufferPtr, (length as i64));
+        Buffer::construct_1(&raw mut (*this).BufferPtr, length);
         (&raw mut (*this).Index).write(0);
         (&raw mut (*this).Length).write(0);
     }
@@ -6974,10 +7032,9 @@ unsafe impl Pipe for BufferPipe {
             && ((slen) > (0))
         {
             let len: i32 = slen;
-            if ((unsafe { Buffer::Get_Size(&raw const self.BufferPtr) }) != (0_i64)) {
+            if ((unsafe { Buffer::Get_Size(&raw const self.BufferPtr) }) != (0)) {
                 let theoretical_max: i32 =
-                    (((unsafe { Buffer::Get_Size(&raw const self.BufferPtr) })
-                        - (self.Index as i64)) as i32);
+                    ((unsafe { Buffer::Get_Size(&raw const self.BufferPtr) }) - (self.Index));
                 len = if ((slen) < (theoretical_max)) {
                     slen
                 } else {
@@ -7085,10 +7142,9 @@ unsafe impl Straw for BufferStraw {
             && ((slen) > (0))
         {
             let len: i32 = slen;
-            if ((unsafe { Buffer::Get_Size(&raw const self.BufferPtr) }) != (0_i64)) {
+            if ((unsafe { Buffer::Get_Size(&raw const self.BufferPtr) }) != (0)) {
                 let theoretical_max: i32 =
-                    (((unsafe { Buffer::Get_Size(&raw const self.BufferPtr) })
-                        - (self.Index as i64)) as i32);
+                    ((unsafe { Buffer::Get_Size(&raw const self.BufferPtr) }) - (self.Index));
                 len = if ((slen) < (theoretical_max)) {
                     slen
                 } else {
@@ -7155,8 +7211,7 @@ unsafe impl Straw for CacheStraw {
                 self.Length = (unsafe {
                     let _buffer: *mut ::libc::c_void =
                         (unsafe { Buffer::to_pmutlibcc_void(&raw const self.BufferPtr) });
-                    let _slen: i32 =
-                        ((unsafe { Buffer::Get_Size(&raw const self.BufferPtr) }) as i32);
+                    let _slen: i32 = (unsafe { Buffer::Get_Size(&raw const self.BufferPtr) });
                     self.Get(_buffer, _slen)
                 });
                 self.Index = 0;
@@ -7205,8 +7260,7 @@ unsafe impl Straw for CacheStraw {
                 self.Length = (unsafe {
                     let _buffer: *mut ::libc::c_void =
                         (unsafe { Buffer::to_pmutlibcc_void(&raw const self.BufferPtr) });
-                    let _slen: i32 =
-                        ((unsafe { Buffer::Get_Size(&raw const self.BufferPtr) }) as i32);
+                    let _slen: i32 = (unsafe { Buffer::Get_Size(&raw const self.BufferPtr) });
                     self.Get(_buffer, _slen)
                 });
                 self.Index = 0;

@@ -85,7 +85,7 @@ pub unsafe fn construct(
     }
 unsafe fn Get(&mut self, mut destbuf: *mut c_void, mut slen: i32) -> i32 {
         let chain: *mut Straw = unsafe { std::ptr::from_mut(self).cast::<Straw>() };
-        
+
         assert!(!((self.Buffer).is_null()));
         let mut total: i32 = 0;
         if ((destbuf).is_null()) || ((slen) < (1)) {
@@ -163,9 +163,9 @@ unsafe fn Get(&mut self, mut destbuf: *mut c_void, mut slen: i32) -> i32 {
                 }
                 (unsafe {
                     let mut _inbuff: Buffer = std::mem::zeroed();
-                    Buffer::construct_1(&raw mut _inbuff, ptr, 0_i64);
+                    Buffer::construct_1(&raw mut _inbuff, ptr, 0);
                     let mut _outbuff: Buffer = std::mem::zeroed();
-                    Buffer::construct_2(&raw mut _outbuff, self.Buffer, 0_i64);
+                    Buffer::construct_2(&raw mut _outbuff, self.Buffer, 0);
                     LZW_Uncompress_1(&mut _inbuff, &mut _outbuff)
                 });
                 self.Counter = (self.BlockHeader.UncompCount as i32);
@@ -183,7 +183,7 @@ unsafe fn Get(&mut self, mut destbuf: *mut c_void, mut slen: i32) -> i32 {
                     Buffer::construct_2(
                         &raw mut _inbuff,
                         self.Buffer,
-                        (self.BlockHeader.UncompCount as i64),
+                        (self.BlockHeader.UncompCount as i32),
                     );
                     let mut _outbuff: Buffer = std::mem::zeroed();
                     Buffer::construct_2(
@@ -192,7 +192,7 @@ unsafe fn Get(&mut self, mut destbuf: *mut c_void, mut slen: i32) -> i32 {
                             .Buffer2
                             .offset((::std::mem::size_of::<anon_0>()) as isize))
                             as *mut c_char),
-                        0_i64,
+                        0,
                     );
                     LZW_Compress_2(&mut _inbuff, &mut _outbuff)
                 }) as u16);
@@ -217,11 +217,15 @@ unsafe fn Get(&mut self, mut destbuf: *mut c_void, mut slen: i32) -> i32 {
         return (total);
     }
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 #[repr(C)]
 
 pub struct Buffer {
     BufferPtr: *mut c_void,
-    Size: i64,
+    Size: i32,
     IsAllocated: bool,
 }
 impl Buffer {
@@ -234,32 +238,32 @@ pub unsafe fn to_pmutlibcc_char(this: *const Self) -> *mut c_char {
 pub unsafe fn Get_Buffer(this: *const Self) -> *mut c_void {
         return ((*this).BufferPtr);
     }
-pub unsafe fn Get_Size(this: *const Self) -> i64 {
+pub unsafe fn Get_Size(this: *const Self) -> i32 {
         return ((*this).Size);
     }
 pub unsafe fn Is_Valid(this: *const Self) -> bool {
         return (!(((*this).BufferPtr).is_null()));
     }
-pub unsafe fn construct_2(this: *mut Self, mut buffer: *mut c_char, mut size: i64) {
+pub unsafe fn construct_2(this: *mut Self, mut buffer: *mut c_char, mut size: i32) {
         (&raw mut (*this).BufferPtr).write((buffer as *mut c_void));
         (&raw mut (*this).Size).write(size);
         (&raw mut (*this).IsAllocated).write(false);
     }
-pub unsafe fn construct_1(this: *mut Self, mut buffer: *mut c_void, mut size: i64) {
+pub unsafe fn construct_1(this: *mut Self, mut buffer: *mut c_void, mut size: i32) {
         (&raw mut (*this).BufferPtr).write(buffer);
         (&raw mut (*this).Size).write(size);
         (&raw mut (*this).IsAllocated).write(false);
     }
-pub unsafe fn construct_3(this: *mut Self, mut buffer: *const c_void, mut size: i64) {
+pub unsafe fn construct_3(this: *mut Self, mut buffer: *const c_void, mut size: i32) {
         (&raw mut (*this).BufferPtr).write((buffer as *mut c_void));
         (&raw mut (*this).Size).write(size);
         (&raw mut (*this).IsAllocated).write(false);
     }
-pub unsafe fn construct_4(this: *mut Self, mut size: i64) {
+pub unsafe fn construct_4(this: *mut Self, mut size: i32) {
         (&raw mut (*this).BufferPtr).write(std::ptr::null_mut());
         (&raw mut (*this).Size).write(size);
         (&raw mut (*this).IsAllocated).write(false);
-        if ((size) > (0_i64)) {
+        if ((size) > (0)) {
             (*this).BufferPtr = (({ let mut __v: ::std::vec::Vec<c_char> = ::std::vec::from_elem((0 as c_char), (0..(size as usize)).count()); let __p = __v.as_mut_ptr(); ::std::mem::forget(__v); __p }) as *mut c_void);
             (*this).IsAllocated = true;
         }
@@ -278,7 +282,7 @@ pub unsafe fn Reset(this: *mut Self) {
             };
         }
         (*this).BufferPtr = std::ptr::null_mut();
-        (*this).Size = 0_i64;
+        (*this).Size = 0;
         (*this).IsAllocated = false;
     }
 }
@@ -324,7 +328,7 @@ impl Default for LZWEngine_CodeClass {
         unsafe {
             {
                 let mut __v: LZWEngine_CodeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -346,6 +350,10 @@ impl Default for LZWEngine {
         }
     }
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 #[repr(C)]
 
 pub struct BufferStraw {
@@ -364,7 +372,7 @@ pub unsafe fn construct_2(this: *mut Self, mut buffer: *const c_void, mut length
         Buffer::construct_1(
             &raw mut (*this).BufferPtr,
             (buffer as *mut c_void),
-            (length as i64),
+            length,
         );
         (&raw mut (*this).Index).write(0);
     }
@@ -378,10 +386,9 @@ unsafe fn Get(&mut self, source: *mut c_void, mut slen: i32) -> i32 {
             && ((slen) > (0))
         {
             let mut len: i32 = slen;
-            if ((unsafe { Buffer::Get_Size(&raw const self.BufferPtr) }) != (0_i64)) {
+            if ((unsafe { Buffer::Get_Size(&raw const self.BufferPtr) }) != (0)) {
                 let theoretical_max: i32 =
-                    (((unsafe { Buffer::Get_Size(&raw const self.BufferPtr) })
-                        - (self.Index as i64)) as i32);
+                    ((unsafe { Buffer::Get_Size(&raw const self.BufferPtr) }) - (self.Index));
                 len = if ((slen) < (theoretical_max)) {
                     slen
                 } else {
@@ -448,6 +455,10 @@ unsafe fn Flush(&mut self) -> i32 {
         return (0);
     }
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 #[repr(C)]
 
 pub struct BufferPipe {
@@ -463,7 +474,7 @@ pub unsafe fn construct_1(this: *mut Self, buffer: *const Buffer) {
         (&raw mut (*this).Index).write(0);
     }
 pub unsafe fn construct_2(this: *mut Self, mut buffer: *mut c_void, mut length: i32) {
-        Buffer::construct_1(&raw mut (*this).BufferPtr, buffer, (length as i64));
+        Buffer::construct_1(&raw mut (*this).BufferPtr, buffer, length);
         (&raw mut (*this).Index).write(0);
     }
 unsafe fn Is_Valid(this: *mut Self) -> bool {
@@ -475,10 +486,9 @@ unsafe fn Put(&mut self, source: *const c_void, mut slen: i32) -> i32 {
             && ((slen) > (0))
         {
             let mut len: i32 = slen;
-            if ((unsafe { Buffer::Get_Size(&raw const self.BufferPtr) }) != (0_i64)) {
+            if ((unsafe { Buffer::Get_Size(&raw const self.BufferPtr) }) != (0)) {
                 let theoretical_max: i32 =
-                    (((unsafe { Buffer::Get_Size(&raw const self.BufferPtr) })
-                        - (self.Index as i64)) as i32);
+                    ((unsafe { Buffer::Get_Size(&raw const self.BufferPtr) }) - (self.Index));
                 len = if ((slen) < (theoretical_max)) {
                     slen
                 } else {
@@ -506,6 +516,14 @@ unsafe fn Put(&mut self, source: *const c_void, mut slen: i32) -> i32 {
         return (total);
     }
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 impl LZWEngine {
 pub unsafe fn Reset(this: *mut Self) {
         {
@@ -739,6 +757,23 @@ pub unsafe fn LZW_Compress_2(inbuff: *const Buffer, outbuff: *const Buffer) -> i
     LZWEngine::Reset(&raw mut lzw);
     return (unsafe { LZWEngine::Compress(&raw mut lzw, inbuff, outbuff) });
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 
 /// Which implementation a Straw segment actually runs. Generated from
 /// the derived types present in this closure; variant 0 is the base,

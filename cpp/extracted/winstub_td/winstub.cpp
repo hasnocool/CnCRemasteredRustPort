@@ -1,16 +1,21 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 
@@ -97,7 +102,7 @@ int __cdecl Extract_Shape_Count(VOID const *buffer)
 VOID * __cdecl Extract_Shape(VOID const *buffer, int shape)
 {
 	ShapeBlock_Type *block = (ShapeBlock_Type*) buffer;
-	long offset;			// Offset of shape data, from start of block
+	cnc_long offset;			// Offset of shape data, from start of block
 	char *bytebuf = (char*) buffer;
 
 	/*
@@ -115,7 +120,7 @@ VOID * __cdecl Extract_Shape(VOID const *buffer, int shape)
 
 
 
-unsigned long CCFocusMessage = WM_USER+50;	//Private message for receiving application focus
+cnc_ulong CCFocusMessage = WM_USER+50;	//Private message for receiving application focus
 extern	void VQA_PauseAudio(void);
 extern	void VQA_ResumeAudio(void);
 
@@ -181,7 +186,7 @@ void Focus_Restore(void)
 void Check_For_Focus_Loss(void)
 {
 
-// ST - 1/3/2019 10:40AM	  
+// ST - 1/3/2019 10:40AM
 #if (0)
 	static BOOL	focus_last_time = 1;
 			 MSG	msg;
@@ -189,7 +194,7 @@ void Check_For_Focus_Loss(void)
 	if ( !GameInFocus ){
 		Focus_Loss();
 		while( PeekMessage( &msg, NULL, 0, 0, PM_NOREMOVE | PM_NOYIELD ) ){
-	  		if( !GetMessage( &msg, NULL, 0, 0 ) ){
+			if( !GetMessage( &msg, NULL, 0, 0 ) ){
 				return;
 			}
 			TranslateMessage(&msg);
@@ -205,7 +210,7 @@ void Check_For_Focus_Loss(void)
 
 		do {
 			while (PeekMessage( &msg, NULL, 0, 0, PM_NOREMOVE )) {
-	  			if( !GetMessage( &msg, NULL, 0, 0 ) ){
+				if( !GetMessage( &msg, NULL, 0, 0 ) ){
 					return;
 				}
 				TranslateMessage(&msg);
@@ -229,7 +234,7 @@ void Check_For_Focus_Loss(void)
 
 extern BOOL InMovie;
 #if (0) //PG_TO_FIX
-long FAR PASCAL _export Windows_Procedure (HWND hwnd, UINT message, UINT wParam, LONG lParam)
+cnc_long FAR PASCAL _export Windows_Procedure (HWND hwnd, UINT message, UINT wParam, LONG lParam)
 {
 
 	int	low_param = LOWORD(wParam);
@@ -260,7 +265,7 @@ long FAR PASCAL _export Windows_Procedure (HWND hwnd, UINT message, UINT wParam,
 		case WM_RBUTTONDOWN:
 		case WM_RBUTTONUP:
 		case WM_RBUTTONDBLCLK:
-	 		Kbd.Message_Handler(hwnd, message, wParam, lParam);
+			Kbd.Message_Handler(hwnd, message, wParam, lParam);
 			return(0);
 
 		case WM_DESTROY:
@@ -351,7 +356,7 @@ long FAR PASCAL _export Windows_Procedure (HWND hwnd, UINT message, UINT wParam,
 		case WM_HOSTBYNAME:
 		case WM_ASYNCEVENT:
 		case WM_UDPASYNCEVENT:
-	 		Winsock.Message_Handler(hwnd, message, wParam, lParam);
+			Winsock.Message_Handler(hwnd, message, wParam, lParam);
 			return (0);
 #endif	//FORCE_WINSOCK
 	}
@@ -674,18 +679,18 @@ void CCDebugString (char *string)
 
 
 unsigned char	*VQPalette;
-long				VQNumBytes;
-unsigned long	VQSlowpal;
+cnc_long				VQNumBytes;
+cnc_ulong	VQSlowpal;
 bool				VQPaletteChange = false;
 
 
 extern "C"{
-	void __cdecl SetPalette(unsigned char *palette,long numbytes,unsigned long slowpal);
+	void __cdecl SetPalette(unsigned char *palette,cnc_long numbytes,cnc_ulong slowpal);
 }
 
 
 
-void Flag_To_Set_Palette(unsigned char *palette,long numbytes,unsigned long slowpal)
+void Flag_To_Set_Palette(unsigned char *palette,cnc_long numbytes,cnc_ulong slowpal)
 {
 	VQPalette = palette;
 	VQNumBytes = numbytes;
@@ -707,7 +712,7 @@ void Check_VQ_Palette_Set(void)
 
 
 
-void __cdecl SetPalette(unsigned char *palette,long,unsigned long)
+void __cdecl SetPalette(unsigned char *palette,cnc_long,cnc_ulong)
 {
 	for (int i=0 ; i<256*3 ; i++){
 		*(palette+i)&=63;
@@ -744,7 +749,7 @@ void Memory_Error_Handler(void)
 	while (Get_Mouse_State()){Show_Mouse();};
 	CCMessageBox().Process("Error - out of memory.", "Abort", false);
 	Invalidate_Cached_Icons();
-	
+
 	// Nope. ST - 1/10/2019 10:38AM
 	//PostQuitMessage( 0 );
 	//ExitProcess(0);
@@ -760,7 +765,7 @@ void Memory_Error_Handler(void)
 
 
 
-GraphicBufferClass* Read_PCX_File(char* name, char* Palette, void *Buff, long Size);
+GraphicBufferClass* Read_PCX_File(char* name, char* Palette, void *Buff, cnc_long Size);
 
 
 
@@ -842,7 +847,7 @@ typedef	struct {
 	unsigned char	blue ;
 } PG_RGB ;
 
-GraphicBufferClass* Read_PCX_File(char* name, char* palette, void *Buff, long Size)
+GraphicBufferClass* Read_PCX_File(char* name, char* palette, void *Buff, cnc_long Size)
 {
 	int					i, j;
 	unsigned					rle;
@@ -871,14 +876,14 @@ GraphicBufferClass* Read_PCX_File(char* name, char* palette, void *Buff, long Si
 	height = header.height - header.y + 1;
 
 	if (Buff) {
-    	buffer = (unsigned char*) Buff;
-    	i = Size / width;
-    	height = MIN (i - 1, height);
-    	pic = new GraphicBufferClass(width, height, buffer, Size);
-    	if ( !(pic && pic->Get_Buffer()) ) return NULL ;
+	buffer = (unsigned char*) Buff;
+	i = Size / width;
+	height = MIN (i - 1, height);
+	pic = new GraphicBufferClass(width, height, buffer, Size);
+	if ( !(pic && pic->Get_Buffer()) ) return NULL ;
 	} else {
-    	pic = new GraphicBufferClass(width, height, NULL, width*(height+4));
-    	if ( !(pic && pic->Get_Buffer()) ) return NULL ;
+	pic = new GraphicBufferClass(width, height, NULL, width*(height+4));
+	if ( !(pic && pic->Get_Buffer()) ) return NULL ;
 	}
 
 	buffer = (unsigned char *) pic->Get_Buffer();
@@ -899,7 +904,7 @@ GraphicBufferClass* Read_PCX_File(char* name, char* palette, void *Buff, long Si
 					*(buffer+scan_pos + i++ ) = (char)rle;
 				}
 			}
-      	}
+	}
 
 		if ( i == width ) rle = READ_CHAR ();
 		if ( rle > 192 )  rle = READ_CHAR ();
@@ -907,14 +912,14 @@ GraphicBufferClass* Read_PCX_File(char* name, char* palette, void *Buff, long Si
 	} else {
 
 		for ( i = 0 ; i < width * height ; ) {
-  			rle = READ_CHAR ();
-  			rle &= 0xff;
-  			if ( rle > 192 ) {
-        		rle -= 192 ;
-        		color = READ_CHAR ();
-  				memset ( buffer + i , color , rle );
-        		i += rle ;
-      		}else{
+			rle = READ_CHAR ();
+			rle &= 0xff;
+			if ( rle > 192 ) {
+		rle -= 192 ;
+		color = READ_CHAR ();
+				memset ( buffer + i , color , rle );
+		i += rle ;
+		}else{
 				*(buffer + i++) = rle;
 			}
 		}

@@ -1,4 +1,8 @@
 use std::ffi::{c_char, c_void};
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub type RTTIType = u32;
 pub const RTTIType_RTTI_NONE: RTTIType = 0;
 pub const RTTIType_RTTI_INFANTRY: RTTIType = 1;
@@ -159,7 +163,7 @@ impl Default for StageClass {
         unsafe {
             {
                 let mut __v: StageClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -225,7 +229,7 @@ impl Default for ControlClass {
         unsafe {
             {
                 let mut __v: ControlClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -272,7 +276,7 @@ impl Default for TechnoClass {
         unsafe {
             {
                 let mut __v: TechnoClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -326,7 +330,7 @@ impl Default for FactoryClass {
         unsafe {
             {
                 let mut __v: FactoryClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -357,7 +361,7 @@ impl Default for ObjectTypeClass {
         unsafe {
             {
                 let mut __v: ObjectTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -375,7 +379,7 @@ impl Default for TechnoTypeClass {
         unsafe {
             {
                 let mut __v: TechnoTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -408,7 +412,7 @@ impl Default for SuperWeaponStubClass {
         unsafe {
             {
                 let mut __v: SuperWeaponStubClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -436,7 +440,7 @@ impl Default for HouseClass {
         unsafe {
             {
                 let mut __v: HouseClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -467,7 +471,7 @@ impl Default for EventClass {
         unsafe {
             {
                 let mut __v: EventClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -484,7 +488,7 @@ impl Default for EventListClass {
         unsafe {
             {
                 let mut __v: EventListClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -887,7 +891,7 @@ unsafe impl<T> Sync for Debug_Map_0_SyncCell<T> {}
 unsafe impl<T> Send for Debug_Map_0_SyncCell<T> {}
 
 unsafe fn __static_init_Debug_Map_0() -> Debug_Map_0_SyncCell<bool> {
-    Debug_Map_0_SyncCell(unsafe {  false 
+    Debug_Map_0_SyncCell(unsafe {  false
     })
 }
 
@@ -920,7 +924,7 @@ unsafe impl<T> Sync for ScenarioInit_1_SyncCell<T> {}
 unsafe impl<T> Send for ScenarioInit_1_SyncCell<T> {}
 
 unsafe fn __static_init_ScenarioInit_1() -> ScenarioInit_1_SyncCell<bool> {
-    ScenarioInit_1_SyncCell(unsafe {  false 
+    ScenarioInit_1_SyncCell(unsafe {  false
     })
 }
 
@@ -953,7 +957,7 @@ unsafe impl<T> Sync for SpeakCount_5_SyncCell<T> {}
 unsafe impl<T> Send for SpeakCount_5_SyncCell<T> {}
 
 unsafe fn __static_init_SpeakCount_5() -> SpeakCount_5_SyncCell<i32> {
-    SpeakCount_5_SyncCell(unsafe {  0 
+    SpeakCount_5_SyncCell(unsafe {  0
     })
 }
 
@@ -986,7 +990,7 @@ unsafe impl<T> Sync for SpeakLast_6_SyncCell<T> {}
 unsafe impl<T> Send for SpeakLast_6_SyncCell<T> {}
 
 unsafe fn __static_init_SpeakLast_6() -> SpeakLast_6_SyncCell<i32> {
-    SpeakLast_6_SyncCell(unsafe {  -1_i32 
+    SpeakLast_6_SyncCell(unsafe {  -1_i32
     })
 }
 
@@ -1019,7 +1023,7 @@ unsafe impl<T> Sync for ManualPlaceCount_7_SyncCell<T> {}
 unsafe impl<T> Send for ManualPlaceCount_7_SyncCell<T> {}
 
 unsafe fn __static_init_ManualPlaceCount_7() -> ManualPlaceCount_7_SyncCell<i32> {
-    ManualPlaceCount_7_SyncCell(unsafe {  0 
+    ManualPlaceCount_7_SyncCell(unsafe {  0
     })
 }
 
@@ -1052,13 +1056,13 @@ unsafe impl<T> Sync for StubTech_8_SyncCell<T> {}
 unsafe impl<T> Send for StubTech_8_SyncCell<T> {}
 
 unsafe fn __static_init_StubTech_8() -> StubTech_8_SyncCell<TechnoTypeClass> {
-    StubTech_8_SyncCell(unsafe { 
+    StubTech_8_SyncCell(unsafe {
         {
             let mut __v: TechnoTypeClass = std::mem::zeroed();
-            
+
             __v
         }
-    
+
     })
 }
 
@@ -1091,7 +1095,7 @@ unsafe impl<T> Sync for StubTechPresent_9_SyncCell<T> {}
 unsafe impl<T> Send for StubTechPresent_9_SyncCell<T> {}
 
 unsafe fn __static_init_StubTechPresent_9() -> StubTechPresent_9_SyncCell<i32> {
-    StubTechPresent_9_SyncCell(unsafe {  0 
+    StubTechPresent_9_SyncCell(unsafe {  0
     })
 }
 
@@ -1124,7 +1128,7 @@ unsafe impl<T> Sync for StubTechCanBuild_10_SyncCell<T> {}
 unsafe impl<T> Send for StubTechCanBuild_10_SyncCell<T> {}
 
 unsafe fn __static_init_StubTechCanBuild_10() -> StubTechCanBuild_10_SyncCell<i32> {
-    StubTechCanBuild_10_SyncCell(unsafe {  0 
+    StubTechCanBuild_10_SyncCell(unsafe {  0
     })
 }
 
@@ -1157,13 +1161,13 @@ unsafe impl<T> Sync for StubFactory_11_SyncCell<T> {}
 unsafe impl<T> Send for StubFactory_11_SyncCell<T> {}
 
 unsafe fn __static_init_StubFactory_11() -> StubFactory_11_SyncCell<FactoryClass> {
-    StubFactory_11_SyncCell(unsafe { 
+    StubFactory_11_SyncCell(unsafe {
         {
             let mut __v: FactoryClass = std::mem::zeroed();
-            
+
             __v
         }
-    
+
     })
 }
 
@@ -1196,7 +1200,7 @@ unsafe impl<T> Sync for StubFactoryPresent_12_SyncCell<T> {}
 unsafe impl<T> Send for StubFactoryPresent_12_SyncCell<T> {}
 
 unsafe fn __static_init_StubFactoryPresent_12() -> StubFactoryPresent_12_SyncCell<i32> {
-    StubFactoryPresent_12_SyncCell(unsafe {  0 
+    StubFactoryPresent_12_SyncCell(unsafe {  0
     })
 }
 
@@ -1229,7 +1233,7 @@ unsafe impl<T> Sync for StubHackPrevented_13_SyncCell<T> {}
 unsafe impl<T> Send for StubHackPrevented_13_SyncCell<T> {}
 
 unsafe fn __static_init_StubHackPrevented_13() -> StubHackPrevented_13_SyncCell<i32> {
-    StubHackPrevented_13_SyncCell(unsafe {  0 
+    StubHackPrevented_13_SyncCell(unsafe {  0
     })
 }
 
@@ -1262,7 +1266,7 @@ unsafe impl<T> Sync for StubBuilder_14_SyncCell<T> {}
 unsafe impl<T> Send for StubBuilder_14_SyncCell<T> {}
 
 unsafe fn __static_init_StubBuilder_14() -> StubBuilder_14_SyncCell<BuildingClass> {
-    StubBuilder_14_SyncCell(unsafe {  <BuildingClass>::default() 
+    StubBuilder_14_SyncCell(unsafe {  <BuildingClass>::default()
     })
 }
 
@@ -1295,7 +1299,7 @@ unsafe impl<T> Sync for StubBuilderPresent_15_SyncCell<T> {}
 unsafe impl<T> Send for StubBuilderPresent_15_SyncCell<T> {}
 
 unsafe fn __static_init_StubBuilderPresent_15() -> StubBuilderPresent_15_SyncCell<i32> {
-    StubBuilderPresent_15_SyncCell(unsafe {  0 
+    StubBuilderPresent_15_SyncCell(unsafe {  0
     })
 }
 
@@ -1328,13 +1332,13 @@ unsafe impl<T> Sync for FactoryPool_16_SyncCell<T> {}
 unsafe impl<T> Send for FactoryPool_16_SyncCell<T> {}
 
 unsafe fn __static_init_FactoryPool_16() -> FactoryPool_16_SyncCell<[FactoryClass; 64]> {
-    FactoryPool_16_SyncCell(unsafe { 
+    FactoryPool_16_SyncCell(unsafe {
         std::array::from_fn::<_, 64, _>(|_| {
             let mut __v: FactoryClass = std::mem::zeroed();
-            
+
             __v
         })
-    
+
     })
 }
 
@@ -1367,7 +1371,7 @@ unsafe impl<T> Sync for StubContext_17_SyncCell<T> {}
 unsafe impl<T> Send for StubContext_17_SyncCell<T> {}
 
 unsafe fn __static_init_StubContext_17() -> StubContext_17_SyncCell<*mut SidebarGlyphxClass> {
-    StubContext_17_SyncCell(unsafe {  std::ptr::null_mut() 
+    StubContext_17_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -1400,7 +1404,7 @@ unsafe impl<T> Sync for StubScheme_18_SyncCell<T> {}
 unsafe impl<T> Send for StubScheme_18_SyncCell<T> {}
 
 unsafe fn __static_init_StubScheme_18() -> StubScheme_18_SyncCell<RemapControlType> {
-    StubScheme_18_SyncCell(unsafe {  RemapControlType { Color: 7 } 
+    StubScheme_18_SyncCell(unsafe {  RemapControlType { Color: 7 }
     })
 }
 
@@ -1433,7 +1437,7 @@ unsafe impl<T> Sync for StubIOBuffer_19_SyncCell<T> {}
 unsafe impl<T> Send for StubIOBuffer_19_SyncCell<T> {}
 
 unsafe fn __static_init_StubIOBuffer_19() -> StubIOBuffer_19_SyncCell<[u8; 16384]> {
-    StubIOBuffer_19_SyncCell(unsafe {  [0_u8; 16384] 
+    StubIOBuffer_19_SyncCell(unsafe {  [0_u8; 16384]
     })
 }
 
@@ -1466,7 +1470,7 @@ unsafe impl<T> Sync for StubIOLen_20_SyncCell<T> {}
 unsafe impl<T> Send for StubIOLen_20_SyncCell<T> {}
 
 unsafe fn __static_init_StubIOLen_20() -> StubIOLen_20_SyncCell<i32> {
-    StubIOLen_20_SyncCell(unsafe {  0 
+    StubIOLen_20_SyncCell(unsafe {  0
     })
 }
 
@@ -1499,7 +1503,7 @@ unsafe impl<T> Sync for StubPipePutCount_21_SyncCell<T> {}
 unsafe impl<T> Send for StubPipePutCount_21_SyncCell<T> {}
 
 unsafe fn __static_init_StubPipePutCount_21() -> StubPipePutCount_21_SyncCell<i32> {
-    StubPipePutCount_21_SyncCell(unsafe {  0 
+    StubPipePutCount_21_SyncCell(unsafe {  0
     })
 }
 
@@ -1532,7 +1536,7 @@ unsafe impl<T> Sync for StubPipeLastLen_22_SyncCell<T> {}
 unsafe impl<T> Send for StubPipeLastLen_22_SyncCell<T> {}
 
 unsafe fn __static_init_StubPipeLastLen_22() -> StubPipeLastLen_22_SyncCell<i32> {
-    StubPipeLastLen_22_SyncCell(unsafe {  0 
+    StubPipeLastLen_22_SyncCell(unsafe {  0
     })
 }
 
@@ -1565,7 +1569,7 @@ unsafe impl<T> Sync for StubStrawGetCount_23_SyncCell<T> {}
 unsafe impl<T> Send for StubStrawGetCount_23_SyncCell<T> {}
 
 unsafe fn __static_init_StubStrawGetCount_23() -> StubStrawGetCount_23_SyncCell<i32> {
-    StubStrawGetCount_23_SyncCell(unsafe {  0 
+    StubStrawGetCount_23_SyncCell(unsafe {  0
     })
 }
 
@@ -1598,7 +1602,7 @@ unsafe impl<T> Sync for StubStrawLastLen_24_SyncCell<T> {}
 unsafe impl<T> Send for StubStrawLastLen_24_SyncCell<T> {}
 
 unsafe fn __static_init_StubStrawLastLen_24() -> StubStrawLastLen_24_SyncCell<i32> {
-    StubStrawLastLen_24_SyncCell(unsafe {  0 
+    StubStrawLastLen_24_SyncCell(unsafe {  0
     })
 }
 
@@ -1631,7 +1635,7 @@ unsafe impl<T> Sync for PipShapes_3_SyncCell<T> {}
 unsafe impl<T> Send for PipShapes_3_SyncCell<T> {}
 
 unsafe fn __static_init_PipShapes_3() -> PipShapes_3_SyncCell<*const c_void> {
-    PipShapes_3_SyncCell(unsafe {  (152109056_u64 as *const c_void) 
+    PipShapes_3_SyncCell(unsafe {  (152109056_u32 as *const c_void)
     })
 }
 
@@ -1664,7 +1668,7 @@ unsafe impl<T> Sync for Factories_2_SyncCell<T> {}
 unsafe impl<T> Send for Factories_2_SyncCell<T> {}
 
 unsafe fn __static_init_Factories_2() -> Factories_2_SyncCell<FactoryListClass> {
-    Factories_2_SyncCell(unsafe {  <FactoryListClass>::default() 
+    Factories_2_SyncCell(unsafe {  <FactoryListClass>::default()
     })
 }
 
@@ -1697,13 +1701,13 @@ unsafe impl<T> Sync for OutList_4_SyncCell<T> {}
 unsafe impl<T> Send for OutList_4_SyncCell<T> {}
 
 unsafe fn __static_init_OutList_4() -> OutList_4_SyncCell<EventListClass> {
-    OutList_4_SyncCell(unsafe { 
+    OutList_4_SyncCell(unsafe {
         {
             let mut __v: EventListClass = std::mem::zeroed();
-            
+
             __v
         }
-    
+
     })
 }
 
@@ -1888,7 +1892,7 @@ pub unsafe fn As_Pointer(mut house: HousesType) -> *mut HouseClass {
             as *mut HouseClass);
     }
 pub unsafe fn Remap_Table(this: *mut Self, mut a: bool, mut remap: i32) -> *mut c_void {
-        return ((((65536) + (remap)) as u64) as *mut c_void);
+        return ((((65536) + (remap)) as u32) as *mut c_void);
     }
 pub unsafe fn Fetch_Factory(this: *mut Self, mut type_: RTTIType) -> *mut FactoryClass {
         if ((*StubFactoryPresent_12_get_mut()) != 0) {
@@ -1920,10 +1924,10 @@ unsafe impl<T> Sync for houses_29_SyncCell<T> {}
 unsafe impl<T> Send for houses_29_SyncCell<T> {}
 
 unsafe fn __static_init_houses_29() -> houses_29_SyncCell<[HouseClass; 16]> {
-    houses_29_SyncCell(unsafe { 
+    houses_29_SyncCell(unsafe {
     std::array::from_fn::<_, 16, _>(|_| {
         let mut __v: HouseClass = std::mem::zeroed();
-        
+
         __v
     })
 
@@ -1959,7 +1963,7 @@ unsafe impl<T> Sync for types_30_SyncCell<T> {}
 unsafe impl<T> Send for types_30_SyncCell<T> {}
 
 unsafe fn __static_init_types_30() -> types_30_SyncCell<[HouseTypeStub; 16]> {
-    types_30_SyncCell(unsafe {  [<HouseTypeStub>::default(); 16] 
+    types_30_SyncCell(unsafe {  [<HouseTypeStub>::default(); 16]
     })
 }
 
@@ -1992,7 +1996,7 @@ unsafe impl<T> Sync for init_31_SyncCell<T> {}
 unsafe impl<T> Send for init_31_SyncCell<T> {}
 
 unsafe fn __static_init_init_31() -> init_31_SyncCell<[i32; 16]> {
-    init_31_SyncCell(unsafe {  [0_i32; 16] 
+    init_31_SyncCell(unsafe {  [0_i32; 16]
     })
 }
 
@@ -2070,7 +2074,7 @@ pub unsafe fn Stub_Reset_Recorders_42() {
     (*OutList_4_get_mut()).Count = 0;
     (*OutList_4_get_mut()).Last = {
         let mut __v: EventClass = std::mem::zeroed();
-        
+
         __v
     };
     {
@@ -2079,7 +2083,7 @@ pub unsafe fn Stub_Reset_Recorders_42() {
             'for_body: {
                 (*FactoryPool_16_get_mut())[(i) as usize] = {
                     let mut __v: FactoryClass = std::mem::zeroed();
-                    
+
                     __v
                 };
             }
@@ -2088,7 +2092,7 @@ pub unsafe fn Stub_Reset_Recorders_42() {
     }
     (*StubFactory_11_get_mut()) = {
         let mut __v: FactoryClass = std::mem::zeroed();
-        
+
         __v
     };
 }
@@ -2267,7 +2271,7 @@ pub unsafe fn Load(this: *mut Self, file: *mut FileClass) -> bool {
         {
             let __p: *mut SidebarGlyphxClass =
                 Box::leak(Box::new(std::mem::zeroed()));
-            
+
             __p
         };
         let mut ok: bool = (unsafe {

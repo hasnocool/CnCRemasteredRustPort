@@ -1,3 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // Closure TIBERIANDAWN/WIN32LIB/WINDOWS.CPP needs, narrowed to the reached slice
 // with shipped spellings/values (WW_WIN.H WindowList indices, KEYBOARD.H
 // KA_* values, FONT.H globals, GBUFFER.H GraphicViewPortClass Print/Fill/
@@ -60,9 +65,9 @@ extern char Dipthong[16][8];
 class GraphicViewPortClass {
 	public:
 		GraphicViewPortClass(void);
-		unsigned long Print(char const *string, int x_pixel, int y_pixel, int fcolor, int bcolor);
+		cnc_ulong Print(char const *string, int x_pixel, int y_pixel, int fcolor, int bcolor);
 		void Fill_Rect(int sx, int sy, int dx, int dy, unsigned char color);
-		long Blit(GraphicViewPortClass &dest, int x_pixel, int y_pixel, int dx_pixel, int dy_pixel, int pixel_width, int pixel_height);
+		cnc_long Blit(GraphicViewPortClass &dest, int x_pixel, int y_pixel, int dx_pixel, int dy_pixel, int pixel_width, int pixel_height);
 		int StubId;
 };
 extern GraphicViewPortClass *LogicPage;

@@ -12,8 +12,8 @@
 // `ScoreVolume` .25 = 16384, the four colour settings _1_2 = 32768, GameSpeed
 // 3, the KEY.H hotkeys), `Get_Brightness`'s rounding division (32769), the
 // `Sub_Saturate(volume, 1)` clamps, `Normalize_Volume(100)` = 40,
-// `One_Time`'s `Set_Score_Vol(ScoreVolume * 256)` = 64, the 62 load reads and
-// the 61 save puts.
+// `One_Time`'s `Set_Score_Vol(ScoreVolume * 256)` = 64, the 63 load reads and
+// the 62 save puts (FIXIT_VERSION_3's MultiplayerScoreVolume included).
 //
 // Build and run (no other harness target is touched):
 //   clang++ -std=c++14 -O2 -fms-extensions -w -DTRUE_FALSE_DEFINED \
@@ -23,6 +23,7 @@
 //     -o /tmp/cnc_options_diff && /tmp/cnc_options_diff
 #include "options.h"
 
+#include <cstddef>
 #include <cstdint>
 #include <cstdio>
 #include <cstring>
@@ -79,6 +80,7 @@ void Reset_Reference()
 	FileText.clear();
 	ThemePlaying = false;
 	SlowPalette = 0;
+	Session.Type = GAME_NORMAL;
 }
 
 void Set_Ini_Int(char const *section, char const *entry, int value)
@@ -221,6 +223,9 @@ void CNC_INI_Put_Bool(char const *section, char const *entry, int value)
 // `GLOBALS.CPP`'s slow-palette global.
 int SlowPalette;
 
+// `SESSION.H`'s session object (one extern instance; see the stub).
+SessionClass Session;
+
 // --- the Rust ABI --------------------------------------------------------
 
 struct RustOptions;
@@ -241,11 +246,15 @@ int cnc_options_ini_get_int(char const *section, char const *entry);
 unsigned cnc_options_ini_get_fixed(char const *section, char const *entry);
 int cnc_options_ini_get_bool(char const *section, char const *entry);
 int cnc_options_slow_palette(void);
+size_t cnc_options_struct_size(void);
+size_t cnc_options_field_offset(int field);
 
 unsigned cnc_options_game_speed(RustOptions *options);
 int cnc_options_scroll_rate(RustOptions *options);
 unsigned cnc_options_volume(RustOptions *options);
 unsigned cnc_options_score_volume(RustOptions *options);
+unsigned cnc_options_multi_score_volume(RustOptions *options);
+void cnc_options_set_session_type(int game_type);
 unsigned cnc_options_brightness(RustOptions *options);
 unsigned cnc_options_saturation(RustOptions *options);
 unsigned cnc_options_contrast(RustOptions *options);
@@ -347,6 +356,10 @@ OptionsClass make_reference()
 	OptionsClass reference;
 	reference.Volume = Fixed_From_Raw(26214);
 	reference.ScoreVolume = Fixed_From_Raw(16384);
+	// FIXIT_VERSION_3: `MultiScoreVolume("0")` lives in the WIN32 ctor
+	// branch, which this extraction does not compile; normalize it here
+	// like Volume/ScoreVolume above.
+	reference.MultiScoreVolume = Fixed_From_Raw(0);
 	return(reference);
 }
 
@@ -363,6 +376,8 @@ void compare_store(char const *what, OptionsClass const &reference,
 	FIELD("volume", Fixed_Raw(reference.Volume), cnc_options_volume(rust));
 	FIELD("score_volume", Fixed_Raw(reference.ScoreVolume),
 		cnc_options_score_volume(rust));
+	FIELD("multi_score_volume", Fixed_Raw(reference.MultiScoreVolume),
+		cnc_options_multi_score_volume(rust));
 	FIELD("brightness", Fixed_Raw(reference.Brightness),
 		cnc_options_brightness(rust));
 	FIELD("saturation", Fixed_Raw(reference.Saturation),
@@ -415,6 +430,49 @@ void compare_record(char const *what)
 	FIELD(IniPuts);
 	FIELD(ThemeCalls);
 #undef FIELD
+}
+
+void scenario_layout()
+{
+	// `OPTIONS.H:91-94` declares `AutoScroll:1`, `IsScoreRepeat:1`,
+	// `IsScoreShuffle:1` and `IsPaletteScroll:1` as one contiguous
+	// `unsigned` run, so MSVC packs them into a single 32-bit word and
+	// `KeyForceMove1` lands right after it. The Rust side lowers the run
+	// to one packed `Bits: u32`; a translator regression that gave each
+	// flag its own `u32` would inflate the struct by 12 bytes and shift
+	// every `Key*` hotkey field off its shipped offset, which the
+	// value-only comparisons above cannot see. The C++ side is the
+	// reference for both the size and the offsets.
+	expect_int("sizeof OptionsClass", (long long)sizeof(OptionsClass),
+		(long long)cnc_options_struct_size());
+
+	static char const *const names[] = {
+		"GameSpeed", "ScrollRate", "Volume", "ScoreVolume", "MultiScoreVolume",
+		"Brightness",
+		"Tint", "Saturation", "Contrast", "Bits", "KeyForceMove1",
+		"KeyPrevious", "KeyBookmark1",
+	};
+	size_t const cpp_offsets[] = {
+		offsetof(OptionsClass, GameSpeed),
+		offsetof(OptionsClass, ScrollRate),
+		offsetof(OptionsClass, Volume),
+		offsetof(OptionsClass, ScoreVolume),
+		offsetof(OptionsClass, MultiScoreVolume),
+		offsetof(OptionsClass, Brightness),
+		offsetof(OptionsClass, Tint),
+		offsetof(OptionsClass, Saturation),
+		offsetof(OptionsClass, Contrast),
+		// The C++ flags are bitfields, so `offsetof` does not apply;
+		// their allocation unit is the word before `KeyForceMove1`.
+		offsetof(OptionsClass, KeyForceMove1) - sizeof(unsigned),
+		offsetof(OptionsClass, KeyForceMove1),
+		offsetof(OptionsClass, KeyPrevious),
+		offsetof(OptionsClass, KeyBookmark1),
+	};
+	for (int i = 0; i < (int)(sizeof names / sizeof names[0]); ++i) {
+		expect_int(names[i], (long long)cnc_options_field_offset(i),
+			(long long)cpp_offsets[i]);
+	}
 }
 
 void scenario_defaults()
@@ -557,7 +615,7 @@ void scenario_load()
 	cnc_options_load(rust);
 	compare_store("load without a file", reference, rust);
 	compare_record("load without a file");
-	expect_int("load without a file reads", Record.IniReads, 62);
+	expect_int("load without a file reads", Record.IniReads, 63);
 	expect_int("load without a file loads", Record.IniLoads, 1);
 	expect_int("empty INI volume", Fixed_Raw(reference.Volume), 0);
 	expect_int("empty INI score volume", Fixed_Raw(reference.ScoreVolume), 0);
@@ -569,7 +627,7 @@ void scenario_load()
 	cnc_options_load(rust);
 	compare_store("load defaults", reference, rust);
 	compare_record("load defaults");
-	expect_int("load defaults reads", Record.IniReads - reads, 62);
+	expect_int("load defaults reads", Record.IniReads - reads, 63);
 
 	// Scripted values, including a hotkey key and both volume paths.
 	reset_both();
@@ -616,7 +674,7 @@ void scenario_save()
 	reference.Save_Settings();
 	cnc_options_save(rust);
 	compare_record("save");
-	expect_int("save puts", Record.IniPuts, 61);
+	expect_int("save puts", Record.IniPuts, 62);
 	expect_int("save saves", Record.IniSaves, 1);
 
 	char const *int_keys[] = {"GameSpeed", "ScrollRate"};
@@ -625,7 +683,8 @@ void scenario_save()
 			cnc_options_ini_get_int("Options", int_keys[i]),
 			Lookup_Ini_Int("Options", int_keys[i], -1));
 	}
-	char const *fixed_keys[] = {"Volume", "ScoreVolume", "Brightness",
+	char const *fixed_keys[] = {"Volume", "ScoreVolume", "MultiplayerScoreVolume",
+		"Brightness",
 		"Color", "Contrast", "Tint"};
 	for (unsigned i = 0; i < sizeof(fixed_keys) / sizeof(fixed_keys[0]); ++i) {
 		expect_int(fixed_keys[i],
@@ -641,6 +700,8 @@ void scenario_save()
 	}
 	expect_int("saved volume",
 		Lookup_Ini_Fixed("Options", "Volume", 0), 26214);
+	expect_int("saved multi score volume",
+		Lookup_Ini_Fixed("Options", "MultiplayerScoreVolume", 0), 0);
 	expect_int("saved brightness",
 		Lookup_Ini_Fixed("Options", "Brightness", 0), 32768);
 	expect_int("saved hotkey force move1",
@@ -654,6 +715,39 @@ void scenario_save()
 	cnc_options_save(rust);
 	compare_record("save with a file");
 
+	cnc_options_destroy(rust);
+}
+
+void scenario_save_multiplayer()
+{
+	// FIXIT_VERSION_3 (`OPTIONS.CPP:738-747`): in a multiplayer session
+	// `ScoreVolume` is not saved, but `MultiplayerScoreVolume` always is.
+	reset_both();
+	Session.Type = GAME_MODEM;
+	cnc_options_set_session_type(GAME_MODEM);
+	OptionsClass reference = make_reference();
+	RustOptions *rust = cnc_options_create();
+
+	script_both_file(0, "");
+	reference.Save_Settings();
+	cnc_options_save(rust);
+	compare_record("save multiplayer");
+	// 62 puts under GAME_NORMAL, minus the skipped ScoreVolume.
+	expect_int("multiplayer save puts", Record.IniPuts, 61);
+	expect_int("multiplayer score volume skipped (cpp)",
+		(long long)Lookup_Ini_Fixed("Options", "ScoreVolume", 0xFFFFFFFFU),
+		(long long)0xFFFFFFFFU);
+	expect_int("multiplayer score volume skipped (rs)",
+		(long long)cnc_options_ini_get_fixed("Options", "ScoreVolume"),
+		(long long)0xFFFFFFFFU);
+	expect_int("multiplayer score volume saved (cpp)",
+		(long long)Lookup_Ini_Fixed("Options", "MultiplayerScoreVolume",
+			0xFFFFFFFFU),
+		0);
+	expect_int("multiplayer score volume saved (rs)",
+		(long long)cnc_options_ini_get_fixed("Options",
+			"MultiplayerScoreVolume"),
+		0);
 	cnc_options_destroy(rust);
 }
 
@@ -692,11 +786,13 @@ void scenario_one_time_set()
 
 int main()
 {
+	scenario_layout();
 	scenario_defaults();
 	scenario_settings();
 	scenario_conversions();
 	scenario_load();
 	scenario_save();
+	scenario_save_multiplayer();
 	scenario_one_time_set();
 
 	if (failures == 0) {

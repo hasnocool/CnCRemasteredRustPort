@@ -1,16 +1,19 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 /* $Header: /counterstrike/HOUSE.CPP 4     3/13/97 7:11p Steve_tall $ */
@@ -342,7 +345,7 @@ void HouseClass::Debug_Dump(MonoClass * mono) const
 	mono->Set_Cursor(52, 1);mono->Printf("%2d", State);
 	mono->Set_Cursor(58, 1);mono->Printf("%2d", Blockage);
 	mono->Set_Cursor(65, 1);mono->Printf("%2d", IQ);
-	mono->Set_Cursor(72, 1);mono->Printf("%5d", (long)RepairTimer);
+	mono->Set_Cursor(72, 1);mono->Printf("%5d", (cnc_long)RepairTimer);
 
 	mono->Set_Cursor(1, 3);mono->Printf("%08X", AScan);
 	mono->Set_Cursor(10, 3);mono->Printf("%8.8s", (BuildAircraft == AIRCRAFT_NONE) ? " " : AircraftTypeClass::As_Reference(BuildAircraft).Graphic_Name());
@@ -351,8 +354,8 @@ void HouseClass::Debug_Dump(MonoClass * mono) const
 	mono->Set_Cursor(37, 3);mono->Printf("%5d", Power);
 	mono->Set_Cursor(45, 3);mono->Printf("%04X", RadarSpied);
 	mono->Set_Cursor(52, 3);mono->Printf("%5d", PointTotal);
-	mono->Set_Cursor(62, 3);mono->Printf("%5d", (long)TeamTime);
-	mono->Set_Cursor(71, 3);mono->Printf("%5d", (long)AlertTime);
+	mono->Set_Cursor(62, 3);mono->Printf("%5d", (cnc_long)TeamTime);
+	mono->Set_Cursor(71, 3);mono->Printf("%5d", (cnc_long)AlertTime);
 
 	mono->Set_Cursor(1, 5);mono->Printf("%08X", BScan);
 	mono->Set_Cursor(10, 5);mono->Printf("%8.8s", (BuildStructure == STRUCT_NONE) ? " " : BuildingTypeClass::As_Reference(BuildStructure).Graphic_Name());
@@ -360,8 +363,8 @@ void HouseClass::Debug_Dump(MonoClass * mono) const
 	mono->Set_Cursor(27, 5);mono->Printf("%8d", Tiberium);
 	mono->Set_Cursor(37, 5);mono->Printf("%5d", Drain);
 	mono->Set_Cursor(44, 5);mono->Printf("%16.16s", QuarryName[PreferredTarget]);
-	mono->Set_Cursor(62, 5);mono->Printf("%5d", (long)TriggerTime);
-	mono->Set_Cursor(71, 5);mono->Printf("%5d", (long)BorrowedTime);
+	mono->Set_Cursor(62, 5);mono->Printf("%5d", (cnc_long)TriggerTime);
+	mono->Set_Cursor(71, 5);mono->Printf("%5d", (cnc_long)BorrowedTime);
 
 	mono->Set_Cursor(1, 7);mono->Printf("%08X", UScan);
 	mono->Set_Cursor(10, 7);mono->Printf("%8.8s", (BuildUnit == UNIT_NONE) ? " " : UnitTypeClass::As_Reference(BuildUnit).Graphic_Name());
@@ -369,7 +372,7 @@ void HouseClass::Debug_Dump(MonoClass * mono) const
 	mono->Set_Cursor(27, 7);mono->Printf("%8d", Control.InitialCredits);
 	mono->Set_Cursor(38, 7);mono->Printf("%5d", UnitsLost);
 	mono->Set_Cursor(44, 7);mono->Printf("%08X", Allies);
-	mono->Set_Cursor(71, 7);mono->Printf("%5d", (long)Attack);
+	mono->Set_Cursor(71, 7);mono->Printf("%5d", (cnc_long)Attack);
 
 	mono->Set_Cursor(1, 9);mono->Printf("%08X", IScan);
 	mono->Set_Cursor(10, 9);mono->Printf("%8.8s", (BuildInfantry == INFANTRY_NONE) ? " " : InfantryTypeClass::As_Reference(BuildInfantry).Graphic_Name());
@@ -377,13 +380,13 @@ void HouseClass::Debug_Dump(MonoClass * mono) const
 	mono->Set_Cursor(27, 9);mono->Printf("%8d", Capacity);
 	mono->Set_Cursor(38, 9);mono->Printf("%5d", BuildingsLost);
 	mono->Set_Cursor(45, 9);mono->Printf("%4d", Radius / CELL_LEPTON_W);
-	mono->Set_Cursor(71, 9);mono->Printf("%5d", (long)AITimer);
+	mono->Set_Cursor(71, 9);mono->Printf("%5d", (cnc_long)AITimer);
 
 	mono->Set_Cursor(1, 11);mono->Printf("%08X", VScan);
 	mono->Set_Cursor(10, 11);mono->Printf("%8.8s", (BuildVessel == VESSEL_NONE) ? " " : VesselTypeClass::As_Reference(BuildVessel).Graphic_Name());
 	mono->Set_Cursor(21, 11);mono->Printf("%3d", CurVessels);
 	mono->Set_Cursor(54, 11);mono->Printf("%04X", Coord_Cell(Center));
-	mono->Set_Cursor(71, 11);mono->Printf("%5d", (long)DamageTime);
+	mono->Set_Cursor(71, 11);mono->Printf("%5d", (cnc_long)DamageTime);
 
 
 	for (int index = 0; index < ARRAY_SIZE(Scen.GlobalFlags); index++) {
@@ -812,7 +815,7 @@ bool HouseClass::Can_Build(ObjectTypeClass const * type, HousesType house) const
 	/*
 	**	Perform some equivalency fixups for the building existence flags.
 	*/
-	long flags = ActiveBScan;
+	cnc_long flags = ActiveBScan;
 
 	/*
 	**	The computer records prerequisite buildings because it can't relay on the
@@ -848,7 +851,7 @@ bool HouseClass::Can_Build(ObjectTypeClass const * type, HousesType house) const
 	if (DebugUnlockBuildables) {
 		level = 98;
 		pre = 0;
-	}			
+	}
 
 	/*
 	**	See if the prerequisite requirements have been met.
@@ -1083,7 +1086,7 @@ void HouseClass::AI(void)
 		if (SpeakMaxedDelay == 0 && IsMaxedOut) {
 			IsMaxedOut = false;
 			if ((Capacity - Tiberium) < 300 && Capacity > 500 && (ActiveBScan & (STRUCTF_REFINERY | STRUCTF_CONST))) {
- 				Speak(VOX_NEED_MO_CAPACITY);
+				Speak(VOX_NEED_MO_CAPACITY);
 				SpeakMaxedDelay = Options.Normalize_Delay(TICKS_PER_MINUTE * Rule.SpeakDelay);
 			}
 		}
@@ -1416,13 +1419,13 @@ void HouseClass::Super_Weapon_Handler(void)
 			if (IsPlayerControl) {
 				Map.Shroud_The_Map(PlayerPtr);
 			}
-		
+
 		} else {
-			
+
 			if (IsHuman) {
 				Map.Shroud_The_Map(this);
 			}
-		}	
+		}
 	}
 
 	/*
@@ -1865,7 +1868,7 @@ void HouseClass::Harvested(unsigned tiberium)
 {
 	assert(Houses.ID(this) == ID);
 
-	long oldtib = Tiberium;
+	cnc_long oldtib = Tiberium;
 
 	Tiberium += tiberium;
 	if (Tiberium > Capacity) {
@@ -1916,7 +1919,7 @@ void HouseClass::Stole(unsigned worth)
  * HISTORY:                                                                                    *
  *   01/25/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
-long HouseClass::Available_Money(void) const
+cnc_long HouseClass::Available_Money(void) const
 {
 	assert(Houses.ID(this) == ID);
 
@@ -1945,7 +1948,7 @@ void HouseClass::Spend_Money(unsigned money)
 {
 	assert(Houses.ID(this) == ID);
 
-	long oldtib = Tiberium;
+	cnc_long oldtib = Tiberium;
 	if (money > (unsigned)Tiberium) {
 		money -= (unsigned)Tiberium;
 		Tiberium = 0;
@@ -2005,7 +2008,7 @@ int HouseClass::Adjust_Capacity(int adjust, bool inanger)
 {
 	assert(Houses.ID(this) == ID);
 
-	long oldcap = Capacity;
+	cnc_long oldcap = Capacity;
 	int retval = 0;
 
 	Capacity += adjust;
@@ -2044,7 +2047,7 @@ int HouseClass::Adjust_Capacity(int adjust, bool inanger)
  * HISTORY:                                                                                    *
  *   02/02/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
-void HouseClass::Silo_Redraw_Check(long oldtib, long oldcap)
+void HouseClass::Silo_Redraw_Check(cnc_long oldtib, cnc_long oldcap)
 {
 	assert(Houses.ID(this) == ID);
 
@@ -2501,7 +2504,7 @@ ProdFailType HouseClass::Begin_Production(RTTIType type, int id)
 			if (IsHuman) {
 				Sidebar_Glyphx_Factory_Link(fptr->ID, type, id, this);
 			}
-		} else {		 
+		} else {
 			if (PlayerPtr == this) {
 				Map.Factory_Link(fptr->ID, type, id);
 			}
@@ -2596,7 +2599,7 @@ ProdFailType HouseClass::Abandon_Production(RTTIType type)
 	if (Session.Type == GAME_GLYPHX_MULTIPLAYER) {
 		if (IsHuman) {
 			Sidebar_Glyphx_Abandon_Production(type, fptr->ID, this);
-			
+
 			// Need to clear pending object here if legacy renderer enabled
 
 			if (type == RTTI_BUILDINGTYPE || type == RTTI_BUILDING && Map.PendingObjectPtr) {
@@ -2651,7 +2654,7 @@ void HouseClass::Special_Weapon_AI(SpecialWeaponType id)
 	/*
 	** Loop through all of the building objects on the map
 	** and see which ones are available.
- 	*/
+	*/
 	BuildingClass * bestptr = NULL;
 	int best = -1;
 
@@ -3163,7 +3166,7 @@ bool HouseClass::Place_Object(RTTIType type, CELL cell)
 					**	The object could not leave under it's own power. Just wait
 					**	until the player tries to place the object again.
 					*/
-					
+
 					/*
 					** Flag that it's blocked so we can re-try the exit later.
 					** This would have been a bad idea under the old peer-peer code since it would have pumped events into
@@ -4161,7 +4164,7 @@ void HouseClass::Blowup_All(void)
 			// Applying this to units (vehicles), ships, buildings, and infantry, too
 			//
 			// damage = vptr->Strength; // Original
-			damage = 0x7fff; // Copied from TD 
+			damage = 0x7fff; // Copied from TD
 
 			vptr->Take_Damage(damage, 0, WARHEAD_HE, NULL, true);
 			if (!vptr->IsActive) {
@@ -4186,7 +4189,7 @@ void HouseClass::Blowup_All(void)
 				// Applying this to units (vehicles), ships, buildings, and infantry, too
 				//
 				// damage = bptr->Strength; // Original
-				damage = 0x7fff; // Copied from TD 
+				damage = 0x7fff; // Copied from TD
 
 				bptr->Take_Damage(damage, 0, WARHEAD_HE, NULL, true);
 				count++;
@@ -4216,7 +4219,7 @@ void HouseClass::Blowup_All(void)
 				// Applying this to units (vehicles), ships, buildings, and infantry, too
 				//
 				// damage = iptr->Strength; // Original
-				damage = 0x7fff; // Copied from TD 
+				damage = 0x7fff; // Copied from TD
 
 				warhead = Random_Pick(WARHEAD_SA, WARHEAD_FIRE);
 				iptr->Take_Damage(damage, 0, warhead, NULL, true);
@@ -4345,12 +4348,12 @@ void HouseClass::Init_Data(PlayerColorType color, HousesType house, int credits)
 	RemapColor = color;
 	ActLike = house;
 
-	// MBL 03.20.2020 
+	// MBL 03.20.2020
 	// Attempt to fix Red Alert credit tick-up bug after saving a game that has had harvesting underway
 	// Note that this code gets called with both game loads and saves
 	// When this function is called, sometimes credits value has Tiberium (or HarvestedCredits?) variables applied, and sometimes now
 	//
-	if (NowSavingGame == true) 
+	if (NowSavingGame == true)
 	{
 		// At this point VisibleCredits.Current (set above) does not have harvested ore/tiberium applied, but VisibleCredits.Credits does
 		VisibleCredits.Current = VisibleCredits.Credits;
@@ -4767,7 +4770,7 @@ void HouseClass::Recalc_Center(void)
 		*/
 		if (count > 1) {
 			int radius = 0;
-	
+
 			for (index = 0; index < Buildings.Count(); index++) {
 				BuildingClass const * b = Buildings.Ptr(index);
 
@@ -7742,7 +7745,7 @@ bool HouseClass::Is_Allowed_To_Ally(HousesType house) const
 void HouseClass::Computer_Paranoid(void)
 {
 	if (Session.Type != GAME_GLYPHX_MULTIPLAYER) {		// Re-enable this for multiplayer if we support classic team/ally mode. ST - 10/29/2019
-	
+
 		/*
 		**	Loop through every computer controlled house and make allies with all other computer
 		**	controlled houses and then make enemies with all other human controlled houses.
@@ -8051,7 +8054,7 @@ void HouseClass::Check_Pertinent_Structures(void)
 	if (!Special.IsEarlyWin) {
 		return;
 	}
-		  
+
 	if (IsToDie || IsToWin || IsToLose) {
 		return;
 	}
@@ -8064,7 +8067,7 @@ void HouseClass::Check_Pertinent_Structures(void)
 	}
 
 	bool any_good_buildings = false;
-	
+
 	for (int index = 0; index < Buildings.Count(); index++) {
 		BuildingClass *b = Buildings.Ptr(index);
 
@@ -8079,7 +8082,7 @@ void HouseClass::Check_Pertinent_Structures(void)
 			}
 		}
 	}
-	
+
 	if (!any_good_buildings) {
 		for (int index = 0; index < Units.Count(); index++) {
 			UnitClass * unit = Units.Ptr(index);
@@ -8115,7 +8118,7 @@ void HouseClass::Check_Pertinent_Structures(void)
  *   4/23/2020 11:06PM ST : Created.                                                           *
  *=============================================================================================*/
 void HouseClass::Init_Unit_Trackers(void)
-{		
+{
 	if (Session.Type == GAME_INTERNET || Session.Type == GAME_GLYPHX_MULTIPLAYER) {
 		AircraftTotals = new UnitTrackerClass( (int) AIRCRAFT_COUNT);
 		InfantryTotals = new UnitTrackerClass( (int) INFANTRY_COUNT);
@@ -8132,7 +8135,7 @@ void HouseClass::Init_Unit_Trackers(void)
 		CapturedBuildings = new UnitTrackerClass ( (int) STRUCT_COUNT);
 		TotalCrates = new UnitTrackerClass ( CRATE_COUNT );
 	} else {
-		
+
 		AircraftTotals = NULL;
 		InfantryTotals = NULL;
 		UnitTotals = NULL;
@@ -8147,7 +8150,7 @@ void HouseClass::Init_Unit_Trackers(void)
 
 		CapturedBuildings = NULL;
 		TotalCrates = NULL;
-	}	
+	}
 }
 
 
@@ -8165,7 +8168,7 @@ void HouseClass::Init_Unit_Trackers(void)
  *   4/23/2020 11:06PM ST : Created.                                                           *
  *=============================================================================================*/
 void HouseClass::Free_Unit_Trackers(void)
-{		
+{
 	if (AircraftTotals) {
 		delete AircraftTotals;
 		AircraftTotals = NULL;

@@ -134,7 +134,7 @@ def main() -> int:
     text = fix_switch(text, "switch!(match message {")
 
     # 6. Drop the empty static-destructor registration.
-    block = "register_static_destructor(|| {\n                });"
+    block = "            register_static_destructor(|| {\n                });\n"
     if text.count(block) != 1:
         raise SystemExit("patch_tcpip_td: register_static_destructor block not found once")
     text = text.replace(block, "", 1)

@@ -32,6 +32,7 @@ lookups.
 
 Usage: prepare_rules.py [DIR]
 """
+import json
 import re
 import subprocess
 import sys
@@ -247,11 +248,16 @@ def assert_closure(root: Path) -> None:
                 "prepare_rules: the stub carries the foreign `%s`" % forbidden)
 
     for field, width in patch.DIFFICULTY_FIELDS:
-        if not re.search(r"\b%s\s*(:\s*\d+)?;" % re.escape(field),
-                         header[header.index("class DifficultyClass"):
-                                header.index("};", header.index("class DifficultyClass"))]):
-            raise SystemExit(
-                "prepare_rules: DifficultyClass::%s is missing" % field)
+        # `Bits` is the packed word the translator emits for the header's
+        # three `:1` flags; check the shipped spellings in the C++ header.
+        names = (("IsBuildSlowdown", "IsWallDestroyer", "IsContentScan")
+                 if field == "Bits" else (field,))
+        for name in names:
+            if not re.search(r"\b%s\s*(:\s*\d+)?;" % re.escape(name),
+                             header[header.index("class DifficultyClass"):
+                                    header.index("};", header.index("class DifficultyClass"))]):
+                raise SystemExit(
+                    "prepare_rules: DifficultyClass::%s is missing" % name)
     rules_class = header[header.index("class RulesClass"):
                          header.index("};", header.index("class RulesClass"))]
     for field, width in patch.RULES_FIELDS:
@@ -265,6 +271,47 @@ def assert_closure(root: Path) -> None:
                 "prepare_rules: RulesClass::%s is missing" % field)
 
 
+def write_bitfield_manifest(root):
+    """Write bitfields.json from the module header for normalize.
+
+    `RULES.H:54-56` declares `DifficultyClass`'s three flag members as one
+    contiguous `unsigned` run: `IsBuildSlowdown:1`, `IsWallDestroyer:1`,
+    `IsContentScan:1`. MSVC x86 packs a contiguous same-type run into ONE
+    unsigned allocation unit, so the three flags share a single 32-bit word
+    (IsBuildSlowdown in bit 0 through IsContentScan in bit 2) -- exactly one
+    `unsigned` wide. The translator lowers each flag to a full `u32`, which
+    inflates `DifficultyClass` by 8 bytes; the shared
+    `normalize_cpp2rust.py --bitfields` pass lowers the run back to one
+    `pub Bits: u32` word with get_/set_ accessors (the cell/target/coord
+    precedent), restoring the shipped layout. The `Difficulty_Get` reader
+    writes the flags through a typed `*mut DifficultyClass` parameter from
+    a free function; normalize's receiver-attribution pass rewrites those
+    sites from the parameter type.
+
+    The manifest is scanned out of the module's own header (the same file
+    the harness compiles), so a change to the shipped widths fails here
+    rather than as a silently mis-sized difficulty record.
+    """
+    sys.path.insert(0, str(REPO / "tools"))
+    import scan_bitfields
+    scanned = scan_bitfields.scan(root / "rules.h")
+    want = ["IsBuildSlowdown", "IsWallDestroyer", "IsContentScan"]
+    diff = [e for e in scanned
+            if e.get("struct_name") == "DifficultyClass"
+            and [f["name"] for f in e["fields"]] == want]
+    if (len(diff) != 1 or diff[0]["status"] != "ok"
+            or diff[0]["storage"] != "u32" or diff[0]["total_bits"] != 3):
+        raise SystemExit(
+            "prepare_rules: expected one ok DifficultyClass 3-bit bitfield "
+            "entry, got %s" % [(e.get("struct_name"), e["status"]) for e in diff])
+    widths = [(f["name"], f["width"], f["offset"]) for f in diff[0]["fields"]]
+    if widths != [("IsBuildSlowdown", 1, 0), ("IsWallDestroyer", 1, 1),
+                  ("IsContentScan", 1, 2)]:
+        raise SystemExit(
+            "prepare_rules: DifficultyClass flag widths moved: %s" % (widths,))
+    (root / "bitfields.json").write_text(json.dumps(diff, indent=2) + "\n")
+
+
 def main() -> int:
     root = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT
     if not root.is_dir():
@@ -274,6 +321,7 @@ def main() -> int:
     changed = route(root)
     compile_all(root)
     assert_closure(root)
+    write_bitfield_manifest(root)
 
     print("prepare_rules: umbrellas routed at rulesstub.h; 0 errors, "
           "%d members, %d closure names and %d initialisers verified%s"

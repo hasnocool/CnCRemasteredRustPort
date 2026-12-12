@@ -43,7 +43,7 @@ MEMBERS = (
     "bool HouseClass::Can_Build(ObjectTypeClass const * type, HousesType house) const",
     "void HouseClass::Init(void)",
     "void HouseClass::AI(void)",
-    "long HouseClass::Available_Money(void) const",
+    "cnc_long HouseClass::Available_Money(void) const",
     "void HouseClass::Spend_Money(unsigned money)",
     "int HouseClass::Adjust_Capacity(int adjust, bool inanger)",
     "bool HouseClass::Is_Ally(HousesType house) const",
@@ -171,11 +171,12 @@ def route(root: Path) -> bool:
 
 
 def assert_verbatim(root: Path) -> None:
+    from cnc_long import pin_long
     pristine_cpp = (PRISTINE / "HOUSE.CPP").read_text()
     pristine_h = (PRISTINE / "HOUSE.H").read_text()
-    if route_cpp(pristine_cpp) != (root / "house.cpp").read_text():
+    if pin_long(route_cpp(pristine_cpp)) != (root / "house.cpp").read_text():
         raise SystemExit("prepare_house: house.cpp is not verbatim modulo routing")
-    if route_h(pristine_h) != (root / "house.h").read_text():
+    if pin_long(route_h(pristine_h)) != (root / "house.h").read_text():
         raise SystemExit("prepare_house: house.h is not verbatim modulo routing")
 
 
@@ -274,7 +275,7 @@ def assert_closure(root: Path) -> None:
     for body in ("return(Class->House);",
                  "BuildChoice.Set_Heap(STRUCT_COUNT);",
                  "Sidebar_Glyphx_Add(RTTI_SPECIAL, SPC_GPS, this);",
-                 "long HouseClass::Available_Money(void) const",
+                 "cnc_long HouseClass::Available_Money(void) const",
                  "void HouseClass::Spend_Money(unsigned money)",
                  "int HouseClass::Adjust_Capacity(int adjust, bool inanger)",
                  "bool HouseClass::Is_Ally(HousesType house) const",
@@ -297,6 +298,10 @@ def main() -> int:
         print("prepare_house: %s is not a directory" % root, file=sys.stderr)
         return 1
     route(root)
+    from cnc_long import pin_long_file
+    for f in sorted(root.rglob("*")):
+        if f.suffix in (".cpp", ".h", ".hpp") and f.is_file():
+            pin_long_file(f)
     assert_verbatim(root)
     assert_closure(root)
     compile_one(root, "house.cpp")

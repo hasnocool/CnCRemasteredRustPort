@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // The closure `tracker.cpp` needs from the object model.
 //
 // `REDALERT/TRACKER.CPP` includes `function.h`, the umbrella that pulls in the
@@ -45,7 +48,7 @@
 #include <stddef.h>
 
 /* `DEFINES.H:587`. */
-typedef long TARGET;
+typedef cnc_long TARGET;
 
 /* The two `RTTIType` values the reached `As_Target` bodies encode
 ** (`DEFINES.H:421-451`: enumerators zero through `RTTI_VESSELTYPE`). */
@@ -80,7 +83,7 @@ struct TrackerRecord {
 	int Calls;
 	int Kind[64];
 	int Index[64];
-	long Target[64];
+	cnc_long Target[64];
 	int All[64];
 
 	int Deletes;

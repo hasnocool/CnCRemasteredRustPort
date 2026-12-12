@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // The closure `template.cpp` needs from the object model.
 //
 // `TIBERIANDAWN/TEMPLATE.CPP` is 127 own live lines: `Read_INI`, `Write_INI`,
@@ -395,7 +398,7 @@ void Template_Type_Pool_Init(void);
 
 extern bool GameActive;
 extern int ScenarioInit;
-extern long ShapeBufferSize;
+extern cnc_long ShapeBufferSize;
 
 class FileClass;
 class AbstractClass {};

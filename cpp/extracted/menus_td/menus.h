@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // `MENUS.CPP`'s entry point. The shipped unit has no header of its own: it
 // includes `function.h` (the umbrella) and `ccdde.h`. Measured: 165 own live
 // lines, class set `['ControlClass', 'TextButtonClass']` -- with
@@ -17,6 +20,6 @@
 
 #include "menusstub.h"
 
-int Main_Menu(unsigned long timeout);
+int Main_Menu(cnc_ulong timeout);
 
 #endif

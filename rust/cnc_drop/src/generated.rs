@@ -415,7 +415,7 @@ impl Default for ShapeButtonClass {
         unsafe {
             {
                 let mut __v: ShapeButtonClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -621,7 +621,7 @@ impl Default for DynamicVectorClass {
         unsafe {
             {
                 let mut __v: DynamicVectorClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -672,7 +672,7 @@ pub unsafe fn construct(
         (*this).List = <DynamicVectorClass as Default>::default();
         (&raw mut (*this).TextFlags).write(0_u16);
         (&raw mut (*this).Tabs).write(std::ptr::null());
-        
+
         (&raw mut (*this).LineHeight).write(0_i32);
         (&raw mut (*this).LineCount).write(0_i32);
         (&raw mut (*this).IsScrollActive).write(0_u32);

@@ -6,6 +6,22 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub type ColorType = u32;
 pub const ColorType_TBLACK: ColorType = 0;
 pub const ColorType_PURPLE: ColorType = 1;
@@ -954,11 +970,11 @@ impl Default for TimerClass {
 )]
 pub struct CountDownTimerClass {
     pub TimerType: BaseTimerEnum,
-    pub SetValue: i64,
+    pub SetValue: i32,
     pub On: i32,
 }
 impl CountDownTimerClass {
-    pub unsafe fn construct(this: *mut Self, mut timer: BaseTimerEnum, mut set: i64, mut on: i32) {
+    pub unsafe fn construct(this: *mut Self, mut timer: BaseTimerEnum, mut set: i32, mut on: i32) {
         (&raw mut (*this).TimerType).write(timer);
         (&raw mut (*this).SetValue).write(set);
         (&raw mut (*this).On).write(on);
@@ -968,21 +984,21 @@ impl CountDownTimerClass {
 #[derive(
     Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, TriviallyCopyableUnsafe,
 )]
-#[cpp_from(i64, construct, value)]
+#[cpp_from(i32, construct, value)]
 pub struct TCountDownTimerClass {
-    pub Started: i64,
-    pub DelayTime: i64,
+    pub Started: i32,
+    pub DelayTime: i32,
 }
 impl TCountDownTimerClass {
-    pub unsafe fn construct(this: *mut Self, mut set: i64) {
-        (&raw mut (*this).Started).write(0_i64);
+    pub unsafe fn construct(this: *mut Self, mut set: i32) {
+        (&raw mut (*this).Started).write(0);
         (&raw mut (*this).DelayTime).write(set);
     }
 }
 impl DefaultConstructibleUnsafe for TCountDownTimerClass {
     unsafe fn default_constructor(this: *mut Self) {
         unsafe {
-            TCountDownTimerClass::construct(this, 0_i64);
+            TCountDownTimerClass::construct(this, 0);
         }
     }
 }
@@ -991,7 +1007,7 @@ impl Default for TCountDownTimerClass {
         unsafe {
             {
                 let mut __v: TCountDownTimerClass = <TCountDownTimerClass>::zero_init();
-                TCountDownTimerClass::construct(&raw mut __v, 0_i64);
+                TCountDownTimerClass::construct(&raw mut __v, 0);
                 __v
             }
         }
@@ -1884,13 +1900,13 @@ pub static mut CrateTimer_61: std::cell::LazyCell<TCountDownTimerClass> =
     std::cell::LazyCell::new(|| unsafe {
         {
             let mut __v: TCountDownTimerClass = <TCountDownTimerClass>::zero_init();
-            TCountDownTimerClass::construct(&raw mut __v, 0_i64);
+            TCountDownTimerClass::construct(&raw mut __v, 0);
             __v
         }
     });
 pub static mut CrateMaker_62: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { false });
-pub static mut Frame_63: std::cell::LazyCell<i64> = std::cell::LazyCell::new(|| unsafe { 0_i64 });
+pub static mut Frame_63: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut PlayerWins_64: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { false });
 pub static mut PlayerLoses_65: std::cell::LazyCell<bool> =
@@ -1901,8 +1917,8 @@ pub static mut PlayerAborts_67: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { false });
 pub static mut SpeechBuffer_68: std::cell::LazyCell<*mut ::libc::c_void> =
     std::cell::LazyCell::new(|| unsafe { std::ptr::null_mut() });
-pub static mut SpareTicks_69: std::cell::LazyCell<i64> =
-    std::cell::LazyCell::new(|| unsafe { 0_i64 });
+pub static mut SpareTicks_69: std::cell::LazyCell<i32> =
+    std::cell::LazyCell::new(|| unsafe { 0_i32 });
 pub static mut EndCountDown_70: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0_i32 });
 pub static mut SabotagedType_71: std::cell::LazyCell<StructType> =
@@ -1977,8 +1993,8 @@ pub static mut CreditDisplay_87: std::cell::LazyCell<CreditClass> =
             __v
         }
     });
-pub static mut TutorFlags_88: std::cell::LazyCell<[i64; 2]> =
-    std::cell::LazyCell::new(|| unsafe { [0_i64; 2] });
+pub static mut TutorFlags_88: std::cell::LazyCell<[i32; 2]> =
+    std::cell::LazyCell::new(|| unsafe { [0_i32; 2] });
 pub static mut Special_89: std::cell::LazyCell<SpecialClass> =
     std::cell::LazyCell::new(|| unsafe {
         {
@@ -2018,13 +2034,13 @@ pub static mut SpecialFlag_101: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { false });
 pub static mut BuildLevel_102: std::cell::LazyCell<u32> =
     std::cell::LazyCell::new(|| unsafe { 3_u32 });
-pub static mut ScenarioCRC_103: std::cell::LazyCell<u64> =
-    std::cell::LazyCell::new(|| unsafe { 0_u64 });
+pub static mut ScenarioCRC_103: std::cell::LazyCell<u32> =
+    std::cell::LazyCell::new(|| unsafe { 0_u32 });
 pub static mut SystemStrings_104: std::cell::LazyCell<*const libc::c_char> =
     std::cell::LazyCell::new(|| unsafe { std::ptr::null() });
 pub static mut GameActive_105: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { false });
-pub static mut LParam_106: std::cell::LazyCell<i64> = std::cell::LazyCell::new(|| unsafe { 0_i64 });
+pub static mut LParam_106: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0_i32 });
 pub static mut Green12FontPtr_107: std::cell::LazyCell<*const ::libc::c_void> =
     std::cell::LazyCell::new(|| unsafe { std::ptr::null() });
 pub static mut Green12GradFontPtr_108: std::cell::LazyCell<*const ::libc::c_void> =
@@ -2187,10 +2203,10 @@ pub static mut MPlayerCountMin_158: std::cell::LazyCell<[i32; 2]> =
     std::cell::LazyCell::new(|| unsafe { [1, 0] });
 pub static mut MPlayerCountMax_159: std::cell::LazyCell<[i32; 2]> =
     std::cell::LazyCell::new(|| unsafe { [50, 12] });
-pub static mut MPlayerMaxAhead_160: std::cell::LazyCell<u64> =
-    std::cell::LazyCell::new(|| unsafe { 3_u64 });
-pub static mut FrameSendRate_161: std::cell::LazyCell<u64> =
-    std::cell::LazyCell::new(|| unsafe { 0_u64 });
+pub static mut MPlayerMaxAhead_160: std::cell::LazyCell<u32> =
+    std::cell::LazyCell::new(|| unsafe { 3_u32 });
+pub static mut FrameSendRate_161: std::cell::LazyCell<u32> =
+    std::cell::LazyCell::new(|| unsafe { 0_u32 });
 pub static mut MPlayerID_162: std::cell::LazyCell<[u8; 6]> =
     std::cell::LazyCell::new(|| unsafe { [0_u8; 6] });
 pub static mut MPlayerHouses_163: std::cell::LazyCell<[HousesType; 6]> =
@@ -2363,8 +2379,8 @@ pub static mut SerialPacketNames_178: std::cell::LazyCell<[*mut libc::c_char; 10
             (c"LAST_COMMAND".as_ptr()).cast_mut(),
         ]
     });
-pub static mut TrapFrame_179: std::cell::LazyCell<i64> =
-    std::cell::LazyCell::new(|| unsafe { 2147483647_i64 });
+pub static mut TrapFrame_179: std::cell::LazyCell<i32> =
+    std::cell::LazyCell::new(|| unsafe { 2147483647 });
 pub static mut TrapObjType_180: std::cell::LazyCell<RTTIType> =
     std::cell::LazyCell::new(|| unsafe { RTTIType_RTTI_NONE });
 pub static mut TrapObject_181: std::cell::LazyCell<TrapObjectType> =
@@ -2375,8 +2391,8 @@ pub static mut TrapObject_181: std::cell::LazyCell<TrapObjectType> =
             },
         }
     });
-pub static mut TrapCoord_182: std::cell::LazyCell<u64> =
-    std::cell::LazyCell::new(|| unsafe { 0_u64 });
+pub static mut TrapCoord_182: std::cell::LazyCell<u32> =
+    std::cell::LazyCell::new(|| unsafe { 0_u32 });
 pub static mut TrapThis_183: std::cell::LazyCell<*mut ::libc::c_void> =
     std::cell::LazyCell::new(|| unsafe { std::ptr::null_mut() });
 pub static mut TrapCell_184: std::cell::LazyCell<*mut CellClass> =
@@ -2453,7 +2469,7 @@ pub static mut MetaSize_200: std::cell::LazyCell<i32> = std::cell::LazyCell::new
         .wrapping_mul((::std::mem::size_of::<EventClass>() as usize))) as i32)
 });
 pub static mut Seed_201: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
-pub static mut RandSeedPtr_202: std::cell::LazyCell<*mut i64> =
+pub static mut RandSeedPtr_202: std::cell::LazyCell<*mut i32> =
     std::cell::LazyCell::new(|| unsafe { std::ptr::null_mut() });
 pub static mut CustomSeed_203: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut WindowList_204: std::cell::LazyCell<[[i32; 8]; 8]> =
@@ -2591,7 +2607,7 @@ pub static mut FrameTimer_213: std::cell::LazyCell<CountDownTimerClass> =
             CountDownTimerClass::construct(
                 &raw mut __v,
                 BaseTimerEnum_BT_SYSTEM,
-                0_i64,
+                0_i32,
                 (false as i32),
             );
             __v
@@ -2604,7 +2620,7 @@ pub static mut DebugTimer_214: std::cell::LazyCell<CountDownTimerClass> =
             CountDownTimerClass::construct(
                 &raw mut __v,
                 BaseTimerEnum_BT_SYSTEM,
-                0_i64,
+                0_i32,
                 (false as i32),
             );
             __v
@@ -2617,7 +2633,7 @@ pub static mut CountDownTimer_215: std::cell::LazyCell<CountDownTimerClass> =
             CountDownTimerClass::construct(
                 &raw mut __v,
                 BaseTimerEnum_BT_SYSTEM,
-                0_i64,
+                0_i32,
                 (false as i32),
             );
             __v

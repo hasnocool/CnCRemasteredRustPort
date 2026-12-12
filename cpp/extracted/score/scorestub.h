@@ -1,3 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // The closure `score.cpp` needs from the object model.
 //
 // `TIBERIANDAWN/SCORE.CPP` (2322 lines, 1233 own live lines measured) includes
@@ -229,21 +234,21 @@ inline unsigned Fixed_To_Cardinal(unsigned base, unsigned fixed)
 }
 
 /* The one global tick both timer classes read; `Call_Back` advances it. */
-extern long CNC_Tick;
+extern cnc_long CNC_Tick;
 
 /* `WIN32LIB/TIMER.H`/`TIMER.CPP`, flattened to the reached arithmetic. */
 class TimerClass {
 	public:
 		TimerClass(void) : Accumulated(0), StartedTick(0), StartedFlag(0) {}
-		long Set(long value, BOOL start = TRUE);
-		long Stop(void);
-		long Start(void);
-		long Reset(BOOL start = TRUE) { return (Set(0, start)); }
-		long Time(void);
-		operator unsigned long(void) { return ((unsigned long)Time()); }
+		cnc_long Set(cnc_long value, BOOL start = TRUE);
+		cnc_long Stop(void);
+		cnc_long Start(void);
+		cnc_long Reset(BOOL start = TRUE) { return (Set(0, start)); }
+		cnc_long Time(void);
+		operator cnc_ulong(void) { return ((cnc_ulong)Time()); }
 
-		long Accumulated;
-		long StartedTick;
+		cnc_long Accumulated;
+		cnc_long StartedTick;
 		int StartedFlag;
 };
 
@@ -253,20 +258,20 @@ extern TimerClass TickCount;
 class CountDownTimerClass {
 	public:
 		CountDownTimerClass(void) : DelayTime(0), Accumulated(0), StartedTick(0), StartedFlag(0) {}
-		long Set(long value, BOOL start = TRUE);
-		long Stop(void);
-		long Start(void);
-		long Reset(BOOL start = TRUE) { return (Set(0, start)); }
-		long Time(void);
+		cnc_long Set(cnc_long value, BOOL start = TRUE);
+		cnc_long Stop(void);
+		cnc_long Start(void);
+		cnc_long Reset(BOOL start = TRUE) { return (Set(0, start)); }
+		cnc_long Time(void);
 
-		long DelayTime;
-		long Accumulated;
-		long StartedTick;
+		cnc_long DelayTime;
+		cnc_long Accumulated;
+		cnc_long StartedTick;
 		int StartedFlag;
 };
 
 class SystemTimerClass {};
-long CNC_Tick_Value(void);
+cnc_long CNC_Tick_Value(void);
 class NoInitClass {};
 class Straw;
 class Pipe;
@@ -276,31 +281,31 @@ class Pipe;
 template<class T> class CDTimerClass {
 	public:
 		CDTimerClass(void) : DelayTime(0), Accumulated(0), StartedTick(0), StartedFlag(0) {}
-		long Set(long value, BOOL start = TRUE) { DelayTime = value; Accumulated = 0; StartedTick = CNC_Tick_Value(); StartedFlag = start ? 1 : 0; return (Time()); }
-		long Stop(void) { Accumulated += CNC_Tick_Value() - StartedTick; StartedFlag = 0; return (Time()); }
-		long Start(void) { StartedTick = CNC_Tick_Value(); StartedFlag = 1; return (Time()); }
-		long Reset(BOOL start = TRUE) { return (Set(0, start)); }
-		long Time(void) const { long e = Accumulated + (StartedFlag ? (CNC_Tick_Value() - StartedTick) : 0); long r = DelayTime - e; return (r > 0 ? r : 0); }
-		operator long(void) const { return (Time()); }
-		CDTimerClass & operator = (long value) { Set(value); return (*this); }
-		long DelayTime;
-		long Accumulated;
-		long StartedTick;
+		cnc_long Set(cnc_long value, BOOL start = TRUE) { DelayTime = value; Accumulated = 0; StartedTick = CNC_Tick_Value(); StartedFlag = start ? 1 : 0; return (Time()); }
+		cnc_long Stop(void) { Accumulated += CNC_Tick_Value() - StartedTick; StartedFlag = 0; return (Time()); }
+		cnc_long Start(void) { StartedTick = CNC_Tick_Value(); StartedFlag = 1; return (Time()); }
+		cnc_long Reset(BOOL start = TRUE) { return (Set(0, start)); }
+		cnc_long Time(void) const { cnc_long e = Accumulated + (StartedFlag ? (CNC_Tick_Value() - StartedTick) : 0); cnc_long r = DelayTime - e; return (r > 0 ? r : 0); }
+		operator cnc_long(void) const { return (Time()); }
+		CDTimerClass & operator = (cnc_long value) { Set(value); return (*this); }
+		cnc_long DelayTime;
+		cnc_long Accumulated;
+		cnc_long StartedTick;
 		int StartedFlag;
 };
 template<class T> class TTimerClass {
 	public:
 		TTimerClass(void) : DelayTime(0), Accumulated(0), StartedTick(0), StartedFlag(0) {}
-		long Set(long value, BOOL start = TRUE) { DelayTime = value; Accumulated = 0; StartedTick = CNC_Tick_Value(); StartedFlag = start ? 1 : 0; return (Time()); }
-		long Stop(void) { Accumulated += CNC_Tick_Value() - StartedTick; StartedFlag = 0; return (Time()); }
-		long Start(void) { StartedTick = CNC_Tick_Value(); StartedFlag = 1; return (Time()); }
-		long Reset(BOOL start = TRUE) { return (Set(0, start)); }
-		long Time(void) const { return (Accumulated + (StartedFlag ? (CNC_Tick_Value() - StartedTick) : 0)); }
-		operator long(void) const { return (Time()); }
-		TTimerClass & operator = (long value) { Set(value); return (*this); }
-		long DelayTime;
-		long Accumulated;
-		long StartedTick;
+		cnc_long Set(cnc_long value, BOOL start = TRUE) { DelayTime = value; Accumulated = 0; StartedTick = CNC_Tick_Value(); StartedFlag = start ? 1 : 0; return (Time()); }
+		cnc_long Stop(void) { Accumulated += CNC_Tick_Value() - StartedTick; StartedFlag = 0; return (Time()); }
+		cnc_long Start(void) { StartedTick = CNC_Tick_Value(); StartedFlag = 1; return (Time()); }
+		cnc_long Reset(BOOL start = TRUE) { return (Set(0, start)); }
+		cnc_long Time(void) const { return (Accumulated + (StartedFlag ? (CNC_Tick_Value() - StartedTick) : 0)); }
+		operator cnc_long(void) const { return (Time()); }
+		TTimerClass & operator = (cnc_long value) { Set(value); return (*this); }
+		cnc_long DelayTime;
+		cnc_long Accumulated;
+		cnc_long StartedTick;
 		int StartedFlag;
 };
 class MFCD {
@@ -321,8 +326,8 @@ class GraphicViewPortClass {
 		int Get_Height(void) { return (Height); }
 
 		void Clear(unsigned char color = 0);
-		unsigned long Print(char const * string, int x, int y, int fcolor, int bcolor);
-		unsigned long Print(int num, int x, int y, int fcolor, int bcolor);
+		cnc_ulong Print(char const * string, int x, int y, int fcolor, int bcolor);
+		cnc_ulong Print(int num, int x, int y, int fcolor, int bcolor);
 		void Fill_Rect(int sx, int sy, int dx, int dy, unsigned char color);
 		void Draw_Line(int sx, int sy, int dx, int dy, unsigned char color);
 		void Blit(GraphicViewPortClass & dest);
@@ -374,13 +379,13 @@ class FileClass {
 		virtual ~FileClass(void) {}
 		virtual int Open(int rights = READ);
 		virtual int Is_Available(int forced = false);
-		virtual long Read(void * buffer, long size);
-		virtual long Seek(long pos, int dir = SEEK_CUR);
-		virtual long Write(void const * buffer, long size);
+		virtual cnc_long Read(void * buffer, cnc_long size);
+		virtual cnc_long Seek(cnc_long pos, int dir = SEEK_CUR);
+		virtual cnc_long Write(void const * buffer, cnc_long size);
 		virtual void Close(void);
 
 		int CNC_OpenMode;
-		long CNC_Pos;
+		cnc_long CNC_Pos;
 		char CNC_Name[64];
 };
 
@@ -410,10 +415,10 @@ class HouseClass {
 		unsigned UnitsLost;
 		unsigned BuildingsLost;
 		unsigned HarvestedCredits;
-		long InitialCredits;
-		long CNC_AvailableMoney;
+		cnc_long InitialCredits;
+		cnc_long CNC_AvailableMoney;
 
-		long Available_Money(void) const;
+		cnc_long Available_Money(void) const;
 		static HouseClass * As_Pointer(HousesType house);
 };
 
@@ -505,7 +510,7 @@ class KeyboardClass {
 };
 class NonCriticalRandomClass {
 	public:
-		operator unsigned long(void) const;
+		operator cnc_ulong(void) const;
 };
 extern NonCriticalRandomClass NonCriticalRandomNumber;
 extern KeyboardClass * Keyboard;
@@ -565,7 +570,7 @@ int Sound_Effect(int sample, int volume=1, int variation=1, int pan=0);
 void Shake_The_Screen(int magnitude);
 void CC_Draw_Shape(void const * shapefile, int shapenum, int x, int y, int window, int flags, void const * fadingdata = 0, void const * ghostdata = 0);
 int Extract_Shape_Count(void const * shapefile);
-void * Open_Animation(char const * file_name, char * user_buffer, long user_buffer_size, int user_flags, unsigned char * palette);
+void * Open_Animation(char const * file_name, char * user_buffer, cnc_long user_buffer_size, int user_flags, unsigned char * palette);
 BOOL Animate_Frame(void * handle, GraphicViewPortClass & view, int frame);
 int Get_Animation_Frame_Count(void * handle);
 void Close_Animation(void * handle);

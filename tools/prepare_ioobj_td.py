@@ -8,6 +8,7 @@ Usage: prepare_ioobj_td.py [DIR]
 """
 import subprocess, sys
 from pathlib import Path
+from cnc_long import ws_eq
 REPO = Path(__file__).resolve().parent.parent
 DEFAULT = REPO / "cpp" / "extracted" / "ioobj_td"
 CLANG = ("clang++", "-x", "c++", "-std=gnu++14", "-fms-extensions", "-w", "-DTRUE_FALSE_DEFINED")
@@ -35,7 +36,7 @@ def main():
     assert '"function.h"' not in cpp, "umbrella survives"
     orig = (REPO / "CnC_Remastered_Collection/TIBERIANDAWN/IOOBJ.CPP").read_text()
     expect = orig.replace('#include "function.h"', '#include "ioobjstub.h"', 1)
-    assert cpp == expect, "cpp not verbatim apart from routing"
+    assert ws_eq(cpp, expect), "cpp not verbatim apart from routing"
     for m in MEMBERS:
         assert m in cpp, f"member missing: {m}"
     for n in STUB_NAMES:

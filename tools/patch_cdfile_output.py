@@ -7,12 +7,12 @@
 base's members into `impl BufferIOFileClass` and keeps the module's qualified
 calls' spelling. This patch supplies what that shape still needs:
 
-1. **The base's three fields hoisted to the derived's offset zero**, in
-   declaration order. The qualified `BufferIOFileClass::X(this, ...)` calls
-   reinterpret `*mut CDFileClass` as `*mut BufferIOFileClass`, which C++'s
-   single inheritance makes sound because the base sits first; the Rust struct
-   has to spell that layout (`bfiofile`'s and `cdfile_td`'s patches do the
-   same).
+1. **The base's three fields hoisted to the derived's offset zero** (done
+   by the normaliser via `hierarchy.json`, hoist_only pair), in
+   declaration order. The qualified `BufferIOFileClass::X(this, ...)`
+   calls reinterpret `*mut CDFileClass` as `*mut BufferIOFileClass`,
+   which C++'s single inheritance makes sound because the base sits
+   first; the Rust struct has to spell that layout.
 2. **The receiver cast.** Inside `impl CDFileClass` the receiver is
    `*mut CDFileClass`; each qualified base call spells `this as *mut
    BufferIOFileClass`.
@@ -53,29 +53,34 @@ CONSTANTS = (
 )
 
 
-def field_lines(text, struct_name):
-    marker = "pub struct %s {" % struct_name
-    i = text.index(marker)
-    body = text[i:text.index("\n}\n", i)]
-    out = []
-    for line in body.splitlines():
-        m = re.match(r"\s*(?:pub\s+)?(\w+)\s*:", line)
-        if m:
-            out.append((m.group(1), line.strip().rstrip(",")))
-    return out
 
 
-def hoist_base_fields(text):
-    base = field_lines(text, BASE)
-    if [n for n, _ in base] != list(BASE_FIELDS):
-        raise SystemExit(
-            "patch_cdfile_output: the base's fields are not the three expected "
-            "(%s)" % ", ".join(n for n, _ in base))
-    marker = "pub struct %s {" % DERIVED
-    i = text.index(marker)
-    hoisted = ["    pub %s: %s," % (name, decl.split(":", 1)[1].strip())
-               for name, decl in base]
-    return text[:i] + marker + "\n" + "\n".join(hoisted) + text[i + len(marker):]
+def strip_hoist_blank_lines(text, expected):
+    """Remove blank lines the normaliser's hoist inserted in derived
+    struct bodies (one after each hoisted block)."""
+    for name, count in expected.items():
+        marker = "pub struct %s {" % name
+        i = text.index(marker)
+        brace = i + len(marker) - 1
+        depth = 0
+        for k in range(brace, len(text)):
+            if text[k] == "{":
+                depth += 1
+            elif text[k] == "}":
+                depth -= 1
+                if depth == 0:
+                    break
+        lines = text[brace + 1:k].split("\n")
+        inner = lines[1:-1]
+        kept = [line for line in inner if line.strip()]
+        removed = len(inner) - len(kept)
+        if removed != count:
+            raise SystemExit(
+                "patch_cdfile_output: %s has %d hoist blank lines, "
+                "expected %d" % (name, removed, count))
+        text = (text[:brace + 1] + "\n" + "\n".join(kept) + "\n"
+                + text[k:])
+    return text
 
 
 def impl_blocks(text):
@@ -177,8 +182,8 @@ def main():
                    "Open_6"):
         if "fn %s(" % method not in text:
             raise SystemExit("patch_cdfile_output: %s did not survive" % method)
+    text = strip_hoist_blank_lines(text, {DERIVED: 1})
 
-    text = hoist_base_fields(text)
     text = cast_receiver(text)
     text = publish_state(text)
     text = route_libc(text)

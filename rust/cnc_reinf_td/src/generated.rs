@@ -1,4 +1,12 @@
 use std::ffi::{c_char};
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub type HousesType = c_char;
 pub const HousesType_HOUSE_NONE: HousesType = -1;
 pub const HousesType_HOUSE_SPAIN: HousesType = 0;
@@ -192,7 +200,7 @@ unsafe impl<T> Sync for AdjacentCell_6_SyncCell<T> {}
 unsafe impl<T> Send for AdjacentCell_6_SyncCell<T> {}
 
 unsafe fn __static_init_AdjacentCell_6() -> AdjacentCell_6_SyncCell<[i16; 8]> {
-    AdjacentCell_6_SyncCell(unsafe { 
+    AdjacentCell_6_SyncCell(unsafe {
         [
             (-(128) as i16),
             (-((128) - (1)) as i16),
@@ -203,7 +211,7 @@ unsafe fn __static_init_AdjacentCell_6() -> AdjacentCell_6_SyncCell<[i16; 8]> {
             (-1_i32 as i16),
             (-((128) + (1)) as i16),
         ]
-    
+
     })
 }
 
@@ -424,7 +432,7 @@ impl Default for TeamMissionClass {
         unsafe {
             {
                 let mut __v: TeamMissionClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -466,7 +474,7 @@ impl Default for CellClass {
         unsafe {
             {
                 let mut __v: CellClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -857,7 +865,7 @@ pub unsafe fn Do_Reinforcements_23(mut teamtype: *mut TeamTypeClass) -> bool {
                     'loop_: while !(thisone).is_null() {
                         let mut next: *mut AircraftClass = ((*thisone).Next as *mut AircraftClass);
                         let mut newcoord: u32 = 0_u32;
-                        let mut reinforcement_delay: i64 = (-1_i32 as i64);
+                        let mut reinforcement_delay: i32 = -1_i32;
                         crate::scenario_init_inc();
                         newcoord = (unsafe {
                             Cell_Coord_5(
@@ -909,8 +917,7 @@ pub unsafe fn Do_Reinforcements_23(mut teamtype: *mut TeamTypeClass) -> bool {
                                     let mut spawn_x: i32 = ((unsafe { Coord_X_9(docking_coord) })
                                         + ((((speed) * (1000)) * (75)) / ((45) * (10))));
                                     if ((spawn_x) > (border_x)) {
-                                        reinforcement_delay =
-                                            ((((spawn_x) - (border_x)) / (speed)) as i64);
+                                        reinforcement_delay = (((spawn_x) - (border_x)) / (speed));
                                         spawn_x = border_x;
                                     }
                                     newcoord = (unsafe {
@@ -937,7 +944,7 @@ pub unsafe fn Do_Reinforcements_23(mut teamtype: *mut TeamTypeClass) -> bool {
                         if ((*crate::special_ptr())
                             .ModernBalance
                             != 0)
-                            && ((reinforcement_delay) >= (0_i64))
+                            && ((reinforcement_delay) >= (0))
                         {
                             (unsafe {
                                 AircraftClass::Set_Reinforcement_Delay(
@@ -1399,8 +1406,8 @@ impl AircraftClass {
     pub unsafe fn Greatest_Threat(this: *mut Self, threat: i32) -> u32 {
         crate::rec_greatest_threat(threat)
     }
-    pub unsafe fn Set_Reinforcement_Delay(this: *mut Self, delay: i64) {
-        crate::rec_set_reinforcement_delay(delay)
+    pub unsafe fn Set_Reinforcement_Delay(this: *mut Self, delay: i32) {
+        crate::rec_set_reinforcement_delay(delay as i64)
     }
 }
 impl BuildingClass {

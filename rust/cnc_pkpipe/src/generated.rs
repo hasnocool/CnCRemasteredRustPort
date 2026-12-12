@@ -192,8 +192,8 @@ pub unsafe fn construct_1(
         mut exponent: *const c_void,
         mut modulus: *const c_void,
     ) {
-        
-        
+
+
         (&raw mut (*this).BitPrecision).write(0_i32);
         (unsafe {
             Int_64_::DERDecode(&raw mut (*this).Modulus, (modulus as *mut u8).cast_const())
@@ -333,7 +333,7 @@ impl Default for PKey {
         unsafe {
             {
                 let mut __v: PKey = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -437,7 +437,7 @@ pub unsafe fn Key(this: *mut Self, mut key: *const c_void, mut length: i32) {
         if ((*this).BF).is_null() {
             (*this).BF = {
                 let __p: *mut BlowfishEngine = Box::leak(Box::new(std::mem::zeroed()));
-                
+
                 __p
             };
         }
@@ -448,7 +448,7 @@ pub unsafe fn Key(this: *mut Self, mut key: *const c_void, mut length: i32) {
     }
 pub unsafe fn Flush(&mut self) -> i32 {
         let chain: *mut Pipe = unsafe { std::ptr::from_mut(self).cast::<Pipe>() };
-        
+
         let mut total: i32 = 0;
         if ((self.Counter) > (0)) && (!((self.BF).is_null())) {
             total += (unsafe {
@@ -464,7 +464,7 @@ pub unsafe fn Flush(&mut self) -> i32 {
     }
 pub unsafe fn Put(&mut self, mut source: *const c_void, mut slen: i32) -> i32 {
         let chain: *mut Pipe = unsafe { std::ptr::from_mut(self).cast::<Pipe>() };
-        
+
         if ((source).is_null()) || ((slen) < (1)) {
             return (unsafe { Pipe::Put(&mut *chain, source, slen) });
         }
@@ -667,7 +667,7 @@ pub unsafe fn Plain_Key_Length(this: *const Self) -> i32 {
     }
 pub unsafe fn Put_To_2(&mut self, pipe: *mut Pipe) {
         let chain: *mut Pipe = unsafe { std::ptr::from_mut(self).cast::<Pipe>() };
-        
+
         if ((self.BF.ChainTo) != (pipe)) {
             if (!((pipe).is_null())) && (!(((*pipe).ChainFrom).is_null())) {
                 (unsafe { (*(*pipe).ChainFrom).Put_To_5(std::ptr::null_mut()) });
@@ -686,12 +686,12 @@ pub unsafe fn Put_To_2(&mut self, pipe: *mut Pipe) {
     }
 pub unsafe fn Put_To_3(&mut self, pipe: *mut Pipe) {
         let chain: *mut Pipe = unsafe { std::ptr::from_mut(self).cast::<Pipe>() };
-        
+
         (unsafe { self.Put_To_2((pipe)) });
     }
 pub unsafe fn Put(&mut self, mut source: *const c_void, mut length: i32) -> i32 {
         let chain: *mut Pipe = unsafe { std::ptr::from_mut(self).cast::<Pipe>() };
-        
+
         if (((source).is_null()) || ((length) < (1))) || ((self.CipherKey).is_null()) {
             return (unsafe { Pipe::Put(&mut *chain, source, length) });
         }
@@ -1942,7 +1942,7 @@ unsafe impl<T> Sync for _modulus_shift_60_SyncCell<T> {}
 unsafe impl<T> Send for _modulus_shift_60_SyncCell<T> {}
 
 unsafe fn __static_init__modulus_shift_60() -> _modulus_shift_60_SyncCell<i32> {
-    _modulus_shift_60_SyncCell(unsafe {  0_i32 
+    _modulus_shift_60_SyncCell(unsafe {  0_i32
     })
 }
 
@@ -1975,7 +1975,7 @@ unsafe impl<T> Sync for _reciprical_high_digit_61_SyncCell<T> {}
 unsafe impl<T> Send for _reciprical_high_digit_61_SyncCell<T> {}
 
 unsafe fn __static_init__reciprical_high_digit_61() -> _reciprical_high_digit_61_SyncCell<u16> {
-    _reciprical_high_digit_61_SyncCell(unsafe {  0_u16 
+    _reciprical_high_digit_61_SyncCell(unsafe {  0_u16
     })
 }
 
@@ -2008,7 +2008,7 @@ unsafe impl<T> Sync for _reciprical_low_digit_62_SyncCell<T> {}
 unsafe impl<T> Send for _reciprical_low_digit_62_SyncCell<T> {}
 
 unsafe fn __static_init__reciprical_low_digit_62() -> _reciprical_low_digit_62_SyncCell<u16> {
-    _reciprical_low_digit_62_SyncCell(unsafe {  0_u16 
+    _reciprical_low_digit_62_SyncCell(unsafe {  0_u16
     })
 }
 
@@ -2041,7 +2041,7 @@ unsafe impl<T> Sync for _modulus_sub_precision_63_SyncCell<T> {}
 unsafe impl<T> Send for _modulus_sub_precision_63_SyncCell<T> {}
 
 unsafe fn __static_init__modulus_sub_precision_63() -> _modulus_sub_precision_63_SyncCell<i32> {
-    _modulus_sub_precision_63_SyncCell(unsafe {  0_i32 
+    _modulus_sub_precision_63_SyncCell(unsafe {  0_i32
     })
 }
 
@@ -2074,7 +2074,7 @@ unsafe impl<T> Sync for _modulus_bit_count_64_SyncCell<T> {}
 unsafe impl<T> Send for _modulus_bit_count_64_SyncCell<T> {}
 
 unsafe fn __static_init__modulus_bit_count_64() -> _modulus_bit_count_64_SyncCell<i32> {
-    _modulus_bit_count_64_SyncCell(unsafe {  0_i32 
+    _modulus_bit_count_64_SyncCell(unsafe {  0_i32
     })
 }
 
@@ -2107,7 +2107,7 @@ unsafe impl<T> Sync for _scratch_modulus_65_SyncCell<T> {}
 unsafe impl<T> Send for _scratch_modulus_65_SyncCell<T> {}
 
 unsafe fn __static_init__scratch_modulus_65() -> _scratch_modulus_65_SyncCell<[u32; 64]> {
-    _scratch_modulus_65_SyncCell(unsafe {  [0_u32; 64] 
+    _scratch_modulus_65_SyncCell(unsafe {  [0_u32; 64]
     })
 }
 
@@ -2140,7 +2140,7 @@ unsafe impl<T> Sync for _double_staging_number_66_SyncCell<T> {}
 unsafe impl<T> Send for _double_staging_number_66_SyncCell<T> {}
 
 unsafe fn __static_init__double_staging_number_66() -> _double_staging_number_66_SyncCell<[u32; 130]> {
-    _double_staging_number_66_SyncCell(unsafe {  [0_u32; 130] 
+    _double_staging_number_66_SyncCell(unsafe {  [0_u32; 130]
     })
 }
 
@@ -2173,7 +2173,7 @@ unsafe impl<T> Sync for _mod_quotient_67_SyncCell<T> {}
 unsafe impl<T> Send for _mod_quotient_67_SyncCell<T> {}
 
 unsafe fn __static_init__mod_quotient_67() -> _mod_quotient_67_SyncCell<[u32; 4]> {
-    _mod_quotient_67_SyncCell(unsafe {  [0_u32; 4] 
+    _mod_quotient_67_SyncCell(unsafe {  [0_u32; 4]
     })
 }
 
@@ -2206,7 +2206,7 @@ unsafe impl<T> Sync for _mod_divisor_68_SyncCell<T> {}
 unsafe impl<T> Send for _mod_divisor_68_SyncCell<T> {}
 
 unsafe fn __static_init__mod_divisor_68() -> _mod_divisor_68_SyncCell<[u32; 4]> {
-    _mod_divisor_68_SyncCell(unsafe {  [0_u32; 4] 
+    _mod_divisor_68_SyncCell(unsafe {  [0_u32; 4]
     })
 }
 
@@ -2911,7 +2911,7 @@ unsafe impl<T> Sync for primeTable_0_SyncCell<T> {}
 unsafe impl<T> Send for primeTable_0_SyncCell<T> {}
 
 unsafe fn __static_init_primeTable_0() -> primeTable_0_SyncCell<[u16; 3511]> {
-    primeTable_0_SyncCell(unsafe { 
+    primeTable_0_SyncCell(unsafe {
         [
             2_u16, 3_u16, 5_u16, 7_u16, 11_u16, 13_u16, 17_u16, 19_u16, 23_u16, 29_u16, 31_u16,
             37_u16, 41_u16, 43_u16, 47_u16, 53_u16, 59_u16, 61_u16, 67_u16, 71_u16, 73_u16, 79_u16,
@@ -3350,7 +3350,7 @@ unsafe fn __static_init_primeTable_0() -> primeTable_0_SyncCell<[u16; 3511]> {
             32573_u16, 32579_u16, 32587_u16, 32603_u16, 32609_u16, 32611_u16, 32621_u16, 32633_u16,
             32647_u16, 32653_u16, 32687_u16, 32693_u16, 32707_u16, 32713_u16, 32717_u16, 32719_u16,
         ]
-    
+
     })
 }
 
@@ -3693,7 +3693,7 @@ unsafe impl<T> Sync for P_Init_18_SyncCell<T> {}
 unsafe impl<T> Send for P_Init_18_SyncCell<T> {}
 
 unsafe fn __static_init_P_Init_18() -> P_Init_18_SyncCell<[u32; 18]> {
-    P_Init_18_SyncCell(unsafe { 
+    P_Init_18_SyncCell(unsafe {
     [
         608135816_u32,
         2242054355_u32,
@@ -3747,7 +3747,7 @@ unsafe impl<T> Sync for S_Init_19_SyncCell<T> {}
 unsafe impl<T> Send for S_Init_19_SyncCell<T> {}
 
 unsafe fn __static_init_S_Init_19() -> S_Init_19_SyncCell<[[u32; 256]; 4]> {
-    S_Init_19_SyncCell(unsafe { 
+    S_Init_19_SyncCell(unsafe {
     [
         [
             3509652390_u32,
@@ -5186,7 +5186,7 @@ impl Default for SHAEngine {
         unsafe {
             {
                 let mut __v: SHAEngine = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -5323,7 +5323,7 @@ pub unsafe fn Scramble_Seed(this: *mut Self) {
     }
 pub unsafe fn Get(&mut self, mut source: *mut c_void, mut slen: i32) -> i32 {
         let chain: *mut Straw = unsafe { std::ptr::from_mut(self).cast::<Straw>() };
-        
+
         if ((source).is_null()) || ((slen) < (1)) {
             return (unsafe { Straw::Get(&mut *chain, source, slen) });
         }

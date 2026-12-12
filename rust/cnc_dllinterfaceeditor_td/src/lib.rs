@@ -298,7 +298,7 @@ pub unsafe fn get_cell_data_by_index(
         CNC_Editor_Get_Cell_Data_By_Index_107(
             cell_index,
             cell_name,
-            cell_name_size,
+            cell_name_size as u32,
             template_type,
             template_icon_index,
         )
@@ -318,7 +318,7 @@ pub unsafe fn get_cell_data(
             x,
             y,
             cell_name,
-            cell_name_size,
+            cell_name_size as u32,
             template_type,
             template_icon_index,
         )
@@ -459,7 +459,7 @@ pub fn stub_set_map_read_binary_ok(v: i32) {
     unsafe { *Stub_MapReadBinaryOK_54_get_mut() = v };
 }
 pub fn stub_set_map_read_binary_crc(v: u64) {
-    unsafe { *Stub_MapReadBinaryCRC_55_get_mut() = v };
+    unsafe { *Stub_MapReadBinaryCRC_55_get_mut() = v as u32 };
 }
 pub fn stub_set_read_movies_ok(v: i32) {
     unsafe { *Stub_ReadMoviesOK_68_get_mut() = v };
@@ -509,10 +509,10 @@ pub fn stub_get_scen_dir() -> i32 {
     unsafe { *ScenDir_8_get() as i32 }
 }
 pub fn stub_get_scenario_crc() -> u64 {
-    unsafe { *ScenarioCRC_10_get() }
+    unsafe { (*ScenarioCRC_10_get()).into() }
 }
 pub fn stub_set_scenario_crc(v: u64) {
-    unsafe { *ScenarioCRC_10_get_mut() = v };
+    unsafe { *ScenarioCRC_10_get_mut() = v as u32 };
 }
 pub fn stub_get_build_level() -> i32 {
     unsafe { *BuildLevel_11_get() }
@@ -701,10 +701,10 @@ counter_getter!(
 );
 
 pub fn stub_get_safe_array_last_elements() -> u64 {
-    unsafe { *Stub_SafeArrayLastElements_20_get() }
+    unsafe { (*Stub_SafeArrayLastElements_20_get()).into() }
 }
 pub fn stub_get_map_read_ini_checksum() -> u64 {
-    unsafe { *Stub_MapReadINIChecksum_52_get() }
+    unsafe { (*Stub_MapReadINIChecksum_52_get()).into() }
 }
 
 /// # Safety: `dst` valid for `cap` bytes.
@@ -741,7 +741,7 @@ pub unsafe fn safearray_elements(arr: *const tagSAFEARRAY) -> u64 {
         if arr.is_null() {
             0
         } else {
-            (*arr).cElements
+            (*arr).cElements.into()
         }
     }
 }

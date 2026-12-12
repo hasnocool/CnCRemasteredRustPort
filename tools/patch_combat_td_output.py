@@ -107,7 +107,7 @@ def replace_default(text, name, body):
         r"impl Default for %s \{\n    fn default\(\) -> Self \{\n"
         r"        unsafe \{\n            \{\n"
         r"                let mut __v: %s = std::mem::zeroed\(\);\n"
-        r"                \n"
+        r"\n"
         r"                __v\n"
         r"            \}\n        \}\n    \}\n\}" % (name, name))
     matches = pattern.findall(text)

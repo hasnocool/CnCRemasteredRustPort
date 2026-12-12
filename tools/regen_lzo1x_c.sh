@@ -11,9 +11,10 @@ set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$root"
 export PATH="$HOME/.cargo/bin:$PATH"
-cpp2rust="${CPP2RUST:-/tmp/opencode/cpp2rust/build/cpp2rust/cpp2rust}"
+cpp2rust="${CPP2RUST:-$root/tools/run_cpp2rust.sh}"
 [[ -x "$cpp2rust" ]] || { echo "cpp2rust not found (set CPP2RUST=...)" >&2; exit 1; }
 python3 "$root/tools/prepare_lzo1x_c.py" cpp/extracted/lzo1x_c
+find "$root/cpp/extracted/lzo1x_c" \( -name '*.cpp' -o -name '*.h' -o -name '*.hpp' \) -print0 | xargs -0 -r python3 "$root/tools/cnc_long.py"
 cd "$root/cpp/extracted/lzo1x_c"
 cat > compile_commands.json <<JSON2
 [{"directory": "$root/cpp/extracted/lzo1x_c", "file": "lzo1x_c.cpp", "arguments": ["clang","-x","c++","-std=gnu++14","-fms-extensions","-w","-DTRUE_FALSE_DEFINED","-I.","-c","lzo1x_c.cpp","-o","lzo1x_c.cpp.o"]}]

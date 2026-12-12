@@ -75,6 +75,26 @@ impl LZOPipe {
         (*this).BlockHeader.CompCount = 65535_u16;
     }
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 #[repr(C)]
 #[derive(
     FnPtrArg,
@@ -89,7 +109,7 @@ impl LZOPipe {
 #[cpp_into(*mut libc::c_char , to_pmutlibcc_char)]
 pub struct Buffer {
     BufferPtr: *mut ::libc::c_void,
-    Size: i64,
+    Size: i32,
     IsAllocated: bool,
 }
 impl Buffer {
@@ -102,7 +122,7 @@ impl Buffer {
     pub unsafe fn Get_Buffer(this: *const Self) -> *mut ::libc::c_void {
         return ((*this).BufferPtr);
     }
-    pub unsafe fn Get_Size(this: *const Self) -> i64 {
+    pub unsafe fn Get_Size(this: *const Self) -> i32 {
         return ((*this).Size);
     }
     pub unsafe fn Is_Valid(this: *const Self) -> bool {
@@ -136,6 +156,18 @@ impl DestructibleUnsafe for LZOPipe {
         (*this).Buffer2 = std::ptr::null_mut();
     }
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub unsafe fn do_compress_3(
     mut in_: *const u8,
     mut in_len: u32,
@@ -466,6 +498,14 @@ pub unsafe fn lzo1x_1_compress_1(
     }
     return r;
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub unsafe fn lzo1x_decompress_2(
     mut in_: *const u8,
     mut in_len: u32,

@@ -1,16 +1,21 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 /* lzoconf.h -- configuration for the LZO real-time data compression library
@@ -64,7 +69,7 @@
 #if defined(__MSDOS__) || defined(MSDOS)
 #  define __LZO_MSDOS
 #  if (UINT_MAX < 0xffffffffL)
-#    define __LZO_MSDOS16 
+#    define __LZO_MSDOS16
 #  endif
 #endif
 
@@ -79,8 +84,8 @@
    typedef int              lzo_int;
 #  define LZO_UINT_MAX      UINT_MAX
 #elif (ULONG_MAX >= 0xffffffffL)
-   typedef unsigned long    lzo_uint;
-   typedef long             lzo_int;
+   typedef cnc_ulong    lzo_uint;
+   typedef cnc_long             lzo_int;
 #  define LZO_UINT_MAX      ULONG_MAX
 #else
 #  error lzo_uint
@@ -108,12 +113,12 @@
 #define lzo_bytep           unsigned char __LZO_MMODEL *
 #define lzo_uintp           lzo_uint __LZO_MMODEL *
 #define lzo_intp            lzo_int __LZO_MMODEL *
-#define lzo_voidpp          lzo_voidp __LZO_MMODEL * 
-#define lzo_bytepp          lzo_bytep __LZO_MMODEL * 
+#define lzo_voidpp          lzo_voidp __LZO_MMODEL *
+#define lzo_bytepp          lzo_bytep __LZO_MMODEL *
 
 
 /* Unsigned type that can store all bits of a lzo_voidp */
-typedef unsigned long       lzo_ptr_t;
+typedef cnc_ulong       lzo_ptr_t;
 
 /* Align a pointer on a boundary that is a multiple of 'size' */
 #define LZO_ALIGN(ptr,size) \

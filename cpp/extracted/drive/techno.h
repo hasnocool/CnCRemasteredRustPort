@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
@@ -340,7 +343,7 @@ class TechnoClass :	public RadioClass
 		void Renovate(void);
 		void AI(void);
 		bool Revealed(HouseClass * house);
-		RadioMessageType Receive_Message(RadioClass * from, RadioMessageType message, long & param);
+		RadioMessageType Receive_Message(RadioClass * from, RadioMessageType message, cnc_long & param);
 		void Cloaking_AI(void);
 
 		/*

@@ -195,7 +195,7 @@ impl RadioClass {
         _this: *mut Self,
         _from: *mut RadioClass,
         _message: RadioMessageType,
-        _param: *mut i64,
+        _param: *mut i32,
     ) -> RadioMessageType {
         RadioMessageType_RADIO_STATIC
     }
@@ -250,7 +250,7 @@ impl HouseClass {
     pub unsafe fn Is_Ally_4(_this: *const Self, _object: *const ObjectClass) -> bool {
         false
     }
-    pub unsafe fn Available_Money(_this: *const Self) -> i64 {
+    pub unsafe fn Available_Money(_this: *const Self) -> i32 {
         0
     }
     pub unsafe fn Spend_Money(_this: *mut Self, _money: u32) {}
@@ -685,9 +685,9 @@ impl MapClass {
 impl RegionClass {
     pub unsafe fn Adjust_Threat(this: *mut Self, threat: i32, negative: bool) {
         if negative {
-            (*this).Threat -= threat as i64;
+            (*this).Threat -= threat as i32;
         } else {
-            (*this).Threat += threat as i64;
+            (*this).Threat += threat as i32;
         }
     }
 }
@@ -1001,7 +1001,7 @@ impl TechnoType {
         name: i32,
         ininame: *const c_char,
         level: u8,
-        pre: i64,
+        pre: i32,
         is_leader: bool,
         is_scanner: bool,
         is_nominal: bool,
@@ -1091,7 +1091,7 @@ pub unsafe extern "C" fn cnc_techno_td_new_type(
     name: i32,
     ininame: *const c_char,
     level: u8,
-    pre: i64,
+    pre: i32,
     is_leader: bool,
     is_scanner: bool,
     is_nominal: bool,
@@ -1410,7 +1410,7 @@ pub unsafe extern "C" fn cnc_techno_td_get_cost(ty: *const TechnoType) -> i32 {
     (*ty).raw.Cost
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_techno_td_get_pre(ty: *const TechnoType) -> i64 {
+pub unsafe extern "C" fn cnc_techno_td_get_pre(ty: *const TechnoType) -> i32 {
     (*ty).raw.Pre
 }
 #[no_mangle]

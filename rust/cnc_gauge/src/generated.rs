@@ -22,7 +22,7 @@ unsafe impl<T> Sync for PRECISION_0_SyncCell<T> {}
 unsafe impl<T> Send for PRECISION_0_SyncCell<T> {}
 
 unsafe fn __static_init_PRECISION_0() -> PRECISION_0_SyncCell<u32> {
-    PRECISION_0_SyncCell(unsafe {  (((1) << (16)) as u32) 
+    PRECISION_0_SyncCell(unsafe {  (((1) << (16)) as u32)
     })
 }
 
@@ -101,7 +101,7 @@ impl Default for fixed {
         unsafe {
             {
                 let mut __v: fixed = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -258,6 +258,7 @@ pub struct GaugeClass {
     pub IsToRepaint: u32,
     pub IsSticky: u32,
     pub IsDisabled: u32,
+
     pub ID: u32,
     pub Peer: *mut GadgetClass,
 
@@ -543,8 +544,10 @@ pub struct TriColorGaugeClass {
     pub IsToRepaint: u32,
     pub IsSticky: u32,
     pub IsDisabled: u32,
+
     pub ID: u32,
     pub Peer: *mut GadgetClass,
+
     pub IsColorized: u32,
     pub HasThumb: u32,
     pub IsHorizontal: u32,
@@ -816,7 +819,7 @@ unsafe impl<T> Sync for StuckOn_5_SyncCell<T> {}
 unsafe impl<T> Send for StuckOn_5_SyncCell<T> {}
 
 unsafe fn __static_init_StuckOn_5() -> StuckOn_5_SyncCell<*mut GadgetClass> {
-    StuckOn_5_SyncCell(unsafe {  std::ptr::null_mut() 
+    StuckOn_5_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -849,7 +852,7 @@ unsafe impl<T> Sync for Scheme_12_SyncCell<T> {}
 unsafe impl<T> Send for Scheme_12_SyncCell<T> {}
 
 unsafe fn __static_init_Scheme_12() -> Scheme_12_SyncCell<RemapControlType> {
-    Scheme_12_SyncCell(unsafe {  <RemapControlType>::default() 
+    Scheme_12_SyncCell(unsafe {  <RemapControlType>::default()
     })
 }
 
@@ -882,10 +885,10 @@ unsafe impl<T> Sync for ColorScheme_6_SyncCell<T> {}
 unsafe impl<T> Send for ColorScheme_6_SyncCell<T> {}
 
 unsafe fn __static_init_ColorScheme_6() -> ColorScheme_6_SyncCell<*mut RemapControlType> {
-    ColorScheme_6_SyncCell(unsafe { 
+    ColorScheme_6_SyncCell(unsafe {
         (&raw mut (*Scheme_12_get_mut())
             as *mut RemapControlType)
-    
+
     })
 }
 
@@ -921,7 +924,7 @@ unsafe impl<T> Sync for SeenBuff_3_SyncCell<T> {}
 unsafe impl<T> Send for SeenBuff_3_SyncCell<T> {}
 
 unsafe fn __static_init_SeenBuff_3() -> SeenBuff_3_SyncCell<GraphicViewPortClass> {
-    SeenBuff_3_SyncCell(unsafe {  <GraphicViewPortClass>::default() 
+    SeenBuff_3_SyncCell(unsafe {  <GraphicViewPortClass>::default()
     })
 }
 
@@ -954,7 +957,7 @@ unsafe impl<T> Sync for OtherPage_14_SyncCell<T> {}
 unsafe impl<T> Send for OtherPage_14_SyncCell<T> {}
 
 unsafe fn __static_init_OtherPage_14() -> OtherPage_14_SyncCell<GraphicViewPortClass> {
-    OtherPage_14_SyncCell(unsafe {  <GraphicViewPortClass>::default() 
+    OtherPage_14_SyncCell(unsafe {  <GraphicViewPortClass>::default()
     })
 }
 
@@ -987,10 +990,10 @@ unsafe impl<T> Sync for LogicPage_2_SyncCell<T> {}
 unsafe impl<T> Send for LogicPage_2_SyncCell<T> {}
 
 unsafe fn __static_init_LogicPage_2() -> LogicPage_2_SyncCell<*mut GraphicViewPortClass> {
-    LogicPage_2_SyncCell(unsafe { 
+    LogicPage_2_SyncCell(unsafe {
         (&raw mut (*SeenBuff_3_get_mut())
             as *mut GraphicViewPortClass)
-    
+
     })
 }
 
@@ -1023,7 +1026,7 @@ unsafe impl<T> Sync for CNC_Gauge_MouseX_15_SyncCell<T> {}
 unsafe impl<T> Send for CNC_Gauge_MouseX_15_SyncCell<T> {}
 
 unsafe fn __static_init_CNC_Gauge_MouseX_15() -> CNC_Gauge_MouseX_15_SyncCell<i32> {
-    CNC_Gauge_MouseX_15_SyncCell(unsafe {  0 
+    CNC_Gauge_MouseX_15_SyncCell(unsafe {  0
     })
 }
 
@@ -1056,7 +1059,7 @@ unsafe impl<T> Sync for CNC_Gauge_MouseY_16_SyncCell<T> {}
 unsafe impl<T> Send for CNC_Gauge_MouseY_16_SyncCell<T> {}
 
 unsafe fn __static_init_CNC_Gauge_MouseY_16() -> CNC_Gauge_MouseY_16_SyncCell<i32> {
-    CNC_Gauge_MouseY_16_SyncCell(unsafe {  0 
+    CNC_Gauge_MouseY_16_SyncCell(unsafe {  0
     })
 }
 
@@ -1114,7 +1117,7 @@ unsafe impl<T> Sync for Record_17_SyncCell<T> {}
 unsafe impl<T> Send for Record_17_SyncCell<T> {}
 
 unsafe fn __static_init_Record_17() -> Record_17_SyncCell<CNC_Gauge_Record> {
-    Record_17_SyncCell(unsafe {  <CNC_Gauge_Record>::default() 
+    Record_17_SyncCell(unsafe {  <CNC_Gauge_Record>::default()
     })
 }
 

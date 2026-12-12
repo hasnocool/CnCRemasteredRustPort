@@ -96,7 +96,7 @@ unsafe impl<T> Sync for OverlapList_7_SyncCell<T> {}
 unsafe impl<T> Send for OverlapList_7_SyncCell<T> {}
 
 unsafe fn __static_init_OverlapList_7() -> OverlapList_7_SyncCell<[i16; 30]> {
-    OverlapList_7_SyncCell(unsafe { 
+    OverlapList_7_SyncCell(unsafe {
     [
         32767_i16, 0_i16, 0_i16, 0_i16, 0_i16, 0_i16, 0_i16, 0_i16, 0_i16, 0_i16, 0_i16, 0_i16,
         0_i16, 0_i16, 0_i16, 0_i16, 0_i16, 0_i16, 0_i16, 0_i16, 0_i16, 0_i16, 0_i16, 0_i16, 0_i16,
@@ -135,7 +135,7 @@ unsafe impl<T> Sync for HelpText_5_SyncCell<T> {}
 unsafe impl<T> Send for HelpText_5_SyncCell<T> {}
 
 unsafe fn __static_init_HelpText_5() -> HelpText_5_SyncCell<*const c_char> {
-    HelpText_5_SyncCell(unsafe {  std::ptr::null() 
+    HelpText_5_SyncCell(unsafe {  std::ptr::null()
     })
 }
 
@@ -168,7 +168,7 @@ unsafe impl<T> Sync for CountDownTimer_6_SyncCell<T> {}
 unsafe impl<T> Send for CountDownTimer_6_SyncCell<T> {}
 
 unsafe fn __static_init_CountDownTimer_6() -> CountDownTimer_6_SyncCell<CountDownTimerClass> {
-    CountDownTimer_6_SyncCell(unsafe {  <CountDownTimerClass>::default() 
+    CountDownTimer_6_SyncCell(unsafe {  <CountDownTimerClass>::default()
     })
 }
 

@@ -158,7 +158,7 @@ METHODS = {
     "KeyboardClass::Get": "kbd_get",
     "KeyboardClass::To_ASCII": "kbd_to_ascii",
     "MFCD::Retrieve": "mix_retrieve",
-    "NonCriticalRandomClass::to_u64": "noncritical_random",
+    "NonCriticalRandomClass::to_u32": "noncritical_random",
     "CountDownTimerClass::Set": "cdt_set",
     "TimerClass::Set": "timer_set",
 }
@@ -365,9 +365,9 @@ def patch(text: str) -> str:
     text += r'''
 pub static mut ColorRemaps_16: std::cell::LazyCell<[ColorRemapClass; 11]> = std::cell::LazyCell::new(|| [ColorRemapClass::default(); 11]);
 pub static mut UnitShadow_17: std::cell::LazyCell<[u8; 256]> = std::cell::LazyCell::new(|| [0; 256]);
-pub unsafe fn CNC_Tick_Value_15() -> i64 { crate::tick_value() }
+pub unsafe fn CNC_Tick_Value_15() -> i32 { crate::tick_value() as i32 }
 impl TimerClass {
-    pub unsafe fn Time(this: *const Self) -> i64 { crate::timer_time(this as *mut TimerClass) }
+    pub unsafe fn Time(this: *const Self) -> i32 { crate::timer_time(this as *mut TimerClass) }
 }
 '''
 

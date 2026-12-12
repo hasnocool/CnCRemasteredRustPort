@@ -51,7 +51,7 @@ RAFT = r'''
 
 pub static mut WindowList_4: std::cell::LazyCell<[[i32; 8]; 8]> =
     std::cell::LazyCell::new(|| [[0; 8]; 8]);
-pub static mut Frame_17: std::cell::LazyCell<i64> =
+pub static mut Frame_17: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { std::mem::zeroed() });
 pub static mut GameToPlay_21: std::cell::LazyCell<GameEnum> =
     std::cell::LazyCell::new(|| 0);

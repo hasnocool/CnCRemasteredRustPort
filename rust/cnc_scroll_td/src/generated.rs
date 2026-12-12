@@ -1,3 +1,7 @@
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub type KeyNumType = u32;
 pub const KeyNumType_KN_NONE: KeyNumType = 0;
 pub const KeyNumType_KN_BUTTON: KeyNumType = 32768;
@@ -7,8 +11,8 @@ pub const BaseTimerEnum_BT_USER: BaseTimerEnum = 1;
 #[repr(C)]
 #[derive(Copy, Clone, Default)]
 pub struct TimerClass {
-    Started: i64,
-    Accumulated: i64,
+    Started: i32,
+    Accumulated: i32,
     TickType: BaseTimerEnum,
 }
 #[repr(C)]
@@ -16,10 +20,11 @@ pub struct TimerClass {
 pub struct CountDownTimerClass {
     // The shipped private base `TimerClass` (`TIMER.H:64-88`), flattened ahead
     // of the derived storage exactly as the C++ layout places it.
-    Started: i64,
-    Accumulated: i64,
+    // cnc_long pin: long -> i32.
+    Started: i32,
+    Accumulated: i32,
     TickType: BaseTimerEnum,
-    pub DelayTime: i64,
+    pub DelayTime: i32,
 }
 #[repr(C)]
 #[derive(Copy, Clone)]
@@ -29,7 +34,7 @@ impl Default for HelpClass {
         unsafe {
             {
                 let mut __v: HelpClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -62,13 +67,13 @@ unsafe impl<T> Sync for Counter_2_SyncCell<T> {}
 unsafe impl<T> Send for Counter_2_SyncCell<T> {}
 
 unsafe fn __static_init_Counter_2() -> Counter_2_SyncCell<CountDownTimerClass> {
-    Counter_2_SyncCell(unsafe { 
+    Counter_2_SyncCell(unsafe {
         {
             let mut __v: CountDownTimerClass = std::mem::zeroed();
             CountDownTimerClass::construct(&raw mut __v, BaseTimerEnum_BT_SYSTEM, 0);
             __v
         }
-    
+
     })
 }
 
@@ -101,7 +106,7 @@ impl ScrollClass {
         (unsafe {
             CountDownTimerClass::Set(
                 &raw mut (*Counter_2_get_mut()),
-                1_i64,
+                1_i32,
                 1,
             )
         });
@@ -134,7 +139,7 @@ pub unsafe fn Init_IO(&mut self) {
         (unsafe {
             CountDownTimerClass::Set(
                 &raw mut (*Counter_2_get_mut()),
-                0_i64,
+                0,
                 1,
             )
         });
@@ -147,81 +152,89 @@ pub unsafe fn Decode_Pointers(&mut self) {
         (unsafe { HelpClass::Decode_Pointers(&mut *(self as *mut ScrollClass as *mut HelpClass)) });
     }
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 impl TimerClass {
 pub unsafe fn construct(this: *mut Self, mut timer: BaseTimerEnum, mut on: i32) {
-        (&raw mut (*this).Started).write(0_i64);
-        (&raw mut (*this).Accumulated).write(0_i64);
+        (&raw mut (*this).Started).write(0_i32);
+        (&raw mut (*this).Accumulated).write(0_i32);
         (&raw mut (*this).TickType).write(0_u32);
-        (*this).Accumulated = 0_i64;
-        (*this).Started = 0_i64;
+        (*this).Accumulated = 0;
+        (*this).Started = 0;
         (*this).TickType = timer;
         if (on != 0) && ((*TimerSystemOn_1_get_mut()) != 0) {
             (unsafe { TimerClass::Start(this) });
         }
     }
-unsafe fn Get_Ticks(this: *mut Self) -> i64 {
+unsafe fn Get_Ticks(this: *mut Self) -> i32 {
         return (*CountDownStubTicks_0_get_mut());
     }
-pub unsafe fn Time(this: *mut Self) -> i64 {
+pub unsafe fn Time(this: *mut Self) -> i32 {
         if ((*this).Started != 0) {
-            let mut ticks: i64 = (unsafe { TimerClass::Get_Ticks(this) });
-            (*this).Accumulated += ((ticks) - (((*this).Started) - (1_i64)));
-            (*this).Started = ((ticks) + (1_i64));
+            let mut ticks: i32 = (unsafe { TimerClass::Get_Ticks(this) });
+            (*this).Accumulated += ((ticks) - (((*this).Started) - (1)));
+            (*this).Started = ((ticks) + (1));
         }
         return ((*this).Accumulated);
     }
-pub unsafe fn Stop(this: *mut Self) -> i64 {
-        let mut time: i64 = (unsafe { TimerClass::Time(this) });
-        (*this).Started = 0_i64;
+pub unsafe fn Stop(this: *mut Self) -> i32 {
+        let mut time: i32 = (unsafe { TimerClass::Time(this) });
+        (*this).Started = 0;
         return (time);
     }
-pub unsafe fn Start(this: *mut Self) -> i64 {
+pub unsafe fn Start(this: *mut Self) -> i32 {
         if !((*this).Started != 0) {
-            (*this).Started = ((unsafe { TimerClass::Get_Ticks(this) }) + (1_i64));
+            (*this).Started = ((unsafe { TimerClass::Get_Ticks(this) }) + (1));
         }
         return (unsafe { TimerClass::Time(this) });
     }
-pub unsafe fn Set(this: *mut Self, mut value: i64, mut start: i32) -> i64 {
-        (*this).Started = 0_i64;
+pub unsafe fn Set(this: *mut Self, mut value: i32, mut start: i32) -> i32 {
+        (*this).Started = 0;
         (*this).Accumulated = value;
         if (start != 0) {
             return (unsafe { TimerClass::Start(this) });
         }
         return (unsafe { TimerClass::Time(this) });
     }
-pub unsafe fn Reset(this: *mut Self, mut start: i32) -> i64 {
-        return (unsafe { TimerClass::Set(this, 0_i64, start) });
+pub unsafe fn Reset(this: *mut Self, mut start: i32) -> i32 {
+        return (unsafe { TimerClass::Set(this, 0, start) });
     }
 }
 impl CountDownTimerClass {
 pub unsafe fn construct(this: *mut Self, mut timer: BaseTimerEnum, mut on: i32) {
-        (&raw mut (*this).DelayTime).write(0_i64);
-        (*this).DelayTime = 0_i64;
+        (&raw mut (*this).DelayTime).write(0_i32);
+        (*this).DelayTime = 0;
         if (on != 0) {
             (unsafe { CountDownTimerClass::Start(this) });
         }
     }
-pub unsafe fn Time(this: *mut Self) -> i64 {
-        let mut ticks: i64 = (((*this).DelayTime) - (unsafe { TimerClass::Time(&mut *(this as *mut CountDownTimerClass as *mut TimerClass)) }));
-        if ((ticks) < (0_i64)) {
-            ticks = 0_i64;
+pub unsafe fn Time(this: *mut Self) -> i32 {
+        let mut ticks: i32 = (((*this).DelayTime) - (unsafe { TimerClass::Time(&mut *(this as *mut CountDownTimerClass as *mut TimerClass)) }));
+        if ((ticks) < (0)) {
+            ticks = 0;
         }
         return (ticks);
     }
-pub unsafe fn Set(this: *mut Self, mut value: i64, mut start: i32) -> i64 {
+pub unsafe fn Set(this: *mut Self, mut value: i32, mut start: i32) -> i32 {
         (*this).DelayTime = value;
         (unsafe { TimerClass::Reset(&mut *(this as *mut CountDownTimerClass as *mut TimerClass), start) });
         return (unsafe { CountDownTimerClass::Time(this) });
     }
-pub unsafe fn Stop(this: *mut Self) -> i64 {
+pub unsafe fn Stop(this: *mut Self) -> i32 {
         (unsafe { TimerClass::Stop(&mut *(this as *mut CountDownTimerClass as *mut TimerClass)) });
         return (unsafe { CountDownTimerClass::Time(this) });
     }
-pub unsafe fn Start(this: *mut Self) -> i64 {
+pub unsafe fn Start(this: *mut Self) -> i32 {
         (unsafe { TimerClass::Start(&mut *(this as *mut CountDownTimerClass as *mut TimerClass)) });
         return (unsafe { CountDownTimerClass::Time(this) });
     }
-pub unsafe fn Reset(this: *mut Self, mut start: i32) -> i64 {
+pub unsafe fn Reset(this: *mut Self, mut start: i32) -> i32 {
         return (unsafe { TimerClass::Reset(&mut *(this as *mut CountDownTimerClass as *mut TimerClass), start) });
     }
 }
@@ -236,17 +249,17 @@ impl<T> std::ops::Deref for CountDownStubTicks_0_SyncCell<T> {
 unsafe impl<T> Sync for CountDownStubTicks_0_SyncCell<T> {}
 unsafe impl<T> Send for CountDownStubTicks_0_SyncCell<T> {}
 
-unsafe fn __static_init_CountDownStubTicks_0() -> CountDownStubTicks_0_SyncCell<i64> {
-    CountDownStubTicks_0_SyncCell(unsafe {  0_i64 
+unsafe fn __static_init_CountDownStubTicks_0() -> CountDownStubTicks_0_SyncCell<i32> {
+    CountDownStubTicks_0_SyncCell(unsafe {  0
     })
 }
 
 /// The static, initialised exactly once.
-pub static CountDownStubTicks_0: std::sync::OnceLock<CountDownStubTicks_0_SyncCell<i64>> = std::sync::OnceLock::new();
+pub static CountDownStubTicks_0: std::sync::OnceLock<CountDownStubTicks_0_SyncCell<i32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn CountDownStubTicks_0_get() -> &'static i64 {
+pub unsafe fn CountDownStubTicks_0_get() -> &'static i32 {
     &CountDownStubTicks_0.get_or_init(|| unsafe { __static_init_CountDownStubTicks_0() }).0
 }
 
@@ -254,9 +267,9 @@ pub unsafe fn CountDownStubTicks_0_get() -> &'static i64 {
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn CountDownStubTicks_0_get_mut() -> &'static mut i64 {
+pub unsafe fn CountDownStubTicks_0_get_mut() -> &'static mut i32 {
     let cell = CountDownStubTicks_0.get_or_init(|| unsafe { __static_init_CountDownStubTicks_0() });
-    &mut (*(cell as *const CountDownStubTicks_0_SyncCell<i64> as *mut CountDownStubTicks_0_SyncCell<i64>)).0
+    &mut (*(cell as *const CountDownStubTicks_0_SyncCell<i32> as *mut CountDownStubTicks_0_SyncCell<i32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
@@ -270,7 +283,7 @@ unsafe impl<T> Sync for TimerSystemOn_1_SyncCell<T> {}
 unsafe impl<T> Send for TimerSystemOn_1_SyncCell<T> {}
 
 unsafe fn __static_init_TimerSystemOn_1() -> TimerSystemOn_1_SyncCell<i32> {
-    TimerSystemOn_1_SyncCell(unsafe {  1 
+    TimerSystemOn_1_SyncCell(unsafe {  1
     })
 }
 
@@ -315,7 +328,7 @@ unsafe impl<T> Sync for BaseRecord_3_SyncCell<T> {}
 unsafe impl<T> Send for BaseRecord_3_SyncCell<T> {}
 
 unsafe fn __static_init_BaseRecord_3() -> BaseRecord_3_SyncCell<CNC_Scroll_BaseRecord> {
-    BaseRecord_3_SyncCell(unsafe {  <CNC_Scroll_BaseRecord>::default() 
+    BaseRecord_3_SyncCell(unsafe {  <CNC_Scroll_BaseRecord>::default()
     })
 }
 
@@ -391,10 +404,10 @@ pub unsafe fn CNC_Scroll_Base_Record_Reset_5() {
         }
     }
 }
-pub unsafe fn CNC_Scroll_Set_Ticks_6(mut ticks: i64) {
+pub unsafe fn CNC_Scroll_Set_Ticks_6(mut ticks: i32) {
     (*CountDownStubTicks_0_get_mut()) = ticks;
 }
-pub unsafe fn CNC_Scroll_Get_Ticks_7() -> i64 {
+pub unsafe fn CNC_Scroll_Get_Ticks_7() -> i32 {
     return (*CountDownStubTicks_0_get_mut());
 }
 
@@ -412,7 +425,7 @@ pub unsafe fn __cpp2rust_init_globals() {
 // `scrollstub.cpp` record of the base hooks.
 // ---------------------------------------------------------------------------
 
-pub unsafe fn cnc_scroll_td_counter() -> i64 {
+pub unsafe fn cnc_scroll_td_counter() -> i32 {
     (*Counter_2_get()).DelayTime
 }
 
@@ -432,10 +445,10 @@ pub unsafe fn cnc_scroll_td_base_reset() {
     CNC_Scroll_Base_Record_Reset_5()
 }
 
-pub unsafe fn cnc_scroll_td_set_ticks(ticks: i64) {
+pub unsafe fn cnc_scroll_td_set_ticks(ticks: i32) {
     CNC_Scroll_Set_Ticks_6(ticks);
 }
 
-pub unsafe fn cnc_scroll_td_get_ticks() -> i64 {
+pub unsafe fn cnc_scroll_td_get_ticks() -> i32 {
     CNC_Scroll_Get_Ticks_7()
 }

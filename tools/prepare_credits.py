@@ -57,10 +57,10 @@ STUB_NAMES = (
     "PCOLOR_GREY,",
     "int Bound(int original, int min, int max);",
     "int Sound_Effect(VocType voc, fixed volume);",
-    "void Fancy_Text_Print(char const *text, unsigned x, unsigned y,\n\tRemapControlType * fore, unsigned back, TextPrintType flag, long value);",
+    "void Fancy_Text_Print(char const *text, unsigned x, unsigned y,\n\tRemapControlType * fore, unsigned back, TextPrintType flag, cnc_long value);",
     "class GraphicViewPortClass", "extern GraphicViewPortClass SeenBuff;",
     "class CDTimerClass", "class ScenarioClass", "extern ScenarioClass Scen;",
-    "extern long Frame;", "class MouseClass", "extern MouseClass Map;",
+    "extern cnc_long Frame;", "class MouseClass", "extern MouseClass Map;",
     "class HouseClass", "extern HouseClass *PlayerPtr;",
     "extern RemapControlType ColorRemaps[PCOLOR_COUNT];",
     "#define RESFACTOR\t2",
@@ -76,7 +76,7 @@ STUB_DEFINES = (
     "void MouseClass::Flag_To_Redraw(bool complete)",
     "int Bound(int original, int min, int max)",
     "GraphicViewPortClass SeenBuff = { 640 };", "HouseClass *PlayerPtr = NULL;",
-    "MouseClass Map;", "ScenarioClass Scen;", "long Frame = 0;",
+    "MouseClass Map;", "ScenarioClass Scen;", "cnc_long Frame = 0;",
 )
 
 SOURCE_BODIES = (
@@ -92,12 +92,12 @@ SOURCE_BODIES = (
     "Sound_Effect(VOC_MONEY_DOWN, fixed(1, 2));",
     'Fancy_Text_Print("%ld", xx, 0, &ColorRemaps[PCOLOR_GREY], TBLACK, TPF_NOSHADOW|TPF_6PT_GRAD|TPF_CENTER|TPF_BRIGHT_COLOR, Current);',
     "if (Scen.MissionTimer.Is_Active()) {",
-    "long secs = Scen.MissionTimer / TICKS_PER_SECOND;",
+    "cnc_long secs = Scen.MissionTimer / TICKS_PER_SECOND;",
     "static int _last = 0;",
     "if (!forced && !logic_only && Frame == _last) return;",
     "_last = Frame;",
     "Credits = player_ptr->Available_Money();",
-    "Credits = max(Credits, 0L);",
+    "Credits = max(Credits, 0);",
     "if (Scen.MissionTimer.Is_Active() || Scen.MissionTimer) {",
     "IsToRedraw = true;",
     "Map.Flag_To_Redraw(false);",
@@ -133,6 +133,14 @@ def route(root: Path) -> bool:
     if new != text:
         source.write_text(new)
         changed = True
+    # Pin-aware: `Credits` is cnc_long (int32) after pinning, so the
+    # shipped `0L` (64-bit long here) no longer deduces for template
+    # `max`. Spell the zero as plain int (precedent: prepare_random).
+    new = new.replace("max(Credits, 0L)", "max(Credits, 0)")
+    if new != text:
+        source.write_text(new)
+        changed = True
+        text = new
 
     header = root / "credits.h"
     text = header.read_text()
@@ -223,6 +231,13 @@ def main() -> int:
     if not root.is_dir():
         print("prepare_credits: %s is not a directory" % root, file=sys.stderr)
         return 1
+    # Pin-aware: pin here (idempotent) so compile/asserts see cnc_long
+    # forms on every run, not only after regen's own pin step.
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from cnc_long import pin_long_file
+    for f in sorted(root.rglob("*")):
+        if f.suffix in (".cpp", ".h", ".hpp") and f.is_file():
+            pin_long_file(f)
 
     changed = route(root)
     compile_one(root, "credits.cpp")

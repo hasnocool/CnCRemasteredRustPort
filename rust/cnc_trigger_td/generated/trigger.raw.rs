@@ -6,6 +6,14 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub type HousesType = libc::c_char;
 pub const HousesType_HOUSE_NONE: HousesType = -1;
 pub const HousesType_HOUSE_GOOD: HousesType = 0;
@@ -919,8 +927,8 @@ pub struct TriggerClass {
     pub Event: EventType,
     pub Action: TriggerClass_ActionType,
     pub House: HousesType,
-    pub Data: i64,
-    pub DataCopy: i64,
+    pub Data: i32,
+    pub DataCopy: i32,
     Name: [libc::c_char; 5],
     SaveLoadPadding: [u8; 32],
 }
@@ -951,8 +959,8 @@ impl DefaultConstructibleUnsafe for TriggerClass {
         (&raw mut (*this).Event).write((0 as libc::c_char));
         (&raw mut (*this).Action).write(0_i32);
         (&raw mut (*this).House).write((0 as libc::c_char));
-        (&raw mut (*this).Data).write(0_i64);
-        (&raw mut (*this).DataCopy).write(0_i64);
+        (&raw mut (*this).Data).write(0_i32);
+        (&raw mut (*this).DataCopy).write(0_i32);
         (&raw mut (*this).Name).write([(0 as libc::c_char); 5]);
         (&raw mut (*this).SaveLoadPadding).write([0_u8; 32]);
         (*this).IsPersistant = TriggerClass_PersistantType_VOLATILE;
@@ -961,7 +969,7 @@ impl DefaultConstructibleUnsafe for TriggerClass {
         (*this).Action = TriggerClass_ActionType_ACTION_NONE;
         (*this).House = HousesType_HOUSE_NONE;
         (*this).DataCopy = {
-            (*this).Data = 0_i64;
+            (*this).Data = 0_i32;
             (*this).Data
         };
         (*this).Name[(0) as usize] = ('\0' as libc::c_char);
@@ -1146,7 +1154,7 @@ impl TriggerClass {
         }
         if (((*this).Event as i32) == (EventType_EVENT_TIME as i32)) {
             (*this).Data.postfix_dec();
-            if (((*this).Data) > (0_i64)) {
+            if (((*this).Data) > (0)) {
                 return (false);
             }
             (*this).Data = (*this).DataCopy;
@@ -1399,7 +1407,7 @@ impl TriggerClass {
             }
         };
         if (!(success)) && (((*this).Event as i32) == (EventType_EVENT_TIME as i32)) {
-            (*this).Data = 1_i64;
+            (*this).Data = 1;
         }
         if (success)
             && (((*this).IsPersistant as i32) == (TriggerClass_PersistantType_VOLATILE as i32))
@@ -1416,7 +1424,7 @@ impl TriggerClass {
         }
         if (((*this).Event as i32) == (EventType_EVENT_TIME as i32)) {
             (*this).Data.postfix_dec();
-            if (((*this).Data) > (0_i64)) {
+            if (((*this).Data) > (0)) {
                 return (false);
             }
             (*this).Data = (*this).DataCopy;
@@ -1692,7 +1700,7 @@ impl TriggerClass {
             }
         };
         if (!(success)) && (((*this).Event as i32) == (EventType_EVENT_TIME as i32)) {
-            (*this).Data = 1_i64;
+            (*this).Data = 1;
         }
         if (success)
             && (((*this).IsPersistant as i32) == (TriggerClass_PersistantType_VOLATILE as i32))
@@ -1707,7 +1715,7 @@ impl TriggerClass {
         this: *mut Self,
         mut event: EventType,
         mut house: HousesType,
-        mut data: i64,
+        mut data: i32,
     ) -> bool {
         if ((event as i32) != ((*this).Event as i32)) || ((house as i32) != ((*this).House as i32))
         {
@@ -1730,7 +1738,7 @@ impl TriggerClass {
         }
         if (((*this).Event as i32) == (EventType_EVENT_TIME as i32)) {
             (*this).Data.postfix_dec();
-            if (((*this).Data) > (0_i64)) {
+            if (((*this).Data) > (0)) {
                 return (false);
             }
             (*this).Data = (*this).DataCopy;
@@ -1958,7 +1966,7 @@ impl TriggerClass {
             }
         };
         if (!(success)) && (((*this).Event as i32) == (EventType_EVENT_TIME as i32)) {
-            (*this).Data = 1_i64;
+            (*this).Data = 1;
         }
         if (success)
             && (((*this).IsPersistant as i32) == (TriggerClass_PersistantType_VOLATILE as i32))
@@ -2225,9 +2233,9 @@ impl TriggerClass {
             )
         });
         (*this).DataCopy = {
-            (*this).Data = (unsafe {
+            (*this).Data = ((unsafe {
                 atol_31((unsafe { strtok_30(std::ptr::null_mut(), c",".as_ptr()) }).cast_const())
-            });
+            }) as i32);
             (*this).Data
         };
         (*this).House = (unsafe {

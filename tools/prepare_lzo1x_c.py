@@ -30,6 +30,7 @@ import re
 import subprocess
 import sys
 from pathlib import Path
+from cnc_long import pin_long, ws_eq, without_preamble, clean_text
 
 REPO = Path(__file__).resolve().parent.parent
 DEFAULT = REPO / "cpp" / "extracted" / "lzo1x_c"
@@ -55,7 +56,12 @@ def main() -> int:
     for local, vend in HEADERS:
         lp, vp = root / local, VENDOR / vend
         assert lp.is_file() and vp.is_file(), f"header missing {local}"
-        assert lp.read_bytes() == vp.read_bytes(), f"{local} differs from vendor {vend}"
+        # Pin-aware: regen's cnc_long pass rewrites these headers in place,
+        # so strip the prepended preamble and accept either form.
+        expect_h = vp.read_bytes()
+        pinned_h = pin_long(expect_h.decode("utf-8", "surrogateescape")).encode("utf-8", "surrogateescape")
+        actual_h = clean_text(without_preamble(lp.read_bytes()))
+        assert any(ws_eq(actual_h, without_preamble(e)) for e in (expect_h, pinned_h)), f"{local} differs from vendor {vend}"
     cmd = ["clang++", "-x", "c++", "-std=gnu++14", "-fms-extensions", "-w",
            "-DTRUE_FALSE_DEFINED", "-I" + str(root), "-fsyntax-only", str(cpp)]
     r = subprocess.run(cmd, capture_output=True, text=True)

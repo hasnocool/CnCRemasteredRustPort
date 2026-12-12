@@ -515,62 +515,62 @@ static mut SHAPE_POOL_COUNT: usize = 0;
 // Timers.
 // ---------------------------------------------------------------------------
 
-pub unsafe fn timer_set(this: *mut TimerClass, value: i64, start: i32) -> i64 {
+pub unsafe fn timer_set(this: *mut TimerClass, value: i32, start: i32) -> i32 {
     (*this).Accumulated = value;
-    (*this).StartedTick = TICK_VALUE;
+    (*this).StartedTick = TICK_VALUE as i32;
     (*this).StartedFlag = if start != 0 { 1 } else { 0 };
     timer_time(this)
 }
 
-pub unsafe fn timer_time(this: *mut TimerClass) -> i64 {
+pub unsafe fn timer_time(this: *mut TimerClass) -> i32 {
     if (*this).StartedFlag != 0 {
-        (*this).Accumulated + (TICK_VALUE - (*this).StartedTick)
+        (*this).Accumulated + (TICK_VALUE as i32 - (*this).StartedTick)
     } else {
         (*this).Accumulated
     }
 }
 
-pub unsafe fn timer_start(this: *mut TimerClass) -> i64 {
+pub unsafe fn timer_start(this: *mut TimerClass) -> i32 {
     if (*this).StartedFlag == 0 {
         (*this).StartedFlag = 1;
-        (*this).StartedTick = TICK_VALUE;
+        (*this).StartedTick = TICK_VALUE as i32;
     }
     timer_time(this)
 }
 
-pub unsafe fn timer_stop(this: *mut TimerClass) -> i64 {
+pub unsafe fn timer_stop(this: *mut TimerClass) -> i32 {
     let t = timer_time(this);
     (*this).Accumulated = t;
     (*this).StartedFlag = 0;
     t
 }
 
-pub unsafe fn cdt_set(this: *mut CountDownTimerClass, value: i64, start: i32) -> i64 {
+pub unsafe fn cdt_set(this: *mut CountDownTimerClass, value: i32, start: i32) -> i32 {
     (*this).DelayTime = value;
     (*this).Accumulated = 0;
-    (*this).StartedTick = TICK_VALUE;
+    (*this).StartedTick = TICK_VALUE as i32;
     (*this).StartedFlag = if start != 0 { 1 } else { 0 };
     cdt_time(this)
 }
 
-pub unsafe fn cdt_time(this: *mut CountDownTimerClass) -> i64 {
+pub unsafe fn cdt_time(this: *mut CountDownTimerClass) -> i32 {
     let elapsed = if (*this).StartedFlag != 0 {
-        TICK_VALUE - (*this).StartedTick
+        TICK_VALUE as i32 - (*this).StartedTick
     } else {
         0
     };
     let ticks = (*this).DelayTime - elapsed;
-    if ticks < 0 {
+    if ticks.is_negative() {
         0
     } else {
         ticks
     }
 }
 
-pub unsafe fn cdt_start(this: *mut CountDownTimerClass) -> i64 {
+pub unsafe fn cdt_start(this: *mut CountDownTimerClass) -> i32 {
     if (*this).StartedFlag == 0 {
         (*this).StartedFlag = 1;
-        (*this).StartedTick = TICK_VALUE;
+        (*this).StartedTick = TICK_VALUE as i32;
     }
     cdt_time(this)
 }
@@ -850,7 +850,7 @@ pub unsafe fn file_is_available(this: *mut CCFileClass, _forced: i32) -> i32 {
     result
 }
 
-pub unsafe fn file_read(this: *mut CCFileClass, buffer: *mut c_void, size: i64) -> i64 {
+pub unsafe fn file_read(this: *mut CCFileClass, buffer: *mut c_void, size: i32) -> i32 {
     rec(
         OP_FILE_READ,
         size as i32,
@@ -866,7 +866,8 @@ pub unsafe fn file_read(this: *mut CCFileClass, buffer: *mut c_void, size: i64) 
     );
     if !buffer.is_null() && size > 0 {
         let pos = (*this).CNC_Pos;
-        if pos >= 0 && pos + size <= FILE_SIZE && pos + size <= 4096 {
+        let file_size = FILE_SIZE;
+        if pos >= 0 && (pos + size as i64).le(&file_size) && (pos + size as i64).le(&4096) {
             std::ptr::copy_nonoverlapping(
                 (*std::ptr::addr_of_mut!(FILE_DATA))
                     .as_ptr()
@@ -878,11 +879,11 @@ pub unsafe fn file_read(this: *mut CCFileClass, buffer: *mut c_void, size: i64) 
             std::ptr::write_bytes(buffer as *mut u8, 0, size as usize);
         }
     }
-    (*this).CNC_Pos += size;
+    (*this).CNC_Pos += size as i64;
     size
 }
 
-pub unsafe fn file_write(this: *mut CCFileClass, buffer: *const c_void, size: i64) -> i64 {
+pub unsafe fn file_write(this: *mut CCFileClass, buffer: *const c_void, size: i32) -> i32 {
     rec(
         OP_FILE_WRITE,
         size as i32,
@@ -898,7 +899,7 @@ pub unsafe fn file_write(this: *mut CCFileClass, buffer: *const c_void, size: i6
     );
     if !buffer.is_null() && size > 0 {
         let pos = (*this).CNC_Pos;
-        if pos >= 0 && pos + size <= 4096 {
+        if pos >= 0 && (pos + size as i64).le(&4096) {
             std::ptr::copy_nonoverlapping(
                 buffer as *const u8,
                 (*std::ptr::addr_of_mut!(FILE_DATA))
@@ -908,7 +909,7 @@ pub unsafe fn file_write(this: *mut CCFileClass, buffer: *const c_void, size: i6
             );
         }
     }
-    (*this).CNC_Pos += size;
+    (*this).CNC_Pos += size as i64;
     if (*this).CNC_Pos > FILE_SIZE {
         FILE_SIZE = (*this).CNC_Pos;
     }
@@ -946,7 +947,7 @@ pub unsafe fn house_as_pointer(house: i8) -> *mut HouseClass {
     &raw mut HOUSES[index as usize]
 }
 
-pub unsafe fn house_available_money(this: *const HouseClass) -> i64 {
+pub unsafe fn house_available_money(this: *const HouseClass) -> i32 {
     (*this).CNC_AvailableMoney
 }
 
@@ -1188,7 +1189,7 @@ pub unsafe fn shape_count(shapefile: *const c_void) -> i32 {
 pub unsafe fn rec_open_animation(
     name: *const c_char,
     _buf: *mut c_char,
-    _size: i64,
+    _size: i32,
     flags: i32,
     _pal: *mut u8,
 ) -> *mut c_void {
@@ -1579,8 +1580,8 @@ pub unsafe fn set_house_stats(
     house.UnitsLost = units_lost as u32;
     house.BuildingsLost = buildings_lost as u32;
     house.HarvestedCredits = harvested as u32;
-    house.InitialCredits = initial_credits as i64;
-    house.CNC_AvailableMoney = money as i64;
+    house.InitialCredits = initial_credits;
+    house.CNC_AvailableMoney = money;
 }
 
 pub unsafe fn set_logic(count: i32, owners: *const i32) {
@@ -1859,7 +1860,7 @@ pub unsafe extern "C" fn cnc_score_td_record() -> *const ScoreRecord {
 #[no_mangle]
 pub unsafe extern "C" fn cnc_score_td_new_score(elapsed: u64) -> *mut ScoreClass {
     let score = Box::leak(Box::new(std::mem::zeroed::<ScoreClass>()));
-    (*score).ElapsedTime = elapsed;
+    (*score).ElapsedTime = elapsed as u32;
     score as *mut ScoreClass
 }
 

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Post-cpp2rust fixes for TIBERIANDAWN/MAPEDDLG.CPP (cnc_mapeddlg_td).
 
-  * flattens the GadgetClass -> ControlClass -> leaf gadget chain
-    and MapEditClass over MouseClass (cpp2rust drops base fields);
+  * base fields are hoisted by normalize --hierarchy (hoist_only pairs
+    written by prepare); the remaining fixes are below;
   * deduplicates the hoisted local RedrawType typedefs (the
     Size_Map variant's REDRAW_MAP constant is renamed);
   * routes `new TriggerClass()` through the stub's scripted
@@ -28,39 +28,10 @@ def replace_n(text, old, new, expected, what):
     return text.replace(old, new)
 
 
-def struct_fields(text, name):
-    m = re.search(r"pub struct %s \{\n(.*?)\n\}" % name, text, re.S)
-    if m is None:
-        raise SystemExit("patch_mapeddlg_td_output: struct %s not found" % name)
-    return m.group(1)
-
 
 def main():
     src, dst = Path(sys.argv[1]), Path(sys.argv[2])
     text = src.read_text()
-
-    # Flatten ControlClass over GadgetClass, then leaves over ControlClass.
-    gadget = struct_fields(text, "GadgetClass")
-    ctrl = struct_fields(text, "ControlClass")
-    text = replace_n(text,
-        "pub struct ControlClass {\n%s\n}" % ctrl,
-        "pub struct ControlClass {\n%s\n%s\n}" % (gadget, ctrl),
-        1, "ControlClass flatten")
-    ctrl_full = struct_fields(text, "ControlClass")
-    for name in ("TextButtonClass", "EditClass", "ListClass", "CheckListClass"):
-        fields = struct_fields(text, name)
-        text = replace_n(text,
-            "pub struct %s {\n%s\n}" % (name, fields),
-            "pub struct %s {\n%s\n%s\n}" % (name, ctrl_full, fields),
-            1, "%s flatten" % name)
-
-    # Flatten MapEditClass over MouseClass.
-    mouse = struct_fields(text, "MouseClass")
-    med = struct_fields(text, "MapEditClass")
-    text = replace_n(text,
-        "pub struct MapEditClass {\n%s\n}" % med,
-        "pub struct MapEditClass {\n%s\n%s\n}" % (mouse, med),
-        1, "MapEditClass flatten")
 
     # RedrawType typedefs: six identical BUTTONS blocks (keep first)
     # and one MAP block (rename its unique constant, drop the rest).
@@ -106,7 +77,7 @@ def main():
     text = replace_n(text,
         """                (*this).CurTrigger = {
                     let mut __p: *mut TriggerClass = Box::leak(Box::new(std::mem::zeroed()));
-                    
+
                     __p
                 };""",
         """                (*this).CurTrigger = {
@@ -300,7 +271,7 @@ def main():
         """                    trigger = {
                         let mut __p: *mut TriggerClass =
                             Box::leak(Box::new(std::mem::zeroed()));
-                        
+
                         __p
                     };""",
         """                    trigger = {

@@ -1,16 +1,19 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 /* $Header: /CounterStrike/BUFF.CPP 1     3/03/97 10:24a Joe_bostic $ */
@@ -62,7 +65,7 @@
  * HISTORY:                                                                                    *
  *   07/29/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
-Buffer::Buffer(void * buffer, long size) :
+Buffer::Buffer(void * buffer, cnc_long size) :
 	BufferPtr(buffer),
 	Size(size),
 	IsAllocated(false)
@@ -71,7 +74,7 @@ Buffer::Buffer(void * buffer, long size) :
 
 
 // Alternate constructor for char * pointer.
-Buffer::Buffer(char * buffer, long size) :
+Buffer::Buffer(char * buffer, cnc_long size) :
 	BufferPtr(buffer),
 	Size(size),
 	IsAllocated(false)
@@ -80,7 +83,7 @@ Buffer::Buffer(char * buffer, long size) :
 
 
 // Alternate constructor for void const * pointer.
-Buffer::Buffer(void const * buffer, long size) :
+Buffer::Buffer(void const * buffer, cnc_long size) :
 	BufferPtr((void*)buffer),
 	Size(size),
 	IsAllocated(false)
@@ -105,7 +108,7 @@ Buffer::Buffer(void const * buffer, long size) :
  * HISTORY:                                                                                    *
  *   07/29/1996 JLB : Created.                                                                 *
  *=============================================================================================*/
-Buffer::Buffer(long size) :
+Buffer::Buffer(cnc_long size) :
 	BufferPtr(NULL),
 	Size(size),
 	IsAllocated(false)

@@ -34,7 +34,7 @@ void cnc_template_force_down(void *object, uint32_t coord);
 uint16_t cnc_template_as_target(const void *object);
 void cnc_template_read_ini(char *buffer);
 void cnc_template_write_ini(char *buffer);
-int64_t cnc_template_shape_buffer_size(void);
+int32_t cnc_template_shape_buffer_size(void);
 int cnc_template_cell_snapshot(int index, void *out);
 int cnc_template_object_snapshot(const void *object, void *out);
 }

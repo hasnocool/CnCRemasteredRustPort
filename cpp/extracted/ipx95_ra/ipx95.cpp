@@ -1,16 +1,19 @@
+#include <stdint.h>
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 /***************************************************************************
@@ -134,13 +137,13 @@ bool Load_IPX_Dll (void)
 	if ( IpxDllInstance ){
 
 		const char		*function_name;
-		unsigned long 	*fptr = (unsigned long *) &IPX_Initialise;
+		cnc_ulong 	*fptr = (cnc_ulong *) &IPX_Initialise;
 		int				count = 0;
 
 		do {
 			function_name = FunctionNames[count];
 			if (function_name){
-				*fptr = (unsigned long) GetProcAddress (IpxDllInstance, function_name);
+				*fptr = (cnc_ulong) GetProcAddress (IpxDllInstance, function_name);
 				assert (*fptr != NULL);
 				fptr++;
 				count++;
@@ -222,7 +225,7 @@ int IPX_Get_Local_Target(unsigned char * dest_network, unsigned char * dest_node
 	unsigned short dest_socket, unsigned char * bridge_address)
 {
 	//Int3();
-	
+
 	return 0; //ST 5/13/2019
 	//return (IPX_Get_Local_Target95(dest_network, dest_node, dest_socket, bridge_address));
 }

@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // The behaviour the expansion dialogs' closure carries -- scripts and
 // recorders, not a screen.
 //
@@ -181,14 +184,14 @@ int CNC_File_Is_Available(char const *name)
 	return(found);
 }
 
-long CNC_File_Read(char const *name, void *buffer, long size)
+cnc_long CNC_File_Read(char const *name, void *buffer, cnc_long size)
 {
 	if (buffer && size > 0) {
 		char *dest = (char *)buffer;
-		long length = (long)strlen(FileText);
+		cnc_long length = (cnc_long)strlen(FileText);
 		if (length > size) length = size;
 		memcpy(dest, FileText, (size_t)length);
-		for (long i = length; i < size; i++) {
+		for (cnc_long i = length; i < size; i++) {
 			dest[i] = 0;
 		}
 	}

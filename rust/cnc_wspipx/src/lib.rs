@@ -101,7 +101,13 @@ impl IpxInterface {
 
     pub fn message_handler(&mut self, message: u32, lparam: i64) -> i64 {
         unsafe {
-            IPXInterfaceClass::Message_Handler(self.raw, std::ptr::null_mut(), message, 0, lparam)
+            IPXInterfaceClass::Message_Handler(
+                self.raw,
+                std::ptr::null_mut(),
+                message,
+                0,
+                lparam as i32,
+            ) as i64
         }
     }
 }
@@ -281,8 +287,8 @@ pub unsafe extern "C" fn cnc_wspipx_message_handler(
         std::ptr::null_mut(),
         message,
         0,
-        lparam,
-    )
+        lparam as i32,
+    ) as i64
 }
 
 #[no_mangle]

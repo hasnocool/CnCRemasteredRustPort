@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // The closure `sounddlg.cpp` needs from the object model -- the Tiberian Dawn
 // sound-controls dialog.
 //
@@ -210,7 +213,7 @@ inline unsigned Fixed_To_Cardinal(unsigned base, unsigned fixed)
 }
 
 /* `WIN32LIB/MEMFLAG.H:95-99`, body verbatim. */
-inline void * Add_Long_To_Pointer(void const * ptr, long size)
+inline void * Add_Long_To_Pointer(void const * ptr, cnc_long size)
 {
 	return ((void *) ((char const *) ptr + size));
 }

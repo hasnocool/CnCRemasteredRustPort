@@ -6,6 +6,18 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub type tProtocolEnum = u32;
 pub const tProtocolEnum_PROTOCOL_NONE: tProtocolEnum = 0;
 pub const tProtocolEnum_PROTOCOL_IPX: tProtocolEnum = 1;
@@ -485,13 +497,13 @@ impl UDPInterfaceClass {
         mut message: u32,
         mut _a2: u32,
         mut lParam: i32,
-    ) -> i64 {
+    ) -> i32 {
         let mut addr: sockaddr_in = <sockaddr_in>::default();
         let mut rc: i32 = 0_i32;
         let mut addr_len: i32 = 0_i32;
         let mut packet: *mut tWinsockBufferType = std::ptr::null_mut();
         if ((message) != (((1024) + (116)) as u32)) {
-            return ((1) as i64);
+            return (1);
         }
         'switch: {
             match { (((((lParam) as u32) & (65535_u32)) as u16) as i32) } {
@@ -502,7 +514,7 @@ impl UDPInterfaceClass {
                             let _cnc_wspudp_socket: u32 = (*this).Socket;
                             UDPInterfaceClass::Clear_Socket_Error(this, _cnc_wspudp_socket)
                         });
-                        return ((0) as i64);
+                        return (0);
                     }
                     addr_len = (::std::mem::size_of::<sockaddr_in>() as i32);
                     rc = (unsafe {
@@ -525,7 +537,7 @@ impl UDPInterfaceClass {
                             let _cnc_wspudp_socket: u32 = (*this).Socket;
                             UDPInterfaceClass::Clear_Socket_Error(this, _cnc_wspudp_socket)
                         });
-                        return ((0) as i64);
+                        return (0);
                     }
                     if (rc != 0) {
                         {
@@ -551,7 +563,7 @@ impl UDPInterfaceClass {
                                         )
                                     }) != 0)
                                     {
-                                        return ((0) as i64);
+                                        return (0);
                                     }
                                 }
                                 i.postfix_inc();
@@ -595,7 +607,7 @@ impl UDPInterfaceClass {
                         };
                         (unsafe { PacketList::Add(&raw mut (*this).InBuffers, &packet) });
                     }
-                    return ((0) as i64);
+                    return (0);
                 }
                 __v if __v == 2 => {
                     rc = ((((((lParam) as u32) >> (16)) & (65535_u32)) as u16) as i32);
@@ -604,10 +616,10 @@ impl UDPInterfaceClass {
                             let _cnc_wspudp_socket: u32 = (*this).Socket;
                             UDPInterfaceClass::Clear_Socket_Error(this, _cnc_wspudp_socket)
                         });
-                        return ((0) as i64);
+                        return (0);
                     }
                     if ((unsafe { PacketList::Count(&raw const (*this).OutBuffers) }) == (0)) {
-                        return ((0) as i64);
+                        return (0);
                     }
                     let mut packetnum: i32 = 0;
                     packet = (*(unsafe {
@@ -649,7 +661,7 @@ impl UDPInterfaceClass {
                                 let _cnc_wspudp_socket: u32 = (*this).Socket;
                                 UDPInterfaceClass::Clear_Socket_Error(this, _cnc_wspudp_socket)
                             });
-                            return ((0) as i64);
+                            return (0);
                         }
                     }
                     (unsafe { PacketList::Delete(&raw mut (*this).OutBuffers, packetnum) });
@@ -659,12 +671,12 @@ impl UDPInterfaceClass {
                             ::std::mem::drop(Box::from_raw(__p))
                         }
                     };
-                    return ((0) as i64);
+                    return (0);
                 }
                 _ => {}
             }
         };
-        return ((0) as i64);
+        return (0);
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

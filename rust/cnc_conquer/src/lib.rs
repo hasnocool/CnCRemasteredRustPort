@@ -268,7 +268,7 @@ pub fn outlist_clear() {
 pub fn outlist_count() -> i32 {
     unsafe { std::cell::LazyCell::force_mut(&mut *&raw mut OutList_73).N }
 }
-pub fn outlist_get(i: i32) -> (i32, i64, i32, i32) {
+pub fn outlist_get(i: i32) -> (i32, i32, i32, i32) {
     unsafe {
         let v = std::cell::LazyCell::force_mut(&mut *&raw mut OutList_73);
         let e = &(*v).P[i as usize];
@@ -293,10 +293,10 @@ pub unsafe fn obj_set_group(p: *mut c_void, v: i32) {
 pub unsafe fn obj_get_group(p: *const c_void) -> i32 {
     (*(p as *const ObjectClass)).Group
 }
-pub unsafe fn obj_set_target(p: *mut c_void, v: i64) {
+pub unsafe fn obj_set_target(p: *mut c_void, v: i32) {
     (*(p as *mut ObjectClass)).TargetValue = v;
 }
-pub unsafe fn obj_set_coord(p: *mut c_void, v: u64) {
+pub unsafe fn obj_set_coord(p: *mut c_void, v: u32) {
     (*(p as *mut ObjectClass)).Coord = v;
 }
 pub unsafe fn obj_set_house(p: *mut c_void, h: *mut HouseClass) {
@@ -349,7 +349,7 @@ pub unsafe fn house_set_cur_buildings(p: *mut HouseClass, v: bool) {
 pub unsafe fn house_set_cur_units(p: *mut HouseClass, v: bool) {
     (*p).CurUnits = v;
 }
-pub unsafe fn house_set_center(p: *mut HouseClass, v: u64) {
+pub unsafe fn house_set_center(p: *mut HouseClass, v: u32) {
     (*p).Center = v;
 }
 pub unsafe fn house_set_difficulty(p: *mut HouseClass, v: DiffType) {
@@ -592,7 +592,7 @@ pub unsafe extern "C" fn cnc_conquer_fetch_techno_type(t: i32, id: i32) -> *cons
     Fetch_Techno_Type_227(t as RTTIType, id) as *const c_void
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_conquer_disk_space_available() -> u64 {
+pub unsafe extern "C" fn cnc_conquer_disk_space_available() -> u32 {
     Disk_Space_Available_239()
 }
 #[no_mangle]
@@ -711,7 +711,7 @@ pub unsafe extern "C" fn cnc_conquer_session_set2(
     desired_frame_rate: i32,
     modem_service: i32,
     color_idx: i32,
-    trap_frame: u64,
+    trap_frame: u32,
 ) {
     let s = session_ptr();
     (*s).CommProtocol = comm_protocol;
@@ -742,28 +742,28 @@ pub unsafe extern "C" fn cnc_conquer_options_set_key(idx: i32, v: u32) {
     options_set_key(idx, v)
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_conquer_map_set_tactical(v: u64) {
+pub unsafe extern "C" fn cnc_conquer_map_set_tactical(v: u32) {
     let m = map_ptr();
     (*m).TacticalCoord = v;
     (*m).DesiredTacticalCoord = v;
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_conquer_map_get_tactical() -> u64 {
+pub unsafe extern "C" fn cnc_conquer_map_get_tactical() -> u32 {
     let m = map_ptr();
     (*m).TacticalCoord
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_conquer_map_get_desired() -> u64 {
+pub unsafe extern "C" fn cnc_conquer_map_get_desired() -> u32 {
     let m = map_ptr();
     (*m).DesiredTacticalCoord
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_conquer_scen_set_view(i: i32, v: u64) {
+pub unsafe extern "C" fn cnc_conquer_scen_set_view(i: i32, v: u32) {
     let s = scen_ptr();
     (*s).Views[i as usize] = v;
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_conquer_scen_get_view(i: i32) -> u64 {
+pub unsafe extern "C" fn cnc_conquer_scen_get_view(i: i32) -> u32 {
     let s = scen_ptr();
     (*s).Views[i as usize]
 }
@@ -828,11 +828,11 @@ pub unsafe extern "C" fn cnc_conquer_obj_get_group(p: *const c_void) -> i32 {
     obj_get_group(p)
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_conquer_obj_set_target(p: *mut c_void, v: i64) {
+pub unsafe extern "C" fn cnc_conquer_obj_set_target(p: *mut c_void, v: i32) {
     obj_set_target(p, v)
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_conquer_obj_set_coord(p: *mut c_void, v: u64) {
+pub unsafe extern "C" fn cnc_conquer_obj_set_coord(p: *mut c_void, v: u32) {
     obj_set_coord(p, v)
 }
 #[no_mangle]
@@ -893,7 +893,7 @@ pub unsafe extern "C" fn cnc_conquer_house_set_flags(
     house_set_cur_units(p as *mut HouseClass, cur_units != 0);
 }
 #[no_mangle]
-pub unsafe extern "C" fn cnc_conquer_house_set_center(p: *mut c_void, v: u64) {
+pub unsafe extern "C" fn cnc_conquer_house_set_center(p: *mut c_void, v: u32) {
     house_set_center(p as *mut HouseClass, v)
 }
 #[no_mangle]
@@ -996,7 +996,7 @@ pub extern "C" fn cnc_conquer_outlist_count() -> i32 {
 pub unsafe extern "C" fn cnc_conquer_outlist_get(
     i: i32,
     ty: *mut i32,
-    target: *mut i64,
+    target: *mut i32,
     mission: *mut i32,
     house: *mut i32,
 ) {
@@ -1033,7 +1033,7 @@ pub unsafe extern "C" fn cnc_conquer_cc_draw_shape_virtual(
     y: i32,
     flags: i32,
     rotation: i32,
-    scale: i64,
+    scale: i32,
     width: i32,
     height: i32,
 ) {

@@ -48,7 +48,7 @@ pub fn write_pcx_file(name: *mut c_char, pic: *mut GraphicViewPortClass, palette
 }
 pub fn new_viewport(
     buffer: *mut c_void,
-    size: i64,
+    size: i32,
     width: i32,
     height: i32,
     xpos: i32,
@@ -95,7 +95,7 @@ pub extern "C" fn cnc_writepcx_w32_write_pcx_file(
 #[no_mangle]
 pub extern "C" fn cnc_writepcx_w32_new_viewport(
     buffer: *mut c_void,
-    size: i64,
+    size: i32,
     width: i32,
     height: i32,
     xpos: i32,

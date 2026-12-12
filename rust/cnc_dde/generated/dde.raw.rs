@@ -6,6 +6,18 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 #[repr(C)]
 #[derive(
     Copy,
@@ -18,10 +30,10 @@ use std::rc::Rc;
 )]
 pub struct CNC_DDE_Record {
     pub UninitCalls: i32,
-    pub UninitId: u64,
+    pub UninitId: u32,
     pub UninitResult: i32,
     pub ConnectCalls: i32,
-    pub ConnectId: u64,
+    pub ConnectId: u32,
     pub ConnectName: *mut ::libc::c_void,
     pub ConnectTopic: *mut ::libc::c_void,
     pub ConnectContext: *mut ::libc::c_void,
@@ -30,12 +42,12 @@ pub struct CNC_DDE_Record {
     pub DisconnectHandle: *mut ::libc::c_void,
     pub DisconnectResult: i32,
     pub TransactCalls: i32,
-    pub TransactLen: u64,
+    pub TransactLen: u32,
     pub TransactConv: *mut ::libc::c_void,
     pub TransactTopic: *mut ::libc::c_void,
     pub TransactFormat: u32,
     pub TransactType: u32,
-    pub TransactTimeout: u64,
+    pub TransactTimeout: u32,
     pub TransactResult: *mut ::libc::c_void,
     pub TransactData: [u8; 64],
     pub TransactDataLen: i32,
@@ -45,10 +57,10 @@ impl Default for CNC_DDE_Record {
         unsafe {
             CNC_DDE_Record {
                 UninitCalls: 0_i32,
-                UninitId: 0_u64,
+                UninitId: 0_u32,
                 UninitResult: 0_i32,
                 ConnectCalls: 0_i32,
-                ConnectId: 0_u64,
+                ConnectId: 0_u32,
                 ConnectName: std::ptr::null_mut(),
                 ConnectTopic: std::ptr::null_mut(),
                 ConnectContext: std::ptr::null_mut(),
@@ -57,12 +69,12 @@ impl Default for CNC_DDE_Record {
                 DisconnectHandle: std::ptr::null_mut(),
                 DisconnectResult: 0_i32,
                 TransactCalls: 0_i32,
-                TransactLen: 0_u64,
+                TransactLen: 0_u32,
                 TransactConv: std::ptr::null_mut(),
                 TransactTopic: std::ptr::null_mut(),
                 TransactFormat: 0_u32,
                 TransactType: 0_u32,
-                TransactTimeout: 0_u64,
+                TransactTimeout: 0_u32,
                 TransactResult: std::ptr::null_mut(),
                 TransactData: [0_u8; 64],
                 TransactDataLen: 0_i32,
@@ -127,7 +139,7 @@ pub unsafe fn DdeUninitialize_11(mut idInst: u64) -> i32 {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut Record_4))
         .UninitCalls
         .postfix_inc();
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut Record_4)).UninitId = idInst;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut Record_4)).UninitId = (idInst as u32);
     return (*std::cell::LazyCell::force_mut(&mut *&raw mut Record_4)).UninitResult;
 }
 pub unsafe fn DdeConnect_12(
@@ -139,7 +151,7 @@ pub unsafe fn DdeConnect_12(
     (*std::cell::LazyCell::force_mut(&mut *&raw mut Record_4))
         .ConnectCalls
         .postfix_inc();
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut Record_4)).ConnectId = idInst;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut Record_4)).ConnectId = (idInst as u32);
     (*std::cell::LazyCell::force_mut(&mut *&raw mut Record_4)).ConnectName = hszService;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut Record_4)).ConnectTopic = hszTopic;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut Record_4)).ConnectContext = pcc;
@@ -162,16 +174,16 @@ pub unsafe fn DdeClientTransaction_14(
     mut dwTimeout: u64,
     mut pdwResult: *mut u64,
 ) -> *mut ::libc::c_void {
-    let mut n: u64 = cbDataSize;
+    let mut n: u32 = (cbDataSize as u32);
     (*std::cell::LazyCell::force_mut(&mut *&raw mut Record_4))
         .TransactCalls
         .postfix_inc();
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut Record_4)).TransactLen = cbDataSize;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut Record_4)).TransactLen = (cbDataSize as u32);
     (*std::cell::LazyCell::force_mut(&mut *&raw mut Record_4)).TransactConv = hConv;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut Record_4)).TransactTopic = hszItem;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut Record_4)).TransactFormat = wFmt;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut Record_4)).TransactType = wType;
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut Record_4)).TransactTimeout = dwTimeout;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut Record_4)).TransactTimeout = (dwTimeout as u32);
     (*std::cell::LazyCell::force_mut(&mut *&raw mut Record_4)).TransactDataLen =
         if ((n as usize) > (::std::mem::size_of::<[u8; 64]>())) {
             (::std::mem::size_of::<[u8; 64]>() as i32)
@@ -203,6 +215,18 @@ pub unsafe fn DdeClientTransaction_14(
     };
     return (*std::cell::LazyCell::force_mut(&mut *&raw mut Record_4)).TransactResult;
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 impl Instance_Class {
     pub unsafe fn construct(
         this: *mut Self,

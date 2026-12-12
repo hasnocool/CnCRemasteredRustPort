@@ -233,8 +233,8 @@ impl GraphicViewPortClass {
         w: i32,
         h: i32,
         buff: *mut c_void,
-        size: i64,
-    ) -> i64 {
+        size: i32,
+    ) -> i32 {
         crate::rec_to_buffer(x, y, w, h, buff, size);
         0
     }

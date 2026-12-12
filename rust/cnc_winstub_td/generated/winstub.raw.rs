@@ -6,6 +6,31 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(WPARAM) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(LPARAM) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<*mut ::libc::c_void>())
+        == (::std::mem::size_of::<*mut ::libc::c_void>())),
+    "sizeof(DLGPROC) == sizeof(void *)"
+);
 pub type FileAccessType = u32;
 pub const FileAccessType_READ: FileAccessType = 0;
 pub const FileAccessType_WRITE: FileAccessType = 1;
@@ -128,7 +153,7 @@ pub struct GraphicBufferClass {
     pub Width: i32,
     pub Height: i32,
     pub Buffer: *mut u8,
-    pub Size: i64,
+    pub Size: i32,
     pub Owned: bool,
 }
 impl GraphicBufferClass {
@@ -137,7 +162,7 @@ impl GraphicBufferClass {
         mut width: i32,
         mut height: i32,
         mut buffer: *mut u8,
-        mut size: i64,
+        mut size: i32,
     ) {
         (&raw mut (*this).Width).write(width);
         (&raw mut (*this).Height).write(height);
@@ -146,14 +171,14 @@ impl GraphicBufferClass {
         (&raw mut (*this).Owned).write(false);
         if !(!((*this).Buffer).is_null()) {
             (*this).Buffer = Box::leak(
-                (0..(if ((size) > (0_i64)) { size } else { 1_i64 } as usize))
+                (0..(if ((size) > (0)) { size } else { 1 } as usize))
                     .map(|_| 0_u8)
                     .collect::<Box<[u8]>>(),
             );
             {
                 let mut __tmp_0 = { ((*this).Buffer as *mut ::libc::c_void) };
                 let byte_0 = __tmp_0 as *mut u8;
-                for offset in 0..((if ((size) > (0_i64)) { size } else { 1_i64 }) as usize) {
+                for offset in 0..((if ((size) > (0)) { size } else { 1 }) as usize) {
                     *byte_0.offset(offset as isize) = 0 as u8;
                 }
                 __tmp_0
@@ -475,10 +500,10 @@ pub static mut CNC_Winstub_PostMessageCalls_34: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut CNC_Winstub_PostLastMsg_35: std::cell::LazyCell<u32> =
     std::cell::LazyCell::new(|| unsafe { 0_u32 });
-pub static mut CNC_Winstub_PostLastW_36: std::cell::LazyCell<usize> =
-    std::cell::LazyCell::new(|| unsafe { 0_usize });
-pub static mut CNC_Winstub_PostLastL_37: std::cell::LazyCell<i64> =
-    std::cell::LazyCell::new(|| unsafe { 0_i64 });
+pub static mut CNC_Winstub_PostLastW_36: std::cell::LazyCell<u32> =
+    std::cell::LazyCell::new(|| unsafe { 0_u32 });
+pub static mut CNC_Winstub_PostLastL_37: std::cell::LazyCell<i32> =
+    std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut CNC_Winstub_PostLastHwnd_38: std::cell::LazyCell<*mut ::libc::c_void> =
     std::cell::LazyCell::new(|| unsafe { std::ptr::null_mut() });
 pub static mut CNC_Winstub_ExitCalls_39: std::cell::LazyCell<i32> =
@@ -534,8 +559,8 @@ pub unsafe fn CNC_Winstub_ResetRecorders_50() {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut CNC_Winstub_ShowMouseCalls_33)) = 0;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut CNC_Winstub_PostMessageCalls_34)) = 0;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut CNC_Winstub_PostLastMsg_35)) = 0_u32;
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut CNC_Winstub_PostLastW_36)) = 0_usize;
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut CNC_Winstub_PostLastL_37)) = 0_i64;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut CNC_Winstub_PostLastW_36)) = 0_u32;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut CNC_Winstub_PostLastL_37)) = 0;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut CNC_Winstub_PostLastHwnd_38)) =
         std::ptr::null_mut();
     (*std::cell::LazyCell::force_mut(&mut *&raw mut CNC_Winstub_ExitCalls_39)) = 0;
@@ -703,7 +728,7 @@ impl CCFileClass {
     }
 }
 impl CCFileClass {
-    pub unsafe fn Seek(this: *mut Self, mut offset: i64, mut whence: i32) -> i32 {
+    pub unsafe fn Seek(this: *mut Self, mut offset: i32, mut whence: i32) -> i32 {
         if ((whence) == (::libc::SEEK_END)) {
             (*this).Pos = (((*this).Len) + (offset as i32));
         } else if ((whence) == (::libc::SEEK_SET)) {
@@ -902,8 +927,8 @@ pub unsafe fn Show_Mouse_60() {
 pub unsafe fn PostMessage_61(
     mut hwnd: *mut ::libc::c_void,
     mut msg: u32,
-    mut wparam: usize,
-    mut lparam: i64,
+    mut wparam: u32,
+    mut lparam: i32,
 ) -> i32 {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut CNC_Winstub_PostMessageCalls_34)).postfix_inc();
     (*std::cell::LazyCell::force_mut(&mut *&raw mut CNC_Winstub_PostLastHwnd_38)) = hwnd;
@@ -916,13 +941,50 @@ pub unsafe fn ExitProcess_62(mut code: u32) {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut CNC_Winstub_ExitCalls_39)).postfix_inc();
     (*std::cell::LazyCell::force_mut(&mut *&raw mut CNC_Winstub_ExitCode_40)) = code;
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(WPARAM) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(LPARAM) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<*mut ::libc::c_void>())
+        == (::std::mem::size_of::<*mut ::libc::c_void>())),
+    "sizeof(DLGPROC) == sizeof(void *)"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub unsafe fn output_63(mut _a0: i16, mut _a1: i16) {}
 pub static mut InDebugger_64: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { false });
 pub static mut ReadyToQuit_14: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { false });
-pub static mut CCFocusMessage_65: std::cell::LazyCell<u64> =
-    std::cell::LazyCell::new(|| unsafe { (((1024) + (50)) as u64) });
+pub static mut CCFocusMessage_65: std::cell::LazyCell<u32> =
+    std::cell::LazyCell::new(|| unsafe { (((1024) + (50)) as u32) });
 pub static mut OldTheme_66: std::cell::LazyCell<ThemeType> =
     std::cell::LazyCell::new(|| unsafe { ThemeType_THEME_NONE });
 pub unsafe fn Focus_Loss_67() {
@@ -992,7 +1054,7 @@ pub unsafe fn Window_Dialog_Box_73(
     mut hinst: *mut ::libc::c_void,
     mut lpszTemplate: *const libc::c_char,
     mut hwndOwner: *mut ::libc::c_void,
-    mut dlgprc: i64,
+    mut dlgprc: *mut ::libc::c_void,
 ) {
 }
 #[repr(C)]
@@ -1088,13 +1150,13 @@ pub unsafe fn CCDebugString_79(mut string: *mut libc::c_char) {
 }
 pub static mut VQPalette_80: std::cell::LazyCell<*mut u8> =
     std::cell::LazyCell::new(|| unsafe { std::ptr::null_mut() });
-pub static mut VQNumBytes_81: std::cell::LazyCell<i64> =
-    std::cell::LazyCell::new(|| unsafe { 0_i64 });
-pub static mut VQSlowpal_82: std::cell::LazyCell<u64> =
-    std::cell::LazyCell::new(|| unsafe { 0_u64 });
+pub static mut VQNumBytes_81: std::cell::LazyCell<i32> =
+    std::cell::LazyCell::new(|| unsafe { 0_i32 });
+pub static mut VQSlowpal_82: std::cell::LazyCell<u32> =
+    std::cell::LazyCell::new(|| unsafe { 0_u32 });
 pub static mut VQPaletteChange_83: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { false });
-pub unsafe fn Flag_To_Set_Palette_84(mut palette: *mut u8, mut numbytes: i64, mut slowpal: u64) {
+pub unsafe fn Flag_To_Set_Palette_84(mut palette: *mut u8, mut numbytes: i32, mut slowpal: u32) {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut VQPalette_80)) = palette;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut VQNumBytes_81)) = numbytes;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut VQSlowpal_82)) = slowpal;
@@ -1112,7 +1174,7 @@ pub unsafe fn Check_VQ_Palette_Set_85() {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut VQPaletteChange_83)) = false;
     }
 }
-pub unsafe fn SetPalette_86(mut palette: *mut u8, mut _a1: i64, mut _a2: u64) {
+pub unsafe fn SetPalette_86(mut palette: *mut u8, mut _a1: i32, mut _a2: u32) {
     {
         let mut i: i32 = 0;
         'loop_: while ((i) < ((256) * (3))) {
@@ -1185,7 +1247,7 @@ pub unsafe fn Load_Title_Screen_88(
             name,
             (palette as *mut libc::c_char),
             std::ptr::null_mut(),
-            0_i64,
+            0,
         )
     });
     if !(load_buffer).is_null() {
@@ -1199,6 +1261,14 @@ pub unsafe fn Load_Title_Screen_88(
         };
     }
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 #[repr(C)]
 #[derive(
     Copy,
@@ -1219,7 +1289,7 @@ pub unsafe fn Read_PCX_File_89(
     mut name: *mut libc::c_char,
     mut palette: *mut libc::c_char,
     mut Buff: *mut ::libc::c_void,
-    mut Size: i64,
+    mut Size: i32,
 ) -> *mut GraphicBufferClass {
     let mut i: i32 = 0_i32;
     let mut j: i32 = 0_i32;
@@ -1255,7 +1325,7 @@ pub unsafe fn Read_PCX_File_89(
     height = (((header.height as i32) - (header.y as i32)) + (1));
     if !(Buff).is_null() {
         buffer = (Buff as *mut u8);
-        i = (((Size) / (width as i64)) as i32);
+        i = ((Size) / (width));
         height = (if (((i) - (1)) < (height)) {
             ((i) - (1))
         } else {
@@ -1281,7 +1351,7 @@ pub unsafe fn Read_PCX_File_89(
                 width,
                 height,
                 std::ptr::null_mut(),
-                (((width) * ((height) + (4))) as i64),
+                ((width) * ((height) + (4))),
             );
             __p
         };
@@ -1431,7 +1501,7 @@ pub unsafe fn Read_PCX_File_89(
         (unsafe {
             CCFileClass::Seek(
                 &raw mut file_handle,
-                (-((256) * (::std::mem::size_of::<PG_RGB>() as i32)) as i64),
+                -((256) * (::std::mem::size_of::<PG_RGB>() as i32)),
                 ::libc::SEEK_END,
             )
         });

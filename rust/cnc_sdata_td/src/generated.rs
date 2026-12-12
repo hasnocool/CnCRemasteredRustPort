@@ -118,7 +118,7 @@ impl Default for ObjectClass {
         unsafe {
             {
                 let mut __v: ObjectClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -424,7 +424,7 @@ unsafe impl<T> Sync for Crater1_22_SyncCell<T> {}
 unsafe impl<T> Send for Crater1_22_SyncCell<T> {}
 
 unsafe fn __static_init_Crater1_22() -> Crater1_22_SyncCell<SmudgeTypeClass> {
-    Crater1_22_SyncCell(unsafe { 
+    Crater1_22_SyncCell(unsafe {
         {
             let mut __v: SmudgeTypeClass = std::mem::zeroed();
             SmudgeTypeClass::construct(
@@ -439,7 +439,7 @@ unsafe fn __static_init_Crater1_22() -> Crater1_22_SyncCell<SmudgeTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -472,7 +472,7 @@ unsafe impl<T> Sync for Crater2_23_SyncCell<T> {}
 unsafe impl<T> Send for Crater2_23_SyncCell<T> {}
 
 unsafe fn __static_init_Crater2_23() -> Crater2_23_SyncCell<SmudgeTypeClass> {
-    Crater2_23_SyncCell(unsafe { 
+    Crater2_23_SyncCell(unsafe {
         {
             let mut __v: SmudgeTypeClass = std::mem::zeroed();
             SmudgeTypeClass::construct(
@@ -487,7 +487,7 @@ unsafe fn __static_init_Crater2_23() -> Crater2_23_SyncCell<SmudgeTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -520,7 +520,7 @@ unsafe impl<T> Sync for Crater3_24_SyncCell<T> {}
 unsafe impl<T> Send for Crater3_24_SyncCell<T> {}
 
 unsafe fn __static_init_Crater3_24() -> Crater3_24_SyncCell<SmudgeTypeClass> {
-    Crater3_24_SyncCell(unsafe { 
+    Crater3_24_SyncCell(unsafe {
         {
             let mut __v: SmudgeTypeClass = std::mem::zeroed();
             SmudgeTypeClass::construct(
@@ -535,7 +535,7 @@ unsafe fn __static_init_Crater3_24() -> Crater3_24_SyncCell<SmudgeTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -568,7 +568,7 @@ unsafe impl<T> Sync for Crater4_25_SyncCell<T> {}
 unsafe impl<T> Send for Crater4_25_SyncCell<T> {}
 
 unsafe fn __static_init_Crater4_25() -> Crater4_25_SyncCell<SmudgeTypeClass> {
-    Crater4_25_SyncCell(unsafe { 
+    Crater4_25_SyncCell(unsafe {
         {
             let mut __v: SmudgeTypeClass = std::mem::zeroed();
             SmudgeTypeClass::construct(
@@ -583,7 +583,7 @@ unsafe fn __static_init_Crater4_25() -> Crater4_25_SyncCell<SmudgeTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -616,7 +616,7 @@ unsafe impl<T> Sync for Crater5_26_SyncCell<T> {}
 unsafe impl<T> Send for Crater5_26_SyncCell<T> {}
 
 unsafe fn __static_init_Crater5_26() -> Crater5_26_SyncCell<SmudgeTypeClass> {
-    Crater5_26_SyncCell(unsafe { 
+    Crater5_26_SyncCell(unsafe {
         {
             let mut __v: SmudgeTypeClass = std::mem::zeroed();
             SmudgeTypeClass::construct(
@@ -631,7 +631,7 @@ unsafe fn __static_init_Crater5_26() -> Crater5_26_SyncCell<SmudgeTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -664,7 +664,7 @@ unsafe impl<T> Sync for Crater6_27_SyncCell<T> {}
 unsafe impl<T> Send for Crater6_27_SyncCell<T> {}
 
 unsafe fn __static_init_Crater6_27() -> Crater6_27_SyncCell<SmudgeTypeClass> {
-    Crater6_27_SyncCell(unsafe { 
+    Crater6_27_SyncCell(unsafe {
         {
             let mut __v: SmudgeTypeClass = std::mem::zeroed();
             SmudgeTypeClass::construct(
@@ -679,7 +679,7 @@ unsafe fn __static_init_Crater6_27() -> Crater6_27_SyncCell<SmudgeTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -712,7 +712,7 @@ unsafe impl<T> Sync for Scorch1_28_SyncCell<T> {}
 unsafe impl<T> Send for Scorch1_28_SyncCell<T> {}
 
 unsafe fn __static_init_Scorch1_28() -> Scorch1_28_SyncCell<SmudgeTypeClass> {
-    Scorch1_28_SyncCell(unsafe { 
+    Scorch1_28_SyncCell(unsafe {
         {
             let mut __v: SmudgeTypeClass = std::mem::zeroed();
             SmudgeTypeClass::construct(
@@ -727,7 +727,7 @@ unsafe fn __static_init_Scorch1_28() -> Scorch1_28_SyncCell<SmudgeTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -760,7 +760,7 @@ unsafe impl<T> Sync for Scorch2_29_SyncCell<T> {}
 unsafe impl<T> Send for Scorch2_29_SyncCell<T> {}
 
 unsafe fn __static_init_Scorch2_29() -> Scorch2_29_SyncCell<SmudgeTypeClass> {
-    Scorch2_29_SyncCell(unsafe { 
+    Scorch2_29_SyncCell(unsafe {
         {
             let mut __v: SmudgeTypeClass = std::mem::zeroed();
             SmudgeTypeClass::construct(
@@ -775,7 +775,7 @@ unsafe fn __static_init_Scorch2_29() -> Scorch2_29_SyncCell<SmudgeTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -808,7 +808,7 @@ unsafe impl<T> Sync for Scorch3_30_SyncCell<T> {}
 unsafe impl<T> Send for Scorch3_30_SyncCell<T> {}
 
 unsafe fn __static_init_Scorch3_30() -> Scorch3_30_SyncCell<SmudgeTypeClass> {
-    Scorch3_30_SyncCell(unsafe { 
+    Scorch3_30_SyncCell(unsafe {
         {
             let mut __v: SmudgeTypeClass = std::mem::zeroed();
             SmudgeTypeClass::construct(
@@ -823,7 +823,7 @@ unsafe fn __static_init_Scorch3_30() -> Scorch3_30_SyncCell<SmudgeTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -856,7 +856,7 @@ unsafe impl<T> Sync for Scorch4_31_SyncCell<T> {}
 unsafe impl<T> Send for Scorch4_31_SyncCell<T> {}
 
 unsafe fn __static_init_Scorch4_31() -> Scorch4_31_SyncCell<SmudgeTypeClass> {
-    Scorch4_31_SyncCell(unsafe { 
+    Scorch4_31_SyncCell(unsafe {
         {
             let mut __v: SmudgeTypeClass = std::mem::zeroed();
             SmudgeTypeClass::construct(
@@ -871,7 +871,7 @@ unsafe fn __static_init_Scorch4_31() -> Scorch4_31_SyncCell<SmudgeTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -904,7 +904,7 @@ unsafe impl<T> Sync for Scorch5_32_SyncCell<T> {}
 unsafe impl<T> Send for Scorch5_32_SyncCell<T> {}
 
 unsafe fn __static_init_Scorch5_32() -> Scorch5_32_SyncCell<SmudgeTypeClass> {
-    Scorch5_32_SyncCell(unsafe { 
+    Scorch5_32_SyncCell(unsafe {
         {
             let mut __v: SmudgeTypeClass = std::mem::zeroed();
             SmudgeTypeClass::construct(
@@ -919,7 +919,7 @@ unsafe fn __static_init_Scorch5_32() -> Scorch5_32_SyncCell<SmudgeTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -952,7 +952,7 @@ unsafe impl<T> Sync for Scorch6_33_SyncCell<T> {}
 unsafe impl<T> Send for Scorch6_33_SyncCell<T> {}
 
 unsafe fn __static_init_Scorch6_33() -> Scorch6_33_SyncCell<SmudgeTypeClass> {
-    Scorch6_33_SyncCell(unsafe { 
+    Scorch6_33_SyncCell(unsafe {
         {
             let mut __v: SmudgeTypeClass = std::mem::zeroed();
             SmudgeTypeClass::construct(
@@ -967,7 +967,7 @@ unsafe fn __static_init_Scorch6_33() -> Scorch6_33_SyncCell<SmudgeTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -1000,7 +1000,7 @@ unsafe impl<T> Sync for Bibx1_34_SyncCell<T> {}
 unsafe impl<T> Send for Bibx1_34_SyncCell<T> {}
 
 unsafe fn __static_init_Bibx1_34() -> Bibx1_34_SyncCell<SmudgeTypeClass> {
-    Bibx1_34_SyncCell(unsafe { 
+    Bibx1_34_SyncCell(unsafe {
         {
             let mut __v: SmudgeTypeClass = std::mem::zeroed();
             SmudgeTypeClass::construct(
@@ -1015,7 +1015,7 @@ unsafe fn __static_init_Bibx1_34() -> Bibx1_34_SyncCell<SmudgeTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -1048,7 +1048,7 @@ unsafe impl<T> Sync for Bibx2_35_SyncCell<T> {}
 unsafe impl<T> Send for Bibx2_35_SyncCell<T> {}
 
 unsafe fn __static_init_Bibx2_35() -> Bibx2_35_SyncCell<SmudgeTypeClass> {
-    Bibx2_35_SyncCell(unsafe { 
+    Bibx2_35_SyncCell(unsafe {
         {
             let mut __v: SmudgeTypeClass = std::mem::zeroed();
             SmudgeTypeClass::construct(
@@ -1063,7 +1063,7 @@ unsafe fn __static_init_Bibx2_35() -> Bibx2_35_SyncCell<SmudgeTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -1096,7 +1096,7 @@ unsafe impl<T> Sync for Bibx3_36_SyncCell<T> {}
 unsafe impl<T> Send for Bibx3_36_SyncCell<T> {}
 
 unsafe fn __static_init_Bibx3_36() -> Bibx3_36_SyncCell<SmudgeTypeClass> {
-    Bibx3_36_SyncCell(unsafe { 
+    Bibx3_36_SyncCell(unsafe {
         {
             let mut __v: SmudgeTypeClass = std::mem::zeroed();
             SmudgeTypeClass::construct(
@@ -1111,7 +1111,7 @@ unsafe fn __static_init_Bibx3_36() -> Bibx3_36_SyncCell<SmudgeTypeClass> {
             );
             __v
         }
-    
+
     })
 }
 
@@ -1144,7 +1144,7 @@ unsafe impl<T> Sync for Pointers_21_SyncCell<T> {}
 unsafe impl<T> Send for Pointers_21_SyncCell<T> {}
 
 unsafe fn __static_init_Pointers_21() -> Pointers_21_SyncCell<[*const SmudgeTypeClass; 15]> {
-    Pointers_21_SyncCell(unsafe { 
+    Pointers_21_SyncCell(unsafe {
         [
             (&raw const (*Crater1_22_get_mut())
                 as *const SmudgeTypeClass),
@@ -1177,7 +1177,7 @@ unsafe fn __static_init_Pointers_21() -> Pointers_21_SyncCell<[*const SmudgeType
             ((&raw const (*Bibx3_36_get_mut())
                 as *const SmudgeTypeClass) as *const SmudgeTypeClass),
         ]
-    
+
     })
 }
 
@@ -1211,7 +1211,7 @@ unsafe impl<T> Sync for _occupy_38_SyncCell<T> {}
 unsafe impl<T> Send for _occupy_38_SyncCell<T> {}
 
 unsafe fn __static_init__occupy_38() -> _occupy_38_SyncCell<[i16; 16]> {
-    _occupy_38_SyncCell(unsafe {  [0_i16; 16] 
+    _occupy_38_SyncCell(unsafe {  [0_i16; 16]
     })
 }
 
@@ -1259,7 +1259,7 @@ unsafe impl<T> Sync for Theaters_2_SyncCell<T> {}
 unsafe impl<T> Send for Theaters_2_SyncCell<T> {}
 
 unsafe fn __static_init_Theaters_2() -> Theaters_2_SyncCell<[TheaterDataType; 4]> {
-    Theaters_2_SyncCell(unsafe { 
+    Theaters_2_SyncCell(unsafe {
         [
             TheaterDataType {
                 Name: std::mem::transmute(*b"DESERT\0\0\0\0\0\0\0\0\0\0"),
@@ -1282,7 +1282,7 @@ unsafe fn __static_init_Theaters_2() -> Theaters_2_SyncCell<[TheaterDataType; 4]
                 Suffix: std::mem::transmute(*b"WIN\0"),
             },
         ]
-    
+
     })
 }
 
@@ -1315,7 +1315,7 @@ unsafe impl<T> Sync for LastTheater_3_SyncCell<T> {}
 unsafe impl<T> Send for LastTheater_3_SyncCell<T> {}
 
 unsafe fn __static_init_LastTheater_3() -> LastTheater_3_SyncCell<TheaterType> {
-    LastTheater_3_SyncCell(unsafe {  TheaterType_THEATER_NONE 
+    LastTheater_3_SyncCell(unsafe {  TheaterType_THEATER_NONE
     })
 }
 
@@ -1348,7 +1348,7 @@ unsafe impl<T> Sync for IsTheaterShape_5_SyncCell<T> {}
 unsafe impl<T> Send for IsTheaterShape_5_SyncCell<T> {}
 
 unsafe fn __static_init_IsTheaterShape_5() -> IsTheaterShape_5_SyncCell<bool> {
-    IsTheaterShape_5_SyncCell(unsafe {  false 
+    IsTheaterShape_5_SyncCell(unsafe {  false
     })
 }
 
@@ -1381,7 +1381,7 @@ unsafe impl<T> Sync for SdataDrawCalls_9_SyncCell<T> {}
 unsafe impl<T> Send for SdataDrawCalls_9_SyncCell<T> {}
 
 unsafe fn __static_init_SdataDrawCalls_9() -> SdataDrawCalls_9_SyncCell<i32> {
-    SdataDrawCalls_9_SyncCell(unsafe {  0 
+    SdataDrawCalls_9_SyncCell(unsafe {  0
     })
 }
 
@@ -1414,7 +1414,7 @@ unsafe impl<T> Sync for SdataDrawShape_10_SyncCell<T> {}
 unsafe impl<T> Send for SdataDrawShape_10_SyncCell<T> {}
 
 unsafe fn __static_init_SdataDrawShape_10() -> SdataDrawShape_10_SyncCell<[i32; 32]> {
-    SdataDrawShape_10_SyncCell(unsafe {  [0_i32; 32] 
+    SdataDrawShape_10_SyncCell(unsafe {  [0_i32; 32]
     })
 }
 
@@ -1447,7 +1447,7 @@ unsafe impl<T> Sync for SdataDrawNum_11_SyncCell<T> {}
 unsafe impl<T> Send for SdataDrawNum_11_SyncCell<T> {}
 
 unsafe fn __static_init_SdataDrawNum_11() -> SdataDrawNum_11_SyncCell<[i32; 32]> {
-    SdataDrawNum_11_SyncCell(unsafe {  [0_i32; 32] 
+    SdataDrawNum_11_SyncCell(unsafe {  [0_i32; 32]
     })
 }
 
@@ -1480,7 +1480,7 @@ unsafe impl<T> Sync for SdataDrawX_12_SyncCell<T> {}
 unsafe impl<T> Send for SdataDrawX_12_SyncCell<T> {}
 
 unsafe fn __static_init_SdataDrawX_12() -> SdataDrawX_12_SyncCell<[i32; 32]> {
-    SdataDrawX_12_SyncCell(unsafe {  [0_i32; 32] 
+    SdataDrawX_12_SyncCell(unsafe {  [0_i32; 32]
     })
 }
 
@@ -1513,7 +1513,7 @@ unsafe impl<T> Sync for SdataDrawY_13_SyncCell<T> {}
 unsafe impl<T> Send for SdataDrawY_13_SyncCell<T> {}
 
 unsafe fn __static_init_SdataDrawY_13() -> SdataDrawY_13_SyncCell<[i32; 32]> {
-    SdataDrawY_13_SyncCell(unsafe {  [0_i32; 32] 
+    SdataDrawY_13_SyncCell(unsafe {  [0_i32; 32]
     })
 }
 
@@ -1546,7 +1546,7 @@ unsafe impl<T> Sync for SdataDrawWindow_14_SyncCell<T> {}
 unsafe impl<T> Send for SdataDrawWindow_14_SyncCell<T> {}
 
 unsafe fn __static_init_SdataDrawWindow_14() -> SdataDrawWindow_14_SyncCell<[i32; 32]> {
-    SdataDrawWindow_14_SyncCell(unsafe {  [0_i32; 32] 
+    SdataDrawWindow_14_SyncCell(unsafe {  [0_i32; 32]
     })
 }
 
@@ -1579,7 +1579,7 @@ unsafe impl<T> Sync for SdataDrawFlags_15_SyncCell<T> {}
 unsafe impl<T> Send for SdataDrawFlags_15_SyncCell<T> {}
 
 unsafe fn __static_init_SdataDrawFlags_15() -> SdataDrawFlags_15_SyncCell<[i32; 32]> {
-    SdataDrawFlags_15_SyncCell(unsafe {  [0_i32; 32] 
+    SdataDrawFlags_15_SyncCell(unsafe {  [0_i32; 32]
     })
 }
 
@@ -1612,7 +1612,7 @@ unsafe impl<T> Sync for SdataDrawTheater_16_SyncCell<T> {}
 unsafe impl<T> Send for SdataDrawTheater_16_SyncCell<T> {}
 
 unsafe fn __static_init_SdataDrawTheater_16() -> SdataDrawTheater_16_SyncCell<[i32; 32]> {
-    SdataDrawTheater_16_SyncCell(unsafe {  [0_i32; 32] 
+    SdataDrawTheater_16_SyncCell(unsafe {  [0_i32; 32]
     })
 }
 
@@ -1645,7 +1645,7 @@ unsafe impl<T> Sync for SdataCreateCalls_17_SyncCell<T> {}
 unsafe impl<T> Send for SdataCreateCalls_17_SyncCell<T> {}
 
 unsafe fn __static_init_SdataCreateCalls_17() -> SdataCreateCalls_17_SyncCell<i32> {
-    SdataCreateCalls_17_SyncCell(unsafe {  0 
+    SdataCreateCalls_17_SyncCell(unsafe {  0
     })
 }
 
@@ -1678,7 +1678,7 @@ unsafe impl<T> Sync for SdataCreateType_18_SyncCell<T> {}
 unsafe impl<T> Send for SdataCreateType_18_SyncCell<T> {}
 
 unsafe fn __static_init_SdataCreateType_18() -> SdataCreateType_18_SyncCell<[i32; 32]> {
-    SdataCreateType_18_SyncCell(unsafe {  [0_i32; 32] 
+    SdataCreateType_18_SyncCell(unsafe {  [0_i32; 32]
     })
 }
 
@@ -1711,7 +1711,7 @@ unsafe impl<T> Sync for SdataCreateCoord_19_SyncCell<T> {}
 unsafe impl<T> Send for SdataCreateCoord_19_SyncCell<T> {}
 
 unsafe fn __static_init_SdataCreateCoord_19() -> SdataCreateCoord_19_SyncCell<[u32; 32]> {
-    SdataCreateCoord_19_SyncCell(unsafe {  [0_u32; 32] 
+    SdataCreateCoord_19_SyncCell(unsafe {  [0_u32; 32]
     })
 }
 

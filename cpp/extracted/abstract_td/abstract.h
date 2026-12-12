@@ -1,16 +1,16 @@
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 /* $Header:   F:\projects\c&c\vcs\code\abstract.h_v   2.20   16 Oct 1995 16:46:30   JOE_BOSTIC  $ */
@@ -64,11 +64,11 @@ class AbstractClass
 
 		/*
 		** A flag to indicate that this object was recently created. Since an object's allocation is just a matter of whether
-		** the IsActive flag is set, during a logic frame an object with a given ID could be 'deleted' then reallocated 
+		** the IsActive flag is set, during a logic frame an object with a given ID could be 'deleted' then reallocated
 		** as a different type of object in a different location. This flag lets us know that this happened. ST - 8/19/2019 5:33PM
 		*/
 		unsigned IsRecentlyCreated:1;
-				
+
 		/*
 		** Some additional padding in case we need to add data to the class and maintain backwards compatibility for save/load
 		*/
@@ -83,13 +83,13 @@ class AbstractClass
 		/*
 		**	Query functions.
 		*/
-		virtual HousesType Owner(void) const {return HOUSE_NONE;};
+		virtual HousesType Owner(void) const;
 
 		/*
 		**	Coordinate query support functions.
 		*/
-		virtual COORDINATE Center_Coord(void) const {return Coord;};
-		virtual COORDINATE Target_Coord(void) const {return Coord;};
+		virtual COORDINATE Center_Coord(void) const;
+		virtual COORDINATE Target_Coord(void) const;
 
 		/*
 		**	Coordinate inquiry functions. These are used for both display and
@@ -107,12 +107,12 @@ class AbstractClass
 		/*
 		**	Object entry and exit from the game system.
 		*/
-		virtual MoveType Can_Enter_Cell(CELL , FacingType = FACING_NONE) const {return MOVE_OK;};
+		virtual MoveType Can_Enter_Cell(CELL , FacingType = FACING_NONE) const;
 
 		/*
 		**	AI.
 		*/
-		virtual void AI(void) {};
+		virtual void AI(void);
 
 		/*
 		** Workaround for difference between watcom and VC destructor behavior

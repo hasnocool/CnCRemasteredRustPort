@@ -6,6 +6,14 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub type MouseType = u8;
 pub const MouseType_MOUSE_NORMAL: MouseType = 0;
 pub const MouseType_MOUSE_N: MouseType = 1;
@@ -89,13 +97,13 @@ pub struct Pipe {}
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[cpp_into(i64, to_i64)]
+#[cpp_into(i32, to_i32)]
 pub struct SystemTimerClass {}
 impl SystemTimerClass {
-    pub unsafe fn operator_call(this: *const Self) -> i64 {
+    pub unsafe fn operator_call(this: *const Self) -> i32 {
         return (unsafe { Get_Ticks_0() });
     }
-    pub unsafe fn to_i64(this: *const Self) -> i64 {
+    pub unsafe fn to_i32(this: *const Self) -> i32 {
         return (unsafe { Get_Ticks_0() });
     }
 }
@@ -111,8 +119,8 @@ impl SystemTimerClass {
     TriviallyCopyableUnsafe,
     Default,
 )]
-#[cpp_from(u64, construct, value)]
-#[cpp_into(u64, to_u64)]
+#[cpp_from(u32, construct, value)]
+#[cpp_into(u32, to_u32)]
 pub struct CDTimerClass_SystemTimerClass_ {
     Timer: SystemTimerClass,
     DelayTime: u32,
@@ -120,7 +128,7 @@ pub struct CDTimerClass_SystemTimerClass_ {
     WasStarted: bool,
 }
 impl CDTimerClass_SystemTimerClass_ {
-    pub unsafe fn construct(this: *mut Self, mut set: u64) {
+    pub unsafe fn construct(this: *mut Self, mut set: u32) {
         (&raw mut (*this).Timer).write(<SystemTimerClass>::default());
         (&raw mut (*this).DelayTime).write((set as u32));
         (&raw mut (*this).Started).write(
@@ -143,8 +151,8 @@ impl CDTimerClass_SystemTimerClass_ {
         }
         return (remain);
     }
-    pub unsafe fn to_u64(this: *const Self) -> u64 {
-        return ((unsafe { CDTimerClass_SystemTimerClass_::Value(this) }) as u64);
+    pub unsafe fn to_u32(this: *const Self) -> u32 {
+        return (unsafe { CDTimerClass_SystemTimerClass_::Value(this) });
     }
 }
 #[repr(C)]
@@ -277,7 +285,7 @@ static mut Timer_3: std::cell::LazyCell<CDTimerClass_SystemTimerClass_> =
         {
             let mut __v: CDTimerClass_SystemTimerClass_ =
                 <CDTimerClass_SystemTimerClass_>::zero_init();
-            CDTimerClass_SystemTimerClass_::construct(&raw mut __v, 0_u64);
+            CDTimerClass_SystemTimerClass_::construct(&raw mut __v, 0_u32);
             __v
         }
     });
@@ -379,7 +387,7 @@ impl MouseClass {
                     <CDTimerClass_SystemTimerClass_>::zero_init();
                 CDTimerClass_SystemTimerClass_::construct(
                     &raw mut __v,
-                    ((*control).FrameRate as u64),
+                    ((*control).FrameRate as u32),
                 );
                 __v
             };
@@ -779,10 +787,10 @@ unsafe impl ScrollClass for MouseClass {
                 .cast_const();
         if ((*control).FrameRate != 0)
             && ((unsafe {
-                CDTimerClass_SystemTimerClass_::to_u64(
+                CDTimerClass_SystemTimerClass_::to_u32(
                     &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut Timer_3)),
                 )
-            }) == (0_u64))
+            }) == (0_u32))
         {
             self.Frame.postfix_inc();
             self.Frame %= (*control).FrameCount;
@@ -791,7 +799,7 @@ unsafe impl ScrollClass for MouseClass {
                     <CDTimerClass_SystemTimerClass_>::zero_init();
                 CDTimerClass_SystemTimerClass_::construct(
                     &raw mut __v,
-                    ((*control).FrameRate as u64),
+                    ((*control).FrameRate as u32),
                 );
                 __v
             };
@@ -844,7 +852,7 @@ unsafe impl ScrollClass for MouseClass {
                     <CDTimerClass_SystemTimerClass_>::zero_init();
                 CDTimerClass_SystemTimerClass_::construct(
                     &raw mut __v,
-                    ((*control).FrameRate as u64),
+                    ((*control).FrameRate as u32),
                 );
                 __v
             };
@@ -956,10 +964,10 @@ unsafe impl ScrollClass for MouseClass {
                 .cast_const();
         if ((*control).FrameRate != 0)
             && ((unsafe {
-                CDTimerClass_SystemTimerClass_::to_u64(
+                CDTimerClass_SystemTimerClass_::to_u32(
                     &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut Timer_3)),
                 )
-            }) == (0_u64))
+            }) == (0_u32))
         {
             self.Frame.postfix_inc();
             self.Frame %= (*control).FrameCount;
@@ -968,7 +976,7 @@ unsafe impl ScrollClass for MouseClass {
                     <CDTimerClass_SystemTimerClass_>::zero_init();
                 CDTimerClass_SystemTimerClass_::construct(
                     &raw mut __v,
-                    ((*control).FrameRate as u64),
+                    ((*control).FrameRate as u32),
                 );
                 __v
             };

@@ -6,6 +6,22 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub type BaseTimerEnum = u32;
 pub const BaseTimerEnum_BT_SYSTEM: BaseTimerEnum = 0;
 pub const BaseTimerEnum_BT_USER: BaseTimerEnum = 1;
@@ -21,17 +37,17 @@ pub const BaseTimerEnum_BT_USER: BaseTimerEnum = 1;
 )]
 #[memberwise(copy_assign)]
 pub struct TimerClass {
-    pub Started: i64,
-    pub Accumulated: i64,
+    pub Started: i32,
+    pub Accumulated: i32,
     pub TickType: BaseTimerEnum,
 }
 impl TimerClass {
     pub unsafe fn construct(this: *mut Self, mut timer: BaseTimerEnum, mut start: i32) {
-        (&raw mut (*this).Started).write(0_i64);
-        (&raw mut (*this).Accumulated).write(0_i64);
+        (&raw mut (*this).Started).write(0_i32);
+        (&raw mut (*this).Accumulated).write(0_i32);
         (&raw mut (*this).TickType).write(0_u32);
-        (*this).Started = 0_i64;
-        (*this).Accumulated = 0_i64;
+        (*this).Started = 0;
+        (*this).Accumulated = 0;
         (*this).TickType = timer;
     }
 }
@@ -57,14 +73,14 @@ impl DefaultConstructibleUnsafe for TimerClass {
 )]
 #[memberwise(copy_assign)]
 pub struct CountDownTimerClass {
-    pub DelayTime: i64,
+    pub DelayTime: i32,
     pub Base: TimerClass,
 }
 impl CountDownTimerClass {
     pub unsafe fn construct(this: *mut Self, mut timer: BaseTimerEnum, mut on: i32) {
-        (&raw mut (*this).DelayTime).write(0_i64);
+        (&raw mut (*this).DelayTime).write(0_i32);
         TimerClass::construct(&raw mut (*this).Base, timer, 0);
-        (*this).DelayTime = 0_i64;
+        (*this).DelayTime = 0;
     }
 }
 impl DestructibleUnsafe for CountDownTimerClass {
@@ -117,8 +133,8 @@ pub static mut KillCalls_14: std::cell::LazyCell<i32> = std::cell::LazyCell::new
 pub static mut KillId_15: std::cell::LazyCell<u32> = std::cell::LazyCell::new(|| unsafe { 0_u32 });
 pub static mut NextTimerId_16: std::cell::LazyCell<u32> =
     std::cell::LazyCell::new(|| unsafe { 42_u32 });
-pub static mut LastErrorValue_17: std::cell::LazyCell<u64> =
-    std::cell::LazyCell::new(|| unsafe { 0_u64 });
+pub static mut LastErrorValue_17: std::cell::LazyCell<u32> =
+    std::cell::LazyCell::new(|| unsafe { 0_u32 });
 pub static mut StartCalls_18: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut DebugBuf_19: std::cell::LazyCell<[libc::c_char; 256]> =
     std::cell::LazyCell::new(|| unsafe { [(0 as libc::c_char); 256] });
@@ -169,13 +185,13 @@ pub unsafe fn OutputDebugString_25(mut str: *const libc::c_char) {
 }
 impl TimerClass {}
 impl TimerClass {
-    pub unsafe fn Start(this: *mut Self) -> i64 {
+    pub unsafe fn Start(this: *mut Self) -> i32 {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut StartCalls_18)).postfix_inc();
         return (unsafe { TimerClass::Time(this) });
     }
 }
 impl TimerClass {
-    pub unsafe fn Time(this: *mut Self) -> i64 {
+    pub unsafe fn Time(this: *mut Self) -> i32 {
         return ((*this).Accumulated);
     }
 }
@@ -192,7 +208,7 @@ pub unsafe fn CNC_TIMERINI_W32_Reset_27() {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut KillCalls_14)) = 0;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut KillId_15)) = 0_u32;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut NextTimerId_16)) = 42_u32;
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut LastErrorValue_17)) = 0_u64;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut LastErrorValue_17)) = 0_u32;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut StartCalls_18)) = 0;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut DebugBuf_19))[(0) as usize] =
         ('\0' as libc::c_char);
@@ -231,7 +247,7 @@ pub unsafe fn CNC_TIMERINI_W32_KillId_37() -> u32 {
 pub unsafe fn CNC_TIMERINI_W32_SetNextTimerId_38(mut value: u32) {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut NextTimerId_16)) = value;
 }
-pub unsafe fn CNC_TIMERINI_W32_SetLastError_39(mut value: u64) {
+pub unsafe fn CNC_TIMERINI_W32_SetLastError_39(mut value: u32) {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut LastErrorValue_17)) = value;
 }
 pub unsafe fn CNC_TIMERINI_W32_StartCalls_40() -> i32 {
@@ -248,6 +264,14 @@ pub unsafe fn CNC_TIMERINI_W32_DebugString_41(mut buf: *mut libc::c_char, mut ca
     });
     (*buf.offset(((cap) - (1)) as isize)) = ('\0' as libc::c_char);
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 impl WinTimerClass {
     pub unsafe fn construct(this: *mut Self, mut freq: u32, mut partial: i32) {
         (&raw mut (*this).TimerHandle).write(0_u32);
@@ -296,6 +320,14 @@ impl WinTimerClass {
         }
     }
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub static mut TimerSystemOn_1: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut TickCount_2: std::cell::LazyCell<TimerClass> = std::cell::LazyCell::new(|| unsafe {

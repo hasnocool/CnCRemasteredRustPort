@@ -110,7 +110,7 @@ fn sequential_scenario() {
         assert_eq!(rec.TransactTopic, sentinel(0xB0));
         assert_eq!(rec.TransactFormat, CF_TEXT);
         assert_eq!(rec.TransactType, XTYP_POKE);
-        assert_eq!(rec.TransactTimeout, POKE_TIMEOUT);
+        assert_eq!(u64::from(rec.TransactTimeout), POKE_TIMEOUT);
         assert_eq!(&rec.TransactData[..6], &data[..]);
     }
     transact_result_set(std::ptr::null_mut());

@@ -1,4 +1,8 @@
 use std::ffi::{c_char, c_void};
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub type ThemeType = c_char;
 pub const ThemeType_THEME_PICK_ANOTHER: ThemeType = -2;
 pub const ThemeType_THEME_NONE: ThemeType = -1;
@@ -39,7 +43,7 @@ pub unsafe fn Fixed_To_Cardinal_4(mut base: u32, mut fixed: u32) -> u32 {
 }
 pub unsafe fn Add_Long_To_Pointer_5(
     mut ptr: *const c_void,
-    mut size: i64,
+    mut size: i32,
 ) -> *mut c_void {
     return (((ptr as *const c_char).offset((size) as isize)) as *mut c_void);
 }
@@ -182,7 +186,7 @@ impl Default for DynamicVectorClass_const_char_ptr_ {
             {
                 let mut __v: DynamicVectorClass_const_char_ptr_ =
                     std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -823,7 +827,7 @@ pub unsafe fn construct(
         );
         (&raw mut (*this).TextFlags).write(0_u16);
         (&raw mut (*this).Tabs).write(std::ptr::null());
-        
+
         (&raw mut (*this).LineHeight).write(0_i32);
         (&raw mut (*this).LineCount).write(0_i32);
         (&raw mut (*this).IsScrollActive).write(0_u32);
@@ -1059,7 +1063,7 @@ unsafe fn Draw_Entry(&mut self, mut index: i32, x: i32, y: i32, width: i32, sele
                                 (index as u32),
                             )
                         })) as *const c_void),
-                        1_i64,
+                        1,
                     )
                 }) as *mut c_char)
                     .cast_const();
@@ -1085,7 +1089,7 @@ unsafe fn Draw_Entry(&mut self, mut index: i32, x: i32, y: i32, width: i32, sele
                                 (index as u32),
                             )
                         })) as *const c_void),
-                        1_i64,
+                        1,
                     )
                 }) as *mut c_char)
                     .cast_const();
@@ -1215,7 +1219,7 @@ impl Default for SoundControlsClass {
         unsafe {
             {
                 let mut __v: SoundControlsClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -1286,7 +1290,7 @@ pub unsafe fn Process(this: *mut Self) {
         };
         (unsafe { SoundControlsClass::Init(this) });
         let mut listbox: MusicListClass = std::mem::zeroed();
-    MusicListClass::construct(&raw mut listbox, 
+    MusicListClass::construct(&raw mut listbox,
                 0,
                 (((*this).Option_X) + ((*this).Listbox_X)),
                 (((*this).Option_Y) + ((*this).Listbox_Y)),
@@ -1294,7 +1298,7 @@ pub unsafe fn Process(this: *mut Self) {
                 (*this).Listbox_H
             );
         let mut returnto: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct(&raw mut returnto, 
+    TextButtonClass::construct(&raw mut returnto,
                 (SoundControlsClass_SoundControlsClassEnums_BUTTON_OPTIONS as u32),
                 182,
                 (((6) | (16)) as u16),
@@ -1311,7 +1315,7 @@ pub unsafe fn Process(this: *mut Self) {
             (unsafe { cnc_strcpy(filename.as_mut_ptr(), c"BTN-STH.SHP".as_ptr()) });
         }
         let mut stopbtn: ShapeButtonClass = std::mem::zeroed();
-    ShapeButtonClass::construct(&raw mut stopbtn, 
+    ShapeButtonClass::construct(&raw mut stopbtn,
                 (SoundControlsClass_SoundControlsClassEnums_BUTTON_STOP as u32),
                 (unsafe { crate::mix_retrieve((filename.as_mut_ptr()).cast_const(),) }),
                 (((*this).Option_X) + ((*this).Stop_X)),
@@ -1323,14 +1327,14 @@ pub unsafe fn Process(this: *mut Self) {
             (unsafe { cnc_strcpy(filename.as_mut_ptr(), c"BTN-PLH.SHP".as_ptr()) });
         }
         let mut playbtn: ShapeButtonClass = std::mem::zeroed();
-    ShapeButtonClass::construct(&raw mut playbtn, 
+    ShapeButtonClass::construct(&raw mut playbtn,
                 (SoundControlsClass_SoundControlsClassEnums_BUTTON_PLAY as u32),
                 (unsafe { crate::mix_retrieve((filename.as_mut_ptr()).cast_const(),) }),
                 (((*this).Option_X) + ((*this).Play_X)),
                 (((*this).Option_Y) + ((*this).Play_Y))
             );
         let mut shufflebtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct(&raw mut shufflebtn, 
+    TextButtonClass::construct(&raw mut shufflebtn,
                 (SoundControlsClass_SoundControlsClassEnums_BUTTON_SHUFFLE as u32),
                 190,
                 (((6) | (16)) as u16),
@@ -1341,7 +1345,7 @@ pub unsafe fn Process(this: *mut Self) {
                 (false as i32)
             );
         let mut repeatbtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct(&raw mut repeatbtn, 
+    TextButtonClass::construct(&raw mut repeatbtn,
                 (SoundControlsClass_SoundControlsClassEnums_BUTTON_REPEAT as u32),
                 190,
                 (((6) | (16)) as u16),
@@ -1352,7 +1356,7 @@ pub unsafe fn Process(this: *mut Self) {
                 (false as i32)
             );
         let mut music: SliderClass = std::mem::zeroed();
-    SliderClass::construct(&raw mut music, 
+    SliderClass::construct(&raw mut music,
                 (SoundControlsClass_SoundControlsClassEnums_SLIDER_MUSIC as u32),
                 (((*this).Option_X) + ((*this).MSlider_X)),
                 (((*this).Option_Y) + ((*this).MSlider_Y)),
@@ -1361,7 +1365,7 @@ pub unsafe fn Process(this: *mut Self) {
                 (false as i32)
             );
         let mut sound: SliderClass = std::mem::zeroed();
-    SliderClass::construct(&raw mut sound, 
+    SliderClass::construct(&raw mut sound,
                 (SoundControlsClass_SoundControlsClassEnums_SLIDER_SOUND as u32),
                 (((*this).Option_X) + ((*this).FXSlider_X)),
                 (((*this).Option_Y) + ((*this).FXSlider_Y)),
@@ -1370,7 +1374,7 @@ pub unsafe fn Process(this: *mut Self) {
                 (false as i32)
             );
         let mut area: GadgetClass = std::mem::zeroed();
-    GadgetClass::construct(&raw mut area, 
+    GadgetClass::construct(&raw mut area,
                 (*this).Option_X,
                 (*this).Option_Y,
                 (*this).Option_Width,
@@ -1379,7 +1383,7 @@ pub unsafe fn Process(this: *mut Self) {
                 (false as i32)
             );
         let mut ctrl: ControlClass = std::mem::zeroed();
-    ControlClass::construct(&raw mut ctrl, 
+    ControlClass::construct(&raw mut ctrl,
                 (SoundControlsClass_SoundControlsClassEnums_BUTTON_OPTIONS as u32),
                 0,
                 0,

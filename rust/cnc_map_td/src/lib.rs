@@ -221,7 +221,9 @@ pub unsafe fn As_Trigger(target: i64) -> *mut TriggerClass {
 }
 pub unsafe fn Detach_This_From_All(target: i64, _all: bool) {
     DETACH_ALL_COUNT += 1;
-    DETACH_ALL_CHECKSUM = DETACH_ALL_CHECKSUM.wrapping_mul(31).wrapping_add(target as i32);
+    DETACH_ALL_CHECKSUM = DETACH_ALL_CHECKSUM
+        .wrapping_mul(31)
+        .wrapping_add(target as i32);
 }
 pub unsafe fn Is_Target_Trigger(_target: i64) -> bool {
     IS_TARGET_TRIGGER_FLAG != 0

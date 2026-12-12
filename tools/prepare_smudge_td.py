@@ -20,10 +20,12 @@ What the pre-pass does, idempotently:
 
 Usage: prepare_smudge_td.py [DIR]
 """
+import json
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from class_hierarchy import scan_hierarchy
 
 DEFAULT = (Path(__file__).resolve().parent.parent
            / "cpp" / "extracted" / "smudge_td")
@@ -227,6 +229,24 @@ def probe(root: Path) -> None:
                  % (len(lines), len(EXPECTED)))
 
 
+HOIST_ONLY_PAIRS = [
+    ('SmudgeTypeClass', 'ObjectTypeClass'),
+    ('OverlayTypeClass', 'ObjectTypeClass'),
+]
+def write_hierarchy(root):
+    """Write hierarchy.json from the module headers for normalize."""
+    texts = {
+        "smudge.h": (root / "smudge.h").read_text(),
+        "smudgestub.h": (root / "smudgestub.h").read_text(),
+    }
+    manifest = scan_hierarchy(texts, hoist_only_pairs=HOIST_ONLY_PAIRS)
+    keep = set(HOIST_ONLY_PAIRS)
+    manifest["pairs"] = [
+        p for p in manifest["pairs"]
+        if (p["derived"], p["base"]) in keep]
+    (root / "hierarchy.json").write_text(
+        json.dumps(manifest, indent=2) + "\n")
+
 def main() -> int:
     root = (Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT).resolve()
     if not (root / "smudge.cpp").is_file():
@@ -235,6 +255,7 @@ def main() -> int:
     assert_text(root)
     compile_extraction(root)
     probe(root)
+    write_hierarchy(root)
     print("prepare_smudge_td: function.h routed at smudgestub.h; 0 errors, "
           "%d closure names and %d probe lines verified"
           % (len(CLOSURE), len(EXPECTED)))

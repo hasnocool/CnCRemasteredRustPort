@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 // sessionstub.cpp -- recorder definitions for REDALERT/SESSION.CPP
 // closure. Translated with the unit; lib.rs mirrors the record
 // accessors.
@@ -270,7 +273,7 @@ HANDLE FindFirstFile(char const *pattern, WIN32_FIND_DATA *block)
 		if (strcmp(FindTable[i].Pattern, pattern) == 0) {
 			CurFindIndex = i;
 			fill_find_block(block, &FindTable[i]);
-			return ((HANDLE)(long)1);
+			return ((HANDLE)(cnc_long)1);
 		}
 	}
 	return (INVALID_HANDLE_VALUE);
@@ -393,12 +396,12 @@ void CNC_SESSION_TrapObject_Set(int tracker, int idx, long long coord, long long
 {
 	if (idx < 0 || idx >= 8) return;
 	switch (tracker) {
-	case 0: AircraftTable[idx].Coord = (COORDINATE)coord; AircraftTable[idx].TargetVal = (long)target; break;
-	case 1: AnimTable[idx].Coord = (COORDINATE)coord; AnimTable[idx].TargetVal = (long)target; break;
-	case 2: BuildingTable[idx].Coord = (COORDINATE)coord; BuildingTable[idx].TargetVal = (long)target; break;
-	case 3: BulletTable[idx].Coord = (COORDINATE)coord; BulletTable[idx].TargetVal = (long)target; break;
-	case 4: InfantryTable[idx].Coord = (COORDINATE)coord; InfantryTable[idx].TargetVal = (long)target; break;
-	case 5: UnitTable[idx].Coord = (COORDINATE)coord; UnitTable[idx].TargetVal = (long)target; break;
+	case 0: AircraftTable[idx].Coord = (COORDINATE)coord; AircraftTable[idx].TargetVal = (cnc_long)target; break;
+	case 1: AnimTable[idx].Coord = (COORDINATE)coord; AnimTable[idx].TargetVal = (cnc_long)target; break;
+	case 2: BuildingTable[idx].Coord = (COORDINATE)coord; BuildingTable[idx].TargetVal = (cnc_long)target; break;
+	case 3: BulletTable[idx].Coord = (COORDINATE)coord; BulletTable[idx].TargetVal = (cnc_long)target; break;
+	case 4: InfantryTable[idx].Coord = (COORDINATE)coord; InfantryTable[idx].TargetVal = (cnc_long)target; break;
+	case 5: UnitTable[idx].Coord = (COORDINATE)coord; UnitTable[idx].TargetVal = (cnc_long)target; break;
 	default: break;
 	}
 }

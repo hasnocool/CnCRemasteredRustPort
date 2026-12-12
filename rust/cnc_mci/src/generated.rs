@@ -97,7 +97,7 @@ unsafe impl<T> Sync for record_0_SyncCell<T> {}
 unsafe impl<T> Send for record_0_SyncCell<T> {}
 
 unsafe fn __static_init_record_0() -> record_0_SyncCell<McistubRecord> {
-    record_0_SyncCell(unsafe {  <McistubRecord>::default() 
+    record_0_SyncCell(unsafe {  <McistubRecord>::default()
     })
 }
 
@@ -602,7 +602,7 @@ unsafe impl<T> Sync for _deviceTypeNames_12_SyncCell<T> {}
 unsafe impl<T> Send for _deviceTypeNames_12_SyncCell<T> {}
 
 unsafe fn __static_init__deviceTypeNames_12() -> _deviceTypeNames_12_SyncCell<[_DeviceType_11; 12]> {
-    _deviceTypeNames_12_SyncCell(unsafe { 
+    _deviceTypeNames_12_SyncCell(unsafe {
         [
             _DeviceType_11 {
                 typeID: 1_u32,
@@ -653,7 +653,7 @@ unsafe fn __static_init__deviceTypeNames_12() -> _deviceTypeNames_12_SyncCell<[_
                 typeName: std::ptr::null(),
             },
         ]
-    
+
     })
 }
 

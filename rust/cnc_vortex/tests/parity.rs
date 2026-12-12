@@ -77,7 +77,7 @@ fn appear_disappear_hide_show_stop() {
         // Pixel_To_Lepton(-32) = (-32*256+12-23)/24 = -341 (trunc).
         // Position = XY_Coord(-341,-341) = 0xFEABFEAB.
         v.appear(0x0002_0003);
-        assert_eq!(r.Position, 0xFEAB_FEAB);
+        assert_eq!(r.Position, 0xFEAB_FEAB_u32.cast_signed());
         assert_eq!(r.AnimateDir, 1);
         assert_eq!(r.AnimateFrame, 0);
         assert_eq!(r.State, STATE_GROW);
@@ -98,7 +98,7 @@ fn appear_disappear_hide_show_stop() {
 
         // Appear while active is a no-op (shipped early return).
         v.appear(0x0009_0009);
-        assert_eq!(r.Position, 0xFEAB_FEAB);
+        assert_eq!(r.Position, 0xFEAB_FEAB_u32.cast_signed());
         assert_eq!((*record_get()).RandomCalls, 2);
 
         // Hide (not shutting down) sets StartHiding only.

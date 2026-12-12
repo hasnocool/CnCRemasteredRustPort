@@ -1,16 +1,16 @@
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 /* $Header: /CounterStrike/EXPAND.CPP 7     3/17/97 1:05a Steve_tall $ */
@@ -324,7 +324,7 @@ bool Expansion_Dialog(void)
 		if(buffer[0] == NULL)
 		   break;
 
-     	strcat(buffer, ".INI");
+	strcat(buffer, ".INI");
 		strcat(buffer2, ".INI");
 		Scen.Set_Scenario_Name(buffer);
 		Scen.Scenario = index;
@@ -365,8 +365,8 @@ bool Expansion_Dialog(void)
 
 		case 'U':
 		case 'u':
-		  	file.Read(sbuffer, 2000);
-		    	sbuffer[2000] = '\r';
+			file.Read(sbuffer, 2000);
+			sbuffer[2000] = '\r';
 		        sbuffer[2000+1] = '\n';
 			sbuffer[2000+2] = '\0';
 			WWGetPrivateProfileString("Basic", "Name", "x", buffer, sizeof(buffer), sbuffer);
@@ -380,7 +380,7 @@ bool Expansion_Dialog(void)
 			obj->House = HOUSE_BAD;
 			obj->Scenario = index;
 			list.Add_Object(obj);
-	       		break;
+			break;
 
 
 		default:
@@ -442,7 +442,7 @@ bool Expansion_Dialog(void)
 		KeyNumType input = buttons->Input();
 		switch (input) {
 			case 200|KN_BUTTON:
-			      	Whom = list.Current_Object()->House;
+				Whom = list.Current_Object()->House;
 				Scen.Scenario = list.Current_Object()->Scenario;
 				strcpy(Scen.ScenarioName, list.Current_Object()->FullName);
 				process = false;
@@ -471,9 +471,9 @@ bool Expansion_Dialog(void)
 	/*
 	**	Free up the allocations for the text lines in the list box.
 	*/
- 	for (int index = 0; index < list.Count(); index++) {
- 		delete list.Get_Object(index);
- 	}
+	for (int index = 0; index < list.Count(); index++) {
+		delete list.Get_Object(index);
+	}
 
 	return(okval);
 

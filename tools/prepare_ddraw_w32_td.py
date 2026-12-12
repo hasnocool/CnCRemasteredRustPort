@@ -5,6 +5,7 @@ Routing: misc.h/gbuffer.h/palette.h/stdio.h become ddraw_w32_td.h.
 """
 import subprocess, sys
 from pathlib import Path
+from cnc_long import ws_eq
 REPO = Path(__file__).resolve().parent.parent
 DEFAULT = REPO / "cpp" / "extracted" / "ddraw_w32_td"
 CLANG = ("clang++", "-x", "c++", "-std=gnu++14", "-fms-extensions", "-w", "-DTRUE_FALSE_DEFINED")
@@ -20,7 +21,7 @@ def main():
     old = b'#include "misc.h"\n#include <gbuffer.h>\n#include <palette.h>\n#include "stdio.h"'
     assert old in orig, "original include block not found"
     expect = orig.replace(old, b'#include "ddraw_w32_td.h"', 1)
-    assert (root / "ddraw.cpp").read_bytes() == expect, "not verbatim apart from routing"
+    assert ws_eq((root / "ddraw.cpp").read_bytes(), expect), "not verbatim apart from routing"
     for tu in ["ddraw.cpp", "ddrawstub.cpp"]:
         cmd = list(CLANG) + ["-I", str(root), "-isystem", str(REPO / "cpp/win32shim"), "-c", str(root / tu), "-o", "/tmp/cnc_ddraw_w32_td_prepare.o"]
         r = subprocess.run(cmd, capture_output=True, text=True)

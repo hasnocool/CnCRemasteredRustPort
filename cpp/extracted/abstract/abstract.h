@@ -95,8 +95,8 @@ class AbstractClass
 		/*
 		**	Query functions.
 		*/
-		virtual char const * Name(void) const {return("");}
-		virtual HousesType Owner(void) const {return HOUSE_NONE;};
+		virtual char const * Name(void) const;
+		virtual HousesType Owner(void) const;
 		TARGET As_Target(void) const {return(Build_Target(RTTI, ID));};
 		RTTIType What_Am_I(void) const {return(RTTI);};
 
@@ -110,8 +110,8 @@ class AbstractClass
 		/*
 		**	Coordinate query support functions.
 		*/
-		virtual COORDINATE Center_Coord(void) const {return Coord;};
-		virtual COORDINATE Target_Coord(void) const {return Coord;};
+		virtual COORDINATE Center_Coord(void) const;
+		virtual COORDINATE Target_Coord(void) const;
 
 		/*
 		**	Coordinate inquiry functions. These are used for both display and
@@ -128,12 +128,12 @@ class AbstractClass
 		/*
 		**	Object entry and exit from the game system.
 		*/
-		virtual MoveType Can_Enter_Cell(CELL , FacingType = FACING_NONE) const {return MOVE_OK;};
+		virtual MoveType Can_Enter_Cell(CELL , FacingType = FACING_NONE) const;
 
 		/*
 		**	AI.
 		*/
-		virtual void AI(void) {};
+		virtual void AI(void);
 
 		/*
 		** Set the new recently created flag every time the active flag is set. ST - 8/19/2019 5:41PM

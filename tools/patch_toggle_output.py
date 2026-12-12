@@ -40,9 +40,9 @@ BASE_CONSTRUCT = """        ControlClass::construct(
             ((anon_0_LEFTPRESS as u32) | (anon_0_LEFTRELEASE as u32)),
             (true) as i32,
         );
-        (&raw mut (*this).IsPressed).write((false as u32));
-        (&raw mut (*this).IsOn).write((false as u32));
-        (&raw mut (*this).IsToggleType).write((false as u32));"""
+        (*this).set_IsPressed((false as u32));
+        (*this).set_IsOn((false as u32));
+        (*this).set_IsToggleType((false as u32));"""
 
 ACTION_SIGNATURE = ("pub unsafe fn Action(&mut self, mut flags: u32, "
                     "key: *mut KeyNumType) -> i32 {")
@@ -96,11 +96,10 @@ def main() -> int:
         require(base.group(1), field, "ControlClass field %r" % field.strip(), 1)
     for field in base_fields + (
             "    pub ID: u32,", "    pub Peer: *mut ControlClass,",
-            "    pub IsPressed: u32,", "    pub IsOn: u32,",
-            "    pub IsToggleType: u32,"):
+            "    pub Bits: u32,"):
         require(toggle.group(1), field, "ToggleClass field %r" % field.strip(), 1)
-    if count(toggle.group(1), "    pub ") != 13:
-        fail("the flattened ToggleClass does not have exactly 13 fields")
+    if count(toggle.group(1), "    pub ") != 11:
+        fail("the flattened ToggleClass does not have exactly 11 fields")
     if count(base.group(1), "    pub ") != 10:
         fail("ControlClass does not have exactly 10 fields")
 
@@ -109,12 +108,12 @@ def main() -> int:
         "let overbutton: bool = ((((unsafe { Get_Mouse_X_2() }) - (self.X)) < (self.Width))",
         "&& (((unsafe { Get_Mouse_Y_3() }) - (self.Y)) < (self.Height)));",
         "if !(flags != 0) {",
-        "self.IsPressed = (true as u32);",
-        "self.IsPressed = (false as u32);",
+        "self.set_IsPressed( (true as u32));",
+        "self.set_IsPressed( (false as u32));",
         "flags &= (!(anon_0_LEFTPRESS as i32) as u32);",
         "flags &= (!(anon_0_LEFTRELEASE as i32) as u32);",
         "(*key) = KeyNumType_KN_NONE;",
-        "self.IsOn = (((self.IsOn as i32) == (false as i32)) as u32);",
+        "self.set_IsOn( (((self.get_IsOn() as i32) == (false as i32)) as u32));",
         "return ((true) as i32);",
         "return ((false) as i32);",
     ):
@@ -139,9 +138,9 @@ def main() -> int:
         1)
 
     # 2. Restore the base constructor call.
-    old_construct = """        (&raw mut (*this).IsPressed).write((false as u32));
-        (&raw mut (*this).IsOn).write((false as u32));
-        (&raw mut (*this).IsToggleType).write((false as u32));"""
+    old_construct = """        (*this).set_IsPressed((false as u32));
+        (*this).set_IsOn((false as u32));
+        (*this).set_IsToggleType((false as u32));"""
     require(text, old_construct, "the own-bit initialisation", 1)
     text = text.replace(old_construct, BASE_CONSTRUCT, 1)
 

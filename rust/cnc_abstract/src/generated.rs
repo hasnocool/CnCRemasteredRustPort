@@ -337,6 +337,22 @@ pub unsafe fn Distance_14(this: *const Self, mut target: i32) -> i32 {
         }
         return (dist);
     }
+pub unsafe fn Name(&self) -> *const c_char {
+        return (c"").as_ptr();
+    }
+pub unsafe fn Owner(&self) -> HousesType {
+        return HousesType_HOUSE_NONE;
+    }
+pub unsafe fn Center_Coord(&self) -> u32 {
+        return self.Coord;
+    }
+pub unsafe fn Target_Coord(&self) -> u32 {
+        return self.Coord;
+    }
+pub unsafe fn Can_Enter_Cell(&self, _a0: i16, _a1: FacingType) -> MoveType {
+        return MoveType_MOVE_OK;
+    }
+pub unsafe fn AI(&mut self) {}
 }
 
 impl BuildingTypeClass {
@@ -361,7 +377,7 @@ unsafe impl<T> Sync for width_12_SyncCell<T> {}
 unsafe impl<T> Send for width_12_SyncCell<T> {}
 
 unsafe fn __static_init_width_12() -> width_12_SyncCell<[i32; 9]> {
-    width_12_SyncCell(unsafe {  [1, 2, 1, 2, 2, 3, 3, 4, 5] 
+    width_12_SyncCell(unsafe {  [1, 2, 1, 2, 2, 3, 3, 4, 5]
     })
 }
 
@@ -395,7 +411,7 @@ unsafe impl<T> Sync for height_13_SyncCell<T> {}
 unsafe impl<T> Send for height_13_SyncCell<T> {}
 
 unsafe fn __static_init_height_13() -> height_13_SyncCell<[i32; 9]> {
-    height_13_SyncCell(unsafe {  [1, 1, 2, 2, 3, 2, 3, 2, 5] 
+    height_13_SyncCell(unsafe {  [1, 1, 2, 2, 3, 2, 3, 2, 5]
     })
 }
 
@@ -428,7 +444,7 @@ unsafe impl<T> Sync for SLOTS_14_SyncCell<T> {}
 unsafe impl<T> Send for SLOTS_14_SyncCell<T> {}
 
 unsafe fn __static_init_SLOTS_14() -> SLOTS_14_SyncCell<i32> {
-    SLOTS_14_SyncCell(unsafe {  4 
+    SLOTS_14_SyncCell(unsafe {  4
     })
 }
 
@@ -472,7 +488,7 @@ unsafe impl<T> Sync for World_16_SyncCell<T> {}
 unsafe impl<T> Send for World_16_SyncCell<T> {}
 
 unsafe fn __static_init_World_16() -> World_16_SyncCell<Fixture_15> {
-    World_16_SyncCell(unsafe {  <Fixture_15>::default() 
+    World_16_SyncCell(unsafe {  <Fixture_15>::default()
     })
 }
 
@@ -614,42 +630,6 @@ pub unsafe fn __cpp2rust_init_globals() {
     *World_16_get();
 }
 
-
-// ---------------------------------------------------------------------------
-// The module's own virtual members, de-virtualised as their shipped bodies.
-// cpp2rust leaves a virtual inline member of the module's own class as a
-// method call with no body; these are `ABSTRACT.H:96-139`'s bodies.
-// ---------------------------------------------------------------------------
-
-impl AbstractClass {
-    /// `ABSTRACT.H:96`: the virtual name is the empty string.
-    pub unsafe fn Name(&self) -> *const c_char {
-        b"\0".as_ptr() as *const c_char
-    }
-
-    /// `ABSTRACT.H:97`: the base owner is `HOUSE_NONE`.
-    pub unsafe fn Owner(&self) -> HousesType {
-        HousesType_HOUSE_NONE
-    }
-
-    /// `ABSTRACT.H:111`: the virtual centre coordinate is the object's `Coord`.
-    pub unsafe fn Center_Coord(&self) -> u32 {
-        self.Coord
-    }
-
-    /// `ABSTRACT.H:112`: the virtual target coordinate is the same point.
-    pub unsafe fn Target_Coord(&self) -> u32 {
-        self.Coord
-    }
-
-    /// `ABSTRACT.H:129`: the base refuses nothing.
-    pub unsafe fn Can_Enter_Cell(&self, _cell: i16, _facing: FacingType) -> MoveType {
-        MoveType_MOVE_OK
-    }
-
-    /// `ABSTRACT.H:134`: the base has no AI.
-    pub unsafe fn AI(&mut self) {}
-}
 
 // ---------------------------------------------------------------------------
 // Stable names for the lowered closure. cpp2rust numbers functions per

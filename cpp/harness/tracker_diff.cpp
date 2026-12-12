@@ -39,7 +39,7 @@
 // The crate's C ABI.
 extern "C" {
 void cnc_tracker_setup(int scenario);
-void cnc_tracker_detach(long target, int all);
+void cnc_tracker_detach(int target, int all);
 const TrackerRecord *cnc_tracker_record();
 int cnc_tracker_trigger_id(int index);
 int cnc_tracker_trigger_alive(int index);

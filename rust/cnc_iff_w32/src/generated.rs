@@ -1,4 +1,20 @@
 use std::ffi::{c_char, c_void};
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
@@ -11,7 +27,7 @@ unsafe impl<T> Sync for Files_0_SyncCell<T> {}
 unsafe impl<T> Send for Files_0_SyncCell<T> {}
 
 unsafe fn __static_init_Files_0() -> Files_0_SyncCell<[*mut c_void; 16]> {
-    Files_0_SyncCell(unsafe {  [std::ptr::null_mut(); 16] 
+    Files_0_SyncCell(unsafe {  [std::ptr::null_mut(); 16]
     })
 }
 
@@ -44,7 +60,7 @@ unsafe impl<T> Sync for OpenCalls_1_SyncCell<T> {}
 unsafe impl<T> Send for OpenCalls_1_SyncCell<T> {}
 
 unsafe fn __static_init_OpenCalls_1() -> OpenCalls_1_SyncCell<i32> {
-    OpenCalls_1_SyncCell(unsafe {  0 
+    OpenCalls_1_SyncCell(unsafe {  0
     })
 }
 
@@ -65,12 +81,12 @@ pub unsafe fn OpenCalls_1_get_mut() -> &'static mut i32 {
     let cell = OpenCalls_1.get_or_init(|| unsafe { __static_init_OpenCalls_1() });
     &mut (*(cell as *const OpenCalls_1_SyncCell<i32> as *mut OpenCalls_1_SyncCell<i32>)).0
 }
-pub unsafe fn Reverse_Long(mut number: i64) -> i64 {
-    let mut n: u64 = (number as u64);
-    let mut r: u64 = ((((((n) & (255_u64)) << (24)) | (((n) & (65280_u64)) << (8)))
-        | (((n) & (16711680_u64)) >> (8)))
-        | (((n) & (4278190080_u64)) >> (24)));
-    return (r as i64);
+pub unsafe fn Reverse_Long(mut number: i32) -> i32 {
+    let mut n: u32 = (number as u32);
+    let mut r: u32 = (((((((n as u64) & (255_u64)) << (24)) | (((n as u64) & (65280_u64)) << (8)))
+        | (((n as u64) & (16711680_u64)) >> (8)))
+        | (((n as u64) & (4278190080_u64)) >> (24))) as u32);
+    return (r as i32);
 }
 pub unsafe fn Open_File(mut file_name: *const c_char, mut mode: i32) -> i32 {
     let mut f: *mut c_void = std::ptr::null_mut();
@@ -112,49 +128,49 @@ pub unsafe fn Close_File(mut handle: i32) {
             std::ptr::null_mut();
     }
 }
-pub unsafe fn Read_File(mut handle: i32, mut buf: *mut c_void, mut bytes: u64) -> i64 {
+pub unsafe fn Read_File(mut handle: i32, mut buf: *mut c_void, mut bytes: u32) -> i32 {
     if (((handle) < (0)) || ((handle) >= (16)))
         || (!(!((*Files_0_get_mut())[(handle) as usize])
             .is_null()))
     {
-        return ((0) as i64);
+        return (0);
     }
     return ((cnc_fread(
         buf,
         1_usize,
         (bytes as usize),
         (*Files_0_get_mut())[(handle) as usize],
-    )) as i64);
+    )) as i32);
 }
-pub unsafe fn Write_File(mut handle: i32, mut buf: *const c_void, mut bytes: u64) -> i64 {
+pub unsafe fn Write_File(mut handle: i32, mut buf: *const c_void, mut bytes: u32) -> i32 {
     if (((handle) < (0)) || ((handle) >= (16)))
         || (!(!((*Files_0_get_mut())[(handle) as usize])
             .is_null()))
     {
-        return ((0) as i64);
+        return (0);
     }
     return ((cnc_fwrite(
         buf,
         1_usize,
         (bytes as usize),
         (*Files_0_get_mut())[(handle) as usize],
-    )) as i64);
+    )) as i32);
 }
-pub unsafe fn Seek_File(mut handle: i32, mut offset: i64, mut starting: i32) -> u64 {
+pub unsafe fn Seek_File(mut handle: i32, mut offset: i32, mut starting: i32) -> u32 {
     if (((handle) < (0)) || ((handle) >= (16)))
         || (!(!((*Files_0_get_mut())[(handle) as usize])
             .is_null()))
     {
-        return ((0) as u64);
+        return ((0) as u32);
     }
     cnc_fseek(
         (*Files_0_get_mut())[(handle) as usize],
-        offset as i64,
+        (offset as i64) as i64,
         starting,
     );
     return ((cnc_ftell(
         (*Files_0_get_mut())[(handle) as usize],
-    ) as i64) as u64);
+    ) as i64) as u32);
 }
 pub unsafe fn CNC_IFF_W32_Reset() {
     let mut i: i32 = 0_i32;
@@ -177,21 +193,37 @@ pub unsafe fn CNC_IFF_W32_Reset() {
 pub unsafe fn CNC_IFF_W32_OpenCalls() -> i32 {
     return (*OpenCalls_1_get_mut());
 }
-pub unsafe fn MIN_10(mut a: u64, mut b: u64) -> u64 {
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+pub unsafe fn MIN_10(mut a: u32, mut b: u32) -> u32 {
     return if ((b) < (a)) { b } else { a };
 }
 pub unsafe fn Open_Iff_File(mut filename: *const c_char) -> i32 {
     let mut fh: i32 = 0_i32;
-    let mut type_: i64 = 0_i64;
+    let mut type_: i32 = 0_i32;
     fh = (unsafe { Open_File(filename, 1) });
-    (unsafe { Read_File(fh, ((&mut type_ as *mut i64) as *mut c_void), 4_u64) });
+    (unsafe { Read_File(fh, ((&mut type_ as *mut i32) as *mut c_void), 4_u32) });
     if ((type_)
-        == (((((('M' as c_char) as i64) << (24))
-            | ((('R' as c_char) as i64) << (16)))
-            | ((('O' as c_char) as i64) << (8)))
-            | (('F' as c_char) as i64)))
+        == (((((('M' as c_char) as i32) << (24))
+            | ((('R' as c_char) as i32) << (16)))
+            | ((('O' as c_char) as i32) << (8)))
+            | (('F' as c_char) as i32)))
     {
-        (unsafe { Seek_File(fh, 4_i64, 1) });
+        (unsafe { Seek_File(fh, 4_i32, 1) });
     } else {
         (unsafe { Close_File(fh) });
         fh = -1_i32;
@@ -203,83 +235,87 @@ pub unsafe fn Close_Iff_File(mut fh: i32) {
         (unsafe { Close_File(fh) });
     }
 }
-pub unsafe fn Get_Iff_Chunk_Size(mut fh: i32, mut id: i64) -> u64 {
-    let mut form: i64 = 0_i64;
-    let mut chunksize: i64 = 0_i64;
+pub unsafe fn Get_Iff_Chunk_Size(mut fh: i32, mut id: i32) -> u32 {
+    let mut form: i32 = 0_i32;
+    let mut chunksize: i32 = 0_i32;
     let mut first_iteration: c_char = (0 as c_char);
     first_iteration = (1 as c_char);
     'loop_: while true {
-        if ((unsafe { Read_File(fh, ((&mut form as *mut i64) as *mut c_void), 4_u64) })
+        if (((unsafe { Read_File(fh, ((&mut form as *mut i32) as *mut c_void), 4_u32) })
+            as i64)
             != (4_i64))
             && (!(first_iteration != 0))
         {
             break;
         }
-        if ((unsafe {
+        if (((unsafe {
             Read_File(
                 fh,
-                (((&mut chunksize as *mut i64) as *mut c_char) as *mut c_void),
-                4_u64,
+                (((&mut chunksize as *mut i32) as *mut c_char) as *mut c_void),
+                4_u32,
             )
-        }) != (4_i64))
+        }) as i64)
+            != (4_i64))
             && (!(first_iteration != 0))
         {
             break;
         }
         chunksize = (unsafe { Reverse_Long(chunksize) });
         if ((id) == (form)) {
-            (unsafe { Seek_File(fh, -8_i64, 1) });
-            return ((chunksize) as u64);
+            (unsafe { Seek_File(fh, (-8_i64 as i32), 1) });
+            return ((chunksize) as u32);
         } else {
             if (first_iteration != 0) {
-                (unsafe { Seek_File(fh, 12_i64, 0) });
+                (unsafe { Seek_File(fh, 12_i32, 0) });
                 first_iteration = (0 as c_char);
             } else {
-                chunksize = (((chunksize) + (1_i64)) & (4294967294_i64));
+                chunksize = (((((chunksize) + (1)) as i64) & (4294967294_i64)) as i32);
                 (unsafe { Seek_File(fh, chunksize, 1) });
             }
         };
     }
-    return ((0_i64) as u64);
+    return ((0_i64) as u32);
 }
 pub unsafe fn Read_Iff_Chunk(
     mut fh: i32,
-    mut id: i64,
+    mut id: i32,
     mut buffer: *mut c_void,
-    mut maxsize: u64,
-) -> u64 {
-    let mut form: i64 = 0_i64;
-    let mut chunksize: u64 = 0_u64;
+    mut maxsize: u32,
+) -> u32 {
+    let mut form: i32 = 0_i32;
+    let mut chunksize: u32 = 0_u32;
     let mut first_iteration: c_char = (0 as c_char);
     first_iteration = (1 as c_char);
     'loop_: while true {
-        if ((unsafe { Read_File(fh, ((&mut form as *mut i64) as *mut c_void), 4_u64) })
+        if (((unsafe { Read_File(fh, ((&mut form as *mut i32) as *mut c_void), 4_u32) })
+            as i64)
             != (4_i64))
             && (!(first_iteration != 0))
         {
             break;
         }
-        if ((unsafe {
+        if (((unsafe {
             Read_File(
                 fh,
-                (((&mut chunksize as *mut u64) as *mut c_char) as *mut c_void),
-                4_u64,
+                (((&mut chunksize as *mut u32) as *mut c_char) as *mut c_void),
+                4_u32,
             )
-        }) != (4_i64))
+        }) as i64)
+            != (4_i64))
             && (!(first_iteration != 0))
         {
             break;
         }
-        chunksize = ((unsafe { Reverse_Long((chunksize as i64)) }) as u64);
+        chunksize = ((unsafe { Reverse_Long((chunksize as i32)) }) as u32);
         if ((id) == (form)) {
             maxsize = (unsafe { MIN_10(maxsize, chunksize) });
             (unsafe { Read_File(fh, buffer, maxsize) });
-            chunksize = (((chunksize).wrapping_add(1_u64)) & (4294967294_u64));
+            chunksize = (((((chunksize).wrapping_add(1_u32)) as i64) & (4294967294_i64)) as u32);
             if ((maxsize) < (chunksize)) {
                 (unsafe {
                     Seek_File(
                         fh,
-                        (((chunksize).wrapping_sub(maxsize)) as i64),
+                        (((chunksize).wrapping_sub(maxsize)) as i32),
                         1,
                     )
                 });
@@ -287,30 +323,31 @@ pub unsafe fn Read_Iff_Chunk(
             return (maxsize);
         } else {
             if (first_iteration != 0) {
-                (unsafe { Seek_File(fh, 12_i64, 0) });
+                (unsafe { Seek_File(fh, 12_i32, 0) });
                 first_iteration = (0 as c_char);
             } else {
-                chunksize = (((chunksize).wrapping_add(1_u64)) & (4294967294_u64));
-                (unsafe { Seek_File(fh, (chunksize as i64), 1) });
+                chunksize =
+                    (((((chunksize).wrapping_add(1_u32)) as i64) & (4294967294_i64)) as u32);
+                (unsafe { Seek_File(fh, (chunksize as i32), 1) });
             }
         };
     }
-    return ((0_i64) as u64);
+    return ((0_i64) as u32);
 }
 pub unsafe fn Write_Iff_Chunk(
     mut file: i32,
-    mut id: i64,
+    mut id: i32,
     mut buffer: *mut c_void,
-    mut length: i64,
+    mut length: i32,
 ) {
-    let mut pos: i64 = 0_i64;
-    let mut oldpos: i64 = 0_i64;
-    let mut endpos: i64 = 0_i64;
-    let mut value: i64 = 0_i64;
+    let mut pos: i32 = 0_i32;
+    let mut oldpos: i32 = 0_i32;
+    let mut endpos: i32 = 0_i32;
+    let mut value: i32 = 0_i32;
     let mut odd: i32 = 0_i32;
     let mut pad: c_char = (0 as c_char);
-    pos = ((unsafe { Seek_File(file, 0_i64, 1) }) as i64);
-    endpos = ((unsafe { Seek_File(file, 0_i64, 2) }) as i64);
+    pos = ((unsafe { Seek_File(file, 0_i32, 1) }) as i32);
+    endpos = ((unsafe { Seek_File(file, 0_i32, 2) }) as i32);
     (unsafe { Seek_File(file, pos, 0) });
     if (length != 0) {
         value = id;
@@ -318,50 +355,50 @@ pub unsafe fn Write_Iff_Chunk(
         (unsafe {
             Write_File(
                 file,
-                ((&mut value as *mut i64) as *const c_void),
-                4_u64,
+                ((&mut value as *mut i32) as *const c_void),
+                4_u32,
             )
         });
-        oldpos = ((unsafe { Seek_File(file, 0_i64, 1) }) as i64);
+        oldpos = ((unsafe { Seek_File(file, 0_i32, 1) }) as i32);
         (unsafe {
             Write_File(
                 file,
-                ((&mut value as *mut i64) as *const c_void),
-                4_u64,
+                ((&mut value as *mut i32) as *const c_void),
+                4_u32,
             )
         });
-        (unsafe { Write_File(file, (buffer).cast_const(), (length as u64)) });
-        pos = ((unsafe { Seek_File(file, 0_i64, 1) }) as i64);
+        (unsafe { Write_File(file, (buffer).cast_const(), (length as u32)) });
+        pos = ((unsafe { Seek_File(file, 0_i32, 1) }) as i32);
         if (odd != 0) {
             (unsafe {
                 Write_File(
                     file,
                     ((&mut pad as *mut c_char) as *const c_void),
-                    1_u64,
+                    1_u32,
                 )
             });
         }
         (unsafe { Seek_File(file, oldpos, 0) });
-        value = (unsafe { Reverse_Long((((pos) - (oldpos)) - (4_i64))) });
+        value = (unsafe { Reverse_Long((((pos) - (oldpos)) - (4))) });
         (unsafe {
             Write_File(
                 file,
-                ((&mut value as *mut i64) as *const c_void),
-                4_u64,
+                ((&mut value as *mut i32) as *const c_void),
+                4_u32,
             )
         });
         if ((endpos) < (pos)) {
-            (unsafe { Seek_File(file, 4_i64, 0) });
-            value = (unsafe { Reverse_Long((((pos) + (odd as i64)) - (8_i64))) });
+            (unsafe { Seek_File(file, 4_i32, 0) });
+            value = (unsafe { Reverse_Long((((pos) + (odd)) - (8))) });
             (unsafe {
                 Write_File(
                     file,
-                    ((&mut value as *mut i64) as *const c_void),
-                    4_u64,
+                    ((&mut value as *mut i32) as *const c_void),
+                    4_u32,
                 )
             });
         }
-        (unsafe { Seek_File(file, 0_i64, 2) });
+        (unsafe { Seek_File(file, 0_i32, 2) });
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {

@@ -20,7 +20,7 @@ impl Default for FileClass {
         unsafe {
             {
                 let mut __v: FileClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -96,7 +96,7 @@ impl Default for GadgetClass {
         unsafe {
             {
                 let mut __v: GadgetClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -261,7 +261,7 @@ impl Default for AllSurfacesClass {
         unsafe {
             {
                 let mut __v: AllSurfacesClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -389,7 +389,7 @@ unsafe impl<T> Sync for record_0_SyncCell<T> {}
 unsafe impl<T> Send for record_0_SyncCell<T> {}
 
 unsafe fn __static_init_record_0() -> record_0_SyncCell<MpgsetStubRecord> {
-    record_0_SyncCell(unsafe {  <MpgsetStubRecord>::default() 
+    record_0_SyncCell(unsafe {  <MpgsetStubRecord>::default()
     })
 }
 
@@ -422,7 +422,7 @@ unsafe impl<T> Sync for KeyboardInstance_10_SyncCell<T> {}
 unsafe impl<T> Send for KeyboardInstance_10_SyncCell<T> {}
 
 unsafe fn __static_init_KeyboardInstance_10() -> KeyboardInstance_10_SyncCell<KeyboardClass> {
-    KeyboardInstance_10_SyncCell(unsafe {  <KeyboardClass>::default() 
+    KeyboardInstance_10_SyncCell(unsafe {  <KeyboardClass>::default()
     })
 }
 
@@ -455,7 +455,7 @@ unsafe impl<T> Sync for SeenBuffStorage_11_SyncCell<T> {}
 unsafe impl<T> Send for SeenBuffStorage_11_SyncCell<T> {}
 
 unsafe fn __static_init_SeenBuffStorage_11() -> SeenBuffStorage_11_SyncCell<[c_char; 8]> {
-    SeenBuffStorage_11_SyncCell(unsafe {  [(0 as c_char); 8] 
+    SeenBuffStorage_11_SyncCell(unsafe {  [(0 as c_char); 8]
     })
 }
 
@@ -488,7 +488,7 @@ unsafe impl<T> Sync for CCPalette_4_SyncCell<T> {}
 unsafe impl<T> Send for CCPalette_4_SyncCell<T> {}
 
 unsafe fn __static_init_CCPalette_4() -> CCPalette_4_SyncCell<PaletteClass> {
-    CCPalette_4_SyncCell(unsafe {  <PaletteClass>::default() 
+    CCPalette_4_SyncCell(unsafe {  <PaletteClass>::default()
     })
 }
 
@@ -521,7 +521,7 @@ unsafe impl<T> Sync for VisiblePage_5_SyncCell<T> {}
 unsafe impl<T> Send for VisiblePage_5_SyncCell<T> {}
 
 unsafe fn __static_init_VisiblePage_5() -> VisiblePage_5_SyncCell<GraphicBufferClass> {
-    VisiblePage_5_SyncCell(unsafe {  <GraphicBufferClass>::default() 
+    VisiblePage_5_SyncCell(unsafe {  <GraphicBufferClass>::default()
     })
 }
 
@@ -554,10 +554,10 @@ unsafe impl<T> Sync for SeenBuff_6_SyncCell<T> {}
 unsafe impl<T> Send for SeenBuff_6_SyncCell<T> {}
 
 unsafe fn __static_init_SeenBuff_6() -> SeenBuff_6_SyncCell<*mut c_void> {
-    SeenBuff_6_SyncCell(unsafe { 
+    SeenBuff_6_SyncCell(unsafe {
         ((*SeenBuffStorage_11_get_mut()).as_mut_ptr()
             as *mut c_void)
-    
+
     })
 }
 
@@ -590,10 +590,10 @@ unsafe impl<T> Sync for Keyboard_7_SyncCell<T> {}
 unsafe impl<T> Send for Keyboard_7_SyncCell<T> {}
 
 unsafe fn __static_init_Keyboard_7() -> Keyboard_7_SyncCell<*mut KeyboardClass> {
-    Keyboard_7_SyncCell(unsafe { 
+    Keyboard_7_SyncCell(unsafe {
         (&raw mut (*KeyboardInstance_10_get_mut())
             as *mut KeyboardClass)
-    
+
     })
 }
 
@@ -626,7 +626,7 @@ unsafe impl<T> Sync for Theme_8_SyncCell<T> {}
 unsafe impl<T> Send for Theme_8_SyncCell<T> {}
 
 unsafe fn __static_init_Theme_8() -> Theme_8_SyncCell<ThemeClass> {
-    Theme_8_SyncCell(unsafe {  <ThemeClass>::default() 
+    Theme_8_SyncCell(unsafe {  <ThemeClass>::default()
     })
 }
 
@@ -659,13 +659,13 @@ unsafe impl<T> Sync for AllSurfaces_9_SyncCell<T> {}
 unsafe impl<T> Send for AllSurfaces_9_SyncCell<T> {}
 
 unsafe fn __static_init_AllSurfaces_9() -> AllSurfaces_9_SyncCell<AllSurfacesClass> {
-    AllSurfaces_9_SyncCell(unsafe { 
+    AllSurfaces_9_SyncCell(unsafe {
         {
             let mut __v: AllSurfacesClass = std::mem::zeroed();
-            
+
             __v
         }
-    
+
     })
 }
 
@@ -1080,7 +1080,7 @@ pub unsafe fn Dialog(this: *mut Self) {
         let mut origDevice: *mut c_char = std::ptr::null_mut();
         let mut commands: *mut GadgetClass = std::ptr::null_mut();
         let mut okaybtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct_1(&raw mut okaybtn, 
+    TextButtonClass::construct_1(&raw mut okaybtn,
                 (anon_27_BUTTON_OKAY as i32),
                 100,
                 4,
@@ -1090,7 +1090,7 @@ pub unsafe fn Dialog(this: *mut Self) {
                 d_okay_h
             );
         let mut testbtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct_2(&raw mut testbtn, 
+    TextButtonClass::construct_2(&raw mut testbtn,
                 (anon_27_BUTTON_TEST as i32),
                 c"Test".as_ptr(),
                 4,
@@ -1100,7 +1100,7 @@ pub unsafe fn Dialog(this: *mut Self) {
                 d_test_h
             );
         let mut cancelbtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct_1(&raw mut cancelbtn, 
+    TextButtonClass::construct_1(&raw mut cancelbtn,
                 (anon_27_BUTTON_CANCEL as i32),
                 101,
                 4,
@@ -1110,7 +1110,7 @@ pub unsafe fn Dialog(this: *mut Self) {
                 d_cancel_h
             );
         let mut method: ListClass = std::mem::zeroed();
-    ListClass::construct(&raw mut method, 
+    ListClass::construct(&raw mut method,
                 (anon_27_BUTTON_METHOD as i32),
                 d_method_x,
                 d_method_y,

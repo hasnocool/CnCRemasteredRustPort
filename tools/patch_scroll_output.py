@@ -101,7 +101,7 @@ def assert_shape(text: str) -> None:
             "own fields")
 
     timer = struct_body(text, "CDTimerClass_SystemTimerClass_")
-    if re.search(r"\n\s*pub DelayTime: u64,", timer) is None:
+    if re.search(r"\n\s*pub DelayTime: u32,", timer) is None:  # cnc_long pin: unsigned long -> u32
         raise SystemExit(
             "patch_scroll_output: the timer does not carry the shipped DelayTime")
     if "(*this).DelayTime = set;" not in text:
@@ -129,10 +129,10 @@ def assert_shape(text: str) -> None:
         r"unsafe fn Init_IO\(&mut self\) \{(.*?)\n    \}", scroll_impl, re.S)
     if init is None:
         raise SystemExit("patch_scroll_output: ScrollClass::Init_IO is missing")
-    if "0_u64" not in init.group(1):
+    if "0_u32" not in init.group(1):
         raise SystemExit(
             "patch_scroll_output: Init_IO does not reset the counter to 0")
-    if init.group(1).find("0_u64") > init.group(1).find("self.Init_IO()"):
+    if init.group(1).find("0_u32") > init.group(1).find("self.Init_IO()"):
         raise SystemExit(
             "patch_scroll_output: Init_IO calls the base before resetting")
 
@@ -170,7 +170,7 @@ def restore_constructor(text: str) -> str:
         (unsafe {
             CDTimerClass_SystemTimerClass_::operator_assign_3(
                 &raw mut (*Counter_0_get_mut()),
-                1_u64,
+                1_u32,
             )
         });
         (*this).Inertia = 0;

@@ -1,16 +1,21 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 /* $Header: g:/library/wwlib32/file/rcs/load.cpp 1.4 1994/04/22 12:42:21 scott_bowen Exp $ */
@@ -66,7 +71,7 @@
  * HISTORY:                                                                *
  *   06/24/1991 JLB : Created.                                             *
  *=========================================================================*/
-unsigned long __cdecl Load_Data(char const *name, void *ptr, unsigned long size)
+cnc_ulong __cdecl Load_Data(char const *name, void *ptr, cnc_ulong size)
 {
 	int fd;
 
@@ -96,7 +101,7 @@ unsigned long __cdecl Load_Data(char const *name, void *ptr, unsigned long size)
  * HISTORY:                                                                *
  *   07/05/1992 JLB : Created.                                             *
  *=========================================================================*/
-unsigned long __cdecl Write_Data(char const *name, void *ptr, unsigned long size)
+cnc_ulong __cdecl Write_Data(char const *name, void *ptr, cnc_ulong size)
 {
 	int fd;
 
@@ -131,7 +136,7 @@ unsigned long __cdecl Write_Data(char const *name, void *ptr, unsigned long size
 void * __cdecl Load_Alloc_Data(char const *name, MemoryFlagType flags)
 {
 	int	fd;		// Working file handle.
-	unsigned long	size;		// Size of the file to load.
+	cnc_ulong	size;		// Size of the file to load.
 	void	*buffer;	// Buffer to hold the file.
 
 	fd = Open_File(name, READ);
@@ -161,7 +166,7 @@ void * __cdecl Load_Alloc_Data(char const *name, MemoryFlagType flags)
  *   05/28/1991  CY : Created.                                             *
  *   06/26/1991 JLB : Handles load & uncompress to same buffer.            *
  *=========================================================================*/
-unsigned long __cdecl Load_Uncompress(char const *file, BufferClass& uncomp_buff, BufferClass& dest_buff, void *reserved_data)
+cnc_ulong __cdecl Load_Uncompress(char const *file, BufferClass& uncomp_buff, BufferClass& dest_buff, void *reserved_data)
 {
 	int	fd;				// Source file handle.
 	unsigned int	isize=0;			// Size of the file.
@@ -188,7 +193,7 @@ unsigned long __cdecl Load_Uncompress(char const *file, BufferClass& uncomp_buff
 	skipsize = *(((short *)uncomp_ptr) + 3);
 
 	if (reserved_data && skipsize) {
-		Read_File(fd, reserved_data, (unsigned long) skipsize);
+		Read_File(fd, reserved_data, (cnc_ulong) skipsize);
 	} else {
 		Seek_File(fd, skipsize, SEEK_CUR);
 	}
@@ -211,7 +216,7 @@ unsigned long __cdecl Load_Uncompress(char const *file, BufferClass& uncomp_buff
 	/*======================================================================*/
 	/*	Read in the main compressed part of the file.								*/
 	/*======================================================================*/
-	Read_File(fd, newuncomp_ptr + 8, (unsigned long)isize);
+	Read_File(fd, newuncomp_ptr + 8, (cnc_ulong)isize);
 	Close_File(fd);
 
 	/*======================================================================*/
@@ -236,7 +241,7 @@ unsigned long __cdecl Load_Uncompress(char const *file, BufferClass& uncomp_buff
  *   05/28/1991  CY : Created.                                             *
  *   06/26/1991 JLB : Handles load & uncompress to same buffer.            *
  *=========================================================================*/
-unsigned long __cdecl Load_Uncompress(char const *file, BuffType uncomp_buff, BuffType dest_buff, void *reserved_data)
+cnc_ulong __cdecl Load_Uncompress(char const *file, BuffType uncomp_buff, BuffType dest_buff, void *reserved_data)
 {
 	int	fd;				// Source file handle.
 	unsigned int	isize;			// Size of the file.
@@ -268,7 +273,7 @@ unsigned long __cdecl Load_Uncompress(char const *file, BuffType uncomp_buff, Bu
 	#endif
 
 	if (reserved_data && skipsize) {
-		Read_File(fd, reserved_data, (unsigned long) skipsize);
+		Read_File(fd, reserved_data, (cnc_ulong) skipsize);
 	} else {
 		Seek_File(fd, skipsize, SEEK_CUR);
 	}
@@ -296,7 +301,7 @@ unsigned long __cdecl Load_Uncompress(char const *file, BuffType uncomp_buff, Bu
 	/*
 	**	Read in the main compressed part of the file.
 	*/
-	Read_File(fd, newuncomp_ptr + 8, (unsigned long)isize);
+	Read_File(fd, newuncomp_ptr + 8, (cnc_ulong)isize);
 	Close_File(fd);
 
 	return(Uncompress_Data(newuncomp_ptr, Get_Buff(dest_buff)));
@@ -322,11 +327,11 @@ unsigned long __cdecl Load_Uncompress(char const *file, BuffType uncomp_buff, Bu
  * HISTORY:                                                                *
  *   09/17/1993 JLB : Created.                                             *
  *=========================================================================*/
-unsigned long __cdecl Uncompress_Data(void const *src, void *dst)
+cnc_ulong __cdecl Uncompress_Data(void const *src, void *dst)
 {
 	unsigned int					skip;			// Number of leading data to skip.
 	CompressionType	method;		// Compression method used.
-	unsigned long					uncomp_size=NULL;
+	cnc_ulong					uncomp_size=NULL;
 
 	if (!src || !dst) return(NULL);
 
@@ -343,7 +348,7 @@ unsigned long __cdecl Uncompress_Data(void const *src, void *dst)
 		skip = Reverse_Word(skip);
 	#endif
 	method = (CompressionType) ((CompHeaderType*)src)->Method;
-	src = Add_Long_To_Pointer((void *)src, (long)sizeof(CompHeaderType) + (long)skip);
+	src = Add_Long_To_Pointer((void *)src, (cnc_long)sizeof(CompHeaderType) + (cnc_long)skip);
 
 	switch (method) {
 
@@ -359,7 +364,7 @@ unsigned long __cdecl Uncompress_Data(void const *src, void *dst)
 			break;
 
 		case LCW:
-			LCW_Uncompress((void *) src, (void *) dst, (unsigned long) uncomp_size);
+			LCW_Uncompress((void *) src, (void *) dst, (cnc_ulong) uncomp_size);
 			break;
 
 	}

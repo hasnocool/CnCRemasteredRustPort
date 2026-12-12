@@ -6,6 +6,14 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub type DirType = u8;
 pub const DirType_DIR_MIN: DirType = 0;
 pub const DirType_DIR_N: DirType = 0;
@@ -384,10 +392,10 @@ pub struct MonoClass {
     pub LastAttrib: i32,
     pub LastCursorX: i32,
     pub LastCursorY: i32,
-    pub LastPrintfA: i64,
-    pub LastPrintfB: i64,
-    pub LastPrintfC: i64,
-    pub LastPrintfD: i64,
+    pub LastPrintfA: i32,
+    pub LastPrintfB: i32,
+    pub LastPrintfC: i32,
+    pub LastPrintfD: i32,
 }
 impl MonoClass {
     pub unsafe fn Enable() {
@@ -421,10 +429,10 @@ impl MonoClass {
     pub unsafe fn Printf(
         this: *mut Self,
         mut text: *const libc::c_char,
-        mut a: i64,
-        mut b: i64,
-        mut c: i64,
-        mut d: i64,
+        mut a: i32,
+        mut b: i32,
+        mut c: i32,
+        mut d: i32,
     ) {
         (*this).PrintfCalls.postfix_inc();
         (*this).LastPrintfA = a;
@@ -445,10 +453,10 @@ impl DefaultConstructibleUnsafe for MonoClass {
         (&raw mut (*this).LastAttrib).write(0_i32);
         (&raw mut (*this).LastCursorX).write(0_i32);
         (&raw mut (*this).LastCursorY).write(0_i32);
-        (&raw mut (*this).LastPrintfA).write(0_i64);
-        (&raw mut (*this).LastPrintfB).write(0_i64);
-        (&raw mut (*this).LastPrintfC).write(0_i64);
-        (&raw mut (*this).LastPrintfD).write(0_i64);
+        (&raw mut (*this).LastPrintfA).write(0_i32);
+        (&raw mut (*this).LastPrintfB).write(0_i32);
+        (&raw mut (*this).LastPrintfC).write(0_i32);
+        (&raw mut (*this).LastPrintfD).write(0_i32);
         (*this).X = (0 as libc::c_char);
         (*this).Y = (0 as libc::c_char);
         (*this).Attrib = (0 as libc::c_char);
@@ -459,10 +467,10 @@ impl DefaultConstructibleUnsafe for MonoClass {
         (*this).LastAttrib = 0;
         (*this).LastCursorX = 0;
         (*this).LastCursorY = 0;
-        (*this).LastPrintfA = 0_i64;
-        (*this).LastPrintfB = 0_i64;
-        (*this).LastPrintfC = 0_i64;
-        (*this).LastPrintfD = 0_i64;
+        (*this).LastPrintfA = 0;
+        (*this).LastPrintfB = 0;
+        (*this).LastPrintfC = 0;
+        (*this).LastPrintfD = 0;
     }
 }
 impl Default for MonoClass {
@@ -914,23 +922,23 @@ impl Keyboard {
 )]
 #[cpp_from(BaseTimerEnum, construct, value)]
 pub struct CountDownTimerClass {
-    pub Remaining: i64,
+    pub Remaining: i32,
     pub SetCalls: i32,
     pub TimerKind: BaseTimerEnum,
 }
 impl CountDownTimerClass {
     pub unsafe fn construct(this: *mut Self, mut timer: BaseTimerEnum) {
-        (&raw mut (*this).Remaining).write(0_i64);
+        (&raw mut (*this).Remaining).write(0_i32);
         (&raw mut (*this).SetCalls).write(0_i32);
         (&raw mut (*this).TimerKind).write(0_u32);
-        (*this).Remaining = 0_i64;
+        (*this).Remaining = 0;
         (*this).SetCalls = 0;
         (*this).TimerKind = timer;
     }
-    pub unsafe fn Time(this: *mut Self) -> i64 {
+    pub unsafe fn Time(this: *mut Self) -> i32 {
         return (*this).Remaining;
     }
-    pub unsafe fn Set(this: *mut Self, mut set: i64) {
+    pub unsafe fn Set(this: *mut Self, mut set: i32) {
         (*this).Remaining = set;
         (*this).SetCalls.postfix_inc();
     }
@@ -987,13 +995,13 @@ pub unsafe fn Sound_Callback_35() {
 pub unsafe fn GDI_Ending_36() {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut StubGdiEndingCalls_28)).postfix_inc();
 }
-pub unsafe fn Heap_Size_37(mut flag: MemoryFlagType) -> i64 {
+pub unsafe fn Heap_Size_37(mut flag: MemoryFlagType) -> i32 {
     return (*std::cell::LazyCell::force_mut(&mut *&raw mut StubHeapSize_29));
 }
-pub unsafe fn Ram_Free_38(mut flag: MemoryFlagType) -> i64 {
+pub unsafe fn Ram_Free_38(mut flag: MemoryFlagType) -> i32 {
     return (*std::cell::LazyCell::force_mut(&mut *&raw mut StubRamFree_30));
 }
-pub unsafe fn Total_Ram_Free_39(mut flag: MemoryFlagType) -> i64 {
+pub unsafe fn Total_Ram_Free_39(mut flag: MemoryFlagType) -> i32 {
     return (*std::cell::LazyCell::force_mut(&mut *&raw mut StubTotalRamFree_31));
 }
 pub unsafe fn Coord_Move_40(mut start: u32, mut facing: DirType, mut distance: u16) -> u32 {
@@ -1114,12 +1122,11 @@ pub static mut StubExplosionWarhead_27: std::cell::LazyCell<WarheadType> =
     std::cell::LazyCell::new(|| unsafe { WarheadType_WARHEAD_NONE });
 pub static mut StubGdiEndingCalls_28: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0 });
-pub static mut StubHeapSize_29: std::cell::LazyCell<i64> =
-    std::cell::LazyCell::new(|| unsafe { 0_i64 });
-pub static mut StubRamFree_30: std::cell::LazyCell<i64> =
-    std::cell::LazyCell::new(|| unsafe { 0_i64 });
-pub static mut StubTotalRamFree_31: std::cell::LazyCell<i64> =
-    std::cell::LazyCell::new(|| unsafe { 0_i64 });
+pub static mut StubHeapSize_29: std::cell::LazyCell<i32> =
+    std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut StubRamFree_30: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut StubTotalRamFree_31: std::cell::LazyCell<i32> =
+    std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut StubSetLogicPageCalls_32: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut StubAircraftConstructCalls_7: std::cell::LazyCell<i32> =
@@ -1156,6 +1163,10 @@ pub static mut CheckCalls_17: std::cell::LazyCell<i32> = std::cell::LazyCell::ne
 pub static mut GetCalls_18: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut CheckResult_19: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut GetResult_20: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 pub unsafe fn Debug_Key_65(mut input: u32) {
     if (!(input != 0)) || (((input) & (KeyNumType_KN_BUTTON as u32)) != 0) {
         return;
@@ -1916,7 +1927,7 @@ pub unsafe fn Self_Regulate_70() {
         (unsafe {
             CountDownTimerClass::Set(
                 &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut DebugTimer_71)),
-                60_i64,
+                60,
             )
         });
         if ((unsafe { MonoClass::Is_Enabled() }) != 0) {
@@ -1975,9 +1986,9 @@ pub unsafe fn Self_Regulate_70() {
                         });
                         (unsafe { MonoClass::Set_Cursor(&raw mut (*mono), 0, 20) });
                         (unsafe {
-                            let _b: i64 = (unsafe { Ram_Free_38(MemoryFlagType_MEM_NORMAL) });
-                            let _c: i64 = (unsafe { Total_Ram_Free_39(MemoryFlagType_MEM_NORMAL) });
-                            let _d: i64 =
+                            let _b: i32 = (unsafe { Ram_Free_38(MemoryFlagType_MEM_NORMAL) });
+                            let _c: i32 = (unsafe { Total_Ram_Free_39(MemoryFlagType_MEM_NORMAL) });
+                            let _d: i32 =
                                 ((unsafe { Total_Ram_Free_39(MemoryFlagType_MEM_NORMAL) })
                                     - (unsafe { Ram_Free_38(MemoryFlagType_MEM_NORMAL) }));
                             MonoClass :: Printf ( &raw mut ( * mono ) , c"Heap size:%10ld \rLargest:  %10ld \rTtl Free: %10ld \rFrag:     %10ld \r" .as_ptr() , ( unsafe { Heap_Size_37 ( MemoryFlagType_MEM_NORMAL , ) } ) , _b , _c , _d , )

@@ -75,7 +75,7 @@ unsafe impl<T> Sync for WriteBinBuffer_5_SyncCell<T> {}
 unsafe impl<T> Send for WriteBinBuffer_5_SyncCell<T> {}
 
 unsafe fn __static_init_WriteBinBuffer_5() -> WriteBinBuffer_5_SyncCell<*mut c_char> {
-    WriteBinBuffer_5_SyncCell(unsafe {  std::ptr::null_mut() 
+    WriteBinBuffer_5_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -108,7 +108,7 @@ unsafe impl<T> Sync for WriteBinBufferLen_6_SyncCell<T> {}
 unsafe impl<T> Send for WriteBinBufferLen_6_SyncCell<T> {}
 
 unsafe fn __static_init_WriteBinBufferLen_6() -> WriteBinBufferLen_6_SyncCell<i32> {
-    WriteBinBufferLen_6_SyncCell(unsafe {  0 
+    WriteBinBufferLen_6_SyncCell(unsafe {  0
     })
 }
 
@@ -141,7 +141,7 @@ unsafe impl<T> Sync for WriteBinBufferPos_7_SyncCell<T> {}
 unsafe impl<T> Send for WriteBinBufferPos_7_SyncCell<T> {}
 
 unsafe fn __static_init_WriteBinBufferPos_7() -> WriteBinBufferPos_7_SyncCell<i32> {
-    WriteBinBufferPos_7_SyncCell(unsafe {  0 
+    WriteBinBufferPos_7_SyncCell(unsafe {  0
     })
 }
 
@@ -174,7 +174,7 @@ unsafe impl<T> Sync for WriteBinBufferMax_8_SyncCell<T> {}
 unsafe impl<T> Send for WriteBinBufferMax_8_SyncCell<T> {}
 
 unsafe fn __static_init_WriteBinBufferMax_8() -> WriteBinBufferMax_8_SyncCell<i32> {
-    WriteBinBufferMax_8_SyncCell(unsafe {  0 
+    WriteBinBufferMax_8_SyncCell(unsafe {  0
     })
 }
 
@@ -207,7 +207,7 @@ unsafe impl<T> Sync for ReadBinBuffer_9_SyncCell<T> {}
 unsafe impl<T> Send for ReadBinBuffer_9_SyncCell<T> {}
 
 unsafe fn __static_init_ReadBinBuffer_9() -> ReadBinBuffer_9_SyncCell<*mut c_char> {
-    ReadBinBuffer_9_SyncCell(unsafe {  std::ptr::null_mut() 
+    ReadBinBuffer_9_SyncCell(unsafe {  std::ptr::null_mut()
     })
 }
 
@@ -240,7 +240,7 @@ unsafe impl<T> Sync for ReadBinBufferLen_10_SyncCell<T> {}
 unsafe impl<T> Send for ReadBinBufferLen_10_SyncCell<T> {}
 
 unsafe fn __static_init_ReadBinBufferLen_10() -> ReadBinBufferLen_10_SyncCell<i32> {
-    ReadBinBufferLen_10_SyncCell(unsafe {  0 
+    ReadBinBufferLen_10_SyncCell(unsafe {  0
     })
 }
 
@@ -273,7 +273,7 @@ unsafe impl<T> Sync for ReadBinBufferPos_11_SyncCell<T> {}
 unsafe impl<T> Send for ReadBinBufferPos_11_SyncCell<T> {}
 
 unsafe fn __static_init_ReadBinBufferPos_11() -> ReadBinBufferPos_11_SyncCell<i32> {
-    ReadBinBufferPos_11_SyncCell(unsafe {  0 
+    ReadBinBufferPos_11_SyncCell(unsafe {  0
     })
 }
 
@@ -306,7 +306,7 @@ unsafe impl<T> Sync for ReadBinBufferMax_12_SyncCell<T> {}
 unsafe impl<T> Send for ReadBinBufferMax_12_SyncCell<T> {}
 
 unsafe fn __static_init_ReadBinBufferMax_12() -> ReadBinBufferMax_12_SyncCell<i32> {
-    ReadBinBufferMax_12_SyncCell(unsafe {  0 
+    ReadBinBufferMax_12_SyncCell(unsafe {  0
     })
 }
 

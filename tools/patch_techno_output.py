@@ -16,7 +16,7 @@ RAFT = r'''
 // ---------------------------------------------------------------------------
 // Object-model state the translation reaches but could not define.
 // ---------------------------------------------------------------------------
-pub static mut Frame_53: std::cell::LazyCell<i64> = std::cell::LazyCell::new(|| unsafe { std::mem::zeroed() });
+pub static mut Frame_53: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { std::mem::zeroed() });
 pub static mut Map_86: std::cell::LazyCell<MapClass> = std::cell::LazyCell::new(|| unsafe { std::mem::zeroed() });
 pub static mut PlayerPtr_88: std::cell::LazyCell<*mut HouseClass> = std::cell::LazyCell::new(|| std::ptr::null_mut());
 pub static mut Rule_91: std::cell::LazyCell<RulesClass> = std::cell::LazyCell::new(|| unsafe { std::mem::zeroed() });

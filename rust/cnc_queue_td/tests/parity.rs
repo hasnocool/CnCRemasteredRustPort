@@ -21,9 +21,9 @@ fn add_crc_sequence() {
     assert_eq!(crc, 5);
     let mut crc2: u64 = 0x8000_0000;
     add_crc(&mut crc2, 0);
-    assert_eq!(crc2, 0x1_0000_0001);
+    assert_eq!(crc2, 1); // pinned u32: (0x8000_0000 << 1) wraps to 0, plus hibit 1
     add_crc(&mut crc2, 0xFFFF_FFFF);
-    assert_eq!(crc2, (0x1_0000_0001u64 << 1) + 0xFFFF_FFFF);
+    assert_eq!(crc2, 1); // (1 << 1) + 0xFFFF_FFFF wraps to 1 in u32
 }
 
 #[test]
@@ -36,7 +36,7 @@ fn event_length_table() {
     assert_eq!(event_length_of(15), 0); // EXIT
     assert_eq!(event_length_of(20), 0); // FRAMESYNC
     assert_eq!(event_length_of(22), 1); // RESPONSE_TIME = FrameInfo.Delay (u8)
-    assert_eq!(event_length_of(23), 16); // FRAMEINFO = u64+u16+u8+pad
+    assert_eq!(event_length_of(23), 8); // FRAMEINFO = u32+u16+u8+pad (pinned)
     assert_eq!(event_length_of(25), 4); // TIMING = u16+u16
     assert_eq!(event_length_of(26), 2); // PROCESS_TIME = u16
     assert_eq!(event_length_of(1), 4); // ALLY = General (int)

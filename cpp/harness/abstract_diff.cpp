@@ -20,6 +20,7 @@
 
 #include "abstract.h"
 
+#include <cstddef>
 #include <cstdint>
 #include <cstdio>
 #include <cstring>
@@ -62,6 +63,43 @@ void cnc_abstract_set_coord_target(int32_t slot, int32_t target, uint32_t coord)
 void cnc_abstract_set_building_target(
     int32_t slot, int32_t target, int32_t active, int32_t size, uint32_t coord);
 }
+
+// --- the compiled C++ layout ----------------------------------------------
+//
+// The Rust side keeps the de-virtualised layout deliberately (the ABI waiver
+// in docs/testing/TEST_WAIVERS.md): no vptr, `IsActive`/`IsRecentlyCreated`
+// widened to whole words. Nothing overlays one side's memory onto the other --
+// every Rust answer crosses as an `extern "C"` call on an opaque pointer
+// above -- so what must hold is this compiled C++ layout itself. These asserts
+// turn any drift into a compile error instead of silent divergence. The
+// classes are polymorphic, so `offsetof` is formally on non-standard-layout
+// types; that is the point being pinned.
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Winvalid-offsetof"
+static_assert(offsetof(AbstractClass, RTTI) == sizeof(void *),
+	"the shipped vptr slot moved: ABSTRACT.H:91 keeps AbstractClass virtual");
+static_assert(offsetof(AbstractClass, ID) == sizeof(void *) + 4,
+	"ID is not the shipped second member");
+static_assert(offsetof(AbstractClass, Coord) == sizeof(void *) + 8,
+	"Coord is not the shipped third member");
+static_assert(offsetof(AbstractClass, Height) == sizeof(void *) + 12,
+	"Height is not the shipped fourth member");
+static_assert(offsetof(AbstractClass, Height) + 4 == sizeof(void *) + 16,
+	"the flag word does not follow Height");
+static_assert(sizeof(AbstractClass) == sizeof(void *) + 24,
+	"AbstractClass is not the shipped vptr + RTTI/ID/Coord/Height/flags shape");
+static_assert(offsetof(AbstractTypeClass, RTTI) == sizeof(void *),
+	"the type class's shipped vptr slot moved");
+static_assert(offsetof(AbstractTypeClass, ID) == sizeof(void *) + 4,
+	"the type ID is not the shipped second member");
+static_assert(offsetof(AbstractTypeClass, IniName) == sizeof(void *) + 8,
+	"IniName is not the shipped third member");
+static_assert(offsetof(AbstractTypeClass, FullName) == sizeof(void *) + 32,
+	"FullName is not the shipped fourth member");
+static_assert(sizeof(AbstractTypeClass) == sizeof(void *) + 40,
+	"AbstractTypeClass is not the shipped vptr + RTTI/ID/IniName/FullName shape");
+constexpr std::size_t kFlagWordOffset = offsetof(AbstractClass, Height) + 4;
+#pragma clang diagnostic pop
 
 // --- harness state --------------------------------------------------------
 
@@ -286,6 +324,27 @@ void target_case(COORDINATE self, TARGET target, int expected_after_clamp)
 
 int main(void)
 {
+	std::printf("==> the compiled C++ layout and the shipped one-bit flags\n");
+	{
+		case_index++;
+		AbstractClass probe(RTTI_UNITTYPE, 0);
+		probe.IsActive = 1;
+		probe.IsRecentlyCreated = 1;
+		unsigned flags = 0;
+		std::memcpy(&flags,
+			reinterpret_cast<const char *>(&probe) + kFlagWordOffset,
+			sizeof flags);
+		check_eq(3, static_cast<int>(flags & 3u),
+			"the shipped flags share one 32-bit word right after Height");
+		unsigned ones = 0xFFFFFFFFu;
+		std::memcpy(reinterpret_cast<char *>(&probe) + kFlagWordOffset,
+			&ones, sizeof ones);
+		check_eq(1, static_cast<int>(probe.IsActive),
+			"IsActive is one shipped bit");
+		check_eq(1, static_cast<int>(probe.IsRecentlyCreated),
+			"IsRecentlyCreated is one shipped bit");
+	}
+
 	std::printf("==> the type constructor's twenty-four INI bytes\n");
 	{
 		type_case(true, RTTI_UNITTYPE, 42, 42, "ABC");

@@ -59,7 +59,7 @@ MEMBERS = (
     "int AircraftClass::Mission_Attack(void)",
     "TARGET AircraftClass::New_LZ(TARGET oldlz, bool stable) const",
     "COORDINATE AircraftClass::Target_Coord(void) const",
-    "RadioMessageType AircraftClass::Receive_Message(RadioClass * from, RadioMessageType message, long & param)",
+    "RadioMessageType AircraftClass::Receive_Message(RadioClass * from, RadioMessageType message, cnc_long & param)",
     "DirType AircraftClass::Desired_Load_Dir(ObjectClass * object, CELL & moveto) const",
     "bool AircraftClass::Process_Take_Off(void)",
     "bool AircraftClass::Process_Landing(void)",
@@ -78,7 +78,7 @@ MEMBERS = (
     "void AircraftClass::Response_Attack(void)",
     "void AircraftClass::Response_Move(void)",
     "void AircraftClass::Response_Select(void)",
-    "void AircraftClass::Set_Reinforcement_Delay(long delay)",
+    "void AircraftClass::Set_Reinforcement_Delay(cnc_long delay)",
     "void * AircraftClass::VTable;",
 )
 
@@ -294,6 +294,13 @@ def main() -> int:
         print("prepare_aircraft_td: %s is not a directory" % root, file=sys.stderr)
         return 1
     route(root)
+    # Pin Win32 long widths (32-bit) before the shipped-body asserts:
+    # route() is in-place (no vendor re-extract), so a pinned extraction
+    # must stay pinned or the asserts and the compile disagree.
+    from cnc_long import pin_long_file
+    for f in sorted(root.rglob("*")):
+        if f.suffix in (".cpp", ".h", ".hpp") and f.is_file():
+            pin_long_file(f)
     assert_closure(root)
     compile_one(root, "aircraft.cpp")
     compile_one(root, "aircraftstub.cpp")

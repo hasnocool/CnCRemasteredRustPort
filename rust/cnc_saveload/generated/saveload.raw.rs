@@ -6,6 +6,22 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
 pub unsafe fn stricmp_0(mut a: *const libc::c_char, mut b: *const libc::c_char) -> i32 {
     if (!(!(a).is_null())) || (!(!(b).is_null())) {
         return if ((a) == (b)) {
@@ -210,13 +226,13 @@ pub const StructType_STRUCT_BARBWIRE_WALL: StructType = 63;
 pub const StructType_STRUCT_WOOD_WALL: StructType = 64;
 pub const StructType_STRUCT_COUNT: StructType = 65;
 pub const StructType_STRUCT_FIRST: StructType = 0;
-pub unsafe fn Build_Target_2(mut kind: RTTIType, mut value: i32) -> i64 {
-    return ((((kind as u32) << (24)) | (value as u32)) as i64);
+pub unsafe fn Build_Target_2(mut kind: RTTIType, mut value: i32) -> i32 {
+    return ((((kind as u32) << (24)) | (value as u32)) as i32);
 }
-pub unsafe fn Target_Kind_3(mut a: i64) -> RTTIType {
+pub unsafe fn Target_Kind_3(mut a: i32) -> RTTIType {
     return ((((a as u32) >> (24)) & (255_u32)) as RTTIType);
 }
-pub unsafe fn Target_Value_4(mut a: i64) -> u32 {
+pub unsafe fn Target_Value_4(mut a: i32) -> u32 {
     return ((a as u32) & (16777215_u32));
 }
 pub type GameType = i32;
@@ -286,12 +302,12 @@ pub struct NoInitClass {}
 #[cpp_from(*const libc::c_char , construct_1, value)]
 pub struct MemFileClass {
     pub Name: [libc::c_char; 64],
-    pub Pos: i64,
+    pub Pos: i32,
 }
 impl MemFileClass {
     pub unsafe fn construct_1(this: *mut Self, mut name: *const libc::c_char) {
         (&raw mut (*this).Name).write([(0 as libc::c_char); 64]);
-        (&raw mut (*this).Pos).write(0_i64);
+        (&raw mut (*this).Pos).write(0);
         (unsafe {
             strncpy_5(
                 (*this).Name.as_mut_ptr(),
@@ -309,7 +325,7 @@ impl MemFileClass {
 impl DefaultConstructibleUnsafe for MemFileClass {
     unsafe fn default_constructor(this: *mut Self) {
         (&raw mut (*this).Name).write([(0 as libc::c_char); 64]);
-        (&raw mut (*this).Pos).write(0_i64);
+        (&raw mut (*this).Pos).write(0);
         (*this).Name[(0) as usize] = ('\0' as libc::c_char);
     }
 }
@@ -651,12 +667,12 @@ impl Default for ObjectTypeClass {
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
 pub struct ObjectClass {
-    pub ITarget: i64,
+    pub ITarget: i32,
     pub IOType: *mut ObjectTypeClass,
     pub Pad: [libc::c_char; 48],
 }
 impl ObjectClass {
-    pub unsafe fn As_Target(this: *const Self) -> i64 {
+    pub unsafe fn As_Target(this: *const Self) -> i32 {
         return (*this).ITarget;
     }
     pub unsafe fn Class_Of(this: *const Self) -> *mut ObjectTypeClass {
@@ -665,7 +681,7 @@ impl ObjectClass {
 }
 impl DefaultConstructibleUnsafe for ObjectClass {
     unsafe fn default_constructor(this: *mut Self) {
-        (&raw mut (*this).ITarget).write(0_i64);
+        (&raw mut (*this).ITarget).write(0);
         (&raw mut (*this).IOType).write(std::ptr::null_mut());
         (&raw mut (*this).Pad).write([(0 as libc::c_char); 48]);
         {
@@ -1571,17 +1587,17 @@ impl Default for TeamClass {
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
 pub struct TriggerClass {
-    pub ITarget: i64,
+    pub ITarget: i32,
     pub Pad: [libc::c_char; 60],
 }
 impl TriggerClass {
-    pub unsafe fn As_Target(this: *const Self) -> i64 {
+    pub unsafe fn As_Target(this: *const Self) -> i32 {
         return (*this).ITarget;
     }
 }
 impl DefaultConstructibleUnsafe for TriggerClass {
     unsafe fn default_constructor(this: *mut Self) {
-        (&raw mut (*this).ITarget).write(0_i64);
+        (&raw mut (*this).ITarget).write(0);
         (&raw mut (*this).Pad).write([(0 as libc::c_char); 60]);
     }
 }
@@ -2106,7 +2122,7 @@ pub struct SessionClass {
     pub LoadGame: bool,
     pub Options: GameOptionsType,
     pub ScenarioFileName: [libc::c_char; 512],
-    pub ScenarioFileLength: i64,
+    pub ScenarioFileLength: i32,
     pub ScenarioDigest: [libc::c_char; 20],
     pub ScenarioIsOfficial: bool,
     pub Players: DynamicVectorClass_PlayerClass_ptr_,
@@ -2120,7 +2136,7 @@ impl DefaultConstructibleUnsafe for SessionClass {
         (&raw mut (*this).LoadGame).write(false);
         DefaultConstructibleUnsafe::default_constructor(&raw mut (*this).Options);
         (&raw mut (*this).ScenarioFileName).write([(0 as libc::c_char); 512]);
-        (&raw mut (*this).ScenarioFileLength).write(0_i64);
+        (&raw mut (*this).ScenarioFileLength).write(0);
         (&raw mut (*this).ScenarioDigest).write([(0 as libc::c_char); 20]);
         (&raw mut (*this).ScenarioIsOfficial).write(false);
         DefaultConstructibleUnsafe::default_constructor(&raw mut (*this).Players);
@@ -2467,7 +2483,7 @@ pub unsafe fn Put_All_62(pipe: *mut Pipe, mut save_net: i32) {
             }))
         {
             'for_body: {
-                let mut target: i64 = (unsafe {
+                let mut target: i32 = (unsafe {
                     TriggerClass::As_Target(
                         &raw const (*(*(unsafe {
                             DynamicVectorClass_TriggerClass_ptr_::operator_index_3(
@@ -2482,8 +2498,8 @@ pub unsafe fn Put_All_62(pipe: *mut Pipe, mut save_net: i32) {
                 });
                 (unsafe {
                     let _buf: *const ::libc::c_void =
-                        ((&mut target as *mut i64) as *const ::libc::c_void);
-                    let _size: i32 = (::std::mem::size_of::<i64>() as i32);
+                        ((&mut target as *mut i32) as *const ::libc::c_void);
+                    let _size: i32 = (::std::mem::size_of::<i32>() as i32);
                     Pipe::Put(&raw mut (*pipe), _buf, _size)
                 });
             }
@@ -2512,7 +2528,7 @@ pub unsafe fn Put_All_62(pipe: *mut Pipe, mut save_net: i32) {
         }))
     {
         'for_body: {
-            let mut target: i64 = (unsafe {
+            let mut target: i32 = (unsafe {
                 TriggerClass::As_Target(
                     &raw const (*(*(unsafe {
                         DynamicVectorClass_TriggerClass_ptr_::operator_index_3(
@@ -2527,8 +2543,8 @@ pub unsafe fn Put_All_62(pipe: *mut Pipe, mut save_net: i32) {
             });
             (unsafe {
                 let _buf: *const ::libc::c_void =
-                    ((&mut target as *mut i64) as *const ::libc::c_void);
-                let _size: i32 = (::std::mem::size_of::<i64>() as i32);
+                    ((&mut target as *mut i32) as *const ::libc::c_void);
+                let _size: i32 = (::std::mem::size_of::<i32>() as i32);
                 Pipe::Put(&raw mut (*pipe), _buf, _size)
             });
         }
@@ -2565,7 +2581,7 @@ pub unsafe fn Put_All_62(pipe: *mut Pipe, mut save_net: i32) {
                     }))
                 {
                     'for_body: {
-                        let mut target: i64 = (unsafe {
+                        let mut target: i32 = (unsafe {
                             TriggerClass::As_Target(
                                 &raw const (*(*(unsafe {
                                     DynamicVectorClass_TriggerClass_ptr_::operator_index_3(
@@ -2580,8 +2596,8 @@ pub unsafe fn Put_All_62(pipe: *mut Pipe, mut save_net: i32) {
                         });
                         (unsafe {
                             let _buf: *const ::libc::c_void =
-                                ((&mut target as *mut i64) as *const ::libc::c_void);
-                            let _size: i32 = (::std::mem::size_of::<i64>() as i32);
+                                ((&mut target as *mut i32) as *const ::libc::c_void);
+                            let _size: i32 = (::std::mem::size_of::<i32>() as i32);
                             Pipe::Put(&raw mut (*pipe), _buf, _size)
                         });
                     }
@@ -2752,7 +2768,7 @@ pub unsafe fn Save_Game_69(
         let _size: i32 = (::std::mem::size_of::<HousesType>() as i32);
         Pipe::Put(&raw mut fpipe, _buf, _size)
     });
-    let mut version: u64 = (((((44) + (16777222)) as usize).wrapping_add(
+    let mut version: u32 = (((((44) + (16777222)) as usize).wrapping_add(
         (((((((((((((((((((((((((((((((((((::std::mem::size_of::<AircraftClass>() as usize)
             .wrapping_add((::std::mem::size_of::<AircraftTypeClass>() as usize))
             as usize)
@@ -2816,14 +2832,13 @@ pub unsafe fn Save_Game_69(
             .wrapping_add((::std::mem::size_of::<ScenarioClass>() as usize)) as usize)
             .wrapping_add((::std::mem::size_of::<ChronalVortexClass>() as usize)))
             as usize),
-    )) as u64);
+    )) as u32);
     (unsafe {
-        let _buf: *const ::libc::c_void = ((&mut version as *mut u64) as *const ::libc::c_void);
-        let _size: i32 = (::std::mem::size_of::<u64>() as i32);
+        let _buf: *const ::libc::c_void = ((&mut version as *mut u32) as *const ::libc::c_void);
+        let _size: i32 = (::std::mem::size_of::<u32>() as i32);
         Pipe::Put(&raw mut fpipe, _buf, _size)
     });
-    let mut pos: i32 =
-        ((unsafe { MemFileClass::Seek(&raw mut file, 0_i64, ::libc::SEEK_CUR) }) as i32);
+    let mut pos: i32 = (unsafe { MemFileClass::Seek(&raw mut file, 0, ::libc::SEEK_CUR) });
     let mut digest: [libc::c_char; 20] = [(0 as libc::c_char); 20];
     (unsafe {
         let _buf: *const ::libc::c_void = (digest.as_mut_ptr() as *const ::libc::c_void);
@@ -2846,7 +2861,7 @@ pub unsafe fn Save_Game_69(
     (unsafe { Pipe::Put_To(&raw mut pipe, &mut bpipe) });
     (unsafe { Put_All_62(&mut pipe, save_net) });
     (unsafe { Pipe::Flush(&raw mut pipe) });
-    (unsafe { MemFileClass::Seek(&raw mut file, (pos as i64), ::libc::SEEK_SET) });
+    (unsafe { MemFileClass::Seek(&raw mut file, pos, ::libc::SEEK_SET) });
     (unsafe { SHAPipe::Result(&raw mut sha, digest.as_mut_ptr()) });
     (unsafe {
         let _buf: *const ::libc::c_void = (digest.as_mut_ptr() as *const ::libc::c_void);
@@ -2916,13 +2931,13 @@ pub unsafe fn Load_Game_74(mut file_name: *const libc::c_char) -> bool {
     {
         return (false);
     }
-    let mut version: u64 = 0_u64;
+    let mut version: u32 = 0_u32;
     if (((unsafe {
-        let _buf: *mut ::libc::c_void = ((&mut version as *mut u64) as *mut ::libc::c_void);
-        let _size: i32 = (::std::mem::size_of::<u64>() as i32);
+        let _buf: *mut ::libc::c_void = ((&mut version as *mut u32) as *mut ::libc::c_void);
+        let _size: i32 = (::std::mem::size_of::<u32>() as i32);
         Straw::Get(&raw mut fstraw, _buf, _size)
     }) as usize)
-        != (::std::mem::size_of::<u64>()))
+        != (::std::mem::size_of::<u32>()))
     {
         return (false);
     }
@@ -3006,7 +3021,7 @@ pub unsafe fn Load_Game_74(mut file_name: *const libc::c_char) -> bool {
         let _size: i32 = (::std::mem::size_of::<[libc::c_char; 20]>() as i32);
         Straw::Get(&raw mut fstraw, _buf, _size)
     });
-    let mut pos: i64 = (unsafe { MemFileClass::Seek(&raw mut file, 0_i64, ::libc::SEEK_CUR) });
+    let mut pos: i32 = (unsafe { MemFileClass::Seek(&raw mut file, 0, ::libc::SEEK_CUR) });
     let mut sha: SHAStraw = <SHAStraw>::default();
     (unsafe { Straw::Get_From_4(&raw mut sha, &mut fstraw) });
     'loop_: while true {
@@ -3239,10 +3254,10 @@ pub unsafe fn Load_Game_74(mut file_name: *const libc::c_char) -> bool {
     index = 0;
     'loop_: while ((index) < (count)) {
         'for_body: {
-            let mut target: i64 = 0_i64;
+            let mut target: i32 = 0_i32;
             (unsafe {
-                let _buf: *mut ::libc::c_void = ((&mut target as *mut i64) as *mut ::libc::c_void);
-                let _size: i32 = (::std::mem::size_of::<i64>() as i32);
+                let _buf: *mut ::libc::c_void = ((&mut target as *mut i32) as *mut ::libc::c_void);
+                let _size: i32 = (::std::mem::size_of::<i32>() as i32);
                 Straw::Get(&raw mut straw, _buf, _size)
             });
             (unsafe {
@@ -3268,10 +3283,10 @@ pub unsafe fn Load_Game_74(mut file_name: *const libc::c_char) -> bool {
     index = 0;
     'loop_: while ((index) < (count)) {
         'for_body: {
-            let mut target: i64 = 0_i64;
+            let mut target: i32 = 0_i32;
             (unsafe {
-                let _buf: *mut ::libc::c_void = ((&mut target as *mut i64) as *mut ::libc::c_void);
-                let _size: i32 = (::std::mem::size_of::<i64>() as i32);
+                let _buf: *mut ::libc::c_void = ((&mut target as *mut i32) as *mut ::libc::c_void);
+                let _size: i32 = (::std::mem::size_of::<i32>() as i32);
                 Straw::Get(&raw mut straw, _buf, _size)
             });
             (unsafe {
@@ -3303,11 +3318,11 @@ pub unsafe fn Load_Game_74(mut file_name: *const libc::c_char) -> bool {
                 index = 0;
                 'loop_: while ((index) < (count)) {
                     'for_body: {
-                        let mut target: i64 = 0_i64;
+                        let mut target: i32 = 0_i32;
                         (unsafe {
                             let _buf: *mut ::libc::c_void =
-                                ((&mut target as *mut i64) as *mut ::libc::c_void);
-                            let _size: i32 = (::std::mem::size_of::<i64>() as i32);
+                                ((&mut target as *mut i32) as *mut ::libc::c_void);
+                            let _size: i32 = (::std::mem::size_of::<i32>() as i32);
                             Straw::Get(&raw mut straw, _buf, _size)
                         });
                         (unsafe {
@@ -3796,9 +3811,9 @@ pub unsafe fn Save_Misc_Values_64(file: *mut Pipe) -> bool {
     });
     (unsafe {
         let _buf: *const ::libc::c_void =
-            ((&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_37)) as *mut i64)
+            ((&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_37)) as *mut i32)
                 as *const ::libc::c_void);
-        let _size: i32 = (::std::mem::size_of::<i64>() as i32);
+        let _size: i32 = (::std::mem::size_of::<i32>() as i32);
         Pipe::Put(&raw mut (*file), _buf, _size)
     });
     i = 0;
@@ -3873,9 +3888,9 @@ pub unsafe fn Load_Misc_Values_82(file: *mut Straw) -> bool {
         (unsafe { HouseClass::As_Pointer(((x) as HousesType)) });
     (unsafe {
         let _buf: *mut ::libc::c_void =
-            ((&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_37)) as *mut i64)
+            ((&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_37)) as *mut i32)
                 as *mut ::libc::c_void);
-        let _size: i32 = (::std::mem::size_of::<i64>() as i32);
+        let _size: i32 = (::std::mem::size_of::<i32>() as i32);
         Straw::Get(&raw mut (*file), _buf, _size)
     });
     {
@@ -4337,7 +4352,7 @@ pub unsafe fn Decode_All_Pointers_72() {
                                             &raw mut (*selection),
                                             j,
                                         )
-                                    })) as i64),
+                                    })) as i32),
                                 )
                             });
                             assert!(
@@ -4400,7 +4415,7 @@ pub unsafe fn Get_Savefile_Info_89(
     mut housep: *mut HousesType,
 ) -> bool {
     let mut name: [libc::c_char; 512] = [(0 as libc::c_char); 512];
-    let mut version: u64 = 0_u64;
+    let mut version: u32 = 0_u32;
     let mut descr_buf: [libc::c_char; 44] = [(0 as libc::c_char); 44];
     (unsafe {
         sprintf_68(
@@ -4450,11 +4465,11 @@ pub unsafe fn Get_Savefile_Info_89(
         return (false);
     }
     if (((unsafe {
-        let _buf: *mut ::libc::c_void = ((&mut version as *mut u64) as *mut ::libc::c_void);
-        let _size: i32 = (::std::mem::size_of::<u64>() as i32);
+        let _buf: *mut ::libc::c_void = ((&mut version as *mut u32) as *mut ::libc::c_void);
+        let _size: i32 = (::std::mem::size_of::<u32>() as i32);
         Straw::Get(&raw mut straw, _buf, _size)
     }) as usize)
-        != (::std::mem::size_of::<u64>()))
+        != (::std::mem::size_of::<u32>()))
     {
         return (false);
     }

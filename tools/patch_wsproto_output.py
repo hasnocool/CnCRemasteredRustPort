@@ -606,14 +606,13 @@ def main() -> int:
         fail("the success-path `delete [] buffer` site changed shape")
     text = text.replace(FREED_BUFFER_LAST, FREED_FIXED)
 
-    # `long` is Win32's 32-bit word; `Message_Handler` is the only i64 the
-    # Linux translator emits for it.
-    if text.count(") -> i64 {") != 1:
+    # `long` is Win32's 32-bit word, pinned to `cnc_long` (i32) before
+    # translation; `Message_Handler` already returns i32 in the raw output.
+    if text.count(") -> i32 {\n        return (1);") != 1:
         fail("the Message_Handler return shape changed")
-    text = text.replace(") -> i64 {", ") -> i32 {")
-    if text.count("return ((1) as i64);") != 1:
-        fail("the Message_Handler return statement changed shape")
-    text = text.replace("return ((1) as i64);", "return 1;")
+    if text.count(") -> i64 {") != 0:
+        fail("an i64 return shape survived the cnc_long pin")
+    text = text.replace("return (1);", "return 1;")
 
     text = text.rstrip("\n") + "\n" + APPENDIX
 

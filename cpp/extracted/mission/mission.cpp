@@ -1,16 +1,19 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
 //
 // Copyright 2020 Electronic Arts Inc.
 //
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free 
-// software: you can redistribute it and/or modify it under the terms of 
-// the GNU General Public License as published by the Free Software Foundation, 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is free
+// software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation,
 // either version 3 of the License, or (at your option) any later version.
 
-// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed 
-// in the hope that it will be useful, but with permitted additional restrictions 
-// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT 
-// distributed with this program. You should have received a copy of the 
-// GNU General Public License along with permitted additional restrictions 
+// TiberianDawn.DLL and RedAlert.dll and corresponding source code is distributed
+// in the hope that it will be useful, but with permitted additional restrictions
+// under Section 7 of the GPL. See the GNU General Public License in LICENSE.TXT
+// distributed with this program. You should have received a copy of the
+// GNU General Public License along with permitted additional restrictions
 // with this program. If not, see https://github.com/electronicarts/CnC_Remastered_Collection
 
 /* $Header: /CounterStrike/MISSION.CPP 1     3/03/97 10:25a Joe_bostic $ */
@@ -193,7 +196,7 @@ void MissionClass::Debug_Dump(MonoClass * mono) const
 
 	mono->Set_Cursor(1, 9);mono->Printf("%-14s", MissionClass::Mission_Name(Mission));
 	mono->Set_Cursor(16, 9);mono->Printf("%-12s", MissionClass::Mission_Name(MissionQueue));
-	mono->Set_Cursor(1, 7);mono->Printf("%3d", (long)Timer);
+	mono->Set_Cursor(1, 7);mono->Printf("%3d", (cnc_long)Timer);
 	mono->Set_Cursor(6, 7);mono->Printf("%2d", Status);
 
 	ObjectClass::Debug_Dump(mono);
@@ -505,7 +508,7 @@ bool MissionClass::Restore_Mission(void)
 
 	if (SuspendedMission != MISSION_NONE) {
 		Assign_Mission(SuspendedMission);
-	 	SuspendedMission= MISSION_NONE;
+		SuspendedMission= MISSION_NONE;
 		return(true);
 	}
 	return(false);

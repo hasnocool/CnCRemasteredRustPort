@@ -1462,6 +1462,37 @@ impl ThemeClass {
 }
 pub static mut Theme_48: std::cell::LazyCell<ThemeClass> =
     std::cell::LazyCell::new(|| unsafe { <ThemeClass>::default() });
+pub type GameType = u32;
+pub const GameType_GAME_NORMAL: GameType = 0;
+pub const GameType_GAME_MODEM: GameType = 1;
+pub const GameType_GAME_NULL_MODEM: GameType = 2;
+pub const GameType_GAME_IPX: GameType = 3;
+pub const GameType_GAME_INTERNET: GameType = 4;
+pub const GameType_GAME_SKIRMISH: GameType = 5;
+pub const GameType_GAME_TEN: GameType = 6;
+pub const GameType_GAME_MPATH: GameType = 7;
+pub const GameType_GAME_GLYPHX_MULTIPLAYER: GameType = 8;
+#[repr(C)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
+pub struct SessionClass {
+    pub Type: GameType,
+}
+impl DefaultConstructibleUnsafe for SessionClass {
+    unsafe fn default_constructor(this: *mut Self) {
+        (&raw mut (*this).Type).write(GameType_GAME_NORMAL);
+    }
+}
+impl Default for SessionClass {
+    fn default() -> Self {
+        unsafe {
+            {
+                let mut __v: SessionClass = <SessionClass>::zero_init();
+                DefaultConstructibleUnsafe::default_constructor(&raw mut __v);
+                __v
+            }
+        }
+    }
+}
 #[repr(C)]
 #[derive(
     Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CppFromUnsafe, TriviallyCopyableUnsafe,
@@ -1509,7 +1540,7 @@ impl Default for INIClass {
         }
     }
 }
-pub unsafe fn Fixed_Raw_49(value: *mut fixed) -> u32 {
+pub unsafe fn Fixed_Raw_50(value: *mut fixed) -> u32 {
     let mut raw_: u32 = 0_u32;
     {
         let mut __tmp_25 = { ((&mut raw_ as *mut u32) as *mut ::libc::c_void) };
@@ -1521,7 +1552,7 @@ pub unsafe fn Fixed_Raw_49(value: *mut fixed) -> u32 {
     };
     return (raw_);
 }
-pub unsafe fn Fixed_From_Raw_50(__return: *mut fixed, mut raw_: u32) {
+pub unsafe fn Fixed_From_Raw_51(__return: *mut fixed, mut raw_: u32) {
     object_unsafe!(value, fixed);
     {
         let mut __tmp_27 = { ((&mut value as *mut fixed) as *mut ::libc::c_void) };
@@ -1536,38 +1567,38 @@ pub unsafe fn Fixed_From_Raw_50(__return: *mut fixed, mut raw_: u32) {
 }
 impl CCFileClass {
     pub unsafe fn Is_Available(this: *mut Self) -> i32 {
-        return (unsafe { CNC_File_Is_Available_51() });
+        return (unsafe { CNC_File_Is_Available_52() });
     }
 }
 impl CCFileClass {
     pub unsafe fn Read(this: *mut Self, mut buffer: *mut ::libc::c_void, mut size: i32) -> i32 {
-        return (unsafe { CNC_File_Read_52(buffer, size) });
+        return (unsafe { CNC_File_Read_53(buffer, size) });
     }
 }
 impl CCFileClass {
     pub unsafe fn Write(this: *mut Self, mut buffer: *mut ::libc::c_void, mut size: i32) -> i32 {
-        return (unsafe { CNC_File_Write_53(buffer, size) });
+        return (unsafe { CNC_File_Write_54(buffer, size) });
     }
 }
 impl CCFileClass {
     pub unsafe fn Close(this: *mut Self) {
-        (unsafe { CNC_File_Close_54() });
+        (unsafe { CNC_File_Close_55() });
     }
 }
 impl CCFileClass {
     pub unsafe fn Set_Name(this: *mut Self, mut name: *const libc::c_char) {
         (*this).Name = name;
-        (unsafe { CNC_File_Set_Name_55(name) });
+        (unsafe { CNC_File_Set_Name_56(name) });
     }
 }
 impl INIClass {
     pub unsafe fn Load(this: *mut Self, _a0: *mut CCFileClass) -> i32 {
-        return (unsafe { CNC_INI_Load_56() });
+        return (unsafe { CNC_INI_Load_57() });
     }
 }
 impl INIClass {
     pub unsafe fn Save(this: *mut Self, _a0: *mut CCFileClass) -> i32 {
-        return (unsafe { CNC_INI_Save_57() });
+        return (unsafe { CNC_INI_Save_58() });
     }
 }
 impl INIClass {
@@ -1577,7 +1608,7 @@ impl INIClass {
         mut entry: *const libc::c_char,
         mut def: i32,
     ) -> i32 {
-        return (unsafe { CNC_INI_Get_Int_58(section, entry, def) });
+        return (unsafe { CNC_INI_Get_Int_59(section, entry, def) });
     }
 }
 impl INIClass {
@@ -1592,16 +1623,16 @@ impl INIClass {
             ({
                 let mut __v: fixed = <fixed>::zero_init();
                 (unsafe {
-                    Fixed_From_Raw_50(
+                    Fixed_From_Raw_51(
                         &raw mut __v,
                         (unsafe {
-                            CNC_INI_Get_Fixed_Bits_59(
+                            CNC_INI_Get_Fixed_Bits_60(
                                 section,
                                 entry,
                                 (unsafe {
                                     let mut _value: fixed = <fixed>::zero_init();
                                     ConstructFromUnsafe::construct_from(&raw mut _value, def);
-                                    Fixed_Raw_49(&mut _value)
+                                    Fixed_Raw_50(&mut _value)
                                 }),
                             )
                         }),
@@ -1620,7 +1651,7 @@ impl INIClass {
         mut entry: *const libc::c_char,
         mut def: i32,
     ) -> i32 {
-        return (unsafe { CNC_INI_Get_Bool_60(section, entry, def) });
+        return (unsafe { CNC_INI_Get_Bool_61(section, entry, def) });
     }
 }
 impl INIClass {
@@ -1630,7 +1661,7 @@ impl INIClass {
         mut entry: *const libc::c_char,
         mut value: i32,
     ) {
-        (unsafe { CNC_INI_Put_Int_61(section, entry, value) });
+        (unsafe { CNC_INI_Put_Int_62(section, entry, value) });
     }
 }
 impl INIClass {
@@ -1641,13 +1672,13 @@ impl INIClass {
         value: *mut fixed,
     ) {
         (unsafe {
-            CNC_INI_Put_Fixed_62(
+            CNC_INI_Put_Fixed_63(
                 section,
                 entry,
                 (unsafe {
                     let mut _value: fixed = <fixed>::zero_init();
                     ConstructFromUnsafe::construct_from(&raw mut _value, value);
-                    Fixed_Raw_49(&mut _value)
+                    Fixed_Raw_50(&mut _value)
                 }),
             )
         });
@@ -1660,12 +1691,12 @@ impl INIClass {
         mut entry: *const libc::c_char,
         mut value: i32,
     ) {
-        (unsafe { CNC_INI_Put_Bool_63(section, entry, value) });
+        (unsafe { CNC_INI_Put_Bool_64(section, entry, value) });
     }
 }
-pub type anon_64 = u32;
-pub const anon_64_MAX_SCROLL_SETTING: anon_64 = 7;
-pub const anon_64_MAX_SPEED_SETTING: anon_64 = 7;
+pub type anon_65 = u32;
+pub const anon_65_MAX_SCROLL_SETTING: anon_65 = 7;
+pub const anon_65_MAX_SPEED_SETTING: anon_65 = 7;
 #[repr(C)]
 #[derive(
     FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, MemberwiseUnsafe, SwappableUnsafe,
@@ -1676,6 +1707,7 @@ pub struct OptionsClass {
     pub ScrollRate: i32,
     pub Volume: fixed,
     pub ScoreVolume: fixed,
+    pub MultiScoreVolume: fixed,
     pub Brightness: fixed,
     pub Tint: fixed,
     pub Saturation: fixed,
@@ -1740,6 +1772,7 @@ impl DefaultConstructibleUnsafe for OptionsClass {
         (&raw mut (*this).ScrollRate).write(3);
         fixed::construct_6(&raw mut (*this).Volume, c".8".as_ptr());
         fixed::construct_6(&raw mut (*this).ScoreVolume, c".6".as_ptr());
+        DefaultConstructibleUnsafe::default_constructor(&raw mut (*this).MultiScoreVolume);
         ConstructFromUnsafe::construct_from(
             &raw mut (*this).Brightness,
             &(*std::cell::LazyCell::force_mut(&mut *&raw mut _1_2_23)),
@@ -1822,12 +1855,12 @@ impl Default for OptionsClass {
         }
     }
 }
-static mut HotkeyName_65: std::cell::LazyCell<*const libc::c_char> =
+static mut HotkeyName_66: std::cell::LazyCell<*const libc::c_char> =
     std::cell::LazyCell::new(|| unsafe { c"DOSHotkeys".as_ptr() });
 impl OptionsClass {
     pub unsafe fn One_Time(this: *mut Self) {
         (unsafe {
-            Set_Score_Vol_66(
+            Set_Score_Vol_67(
                 (unsafe { fixed::operator_mul_16(&raw const (*this).ScoreVolume, 256) }),
             )
         });
@@ -1858,7 +1891,7 @@ impl OptionsClass {
             assign_unsafe!((*this).ScoreVolume = _arg0)
         });
         (unsafe {
-            Set_Score_Vol_66(
+            Set_Score_Vol_67(
                 (unsafe { fixed::operator_mul_16(&raw const (*this).ScoreVolume, 256) }),
             )
         });
@@ -1870,7 +1903,7 @@ impl OptionsClass {
             }) != 0))
         {
             (unsafe {
-                Sound_Effect_67(
+                Sound_Effect_68(
                     62,
                     ((unsafe { fixed::to_u32(&raw const (*this).ScoreVolume) }) as i32),
                 )
@@ -1890,7 +1923,7 @@ impl OptionsClass {
             assign_unsafe!((*this).Volume = _arg0)
         });
         if feedback {
-            (unsafe { Sound_Effect_68(62) });
+            (unsafe { Sound_Effect_69(62) });
         }
     }
 }
@@ -2240,7 +2273,7 @@ impl OptionsClass {
         (*this).GameSpeed = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut OPTIONS_69)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut OPTIONS_70)),
                 c"GameSpeed".as_ptr(),
                 ((*this).GameSpeed as i32),
             )
@@ -2248,7 +2281,7 @@ impl OptionsClass {
         (*this).ScrollRate = (unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut OPTIONS_69)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut OPTIONS_70)),
                 c"ScrollRate".as_ptr(),
                 (*this).ScrollRate,
             )
@@ -2262,7 +2295,7 @@ impl OptionsClass {
                     INIClass::Get_Fixed(
                         &raw mut ini,
                         &raw mut __v,
-                        (*std::cell::LazyCell::force_mut(&mut *&raw mut OPTIONS_69)),
+                        (*std::cell::LazyCell::force_mut(&mut *&raw mut OPTIONS_70)),
                         c"Brightness".as_ptr(),
                         &mut _def,
                     )
@@ -2280,7 +2313,7 @@ impl OptionsClass {
                     INIClass::Get_Fixed(
                         &raw mut ini,
                         &raw mut __v,
-                        (*std::cell::LazyCell::force_mut(&mut *&raw mut OPTIONS_69)),
+                        (*std::cell::LazyCell::force_mut(&mut *&raw mut OPTIONS_70)),
                         c"Volume".as_ptr(),
                         &mut _def,
                     )
@@ -2298,7 +2331,7 @@ impl OptionsClass {
                     INIClass::Get_Fixed(
                         &raw mut ini,
                         &raw mut __v,
-                        (*std::cell::LazyCell::force_mut(&mut *&raw mut OPTIONS_69)),
+                        (*std::cell::LazyCell::force_mut(&mut *&raw mut OPTIONS_70)),
                         c"ScoreVolume".as_ptr(),
                         &mut _def,
                     )
@@ -2306,6 +2339,21 @@ impl OptionsClass {
                 __v
             };
             OptionsClass::Set_Score_Volume(this, &mut _volume, false)
+        });
+        (unsafe {
+            let mut _arg0: fixed = <fixed>::zero_init();
+            (unsafe {
+                let mut _def: fixed = <fixed>::zero_init();
+                ConstructFromUnsafe::construct_from(&raw mut _def, &(*this).MultiScoreVolume);
+                INIClass::Get_Fixed(
+                    &raw mut ini,
+                    &raw mut _arg0,
+                    (*std::cell::LazyCell::force_mut(&mut *&raw mut OPTIONS_70)),
+                    c"MultiplayerScoreVolume".as_ptr(),
+                    &mut _def,
+                )
+            });
+            assign_unsafe!((*this).MultiScoreVolume = _arg0)
         });
         (unsafe {
             let mut _contrast: fixed = {
@@ -2316,7 +2364,7 @@ impl OptionsClass {
                     INIClass::Get_Fixed(
                         &raw mut ini,
                         &raw mut __v,
-                        (*std::cell::LazyCell::force_mut(&mut *&raw mut OPTIONS_69)),
+                        (*std::cell::LazyCell::force_mut(&mut *&raw mut OPTIONS_70)),
                         c"Contrast".as_ptr(),
                         &mut _def,
                     )
@@ -2334,7 +2382,7 @@ impl OptionsClass {
                     INIClass::Get_Fixed(
                         &raw mut ini,
                         &raw mut __v,
-                        (*std::cell::LazyCell::force_mut(&mut *&raw mut OPTIONS_69)),
+                        (*std::cell::LazyCell::force_mut(&mut *&raw mut OPTIONS_70)),
                         c"Color".as_ptr(),
                         &mut _def,
                     )
@@ -2352,7 +2400,7 @@ impl OptionsClass {
                     INIClass::Get_Fixed(
                         &raw mut ini,
                         &raw mut __v,
-                        (*std::cell::LazyCell::force_mut(&mut *&raw mut OPTIONS_69)),
+                        (*std::cell::LazyCell::force_mut(&mut *&raw mut OPTIONS_70)),
                         c"Tint".as_ptr(),
                         &mut _def,
                     )
@@ -2364,7 +2412,7 @@ impl OptionsClass {
         (*this).AutoScroll = ((unsafe {
             INIClass::Get_Bool(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut OPTIONS_69)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut OPTIONS_70)),
                 c"AutoScroll".as_ptr(),
                 ((*this).AutoScroll as i32),
             )
@@ -2373,7 +2421,7 @@ impl OptionsClass {
             let _on: i32 = (unsafe {
                 INIClass::Get_Bool(
                     &raw mut ini,
-                    (*std::cell::LazyCell::force_mut(&mut *&raw mut OPTIONS_69)),
+                    (*std::cell::LazyCell::force_mut(&mut *&raw mut OPTIONS_70)),
                     c"IsScoreRepeat".as_ptr(),
                     ((*this).IsScoreRepeat as i32),
                 )
@@ -2384,7 +2432,7 @@ impl OptionsClass {
             let _on: i32 = (unsafe {
                 INIClass::Get_Bool(
                     &raw mut ini,
-                    (*std::cell::LazyCell::force_mut(&mut *&raw mut OPTIONS_69)),
+                    (*std::cell::LazyCell::force_mut(&mut *&raw mut OPTIONS_70)),
                     c"IsScoreShuffle".as_ptr(),
                     ((*this).IsScoreShuffle as i32),
                 )
@@ -2394,7 +2442,7 @@ impl OptionsClass {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut SlowPalette_45)) = (unsafe {
             INIClass::Get_Bool(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut OPTIONS_69)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut OPTIONS_70)),
                 c"SlowPalette".as_ptr(),
                 (*std::cell::LazyCell::force_mut(&mut *&raw mut SlowPalette_45)),
             )
@@ -2402,7 +2450,7 @@ impl OptionsClass {
         (*this).IsPaletteScroll = ((unsafe {
             INIClass::Get_Bool(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut OPTIONS_69)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut OPTIONS_70)),
                 c"PaletteScroll".as_ptr(),
                 ((*this).IsPaletteScroll as i32),
             )
@@ -2410,7 +2458,7 @@ impl OptionsClass {
         (*this).KeyForceMove1 = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeyForceMove1".as_ptr(),
                 ((*this).KeyForceMove1 as i32),
             )
@@ -2418,7 +2466,7 @@ impl OptionsClass {
         (*this).KeyForceMove2 = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeyForceMove2".as_ptr(),
                 ((*this).KeyForceMove2 as i32),
             )
@@ -2426,7 +2474,7 @@ impl OptionsClass {
         (*this).KeyForceAttack1 = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeyForceAttack1".as_ptr(),
                 ((*this).KeyForceAttack1 as i32),
             )
@@ -2434,7 +2482,7 @@ impl OptionsClass {
         (*this).KeyForceAttack2 = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeyForceAttack2".as_ptr(),
                 ((*this).KeyForceAttack2 as i32),
             )
@@ -2442,7 +2490,7 @@ impl OptionsClass {
         (*this).KeySelect1 = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeySelect1".as_ptr(),
                 ((*this).KeySelect1 as i32),
             )
@@ -2450,7 +2498,7 @@ impl OptionsClass {
         (*this).KeySelect2 = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeySelect2".as_ptr(),
                 ((*this).KeySelect2 as i32),
             )
@@ -2458,7 +2506,7 @@ impl OptionsClass {
         (*this).KeyScatter = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeyScatter".as_ptr(),
                 ((*this).KeyScatter as i32),
             )
@@ -2466,7 +2514,7 @@ impl OptionsClass {
         (*this).KeyStop = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeyStop".as_ptr(),
                 ((*this).KeyStop as i32),
             )
@@ -2474,7 +2522,7 @@ impl OptionsClass {
         (*this).KeyGuard = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeyGuard".as_ptr(),
                 ((*this).KeyGuard as i32),
             )
@@ -2482,7 +2530,7 @@ impl OptionsClass {
         (*this).KeyNext = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeyNext".as_ptr(),
                 ((*this).KeyNext as i32),
             )
@@ -2490,7 +2538,7 @@ impl OptionsClass {
         (*this).KeyPrevious = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeyPrevious".as_ptr(),
                 ((*this).KeyPrevious as i32),
             )
@@ -2498,7 +2546,7 @@ impl OptionsClass {
         (*this).KeyFormation = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeyFormation".as_ptr(),
                 ((*this).KeyFormation as i32),
             )
@@ -2506,7 +2554,7 @@ impl OptionsClass {
         (*this).KeyHome1 = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeyHome1".as_ptr(),
                 ((*this).KeyHome1 as i32),
             )
@@ -2514,7 +2562,7 @@ impl OptionsClass {
         (*this).KeyHome2 = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeyHome2".as_ptr(),
                 ((*this).KeyHome2 as i32),
             )
@@ -2522,7 +2570,7 @@ impl OptionsClass {
         (*this).KeyBase = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeyBase".as_ptr(),
                 ((*this).KeyBase as i32),
             )
@@ -2530,7 +2578,7 @@ impl OptionsClass {
         (*this).KeyResign = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeyResign".as_ptr(),
                 ((*this).KeyResign as i32),
             )
@@ -2538,7 +2586,7 @@ impl OptionsClass {
         (*this).KeyAlliance = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeyAlliance".as_ptr(),
                 ((*this).KeyAlliance as i32),
             )
@@ -2546,7 +2594,7 @@ impl OptionsClass {
         (*this).KeyBookmark1 = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeyBookmark1".as_ptr(),
                 ((*this).KeyBookmark1 as i32),
             )
@@ -2554,7 +2602,7 @@ impl OptionsClass {
         (*this).KeyBookmark2 = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeyBookmark2".as_ptr(),
                 ((*this).KeyBookmark2 as i32),
             )
@@ -2562,7 +2610,7 @@ impl OptionsClass {
         (*this).KeyBookmark3 = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeyBookmark3".as_ptr(),
                 ((*this).KeyBookmark3 as i32),
             )
@@ -2570,7 +2618,7 @@ impl OptionsClass {
         (*this).KeyBookmark4 = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeyBookmark4".as_ptr(),
                 ((*this).KeyBookmark4 as i32),
             )
@@ -2578,7 +2626,7 @@ impl OptionsClass {
         (*this).KeySelectView = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeySelectView".as_ptr(),
                 ((*this).KeySelectView as i32),
             )
@@ -2586,7 +2634,7 @@ impl OptionsClass {
         (*this).KeyRepair = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeyRepairToggle".as_ptr(),
                 ((*this).KeyRepair as i32),
             )
@@ -2594,7 +2642,7 @@ impl OptionsClass {
         (*this).KeyRepairOn = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeyRepairOn".as_ptr(),
                 ((*this).KeyRepairOn as i32),
             )
@@ -2602,7 +2650,7 @@ impl OptionsClass {
         (*this).KeyRepairOff = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeyRepairOff".as_ptr(),
                 ((*this).KeyRepairOff as i32),
             )
@@ -2610,7 +2658,7 @@ impl OptionsClass {
         (*this).KeySell = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeySellToggle".as_ptr(),
                 ((*this).KeySell as i32),
             )
@@ -2618,7 +2666,7 @@ impl OptionsClass {
         (*this).KeySellOn = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeySellOn".as_ptr(),
                 ((*this).KeySellOn as i32),
             )
@@ -2626,7 +2674,7 @@ impl OptionsClass {
         (*this).KeySellOff = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeySellOff".as_ptr(),
                 ((*this).KeySellOff as i32),
             )
@@ -2634,7 +2682,7 @@ impl OptionsClass {
         (*this).KeyMap = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeyMapToggle".as_ptr(),
                 ((*this).KeyMap as i32),
             )
@@ -2642,7 +2690,7 @@ impl OptionsClass {
         (*this).KeySidebarUp = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeySidebarUp".as_ptr(),
                 ((*this).KeySidebarUp as i32),
             )
@@ -2650,7 +2698,7 @@ impl OptionsClass {
         (*this).KeySidebarDown = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeySidebarDown".as_ptr(),
                 ((*this).KeySidebarDown as i32),
             )
@@ -2658,7 +2706,7 @@ impl OptionsClass {
         (*this).KeyOption1 = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeyOption1".as_ptr(),
                 ((*this).KeyOption1 as i32),
             )
@@ -2666,7 +2714,7 @@ impl OptionsClass {
         (*this).KeyOption2 = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeyOption2".as_ptr(),
                 ((*this).KeyOption2 as i32),
             )
@@ -2674,7 +2722,7 @@ impl OptionsClass {
         (*this).KeyScrollLeft = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeyScrollLeft".as_ptr(),
                 ((*this).KeyScrollLeft as i32),
             )
@@ -2682,7 +2730,7 @@ impl OptionsClass {
         (*this).KeyScrollRight = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeyScrollRight".as_ptr(),
                 ((*this).KeyScrollRight as i32),
             )
@@ -2690,7 +2738,7 @@ impl OptionsClass {
         (*this).KeyScrollUp = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeyScrollUp".as_ptr(),
                 ((*this).KeyScrollUp as i32),
             )
@@ -2698,7 +2746,7 @@ impl OptionsClass {
         (*this).KeyScrollDown = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeyScrollDown".as_ptr(),
                 ((*this).KeyScrollDown as i32),
             )
@@ -2706,7 +2754,7 @@ impl OptionsClass {
         (*this).KeyQueueMove1 = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeyQueueMove1".as_ptr(),
                 ((*this).KeyQueueMove1 as i32),
             )
@@ -2714,7 +2762,7 @@ impl OptionsClass {
         (*this).KeyQueueMove2 = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeyQueueMove2".as_ptr(),
                 ((*this).KeyQueueMove2 as i32),
             )
@@ -2722,7 +2770,7 @@ impl OptionsClass {
         (*this).KeyTeam1 = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeyTeam1".as_ptr(),
                 ((*this).KeyTeam1 as i32),
             )
@@ -2730,7 +2778,7 @@ impl OptionsClass {
         (*this).KeyTeam2 = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeyTeam2".as_ptr(),
                 ((*this).KeyTeam2 as i32),
             )
@@ -2738,7 +2786,7 @@ impl OptionsClass {
         (*this).KeyTeam3 = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeyTeam3".as_ptr(),
                 ((*this).KeyTeam3 as i32),
             )
@@ -2746,7 +2794,7 @@ impl OptionsClass {
         (*this).KeyTeam4 = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeyTeam4".as_ptr(),
                 ((*this).KeyTeam4 as i32),
             )
@@ -2754,7 +2802,7 @@ impl OptionsClass {
         (*this).KeyTeam5 = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeyTeam5".as_ptr(),
                 ((*this).KeyTeam5 as i32),
             )
@@ -2762,7 +2810,7 @@ impl OptionsClass {
         (*this).KeyTeam6 = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeyTeam6".as_ptr(),
                 ((*this).KeyTeam6 as i32),
             )
@@ -2770,7 +2818,7 @@ impl OptionsClass {
         (*this).KeyTeam7 = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeyTeam7".as_ptr(),
                 ((*this).KeyTeam7 as i32),
             )
@@ -2778,7 +2826,7 @@ impl OptionsClass {
         (*this).KeyTeam8 = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeyTeam8".as_ptr(),
                 ((*this).KeyTeam8 as i32),
             )
@@ -2786,7 +2834,7 @@ impl OptionsClass {
         (*this).KeyTeam9 = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeyTeam9".as_ptr(),
                 ((*this).KeyTeam9 as i32),
             )
@@ -2794,14 +2842,14 @@ impl OptionsClass {
         (*this).KeyTeam10 = ((unsafe {
             INIClass::Get_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeyTeam10".as_ptr(),
                 ((*this).KeyTeam10 as i32),
             )
         }) as KeyNumType);
     }
 }
-static mut OPTIONS_69: std::cell::LazyCell<*const libc::c_char> =
+static mut OPTIONS_70: std::cell::LazyCell<*const libc::c_char> =
     std::cell::LazyCell::new(|| unsafe { c"Options".as_ptr() });
 impl OptionsClass {
     pub unsafe fn Save_Settings(this: *mut Self) {
@@ -2813,7 +2861,7 @@ impl OptionsClass {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut OPTIONS_70)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut OPTIONS_71)),
                 c"GameSpeed".as_ptr(),
                 ((*this).GameSpeed as i32),
             )
@@ -2821,7 +2869,7 @@ impl OptionsClass {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut OPTIONS_70)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut OPTIONS_71)),
                 c"ScrollRate".as_ptr(),
                 (*this).ScrollRate,
             )
@@ -2831,7 +2879,7 @@ impl OptionsClass {
             ConstructFromUnsafe::construct_from(&raw mut _value, &(*this).Brightness);
             INIClass::Put_Fixed(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut OPTIONS_70)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut OPTIONS_71)),
                 c"Brightness".as_ptr(),
                 &mut _value,
             )
@@ -2841,18 +2889,32 @@ impl OptionsClass {
             ConstructFromUnsafe::construct_from(&raw mut _value, &(*this).Volume);
             INIClass::Put_Fixed(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut OPTIONS_70)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut OPTIONS_71)),
                 c"Volume".as_ptr(),
                 &mut _value,
             )
         });
+        if (((*std::cell::LazyCell::force_mut(&mut *&raw mut Session_49)).Type as i32)
+            == (GameType_GAME_NORMAL as i32))
+        {
+            (unsafe {
+                let mut _value: fixed = <fixed>::zero_init();
+                ConstructFromUnsafe::construct_from(&raw mut _value, &(*this).ScoreVolume);
+                INIClass::Put_Fixed(
+                    &raw mut ini,
+                    (*std::cell::LazyCell::force_mut(&mut *&raw mut OPTIONS_71)),
+                    c"ScoreVolume".as_ptr(),
+                    &mut _value,
+                )
+            });
+        }
         (unsafe {
             let mut _value: fixed = <fixed>::zero_init();
-            ConstructFromUnsafe::construct_from(&raw mut _value, &(*this).ScoreVolume);
+            ConstructFromUnsafe::construct_from(&raw mut _value, &(*this).MultiScoreVolume);
             INIClass::Put_Fixed(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut OPTIONS_70)),
-                c"ScoreVolume".as_ptr(),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut OPTIONS_71)),
+                c"MultiplayerScoreVolume".as_ptr(),
                 &mut _value,
             )
         });
@@ -2861,7 +2923,7 @@ impl OptionsClass {
             ConstructFromUnsafe::construct_from(&raw mut _value, &(*this).Contrast);
             INIClass::Put_Fixed(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut OPTIONS_70)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut OPTIONS_71)),
                 c"Contrast".as_ptr(),
                 &mut _value,
             )
@@ -2871,7 +2933,7 @@ impl OptionsClass {
             ConstructFromUnsafe::construct_from(&raw mut _value, &(*this).Saturation);
             INIClass::Put_Fixed(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut OPTIONS_70)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut OPTIONS_71)),
                 c"Color".as_ptr(),
                 &mut _value,
             )
@@ -2881,7 +2943,7 @@ impl OptionsClass {
             ConstructFromUnsafe::construct_from(&raw mut _value, &(*this).Tint);
             INIClass::Put_Fixed(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut OPTIONS_70)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut OPTIONS_71)),
                 c"Tint".as_ptr(),
                 &mut _value,
             )
@@ -2889,7 +2951,7 @@ impl OptionsClass {
         (unsafe {
             INIClass::Put_Bool(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut OPTIONS_70)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut OPTIONS_71)),
                 c"AutoScroll".as_ptr(),
                 ((*this).AutoScroll as i32),
             )
@@ -2897,7 +2959,7 @@ impl OptionsClass {
         (unsafe {
             INIClass::Put_Bool(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut OPTIONS_70)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut OPTIONS_71)),
                 c"IsScoreRepeat".as_ptr(),
                 ((*this).IsScoreRepeat as i32),
             )
@@ -2905,7 +2967,7 @@ impl OptionsClass {
         (unsafe {
             INIClass::Put_Bool(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut OPTIONS_70)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut OPTIONS_71)),
                 c"IsScoreShuffle".as_ptr(),
                 ((*this).IsScoreShuffle as i32),
             )
@@ -2913,7 +2975,7 @@ impl OptionsClass {
         (unsafe {
             INIClass::Put_Bool(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut OPTIONS_70)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut OPTIONS_71)),
                 c"PaletteScroll".as_ptr(),
                 ((*this).IsPaletteScroll as i32),
             )
@@ -2921,7 +2983,7 @@ impl OptionsClass {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeyForceMove1".as_ptr(),
                 ((*this).KeyForceMove1 as i32),
             )
@@ -2929,7 +2991,7 @@ impl OptionsClass {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeyForceMove2".as_ptr(),
                 ((*this).KeyForceMove2 as i32),
             )
@@ -2937,7 +2999,7 @@ impl OptionsClass {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeyForceAttack1".as_ptr(),
                 ((*this).KeyForceAttack1 as i32),
             )
@@ -2945,7 +3007,7 @@ impl OptionsClass {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeyForceAttack2".as_ptr(),
                 ((*this).KeyForceAttack2 as i32),
             )
@@ -2953,7 +3015,7 @@ impl OptionsClass {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeySelect1".as_ptr(),
                 ((*this).KeySelect1 as i32),
             )
@@ -2961,7 +3023,7 @@ impl OptionsClass {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeySelect2".as_ptr(),
                 ((*this).KeySelect2 as i32),
             )
@@ -2969,7 +3031,7 @@ impl OptionsClass {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeyScatter".as_ptr(),
                 ((*this).KeyScatter as i32),
             )
@@ -2977,7 +3039,7 @@ impl OptionsClass {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeyStop".as_ptr(),
                 ((*this).KeyStop as i32),
             )
@@ -2985,7 +3047,7 @@ impl OptionsClass {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeyGuard".as_ptr(),
                 ((*this).KeyGuard as i32),
             )
@@ -2993,7 +3055,7 @@ impl OptionsClass {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeyNext".as_ptr(),
                 ((*this).KeyNext as i32),
             )
@@ -3001,7 +3063,7 @@ impl OptionsClass {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeyPrevious".as_ptr(),
                 ((*this).KeyPrevious as i32),
             )
@@ -3009,7 +3071,7 @@ impl OptionsClass {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeyFormation".as_ptr(),
                 ((*this).KeyFormation as i32),
             )
@@ -3017,7 +3079,7 @@ impl OptionsClass {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeyHome1".as_ptr(),
                 ((*this).KeyHome1 as i32),
             )
@@ -3025,7 +3087,7 @@ impl OptionsClass {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeyHome2".as_ptr(),
                 ((*this).KeyHome2 as i32),
             )
@@ -3033,7 +3095,7 @@ impl OptionsClass {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeyBase".as_ptr(),
                 ((*this).KeyBase as i32),
             )
@@ -3041,7 +3103,7 @@ impl OptionsClass {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeyResign".as_ptr(),
                 ((*this).KeyResign as i32),
             )
@@ -3049,7 +3111,7 @@ impl OptionsClass {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeyAlliance".as_ptr(),
                 ((*this).KeyAlliance as i32),
             )
@@ -3057,7 +3119,7 @@ impl OptionsClass {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeyBookmark1".as_ptr(),
                 ((*this).KeyBookmark1 as i32),
             )
@@ -3065,7 +3127,7 @@ impl OptionsClass {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeyBookmark2".as_ptr(),
                 ((*this).KeyBookmark2 as i32),
             )
@@ -3073,7 +3135,7 @@ impl OptionsClass {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeyBookmark3".as_ptr(),
                 ((*this).KeyBookmark3 as i32),
             )
@@ -3081,7 +3143,7 @@ impl OptionsClass {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeyBookmark4".as_ptr(),
                 ((*this).KeyBookmark4 as i32),
             )
@@ -3089,7 +3151,7 @@ impl OptionsClass {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeySelectView".as_ptr(),
                 ((*this).KeySelectView as i32),
             )
@@ -3097,7 +3159,7 @@ impl OptionsClass {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeyRepairToggle".as_ptr(),
                 ((*this).KeyRepair as i32),
             )
@@ -3105,7 +3167,7 @@ impl OptionsClass {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeyRepairOn".as_ptr(),
                 ((*this).KeyRepairOn as i32),
             )
@@ -3113,7 +3175,7 @@ impl OptionsClass {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeyRepairOff".as_ptr(),
                 ((*this).KeyRepairOff as i32),
             )
@@ -3121,7 +3183,7 @@ impl OptionsClass {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeySellToggle".as_ptr(),
                 ((*this).KeySell as i32),
             )
@@ -3129,7 +3191,7 @@ impl OptionsClass {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeySellOn".as_ptr(),
                 ((*this).KeySellOn as i32),
             )
@@ -3137,7 +3199,7 @@ impl OptionsClass {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeySellOff".as_ptr(),
                 ((*this).KeySellOff as i32),
             )
@@ -3145,7 +3207,7 @@ impl OptionsClass {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeyMapToggle".as_ptr(),
                 ((*this).KeyMap as i32),
             )
@@ -3153,7 +3215,7 @@ impl OptionsClass {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeySidebarUp".as_ptr(),
                 ((*this).KeySidebarUp as i32),
             )
@@ -3161,7 +3223,7 @@ impl OptionsClass {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeySidebarDown".as_ptr(),
                 ((*this).KeySidebarDown as i32),
             )
@@ -3169,7 +3231,7 @@ impl OptionsClass {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeyOption1".as_ptr(),
                 ((*this).KeyOption1 as i32),
             )
@@ -3177,7 +3239,7 @@ impl OptionsClass {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeyOption2".as_ptr(),
                 ((*this).KeyOption2 as i32),
             )
@@ -3185,7 +3247,7 @@ impl OptionsClass {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeyScrollLeft".as_ptr(),
                 ((*this).KeyScrollLeft as i32),
             )
@@ -3193,7 +3255,7 @@ impl OptionsClass {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeyScrollRight".as_ptr(),
                 ((*this).KeyScrollRight as i32),
             )
@@ -3201,7 +3263,7 @@ impl OptionsClass {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeyScrollUp".as_ptr(),
                 ((*this).KeyScrollUp as i32),
             )
@@ -3209,7 +3271,7 @@ impl OptionsClass {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeyScrollDown".as_ptr(),
                 ((*this).KeyScrollDown as i32),
             )
@@ -3217,7 +3279,7 @@ impl OptionsClass {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeyQueueMove1".as_ptr(),
                 ((*this).KeyQueueMove1 as i32),
             )
@@ -3225,7 +3287,7 @@ impl OptionsClass {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeyQueueMove2".as_ptr(),
                 ((*this).KeyQueueMove2 as i32),
             )
@@ -3233,7 +3295,7 @@ impl OptionsClass {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeyTeam1".as_ptr(),
                 ((*this).KeyTeam1 as i32),
             )
@@ -3241,7 +3303,7 @@ impl OptionsClass {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeyTeam2".as_ptr(),
                 ((*this).KeyTeam2 as i32),
             )
@@ -3249,7 +3311,7 @@ impl OptionsClass {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeyTeam3".as_ptr(),
                 ((*this).KeyTeam3 as i32),
             )
@@ -3257,7 +3319,7 @@ impl OptionsClass {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeyTeam4".as_ptr(),
                 ((*this).KeyTeam4 as i32),
             )
@@ -3265,7 +3327,7 @@ impl OptionsClass {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeyTeam5".as_ptr(),
                 ((*this).KeyTeam5 as i32),
             )
@@ -3273,7 +3335,7 @@ impl OptionsClass {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeyTeam6".as_ptr(),
                 ((*this).KeyTeam6 as i32),
             )
@@ -3281,7 +3343,7 @@ impl OptionsClass {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeyTeam7".as_ptr(),
                 ((*this).KeyTeam7 as i32),
             )
@@ -3289,7 +3351,7 @@ impl OptionsClass {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeyTeam8".as_ptr(),
                 ((*this).KeyTeam8 as i32),
             )
@@ -3297,7 +3359,7 @@ impl OptionsClass {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeyTeam9".as_ptr(),
                 ((*this).KeyTeam9 as i32),
             )
@@ -3305,7 +3367,7 @@ impl OptionsClass {
         (unsafe {
             INIClass::Put_Int(
                 &raw mut ini,
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_65)),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut HotkeyName_66)),
                 c"KeyTeam10".as_ptr(),
                 ((*this).KeyTeam10 as i32),
             )
@@ -3313,7 +3375,7 @@ impl OptionsClass {
         (unsafe { INIClass::Save(&raw mut ini, &mut file) });
     }
 }
-static mut OPTIONS_70: std::cell::LazyCell<*const libc::c_char> =
+static mut OPTIONS_71: std::cell::LazyCell<*const libc::c_char> =
     std::cell::LazyCell::new(|| unsafe { c"Options".as_ptr() });
 impl OptionsClass {
     pub unsafe fn Set(this: *mut Self) {
@@ -3361,7 +3423,7 @@ impl OptionsClass {
     pub unsafe fn Normalize_Delay(this: *const Self, mut delay: i32) -> i32 {
         if (delay != 0) {
             if ((delay) < (5)) {
-                delay = (*std::cell::LazyCell::force_mut(&mut *&raw mut _adjust_71))
+                delay = (*std::cell::LazyCell::force_mut(&mut *&raw mut _adjust_72))
                     [((delay) - (1)) as usize][((*this).GameSpeed) as usize];
             } else {
                 delay = (((((delay) * (8)) as u32)
@@ -3372,7 +3434,7 @@ impl OptionsClass {
         return (delay);
     }
 }
-static mut _adjust_71: std::cell::LazyCell<[[i32; 8]; 4]> = std::cell::LazyCell::new(|| unsafe {
+static mut _adjust_72: std::cell::LazyCell<[[i32; 8]; 4]> = std::cell::LazyCell::new(|| unsafe {
     [
         [2, 2, 1, 1, 1, 1, 1, 1],
         [3, 3, 3, 2, 2, 2, 1, 1],
@@ -3456,5 +3518,5 @@ pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const InGamePalette_43);
     std::cell::LazyCell::force(&*&raw const CCPalette_44);
     std::cell::LazyCell::force(&*&raw const Theme_48);
-    std::cell::LazyCell::force(&*&raw const HotkeyName_65);
+    std::cell::LazyCell::force(&*&raw const HotkeyName_66);
 }

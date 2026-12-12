@@ -40,7 +40,7 @@ CLANG = ("clang++", "-x", "c++", "-std=gnu++14", "-fms-extensions", "-w",
 # Definitions the shipped live set owns. Each must survive verbatim.
 REQUIRED_DEFINITIONS = (
     "bool IsVQ640 = false;",
-    "unsigned long GameVersion = 0;",
+    "cnc_ulong GameVersion = 0;",
     "bool Debug_Cheat = false;",
     "TFixedIHeapClass<AircraftClass>",
     "TFixedIHeapClass<SmudgeTypeClass>",
@@ -65,7 +65,7 @@ REQUIRED_DEFINITIONS = (
     "SelectedObjectsType CurrentObject;",
     "bool BreakoutAllowed = true;",
     "VoxType SpeakQueue = VOX_NONE;",
-    "long Frame = 0;",
+    "cnc_long Frame = 0;",
     "MonoClass MonoArray[DMONO_COUNT];",
     "DMonoType MonoPage = DMONO_STRESS;",
     "MouseClass Map;",
@@ -85,7 +85,7 @@ REQUIRED_DEFINITIONS = (
     "TheaterType LastTheater = THEATER_NONE;",
     "SpecialDialogType SpecialDialog = SDLG_NONE;",
     "int RequiredCD = -1;",
-    "unsigned long LogLevelTime[ MAX_LOG_LEVEL ] = { 0 };",
+    "cnc_ulong LogLevelTime[ MAX_LOG_LEVEL ] = { 0 };",
     "TTimerClass<SystemTimerClass> TickCount = 0;",
     "int UnitBuildPenalty = 100;",
     "bool bAutoSonarPulse = false;",
@@ -138,6 +138,7 @@ def fail(message):
 
 
 def extract() -> None:
+    from cnc_long import pin_long, pin_long_file, ws_eq
     vendor = VENDOR.read_text()
     lines = vendor.splitlines()
     if len(lines) != VENDOR_LINES:
@@ -153,10 +154,16 @@ def extract() -> None:
     (ROOT / "globals.cpp").write_text(extracted)
     for name in ("fixed.h", "fixed.cpp"):
         shipped = (REPO / "cpp" / "extracted" / "rules" / name).read_bytes()
+        # Compare/write pinned form: regen pins the local copies, so a
+        # second run must not fail against the unpinned rules originals.
+        pinned = pin_long(shipped.decode("utf-8", "surrogateescape")).encode("utf-8", "surrogateescape")
         local = ROOT / name
-        if local.exists() and local.read_bytes() != shipped:
+        if not ws_eq(local.exists() and local.read_bytes(), pinned):
             fail("%s differs from the rules extraction" % name)
-        local.write_bytes(shipped)
+        local.write_bytes(pinned)
+    pin_long_file(ROOT / "globals.cpp")
+    if (ROOT / "globalsstub.h").exists():
+        pin_long_file(ROOT / "globalsstub.h")
 
 
 def assert_closure() -> None:
@@ -190,6 +197,10 @@ def compile_all() -> None:
 
 def main() -> int:
     extract()
+    from cnc_long import pin_long_file
+    for f in sorted(ROOT.rglob("*")):
+        if f.suffix in (".cpp", ".h", ".hpp") and f.is_file():
+            pin_long_file(f)
     assert_closure()
     compile_all()
     print("prepare_globals: %d vendor lines, %d own live lines (shipped), "

@@ -1,3 +1,6 @@
+#include <stdint.h>
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 // The state the ini_td closure keeps out of the translation. The Rust
 // side carries the identical state in `tools/patch_ini_td_output.py`'s
 // published definitions; the differential harness drives both with the
@@ -53,10 +56,10 @@ int CNC_Ini_TriggersCount = 0;
 
 static char CNC_Ini_ShapeStorage[16384] = {};
 char *_ShapeBuffer = CNC_Ini_ShapeStorage;
-unsigned long _ShapeBufferSize = 16384;
+cnc_ulong _ShapeBufferSize = 16384;
 int ScenarioInit = 0;
 unsigned Scenario = 0;
-unsigned long ScenarioCRC = 0;
+cnc_ulong ScenarioCRC = 0;
 int RequiredCD = 0;
 GameType GameToPlay = GAME_NORMAL;
 ScenarioPlayerType ScenPlayer = SCEN_PLAYER_NONE;

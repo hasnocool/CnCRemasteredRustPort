@@ -1,3 +1,8 @@
+#include <stdint.h>
+typedef int32_t cnc_long;
+static_assert(sizeof(cnc_long) == 4, "cnc_long width");
+typedef uint32_t cnc_ulong;
+static_assert(sizeof(cnc_ulong) == 4, "cnc_ulong width");
 #include "loadfont_w32.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -7,7 +12,7 @@ static FILE *Files[16];
 static int OpenCalls = 0;
 static int CloseCalls = 0;
 static int AllocCalls = 0;
-static unsigned long LastAllocSize = 0;
+static cnc_ulong LastAllocSize = 0;
 
 int __cdecl Open_File(char const *file_name, int mode)
 {
@@ -40,13 +45,13 @@ void __cdecl Close_File(int handle)
 	}
 }
 
-long __cdecl Read_File(int handle, void *buf, unsigned long bytes)
+cnc_long __cdecl Read_File(int handle, void *buf, cnc_ulong bytes)
 {
 	if (handle < 0 || handle >= 16 || !Files[handle]) return(0);
-	return((long)fread(buf, 1, bytes, Files[handle]));
+	return((cnc_long)fread(buf, 1, bytes, Files[handle]));
 }
 
-void *Alloc(unsigned long bytes_to_alloc, MemoryFlagType flags)
+void *Alloc(cnc_ulong bytes_to_alloc, MemoryFlagType flags)
 {
 	(void)flags;
 	AllocCalls++;
@@ -88,4 +93,4 @@ void CNC_LOADFONT_W32_SetWidthBlockPtr(void *ptr) { FontWidthBlockPtr = (char *)
 int CNC_LOADFONT_W32_OpenCalls(void) { return(OpenCalls); }
 int CNC_LOADFONT_W32_CloseCalls(void) { return(CloseCalls); }
 int CNC_LOADFONT_W32_AllocCalls(void) { return(AllocCalls); }
-unsigned long CNC_LOADFONT_W32_LastAllocSize(void) { return(LastAllocSize); }
+cnc_ulong CNC_LOADFONT_W32_LastAllocSize(void) { return(LastAllocSize); }

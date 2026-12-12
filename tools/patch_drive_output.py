@@ -487,6 +487,17 @@ def main():
         "(unsafe { FootClass::Per_Cell_Process((&raw mut *self) as *mut FootClass, why) });")
     sub(r"\(unsafe \{ self\.Debug_Dump\(mono\) \}\);",
         "(unsafe { FootClass::Debug_Dump((&raw const *self) as *const FootClass, mono) });")
+    # Pinned: TCountDownTimerClass Started/DelayTime are cnc_long (i32)
+    # while Frame_53 lowers as i64; cast the two timer reads to i32.
+    _frame = "(*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_53))"
+    _set_old = "(*this).Started = %s;" % _frame
+    if text.count(_set_old) != 1:
+        fail("TCountDownTimerClass::Set Frame read not found")
+    text = text.replace(_set_old, "(*this).Started = ((%s) as i32);" % _frame, 1)
+    _time_old = "- (%s - ((*this).Started))" % _frame
+    if text.count(_time_old) != 1:
+        fail("TCountDownTimerClass::Time Frame read not found")
+    text = text.replace(_time_old, "- (((%s) as i32) - ((*this).Started))" % _frame, 1)
 
     # --- raft globals after the first line ---
     first_nl = text.index("\n")

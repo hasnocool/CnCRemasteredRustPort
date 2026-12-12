@@ -1,5 +1,25 @@
 use std::ffi::{c_char, c_void};
-pub unsafe fn MAX_0(mut a: u64, mut b: u64) -> u64 {
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<u32>()) == (4_usize)),
+    "sizeof(cnc_ulong) == 4"
+);
+pub unsafe fn MAX_0(mut a: u32, mut b: u32) -> u32 {
     return if ((a) > (b)) { a } else { b };
 }
 pub unsafe fn MAX_1(mut a: i32, mut b: i32) -> i32 {
@@ -8,19 +28,19 @@ pub unsafe fn MAX_1(mut a: i32, mut b: i32) -> i32 {
 pub unsafe fn MIN_2(mut a: i32, mut b: i32) -> i32 {
     return if ((a) < (b)) { a } else { b };
 }
-pub unsafe fn max_3(mut a: u64, mut b: u64) -> u64 {
+pub unsafe fn max_3(mut a: u32, mut b: u32) -> u32 {
     return if ((a) > (b)) { a } else { b };
 }
-pub unsafe fn max_4(mut a: u64, mut b: i32) -> u64 {
-    return if ((a) > (b as u64)) { a } else { (b as u64) };
+pub unsafe fn max_4(mut a: u32, mut b: i32) -> u32 {
+    return if ((a) > (b as u32)) { a } else { (b as u32) };
 }
 pub unsafe fn max_5(mut a: i32, mut b: i32) -> i32 {
     return if ((a) > (b)) { a } else { b };
 }
-pub unsafe fn max_6(mut a: i64, mut b: i64) -> i64 {
+pub unsafe fn cnc_queue_max_long_6(mut a: i32, mut b: i32) -> i32 {
     return if ((a) > (b)) { a } else { b };
 }
-pub unsafe fn min_7(mut a: u64, mut b: u64) -> u64 {
+pub unsafe fn min_7(mut a: u32, mut b: u32) -> u32 {
     return if ((a) < (b)) { a } else { b };
 }
 pub unsafe fn min_8(mut a: i32, mut b: i32) -> i32 {
@@ -206,7 +226,7 @@ pub struct NoInitClass {}
 #[repr(C)]
 #[derive(Copy, Clone)]
 pub struct CountDownTimerClass {
-    pub DelayTime: i64,
+    pub DelayTime: i32,
     pub Started: bool,
 }
 impl Default for CountDownTimerClass {
@@ -214,7 +234,7 @@ impl Default for CountDownTimerClass {
         unsafe {
             {
                 let mut __v: CountDownTimerClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -223,44 +243,43 @@ impl Default for CountDownTimerClass {
 #[repr(C)]
 #[derive(Copy, Clone)]
 pub struct TCountDownTimerClass {
-    pub Started: i64,
-    pub DelayTime: i64,
+    pub Started: i32,
+    pub DelayTime: i32,
 }
 impl TCountDownTimerClass {
-    pub unsafe fn construct(this: *mut Self, mut set: i64) {
-        (&raw mut (*this).Started).write(0_i64);
-        (&raw mut (*this).DelayTime).write(0_i64);
+    pub unsafe fn construct(this: *mut Self, mut set: i32) {
+        (&raw mut (*this).Started).write(0_i32);
+        (&raw mut (*this).DelayTime).write(0_i32);
         (unsafe { TCountDownTimerClass::Set(this, set) });
     }
-    pub unsafe fn to_i64(this: *const Self) -> i64 {
+    pub unsafe fn to_i32(this: *const Self) -> i32 {
         return (unsafe { TCountDownTimerClass::Time(this) });
     }
-    pub unsafe fn Set(this: *mut Self, mut set: i64) {
-        (*this).Started = ((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_11)) as i64);
+    pub unsafe fn Set(this: *mut Self, mut set: i32) {
+        (*this).Started = (*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_11));
         (*this).DelayTime = set;
     }
     pub unsafe fn Clear(this: *mut Self) {
-        (*this).Started = (-1_i32 as i64);
-        (*this).DelayTime = 0_i64;
+        (*this).Started = -1_i32;
+        (*this).DelayTime = 0;
     }
-    pub unsafe fn Get_Start(this: *const Self) -> i64 {
+    pub unsafe fn Get_Start(this: *const Self) -> i32 {
         return (*this).Started;
     }
-    pub unsafe fn Get_Delay(this: *const Self) -> i64 {
+    pub unsafe fn Get_Delay(this: *const Self) -> i32 {
         return (*this).DelayTime;
     }
     pub unsafe fn Active(this: *const Self) -> bool {
-        return (((*this).Started) != (-1_i32 as i64));
+        return (((*this).Started) != (-1_i32));
     }
     pub unsafe fn Expired(this: *const Self) -> i32 {
-        return (((unsafe { TCountDownTimerClass::Time(this) }) == (0_i64)) as i32);
+        return (((unsafe { TCountDownTimerClass::Time(this) }) == (0)) as i32);
     }
-    pub unsafe fn Time(this: *const Self) -> i64 {
-        let mut remain: i64 = (((*this).DelayTime)
-            - (((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_11)) as i64)
-                - ((*this).Started)));
-        if ((remain) < (0_i64)) {
-            remain = 0_i64;
+    pub unsafe fn Time(this: *const Self) -> i32 {
+        let mut remain: i32 = (((*this).DelayTime)
+            - ((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_11)) - ((*this).Started)));
+        if ((remain) < (0)) {
+            remain = 0;
         }
         return remain;
     }
@@ -270,7 +289,7 @@ impl Default for TCountDownTimerClass {
         unsafe {
             {
                 let mut __v: TCountDownTimerClass = std::mem::zeroed();
-                TCountDownTimerClass::construct(&raw mut __v, 0_i64);
+                TCountDownTimerClass::construct(&raw mut __v, 0);
                 __v
             }
         }
@@ -293,7 +312,7 @@ impl Default for HouseTypeClass {
         unsafe {
             {
                 let mut __v: HouseTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -313,7 +332,7 @@ impl Default for HouseClass {
         unsafe {
             {
                 let mut __v: HouseClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -340,7 +359,7 @@ impl Default for ObjectClass {
         unsafe {
             {
                 let mut __v: ObjectClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -357,7 +376,7 @@ impl Default for InfantryTypeClass {
         unsafe {
             {
                 let mut __v: InfantryTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -374,7 +393,7 @@ impl Default for UnitTypeClass {
         unsafe {
             {
                 let mut __v: UnitTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -391,7 +410,7 @@ impl Default for BuildingTypeClass {
         unsafe {
             {
                 let mut __v: BuildingTypeClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -419,7 +438,7 @@ impl Default for InfantryClass {
         unsafe {
             {
                 let mut __v: InfantryClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -448,7 +467,7 @@ impl Default for UnitClass {
         unsafe {
             {
                 let mut __v: UnitClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -476,7 +495,7 @@ impl Default for BuildingClass {
         unsafe {
             {
                 let mut __v: BuildingClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -598,7 +617,7 @@ impl Default for OptionsClass {
         unsafe {
             {
                 let mut __v: OptionsClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -630,7 +649,7 @@ impl Default for SurfaceMonitorClass {
         unsafe {
             {
                 let mut __v: SurfaceMonitorClass = std::mem::zeroed();
-                
+
                 __v
             }
         }
@@ -759,7 +778,7 @@ pub struct anon_63 {
 #[repr(C)]
 #[derive(Copy, Clone, Default)]
 pub struct anon_64 {
-    pub CRC: u64,
+    pub CRC: u32,
     pub CommandCount: u16,
     pub Delay: u8,
 }
@@ -801,12 +820,44 @@ impl Default for anon_52 {
 #[derive(Copy, Clone, Default)]
 pub struct EventClass {
     pub Type: EventClass_EventType,
-    pub Frame: u32,
-    pub ID: u32,
-    pub IsExecuted: u32,
+    /// Packed bitfields: Frame bits 0..27, ID bits 27..31, IsExecuted bits 31..32.
+    pub Bits: u32,
     pub MPlayerID: u8,
     pub Data: anon_52,
 }
+impl EventClass {
+    #[inline]
+    pub fn get_Frame(&self) -> u32 {
+        (((self.Bits >> 0) & 0x7ffffffu32) as u32)
+    }
+
+    #[inline]
+    pub fn set_Frame(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x7ffffffu32) << 0)) | ((((value & 0x7ffffffu32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_ID(&self) -> u32 {
+        (((self.Bits >> 27) & 0xfu32) as u32)
+    }
+
+    #[inline]
+    pub fn set_ID(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0xfu32) << 27)) | ((((value & 0xfu32) as u32)) << 27);
+    }
+
+    #[inline]
+    pub fn get_IsExecuted(&self) -> u32 {
+        (((self.Bits >> 31) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsExecuted(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 31)) | ((((value & 0x1u32) as u32)) << 31);
+    }
+
+}
+
 #[repr(C)]
 #[derive(Copy, Clone)]
 pub struct QueueClass_EventClass__256_ {
@@ -847,6 +898,10 @@ impl Default for QueueClass_EventClass__2048_ {
         }
     }
 }
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
@@ -859,7 +914,7 @@ unsafe impl<T> Sync for tmp_flag_71_SyncCell<T> {}
 unsafe impl<T> Send for tmp_flag_71_SyncCell<T> {}
 
 unsafe fn __static_init_tmp_flag_71() -> tmp_flag_71_SyncCell<i32> {
-    tmp_flag_71_SyncCell(unsafe {  0 
+    tmp_flag_71_SyncCell(unsafe {  0
     })
 }
 
@@ -891,17 +946,17 @@ impl<T> std::ops::Deref for GameCRC_72_SyncCell<T> {
 unsafe impl<T> Sync for GameCRC_72_SyncCell<T> {}
 unsafe impl<T> Send for GameCRC_72_SyncCell<T> {}
 
-unsafe fn __static_init_GameCRC_72() -> GameCRC_72_SyncCell<u64> {
-    GameCRC_72_SyncCell(unsafe {  0_u64 
+unsafe fn __static_init_GameCRC_72() -> GameCRC_72_SyncCell<u32> {
+    GameCRC_72_SyncCell(unsafe {  0_u32
     })
 }
 
 /// The static, initialised exactly once.
-pub static GameCRC_72: std::sync::OnceLock<GameCRC_72_SyncCell<u64>> = std::sync::OnceLock::new();
+pub static GameCRC_72: std::sync::OnceLock<GameCRC_72_SyncCell<u32>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn GameCRC_72_get() -> &'static u64 {
+pub unsafe fn GameCRC_72_get() -> &'static u32 {
     &GameCRC_72.get_or_init(|| unsafe { __static_init_GameCRC_72() }).0
 }
 
@@ -909,9 +964,9 @@ pub unsafe fn GameCRC_72_get() -> &'static u64 {
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn GameCRC_72_get_mut() -> &'static mut u64 {
+pub unsafe fn GameCRC_72_get_mut() -> &'static mut u32 {
     let cell = GameCRC_72.get_or_init(|| unsafe { __static_init_GameCRC_72() });
-    &mut (*(cell as *const GameCRC_72_SyncCell<u64> as *mut GameCRC_72_SyncCell<u64>)).0
+    &mut (*(cell as *const GameCRC_72_SyncCell<u32> as *mut GameCRC_72_SyncCell<u32>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
@@ -924,23 +979,23 @@ impl<T> std::ops::Deref for CRC_73_SyncCell<T> {
 unsafe impl<T> Sync for CRC_73_SyncCell<T> {}
 unsafe impl<T> Send for CRC_73_SyncCell<T> {}
 
-unsafe fn __static_init_CRC_73() -> CRC_73_SyncCell<[u64; 32]> {
-    CRC_73_SyncCell(unsafe { 
+unsafe fn __static_init_CRC_73() -> CRC_73_SyncCell<[u32; 32]> {
+    CRC_73_SyncCell(unsafe {
     [
-        0_u64, 0_u64, 0_u64, 0_u64, 0_u64, 0_u64, 0_u64, 0_u64, 0_u64, 0_u64, 0_u64, 0_u64, 0_u64,
-        0_u64, 0_u64, 0_u64, 0_u64, 0_u64, 0_u64, 0_u64, 0_u64, 0_u64, 0_u64, 0_u64, 0_u64, 0_u64,
-        0_u64, 0_u64, 0_u64, 0_u64, 0_u64, 0_u64,
+        0_u32, 0_u32, 0_u32, 0_u32, 0_u32, 0_u32, 0_u32, 0_u32, 0_u32, 0_u32, 0_u32, 0_u32, 0_u32,
+        0_u32, 0_u32, 0_u32, 0_u32, 0_u32, 0_u32, 0_u32, 0_u32, 0_u32, 0_u32, 0_u32, 0_u32, 0_u32,
+        0_u32, 0_u32, 0_u32, 0_u32, 0_u32, 0_u32,
     ]
 
     })
 }
 
 /// The static, initialised exactly once.
-pub static CRC_73: std::sync::OnceLock<CRC_73_SyncCell<[u64; 32]>> = std::sync::OnceLock::new();
+pub static CRC_73: std::sync::OnceLock<CRC_73_SyncCell<[u32; 32]>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn CRC_73_get() -> &'static [u64; 32] {
+pub unsafe fn CRC_73_get() -> &'static [u32; 32] {
     &CRC_73.get_or_init(|| unsafe { __static_init_CRC_73() }).0
 }
 
@@ -948,9 +1003,9 @@ pub unsafe fn CRC_73_get() -> &'static [u64; 32] {
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn CRC_73_get_mut() -> &'static mut [u64; 32] {
+pub unsafe fn CRC_73_get_mut() -> &'static mut [u32; 32] {
     let cell = CRC_73.get_or_init(|| unsafe { __static_init_CRC_73() });
-    &mut (*(cell as *const CRC_73_SyncCell<[u64; 32]> as *mut CRC_73_SyncCell<[u64; 32]>)).0
+    &mut (*(cell as *const CRC_73_SyncCell<[u32; 32]> as *mut CRC_73_SyncCell<[u32; 32]>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
@@ -964,7 +1019,7 @@ unsafe impl<T> Sync for ColorNames_74_SyncCell<T> {}
 unsafe impl<T> Send for ColorNames_74_SyncCell<T> {}
 
 unsafe fn __static_init_ColorNames_74() -> ColorNames_74_SyncCell<[*mut c_char; 6]> {
-    ColorNames_74_SyncCell(unsafe { 
+    ColorNames_74_SyncCell(unsafe {
         [
             (c"Yellow".as_ptr()).cast_mut(),
             (c"Red".as_ptr()).cast_mut(),
@@ -973,7 +1028,7 @@ unsafe fn __static_init_ColorNames_74() -> ColorNames_74_SyncCell<[*mut c_char; 
             (c"Green".as_ptr()).cast_mut(),
             (c"Blue".as_ptr()).cast_mut(),
         ]
-    
+
     })
 }
 
@@ -1006,7 +1061,7 @@ unsafe impl<T> Sync for NetMonoMode_69_SyncCell<T> {}
 unsafe impl<T> Send for NetMonoMode_69_SyncCell<T> {}
 
 unsafe fn __static_init_NetMonoMode_69() -> NetMonoMode_69_SyncCell<i32> {
-    NetMonoMode_69_SyncCell(unsafe {  1 
+    NetMonoMode_69_SyncCell(unsafe {  1
     })
 }
 
@@ -1039,7 +1094,7 @@ unsafe impl<T> Sync for NewMonoMode_70_SyncCell<T> {}
 unsafe impl<T> Send for NewMonoMode_70_SyncCell<T> {}
 
 unsafe fn __static_init_NewMonoMode_70() -> NewMonoMode_70_SyncCell<i32> {
-    NewMonoMode_70_SyncCell(unsafe {  1 
+    NewMonoMode_70_SyncCell(unsafe {  1
     })
 }
 
@@ -1072,7 +1127,7 @@ unsafe impl<T> Sync for IsMono_75_SyncCell<T> {}
 unsafe impl<T> Send for IsMono_75_SyncCell<T> {}
 
 unsafe fn __static_init_IsMono_75() -> IsMono_75_SyncCell<i32> {
-    IsMono_75_SyncCell(unsafe {  0 
+    IsMono_75_SyncCell(unsafe {  0
     })
 }
 
@@ -1185,8 +1240,7 @@ pub unsafe fn Queue_AI_Normal_81() {
             QueueClass_EventClass__256_::First(
                 &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut OutList_67)),
             )
-        }))
-        .IsExecuted = (false as u32);
+        })).set_IsExecuted( (false as u32));
         if !((unsafe {
             QueueClass_EventClass__2048_::Add(
                 &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut DoList_68)),
@@ -1262,7 +1316,7 @@ pub unsafe fn Queue_AI_Multiplayer_82() {
         'loop_: while ((i) < ((6) - (1))) {
             'for_body: {
                 (*their_frame_87_get_mut())[(i) as usize] =
-                    (-1_i32 as i64);
+                    -1_i32;
                 (*their_sent_88_get_mut())[(i) as usize] =
                     0_u16;
                 (*their_recv_89_get_mut())[(i) as usize] =
@@ -1276,7 +1330,7 @@ pub unsafe fn Queue_AI_Multiplayer_82() {
         i = 0;
         'loop_: while ((i) < (32)) {
             'for_body: {
-                (*CRC_73_get_mut())[(i) as usize] = 0_u64;
+                (*CRC_73_get_mut())[(i) as usize] = 0_u32;
             }
             i.postfix_inc();
         }
@@ -1359,8 +1413,7 @@ pub unsafe fn Queue_AI_Multiplayer_82() {
         i = 0;
         'loop_: while ((i) < ((6) - (1))) {
             'for_body: {
-                (*their_frame_87_get_mut())[(i) as usize] =
-                    0_i64;
+                (*their_frame_87_get_mut())[(i) as usize] = 0;
             }
             i.postfix_inc();
         }
@@ -1433,8 +1486,8 @@ pub unsafe fn Queue_AI_Multiplayer_82() {
         let _dialog_time: i32 = ((unsafe {
             MAX_0(
                 (unsafe { ConnManClass::Response_Time(&raw const (*(net).cast_const())) })
-                    .wrapping_mul(3_u64),
-                ((anon_86_FRAMESYNC_DLG_TIME as u64) as u64).wrapping_mul((timeout_factor as u64)),
+                    .wrapping_mul(3_u32),
+                ((anon_86_FRAMESYNC_DLG_TIME as u32) as u32).wrapping_mul((timeout_factor as u32)),
             )
         }) as i32);
         let _timeout: i32 = ((anon_86_FRAMESYNC_TIMEOUT as i32) * ((timeout_factor) * (2)));
@@ -1546,17 +1599,17 @@ impl<T> std::ops::Deref for their_frame_87_SyncCell<T> {
 unsafe impl<T> Sync for their_frame_87_SyncCell<T> {}
 unsafe impl<T> Send for their_frame_87_SyncCell<T> {}
 
-unsafe fn __static_init_their_frame_87() -> their_frame_87_SyncCell<[i64; 5]> {
-    their_frame_87_SyncCell(unsafe {  [0_i64; 5] 
+unsafe fn __static_init_their_frame_87() -> their_frame_87_SyncCell<[i32; 5]> {
+    their_frame_87_SyncCell(unsafe {  [0_i32; 5]
     })
 }
 
 /// The static, initialised exactly once.
-pub static their_frame_87: std::sync::OnceLock<their_frame_87_SyncCell<[i64; 5]>> = std::sync::OnceLock::new();
+pub static their_frame_87: std::sync::OnceLock<their_frame_87_SyncCell<[i32; 5]>> = std::sync::OnceLock::new();
 
 /// Accessor: hands out `&T` so every read site keeps its shape.
 #[allow(non_snake_case)]
-pub unsafe fn their_frame_87_get() -> &'static [i64; 5] {
+pub unsafe fn their_frame_87_get() -> &'static [i32; 5] {
     &their_frame_87.get_or_init(|| unsafe { __static_init_their_frame_87() }).0
 }
 
@@ -1564,9 +1617,9 @@ pub unsafe fn their_frame_87_get() -> &'static [i64; 5] {
 /// `LazyCell::force_mut`. See the note on the cast in
 /// `fix_static_lazy_cells`.
 #[allow(non_snake_case)]
-pub unsafe fn their_frame_87_get_mut() -> &'static mut [i64; 5] {
+pub unsafe fn their_frame_87_get_mut() -> &'static mut [i32; 5] {
     let cell = their_frame_87.get_or_init(|| unsafe { __static_init_their_frame_87() });
-    &mut (*(cell as *const their_frame_87_SyncCell<[i64; 5]> as *mut their_frame_87_SyncCell<[i64; 5]>)).0
+    &mut (*(cell as *const their_frame_87_SyncCell<[i32; 5]> as *mut their_frame_87_SyncCell<[i32; 5]>)).0
 }
 /// `Send + Sync` wrapper for a lowered C++ static's value. See
 /// `fix_static_lazy_cells`.
@@ -1580,7 +1633,7 @@ unsafe impl<T> Sync for their_sent_88_SyncCell<T> {}
 unsafe impl<T> Send for their_sent_88_SyncCell<T> {}
 
 unsafe fn __static_init_their_sent_88() -> their_sent_88_SyncCell<[u16; 5]> {
-    their_sent_88_SyncCell(unsafe {  [0_u16; 5] 
+    their_sent_88_SyncCell(unsafe {  [0_u16; 5]
     })
 }
 
@@ -1613,7 +1666,7 @@ unsafe impl<T> Sync for their_recv_89_SyncCell<T> {}
 unsafe impl<T> Send for their_recv_89_SyncCell<T> {}
 
 unsafe fn __static_init_their_recv_89() -> their_recv_89_SyncCell<[u16; 5]> {
-    their_recv_89_SyncCell(unsafe {  [0_u16; 5] 
+    their_recv_89_SyncCell(unsafe {  [0_u16; 5]
     })
 }
 
@@ -1646,7 +1699,7 @@ unsafe impl<T> Sync for my_sent_90_SyncCell<T> {}
 unsafe impl<T> Send for my_sent_90_SyncCell<T> {}
 
 unsafe fn __static_init_my_sent_90() -> my_sent_90_SyncCell<u16> {
-    my_sent_90_SyncCell(unsafe {  0_u16 
+    my_sent_90_SyncCell(unsafe {  0_u16
     })
 }
 
@@ -1675,7 +1728,7 @@ pub unsafe fn Wait_For_Players_94(
     mut timeout: i32,
     mut multi_packet_buf: *mut c_char,
     mut my_sent: i32,
-    mut their_frame: *mut i64,
+    mut their_frame: *mut i32,
     mut their_sent: *mut u16,
     mut their_recv: *mut u16,
 ) -> RetcodeEnum {
@@ -1693,18 +1746,14 @@ pub unsafe fn Wait_For_Players_94(
     let mut y: i32 = 0_i32;
     let mut rc: RetcodeEnum = 0_u32;
     num_ready = 0;
-    (unsafe {
-        CountDownTimerClass::Set(&raw mut retry_timer, (resend_delta as i64), (true as i32))
-    });
-    (unsafe {
-        CountDownTimerClass::Set(&raw mut dialog_timer, (dialog_time as i64), (true as i32))
-    });
-    (unsafe { CountDownTimerClass::Set(&raw mut timeout_timer, (timeout as i64), (true as i32)) });
+    (unsafe { CountDownTimerClass::Set(&raw mut retry_timer, resend_delta, (true as i32)) });
+    (unsafe { CountDownTimerClass::Set(&raw mut dialog_timer, dialog_time, (true as i32)) });
+    (unsafe { CountDownTimerClass::Set(&raw mut timeout_timer, timeout, (true as i32)) });
     'loop_: while true {
         (unsafe { Update_Queue_Mono_92(net, 2) });
         if !((unsafe { CountDownTimerClass::Time(&raw const retry_timer) }) != 0) {
             (unsafe {
-                CountDownTimerClass::Set(&raw mut retry_timer, (resend_delta as i64), (true as i32))
+                CountDownTimerClass::Set(&raw mut retry_timer, resend_delta, (true as i32))
             });
             (unsafe { Update_Queue_Mono_92(net, 3) });
             (unsafe { Send_FrameSync_93(net, my_sent) });
@@ -1747,25 +1796,13 @@ pub unsafe fn Wait_For_Players_94(
                         )
                     });
                     (unsafe {
-                        CountDownTimerClass::Set(
-                            &raw mut retry_timer,
-                            (resend_delta as i64),
-                            (true as i32),
-                        )
+                        CountDownTimerClass::Set(&raw mut retry_timer, resend_delta, (true as i32))
                     });
                     (unsafe {
-                        CountDownTimerClass::Set(
-                            &raw mut dialog_timer,
-                            (dialog_time as i64),
-                            (true as i32),
-                        )
+                        CountDownTimerClass::Set(&raw mut dialog_timer, dialog_time, (true as i32))
                     });
                     (unsafe {
-                        CountDownTimerClass::Set(
-                            &raw mut timeout_timer,
-                            (timeout as i64),
-                            (true as i32),
-                        )
+                        CountDownTimerClass::Set(&raw mut timeout_timer, timeout, (true as i32))
                     });
                 } else {
                     return (RetcodeEnum_RC_NOT_RESPONDING);
@@ -1794,25 +1831,13 @@ pub unsafe fn Wait_For_Players_94(
                 if ((rc as i32) == (RetcodeEnum_RC_SERIAL_PROCESSED as i32)) {
                     (unsafe { ConnManClass::Service(&raw mut (*net)) });
                     (unsafe {
-                        CountDownTimerClass::Set(
-                            &raw mut retry_timer,
-                            (resend_delta as i64),
-                            (true as i32),
-                        )
+                        CountDownTimerClass::Set(&raw mut retry_timer, resend_delta, (true as i32))
                     });
                     (unsafe {
-                        CountDownTimerClass::Set(
-                            &raw mut dialog_timer,
-                            (dialog_time as i64),
-                            (true as i32),
-                        )
+                        CountDownTimerClass::Set(&raw mut dialog_timer, dialog_time, (true as i32))
                     });
                     (unsafe {
-                        CountDownTimerClass::Set(
-                            &raw mut timeout_timer,
-                            (timeout as i64),
-                            (true as i32),
-                        )
+                        CountDownTimerClass::Set(&raw mut timeout_timer, timeout, (true as i32))
                     });
                     continue 'loop__2;
                 } else if ((rc as i32) == (RetcodeEnum_RC_PLAYER_LEFT as i32)) {
@@ -1848,7 +1873,7 @@ pub unsafe fn Wait_For_Players_94(
         }
         (unsafe {
             Print_Framesync_Values_106(
-                ((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_11)) as i64),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_11)),
                 (*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerMaxAhead_31)),
                 (unsafe { ConnManClass::Num_Connections(&raw const (*(net).cast_const())) }),
                 their_recv,
@@ -1920,13 +1945,13 @@ pub unsafe fn Wait_For_Players_94(
     return (RetcodeEnum_RC_NORMAL);
 }
 pub unsafe fn Generate_Timing_Event_99(mut net: *mut ConnManClass, mut my_sent: i32) {
-    let mut resp_time: u64 = 0_u64;
+    let mut resp_time: u32 = 0_u32;
     let mut ev: EventClass = std::mem::zeroed();
     resp_time = (unsafe { ConnManClass::Response_Time(&raw const (*(net).cast_const())) });
     if ((my_sent) > (5)) {
         (unsafe {
-            let _retry: u64 = (resp_time).wrapping_add(10_u64);
-            let _timeout: u64 = ((resp_time).wrapping_mul(4_u64)).wrapping_add(15_u64);
+            let _retry: u32 = (resp_time).wrapping_add(10_u32);
+            let _timeout: u32 = ((resp_time).wrapping_mul(4_u32)).wrapping_add(15_u32);
             ConnManClass::Set_Timing(&raw mut (*net), _retry, -1_i32, _timeout)
         });
         if (((*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerLocalID_34)) as i32)
@@ -1938,9 +1963,9 @@ pub unsafe fn Generate_Timing_Event_99(mut net: *mut ConnManClass, mut my_sent: 
                 == (CommProtocolType_COMM_PROTOCOL_MULTI_E_COMP as i32))
             {
                 ev.Data.FrameInfo.Delay = ((unsafe {
-                    let _a: u64 = (((((resp_time).wrapping_div(8_u64)).wrapping_add(
+                    let _a: u32 = (((((resp_time).wrapping_div(8_u32)).wrapping_add(
                         ((*std::cell::LazyCell::force_mut(&mut *&raw mut FrameSendRate_30))
-                            .wrapping_sub(1_u64)),
+                            .wrapping_sub(1_u32)),
                     ))
                     .wrapping_div(
                         (*std::cell::LazyCell::force_mut(&mut *&raw mut FrameSendRate_30)),
@@ -1948,9 +1973,9 @@ pub unsafe fn Generate_Timing_Event_99(mut net: *mut ConnManClass, mut my_sent: 
                     .wrapping_mul(
                         (*std::cell::LazyCell::force_mut(&mut *&raw mut FrameSendRate_30)),
                     ));
-                    let _b: u64 =
+                    let _b: u32 =
                         ((*std::cell::LazyCell::force_mut(&mut *&raw mut FrameSendRate_30))
-                            .wrapping_mul(2_u64));
+                            .wrapping_mul(2_u32));
                     MAX_0(_a, _b)
                 }) as u8);
                 let mut flip: [c_char; 128] = [(0 as c_char); 128];
@@ -1969,14 +1994,14 @@ pub unsafe fn Generate_Timing_Event_99(mut net: *mut ConnManClass, mut my_sent: 
                         == (GameType_GAME_NULL_MODEM as i32))
                 {
                     ev.Data.FrameInfo.Delay =
-                        ((unsafe { MAX_0(((resp_time).wrapping_div(8_u64)), 5_u64) }) as u8);
+                        ((unsafe { MAX_0(((resp_time).wrapping_div(8_u32)), 5_u32) }) as u8);
                 } else if (((*std::cell::LazyCell::force_mut(&mut *&raw mut GameToPlay_25)) as i32)
                     == (GameType_GAME_IPX as i32))
                     || (((*std::cell::LazyCell::force_mut(&mut *&raw mut GameToPlay_25)) as i32)
                         == (GameType_GAME_INTERNET as i32))
                 {
                     ev.Data.FrameInfo.Delay =
-                        ((unsafe { MAX_0(((resp_time).wrapping_div(8_u64)), 2_u64) }) as u8);
+                        ((unsafe { MAX_0(((resp_time).wrapping_div(8_u32)), 2_u32) }) as u8);
                 }
             }
             (unsafe {
@@ -1989,7 +2014,7 @@ pub unsafe fn Generate_Timing_Event_99(mut net: *mut ConnManClass, mut my_sent: 
     }
 }
 pub unsafe fn Generate_Real_Timing_Event_98(mut net: *mut ConnManClass, mut my_sent: i32) {
-    let mut resp_time: u64 = 0_u64;
+    let mut resp_time: u32 = 0_u32;
     let mut ev: EventClass = std::mem::zeroed();
     let mut highest_ticks: i32 = 0_i32;
     let mut i: i32 = 0_i32;
@@ -2039,12 +2064,12 @@ pub unsafe fn Generate_Real_Timing_Event_98(mut net: *mut ConnManClass, mut my_s
     });
     resp_time = (unsafe { ConnManClass::Response_Time(&raw const (*(net).cast_const())) });
     maxahead = ((((resp_time).wrapping_mul(
-        ((*std::cell::LazyCell::force_mut(&mut *&raw mut DesiredFrameRate_39)) as u64),
+        ((*std::cell::LazyCell::force_mut(&mut *&raw mut DesiredFrameRate_39)) as u32),
     ))
-    .wrapping_div((((2) * (60)) as u64))) as i32);
-    maxahead = ((((((maxahead as u64)
+    .wrapping_div((((2) * (60)) as u32))) as i32);
+    maxahead = ((((((maxahead as u32)
         .wrapping_add((*std::cell::LazyCell::force_mut(&mut *&raw mut FrameSendRate_30))))
-    .wrapping_sub(1_u64))
+    .wrapping_sub(1_u32))
     .wrapping_div((*std::cell::LazyCell::force_mut(&mut *&raw mut FrameSendRate_30))))
     .wrapping_mul((*std::cell::LazyCell::force_mut(&mut *&raw mut FrameSendRate_30))))
         as i32);
@@ -2065,19 +2090,19 @@ pub unsafe fn Generate_Real_Timing_Event_98(mut net: *mut ConnManClass, mut my_s
         )
     });
     (unsafe {
-        let _retry: u64 = (resp_time).wrapping_add(10_u64);
-        let _timeout: u64 = ((resp_time).wrapping_mul(4_u64)).wrapping_add(15_u64);
+        let _retry: u32 = (resp_time).wrapping_add(10_u32);
+        let _timeout: u32 = ((resp_time).wrapping_mul(4_u32)).wrapping_add(15_u32);
         ConnManClass::Set_Timing(&raw mut (*net), _retry, -1_i32, _timeout)
     });
 }
 pub unsafe fn Generate_Process_Time_Event_97(mut net: *mut ConnManClass) {
     let mut ev: EventClass = std::mem::zeroed();
     let mut avgticks: i32 = 0_i32;
-    let mut resp_time: u64 = 0_u64;
+    let mut resp_time: u32 = 0_u32;
     resp_time = (unsafe { ConnManClass::Response_Time(&raw const (*(net).cast_const())) });
     (unsafe {
-        let _retry: u64 = (resp_time).wrapping_add(10_u64);
-        let _timeout: u64 = ((resp_time).wrapping_mul(4_u64)).wrapping_add(15_u64);
+        let _retry: u32 = (resp_time).wrapping_add(10_u32);
+        let _timeout: u32 = ((resp_time).wrapping_mul(4_u32)).wrapping_add(15_u32);
         ConnManClass::Set_Timing(&raw mut (*net), _retry, -1_i32, _timeout)
     });
     if ((*IsMono_75_get_mut()) != 0) {
@@ -2117,10 +2142,10 @@ pub unsafe fn Generate_Process_Time_Event_97(mut net: *mut ConnManClass) {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut ProcessFrames_41)) = 0;
 }
 pub unsafe fn Process_Send_Period_96(mut net: *mut ConnManClass) -> i32 {
-    if (((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_11)) as u64)
-        != (((((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_11)) as u64).wrapping_add(
+    if (((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_11)) as u32)
+        != (((((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_11)) as u32).wrapping_add(
             ((*std::cell::LazyCell::force_mut(&mut *&raw mut FrameSendRate_30))
-                .wrapping_sub(1_u64)),
+                .wrapping_sub(1_u32)),
         ))
         .wrapping_div((*std::cell::LazyCell::force_mut(&mut *&raw mut FrameSendRate_30))))
         .wrapping_mul((*std::cell::LazyCell::force_mut(&mut *&raw mut FrameSendRate_30)))))
@@ -2223,26 +2248,24 @@ pub unsafe fn Send_FrameSync_93(mut net: *mut ConnManClass, mut cmd_count: i32) 
     if (((*std::cell::LazyCell::force_mut(&mut *&raw mut CommProtocol_29)) as i32)
         == (CommProtocolType_COMM_PROTOCOL_MULTI_E_COMP as i32))
     {
-        packet.Frame = (((((((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_11)) as u64)
+        packet.set_Frame( (((((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_11)) as u32)
             .wrapping_add((*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerMaxAhead_31))))
         .wrapping_add(
             ((*std::cell::LazyCell::force_mut(&mut *&raw mut FrameSendRate_30))
-                .wrapping_sub(1_u64)),
+                .wrapping_sub(1_u32)),
         ))
         .wrapping_div((*std::cell::LazyCell::force_mut(&mut *&raw mut FrameSendRate_30))))
-        .wrapping_mul((*std::cell::LazyCell::force_mut(&mut *&raw mut FrameSendRate_30))))
-            as u32);
+        .wrapping_mul((*std::cell::LazyCell::force_mut(&mut *&raw mut FrameSendRate_30))));
     } else {
-        packet.Frame = ((((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_11)) as u64)
-            .wrapping_add((*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerMaxAhead_31))))
-            as u32);
+        packet.set_Frame( ((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_11)) as u32)
+            .wrapping_add((*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerMaxAhead_31))));
     }
-    packet.ID = ((unsafe {
+    packet.set_ID( ((unsafe {
         HouseHeapClass::ID(
             &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut Houses_16)),
             (*std::cell::LazyCell::force_mut(&mut *&raw mut PlayerPtr_12)),
         )
-    }) as u32);
+    }) as u32));
     packet.MPlayerID = (*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerLocalID_34));
     packet.Data.FrameInfo.CRC = (*std::cell::LazyCell::force_mut(&mut *&raw mut ScenarioCRC_24));
     packet.Data.FrameInfo.CommandCount = (cmd_count as u16);
@@ -2264,7 +2287,7 @@ pub unsafe fn Process_Receive_Packet_105(
     mut multi_packet_buf: *mut c_char,
     mut id: i32,
     mut packetlen: i32,
-    mut their_frame: *mut i64,
+    mut their_frame: *mut i32,
     mut their_sent: *mut u16,
     mut their_recv: *mut u16,
 ) -> RetcodeEnum {
@@ -2275,13 +2298,13 @@ pub unsafe fn Process_Receive_Packet_105(
     event = (multi_packet_buf as *mut EventClass);
     index = (unsafe { ConnManClass::Connection_Index(&raw const (*(net).cast_const()), id) });
     if ((*their_frame.offset((index) as isize))
-        < ((((std::ptr::read_unaligned(event)).Frame as i32) - ((std::ptr::read_unaligned(event)).Data.FrameInfo.Delay as i32)) as i64))
+        < (((std::ptr::read_unaligned(event)).get_Frame() as i32) - ((std::ptr::read_unaligned(event)).Data.FrameInfo.Delay as i32)))
     {
-        if ((*their_frame.offset((index) as isize)) == (-1_i32 as i64)) {
+        if ((*their_frame.offset((index) as isize)) == (-1_i32)) {
             retcode = RetcodeEnum_RC_PLAYER_READY;
         }
         (*their_frame.offset((index) as isize)) =
-            ((((std::ptr::read_unaligned(event)).Frame as i32) - ((std::ptr::read_unaligned(event)).Data.FrameInfo.Delay as i32)) as i64);
+            (((std::ptr::read_unaligned(event)).get_Frame() as i32) - ((std::ptr::read_unaligned(event)).Data.FrameInfo.Delay as i32));
     }
     if (((std::ptr::read_unaligned(event)).Data.FrameInfo.CommandCount as i32)
         > ((*their_sent.offset((index) as isize)) as i32))
@@ -2318,18 +2341,17 @@ pub unsafe fn Process_Serial_Packet_104(
 pub unsafe fn Can_Advance_107(
     mut net: *mut ConnManClass,
     mut max_ahead: i32,
-    mut their_frame: *mut i64,
+    mut their_frame: *mut i32,
     mut their_sent: *mut u16,
     mut their_recv: *mut u16,
 ) -> i32 {
-    let mut their_oldest_frame: i64 = 0_i64;
+    let mut their_oldest_frame: i32 = 0_i32;
     let mut count_ok: i32 = 0_i32;
     let mut i: i32 = 0_i32;
     if ((*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerCount_33)) == (1)) {
         return (1);
     }
-    their_oldest_frame =
-        (((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_11)) + (1000)) as i64);
+    their_oldest_frame = ((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_11)) + (1000));
     i = 0;
     'loop_: while ((i)
         < (unsafe { ConnManClass::Num_Connections(&raw const (*(net).cast_const())) }))
@@ -2357,8 +2379,8 @@ pub unsafe fn Can_Advance_107(
         i.postfix_inc();
     }
     if (count_ok != 0)
-        && (((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_11)) as i64)
-            < ((their_oldest_frame) + (max_ahead as i64)))
+        && ((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_11))
+            < ((their_oldest_frame) + (max_ahead)))
     {
         return (1);
     }
@@ -2366,7 +2388,7 @@ pub unsafe fn Can_Advance_107(
 }
 pub unsafe fn Process_Reconnect_Dialog_102(
     mut timeout_timer: *mut CountDownTimerClass,
-    mut their_frame: *mut i64,
+    mut their_frame: *mut i32,
     mut num_conn: i32,
     mut reconn: i32,
     mut fresh: i32,
@@ -2375,8 +2397,8 @@ pub unsafe fn Process_Reconnect_Dialog_102(
     let mut oldest_index: i32 = 0_i32;
     let mut i: i32 = 0_i32;
     let mut j: i32 = 0_i32;
-    new_time = (((unsafe { CountDownTimerClass::Time(&raw const (*(timeout_timer).cast_const())) })
-        / (60_i64)) as i32);
+    new_time =
+        ((unsafe { CountDownTimerClass::Time(&raw const (*(timeout_timer).cast_const())) }) / (60));
     if ((*std::cell::LazyCell::force_mut(&mut *&raw mut AllSurfaces_22)).SurfacesRestored != 0) {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut AllSurfaces_22)).SurfacesRestored = 0;
         fresh = (true as i32);
@@ -2390,8 +2412,8 @@ pub unsafe fn Process_Reconnect_Dialog_102(
             i = 0;
             'loop_: while ((i) < (num_conn)) {
                 'for_body: {
-                    if ((*their_frame.offset((i) as isize)) < (j as i64)) {
-                        j = ((*their_frame.offset((i) as isize)) as i32);
+                    if ((*their_frame.offset((i) as isize)) < (j)) {
+                        j = (*their_frame.offset((i) as isize));
                         oldest_index = i;
                     }
                 }
@@ -2420,7 +2442,7 @@ unsafe impl<T> Sync for displayed_time_116_SyncCell<T> {}
 unsafe impl<T> Send for displayed_time_116_SyncCell<T> {}
 
 unsafe fn __static_init_displayed_time_116() -> displayed_time_116_SyncCell<i32> {
-    displayed_time_116_SyncCell(unsafe {  0 
+    displayed_time_116_SyncCell(unsafe {  0
     })
 }
 
@@ -2443,7 +2465,7 @@ pub unsafe fn displayed_time_116_get_mut() -> &'static mut i32 {
 }
 pub unsafe fn Handle_Timeout_103(
     mut net: *mut ConnManClass,
-    mut their_frame: *mut i64,
+    mut their_frame: *mut i32,
     mut their_sent: *mut u16,
     mut their_recv: *mut u16,
 ) -> i32 {
@@ -2468,8 +2490,8 @@ pub unsafe fn Handle_Timeout_103(
             < (unsafe { ConnManClass::Num_Connections(&raw const (*(net).cast_const())) }))
         {
             'for_body: {
-                if ((*their_frame.offset((i) as isize)) < (j as i64)) {
-                    j = ((*their_frame.offset((i) as isize)) as i32);
+                if ((*their_frame.offset((i) as isize)) < (j)) {
+                    j = (*their_frame.offset((i) as isize));
                     oldest_index = i;
                 }
             }
@@ -2540,25 +2562,24 @@ pub unsafe fn Build_Send_Packet_114(
     if (((*std::cell::LazyCell::force_mut(&mut *&raw mut CommProtocol_29)) as i32)
         == (CommProtocolType_COMM_PROTOCOL_MULTI_E_COMP as i32))
     {
-        (*finfo).Frame = (((((((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_11))
-            + (frame_delay)) as u64)
+        (*finfo).set_Frame( (((((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_11))
+            + (frame_delay)) as u32)
             .wrapping_add(
                 ((*std::cell::LazyCell::force_mut(&mut *&raw mut FrameSendRate_30))
-                    .wrapping_sub(1_u64)),
+                    .wrapping_sub(1_u32)),
             ))
         .wrapping_div((*std::cell::LazyCell::force_mut(&mut *&raw mut FrameSendRate_30))))
-        .wrapping_mul((*std::cell::LazyCell::force_mut(&mut *&raw mut FrameSendRate_30))))
-            as u32);
+        .wrapping_mul((*std::cell::LazyCell::force_mut(&mut *&raw mut FrameSendRate_30))));
     } else {
-        (*finfo).Frame =
-            (((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_11)) + (frame_delay)) as u32);
+        (*finfo).set_Frame(
+            (((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_11)) + (frame_delay)) as u32));
     }
-    (*finfo).ID = ((unsafe {
+    (*finfo).set_ID( ((unsafe {
         HouseHeapClass::ID(
             &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut Houses_16)),
             (*std::cell::LazyCell::force_mut(&mut *&raw mut PlayerPtr_12)),
         )
-    }) as u32);
+    }) as u32));
     (*finfo).MPlayerID = (*std::cell::LazyCell::force_mut(&mut *&raw mut MPlayerLocalID_34));
     (*finfo).Data.FrameInfo.CRC = (*GameCRC_72_get_mut());
     (*finfo).Data.FrameInfo.CommandCount = (num_cmds as u16);
@@ -2615,20 +2636,18 @@ pub unsafe fn Add_Uncompressed_Events_123(
             QueueClass_EventClass__256_::First(
                 &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut OutList_67)),
             )
-        }))
-        .Frame =
-            (((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_11)) + (frame_delay)) as u32);
+        })).set_Frame(
+            (((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_11)) + (frame_delay)) as u32));
         (*(unsafe {
             QueueClass_EventClass__256_::First(
                 &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut OutList_67)),
             )
-        }))
-        .ID = ((unsafe {
+        })).set_ID( ((unsafe {
             HouseHeapClass::ID(
                 &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut Houses_16)),
                 (*std::cell::LazyCell::force_mut(&mut *&raw mut PlayerPtr_12)),
             )
-        }) as u32);
+        }) as u32));
         (*(unsafe {
             QueueClass_EventClass__256_::First(
                 &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut OutList_67)),
@@ -2639,8 +2658,7 @@ pub unsafe fn Add_Uncompressed_Events_123(
             QueueClass_EventClass__256_::First(
                 &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut OutList_67)),
             )
-        }))
-        .IsExecuted = 0_u32;
+        })).set_IsExecuted( 0_u32);
         if !((unsafe {
             QueueClass_EventClass__2048_::Add(
                 &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut DoList_68)),
@@ -2791,36 +2809,33 @@ pub unsafe fn Add_Compressed_Events_124(
                 QueueClass_EventClass__256_::First(
                     &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut OutList_67)),
                 )
-            }))
-            .Frame = (((((((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_11))
-                + (frame_delay)) as u64)
-                .wrapping_add(
-                    ((*std::cell::LazyCell::force_mut(&mut *&raw mut FrameSendRate_30))
-                        .wrapping_sub(1_u64)),
-                ))
-            .wrapping_div((*std::cell::LazyCell::force_mut(&mut *&raw mut FrameSendRate_30))))
-            .wrapping_mul((*std::cell::LazyCell::force_mut(&mut *&raw mut FrameSendRate_30))))
-                as u32);
+            })).set_Frame(
+                (((((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_11)) + (frame_delay))
+                    as u32)
+                    .wrapping_add(
+                        ((*std::cell::LazyCell::force_mut(&mut *&raw mut FrameSendRate_30))
+                            .wrapping_sub(1_u32)),
+                    ))
+                .wrapping_div((*std::cell::LazyCell::force_mut(&mut *&raw mut FrameSendRate_30))))
+                .wrapping_mul((*std::cell::LazyCell::force_mut(&mut *&raw mut FrameSendRate_30))));
         } else {
             (*(unsafe {
                 QueueClass_EventClass__256_::First(
                     &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut OutList_67)),
                 )
-            }))
-            .Frame = (((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_11)) + (frame_delay))
-                as u32);
+            })).set_Frame( (((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_11)) + (frame_delay))
+                as u32));
         }
         (*(unsafe {
             QueueClass_EventClass__256_::First(
                 &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut OutList_67)),
             )
-        }))
-        .ID = ((unsafe {
+        })).set_ID( ((unsafe {
             HouseHeapClass::ID(
                 &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut Houses_16)),
                 (*std::cell::LazyCell::force_mut(&mut *&raw mut PlayerPtr_12)),
             )
-        }) as u32);
+        }) as u32));
         (*(unsafe {
             QueueClass_EventClass__256_::First(
                 &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut OutList_67)),
@@ -2831,8 +2846,7 @@ pub unsafe fn Add_Compressed_Events_124(
             QueueClass_EventClass__256_::First(
                 &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut OutList_67)),
             )
-        }))
-        .IsExecuted = 0_u32;
+        })).set_IsExecuted( 0_u32);
         if !((unsafe {
             QueueClass_EventClass__2048_::Add(
                 &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut DoList_68)),
@@ -3043,7 +3057,7 @@ pub unsafe fn Extract_Uncompressed_Events_125(
     'loop_: while ((leftover as usize) >= (::std::mem::size_of::<EventClass>())) {
         event = (((buf as *mut c_char).offset((pos) as isize)) as *mut EventClass);
         if (((std::ptr::read_unaligned(event)).Type as i32) != (EventClass_EventType_FRAMESYNC as i32)) {
-            (*event).IsExecuted = 0_u32;
+            (*event).set_IsExecuted( 0_u32);
             if !((unsafe {
                 QueueClass_EventClass__2048_::Add(
                     &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut DoList_68)),
@@ -3089,8 +3103,8 @@ pub unsafe fn Extract_Compressed_Events_126(mut buf: *mut c_void, mut bufsize: i
     {
         if (((std::ptr::read_unaligned(event)).Type as i32) != (EventClass_EventType_FRAMESYNC as i32)) {
             if (((std::ptr::read_unaligned(event)).Type as i32) == (EventClass_EventType_FRAMEINFO as i32)) {
-                eventdata.Frame = (std::ptr::read_unaligned(event)).Frame;
-                eventdata.ID = (std::ptr::read_unaligned(event)).ID;
+                eventdata.set_Frame( (std::ptr::read_unaligned(event)).get_Frame());
+                eventdata.set_ID( (std::ptr::read_unaligned(event)).get_ID());
                 eventdata.MPlayerID = (*event).MPlayerID;
                 pos = ((pos as usize).wrapping_add(
                     (((::std::mem::offset_of!(EventClass, Data) as usize)
@@ -3297,7 +3311,7 @@ pub unsafe fn Execute_DoList_84(
     mut _a1: HousesType,
     mut net: *mut ConnManClass,
     mut _a3: *mut TCountDownTimerClass,
-    mut their_frame: *mut i64,
+    mut their_frame: *mut i32,
     mut their_sent: *mut u16,
     mut their_recv: *mut u16,
 ) -> i32 {
@@ -3318,15 +3332,13 @@ pub unsafe fn Execute_DoList_84(
                             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut DoList_68)),
                             i,
                         )
-                    }))
-                    .Frame))
+                    })).get_Frame()))
                     && (!((*(unsafe {
                         QueueClass_EventClass__2048_::operator_index(
                             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut DoList_68)),
                             i,
                         )
-                    }))
-                    .IsExecuted
+                    })).get_IsExecuted()
                         != 0))
                 {
                     (unsafe {
@@ -3346,8 +3358,7 @@ pub unsafe fn Execute_DoList_84(
                             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut DoList_68)),
                             i,
                         )
-                    }))
-                    .IsExecuted = (true as u32);
+                    })).set_IsExecuted( (true as u32));
                 }
             }
             i.postfix_inc();
@@ -3373,8 +3384,7 @@ pub unsafe fn Execute_DoList_84(
                             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut DoList_68)),
                             j,
                         )
-                    }))
-                    .Frame)
+                    })).get_Frame())
                         > ((*std::cell::LazyCell::force_mut(&mut *&raw mut NewMaxAheadFrame1_46))
                             as u32)))
                     && (((*(unsafe {
@@ -3382,8 +3392,7 @@ pub unsafe fn Execute_DoList_84(
                             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut DoList_68)),
                             j,
                         )
-                    }))
-                    .Frame)
+                    })).get_Frame())
                         < ((*std::cell::LazyCell::force_mut(&mut *&raw mut NewMaxAheadFrame2_47))
                             as u32))
                 {
@@ -3392,9 +3401,8 @@ pub unsafe fn Execute_DoList_84(
                             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut DoList_68)),
                             j,
                         )
-                    }))
-                    .Frame = ((*std::cell::LazyCell::force_mut(&mut *&raw mut NewMaxAheadFrame2_47))
-                        as u32);
+                    })).set_Frame( ((*std::cell::LazyCell::force_mut(&mut *&raw mut NewMaxAheadFrame2_47))
+                        as u32));
                 }
             }
             j.postfix_inc();
@@ -3439,8 +3447,7 @@ pub unsafe fn Execute_DoList_84(
                                     )),
                                     j,
                                 )
-                            }))
-                            .Frame)))
+                            })).get_Frame())))
                         && (!((*(unsafe {
                             QueueClass_EventClass__2048_::operator_index(
                                 &raw mut (*std::cell::LazyCell::force_mut(
@@ -3448,8 +3455,7 @@ pub unsafe fn Execute_DoList_84(
                                 )),
                                 j,
                             )
-                        }))
-                        .IsExecuted
+                        })).get_IsExecuted()
                             != 0))
                     {
                         if (((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_11)) as u32)
@@ -3460,8 +3466,7 @@ pub unsafe fn Execute_DoList_84(
                                     )),
                                     j,
                                 )
-                            }))
-                            .Frame))
+                            })).get_Frame()))
                             && (((*(unsafe {
                                 QueueClass_EventClass__2048_::operator_index(
                                     &raw mut (*std::cell::LazyCell::force_mut(
@@ -3592,8 +3597,7 @@ pub unsafe fn Execute_DoList_84(
                                     )),
                                     j,
                                 )
-                            }))
-                            .ID as i32)
+                            })).get_ID() as i32)
                                 == (unsafe {
                                     HouseHeapClass::ID(
                                         &raw const (*std::cell::LazyCell::force_mut(
@@ -3719,8 +3723,7 @@ pub unsafe fn Execute_DoList_84(
                                     )),
                                     j,
                                 )
-                            }))
-                            .Frame as i32)
+                            })).get_Frame() as i32)
                                 == (*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_11)))
                                 && (((*(unsafe {
                                     QueueClass_EventClass__2048_::operator_index(
@@ -3742,8 +3745,7 @@ pub unsafe fn Execute_DoList_84(
                                         )),
                                         j,
                                     )
-                                }))
-                                .Frame as i32)
+                                })).get_Frame() as i32)
                                     - ((*(unsafe {
                                         QueueClass_EventClass__2048_::operator_index(
                                             &raw mut (*std::cell::LazyCell::force_mut(
@@ -3882,8 +3884,7 @@ pub unsafe fn Execute_DoList_84(
                                 )),
                                 j,
                             )
-                        }))
-                        .IsExecuted = 1_u32;
+                        })).set_IsExecuted( 1_u32);
                     }
                 }
                 j.postfix_inc();
@@ -3902,16 +3903,14 @@ pub unsafe fn Clean_DoList_85(mut net: *mut ConnManClass) {
             QueueClass_EventClass__2048_::First(
                 &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut DoList_68)),
             )
-        }))
-        .IsExecuted)
+        })).get_IsExecuted())
             != 0)
             || (((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_11)) as u32)
                 > ((*(unsafe {
                     QueueClass_EventClass__2048_::First(
                         &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut DoList_68)),
                     )
-                }))
-                .Frame))
+                })).get_Frame()))
         {
             (unsafe {
                 QueueClass_EventClass__2048_::Next(
@@ -3936,15 +3935,13 @@ pub unsafe fn Queue_Record_83() {
                         &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut DoList_68)),
                         i,
                     )
-                }))
-                .Frame as i32))
+                })).get_Frame() as i32))
                 && (!((*(unsafe {
                     QueueClass_EventClass__2048_::operator_index(
                         &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut DoList_68)),
                         i,
                     )
-                }))
-                .IsExecuted
+                })).get_IsExecuted()
                     != 0))
             {
                 j.postfix_inc();
@@ -3970,15 +3967,13 @@ pub unsafe fn Queue_Record_83() {
                         &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut DoList_68)),
                         i,
                     )
-                }))
-                .Frame as i32))
+                })).get_Frame() as i32))
                 && (!((*(unsafe {
                     QueueClass_EventClass__2048_::operator_index(
                         &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut DoList_68)),
                         i,
                     )
-                }))
-                .IsExecuted
+                })).get_IsExecuted()
                     != 0))
             {
                 (unsafe {
@@ -4041,10 +4036,10 @@ pub unsafe fn Queue_Playback_80() {
     {
         return;
     }
-    testframe = ((((((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_11)) as u64)
+    testframe = ((((((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_11)) as u32)
         .wrapping_add(
             ((*std::cell::LazyCell::force_mut(&mut *&raw mut FrameSendRate_30))
-                .wrapping_sub(1_u64)),
+                .wrapping_sub(1_u32)),
         ))
     .wrapping_div((*std::cell::LazyCell::force_mut(&mut *&raw mut FrameSendRate_30))))
     .wrapping_mul((*std::cell::LazyCell::force_mut(&mut *&raw mut FrameSendRate_30))))
@@ -4082,7 +4077,7 @@ pub unsafe fn Queue_Playback_80() {
                 }) as usize)
                     == (::std::mem::size_of::<EventClass>()))
                 {
-                    event.IsExecuted = 0_u32;
+                    event.set_IsExecuted( 0_u32);
                     (unsafe {
                         QueueClass_EventClass__2048_::Add(
                             &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut DoList_68)),
@@ -4142,7 +4137,7 @@ unsafe impl<T> Sync for mx_129_SyncCell<T> {}
 unsafe impl<T> Send for mx_129_SyncCell<T> {}
 
 unsafe fn __static_init_mx_129() -> mx_129_SyncCell<i32> {
-    mx_129_SyncCell(unsafe {  0_i32 
+    mx_129_SyncCell(unsafe {  0_i32
     })
 }
 
@@ -4175,7 +4170,7 @@ unsafe impl<T> Sync for my_130_SyncCell<T> {}
 unsafe impl<T> Send for my_130_SyncCell<T> {}
 
 unsafe fn __static_init_my_130() -> my_130_SyncCell<i32> {
-    my_130_SyncCell(unsafe {  0_i32 
+    my_130_SyncCell(unsafe {  0_i32
     })
 }
 
@@ -4201,7 +4196,7 @@ pub unsafe fn Compute_Game_CRC_100() {
     let mut infp: *mut InfantryClass = std::ptr::null_mut();
     let mut unitp: *mut UnitClass = std::ptr::null_mut();
     let mut bldgp: *mut BuildingClass = std::ptr::null_mut();
-    (*GameCRC_72_get_mut()) = 0_u64;
+    (*GameCRC_72_get_mut()) = 0_u32;
     i = 0;
     'loop_: while ((i)
         < (unsafe {
@@ -4220,8 +4215,8 @@ pub unsafe fn Compute_Game_CRC_100() {
             (unsafe {
                 Add_CRC_135(
                     (&raw mut (*GameCRC_72_get_mut())
-                        as *mut u64),
-                    ((((*infp).Coord as i32) + ((*infp).PrimaryFacing as i32)) as u64),
+                        as *mut u32),
+                    ((((*infp).Coord as i32) + ((*infp).PrimaryFacing as i32)) as u32),
                 )
             });
         }
@@ -4245,9 +4240,9 @@ pub unsafe fn Compute_Game_CRC_100() {
             (unsafe {
                 Add_CRC_135(
                     (&raw mut (*GameCRC_72_get_mut())
-                        as *mut u64),
+                        as *mut u32),
                     (((((*unitp).Coord as i32) + ((*unitp).PrimaryFacing as i32))
-                        + ((*unitp).SecondaryFacing as i32)) as u64),
+                        + ((*unitp).SecondaryFacing as i32)) as u32),
                 )
             });
         }
@@ -4271,8 +4266,8 @@ pub unsafe fn Compute_Game_CRC_100() {
             (unsafe {
                 Add_CRC_135(
                     (&raw mut (*GameCRC_72_get_mut())
-                        as *mut u64),
-                    ((((*bldgp).Coord as i32) + ((*bldgp).PrimaryFacing as i32)) as u64),
+                        as *mut u32),
+                    ((((*bldgp).Coord as i32) + ((*bldgp).PrimaryFacing as i32)) as u32),
                 )
             });
         }
@@ -4280,21 +4275,21 @@ pub unsafe fn Compute_Game_CRC_100() {
     }
     (unsafe {
         Add_CRC_135(
-            (&raw mut (*GameCRC_72_get_mut()) as *mut u64),
-            ((unsafe { rand_136() }) as u64),
+            (&raw mut (*GameCRC_72_get_mut()) as *mut u32),
+            ((unsafe { rand_136() }) as u32),
         )
     });
 }
-pub unsafe fn Add_CRC_135(mut crc: *mut u64, mut val: u64) {
+pub unsafe fn Add_CRC_135(mut crc: *mut u32, mut val: u32) {
     let mut hibit: i32 = 0_i32;
-    if (((*crc) & (2147483648_u64)) != 0) {
+    if (((*crc) & (2147483648_u32)) != 0) {
         hibit = 1;
     } else {
         hibit = 0;
     }
     (*crc) <<= 1;
     (*crc) = (*crc).wrapping_add(val);
-    (*crc) = (*crc).wrapping_add((hibit as u64));
+    (*crc) = (*crc).wrapping_add((hibit as u32));
 }
 pub unsafe fn Print_CRCs_128(mut ev: *mut EventClass) {
     ev = ev;
@@ -4372,7 +4367,7 @@ pub unsafe fn Print_CRCs_128(mut ev: *mut EventClass) {
         });
     }
     if !(unsafe { HouseClass::As_Pointer(HousesType_HOUSE_MULTI1) }).is_null() {
-        (*GameCRC_72_get_mut()) = 0_u64;
+        (*GameCRC_72_get_mut()) = 0_u32;
         (unsafe {
             cnc_queue_fprintf(fp as *mut c_void, c"-------------------- MULTI1 INFANTRY -------------------\n".as_ptr()
                     as *const c_char, Box::new([] as [CrtArg; 0]))
@@ -4398,8 +4393,8 @@ pub unsafe fn Print_CRCs_128(mut ev: *mut EventClass) {
                     (unsafe {
                         Add_CRC_135(
                             (&raw mut (*GameCRC_72_get_mut())
-                                as *mut u64),
-                            ((((*infp).Coord as i32) + ((*infp).PrimaryFacing as i32)) as u64),
+                                as *mut u32),
+                            ((((*infp).Coord as i32) + ((*infp).PrimaryFacing as i32)) as u32),
                         )
                     });
                     (unsafe {
@@ -4420,7 +4415,7 @@ pub unsafe fn Print_CRCs_128(mut ev: *mut EventClass) {
         });
     }
     if !(unsafe { HouseClass::As_Pointer(HousesType_HOUSE_MULTI2) }).is_null() {
-        (*GameCRC_72_get_mut()) = 0_u64;
+        (*GameCRC_72_get_mut()) = 0_u32;
         (unsafe {
             cnc_queue_fprintf(fp as *mut c_void, c"-------------------- MULTI2 INFANTRY -------------------\n".as_ptr()
                     as *const c_char, Box::new([] as [CrtArg; 0]))
@@ -4446,8 +4441,8 @@ pub unsafe fn Print_CRCs_128(mut ev: *mut EventClass) {
                     (unsafe {
                         Add_CRC_135(
                             (&raw mut (*GameCRC_72_get_mut())
-                                as *mut u64),
-                            ((((*infp).Coord as i32) + ((*infp).PrimaryFacing as i32)) as u64),
+                                as *mut u32),
+                            ((((*infp).Coord as i32) + ((*infp).PrimaryFacing as i32)) as u32),
                         )
                     });
                     (unsafe {
@@ -4468,7 +4463,7 @@ pub unsafe fn Print_CRCs_128(mut ev: *mut EventClass) {
         });
     }
     if !(unsafe { HouseClass::As_Pointer(HousesType_HOUSE_MULTI3) }).is_null() {
-        (*GameCRC_72_get_mut()) = 0_u64;
+        (*GameCRC_72_get_mut()) = 0_u32;
         (unsafe {
             cnc_queue_fprintf(fp as *mut c_void, c"-------------------- MULTI3 INFANTRY -------------------\n".as_ptr()
                     as *const c_char, Box::new([] as [CrtArg; 0]))
@@ -4494,8 +4489,8 @@ pub unsafe fn Print_CRCs_128(mut ev: *mut EventClass) {
                     (unsafe {
                         Add_CRC_135(
                             (&raw mut (*GameCRC_72_get_mut())
-                                as *mut u64),
-                            ((((*infp).Coord as i32) + ((*infp).PrimaryFacing as i32)) as u64),
+                                as *mut u32),
+                            ((((*infp).Coord as i32) + ((*infp).PrimaryFacing as i32)) as u32),
                         )
                     });
                     (unsafe {
@@ -4516,7 +4511,7 @@ pub unsafe fn Print_CRCs_128(mut ev: *mut EventClass) {
         });
     }
     if !(unsafe { HouseClass::As_Pointer(HousesType_HOUSE_MULTI4) }).is_null() {
-        (*GameCRC_72_get_mut()) = 0_u64;
+        (*GameCRC_72_get_mut()) = 0_u32;
         (unsafe {
             cnc_queue_fprintf(fp as *mut c_void, c"-------------------- MULTI4 INFANTRY -------------------\n".as_ptr()
                     as *const c_char, Box::new([] as [CrtArg; 0]))
@@ -4542,8 +4537,8 @@ pub unsafe fn Print_CRCs_128(mut ev: *mut EventClass) {
                     (unsafe {
                         Add_CRC_135(
                             (&raw mut (*GameCRC_72_get_mut())
-                                as *mut u64),
-                            ((((*infp).Coord as i32) + ((*infp).PrimaryFacing as i32)) as u64),
+                                as *mut u32),
+                            ((((*infp).Coord as i32) + ((*infp).PrimaryFacing as i32)) as u32),
                         )
                     });
                     (unsafe {
@@ -4564,7 +4559,7 @@ pub unsafe fn Print_CRCs_128(mut ev: *mut EventClass) {
         });
     }
     if !(unsafe { HouseClass::As_Pointer(HousesType_HOUSE_MULTI5) }).is_null() {
-        (*GameCRC_72_get_mut()) = 0_u64;
+        (*GameCRC_72_get_mut()) = 0_u32;
         (unsafe {
             cnc_queue_fprintf(fp as *mut c_void, c"-------------------- MULTI5 INFANTRY -------------------\n".as_ptr()
                     as *const c_char, Box::new([] as [CrtArg; 0]))
@@ -4590,8 +4585,8 @@ pub unsafe fn Print_CRCs_128(mut ev: *mut EventClass) {
                     (unsafe {
                         Add_CRC_135(
                             (&raw mut (*GameCRC_72_get_mut())
-                                as *mut u64),
-                            ((((*infp).Coord as i32) + ((*infp).PrimaryFacing as i32)) as u64),
+                                as *mut u32),
+                            ((((*infp).Coord as i32) + ((*infp).PrimaryFacing as i32)) as u32),
                         )
                     });
                     (unsafe {
@@ -4612,7 +4607,7 @@ pub unsafe fn Print_CRCs_128(mut ev: *mut EventClass) {
         });
     }
     if !(unsafe { HouseClass::As_Pointer(HousesType_HOUSE_MULTI6) }).is_null() {
-        (*GameCRC_72_get_mut()) = 0_u64;
+        (*GameCRC_72_get_mut()) = 0_u32;
         (unsafe {
             cnc_queue_fprintf(fp as *mut c_void, c"-------------------- MULTI6 INFANTRY -------------------\n".as_ptr()
                     as *const c_char, Box::new([] as [CrtArg; 0]))
@@ -4638,8 +4633,8 @@ pub unsafe fn Print_CRCs_128(mut ev: *mut EventClass) {
                     (unsafe {
                         Add_CRC_135(
                             (&raw mut (*GameCRC_72_get_mut())
-                                as *mut u64),
-                            ((((*infp).Coord as i32) + ((*infp).PrimaryFacing as i32)) as u64),
+                                as *mut u32),
+                            ((((*infp).Coord as i32) + ((*infp).PrimaryFacing as i32)) as u32),
                         )
                     });
                     (unsafe {
@@ -4660,7 +4655,7 @@ pub unsafe fn Print_CRCs_128(mut ev: *mut EventClass) {
         });
     }
     if !(unsafe { HouseClass::As_Pointer(HousesType_HOUSE_MULTI1) }).is_null() {
-        (*GameCRC_72_get_mut()) = 0_u64;
+        (*GameCRC_72_get_mut()) = 0_u32;
         (unsafe {
             cnc_queue_fprintf(fp as *mut c_void, c"-------------------- MULTI1 UNITS -------------------\n".as_ptr()
                     as *const c_char, Box::new([] as [CrtArg; 0]))
@@ -4686,8 +4681,8 @@ pub unsafe fn Print_CRCs_128(mut ev: *mut EventClass) {
                     (unsafe {
                         Add_CRC_135(
                             (&raw mut (*GameCRC_72_get_mut())
-                                as *mut u64),
-                            ((((*unitp).Coord as i32) + ((*unitp).PrimaryFacing as i32)) as u64),
+                                as *mut u32),
+                            ((((*unitp).Coord as i32) + ((*unitp).PrimaryFacing as i32)) as u32),
                         )
                     });
                     (unsafe {
@@ -4707,7 +4702,7 @@ pub unsafe fn Print_CRCs_128(mut ev: *mut EventClass) {
         });
     }
     if !(unsafe { HouseClass::As_Pointer(HousesType_HOUSE_MULTI2) }).is_null() {
-        (*GameCRC_72_get_mut()) = 0_u64;
+        (*GameCRC_72_get_mut()) = 0_u32;
         (unsafe {
             cnc_queue_fprintf(fp as *mut c_void, c"-------------------- MULTI2 UNITS -------------------\n".as_ptr()
                     as *const c_char, Box::new([] as [CrtArg; 0]))
@@ -4733,8 +4728,8 @@ pub unsafe fn Print_CRCs_128(mut ev: *mut EventClass) {
                     (unsafe {
                         Add_CRC_135(
                             (&raw mut (*GameCRC_72_get_mut())
-                                as *mut u64),
-                            ((((*unitp).Coord as i32) + ((*unitp).PrimaryFacing as i32)) as u64),
+                                as *mut u32),
+                            ((((*unitp).Coord as i32) + ((*unitp).PrimaryFacing as i32)) as u32),
                         )
                     });
                     (unsafe {
@@ -4754,7 +4749,7 @@ pub unsafe fn Print_CRCs_128(mut ev: *mut EventClass) {
         });
     }
     if !(unsafe { HouseClass::As_Pointer(HousesType_HOUSE_MULTI3) }).is_null() {
-        (*GameCRC_72_get_mut()) = 0_u64;
+        (*GameCRC_72_get_mut()) = 0_u32;
         (unsafe {
             cnc_queue_fprintf(fp as *mut c_void, c"-------------------- MULTI3 UNITS -------------------\n".as_ptr()
                     as *const c_char, Box::new([] as [CrtArg; 0]))
@@ -4780,8 +4775,8 @@ pub unsafe fn Print_CRCs_128(mut ev: *mut EventClass) {
                     (unsafe {
                         Add_CRC_135(
                             (&raw mut (*GameCRC_72_get_mut())
-                                as *mut u64),
-                            ((((*unitp).Coord as i32) + ((*unitp).PrimaryFacing as i32)) as u64),
+                                as *mut u32),
+                            ((((*unitp).Coord as i32) + ((*unitp).PrimaryFacing as i32)) as u32),
                         )
                     });
                     (unsafe {
@@ -4801,7 +4796,7 @@ pub unsafe fn Print_CRCs_128(mut ev: *mut EventClass) {
         });
     }
     if !(unsafe { HouseClass::As_Pointer(HousesType_HOUSE_MULTI4) }).is_null() {
-        (*GameCRC_72_get_mut()) = 0_u64;
+        (*GameCRC_72_get_mut()) = 0_u32;
         (unsafe {
             cnc_queue_fprintf(fp as *mut c_void, c"-------------------- MULTI4 UNITS -------------------\n".as_ptr()
                     as *const c_char, Box::new([] as [CrtArg; 0]))
@@ -4827,8 +4822,8 @@ pub unsafe fn Print_CRCs_128(mut ev: *mut EventClass) {
                     (unsafe {
                         Add_CRC_135(
                             (&raw mut (*GameCRC_72_get_mut())
-                                as *mut u64),
-                            ((((*unitp).Coord as i32) + ((*unitp).PrimaryFacing as i32)) as u64),
+                                as *mut u32),
+                            ((((*unitp).Coord as i32) + ((*unitp).PrimaryFacing as i32)) as u32),
                         )
                     });
                     (unsafe {
@@ -4848,7 +4843,7 @@ pub unsafe fn Print_CRCs_128(mut ev: *mut EventClass) {
         });
     }
     if !(unsafe { HouseClass::As_Pointer(HousesType_HOUSE_MULTI5) }).is_null() {
-        (*GameCRC_72_get_mut()) = 0_u64;
+        (*GameCRC_72_get_mut()) = 0_u32;
         (unsafe {
             cnc_queue_fprintf(fp as *mut c_void, c"-------------------- MULTI5 UNITS -------------------\n".as_ptr()
                     as *const c_char, Box::new([] as [CrtArg; 0]))
@@ -4874,8 +4869,8 @@ pub unsafe fn Print_CRCs_128(mut ev: *mut EventClass) {
                     (unsafe {
                         Add_CRC_135(
                             (&raw mut (*GameCRC_72_get_mut())
-                                as *mut u64),
-                            ((((*unitp).Coord as i32) + ((*unitp).PrimaryFacing as i32)) as u64),
+                                as *mut u32),
+                            ((((*unitp).Coord as i32) + ((*unitp).PrimaryFacing as i32)) as u32),
                         )
                     });
                     (unsafe {
@@ -4895,7 +4890,7 @@ pub unsafe fn Print_CRCs_128(mut ev: *mut EventClass) {
         });
     }
     if !(unsafe { HouseClass::As_Pointer(HousesType_HOUSE_MULTI6) }).is_null() {
-        (*GameCRC_72_get_mut()) = 0_u64;
+        (*GameCRC_72_get_mut()) = 0_u32;
         (unsafe {
             cnc_queue_fprintf(fp as *mut c_void, c"-------------------- MULTI6 UNITS -------------------\n".as_ptr()
                     as *const c_char, Box::new([] as [CrtArg; 0]))
@@ -4921,8 +4916,8 @@ pub unsafe fn Print_CRCs_128(mut ev: *mut EventClass) {
                     (unsafe {
                         Add_CRC_135(
                             (&raw mut (*GameCRC_72_get_mut())
-                                as *mut u64),
-                            ((((*unitp).Coord as i32) + ((*unitp).PrimaryFacing as i32)) as u64),
+                                as *mut u32),
+                            ((((*unitp).Coord as i32) + ((*unitp).PrimaryFacing as i32)) as u32),
                         )
                     });
                     (unsafe {
@@ -4942,7 +4937,7 @@ pub unsafe fn Print_CRCs_128(mut ev: *mut EventClass) {
         });
     }
     if !(unsafe { HouseClass::As_Pointer(HousesType_HOUSE_MULTI1) }).is_null() {
-        (*GameCRC_72_get_mut()) = 0_u64;
+        (*GameCRC_72_get_mut()) = 0_u32;
         (unsafe {
             cnc_queue_fprintf(fp as *mut c_void, c"-------------------- MULTI1 BUILDINGS -------------------\n".as_ptr()
                     as *const c_char, Box::new([] as [CrtArg; 0]))
@@ -4968,8 +4963,8 @@ pub unsafe fn Print_CRCs_128(mut ev: *mut EventClass) {
                     (unsafe {
                         Add_CRC_135(
                             (&raw mut (*GameCRC_72_get_mut())
-                                as *mut u64),
-                            ((((*bldgp).Coord as i32) + ((*bldgp).PrimaryFacing as i32)) as u64),
+                                as *mut u32),
+                            ((((*bldgp).Coord as i32) + ((*bldgp).PrimaryFacing as i32)) as u32),
                         )
                     });
                     (unsafe {
@@ -4990,7 +4985,7 @@ pub unsafe fn Print_CRCs_128(mut ev: *mut EventClass) {
         });
     }
     if !(unsafe { HouseClass::As_Pointer(HousesType_HOUSE_MULTI2) }).is_null() {
-        (*GameCRC_72_get_mut()) = 0_u64;
+        (*GameCRC_72_get_mut()) = 0_u32;
         (unsafe {
             cnc_queue_fprintf(fp as *mut c_void, c"-------------------- MULTI2 BUILDINGS -------------------\n".as_ptr()
                     as *const c_char, Box::new([] as [CrtArg; 0]))
@@ -5016,8 +5011,8 @@ pub unsafe fn Print_CRCs_128(mut ev: *mut EventClass) {
                     (unsafe {
                         Add_CRC_135(
                             (&raw mut (*GameCRC_72_get_mut())
-                                as *mut u64),
-                            ((((*bldgp).Coord as i32) + ((*bldgp).PrimaryFacing as i32)) as u64),
+                                as *mut u32),
+                            ((((*bldgp).Coord as i32) + ((*bldgp).PrimaryFacing as i32)) as u32),
                         )
                     });
                     (unsafe {
@@ -5038,7 +5033,7 @@ pub unsafe fn Print_CRCs_128(mut ev: *mut EventClass) {
         });
     }
     if !(unsafe { HouseClass::As_Pointer(HousesType_HOUSE_MULTI3) }).is_null() {
-        (*GameCRC_72_get_mut()) = 0_u64;
+        (*GameCRC_72_get_mut()) = 0_u32;
         (unsafe {
             cnc_queue_fprintf(fp as *mut c_void, c"-------------------- MULTI3 BUILDINGS -------------------\n".as_ptr()
                     as *const c_char, Box::new([] as [CrtArg; 0]))
@@ -5064,8 +5059,8 @@ pub unsafe fn Print_CRCs_128(mut ev: *mut EventClass) {
                     (unsafe {
                         Add_CRC_135(
                             (&raw mut (*GameCRC_72_get_mut())
-                                as *mut u64),
-                            ((((*bldgp).Coord as i32) + ((*bldgp).PrimaryFacing as i32)) as u64),
+                                as *mut u32),
+                            ((((*bldgp).Coord as i32) + ((*bldgp).PrimaryFacing as i32)) as u32),
                         )
                     });
                     (unsafe {
@@ -5086,7 +5081,7 @@ pub unsafe fn Print_CRCs_128(mut ev: *mut EventClass) {
         });
     }
     if !(unsafe { HouseClass::As_Pointer(HousesType_HOUSE_MULTI4) }).is_null() {
-        (*GameCRC_72_get_mut()) = 0_u64;
+        (*GameCRC_72_get_mut()) = 0_u32;
         (unsafe {
             cnc_queue_fprintf(fp as *mut c_void, c"-------------------- MULTI4 BUILDINGS -------------------\n".as_ptr()
                     as *const c_char, Box::new([] as [CrtArg; 0]))
@@ -5112,8 +5107,8 @@ pub unsafe fn Print_CRCs_128(mut ev: *mut EventClass) {
                     (unsafe {
                         Add_CRC_135(
                             (&raw mut (*GameCRC_72_get_mut())
-                                as *mut u64),
-                            ((((*bldgp).Coord as i32) + ((*bldgp).PrimaryFacing as i32)) as u64),
+                                as *mut u32),
+                            ((((*bldgp).Coord as i32) + ((*bldgp).PrimaryFacing as i32)) as u32),
                         )
                     });
                     (unsafe {
@@ -5134,7 +5129,7 @@ pub unsafe fn Print_CRCs_128(mut ev: *mut EventClass) {
         });
     }
     if !(unsafe { HouseClass::As_Pointer(HousesType_HOUSE_MULTI5) }).is_null() {
-        (*GameCRC_72_get_mut()) = 0_u64;
+        (*GameCRC_72_get_mut()) = 0_u32;
         (unsafe {
             cnc_queue_fprintf(fp as *mut c_void, c"-------------------- MULTI5 BUILDINGS -------------------\n".as_ptr()
                     as *const c_char, Box::new([] as [CrtArg; 0]))
@@ -5160,8 +5155,8 @@ pub unsafe fn Print_CRCs_128(mut ev: *mut EventClass) {
                     (unsafe {
                         Add_CRC_135(
                             (&raw mut (*GameCRC_72_get_mut())
-                                as *mut u64),
-                            ((((*bldgp).Coord as i32) + ((*bldgp).PrimaryFacing as i32)) as u64),
+                                as *mut u32),
+                            ((((*bldgp).Coord as i32) + ((*bldgp).PrimaryFacing as i32)) as u32),
                         )
                     });
                     (unsafe {
@@ -5182,7 +5177,7 @@ pub unsafe fn Print_CRCs_128(mut ev: *mut EventClass) {
         });
     }
     if !(unsafe { HouseClass::As_Pointer(HousesType_HOUSE_MULTI6) }).is_null() {
-        (*GameCRC_72_get_mut()) = 0_u64;
+        (*GameCRC_72_get_mut()) = 0_u32;
         (unsafe {
             cnc_queue_fprintf(fp as *mut c_void, c"-------------------- MULTI6 BUILDINGS -------------------\n".as_ptr()
                     as *const c_char, Box::new([] as [CrtArg; 0]))
@@ -5208,8 +5203,8 @@ pub unsafe fn Print_CRCs_128(mut ev: *mut EventClass) {
                     (unsafe {
                         Add_CRC_135(
                             (&raw mut (*GameCRC_72_get_mut())
-                                as *mut u64),
-                            ((((*bldgp).Coord as i32) + ((*bldgp).PrimaryFacing as i32)) as u64),
+                                as *mut u32),
+                            ((((*bldgp).Coord as i32) + ((*bldgp).PrimaryFacing as i32)) as u32),
                         )
                     });
                     (unsafe {
@@ -5401,7 +5396,7 @@ unsafe impl<T> Sync for flowcount_138_SyncCell<T> {}
 unsafe impl<T> Send for flowcount_138_SyncCell<T> {}
 
 unsafe fn __static_init_flowcount_138() -> flowcount_138_SyncCell<[i32; 20]> {
-    flowcount_138_SyncCell(unsafe { 
+    flowcount_138_SyncCell(unsafe {
     [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 
     })
@@ -5425,8 +5420,8 @@ pub unsafe fn flowcount_138_get_mut() -> &'static mut [i32; 20] {
     &mut (*(cell as *const flowcount_138_SyncCell<[i32; 20]> as *mut flowcount_138_SyncCell<[i32; 20]>)).0
 }
 pub unsafe fn Print_Framesync_Values_106(
-    mut curframe: i64,
-    mut max_ahead: u64,
+    mut curframe: i32,
+    mut max_ahead: u32,
     mut num_connections: i32,
     mut their_recv: *mut u16,
     mut their_sent: *mut u16,
@@ -5492,10 +5487,10 @@ pub unsafe fn Dump_Packet_Too_Late_Stuff_127(mut event: *mut EventClass) {
                 [((std::ptr::read_unaligned(event)).Type) as usize])) as *const c_char)]))
     });
     (unsafe {
-        cnc_queue_fprintf(fp as *mut c_void, c"Frame:      %d\n".as_ptr() as *const c_char, Box::new([(((std::ptr::read_unaligned(event)).Frame as i32)).into()]))
+        cnc_queue_fprintf(fp as *mut c_void, c"Frame:      %d\n".as_ptr() as *const c_char, Box::new([(((std::ptr::read_unaligned(event)).get_Frame() as i32)).into()]))
     });
     (unsafe {
-        cnc_queue_fprintf(fp as *mut c_void, c"ID:         %d\n".as_ptr() as *const c_char, Box::new([(((std::ptr::read_unaligned(event)).ID as i32)).into()]))
+        cnc_queue_fprintf(fp as *mut c_void, c"ID:         %d\n".as_ptr() as *const c_char, Box::new([(((std::ptr::read_unaligned(event)).get_ID() as i32)).into()]))
     });
     (unsafe {
         cnc_queue_fprintf(fp as *mut c_void, c"MPlayerID:  %04x\n".as_ptr() as *const c_char, Box::new([(((*event).MPlayerID as i32)).into()]))
@@ -5546,11 +5541,11 @@ pub static mut CNC_CONN_LASTLEN: i32 = 0;
 pub static mut CNC_CONN_LASTACK: i32 = 0;
 pub static mut CNC_CONN_SENT: [u8; 65536] = [0; 65536];
 pub static mut CNC_CONN_SENTLEN: i32 = 0;
-pub static mut CNC_RESP_TIME: u64 = 0;
+pub static mut CNC_RESP_TIME: u32 = 0;
 pub static mut CNC_PRIV_SEND: i32 = 0;
-pub static mut CNC_TIMING_RETRY: u64 = 0;
+pub static mut CNC_TIMING_RETRY: u32 = 0;
 pub static mut CNC_TIMING_RETRIES: i32 = 0;
-pub static mut CNC_TIMING_TIMEOUT: u64 = 0;
+pub static mut CNC_TIMING_TIMEOUT: u32 = 0;
 pub static mut CNC_IN_DATA: [[u8; 4096]; 16] = [[0; 4096]; 16];
 pub static mut CNC_IN_LEN: [i32; 16] = [0; 16];
 pub static mut CNC_IN_ID: [i32; 16] = [0; 16];
@@ -5705,7 +5700,7 @@ pub static mut HidPage_21: std::cell::LazyCell<GraphicViewPortClass> =
 pub static mut AllSurfaces_22: std::cell::LazyCell<SurfaceMonitorClass> =
     std::cell::LazyCell::new(|| SurfaceMonitorClass::default());
 pub static mut GameActive_23: std::cell::LazyCell<bool> = std::cell::LazyCell::new(|| false);
-pub static mut ScenarioCRC_24: std::cell::LazyCell<u64> = std::cell::LazyCell::new(|| 0);
+pub static mut ScenarioCRC_24: std::cell::LazyCell<u32> = std::cell::LazyCell::new(|| 0);
 pub static mut GameToPlay_25: std::cell::LazyCell<GameType> =
     std::cell::LazyCell::new(|| GameType_GAME_NORMAL);
 pub static mut PlaybackGame_26: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| 0);
@@ -5713,8 +5708,8 @@ pub static mut RecordGame_27: std::cell::LazyCell<i32> = std::cell::LazyCell::ne
 pub static mut AllowAttract_28: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| 0);
 pub static mut CommProtocol_29: std::cell::LazyCell<CommProtocolType> =
     std::cell::LazyCell::new(|| CommProtocolType_COMM_PROTOCOL_SINGLE_NO_COMP);
-pub static mut FrameSendRate_30: std::cell::LazyCell<u64> = std::cell::LazyCell::new(|| 1);
-pub static mut MPlayerMaxAhead_31: std::cell::LazyCell<u64> = std::cell::LazyCell::new(|| 0);
+pub static mut FrameSendRate_30: std::cell::LazyCell<u32> = std::cell::LazyCell::new(|| 1);
+pub static mut MPlayerMaxAhead_31: std::cell::LazyCell<u32> = std::cell::LazyCell::new(|| 0);
 pub static mut MPlayerMax_32: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| 0);
 pub static mut MPlayerCount_33: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| 0);
 pub static mut MPlayerLocalID_34: std::cell::LazyCell<u8> = std::cell::LazyCell::new(|| 0);
@@ -5761,9 +5756,9 @@ unsafe fn cnc_td_frame_val() -> u32 {
 impl EventClass {
     pub unsafe fn construct_1(this: *mut Self, mut src: u16, mut mission: MissionType, mut target: u16, mut destination: u16) {
         (*this) = std::mem::zeroed();
-        (*this).ID = cnc_td_player_house_id();
+        (*this).set_ID(cnc_td_player_house_id());
         (*this).Type = EventClass_EventType_MEGAMISSION;
-        (*this).Frame = cnc_td_frame_val() & 0x07FF_FFFF;
+        (*this).set_Frame(cnc_td_frame_val() & 0x07FF_FFFF);
         (*this).Data.MegaMission.Whom = src;
         (*this).Data.MegaMission.Mission = mission;
         (*this).Data.MegaMission.Target = target;
@@ -5771,15 +5766,15 @@ impl EventClass {
     }
     pub unsafe fn construct_2(this: *mut Self, mut type_: EventClass_EventType) {
         (*this) = std::mem::zeroed();
-        (*this).ID = cnc_td_player_house_id();
+        (*this).set_ID(cnc_td_player_house_id());
         (*this).Type = type_;
-        (*this).Frame = cnc_td_frame_val() & 0x07FF_FFFF;
+        (*this).set_Frame(cnc_td_frame_val() & 0x07FF_FFFF);
     }
     pub unsafe fn Execute(this: *mut Self) {
         if CNC_EXEC_N < 512 {
             CNC_EXEC_TYPE[CNC_EXEC_N as usize] = (*this).Type as i32;
-            CNC_EXEC_FRAME[CNC_EXEC_N as usize] = (*this).Frame;
-            CNC_EXEC_ID[CNC_EXEC_N as usize] = (*this).ID;
+            CNC_EXEC_FRAME[CNC_EXEC_N as usize] = (*this).get_Frame();
+            CNC_EXEC_ID[CNC_EXEC_N as usize] = (*this).get_ID();
             CNC_EXEC_WHOM[CNC_EXEC_N as usize] = (*this).Data.MegaMission.Whom as i32;
             CNC_EXEC_MISSION[CNC_EXEC_N as usize] = (*this).Data.MegaMission.Mission as i32;
             CNC_EXEC_MPLAYER[CNC_EXEC_N as usize] = (*this).MPlayerID as i32;
@@ -5798,7 +5793,7 @@ macro_rules! cnc_queue_td_impl {
                     1
                 } else {
                     // TIBERIANDAWN/QUEUE.H:187 Add() Mono_Printf on full.
-                    Mono_Printf_113(c"Queue Add failed Count %d size %d tail %d head %d \n".as_ptr(), Box::new([(*this).Count.into(), ($N).into(), (*this).Tail.into(), (*this).Head.into()]));
+                    Mono_Printf_113(c"Queue Add failed Count %d size %d tail %d head %d\n".as_ptr(), Box::new([(*this).Count.into(), ($N).into(), (*this).Tail.into(), (*this).Head.into()]));
                     0
                 }
             }
@@ -5844,19 +5839,19 @@ impl HouseHeapClass {
     }
 }
 impl CountDownTimerClass {
-    pub unsafe fn Set(this: *mut Self, set: i64, start: i32) -> i64 {
+    pub unsafe fn Set(this: *mut Self, set: i32, start: i32) -> i32 {
         (*this).DelayTime = set;
         (*this).Started = start != 0;
         set
     }
-    pub unsafe fn Time(this: *const Self) -> i64 { (*this).DelayTime }
-    pub unsafe fn Reset(this: *mut Self, start: i32) -> i64 {
+    pub unsafe fn Time(this: *const Self) -> i32 { (*this).DelayTime }
+    pub unsafe fn Reset(this: *mut Self, start: i32) -> i32 {
         (*this).DelayTime = 0;
         (*this).Started = start != 0;
         0
     }
-    pub unsafe fn Stop(this: *mut Self) -> i64 { (*this).Started = false; (*this).DelayTime }
-    pub unsafe fn Start(this: *mut Self) -> i64 { (*this).Started = true; (*this).DelayTime }
+    pub unsafe fn Stop(this: *mut Self) -> i32 { (*this).Started = false; (*this).DelayTime }
+    pub unsafe fn Start(this: *mut Self) -> i32 { (*this).Started = true; (*this).DelayTime }
 }
 impl ConnManClass {
     pub unsafe fn Num_Connections(this: *const Self) -> i32 { CNC_CONN_NUM }
@@ -5888,8 +5883,8 @@ impl ConnManClass {
         }
     }
     pub unsafe fn Private_Num_Send(this: *const Self) -> i32 { CNC_PRIV_SEND }
-    pub unsafe fn Response_Time(this: *const Self) -> u64 { CNC_RESP_TIME }
-    pub unsafe fn Set_Timing(this: *mut Self, retry: u64, maxretries: i32, timeout: u64) {
+    pub unsafe fn Response_Time(this: *const Self) -> u32 { CNC_RESP_TIME }
+    pub unsafe fn Set_Timing(this: *mut Self, retry: u32, maxretries: i32, timeout: u32) {
         CNC_TIMING_RETRY = retry;
         CNC_TIMING_RETRIES = maxretries;
         CNC_TIMING_TIMEOUT = timeout;
