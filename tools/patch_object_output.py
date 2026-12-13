@@ -8,6 +8,7 @@ Aircraft/Vessel, Techno->Building, type hierarchy), defines globals.
 
 Usage: patch_object_output.py IN.rs OUT.rs
 """
+import json
 import re
 import sys
 from pathlib import Path
@@ -335,14 +336,14 @@ def main():
     text = text.replace("AbstractClass::Debug_Dump((this).cast_const(), mono)", "AbstractClass::Debug_Dump(this as *const AbstractClass, mono)")
     text = text.replace("(*(unsafe { ObjectClass::Class_Of((this).cast_const()) })).IsLeader", "(*(unsafe { ObjectClass::Class_Of((this).cast_const()) } as *const TechnoTypeClass)).IsLeader")
     text = text.replace("LogicTrackerClass::Delete(\n                        &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Logic_120)),\n                        (this as *const ObjectClass),", "LogicTrackerClass::Delete(\n                        &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Logic_120)),\n                        (this as *mut ObjectClass),")
-    text = text.replace("            (*this).IsToDisplay = (false as u32);\n            if (unsafe {\n                MapClass::Coord_To_Pixel(", "            (*(this as *mut ObjectClass)).IsToDisplay = (false as u32);\n            if (unsafe {\n                MapClass::Coord_To_Pixel(")
+    text = text.replace("            (*this).set_IsToDisplay( (false as u32));\n            if (unsafe {\n                MapClass::Coord_To_Pixel(", "            (*(this as *mut ObjectClass)).set_IsToDisplay( (false as u32));\n            if (unsafe {\n                MapClass::Coord_To_Pixel(")
     text = re.sub(r"(AbstractTypeClass::[A-Za-z0-9_]+)\(\s*&raw const \(\*\(unsafe \{ ObjectClass::Class_Of\((this as \*mut ObjectClass|\(this\)\.cast_const\(\))\) \}\)\)", r"\1(&raw const (*(unsafe { ObjectClass::Class_Of(\2) } as *const AbstractTypeClass))", text)
     # Owner(SelectedObjects[i]): operator_index_9 returns *mut *mut ObjectClass; cast inner *mut ObjectClass to *const AbstractClass before final deref. Prefix unchanged; only suffix gains cast.
     text = text.replace("                                            )\n                                        }))),", "                                            )\n                                        }) as *const AbstractClass)),")
     # ObjectClass::ObjectClass(rtti, id) chains AbstractClass(rtti, id)
     # (OBJECT.CPP:129-130; stub ABSTRACT ctor sets RTTI/ID/Coord=0xFFFFFFFF).
     # cpp2rust drops the base-ctor call; restore it as the first statement.
-    sub(r"(pub unsafe fn construct_2\(this: \*mut Self, mut rtti: RTTIType, mut id: i32\) \{\n)(        \(&raw mut \(\*this\)\.IsDown\))",
+    sub(r"(pub unsafe fn construct_2\(this: \*mut Self, mut rtti: RTTIType, mut id: i32\) \{\n)(        \(\*this\)\.set_IsDown)",
         r"\1        AbstractClass::construct_2(this as *mut AbstractClass, rtti, id);\n\2",
         why="ObjectClass construct_2 base chain")
     text = text.replace("\n    Items:", "\n    pub Items:")
@@ -354,6 +355,17 @@ def main():
             fail("stray %s route remains" % bad)
     if text.count("{") != text.count("}"):
         fail("braces do not balance")
+
+    # --- packed bitfield words: duplicate ancestor accessors onto derived
+    # structs, rewrite remaining unpacked accesses, then guard. See
+    # tools/bf_patch_helpers.py (shared with the other derived-class TUs).
+    import bf_patch_helpers as _bfh
+    _manifest = json.loads(
+        (Path(__file__).resolve().parent.parent
+         / "cpp/extracted/object/bitfields.json").read_text())
+    text = _bfh.apply_bitfield_packing(text, _manifest, BASE, fail)
+    _bfh.bitfield_guards(text, _manifest, fail)
+
     Path(sys.argv[2]).write_text(text)
     print("patch_object_output: wrote %s" % sys.argv[2])
 

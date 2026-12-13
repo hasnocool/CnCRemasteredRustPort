@@ -342,19 +342,19 @@ pub unsafe extern "C" fn cnc_object_set_strength(p: *mut Object, v: i16) {
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_object_get_is_in_limbo(p: *const Object) -> u32 {
-    (*p).raw.IsInLimbo
+    (*p).raw.get_IsInLimbo()
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_object_set_is_in_limbo(p: *mut Object, v: u32) {
-    (*p).raw.IsInLimbo = v;
+    (*p).raw.set_IsInLimbo(v);
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_object_get_is_down(p: *const Object) -> u32 {
-    (*p).raw.IsDown
+    (*p).raw.get_IsDown()
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_object_set_is_down(p: *mut Object, v: u32) {
-    (*p).raw.IsDown = v;
+    (*p).raw.set_IsDown(v);
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_object_get_coord(p: *const Object) -> u32 {
@@ -382,15 +382,15 @@ pub unsafe extern "C" fn cnc_object_set_riser(p: *mut Object, v: i32) {
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_object_get_is_falling(p: *const Object) -> u32 {
-    (*p).raw.IsFalling
+    (*p).raw.get_IsFalling()
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_object_set_is_falling(p: *mut Object, v: u32) {
-    (*p).raw.IsFalling = v;
+    (*p).raw.set_IsFalling(v);
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_object_get_is_selected(p: *const Object) -> u32 {
-    (*p).raw.IsSelected
+    (*p).raw.get_IsSelected()
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_object_get_is_selected_mask(p: *const Object) -> u32 {
@@ -414,23 +414,23 @@ pub unsafe extern "C" fn cnc_object_get_id(p: *const Object) -> i32 {
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_object_get_is_active(p: *const Object) -> u32 {
-    (*p).raw.IsActive
+    (*p).raw.get_IsActive()
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_object_set_is_active(p: *mut Object, v: u32) {
-    (*p).raw.IsActive = v;
+    (*p).raw.set_IsActive(v);
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_object_get_is_to_display(p: *const Object) -> u32 {
-    (*p).raw.IsToDisplay
+    (*p).raw.get_IsToDisplay()
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_object_get_is_anim_attached(p: *const Object) -> u32 {
-    (*p).raw.IsAnimAttached
+    (*p).raw.get_IsAnimAttached()
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_object_set_is_anim_attached(p: *mut Object, v: u32) {
-    (*p).raw.IsAnimAttached = v;
+    (*p).raw.set_IsAnimAttached(v);
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_object_type_new(rtti: i32, id: i32) -> *mut ObjectType {
@@ -452,19 +452,19 @@ pub unsafe extern "C" fn cnc_object_set_type_max_strength(p: *mut ObjectType, v:
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_object_set_type_is_selectable(p: *mut ObjectType, v: u32) {
-    (*p).raw.IsSelectable = v;
+    (*p).raw.set_IsSelectable(v);
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_object_set_type_is_footprint(p: *mut ObjectType, v: u32) {
-    (*p).raw.IsFootprint = v;
+    (*p).raw.set_IsFootprint(v);
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_object_set_type_is_sentient(p: *mut ObjectType, v: u32) {
-    (*p).raw.IsSentient = v;
+    (*p).raw.set_IsSentient(v);
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_object_set_type_is_immune(p: *mut ObjectType, v: u32) {
-    (*p).raw.IsImmune = v;
+    (*p).raw.set_IsImmune(v);
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_object_set_type_armor(p: *mut ObjectType, v: i32) {
@@ -750,7 +750,7 @@ pub unsafe extern "C" fn cnc_object_make_house(house: i32, is_player_control: u3
     (*ht).House = house as HousesType;
     let hc = Box::leak(Box::new(unsafe { std::mem::zeroed::<HouseClass>() }));
     (*hc).Class = ht;
-    (*hc).IsPlayerControl = is_player_control;
+    (*hc).set_IsPlayerControl(is_player_control);
     hc as *mut HouseClass as *mut c_void
 }
 #[no_mangle]
@@ -829,7 +829,7 @@ pub unsafe extern "C" fn cnc_object_reset_draw_it_count() {
 #[no_mangle]
 pub unsafe extern "C" fn cnc_object_make_infantry_source(is_dog: u32, tarcom: u16) -> *mut c_void {
     let it = Box::leak(Box::new(unsafe { std::mem::zeroed::<InfantryTypeClass>() }));
-    (*it).IsDog = is_dog;
+    (*it).set_IsDog(is_dog);
     let inf = Box::leak(Box::new(unsafe { std::mem::zeroed::<InfantryClass>() }));
     (*inf).Class = it;
     (*inf).RTTI = RTTIType_RTTI_INFANTRY;
@@ -864,9 +864,9 @@ pub unsafe extern "C" fn cnc_object_add_building(
     (*b).ActLike = actlike as HousesType;
     (*b).Mission = mission as MissionType;
     (*b).MissionQueue = mission as MissionType;
-    (*b).IsLeader = is_leader;
-    (*b).IsInLimbo = in_limbo;
-    (*b).IsActive = 1;
+    (*b).set_IsLeader(is_leader);
+    (*b).set_IsInLimbo(in_limbo);
+    (*b).set_IsActive(1);
     if in_radio != 0 {
         (*b).Radio = b as *mut BuildingClass as *mut RadioClass;
     }
@@ -886,5 +886,5 @@ pub unsafe extern "C" fn cnc_object_type_who_can_build(
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_object_building_is_leader(b: *const c_void) -> u32 {
-    (*(b as *const BuildingClass)).IsLeader
+    (*(b as *const BuildingClass)).get_IsLeader()
 }

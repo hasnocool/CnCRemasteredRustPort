@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Normalise the ``drive`` extraction for cpp2rust.
 
-``REDALERT/DRIVE.CPP`` (93452 bytes, 2338 lines) includes only
+``REDALERT/DRIVE.CPP`` (93439 bytes, 2338 lines) includes only
 ``function.h``; ``DRIVE.H`` (8587 bytes) includes ``foot.h``;
 ``FOOT.H`` (15227 bytes) includes ``target.h``/``ftimer.h``;
 ``TECHNO.H`` (16859 bytes) is the base of the chain. Measured with
@@ -38,12 +38,12 @@ DEFAULT = REPO / "cpp" / "extracted" / "drive"
 VENDOR = REPO / "CnC_Remastered_Collection" / "REDALERT"
 FOOT_EXTRACTED = REPO / "cpp" / "extracted" / "foot"
 
-VENDOR_CPP_BYTES = 93452
-VENDOR_H_BYTES = 8587
+VENDOR_CPP_BYTES = 93439
+VENDOR_H_BYTES = 8579
 # Pinned: foot/techno.h come from the already-pinned foot extraction
 # (cnc_long typedef injection adds 106 bytes each; pre-pin 15354/15950).
-FOOT_H_BYTES = 15460
-TECHNO_H_BYTES = 16056
+FOOT_H_BYTES = 15452
+TECHNO_H_BYTES = 16048
 
 CLOSURE = ("DriveClass", "FootClass", "TechnoClass", "HouseClass",
            "MapClass", "CellClass", "UnitTypeClass", "Target_Legal",
@@ -527,6 +527,14 @@ def main() -> int:
     changed = generate_stubs(root) or changed
     compile_one(root, "drive.cpp")
     compile_one(root, "drivestub.cpp")
+    # Whole-chain bitfield manifest (shared helper): every ok entry in
+    # the module headers, DriveClass keeps `Bits`, other single-run
+    # structs get Bits_<FirstField> word names. See
+    # tools/bf_patch_helpers.py:write_chain_manifest.
+    import bf_patch_helpers as _bfh
+    _bfh.write_chain_manifest(
+        root, "DriveClass",
+        leaf_fields=[('IsHarvesting', 1), ('IsMoebius', 1), ('IsTurretLockedDown', 1), ('IsOnShortTrack', 1)])
     text = preprocess(root)
     for name in CLOSURE:
         if name not in text:

@@ -2333,10 +2333,8 @@ pub const anon_56_ANIMATION_STAGES: anon_56 = 102;
 #[repr(C)]
 #[derive(Clone)]
 pub struct SuperClass {
-    pub IsPresent: u32,
-    pub IsOneTime: u32,
-    pub IsReady: u32,
-    pub IsSuspended: u32,
+    /// Packed bitfields: IsPresent bits 0..1, IsOneTime bits 1..2, IsReady bits 2..3, IsSuspended bits 3..4.
+    pub Bits_IsPresent: u32,
     pub Control: TCountDownTimerClass,
     pub OldStage: i32,
     pub SuspendTime: i32,
@@ -2347,14 +2345,57 @@ pub struct SuperClass {
     pub RechargeTime: i32,
 }
 impl SuperClass {
+    #[inline]
+    pub fn get_IsPresent(&self) -> u32 {
+        (((self.Bits_IsPresent >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsPresent(&mut self, value: u32) {
+        self.Bits_IsPresent = (self.Bits_IsPresent & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsOneTime(&self) -> u32 {
+        (((self.Bits_IsPresent >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsOneTime(&mut self, value: u32) {
+        self.Bits_IsPresent = (self.Bits_IsPresent & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsReady(&self) -> u32 {
+        (((self.Bits_IsPresent >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsReady(&mut self, value: u32) {
+        self.Bits_IsPresent = (self.Bits_IsPresent & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsSuspended(&self) -> u32 {
+        (((self.Bits_IsPresent >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsSuspended(&mut self, value: u32) {
+        self.Bits_IsPresent = (self.Bits_IsPresent & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+}
+
+impl SuperClass {
     pub unsafe fn Is_Ready(this: *const Self) -> bool {
-        return (((*this).IsReady) != 0);
+        return (((*this).get_IsReady()) != 0);
     }
     pub unsafe fn Is_Present(this: *const Self) -> bool {
-        return (((*this).IsPresent) != 0);
+        return (((*this).get_IsPresent()) != 0);
     }
     pub unsafe fn Is_One_Time(this: *const Self) -> bool {
-        return (((*this).IsOneTime != 0) && ((*this).IsPresent != 0));
+        return (((*this).get_IsOneTime() != 0) && ((*this).get_IsPresent() != 0));
     }
     pub unsafe fn Get_Recharge_Time(this: *const Self) -> i32 {
         return ((*this).RechargeTime);
@@ -2365,11 +2406,43 @@ impl SuperClass {
 pub struct CreditClass {
     pub Credits: i32,
     pub Current: i32,
-    pub IsToRedraw: u32,
-    pub IsUp: u32,
-    pub IsAudible: u32,
+    /// Packed bitfields: IsToRedraw bits 0..1, IsUp bits 1..2, IsAudible bits 2..3.
+    pub Bits_IsToRedraw: u32,
     Countdown: i32,
 }
+impl CreditClass {
+    #[inline]
+    pub fn get_IsToRedraw(&self) -> u32 {
+        (((self.Bits_IsToRedraw >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsToRedraw(&mut self, value: u32) {
+        self.Bits_IsToRedraw = (self.Bits_IsToRedraw & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsUp(&self) -> u32 {
+        (((self.Bits_IsToRedraw >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsUp(&mut self, value: u32) {
+        self.Bits_IsToRedraw = (self.Bits_IsToRedraw & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsAudible(&self) -> u32 {
+        (((self.Bits_IsToRedraw >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsAudible(&mut self, value: u32) {
+        self.Bits_IsToRedraw = (self.Bits_IsToRedraw & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+}
+
 #[repr(C)]
 #[derive(Copy, Clone)]
 pub struct RegionClass {
@@ -2586,25 +2659,48 @@ pub struct TeamMissionStruct {
 #[derive(Copy, Clone)]
 pub struct AbstractClass {
     pub Coord: u32,
-    pub IsActive: u32,
-    pub IsRecentlyCreated: u32,
+    /// Packed bitfields: IsActive bits 0..1, IsRecentlyCreated bits 1..2.
+    pub Bits_IsActive: u32,
     pub SaveLoadPadding: [u8; 8],
     pub RTTI: RTTIType,
     pub Id: i32,
 }
 impl AbstractClass {
+    #[inline]
+    pub fn get_IsActive(&self) -> u32 {
+        (((self.Bits_IsActive >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsActive(&mut self, value: u32) {
+        self.Bits_IsActive = (self.Bits_IsActive & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsRecentlyCreated(&self) -> u32 {
+        (((self.Bits_IsActive >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsRecentlyCreated(&mut self, value: u32) {
+        self.Bits_IsActive = (self.Bits_IsActive & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+}
+
+impl AbstractClass {
     pub unsafe fn construct_2(this: *mut Self, mut rtti: RTTIType, mut id: i32) {
         (&raw mut (*this).Coord).write(0_u32);
-        (&raw mut (*this).IsActive).write(0_u32);
-        (&raw mut (*this).IsRecentlyCreated).write(0_u32);
+        (*this).set_IsActive(0_u32);
+        (*this).set_IsRecentlyCreated(0_u32);
         (&raw mut (*this).SaveLoadPadding).write([0_u8; 8]);
         (&raw mut (*this).RTTI).write(rtti);
         (&raw mut (*this).Id).write(id);
     }
     pub unsafe fn construct_1(this: *mut Self, _a0: *const NoInitClass) {
         (&raw mut (*this).Coord).write(0_u32);
-        (&raw mut (*this).IsActive).write(0_u32);
-        (&raw mut (*this).IsRecentlyCreated).write(0_u32);
+        (*this).set_IsActive(0_u32);
+        (*this).set_IsRecentlyCreated(0_u32);
         (&raw mut (*this).SaveLoadPadding).write([0_u8; 8]);
         (&raw mut (*this).RTTI).write(RTTIType_RTTI_NONE);
         (&raw mut (*this).Id).write(0);
@@ -2632,40 +2728,131 @@ pub const LayerType_LAYER_COUNT: LayerType = 2;
 #[derive(Copy, Clone)]
 pub struct ObjectClass {
     pub Coord: u32,
-    pub IsActive: u32,
-    pub IsRecentlyCreated: u32,
+    pub Bits_IsActive: u32,
     pub SaveLoadPadding: [u8; 8],
     pub RTTI: RTTIType,
     pub Id: i32,
     pub StoredType: *const ObjectTypeClass,
-    pub IsDown: u32,
-    pub IsToDamage: u32,
-    pub IsToDisplay: u32,
-    pub IsInLimbo: u32,
-    pub IsSelected: u32,
+    pub Bits_IsDown: u32,
     pub IsSelectedMask: u32,
-    pub IsFalling: u32,
+    pub Bits_IsFalling: u32,
     pub Riser: i32,
     pub Height: i32,
-    pub IsAnimAttached: u32,
+    pub Bits_IsAnimAttached: u32,
     pub Next: *mut ObjectClass,
     pub Trigger: CCPtr_TriggerClass_,
     pub Strength: i16,
     pub SaveLoadPadding_ObjectClass: [u8; 16],
 }
 impl ObjectClass {
+    #[inline]
+    pub fn get_IsActive(&self) -> u32 {
+        (((self.Bits_IsActive >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsActive(&mut self, value: u32) {
+        self.Bits_IsActive = (self.Bits_IsActive & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsRecentlyCreated(&self) -> u32 {
+        (((self.Bits_IsActive >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsRecentlyCreated(&mut self, value: u32) {
+        self.Bits_IsActive = (self.Bits_IsActive & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+}
+
+impl ObjectClass {
+    #[inline]
+    pub fn get_IsDown(&self) -> u32 {
+        (((self.Bits_IsDown >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsDown(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsToDamage(&self) -> u32 {
+        (((self.Bits_IsDown >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsToDamage(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsToDisplay(&self) -> u32 {
+        (((self.Bits_IsDown >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsToDisplay(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsInLimbo(&self) -> u32 {
+        (((self.Bits_IsDown >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsInLimbo(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+    #[inline]
+    pub fn get_IsSelected(&self) -> u32 {
+        (((self.Bits_IsDown >> 4) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsSelected(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 4)) | ((((value & 0x1u32) as u32)) << 4);
+    }
+
+    #[inline]
+    pub fn get_IsFalling(&self) -> u32 {
+        (((self.Bits_IsFalling >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsFalling(&mut self, value: u32) {
+        self.Bits_IsFalling = (self.Bits_IsFalling & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsAnimAttached(&self) -> u32 {
+        (((self.Bits_IsAnimAttached >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsAnimAttached(&mut self, value: u32) {
+        self.Bits_IsAnimAttached = (self.Bits_IsAnimAttached & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+}
+
+impl ObjectClass {
     pub unsafe fn construct_2(this: *mut Self, mut rtti: RTTIType, mut id: i32) {
         (&raw mut (*this).StoredType).write(std::ptr::null());
-        (&raw mut (*this).IsDown).write(0_u32);
-        (&raw mut (*this).IsToDamage).write(0_u32);
-        (&raw mut (*this).IsToDisplay).write(0_u32);
-        (&raw mut (*this).IsInLimbo).write(0_u32);
-        (&raw mut (*this).IsSelected).write(0_u32);
+        (*this).set_IsDown(0_u32);
+        (*this).set_IsToDamage(0_u32);
+        (*this).set_IsToDisplay(0_u32);
+        (*this).set_IsInLimbo(0_u32);
+        (*this).set_IsSelected(0_u32);
         (&raw mut (*this).IsSelectedMask).write(0_u32);
-        (&raw mut (*this).IsFalling).write(0_u32);
+        (*this).set_IsFalling(0_u32);
         (&raw mut (*this).Riser).write(0_i32);
         (&raw mut (*this).Height).write(0_i32);
-        (&raw mut (*this).IsAnimAttached).write(0_u32);
+        (*this).set_IsAnimAttached(0_u32);
         (&raw mut (*this).Next).write(std::ptr::null_mut());
         CCPtr_TriggerClass_::construct_1(&raw mut (*this).Trigger, std::ptr::null_mut());
         (&raw mut (*this).Strength).write(0_i16);
@@ -2673,16 +2860,16 @@ impl ObjectClass {
     }
     pub unsafe fn construct_1(this: *mut Self, mut x: *const NoInitClass) {
         (&raw mut (*this).StoredType).write(std::ptr::null());
-        (&raw mut (*this).IsDown).write(0_u32);
-        (&raw mut (*this).IsToDamage).write(0_u32);
-        (&raw mut (*this).IsToDisplay).write(0_u32);
-        (&raw mut (*this).IsInLimbo).write(0_u32);
-        (&raw mut (*this).IsSelected).write(0_u32);
+        (*this).set_IsDown(0_u32);
+        (*this).set_IsToDamage(0_u32);
+        (*this).set_IsToDisplay(0_u32);
+        (*this).set_IsInLimbo(0_u32);
+        (*this).set_IsSelected(0_u32);
         (&raw mut (*this).IsSelectedMask).write(0_u32);
-        (&raw mut (*this).IsFalling).write(0_u32);
+        (*this).set_IsFalling(0_u32);
         (&raw mut (*this).Riser).write(0_i32);
         (&raw mut (*this).Height).write(0_i32);
-        (&raw mut (*this).IsAnimAttached).write(0_u32);
+        (*this).set_IsAnimAttached(0_u32);
         (&raw mut (*this).Next).write(std::ptr::null_mut());
         CCPtr_TriggerClass_::construct_1(&raw mut (*this).Trigger, std::ptr::null_mut());
         (&raw mut (*this).Strength).write(0_i16);
@@ -2705,7 +2892,7 @@ impl ObjectClass {
             || (((*this).RTTI as i32) == (RTTIType_RTTI_AIRCRAFT as i32)));
     }
     pub unsafe fn IsInLimboFlag(this: *const Self) -> bool {
-        return (((*this).IsInLimbo) != 0);
+        return (((*this).get_IsInLimbo()) != 0);
     }
 }
 impl Default for ObjectClass {
@@ -2723,22 +2910,17 @@ impl Default for ObjectClass {
 #[derive(Copy, Clone)]
 pub struct StageClass {
     pub Coord: u32,
-    pub IsActive: u32,
-    pub IsRecentlyCreated: u32,
+    pub Bits_IsActive: u32,
     pub SaveLoadPadding: [u8; 8],
     pub RTTI: RTTIType,
     pub Id: i32,
     pub StoredType: *const ObjectTypeClass,
-    pub IsDown: u32,
-    pub IsToDamage: u32,
-    pub IsToDisplay: u32,
-    pub IsInLimbo: u32,
-    pub IsSelected: u32,
+    pub Bits_IsDown: u32,
     pub IsSelectedMask: u32,
-    pub IsFalling: u32,
+    pub Bits_IsFalling: u32,
     pub Riser: i32,
     pub Height: i32,
-    pub IsAnimAttached: u32,
+    pub Bits_IsAnimAttached: u32,
     pub Next: *mut ObjectClass,
     pub Trigger: CCPtr_TriggerClass_,
     pub Strength: i16,
@@ -2747,6 +2929,102 @@ pub struct StageClass {
     pub Timer: CDTimerClass_FrameTimerClass_,
     pub Rate: i32,
 }
+impl StageClass {
+    #[inline]
+    pub fn get_IsActive(&self) -> u32 {
+        (((self.Bits_IsActive >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsActive(&mut self, value: u32) {
+        self.Bits_IsActive = (self.Bits_IsActive & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsRecentlyCreated(&self) -> u32 {
+        (((self.Bits_IsActive >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsRecentlyCreated(&mut self, value: u32) {
+        self.Bits_IsActive = (self.Bits_IsActive & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+}
+
+impl StageClass {
+    #[inline]
+    pub fn get_IsDown(&self) -> u32 {
+        (((self.Bits_IsDown >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsDown(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsToDamage(&self) -> u32 {
+        (((self.Bits_IsDown >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsToDamage(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsToDisplay(&self) -> u32 {
+        (((self.Bits_IsDown >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsToDisplay(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsInLimbo(&self) -> u32 {
+        (((self.Bits_IsDown >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsInLimbo(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+    #[inline]
+    pub fn get_IsSelected(&self) -> u32 {
+        (((self.Bits_IsDown >> 4) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsSelected(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 4)) | ((((value & 0x1u32) as u32)) << 4);
+    }
+
+    #[inline]
+    pub fn get_IsFalling(&self) -> u32 {
+        (((self.Bits_IsFalling >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsFalling(&mut self, value: u32) {
+        self.Bits_IsFalling = (self.Bits_IsFalling & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsAnimAttached(&self) -> u32 {
+        (((self.Bits_IsAnimAttached >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsAnimAttached(&mut self, value: u32) {
+        self.Bits_IsAnimAttached = (self.Bits_IsAnimAttached & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+}
+
 impl StageClass {
     pub unsafe fn construct_1(this: *mut Self, mut x: *const NoInitClass) {
         (&raw mut (*this).Stage).write(0_u32);
@@ -2804,22 +3082,17 @@ impl Default for StageClass {
 #[derive(Copy, Clone)]
 pub struct MissionClass {
     pub Coord: u32,
-    pub IsActive: u32,
-    pub IsRecentlyCreated: u32,
+    pub Bits_IsActive: u32,
     pub SaveLoadPadding: [u8; 8],
     pub RTTI: RTTIType,
     pub Id: i32,
     pub StoredType: *const ObjectTypeClass,
-    pub IsDown: u32,
-    pub IsToDamage: u32,
-    pub IsToDisplay: u32,
-    pub IsInLimbo: u32,
-    pub IsSelected: u32,
+    pub Bits_IsDown: u32,
     pub IsSelectedMask: u32,
-    pub IsFalling: u32,
+    pub Bits_IsFalling: u32,
     pub Riser: i32,
     pub Height: i32,
-    pub IsAnimAttached: u32,
+    pub Bits_IsAnimAttached: u32,
     pub Next: *mut ObjectClass,
     pub Trigger: CCPtr_TriggerClass_,
     pub Strength: i16,
@@ -2833,6 +3106,102 @@ pub struct MissionClass {
     pub Status: c_char,
     pub Timer_MissionClass: CDTimerClass_FrameTimerClass_,
 }
+impl MissionClass {
+    #[inline]
+    pub fn get_IsActive(&self) -> u32 {
+        (((self.Bits_IsActive >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsActive(&mut self, value: u32) {
+        self.Bits_IsActive = (self.Bits_IsActive & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsRecentlyCreated(&self) -> u32 {
+        (((self.Bits_IsActive >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsRecentlyCreated(&mut self, value: u32) {
+        self.Bits_IsActive = (self.Bits_IsActive & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+}
+
+impl MissionClass {
+    #[inline]
+    pub fn get_IsDown(&self) -> u32 {
+        (((self.Bits_IsDown >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsDown(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsToDamage(&self) -> u32 {
+        (((self.Bits_IsDown >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsToDamage(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsToDisplay(&self) -> u32 {
+        (((self.Bits_IsDown >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsToDisplay(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsInLimbo(&self) -> u32 {
+        (((self.Bits_IsDown >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsInLimbo(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+    #[inline]
+    pub fn get_IsSelected(&self) -> u32 {
+        (((self.Bits_IsDown >> 4) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsSelected(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 4)) | ((((value & 0x1u32) as u32)) << 4);
+    }
+
+    #[inline]
+    pub fn get_IsFalling(&self) -> u32 {
+        (((self.Bits_IsFalling >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsFalling(&mut self, value: u32) {
+        self.Bits_IsFalling = (self.Bits_IsFalling & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsAnimAttached(&self) -> u32 {
+        (((self.Bits_IsAnimAttached >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsAnimAttached(&mut self, value: u32) {
+        self.Bits_IsAnimAttached = (self.Bits_IsAnimAttached & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+}
+
 impl MissionClass {
     pub unsafe fn construct_2(this: *mut Self, mut rtti: RTTIType, mut id: i32) {
         (&raw mut (*this).Mission).write(MissionType_MISSION_NONE);
@@ -2869,22 +3238,17 @@ impl Default for MissionClass {
 #[derive(Copy, Clone)]
 pub struct CargoClass {
     pub Coord: u32,
-    pub IsActive: u32,
-    pub IsRecentlyCreated: u32,
+    pub Bits_IsActive: u32,
     pub SaveLoadPadding: [u8; 8],
     pub RTTI: RTTIType,
     pub Id: i32,
     pub StoredType: *const ObjectTypeClass,
-    pub IsDown: u32,
-    pub IsToDamage: u32,
-    pub IsToDisplay: u32,
-    pub IsInLimbo: u32,
-    pub IsSelected: u32,
+    pub Bits_IsDown: u32,
     pub IsSelectedMask: u32,
-    pub IsFalling: u32,
+    pub Bits_IsFalling: u32,
     pub Riser: i32,
     pub Height: i32,
-    pub IsAnimAttached: u32,
+    pub Bits_IsAnimAttached: u32,
     pub Next: *mut ObjectClass,
     pub Trigger: CCPtr_TriggerClass_,
     pub Strength: i16,
@@ -2900,6 +3264,102 @@ pub struct CargoClass {
     pub Quantity: u8,
     pub CargoHold: *mut FootClass,
 }
+impl CargoClass {
+    #[inline]
+    pub fn get_IsActive(&self) -> u32 {
+        (((self.Bits_IsActive >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsActive(&mut self, value: u32) {
+        self.Bits_IsActive = (self.Bits_IsActive & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsRecentlyCreated(&self) -> u32 {
+        (((self.Bits_IsActive >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsRecentlyCreated(&mut self, value: u32) {
+        self.Bits_IsActive = (self.Bits_IsActive & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+}
+
+impl CargoClass {
+    #[inline]
+    pub fn get_IsDown(&self) -> u32 {
+        (((self.Bits_IsDown >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsDown(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsToDamage(&self) -> u32 {
+        (((self.Bits_IsDown >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsToDamage(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsToDisplay(&self) -> u32 {
+        (((self.Bits_IsDown >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsToDisplay(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsInLimbo(&self) -> u32 {
+        (((self.Bits_IsDown >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsInLimbo(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+    #[inline]
+    pub fn get_IsSelected(&self) -> u32 {
+        (((self.Bits_IsDown >> 4) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsSelected(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 4)) | ((((value & 0x1u32) as u32)) << 4);
+    }
+
+    #[inline]
+    pub fn get_IsFalling(&self) -> u32 {
+        (((self.Bits_IsFalling >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsFalling(&mut self, value: u32) {
+        self.Bits_IsFalling = (self.Bits_IsFalling & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsAnimAttached(&self) -> u32 {
+        (((self.Bits_IsAnimAttached >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsAnimAttached(&mut self, value: u32) {
+        self.Bits_IsAnimAttached = (self.Bits_IsAnimAttached & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+}
+
 impl CargoClass {
     pub unsafe fn construct_1(this: *mut Self, mut x: *const NoInitClass) {
         (&raw mut (*this).Quantity).write(0_u8);
@@ -2928,22 +3388,17 @@ impl Default for CargoClass {
 #[derive(Copy, Clone)]
 pub struct FlasherClass {
     pub Coord: u32,
-    pub IsActive: u32,
-    pub IsRecentlyCreated: u32,
+    pub Bits_IsActive: u32,
     pub SaveLoadPadding: [u8; 8],
     pub RTTI: RTTIType,
     pub Id: i32,
     pub StoredType: *const ObjectTypeClass,
-    pub IsDown: u32,
-    pub IsToDamage: u32,
-    pub IsToDisplay: u32,
-    pub IsInLimbo: u32,
-    pub IsSelected: u32,
+    pub Bits_IsDown: u32,
     pub IsSelectedMask: u32,
-    pub IsFalling: u32,
+    pub Bits_IsFalling: u32,
     pub Riser: i32,
     pub Height: i32,
-    pub IsAnimAttached: u32,
+    pub Bits_IsAnimAttached: u32,
     pub Next: *mut ObjectClass,
     pub Trigger: CCPtr_TriggerClass_,
     pub Strength: i16,
@@ -2958,14 +3413,132 @@ pub struct FlasherClass {
     pub Timer_MissionClass: CDTimerClass_FrameTimerClass_,
     pub Quantity: u8,
     pub CargoHold: *mut FootClass,
-    pub FlashCount: u32,
-    pub IsBlushing: u32,
+    pub Bits_FlashCount: u32,
     pub FlashCountPerPlayer: [u32; 20],
 }
 impl FlasherClass {
+    #[inline]
+    pub fn get_IsActive(&self) -> u32 {
+        (((self.Bits_IsActive >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsActive(&mut self, value: u32) {
+        self.Bits_IsActive = (self.Bits_IsActive & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsRecentlyCreated(&self) -> u32 {
+        (((self.Bits_IsActive >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsRecentlyCreated(&mut self, value: u32) {
+        self.Bits_IsActive = (self.Bits_IsActive & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+}
+
+impl FlasherClass {
+    #[inline]
+    pub fn get_IsDown(&self) -> u32 {
+        (((self.Bits_IsDown >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsDown(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsToDamage(&self) -> u32 {
+        (((self.Bits_IsDown >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsToDamage(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsToDisplay(&self) -> u32 {
+        (((self.Bits_IsDown >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsToDisplay(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsInLimbo(&self) -> u32 {
+        (((self.Bits_IsDown >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsInLimbo(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+    #[inline]
+    pub fn get_IsSelected(&self) -> u32 {
+        (((self.Bits_IsDown >> 4) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsSelected(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 4)) | ((((value & 0x1u32) as u32)) << 4);
+    }
+
+    #[inline]
+    pub fn get_IsFalling(&self) -> u32 {
+        (((self.Bits_IsFalling >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsFalling(&mut self, value: u32) {
+        self.Bits_IsFalling = (self.Bits_IsFalling & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsAnimAttached(&self) -> u32 {
+        (((self.Bits_IsAnimAttached >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsAnimAttached(&mut self, value: u32) {
+        self.Bits_IsAnimAttached = (self.Bits_IsAnimAttached & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+}
+
+impl FlasherClass {
+    #[inline]
+    pub fn get_FlashCount(&self) -> u32 {
+        (((self.Bits_FlashCount >> 0) & 0x7fu32) as u32)
+    }
+
+    #[inline]
+    pub fn set_FlashCount(&mut self, value: u32) {
+        self.Bits_FlashCount = (self.Bits_FlashCount & !((0x7fu32) << 0)) | ((((value & 0x7fu32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsBlushing(&self) -> u32 {
+        (((self.Bits_FlashCount >> 7) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsBlushing(&mut self, value: u32) {
+        self.Bits_FlashCount = (self.Bits_FlashCount & !((0x1u32) << 7)) | ((((value & 0x1u32) as u32)) << 7);
+    }
+
+}
+
+impl FlasherClass {
     pub unsafe fn construct_1(this: *mut Self, mut x: *const NoInitClass) {
-        (&raw mut (*this).FlashCount).write(0_u32);
-        (&raw mut (*this).IsBlushing).write(0_u32);
+        (*this).set_FlashCount(0_u32);
+        (*this).set_IsBlushing(0_u32);
         (&raw mut (*this).FlashCountPerPlayer).write([0_u32; 20]);
     }
 }
@@ -2989,22 +3562,17 @@ pub const anon_57_IS_CLOSING: anon_57 = 3;
 #[derive(Copy, Clone)]
 pub struct DoorClass {
     pub Coord: u32,
-    pub IsActive: u32,
-    pub IsRecentlyCreated: u32,
+    pub Bits_IsActive: u32,
     pub SaveLoadPadding: [u8; 8],
     pub RTTI: RTTIType,
     pub Id: i32,
     pub StoredType: *const ObjectTypeClass,
-    pub IsDown: u32,
-    pub IsToDamage: u32,
-    pub IsToDisplay: u32,
-    pub IsInLimbo: u32,
-    pub IsSelected: u32,
+    pub Bits_IsDown: u32,
     pub IsSelectedMask: u32,
-    pub IsFalling: u32,
+    pub Bits_IsFalling: u32,
     pub Riser: i32,
     pub Height: i32,
-    pub IsAnimAttached: u32,
+    pub Bits_IsAnimAttached: u32,
     pub Next: *mut ObjectClass,
     pub Trigger: CCPtr_TriggerClass_,
     pub Strength: i16,
@@ -3019,26 +3587,157 @@ pub struct DoorClass {
     pub Timer_MissionClass: CDTimerClass_FrameTimerClass_,
     pub Quantity: u8,
     pub CargoHold: *mut FootClass,
-    pub FlashCount: u32,
-    pub IsBlushing: u32,
+    pub Bits_FlashCount: u32,
     pub FlashCountPerPlayer: [u32; 20],
     pub Control: StageClass,
     pub Stages: u8,
     pub State: anon_57,
-    pub IsToRedraw: u32,
+    pub Bits_IsToRedraw: u32,
 }
+impl DoorClass {
+    #[inline]
+    pub fn get_IsActive(&self) -> u32 {
+        (((self.Bits_IsActive >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsActive(&mut self, value: u32) {
+        self.Bits_IsActive = (self.Bits_IsActive & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsRecentlyCreated(&self) -> u32 {
+        (((self.Bits_IsActive >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsRecentlyCreated(&mut self, value: u32) {
+        self.Bits_IsActive = (self.Bits_IsActive & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+}
+
+impl DoorClass {
+    #[inline]
+    pub fn get_IsDown(&self) -> u32 {
+        (((self.Bits_IsDown >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsDown(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsToDamage(&self) -> u32 {
+        (((self.Bits_IsDown >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsToDamage(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsToDisplay(&self) -> u32 {
+        (((self.Bits_IsDown >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsToDisplay(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsInLimbo(&self) -> u32 {
+        (((self.Bits_IsDown >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsInLimbo(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+    #[inline]
+    pub fn get_IsSelected(&self) -> u32 {
+        (((self.Bits_IsDown >> 4) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsSelected(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 4)) | ((((value & 0x1u32) as u32)) << 4);
+    }
+
+    #[inline]
+    pub fn get_IsFalling(&self) -> u32 {
+        (((self.Bits_IsFalling >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsFalling(&mut self, value: u32) {
+        self.Bits_IsFalling = (self.Bits_IsFalling & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsAnimAttached(&self) -> u32 {
+        (((self.Bits_IsAnimAttached >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsAnimAttached(&mut self, value: u32) {
+        self.Bits_IsAnimAttached = (self.Bits_IsAnimAttached & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+}
+
+impl DoorClass {
+    #[inline]
+    pub fn get_FlashCount(&self) -> u32 {
+        (((self.Bits_FlashCount >> 0) & 0x7fu32) as u32)
+    }
+
+    #[inline]
+    pub fn set_FlashCount(&mut self, value: u32) {
+        self.Bits_FlashCount = (self.Bits_FlashCount & !((0x7fu32) << 0)) | ((((value & 0x7fu32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsBlushing(&self) -> u32 {
+        (((self.Bits_FlashCount >> 7) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsBlushing(&mut self, value: u32) {
+        self.Bits_FlashCount = (self.Bits_FlashCount & !((0x1u32) << 7)) | ((((value & 0x1u32) as u32)) << 7);
+    }
+
+}
+
+impl DoorClass {
+    #[inline]
+    pub fn get_IsToRedraw(&self) -> u32 {
+        (((self.Bits_IsToRedraw >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsToRedraw(&mut self, value: u32) {
+        self.Bits_IsToRedraw = (self.Bits_IsToRedraw & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+}
+
 impl DoorClass {
     pub unsafe fn construct_1(this: *mut Self, mut x: *const NoInitClass) {
         StageClass::construct_1(&raw mut (*this).Control, x);
         (&raw mut (*this).Stages).write(0_u8);
         (&raw mut (*this).State).write(0_u32);
-        (&raw mut (*this).IsToRedraw).write(0_u32);
+        (*this).set_IsToRedraw(0_u32);
     }
     pub unsafe fn Time_To_Redraw(this: *mut Self) -> bool {
-        return (((*this).IsToRedraw as i32) != (0));
+        return (((*this).get_IsToRedraw() as i32) != (0));
     }
     pub unsafe fn Clear_Redraw_Flag(this: *mut Self) {
-        (*this).IsToRedraw = 0_u32;
+        (*this).set_IsToRedraw( 0_u32);
     }
     pub unsafe fn Is_Door_Open(this: *const Self) -> bool {
         return (((*this).State as i32) == (anon_57_IS_OPEN as i32));
@@ -3068,22 +3767,17 @@ impl Default for DoorClass {
 #[derive(Copy, Clone)]
 pub struct RadioClass {
     pub Coord: u32,
-    pub IsActive: u32,
-    pub IsRecentlyCreated: u32,
+    pub Bits_IsActive: u32,
     pub SaveLoadPadding: [u8; 8],
     pub RTTI: RTTIType,
     pub Id: i32,
     pub StoredType: *const ObjectTypeClass,
-    pub IsDown: u32,
-    pub IsToDamage: u32,
-    pub IsToDisplay: u32,
-    pub IsInLimbo: u32,
-    pub IsSelected: u32,
+    pub Bits_IsDown: u32,
     pub IsSelectedMask: u32,
-    pub IsFalling: u32,
+    pub Bits_IsFalling: u32,
     pub Riser: i32,
     pub Height: i32,
-    pub IsAnimAttached: u32,
+    pub Bits_IsAnimAttached: u32,
     pub Next: *mut ObjectClass,
     pub Trigger: CCPtr_TriggerClass_,
     pub Strength: i16,
@@ -3098,16 +3792,147 @@ pub struct RadioClass {
     pub Timer_MissionClass: CDTimerClass_FrameTimerClass_,
     pub Quantity: u8,
     pub CargoHold: *mut FootClass,
-    pub FlashCount: u32,
-    pub IsBlushing: u32,
+    pub Bits_FlashCount: u32,
     pub FlashCountPerPlayer: [u32; 20],
     pub Control: StageClass,
     pub Stages: u8,
     pub State: anon_57,
-    pub IsToRedraw: u32,
+    pub Bits_IsToRedraw: u32,
     pub LastMessage: RadioMessageType,
     pub Radio: *mut RadioClass,
 }
+impl RadioClass {
+    #[inline]
+    pub fn get_IsActive(&self) -> u32 {
+        (((self.Bits_IsActive >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsActive(&mut self, value: u32) {
+        self.Bits_IsActive = (self.Bits_IsActive & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsRecentlyCreated(&self) -> u32 {
+        (((self.Bits_IsActive >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsRecentlyCreated(&mut self, value: u32) {
+        self.Bits_IsActive = (self.Bits_IsActive & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+}
+
+impl RadioClass {
+    #[inline]
+    pub fn get_IsDown(&self) -> u32 {
+        (((self.Bits_IsDown >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsDown(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsToDamage(&self) -> u32 {
+        (((self.Bits_IsDown >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsToDamage(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsToDisplay(&self) -> u32 {
+        (((self.Bits_IsDown >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsToDisplay(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsInLimbo(&self) -> u32 {
+        (((self.Bits_IsDown >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsInLimbo(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+    #[inline]
+    pub fn get_IsSelected(&self) -> u32 {
+        (((self.Bits_IsDown >> 4) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsSelected(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 4)) | ((((value & 0x1u32) as u32)) << 4);
+    }
+
+    #[inline]
+    pub fn get_IsFalling(&self) -> u32 {
+        (((self.Bits_IsFalling >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsFalling(&mut self, value: u32) {
+        self.Bits_IsFalling = (self.Bits_IsFalling & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsAnimAttached(&self) -> u32 {
+        (((self.Bits_IsAnimAttached >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsAnimAttached(&mut self, value: u32) {
+        self.Bits_IsAnimAttached = (self.Bits_IsAnimAttached & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+}
+
+impl RadioClass {
+    #[inline]
+    pub fn get_FlashCount(&self) -> u32 {
+        (((self.Bits_FlashCount >> 0) & 0x7fu32) as u32)
+    }
+
+    #[inline]
+    pub fn set_FlashCount(&mut self, value: u32) {
+        self.Bits_FlashCount = (self.Bits_FlashCount & !((0x7fu32) << 0)) | ((((value & 0x7fu32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsBlushing(&self) -> u32 {
+        (((self.Bits_FlashCount >> 7) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsBlushing(&mut self, value: u32) {
+        self.Bits_FlashCount = (self.Bits_FlashCount & !((0x1u32) << 7)) | ((((value & 0x1u32) as u32)) << 7);
+    }
+
+}
+
+impl RadioClass {
+    #[inline]
+    pub fn get_IsToRedraw(&self) -> u32 {
+        (((self.Bits_IsToRedraw >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsToRedraw(&mut self, value: u32) {
+        self.Bits_IsToRedraw = (self.Bits_IsToRedraw & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+}
+
 impl RadioClass {
     pub unsafe fn construct_2(this: *mut Self, mut rtti: RTTIType, mut id: i32) {
         (&raw mut (*this).LastMessage).write(((0) as RadioMessageType));
@@ -3142,22 +3967,17 @@ impl Default for RadioClass {
 #[derive(Copy, Clone)]
 pub struct AnimClass {
     pub Coord: u32,
-    pub IsActive: u32,
-    pub IsRecentlyCreated: u32,
+    pub Bits_IsActive: u32,
     pub SaveLoadPadding: [u8; 8],
     pub RTTI: RTTIType,
     pub Id: i32,
     pub StoredType: *const ObjectTypeClass,
-    pub IsDown: u32,
-    pub IsToDamage: u32,
-    pub IsToDisplay: u32,
-    pub IsInLimbo: u32,
-    pub IsSelected: u32,
+    pub Bits_IsDown: u32,
     pub IsSelectedMask: u32,
-    pub IsFalling: u32,
+    pub Bits_IsFalling: u32,
     pub Riser: i32,
     pub Height: i32,
-    pub IsAnimAttached: u32,
+    pub Bits_IsAnimAttached: u32,
     pub Next: *mut ObjectClass,
     pub Trigger: CCPtr_TriggerClass_,
     pub Strength: i16,
@@ -3166,10 +3986,7 @@ pub struct AnimClass {
     pub SortTarget: u16,
     pub OwnerHouse: HousesType,
     pub Loops: c_char,
-    pub IsToDelete: u32,
-    pub IsBrandNew: u32,
-    pub IsAlternate: u32,
-    pub IsInvisible: u32,
+    pub Bits_IsToDelete: u32,
     pub VisibleFlags: u32,
     pub Class: *const AnimTypeClass,
     pub Delay: u8,
@@ -3178,6 +3995,145 @@ pub struct AnimClass {
     pub KillTime: u64,
     pub SaveLoadPadding_AnimClass: [u8; 24],
 }
+impl AnimClass {
+    #[inline]
+    pub fn get_IsActive(&self) -> u32 {
+        (((self.Bits_IsActive >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsActive(&mut self, value: u32) {
+        self.Bits_IsActive = (self.Bits_IsActive & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsRecentlyCreated(&self) -> u32 {
+        (((self.Bits_IsActive >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsRecentlyCreated(&mut self, value: u32) {
+        self.Bits_IsActive = (self.Bits_IsActive & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+}
+
+impl AnimClass {
+    #[inline]
+    pub fn get_IsDown(&self) -> u32 {
+        (((self.Bits_IsDown >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsDown(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsToDamage(&self) -> u32 {
+        (((self.Bits_IsDown >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsToDamage(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsToDisplay(&self) -> u32 {
+        (((self.Bits_IsDown >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsToDisplay(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsInLimbo(&self) -> u32 {
+        (((self.Bits_IsDown >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsInLimbo(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+    #[inline]
+    pub fn get_IsSelected(&self) -> u32 {
+        (((self.Bits_IsDown >> 4) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsSelected(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 4)) | ((((value & 0x1u32) as u32)) << 4);
+    }
+
+    #[inline]
+    pub fn get_IsFalling(&self) -> u32 {
+        (((self.Bits_IsFalling >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsFalling(&mut self, value: u32) {
+        self.Bits_IsFalling = (self.Bits_IsFalling & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsAnimAttached(&self) -> u32 {
+        (((self.Bits_IsAnimAttached >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsAnimAttached(&mut self, value: u32) {
+        self.Bits_IsAnimAttached = (self.Bits_IsAnimAttached & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+}
+
+impl AnimClass {
+    #[inline]
+    pub fn get_IsToDelete(&self) -> u32 {
+        (((self.Bits_IsToDelete >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsToDelete(&mut self, value: u32) {
+        self.Bits_IsToDelete = (self.Bits_IsToDelete & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsBrandNew(&self) -> u32 {
+        (((self.Bits_IsToDelete >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsBrandNew(&mut self, value: u32) {
+        self.Bits_IsToDelete = (self.Bits_IsToDelete & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsAlternate(&self) -> u32 {
+        (((self.Bits_IsToDelete >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsAlternate(&mut self, value: u32) {
+        self.Bits_IsToDelete = (self.Bits_IsToDelete & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsInvisible(&self) -> u32 {
+        (((self.Bits_IsToDelete >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsInvisible(&mut self, value: u32) {
+        self.Bits_IsToDelete = (self.Bits_IsToDelete & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+}
+
 impl Default for AnimClass {
     fn default() -> Self {
         unsafe {
@@ -3193,22 +4149,17 @@ impl Default for AnimClass {
 #[derive(Copy, Clone)]
 pub struct BulletClass {
     pub Coord: u32,
-    pub IsActive: u32,
-    pub IsRecentlyCreated: u32,
+    pub Bits_IsActive: u32,
     pub SaveLoadPadding: [u8; 8],
     pub RTTI: RTTIType,
     pub Id: i32,
     pub StoredType: *const ObjectTypeClass,
-    pub IsDown: u32,
-    pub IsToDamage: u32,
-    pub IsToDisplay: u32,
-    pub IsInLimbo: u32,
-    pub IsSelected: u32,
+    pub Bits_IsDown: u32,
     pub IsSelectedMask: u32,
-    pub IsFalling: u32,
+    pub Bits_IsFalling: u32,
     pub Riser: i32,
     pub Height: i32,
-    pub IsAnimAttached: u32,
+    pub Bits_IsAnimAttached: u32,
     pub Next: *mut ObjectClass,
     pub Trigger: CCPtr_TriggerClass_,
     pub Strength: i16,
@@ -3216,14 +4167,142 @@ pub struct BulletClass {
     pub Class: *const BulletTypeClass,
     pub Payback: *mut TechnoClass,
     pub PrimaryFacing: FacingClass,
-    pub IsInaccurate: u32,
-    pub IsToAnimate: u32,
+    pub Bits_IsInaccurate: u32,
     pub Altitude: i32,
     pub Riser_BulletClass: i8,
     pub TarCom: u16,
-    pub IsLocked: u32,
+    pub Bits_IsLocked: u32,
     pub SaveLoadPadding_BulletClass: [u8; 32],
 }
+impl BulletClass {
+    #[inline]
+    pub fn get_IsActive(&self) -> u32 {
+        (((self.Bits_IsActive >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsActive(&mut self, value: u32) {
+        self.Bits_IsActive = (self.Bits_IsActive & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsRecentlyCreated(&self) -> u32 {
+        (((self.Bits_IsActive >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsRecentlyCreated(&mut self, value: u32) {
+        self.Bits_IsActive = (self.Bits_IsActive & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+}
+
+impl BulletClass {
+    #[inline]
+    pub fn get_IsDown(&self) -> u32 {
+        (((self.Bits_IsDown >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsDown(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsToDamage(&self) -> u32 {
+        (((self.Bits_IsDown >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsToDamage(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsToDisplay(&self) -> u32 {
+        (((self.Bits_IsDown >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsToDisplay(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsInLimbo(&self) -> u32 {
+        (((self.Bits_IsDown >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsInLimbo(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+    #[inline]
+    pub fn get_IsSelected(&self) -> u32 {
+        (((self.Bits_IsDown >> 4) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsSelected(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 4)) | ((((value & 0x1u32) as u32)) << 4);
+    }
+
+    #[inline]
+    pub fn get_IsFalling(&self) -> u32 {
+        (((self.Bits_IsFalling >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsFalling(&mut self, value: u32) {
+        self.Bits_IsFalling = (self.Bits_IsFalling & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsAnimAttached(&self) -> u32 {
+        (((self.Bits_IsAnimAttached >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsAnimAttached(&mut self, value: u32) {
+        self.Bits_IsAnimAttached = (self.Bits_IsAnimAttached & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+}
+
+impl BulletClass {
+    #[inline]
+    pub fn get_IsInaccurate(&self) -> u32 {
+        (((self.Bits_IsInaccurate >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsInaccurate(&mut self, value: u32) {
+        self.Bits_IsInaccurate = (self.Bits_IsInaccurate & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsToAnimate(&self) -> u32 {
+        (((self.Bits_IsInaccurate >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsToAnimate(&mut self, value: u32) {
+        self.Bits_IsInaccurate = (self.Bits_IsInaccurate & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsLocked(&self) -> u32 {
+        (((self.Bits_IsLocked >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsLocked(&mut self, value: u32) {
+        self.Bits_IsLocked = (self.Bits_IsLocked & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+}
+
 impl Default for BulletClass {
     fn default() -> Self {
         unsafe {
@@ -3238,10 +4317,8 @@ impl Default for BulletClass {
 #[repr(C)]
 #[derive(Copy, Clone)]
 pub struct FactoryClass {
-    pub IsActive: u32,
-    pub IsSuspended: u32,
-    pub IsDifferent: u32,
-    pub IsBlocked: u32,
+    /// Packed bitfields: IsActive bits 0..1, IsSuspended bits 1..2, IsDifferent bits 2..3, IsBlocked bits 3..4.
+    pub Bits_IsActive: u32,
     pub Balance: i32,
     pub OriginalBalance: i32,
     pub Object: *mut TechnoClass,
@@ -3253,14 +4330,57 @@ pub struct FactoryClass {
     pub SaveLoadPadding: [u8; 32],
 }
 impl FactoryClass {
+    #[inline]
+    pub fn get_IsActive(&self) -> u32 {
+        (((self.Bits_IsActive >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsActive(&mut self, value: u32) {
+        self.Bits_IsActive = (self.Bits_IsActive & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsSuspended(&self) -> u32 {
+        (((self.Bits_IsActive >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsSuspended(&mut self, value: u32) {
+        self.Bits_IsActive = (self.Bits_IsActive & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsDifferent(&self) -> u32 {
+        (((self.Bits_IsActive >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsDifferent(&mut self, value: u32) {
+        self.Bits_IsActive = (self.Bits_IsActive & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsBlocked(&self) -> u32 {
+        (((self.Bits_IsActive >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsBlocked(&mut self, value: u32) {
+        self.Bits_IsActive = (self.Bits_IsActive & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+}
+
+impl FactoryClass {
     pub unsafe fn Is_Building(this: *const Self) -> bool {
         return (false);
     }
     pub unsafe fn Is_Blocked(this: *mut Self) -> bool {
-        return ((*this).IsBlocked != 0);
+        return ((*this).get_IsBlocked() != 0);
     }
     pub unsafe fn Set_Is_Blocked(this: *mut Self, mut set: bool) {
-        (*this).IsBlocked = (set as u32);
+        (*this).set_IsBlocked( (set as u32));
     }
 }
 impl Default for FactoryClass {
@@ -3279,16 +4399,8 @@ impl Default for FactoryClass {
 pub struct TeamClass {
     pub Class: *const TeamTypeClass,
     pub House: *mut HouseClass,
-    pub IsForcedActive: u32,
-    pub IsHasBeen: u32,
-    pub IsFullStrength: u32,
-    pub IsUnderStrength: u32,
-    pub IsReforming: u32,
-    pub IsLagging: u32,
-    pub IsAltered: u32,
-    pub IsMoving: u32,
-    pub IsNextMission: u32,
-    pub Suspended: u32,
+    /// Packed bitfields: IsForcedActive bits 0..1, IsHasBeen bits 1..2, IsFullStrength bits 2..3, IsUnderStrength bits 3..4, IsReforming bits 4..5, IsLagging bits 5..6, IsAltered bits 6..7, IsMoving bits 7..8, IsNextMission bits 8..9, Suspended bits 9..10.
+    pub Bits_IsForcedActive: u32,
     pub Center: i16,
     pub ObjectiveCenter: i16,
     pub MissionTarget: u16,
@@ -3301,6 +4413,109 @@ pub struct TeamClass {
     pub Member: *mut FootClass,
     pub SaveLoadPadding: [u8; 32],
 }
+impl TeamClass {
+    #[inline]
+    pub fn get_IsForcedActive(&self) -> u32 {
+        (((self.Bits_IsForcedActive >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsForcedActive(&mut self, value: u32) {
+        self.Bits_IsForcedActive = (self.Bits_IsForcedActive & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsHasBeen(&self) -> u32 {
+        (((self.Bits_IsForcedActive >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsHasBeen(&mut self, value: u32) {
+        self.Bits_IsForcedActive = (self.Bits_IsForcedActive & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsFullStrength(&self) -> u32 {
+        (((self.Bits_IsForcedActive >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsFullStrength(&mut self, value: u32) {
+        self.Bits_IsForcedActive = (self.Bits_IsForcedActive & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsUnderStrength(&self) -> u32 {
+        (((self.Bits_IsForcedActive >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsUnderStrength(&mut self, value: u32) {
+        self.Bits_IsForcedActive = (self.Bits_IsForcedActive & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+    #[inline]
+    pub fn get_IsReforming(&self) -> u32 {
+        (((self.Bits_IsForcedActive >> 4) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsReforming(&mut self, value: u32) {
+        self.Bits_IsForcedActive = (self.Bits_IsForcedActive & !((0x1u32) << 4)) | ((((value & 0x1u32) as u32)) << 4);
+    }
+
+    #[inline]
+    pub fn get_IsLagging(&self) -> u32 {
+        (((self.Bits_IsForcedActive >> 5) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsLagging(&mut self, value: u32) {
+        self.Bits_IsForcedActive = (self.Bits_IsForcedActive & !((0x1u32) << 5)) | ((((value & 0x1u32) as u32)) << 5);
+    }
+
+    #[inline]
+    pub fn get_IsAltered(&self) -> u32 {
+        (((self.Bits_IsForcedActive >> 6) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsAltered(&mut self, value: u32) {
+        self.Bits_IsForcedActive = (self.Bits_IsForcedActive & !((0x1u32) << 6)) | ((((value & 0x1u32) as u32)) << 6);
+    }
+
+    #[inline]
+    pub fn get_IsMoving(&self) -> u32 {
+        (((self.Bits_IsForcedActive >> 7) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsMoving(&mut self, value: u32) {
+        self.Bits_IsForcedActive = (self.Bits_IsForcedActive & !((0x1u32) << 7)) | ((((value & 0x1u32) as u32)) << 7);
+    }
+
+    #[inline]
+    pub fn get_IsNextMission(&self) -> u32 {
+        (((self.Bits_IsForcedActive >> 8) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsNextMission(&mut self, value: u32) {
+        self.Bits_IsForcedActive = (self.Bits_IsForcedActive & !((0x1u32) << 8)) | ((((value & 0x1u32) as u32)) << 8);
+    }
+
+    #[inline]
+    pub fn get_Suspended(&self) -> u32 {
+        (((self.Bits_IsForcedActive >> 9) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_Suspended(&mut self, value: u32) {
+        self.Bits_IsForcedActive = (self.Bits_IsForcedActive & !((0x1u32) << 9)) | ((((value & 0x1u32) as u32)) << 9);
+    }
+
+}
+
 #[repr(C)]
 #[derive(Copy, Clone)]
 pub struct TriggerClass {
@@ -3374,15 +4589,7 @@ pub struct ObjectTypeClass {
     pub ID_ObjectTypeClass: i32,
     pub IniName_ObjectTypeClass: [c_char; 24],
     pub FullName_ObjectTypeClass: i32,
-    pub IsCrushable: u32,
-    pub IsStealthy: u32,
-    pub IsSelectable: u32,
-    pub IsLegalTarget: u32,
-    pub IsInsignificant: u32,
-    pub IsImmune: u32,
-    pub IsFlammable: u32,
-    pub IsSentient: u32,
-    pub IsFootprint: u32,
+    pub Bits_IsCrushable: u32,
     pub GraphicName: [c_char; 16],
     pub Armor: ArmorType,
     pub MaxStrength: u16,
@@ -3391,16 +4598,109 @@ pub struct ObjectTypeClass {
     pub RadarIcon: *const c_void,
 }
 impl ObjectTypeClass {
+    #[inline]
+    pub fn get_IsCrushable(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsCrushable(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsStealthy(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsStealthy(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsSelectable(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsSelectable(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsLegalTarget(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsLegalTarget(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+    #[inline]
+    pub fn get_IsInsignificant(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 4) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsInsignificant(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 4)) | ((((value & 0x1u32) as u32)) << 4);
+    }
+
+    #[inline]
+    pub fn get_IsImmune(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 5) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsImmune(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 5)) | ((((value & 0x1u32) as u32)) << 5);
+    }
+
+    #[inline]
+    pub fn get_IsFlammable(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 6) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsFlammable(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 6)) | ((((value & 0x1u32) as u32)) << 6);
+    }
+
+    #[inline]
+    pub fn get_IsSentient(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 7) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsSentient(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 7)) | ((((value & 0x1u32) as u32)) << 7);
+    }
+
+    #[inline]
+    pub fn get_IsFootprint(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 8) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsFootprint(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 8)) | ((((value & 0x1u32) as u32)) << 8);
+    }
+
+}
+
+impl ObjectTypeClass {
     pub unsafe fn construct_1(this: *mut Self, mut x: *const NoInitClass) {
-        (&raw mut (*this).IsCrushable).write(0_u32);
-        (&raw mut (*this).IsStealthy).write(0_u32);
-        (&raw mut (*this).IsSelectable).write(0_u32);
-        (&raw mut (*this).IsLegalTarget).write(0_u32);
-        (&raw mut (*this).IsInsignificant).write(0_u32);
-        (&raw mut (*this).IsImmune).write(0_u32);
-        (&raw mut (*this).IsFlammable).write(0_u32);
-        (&raw mut (*this).IsSentient).write(0_u32);
-        (&raw mut (*this).IsFootprint).write(0_u32);
+        (*this).set_IsCrushable(0_u32);
+        (*this).set_IsStealthy(0_u32);
+        (*this).set_IsSelectable(0_u32);
+        (*this).set_IsLegalTarget(0_u32);
+        (*this).set_IsInsignificant(0_u32);
+        (*this).set_IsImmune(0_u32);
+        (*this).set_IsFlammable(0_u32);
+        (*this).set_IsSentient(0_u32);
+        (*this).set_IsFootprint(0_u32);
         (&raw mut (*this).GraphicName).write([(0 as c_char); 16]);
         (&raw mut (*this).Armor).write(0_u8);
         (&raw mut (*this).MaxStrength).write(0_u16);
@@ -3443,15 +4743,7 @@ pub struct TechnoTypeClass {
     pub ID_ObjectTypeClass: i32,
     pub IniName_ObjectTypeClass: [c_char; 24],
     pub FullName_ObjectTypeClass: i32,
-    pub IsCrushable: u32,
-    pub IsStealthy: u32,
-    pub IsSelectable: u32,
-    pub IsLegalTarget: u32,
-    pub IsInsignificant: u32,
-    pub IsImmune: u32,
-    pub IsFlammable: u32,
-    pub IsSentient: u32,
-    pub IsFootprint: u32,
+    pub Bits_IsCrushable: u32,
     pub GraphicName: [c_char; 16],
     pub Armor: ArmorType,
     pub MaxStrength: u16,
@@ -3459,22 +4751,7 @@ pub struct TechnoTypeClass {
     pub DimensionData: *mut c_void,
     pub RadarIcon: *const c_void,
     pub Remap: RemapType,
-    pub IsDoubleOwned: u32,
-    pub IsInvisible: u32,
-    pub IsLeader: u32,
-    pub IsScanner: u32,
-    pub IsNominal: u32,
-    pub IsTheater: u32,
-    pub IsTurretEquipped: u32,
-    pub IsRepairable: u32,
-    pub IsCrew: u32,
-    pub IsRemappable: u32,
-    pub IsCloakable: u32,
-    pub IsSelfHealing: u32,
-    pub IsExploding: u32,
-    pub IsTwoShooter: u32,
-    pub IsBuildable: u32,
-    pub IsTransporter: u32,
+    pub Bits_IsDoubleOwned: u32,
     pub MZone: MZoneType,
     pub ThreatRange: u16,
     pub MaxPassengers: i32,
@@ -3503,24 +4780,280 @@ pub struct TechnoTypeClass {
     pub Scenario: u8,
 }
 impl TechnoTypeClass {
+    #[inline]
+    pub fn get_IsCrushable(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsCrushable(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsStealthy(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsStealthy(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsSelectable(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsSelectable(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsLegalTarget(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsLegalTarget(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+    #[inline]
+    pub fn get_IsInsignificant(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 4) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsInsignificant(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 4)) | ((((value & 0x1u32) as u32)) << 4);
+    }
+
+    #[inline]
+    pub fn get_IsImmune(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 5) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsImmune(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 5)) | ((((value & 0x1u32) as u32)) << 5);
+    }
+
+    #[inline]
+    pub fn get_IsFlammable(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 6) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsFlammable(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 6)) | ((((value & 0x1u32) as u32)) << 6);
+    }
+
+    #[inline]
+    pub fn get_IsSentient(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 7) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsSentient(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 7)) | ((((value & 0x1u32) as u32)) << 7);
+    }
+
+    #[inline]
+    pub fn get_IsFootprint(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 8) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsFootprint(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 8)) | ((((value & 0x1u32) as u32)) << 8);
+    }
+
+}
+
+impl TechnoTypeClass {
+    #[inline]
+    pub fn get_IsDoubleOwned(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsDoubleOwned(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsInvisible(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsInvisible(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsLeader(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsLeader(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsScanner(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsScanner(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+    #[inline]
+    pub fn get_IsNominal(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 4) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsNominal(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 4)) | ((((value & 0x1u32) as u32)) << 4);
+    }
+
+    #[inline]
+    pub fn get_IsTheater(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 5) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsTheater(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 5)) | ((((value & 0x1u32) as u32)) << 5);
+    }
+
+    #[inline]
+    pub fn get_IsTurretEquipped(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 6) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsTurretEquipped(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 6)) | ((((value & 0x1u32) as u32)) << 6);
+    }
+
+    #[inline]
+    pub fn get_IsRepairable(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 7) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsRepairable(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 7)) | ((((value & 0x1u32) as u32)) << 7);
+    }
+
+    #[inline]
+    pub fn get_IsCrew(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 8) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsCrew(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 8)) | ((((value & 0x1u32) as u32)) << 8);
+    }
+
+    #[inline]
+    pub fn get_IsRemappable(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 9) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsRemappable(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 9)) | ((((value & 0x1u32) as u32)) << 9);
+    }
+
+    #[inline]
+    pub fn get_IsCloakable(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 10) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsCloakable(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 10)) | ((((value & 0x1u32) as u32)) << 10);
+    }
+
+    #[inline]
+    pub fn get_IsSelfHealing(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 11) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsSelfHealing(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 11)) | ((((value & 0x1u32) as u32)) << 11);
+    }
+
+    #[inline]
+    pub fn get_IsExploding(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 12) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsExploding(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 12)) | ((((value & 0x1u32) as u32)) << 12);
+    }
+
+    #[inline]
+    pub fn get_IsTwoShooter(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 13) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsTwoShooter(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 13)) | ((((value & 0x1u32) as u32)) << 13);
+    }
+
+    #[inline]
+    pub fn get_IsBuildable(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 14) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsBuildable(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 14)) | ((((value & 0x1u32) as u32)) << 14);
+    }
+
+    #[inline]
+    pub fn get_IsTransporter(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 15) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsTransporter(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 15)) | ((((value & 0x1u32) as u32)) << 15);
+    }
+
+}
+
+impl TechnoTypeClass {
 pub unsafe fn construct_1(this: *mut Self, mut x: *const NoInitClass) {
         (&raw mut (*this).Remap).write(0_u8);
-        (&raw mut (*this).IsDoubleOwned).write(0_u32);
-        (&raw mut (*this).IsInvisible).write(0_u32);
-        (&raw mut (*this).IsLeader).write(0_u32);
-        (&raw mut (*this).IsScanner).write(0_u32);
-        (&raw mut (*this).IsNominal).write(0_u32);
-        (&raw mut (*this).IsTheater).write(0_u32);
-        (&raw mut (*this).IsTurretEquipped).write(0_u32);
-        (&raw mut (*this).IsRepairable).write(0_u32);
-        (&raw mut (*this).IsCrew).write(0_u32);
-        (&raw mut (*this).IsRemappable).write(0_u32);
-        (&raw mut (*this).IsCloakable).write(0_u32);
-        (&raw mut (*this).IsSelfHealing).write(0_u32);
-        (&raw mut (*this).IsExploding).write(0_u32);
-        (&raw mut (*this).IsTwoShooter).write(0_u32);
-        (&raw mut (*this).IsBuildable).write(0_u32);
-        (&raw mut (*this).IsTransporter).write(0_u32);
+        (*this).set_IsDoubleOwned(0_u32);
+        (*this).set_IsInvisible(0_u32);
+        (*this).set_IsLeader(0_u32);
+        (*this).set_IsScanner(0_u32);
+        (*this).set_IsNominal(0_u32);
+        (*this).set_IsTheater(0_u32);
+        (*this).set_IsTurretEquipped(0_u32);
+        (*this).set_IsRepairable(0_u32);
+        (*this).set_IsCrew(0_u32);
+        (*this).set_IsRemappable(0_u32);
+        (*this).set_IsCloakable(0_u32);
+        (*this).set_IsSelfHealing(0_u32);
+        (*this).set_IsExploding(0_u32);
+        (*this).set_IsTwoShooter(0_u32);
+        (*this).set_IsBuildable(0_u32);
+        (*this).set_IsTransporter(0_u32);
         (&raw mut (*this).MZone).write(0_u8);
         (&raw mut (*this).ThreatRange).write(0_u16);
         (&raw mut (*this).MaxPassengers).write(0_i32);
@@ -3575,22 +5108,22 @@ pub unsafe fn construct_2(
         mut horizontaloffset: i32,
     ) {
         (&raw mut (*this).Remap).write(remap);
-        (&raw mut (*this).IsDoubleOwned).write((false as u32));
-        (&raw mut (*this).IsInvisible).write((false as u32));
-        (&raw mut (*this).IsLeader).write((false as u32));
-        (&raw mut (*this).IsScanner).write((false as u32));
-        (&raw mut (*this).IsNominal).write((is_nominal as u32));
-        (&raw mut (*this).IsTheater).write((is_theater as u32));
-        (&raw mut (*this).IsTurretEquipped).write((is_turret_equipped as u32));
-        (&raw mut (*this).IsRepairable).write((true as u32));
-        (&raw mut (*this).IsCrew).write((false as u32));
-        (&raw mut (*this).IsRemappable).write((is_remappable as u32));
-        (&raw mut (*this).IsCloakable).write((false as u32));
-        (&raw mut (*this).IsSelfHealing).write((false as u32));
-        (&raw mut (*this).IsExploding).write((false as u32));
-        (&raw mut (*this).IsTwoShooter).write(0_u32);
-        (&raw mut (*this).IsBuildable).write(0_u32);
-        (&raw mut (*this).IsTransporter).write(0_u32);
+        (*this).set_IsDoubleOwned((false as u32));
+        (*this).set_IsInvisible((false as u32));
+        (*this).set_IsLeader((false as u32));
+        (*this).set_IsScanner((false as u32));
+        (*this).set_IsNominal((is_nominal as u32));
+        (*this).set_IsTheater((is_theater as u32));
+        (*this).set_IsTurretEquipped((is_turret_equipped as u32));
+        (*this).set_IsRepairable((true as u32));
+        (*this).set_IsCrew((false as u32));
+        (*this).set_IsRemappable((is_remappable as u32));
+        (*this).set_IsCloakable((false as u32));
+        (*this).set_IsSelfHealing((false as u32));
+        (*this).set_IsExploding((false as u32));
+        (*this).set_IsTwoShooter(0_u32);
+        (*this).set_IsBuildable(0_u32);
+        (*this).set_IsTransporter(0_u32);
         (&raw mut (*this).MZone).write(MZoneType_MZONE_NORMAL);
         (&raw mut (*this).ThreatRange).write(0_u16);
         (&raw mut (*this).MaxPassengers).write(0);
@@ -3625,7 +5158,7 @@ pub unsafe fn Raw_Cost(this: *const Self) -> i32 {
         return ((*this).Cost);
     }
 pub unsafe fn Get_Ownable(this: *const Self) -> i32 {
-        if ((*this).IsDoubleOwned != 0)
+        if ((*this).get_IsDoubleOwned() != 0)
             && (((*std::cell::LazyCell::force_mut(&mut *&raw mut Session_92)).Type as i32)
                 != (GameEnum_GAME_NORMAL as i32))
         {
@@ -3647,7 +5180,7 @@ pub unsafe fn Time_To_Build(this: *const Self, mut house: HousesType) -> i32 {
             operator_mul_17(_lvalue, &mut _rvalue)
         });
         let mut hptr: *mut HouseClass = (unsafe { HouseClass::As_Pointer(house) });
-        if (!(!(hptr).is_null())) || (!((*hptr).IsActive != 0)) {
+        if (!(!(hptr).is_null())) || (!((*hptr).get_IsActive() != 0)) {
             return time;
         }
         if ((((*std::cell::LazyCell::force_mut(&mut *&raw mut Session_92)).Type as i32)
@@ -3691,10 +5224,9 @@ pub unsafe fn Time_To_Build(this: *const Self, mut house: HousesType) -> i32 {
                 });
             }
         }
-        if (!((*hptr).IsHuman != 0))
+        if (!((*hptr).get_IsHuman() != 0))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut Rule_91)).Diff
-                [((*hptr).Difficulty) as usize]
-                .IsBuildSlowdown
+                [((*hptr).Difficulty) as usize].get_IsBuildSlowdown()
                 != 0)
         {
             time = (unsafe {
@@ -3808,21 +5340,21 @@ pub unsafe fn Read_INI(this: *mut Self, ini: *mut CCINIClass) -> bool {
         if (unsafe {
             CCINIClass::Is_Present(&raw mut (*ini), (unsafe { AbstractTypeClass::Name(this as *mut AbstractTypeClass) }))
         }) {
-            (*this).IsDoubleOwned = ((unsafe {
+            (*this).set_IsDoubleOwned( ((unsafe {
                 let _section: *const c_char = (unsafe { AbstractTypeClass::Name(this as *mut AbstractTypeClass) });
-                let _def: bool = ((*this).IsDoubleOwned != 0);
+                let _def: bool = ((*this).get_IsDoubleOwned() != 0);
                 CCINIClass::Get_Bool(&raw mut (*ini), _section, c"DoubleOwned".as_ptr(), _def)
-            }) as u32);
+            }) as u32));
             (*this).ThreatRange = ((unsafe {
                 let _section: *const c_char = (unsafe { AbstractTypeClass::Name(this as *mut AbstractTypeClass) });
                 let _def: i32 = ((*this).ThreatRange as i32);
                 CCINIClass::Get_Lepton(&raw mut (*ini), _section, c"GuardRange".as_ptr(), _def)
             }) as u16);
-            (*this).IsExploding = ((unsafe {
+            (*this).set_IsExploding( ((unsafe {
                 let _section: *const c_char = (unsafe { AbstractTypeClass::Name(this as *mut AbstractTypeClass) });
-                let _def: bool = ((*this).IsExploding != 0);
+                let _def: bool = ((*this).get_IsExploding() != 0);
                 CCINIClass::Get_Bool(&raw mut (*ini), _section, c"Explodes".as_ptr(), _def)
-            }) as u32);
+            }) as u32));
             (*this).PrimaryWeapon = (unsafe {
                 WeaponTypeClass::As_Pointer(
                     (unsafe {
@@ -3863,21 +5395,21 @@ pub unsafe fn Read_INI(this: *mut Self, ini: *mut CCINIClass) -> bool {
                 )
             })
             .cast_const();
-            (*this).IsCloakable = ((unsafe {
+            (*this).set_IsCloakable( ((unsafe {
                 let _section: *const c_char = (unsafe { AbstractTypeClass::Name(this as *mut AbstractTypeClass) });
-                let _def: bool = ((*this).IsCloakable != 0);
+                let _def: bool = ((*this).get_IsCloakable() != 0);
                 CCINIClass::Get_Bool(&raw mut (*ini), _section, c"Cloakable".as_ptr(), _def)
-            }) as u32);
-            (*this).IsCrushable = ((unsafe {
+            }) as u32));
+            (*this).set_IsCrushable( ((unsafe {
                 let _section: *const c_char = (unsafe { AbstractTypeClass::Name(this as *mut AbstractTypeClass) });
-                let _def: bool = ((*this).IsCrushable != 0);
+                let _def: bool = ((*this).get_IsCrushable() != 0);
                 CCINIClass::Get_Bool(&raw mut (*ini), _section, c"Crushable".as_ptr(), _def)
-            }) as u32);
-            (*this).IsScanner = ((unsafe {
+            }) as u32));
+            (*this).set_IsScanner( ((unsafe {
                 let _section: *const c_char = (unsafe { AbstractTypeClass::Name(this as *mut AbstractTypeClass) });
-                let _def: bool = ((*this).IsScanner != 0);
+                let _def: bool = ((*this).get_IsScanner() != 0);
                 CCINIClass::Get_Bool(&raw mut (*ini), _section, c"Sensors".as_ptr(), _def)
-            }) as u32);
+            }) as u32));
             (*this).Armor = (unsafe {
                 let _section: *const c_char = (unsafe { AbstractTypeClass::Name(this as *mut AbstractTypeClass) });
                 let _def: ArmorType = (*this).Armor;
@@ -3955,26 +5487,26 @@ pub unsafe fn Read_INI(this: *mut Self, ini: *mut CCINIClass) -> bool {
                 let _def: i32 = (*this).Ownable;
                 CCINIClass::Get_Owners(&raw mut (*ini), _section, c"Owner".as_ptr(), _def)
             });
-            (*this).IsCrew = ((unsafe {
+            (*this).set_IsCrew( ((unsafe {
                 let _section: *const c_char = (unsafe { AbstractTypeClass::Name(this as *mut AbstractTypeClass) });
-                let _def: bool = ((*this).IsCrew != 0);
+                let _def: bool = ((*this).get_IsCrew() != 0);
                 CCINIClass::Get_Bool(&raw mut (*ini), _section, c"Crewed".as_ptr(), _def)
-            }) as u32);
-            (*this).IsRepairable = ((unsafe {
+            }) as u32));
+            (*this).set_IsRepairable( ((unsafe {
                 let _section: *const c_char = (unsafe { AbstractTypeClass::Name(this as *mut AbstractTypeClass) });
-                let _def: bool = ((*this).IsRepairable != 0);
+                let _def: bool = ((*this).get_IsRepairable() != 0);
                 CCINIClass::Get_Bool(&raw mut (*ini), _section, c"Repairable".as_ptr(), _def)
-            }) as u32);
-            (*this).IsInvisible = ((unsafe {
+            }) as u32));
+            (*this).set_IsInvisible( ((unsafe {
                 let _section: *const c_char = (unsafe { AbstractTypeClass::Name(this as *mut AbstractTypeClass) });
-                let _def: bool = ((*this).IsInvisible != 0);
+                let _def: bool = ((*this).get_IsInvisible() != 0);
                 CCINIClass::Get_Bool(&raw mut (*ini), _section, c"Invisible".as_ptr(), _def)
-            }) as u32);
-            (*this).IsSelfHealing = ((unsafe {
+            }) as u32));
+            (*this).set_IsSelfHealing( ((unsafe {
                 let _section: *const c_char = (unsafe { AbstractTypeClass::Name(this as *mut AbstractTypeClass) });
-                let _def: bool = ((*this).IsSelfHealing != 0);
+                let _def: bool = ((*this).get_IsSelfHealing() != 0);
                 CCINIClass::Get_Bool(&raw mut (*ini), _section, c"SelfHealing".as_ptr(), _def)
-            }) as u32);
+            }) as u32));
             (*this).ROT = (unsafe {
                 let _section: *const c_char = (unsafe { AbstractTypeClass::Name(this as *mut AbstractTypeClass) });
                 let _def: i32 = (*this).ROT;
@@ -3999,13 +5531,13 @@ pub unsafe fn Read_INI(this: *mut Self, ini: *mut CCINIClass) -> bool {
                     _size,
                 )
             });
-            (*this).IsLeader = (false as u32);
+            (*this).set_IsLeader( (false as u32));
             if (!(((*this).PrimaryWeapon).is_null())) && (((*(*this).PrimaryWeapon).Attack) > (0)) {
-                (*this).IsLeader = (true as u32);
+                (*this).set_IsLeader( (true as u32));
             }
             if ((!(((*this).PrimaryWeapon).is_null()))
                 && (!(((*(*this).PrimaryWeapon).WarheadPtr).is_null())))
-                && ((*(*(*this).PrimaryWeapon).WarheadPtr).IsWallDestroyer != 0)
+                && ((*(*(*this).PrimaryWeapon).WarheadPtr).get_IsWallDestroyer() != 0)
             {
                 (*this).MZone = MZoneType_MZONE_DESTROYER;
             }
@@ -4090,15 +5622,7 @@ pub struct BuildingTypeClass {
     pub ID_ObjectTypeClass: i32,
     pub IniName_ObjectTypeClass: [c_char; 24],
     pub FullName_ObjectTypeClass: i32,
-    pub IsCrushable: u32,
-    pub IsStealthy: u32,
-    pub IsSelectable: u32,
-    pub IsLegalTarget: u32,
-    pub IsInsignificant: u32,
-    pub IsImmune: u32,
-    pub IsFlammable: u32,
-    pub IsSentient: u32,
-    pub IsFootprint: u32,
+    pub Bits_IsCrushable: u32,
     pub GraphicName: [c_char; 16],
     pub Armor: ArmorType,
     pub MaxStrength: u16,
@@ -4106,22 +5630,7 @@ pub struct BuildingTypeClass {
     pub DimensionData: *mut c_void,
     pub RadarIcon: *const c_void,
     pub Remap: RemapType,
-    pub IsDoubleOwned: u32,
-    pub IsInvisible: u32,
-    pub IsLeader: u32,
-    pub IsScanner: u32,
-    pub IsNominal: u32,
-    pub IsTheater: u32,
-    pub IsTurretEquipped: u32,
-    pub IsRepairable: u32,
-    pub IsCrew: u32,
-    pub IsRemappable: u32,
-    pub IsCloakable: u32,
-    pub IsSelfHealing: u32,
-    pub IsExploding: u32,
-    pub IsTwoShooter: u32,
-    pub IsBuildable: u32,
-    pub IsTransporter: u32,
+    pub Bits_IsDoubleOwned: u32,
     pub MZone: MZoneType,
     pub ThreatRange: u16,
     pub MaxPassengers: i32,
@@ -4148,15 +5657,7 @@ pub struct BuildingTypeClass {
     pub SecondaryLateral: i32,
     pub Points: i32,
     pub Scenario: u8,
-    pub IsBibbed: u32,
-    pub IsFake: u32,
-    pub IsWall: u32,
-    pub IsFactory: u32,
-    pub IsSimpleDamage: u32,
-    pub IsSturdy: u32,
-    pub IsCaptureable: u32,
-    pub IsRegulated: u32,
-    pub IsUnsellable: u32,
+    pub Bits_IsBibbed: u32,
     pub ToBuild: RTTIType,
     pub ExitPoint: u32,
     pub ExitList: *const i16,
@@ -4172,6 +5673,355 @@ pub struct BuildingTypeClass {
     pub OverlapList: *const i16,
     pub BuildupData: *const c_void,
 }
+impl BuildingTypeClass {
+    #[inline]
+    pub fn get_IsCrushable(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsCrushable(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsStealthy(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsStealthy(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsSelectable(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsSelectable(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsLegalTarget(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsLegalTarget(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+    #[inline]
+    pub fn get_IsInsignificant(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 4) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsInsignificant(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 4)) | ((((value & 0x1u32) as u32)) << 4);
+    }
+
+    #[inline]
+    pub fn get_IsImmune(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 5) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsImmune(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 5)) | ((((value & 0x1u32) as u32)) << 5);
+    }
+
+    #[inline]
+    pub fn get_IsFlammable(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 6) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsFlammable(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 6)) | ((((value & 0x1u32) as u32)) << 6);
+    }
+
+    #[inline]
+    pub fn get_IsSentient(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 7) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsSentient(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 7)) | ((((value & 0x1u32) as u32)) << 7);
+    }
+
+    #[inline]
+    pub fn get_IsFootprint(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 8) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsFootprint(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 8)) | ((((value & 0x1u32) as u32)) << 8);
+    }
+
+}
+
+impl BuildingTypeClass {
+    #[inline]
+    pub fn get_IsDoubleOwned(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsDoubleOwned(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsInvisible(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsInvisible(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsLeader(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsLeader(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsScanner(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsScanner(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+    #[inline]
+    pub fn get_IsNominal(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 4) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsNominal(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 4)) | ((((value & 0x1u32) as u32)) << 4);
+    }
+
+    #[inline]
+    pub fn get_IsTheater(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 5) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsTheater(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 5)) | ((((value & 0x1u32) as u32)) << 5);
+    }
+
+    #[inline]
+    pub fn get_IsTurretEquipped(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 6) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsTurretEquipped(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 6)) | ((((value & 0x1u32) as u32)) << 6);
+    }
+
+    #[inline]
+    pub fn get_IsRepairable(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 7) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsRepairable(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 7)) | ((((value & 0x1u32) as u32)) << 7);
+    }
+
+    #[inline]
+    pub fn get_IsCrew(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 8) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsCrew(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 8)) | ((((value & 0x1u32) as u32)) << 8);
+    }
+
+    #[inline]
+    pub fn get_IsRemappable(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 9) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsRemappable(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 9)) | ((((value & 0x1u32) as u32)) << 9);
+    }
+
+    #[inline]
+    pub fn get_IsCloakable(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 10) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsCloakable(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 10)) | ((((value & 0x1u32) as u32)) << 10);
+    }
+
+    #[inline]
+    pub fn get_IsSelfHealing(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 11) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsSelfHealing(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 11)) | ((((value & 0x1u32) as u32)) << 11);
+    }
+
+    #[inline]
+    pub fn get_IsExploding(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 12) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsExploding(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 12)) | ((((value & 0x1u32) as u32)) << 12);
+    }
+
+    #[inline]
+    pub fn get_IsTwoShooter(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 13) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsTwoShooter(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 13)) | ((((value & 0x1u32) as u32)) << 13);
+    }
+
+    #[inline]
+    pub fn get_IsBuildable(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 14) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsBuildable(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 14)) | ((((value & 0x1u32) as u32)) << 14);
+    }
+
+    #[inline]
+    pub fn get_IsTransporter(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 15) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsTransporter(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 15)) | ((((value & 0x1u32) as u32)) << 15);
+    }
+
+}
+
+impl BuildingTypeClass {
+    #[inline]
+    pub fn get_IsBibbed(&self) -> u32 {
+        (((self.Bits_IsBibbed >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsBibbed(&mut self, value: u32) {
+        self.Bits_IsBibbed = (self.Bits_IsBibbed & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsFake(&self) -> u32 {
+        (((self.Bits_IsBibbed >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsFake(&mut self, value: u32) {
+        self.Bits_IsBibbed = (self.Bits_IsBibbed & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsWall(&self) -> u32 {
+        (((self.Bits_IsBibbed >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsWall(&mut self, value: u32) {
+        self.Bits_IsBibbed = (self.Bits_IsBibbed & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsFactory(&self) -> u32 {
+        (((self.Bits_IsBibbed >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsFactory(&mut self, value: u32) {
+        self.Bits_IsBibbed = (self.Bits_IsBibbed & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+    #[inline]
+    pub fn get_IsSimpleDamage(&self) -> u32 {
+        (((self.Bits_IsBibbed >> 4) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsSimpleDamage(&mut self, value: u32) {
+        self.Bits_IsBibbed = (self.Bits_IsBibbed & !((0x1u32) << 4)) | ((((value & 0x1u32) as u32)) << 4);
+    }
+
+    #[inline]
+    pub fn get_IsSturdy(&self) -> u32 {
+        (((self.Bits_IsBibbed >> 5) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsSturdy(&mut self, value: u32) {
+        self.Bits_IsBibbed = (self.Bits_IsBibbed & !((0x1u32) << 5)) | ((((value & 0x1u32) as u32)) << 5);
+    }
+
+    #[inline]
+    pub fn get_IsCaptureable(&self) -> u32 {
+        (((self.Bits_IsBibbed >> 6) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsCaptureable(&mut self, value: u32) {
+        self.Bits_IsBibbed = (self.Bits_IsBibbed & !((0x1u32) << 6)) | ((((value & 0x1u32) as u32)) << 6);
+    }
+
+    #[inline]
+    pub fn get_IsRegulated(&self) -> u32 {
+        (((self.Bits_IsBibbed >> 7) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsRegulated(&mut self, value: u32) {
+        self.Bits_IsBibbed = (self.Bits_IsBibbed & !((0x1u32) << 7)) | ((((value & 0x1u32) as u32)) << 7);
+    }
+
+    #[inline]
+    pub fn get_IsUnsellable(&self) -> u32 {
+        (((self.Bits_IsBibbed >> 8) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsUnsellable(&mut self, value: u32) {
+        self.Bits_IsBibbed = (self.Bits_IsBibbed & !((0x1u32) << 8)) | ((((value & 0x1u32) as u32)) << 8);
+    }
+
+}
+
 #[repr(C)]
 #[derive(Copy, Clone, Default)]
 pub struct UnitTypeClass {
@@ -4183,15 +6033,7 @@ pub struct UnitTypeClass {
     pub ID_ObjectTypeClass: i32,
     pub IniName_ObjectTypeClass: [c_char; 24],
     pub FullName_ObjectTypeClass: i32,
-    pub IsCrushable: u32,
-    pub IsStealthy: u32,
-    pub IsSelectable: u32,
-    pub IsLegalTarget: u32,
-    pub IsInsignificant: u32,
-    pub IsImmune: u32,
-    pub IsFlammable: u32,
-    pub IsSentient: u32,
-    pub IsFootprint: u32,
+    pub Bits_IsCrushable: u32,
     pub GraphicName: [c_char; 16],
     pub Armor: ArmorType,
     pub MaxStrength: u16,
@@ -4199,22 +6041,7 @@ pub struct UnitTypeClass {
     pub DimensionData: *mut c_void,
     pub RadarIcon: *const c_void,
     pub Remap: RemapType,
-    pub IsDoubleOwned: u32,
-    pub IsInvisible: u32,
-    pub IsLeader: u32,
-    pub IsScanner: u32,
-    pub IsNominal: u32,
-    pub IsTheater: u32,
-    pub IsTurretEquipped: u32,
-    pub IsRepairable: u32,
-    pub IsCrew: u32,
-    pub IsRemappable: u32,
-    pub IsCloakable: u32,
-    pub IsSelfHealing: u32,
-    pub IsExploding: u32,
-    pub IsTwoShooter: u32,
-    pub IsBuildable: u32,
-    pub IsTransporter: u32,
+    pub Bits_IsDoubleOwned: u32,
     pub MZone: MZoneType,
     pub ThreatRange: u16,
     pub MaxPassengers: i32,
@@ -4241,18 +6068,7 @@ pub struct UnitTypeClass {
     pub SecondaryLateral: i32,
     pub Points: i32,
     pub Scenario: u8,
-    pub IsCrateGoodie: u32,
-    pub IsPieceOfEight: u32,
-    pub IsCrusher: u32,
-    pub IsToHarvest: u32,
-    pub IsChunkyShape: u32,
-    pub IsRadarEquipped: u32,
-    pub IsFireAnim: u32,
-    pub IsLockTurret: u32,
-    pub IsTracked: u32,
-    pub IsGigundo: u32,
-    pub IsCloakable_UnitTypeClass: u32,
-    pub IsAnimating: u32,
+    pub Bits_IsCrateGoodie: u32,
     pub Type: UnitType,
     pub Speed_UnitTypeClass: SpeedType,
     pub ROT_UnitTypeClass: u8,
@@ -4261,6 +6077,377 @@ pub struct UnitTypeClass {
     pub Explosion: AnimType,
     pub MaxSize: i32,
 }
+impl UnitTypeClass {
+    #[inline]
+    pub fn get_IsCrushable(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsCrushable(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsStealthy(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsStealthy(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsSelectable(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsSelectable(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsLegalTarget(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsLegalTarget(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+    #[inline]
+    pub fn get_IsInsignificant(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 4) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsInsignificant(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 4)) | ((((value & 0x1u32) as u32)) << 4);
+    }
+
+    #[inline]
+    pub fn get_IsImmune(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 5) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsImmune(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 5)) | ((((value & 0x1u32) as u32)) << 5);
+    }
+
+    #[inline]
+    pub fn get_IsFlammable(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 6) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsFlammable(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 6)) | ((((value & 0x1u32) as u32)) << 6);
+    }
+
+    #[inline]
+    pub fn get_IsSentient(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 7) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsSentient(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 7)) | ((((value & 0x1u32) as u32)) << 7);
+    }
+
+    #[inline]
+    pub fn get_IsFootprint(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 8) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsFootprint(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 8)) | ((((value & 0x1u32) as u32)) << 8);
+    }
+
+}
+
+impl UnitTypeClass {
+    #[inline]
+    pub fn get_IsDoubleOwned(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsDoubleOwned(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsInvisible(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsInvisible(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsLeader(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsLeader(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsScanner(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsScanner(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+    #[inline]
+    pub fn get_IsNominal(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 4) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsNominal(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 4)) | ((((value & 0x1u32) as u32)) << 4);
+    }
+
+    #[inline]
+    pub fn get_IsTheater(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 5) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsTheater(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 5)) | ((((value & 0x1u32) as u32)) << 5);
+    }
+
+    #[inline]
+    pub fn get_IsTurretEquipped(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 6) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsTurretEquipped(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 6)) | ((((value & 0x1u32) as u32)) << 6);
+    }
+
+    #[inline]
+    pub fn get_IsRepairable(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 7) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsRepairable(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 7)) | ((((value & 0x1u32) as u32)) << 7);
+    }
+
+    #[inline]
+    pub fn get_IsCrew(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 8) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsCrew(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 8)) | ((((value & 0x1u32) as u32)) << 8);
+    }
+
+    #[inline]
+    pub fn get_IsRemappable(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 9) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsRemappable(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 9)) | ((((value & 0x1u32) as u32)) << 9);
+    }
+
+
+
+    #[inline]
+    pub fn get_IsSelfHealing(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 11) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsSelfHealing(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 11)) | ((((value & 0x1u32) as u32)) << 11);
+    }
+
+    #[inline]
+    pub fn get_IsExploding(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 12) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsExploding(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 12)) | ((((value & 0x1u32) as u32)) << 12);
+    }
+
+    #[inline]
+    pub fn get_IsTwoShooter(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 13) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsTwoShooter(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 13)) | ((((value & 0x1u32) as u32)) << 13);
+    }
+
+    #[inline]
+    pub fn get_IsBuildable(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 14) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsBuildable(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 14)) | ((((value & 0x1u32) as u32)) << 14);
+    }
+
+    #[inline]
+    pub fn get_IsTransporter(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 15) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsTransporter(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 15)) | ((((value & 0x1u32) as u32)) << 15);
+    }
+
+}
+
+impl UnitTypeClass {
+    #[inline]
+    pub fn get_IsCrateGoodie(&self) -> u32 {
+        (((self.Bits_IsCrateGoodie >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsCrateGoodie(&mut self, value: u32) {
+        self.Bits_IsCrateGoodie = (self.Bits_IsCrateGoodie & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsPieceOfEight(&self) -> u32 {
+        (((self.Bits_IsCrateGoodie >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsPieceOfEight(&mut self, value: u32) {
+        self.Bits_IsCrateGoodie = (self.Bits_IsCrateGoodie & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsCrusher(&self) -> u32 {
+        (((self.Bits_IsCrateGoodie >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsCrusher(&mut self, value: u32) {
+        self.Bits_IsCrateGoodie = (self.Bits_IsCrateGoodie & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsToHarvest(&self) -> u32 {
+        (((self.Bits_IsCrateGoodie >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsToHarvest(&mut self, value: u32) {
+        self.Bits_IsCrateGoodie = (self.Bits_IsCrateGoodie & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+    #[inline]
+    pub fn get_IsChunkyShape(&self) -> u32 {
+        (((self.Bits_IsCrateGoodie >> 4) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsChunkyShape(&mut self, value: u32) {
+        self.Bits_IsCrateGoodie = (self.Bits_IsCrateGoodie & !((0x1u32) << 4)) | ((((value & 0x1u32) as u32)) << 4);
+    }
+
+    #[inline]
+    pub fn get_IsRadarEquipped(&self) -> u32 {
+        (((self.Bits_IsCrateGoodie >> 5) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsRadarEquipped(&mut self, value: u32) {
+        self.Bits_IsCrateGoodie = (self.Bits_IsCrateGoodie & !((0x1u32) << 5)) | ((((value & 0x1u32) as u32)) << 5);
+    }
+
+    #[inline]
+    pub fn get_IsFireAnim(&self) -> u32 {
+        (((self.Bits_IsCrateGoodie >> 6) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsFireAnim(&mut self, value: u32) {
+        self.Bits_IsCrateGoodie = (self.Bits_IsCrateGoodie & !((0x1u32) << 6)) | ((((value & 0x1u32) as u32)) << 6);
+    }
+
+    #[inline]
+    pub fn get_IsLockTurret(&self) -> u32 {
+        (((self.Bits_IsCrateGoodie >> 7) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsLockTurret(&mut self, value: u32) {
+        self.Bits_IsCrateGoodie = (self.Bits_IsCrateGoodie & !((0x1u32) << 7)) | ((((value & 0x1u32) as u32)) << 7);
+    }
+
+    #[inline]
+    pub fn get_IsTracked(&self) -> u32 {
+        (((self.Bits_IsCrateGoodie >> 8) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsTracked(&mut self, value: u32) {
+        self.Bits_IsCrateGoodie = (self.Bits_IsCrateGoodie & !((0x1u32) << 8)) | ((((value & 0x1u32) as u32)) << 8);
+    }
+
+    #[inline]
+    pub fn get_IsGigundo(&self) -> u32 {
+        (((self.Bits_IsCrateGoodie >> 9) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsGigundo(&mut self, value: u32) {
+        self.Bits_IsCrateGoodie = (self.Bits_IsCrateGoodie & !((0x1u32) << 9)) | ((((value & 0x1u32) as u32)) << 9);
+    }
+
+    #[inline]
+    pub fn get_IsCloakable(&self) -> u32 {
+        (((self.Bits_IsCrateGoodie >> 10) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsCloakable(&mut self, value: u32) {
+        self.Bits_IsCrateGoodie = (self.Bits_IsCrateGoodie & !((0x1u32) << 10)) | ((((value & 0x1u32) as u32)) << 10);
+    }
+
+    #[inline]
+    pub fn get_IsAnimating(&self) -> u32 {
+        (((self.Bits_IsCrateGoodie >> 11) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsAnimating(&mut self, value: u32) {
+        self.Bits_IsCrateGoodie = (self.Bits_IsCrateGoodie & !((0x1u32) << 11)) | ((((value & 0x1u32) as u32)) << 11);
+    }
+
+}
+
 pub type PipEnum = u8;
 pub const PipEnum_PIP_EMPTY: PipEnum = 0;
 pub const PipEnum_PIP_FULL: PipEnum = 1;
@@ -4284,15 +6471,7 @@ pub struct InfantryTypeClass {
     pub ID_ObjectTypeClass: i32,
     pub IniName_ObjectTypeClass: [c_char; 24],
     pub FullName_ObjectTypeClass: i32,
-    pub IsCrushable: u32,
-    pub IsStealthy: u32,
-    pub IsSelectable: u32,
-    pub IsLegalTarget: u32,
-    pub IsInsignificant: u32,
-    pub IsImmune: u32,
-    pub IsFlammable: u32,
-    pub IsSentient: u32,
-    pub IsFootprint: u32,
+    pub Bits_IsCrushable: u32,
     pub GraphicName: [c_char; 16],
     pub Armor: ArmorType,
     pub MaxStrength: u16,
@@ -4300,22 +6479,7 @@ pub struct InfantryTypeClass {
     pub DimensionData: *mut c_void,
     pub RadarIcon: *const c_void,
     pub Remap: RemapType,
-    pub IsDoubleOwned: u32,
-    pub IsInvisible: u32,
-    pub IsLeader: u32,
-    pub IsScanner: u32,
-    pub IsNominal: u32,
-    pub IsTheater: u32,
-    pub IsTurretEquipped: u32,
-    pub IsRepairable: u32,
-    pub IsCrew: u32,
-    pub IsRemappable: u32,
-    pub IsCloakable: u32,
-    pub IsSelfHealing: u32,
-    pub IsExploding: u32,
-    pub IsTwoShooter: u32,
-    pub IsBuildable: u32,
-    pub IsTransporter: u32,
+    pub Bits_IsDoubleOwned: u32,
     pub MZone: MZoneType,
     pub ThreatRange: u16,
     pub MaxPassengers: i32,
@@ -4342,23 +6506,374 @@ pub struct InfantryTypeClass {
     pub SecondaryLateral: i32,
     pub Points: i32,
     pub Scenario: u8,
-    pub IsFemale: u32,
-    pub IsCrawling: u32,
-    pub IsCapture: u32,
-    pub IsFraidyCat: u32,
-    pub IsCivilian: u32,
-    pub IsAvoidingTiberium: u32,
-    pub IsDog: u32,
-    pub IsBomber: u32,
-    pub IsRemapOverride: u32,
+    pub Bits_IsFemale: u32,
     pub OverrideRemap: *const c_void,
     pub Pip: PipEnum,
-    pub IsEngineer: u32,
+    pub Bits_IsEngineer: u32,
     pub Type: InfantryType,
     pub DoControls: [DoInfoStruct; 34],
     pub FireLaunch: c_char,
     pub ProneLaunch: c_char,
 }
+impl InfantryTypeClass {
+    #[inline]
+    pub fn get_IsCrushable(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsCrushable(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsStealthy(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsStealthy(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsSelectable(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsSelectable(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsLegalTarget(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsLegalTarget(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+    #[inline]
+    pub fn get_IsInsignificant(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 4) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsInsignificant(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 4)) | ((((value & 0x1u32) as u32)) << 4);
+    }
+
+    #[inline]
+    pub fn get_IsImmune(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 5) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsImmune(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 5)) | ((((value & 0x1u32) as u32)) << 5);
+    }
+
+    #[inline]
+    pub fn get_IsFlammable(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 6) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsFlammable(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 6)) | ((((value & 0x1u32) as u32)) << 6);
+    }
+
+    #[inline]
+    pub fn get_IsSentient(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 7) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsSentient(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 7)) | ((((value & 0x1u32) as u32)) << 7);
+    }
+
+    #[inline]
+    pub fn get_IsFootprint(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 8) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsFootprint(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 8)) | ((((value & 0x1u32) as u32)) << 8);
+    }
+
+}
+
+impl InfantryTypeClass {
+    #[inline]
+    pub fn get_IsDoubleOwned(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsDoubleOwned(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsInvisible(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsInvisible(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsLeader(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsLeader(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsScanner(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsScanner(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+    #[inline]
+    pub fn get_IsNominal(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 4) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsNominal(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 4)) | ((((value & 0x1u32) as u32)) << 4);
+    }
+
+    #[inline]
+    pub fn get_IsTheater(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 5) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsTheater(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 5)) | ((((value & 0x1u32) as u32)) << 5);
+    }
+
+    #[inline]
+    pub fn get_IsTurretEquipped(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 6) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsTurretEquipped(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 6)) | ((((value & 0x1u32) as u32)) << 6);
+    }
+
+    #[inline]
+    pub fn get_IsRepairable(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 7) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsRepairable(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 7)) | ((((value & 0x1u32) as u32)) << 7);
+    }
+
+    #[inline]
+    pub fn get_IsCrew(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 8) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsCrew(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 8)) | ((((value & 0x1u32) as u32)) << 8);
+    }
+
+    #[inline]
+    pub fn get_IsRemappable(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 9) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsRemappable(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 9)) | ((((value & 0x1u32) as u32)) << 9);
+    }
+
+    #[inline]
+    pub fn get_IsCloakable(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 10) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsCloakable(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 10)) | ((((value & 0x1u32) as u32)) << 10);
+    }
+
+    #[inline]
+    pub fn get_IsSelfHealing(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 11) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsSelfHealing(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 11)) | ((((value & 0x1u32) as u32)) << 11);
+    }
+
+    #[inline]
+    pub fn get_IsExploding(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 12) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsExploding(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 12)) | ((((value & 0x1u32) as u32)) << 12);
+    }
+
+    #[inline]
+    pub fn get_IsTwoShooter(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 13) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsTwoShooter(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 13)) | ((((value & 0x1u32) as u32)) << 13);
+    }
+
+    #[inline]
+    pub fn get_IsBuildable(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 14) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsBuildable(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 14)) | ((((value & 0x1u32) as u32)) << 14);
+    }
+
+    #[inline]
+    pub fn get_IsTransporter(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 15) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsTransporter(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 15)) | ((((value & 0x1u32) as u32)) << 15);
+    }
+
+}
+
+impl InfantryTypeClass {
+    #[inline]
+    pub fn get_IsFemale(&self) -> u32 {
+        (((self.Bits_IsFemale >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsFemale(&mut self, value: u32) {
+        self.Bits_IsFemale = (self.Bits_IsFemale & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsCrawling(&self) -> u32 {
+        (((self.Bits_IsFemale >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsCrawling(&mut self, value: u32) {
+        self.Bits_IsFemale = (self.Bits_IsFemale & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsCapture(&self) -> u32 {
+        (((self.Bits_IsFemale >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsCapture(&mut self, value: u32) {
+        self.Bits_IsFemale = (self.Bits_IsFemale & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsFraidyCat(&self) -> u32 {
+        (((self.Bits_IsFemale >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsFraidyCat(&mut self, value: u32) {
+        self.Bits_IsFemale = (self.Bits_IsFemale & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+    #[inline]
+    pub fn get_IsCivilian(&self) -> u32 {
+        (((self.Bits_IsFemale >> 4) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsCivilian(&mut self, value: u32) {
+        self.Bits_IsFemale = (self.Bits_IsFemale & !((0x1u32) << 4)) | ((((value & 0x1u32) as u32)) << 4);
+    }
+
+    #[inline]
+    pub fn get_IsAvoidingTiberium(&self) -> u32 {
+        (((self.Bits_IsFemale >> 5) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsAvoidingTiberium(&mut self, value: u32) {
+        self.Bits_IsFemale = (self.Bits_IsFemale & !((0x1u32) << 5)) | ((((value & 0x1u32) as u32)) << 5);
+    }
+
+    #[inline]
+    pub fn get_IsDog(&self) -> u32 {
+        (((self.Bits_IsFemale >> 6) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsDog(&mut self, value: u32) {
+        self.Bits_IsFemale = (self.Bits_IsFemale & !((0x1u32) << 6)) | ((((value & 0x1u32) as u32)) << 6);
+    }
+
+    #[inline]
+    pub fn get_IsBomber(&self) -> u32 {
+        (((self.Bits_IsFemale >> 7) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsBomber(&mut self, value: u32) {
+        self.Bits_IsFemale = (self.Bits_IsFemale & !((0x1u32) << 7)) | ((((value & 0x1u32) as u32)) << 7);
+    }
+
+    #[inline]
+    pub fn get_IsRemapOverride(&self) -> u32 {
+        (((self.Bits_IsFemale >> 8) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsRemapOverride(&mut self, value: u32) {
+        self.Bits_IsFemale = (self.Bits_IsFemale & !((0x1u32) << 8)) | ((((value & 0x1u32) as u32)) << 8);
+    }
+
+    #[inline]
+    pub fn get_IsEngineer(&self) -> u32 {
+        (((self.Bits_IsEngineer >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsEngineer(&mut self, value: u32) {
+        self.Bits_IsEngineer = (self.Bits_IsEngineer & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+}
+
 impl Default for InfantryTypeClass { fn default() -> Self { unsafe { std::mem::zeroed() } } }
 #[repr(C)]
 #[derive(Copy, Clone, Default)]
@@ -4371,15 +6886,7 @@ pub struct AircraftTypeClass {
     pub ID_ObjectTypeClass: i32,
     pub IniName_ObjectTypeClass: [c_char; 24],
     pub FullName_ObjectTypeClass: i32,
-    pub IsCrushable: u32,
-    pub IsStealthy: u32,
-    pub IsSelectable: u32,
-    pub IsLegalTarget: u32,
-    pub IsInsignificant: u32,
-    pub IsImmune: u32,
-    pub IsFlammable: u32,
-    pub IsSentient: u32,
-    pub IsFootprint: u32,
+    pub Bits_IsCrushable: u32,
     pub GraphicName: [c_char; 16],
     pub Armor: ArmorType,
     pub MaxStrength: u16,
@@ -4387,22 +6894,7 @@ pub struct AircraftTypeClass {
     pub DimensionData: *mut c_void,
     pub RadarIcon: *const c_void,
     pub Remap: RemapType,
-    pub IsDoubleOwned: u32,
-    pub IsInvisible: u32,
-    pub IsLeader: u32,
-    pub IsScanner: u32,
-    pub IsNominal: u32,
-    pub IsTheater: u32,
-    pub IsTurretEquipped: u32,
-    pub IsRepairable: u32,
-    pub IsCrew: u32,
-    pub IsRemappable: u32,
-    pub IsCloakable: u32,
-    pub IsSelfHealing: u32,
-    pub IsExploding: u32,
-    pub IsTwoShooter: u32,
-    pub IsBuildable: u32,
-    pub IsTransporter: u32,
+    pub Bits_IsDoubleOwned: u32,
     pub MZone: MZoneType,
     pub ThreatRange: u16,
     pub MaxPassengers: i32,
@@ -4429,14 +6921,310 @@ pub struct AircraftTypeClass {
     pub SecondaryLateral: i32,
     pub Points: i32,
     pub Scenario: u8,
-    pub IsFixedWing: u32,
-    pub IsLandable: u32,
-    pub IsRotorEquipped: u32,
-    pub IsRotorCustom: u32,
+    pub Bits_IsFixedWing: u32,
     pub Type: AircraftType,
     pub ROT_AircraftTypeClass: u8,
     pub Mission: MissionType,
 }
+impl AircraftTypeClass {
+    #[inline]
+    pub fn get_IsCrushable(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsCrushable(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsStealthy(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsStealthy(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsSelectable(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsSelectable(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsLegalTarget(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsLegalTarget(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+    #[inline]
+    pub fn get_IsInsignificant(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 4) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsInsignificant(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 4)) | ((((value & 0x1u32) as u32)) << 4);
+    }
+
+    #[inline]
+    pub fn get_IsImmune(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 5) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsImmune(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 5)) | ((((value & 0x1u32) as u32)) << 5);
+    }
+
+    #[inline]
+    pub fn get_IsFlammable(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 6) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsFlammable(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 6)) | ((((value & 0x1u32) as u32)) << 6);
+    }
+
+    #[inline]
+    pub fn get_IsSentient(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 7) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsSentient(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 7)) | ((((value & 0x1u32) as u32)) << 7);
+    }
+
+    #[inline]
+    pub fn get_IsFootprint(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 8) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsFootprint(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 8)) | ((((value & 0x1u32) as u32)) << 8);
+    }
+
+}
+
+impl AircraftTypeClass {
+    #[inline]
+    pub fn get_IsDoubleOwned(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsDoubleOwned(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsInvisible(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsInvisible(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsLeader(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsLeader(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsScanner(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsScanner(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+    #[inline]
+    pub fn get_IsNominal(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 4) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsNominal(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 4)) | ((((value & 0x1u32) as u32)) << 4);
+    }
+
+    #[inline]
+    pub fn get_IsTheater(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 5) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsTheater(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 5)) | ((((value & 0x1u32) as u32)) << 5);
+    }
+
+    #[inline]
+    pub fn get_IsTurretEquipped(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 6) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsTurretEquipped(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 6)) | ((((value & 0x1u32) as u32)) << 6);
+    }
+
+    #[inline]
+    pub fn get_IsRepairable(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 7) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsRepairable(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 7)) | ((((value & 0x1u32) as u32)) << 7);
+    }
+
+    #[inline]
+    pub fn get_IsCrew(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 8) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsCrew(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 8)) | ((((value & 0x1u32) as u32)) << 8);
+    }
+
+    #[inline]
+    pub fn get_IsRemappable(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 9) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsRemappable(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 9)) | ((((value & 0x1u32) as u32)) << 9);
+    }
+
+    #[inline]
+    pub fn get_IsCloakable(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 10) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsCloakable(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 10)) | ((((value & 0x1u32) as u32)) << 10);
+    }
+
+    #[inline]
+    pub fn get_IsSelfHealing(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 11) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsSelfHealing(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 11)) | ((((value & 0x1u32) as u32)) << 11);
+    }
+
+    #[inline]
+    pub fn get_IsExploding(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 12) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsExploding(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 12)) | ((((value & 0x1u32) as u32)) << 12);
+    }
+
+    #[inline]
+    pub fn get_IsTwoShooter(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 13) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsTwoShooter(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 13)) | ((((value & 0x1u32) as u32)) << 13);
+    }
+
+    #[inline]
+    pub fn get_IsBuildable(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 14) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsBuildable(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 14)) | ((((value & 0x1u32) as u32)) << 14);
+    }
+
+    #[inline]
+    pub fn get_IsTransporter(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 15) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsTransporter(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 15)) | ((((value & 0x1u32) as u32)) << 15);
+    }
+
+}
+
+impl AircraftTypeClass {
+    #[inline]
+    pub fn get_IsFixedWing(&self) -> u32 {
+        (((self.Bits_IsFixedWing >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsFixedWing(&mut self, value: u32) {
+        self.Bits_IsFixedWing = (self.Bits_IsFixedWing & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsLandable(&self) -> u32 {
+        (((self.Bits_IsFixedWing >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsLandable(&mut self, value: u32) {
+        self.Bits_IsFixedWing = (self.Bits_IsFixedWing & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsRotorEquipped(&self) -> u32 {
+        (((self.Bits_IsFixedWing >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsRotorEquipped(&mut self, value: u32) {
+        self.Bits_IsFixedWing = (self.Bits_IsFixedWing & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsRotorCustom(&self) -> u32 {
+        (((self.Bits_IsFixedWing >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsRotorCustom(&mut self, value: u32) {
+        self.Bits_IsFixedWing = (self.Bits_IsFixedWing & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+}
+
 #[repr(C)]
 #[derive(Copy, Clone, Default)]
 pub struct VesselTypeClass {
@@ -4448,15 +7236,7 @@ pub struct VesselTypeClass {
     pub ID_ObjectTypeClass: i32,
     pub IniName_ObjectTypeClass: [c_char; 24],
     pub FullName_ObjectTypeClass: i32,
-    pub IsCrushable: u32,
-    pub IsStealthy: u32,
-    pub IsSelectable: u32,
-    pub IsLegalTarget: u32,
-    pub IsInsignificant: u32,
-    pub IsImmune: u32,
-    pub IsFlammable: u32,
-    pub IsSentient: u32,
-    pub IsFootprint: u32,
+    pub Bits_IsCrushable: u32,
     pub GraphicName: [c_char; 16],
     pub Armor: ArmorType,
     pub MaxStrength: u16,
@@ -4464,22 +7244,7 @@ pub struct VesselTypeClass {
     pub DimensionData: *mut c_void,
     pub RadarIcon: *const c_void,
     pub Remap: RemapType,
-    pub IsDoubleOwned: u32,
-    pub IsInvisible: u32,
-    pub IsLeader: u32,
-    pub IsScanner: u32,
-    pub IsNominal: u32,
-    pub IsTheater: u32,
-    pub IsTurretEquipped: u32,
-    pub IsRepairable: u32,
-    pub IsCrew: u32,
-    pub IsRemappable: u32,
-    pub IsCloakable: u32,
-    pub IsSelfHealing: u32,
-    pub IsExploding: u32,
-    pub IsTwoShooter: u32,
-    pub IsBuildable: u32,
-    pub IsTransporter: u32,
+    pub Bits_IsDoubleOwned: u32,
     pub MZone: MZoneType,
     pub ThreatRange: u16,
     pub MaxPassengers: i32,
@@ -4507,8 +7272,277 @@ pub struct VesselTypeClass {
     pub Points: i32,
     pub Scenario: u8,
     pub Type: VesselType,
-    pub IsSub: u32,
+    pub Bits_IsSub: u32,
 }
+impl VesselTypeClass {
+    #[inline]
+    pub fn get_IsCrushable(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsCrushable(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsStealthy(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsStealthy(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsSelectable(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsSelectable(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsLegalTarget(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsLegalTarget(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+    #[inline]
+    pub fn get_IsInsignificant(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 4) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsInsignificant(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 4)) | ((((value & 0x1u32) as u32)) << 4);
+    }
+
+    #[inline]
+    pub fn get_IsImmune(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 5) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsImmune(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 5)) | ((((value & 0x1u32) as u32)) << 5);
+    }
+
+    #[inline]
+    pub fn get_IsFlammable(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 6) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsFlammable(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 6)) | ((((value & 0x1u32) as u32)) << 6);
+    }
+
+    #[inline]
+    pub fn get_IsSentient(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 7) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsSentient(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 7)) | ((((value & 0x1u32) as u32)) << 7);
+    }
+
+    #[inline]
+    pub fn get_IsFootprint(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 8) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsFootprint(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 8)) | ((((value & 0x1u32) as u32)) << 8);
+    }
+
+}
+
+impl VesselTypeClass {
+    #[inline]
+    pub fn get_IsDoubleOwned(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsDoubleOwned(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsInvisible(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsInvisible(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsLeader(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsLeader(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsScanner(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsScanner(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+    #[inline]
+    pub fn get_IsNominal(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 4) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsNominal(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 4)) | ((((value & 0x1u32) as u32)) << 4);
+    }
+
+    #[inline]
+    pub fn get_IsTheater(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 5) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsTheater(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 5)) | ((((value & 0x1u32) as u32)) << 5);
+    }
+
+    #[inline]
+    pub fn get_IsTurretEquipped(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 6) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsTurretEquipped(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 6)) | ((((value & 0x1u32) as u32)) << 6);
+    }
+
+    #[inline]
+    pub fn get_IsRepairable(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 7) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsRepairable(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 7)) | ((((value & 0x1u32) as u32)) << 7);
+    }
+
+    #[inline]
+    pub fn get_IsCrew(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 8) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsCrew(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 8)) | ((((value & 0x1u32) as u32)) << 8);
+    }
+
+    #[inline]
+    pub fn get_IsRemappable(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 9) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsRemappable(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 9)) | ((((value & 0x1u32) as u32)) << 9);
+    }
+
+    #[inline]
+    pub fn get_IsCloakable(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 10) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsCloakable(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 10)) | ((((value & 0x1u32) as u32)) << 10);
+    }
+
+    #[inline]
+    pub fn get_IsSelfHealing(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 11) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsSelfHealing(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 11)) | ((((value & 0x1u32) as u32)) << 11);
+    }
+
+    #[inline]
+    pub fn get_IsExploding(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 12) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsExploding(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 12)) | ((((value & 0x1u32) as u32)) << 12);
+    }
+
+    #[inline]
+    pub fn get_IsTwoShooter(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 13) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsTwoShooter(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 13)) | ((((value & 0x1u32) as u32)) << 13);
+    }
+
+    #[inline]
+    pub fn get_IsBuildable(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 14) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsBuildable(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 14)) | ((((value & 0x1u32) as u32)) << 14);
+    }
+
+    #[inline]
+    pub fn get_IsTransporter(&self) -> u32 {
+        (((self.Bits_IsDoubleOwned >> 15) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsTransporter(&mut self, value: u32) {
+        self.Bits_IsDoubleOwned = (self.Bits_IsDoubleOwned & !((0x1u32) << 15)) | ((((value & 0x1u32) as u32)) << 15);
+    }
+
+}
+
+impl VesselTypeClass {
+    #[inline]
+    pub fn get_IsSub(&self) -> u32 {
+        (((self.Bits_IsSub >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsSub(&mut self, value: u32) {
+        self.Bits_IsSub = (self.Bits_IsSub & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+}
+
 #[repr(C)]
 #[derive(Copy, Clone, Default)]
 pub struct AnimTypeClass {
@@ -4520,15 +7554,7 @@ pub struct AnimTypeClass {
     pub ID_ObjectTypeClass: i32,
     pub IniName_ObjectTypeClass: [c_char; 24],
     pub FullName_ObjectTypeClass: i32,
-    pub IsCrushable: u32,
-    pub IsStealthy: u32,
-    pub IsSelectable: u32,
-    pub IsLegalTarget: u32,
-    pub IsInsignificant: u32,
-    pub IsImmune: u32,
-    pub IsFlammable: u32,
-    pub IsSentient: u32,
-    pub IsFootprint: u32,
+    pub Bits_IsCrushable: u32,
     pub GraphicName: [c_char; 16],
     pub Armor: ArmorType,
     pub MaxStrength: u16,
@@ -4537,6 +7563,99 @@ pub struct AnimTypeClass {
     pub RadarIcon: *const c_void,
     pub Type: AnimType,
 }
+impl AnimTypeClass {
+    #[inline]
+    pub fn get_IsCrushable(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsCrushable(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsStealthy(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsStealthy(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsSelectable(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsSelectable(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsLegalTarget(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsLegalTarget(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+    #[inline]
+    pub fn get_IsInsignificant(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 4) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsInsignificant(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 4)) | ((((value & 0x1u32) as u32)) << 4);
+    }
+
+    #[inline]
+    pub fn get_IsImmune(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 5) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsImmune(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 5)) | ((((value & 0x1u32) as u32)) << 5);
+    }
+
+    #[inline]
+    pub fn get_IsFlammable(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 6) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsFlammable(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 6)) | ((((value & 0x1u32) as u32)) << 6);
+    }
+
+    #[inline]
+    pub fn get_IsSentient(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 7) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsSentient(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 7)) | ((((value & 0x1u32) as u32)) << 7);
+    }
+
+    #[inline]
+    pub fn get_IsFootprint(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 8) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsFootprint(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 8)) | ((((value & 0x1u32) as u32)) << 8);
+    }
+
+}
+
 #[repr(C)]
 #[derive(Copy, Clone, Default)]
 pub struct BulletTypeClass {
@@ -4548,15 +7667,7 @@ pub struct BulletTypeClass {
     pub ID_ObjectTypeClass: i32,
     pub IniName_ObjectTypeClass: [c_char; 24],
     pub FullName_ObjectTypeClass: i32,
-    pub IsCrushable: u32,
-    pub IsStealthy: u32,
-    pub IsSelectable: u32,
-    pub IsLegalTarget: u32,
-    pub IsInsignificant: u32,
-    pub IsImmune: u32,
-    pub IsFlammable: u32,
-    pub IsSentient: u32,
-    pub IsFootprint: u32,
+    pub Bits_IsCrushable: u32,
     pub GraphicName: [c_char; 16],
     pub Armor: ArmorType,
     pub MaxStrength: u16,
@@ -4564,13 +7675,155 @@ pub struct BulletTypeClass {
     pub DimensionData: *mut c_void,
     pub RadarIcon: *const c_void,
     pub Type: BulletType,
-    pub IsAntiGround: u32,
-    pub IsAntiAircraft: u32,
-    pub IsDropping: u32,
-    pub IsSubSurface: u32,
-    pub IsInaccurate: u32,
+    pub Bits_IsAntiGround: u32,
     pub ROT: i32,
 }
+impl BulletTypeClass {
+    #[inline]
+    pub fn get_IsCrushable(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsCrushable(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsStealthy(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsStealthy(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsSelectable(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsSelectable(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsLegalTarget(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsLegalTarget(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+    #[inline]
+    pub fn get_IsInsignificant(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 4) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsInsignificant(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 4)) | ((((value & 0x1u32) as u32)) << 4);
+    }
+
+    #[inline]
+    pub fn get_IsImmune(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 5) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsImmune(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 5)) | ((((value & 0x1u32) as u32)) << 5);
+    }
+
+    #[inline]
+    pub fn get_IsFlammable(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 6) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsFlammable(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 6)) | ((((value & 0x1u32) as u32)) << 6);
+    }
+
+    #[inline]
+    pub fn get_IsSentient(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 7) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsSentient(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 7)) | ((((value & 0x1u32) as u32)) << 7);
+    }
+
+    #[inline]
+    pub fn get_IsFootprint(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 8) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsFootprint(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 8)) | ((((value & 0x1u32) as u32)) << 8);
+    }
+
+}
+
+impl BulletTypeClass {
+    #[inline]
+    pub fn get_IsAntiGround(&self) -> u32 {
+        (((self.Bits_IsAntiGround >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsAntiGround(&mut self, value: u32) {
+        self.Bits_IsAntiGround = (self.Bits_IsAntiGround & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsAntiAircraft(&self) -> u32 {
+        (((self.Bits_IsAntiGround >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsAntiAircraft(&mut self, value: u32) {
+        self.Bits_IsAntiGround = (self.Bits_IsAntiGround & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsDropping(&self) -> u32 {
+        (((self.Bits_IsAntiGround >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsDropping(&mut self, value: u32) {
+        self.Bits_IsAntiGround = (self.Bits_IsAntiGround & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsSubSurface(&self) -> u32 {
+        (((self.Bits_IsAntiGround >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsSubSurface(&mut self, value: u32) {
+        self.Bits_IsAntiGround = (self.Bits_IsAntiGround & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+    #[inline]
+    pub fn get_IsInaccurate(&self) -> u32 {
+        (((self.Bits_IsAntiGround >> 4) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsInaccurate(&mut self, value: u32) {
+        self.Bits_IsAntiGround = (self.Bits_IsAntiGround & !((0x1u32) << 4)) | ((((value & 0x1u32) as u32)) << 4);
+    }
+
+}
+
 #[repr(C)]
 #[derive(Copy, Clone, Default)]
 pub struct OverlayTypeClass {
@@ -4582,29 +7835,136 @@ pub struct OverlayTypeClass {
     pub ID_ObjectTypeClass: i32,
     pub IniName_ObjectTypeClass: [c_char; 24],
     pub FullName_ObjectTypeClass: i32,
-    pub IsCrushable: u32,
-    pub IsStealthy: u32,
-    pub IsSelectable: u32,
-    pub IsLegalTarget: u32,
-    pub IsInsignificant: u32,
-    pub IsImmune: u32,
-    pub IsFlammable: u32,
-    pub IsSentient: u32,
-    pub IsFootprint: u32,
+    pub Bits_IsCrushable: u32,
     pub GraphicName: [c_char; 16],
     pub Armor: ArmorType,
     pub MaxStrength: u16,
     pub ImageData: *const c_void,
     pub DimensionData: *mut c_void,
     pub RadarIcon: *const c_void,
-    pub IsWall: u32,
-    pub IsWooden: u32,
+    pub Bits_IsWall: u32,
     pub Type: OverlayType,
     pub FullName_OverlayTypeClass: i32,
     pub Land: LandType,
     pub DamageLevels: i32,
     pub DamagePoints: i32,
 }
+impl OverlayTypeClass {
+    #[inline]
+    pub fn get_IsCrushable(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsCrushable(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsStealthy(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsStealthy(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsSelectable(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsSelectable(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsLegalTarget(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsLegalTarget(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+    #[inline]
+    pub fn get_IsInsignificant(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 4) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsInsignificant(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 4)) | ((((value & 0x1u32) as u32)) << 4);
+    }
+
+    #[inline]
+    pub fn get_IsImmune(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 5) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsImmune(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 5)) | ((((value & 0x1u32) as u32)) << 5);
+    }
+
+    #[inline]
+    pub fn get_IsFlammable(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 6) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsFlammable(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 6)) | ((((value & 0x1u32) as u32)) << 6);
+    }
+
+    #[inline]
+    pub fn get_IsSentient(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 7) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsSentient(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 7)) | ((((value & 0x1u32) as u32)) << 7);
+    }
+
+    #[inline]
+    pub fn get_IsFootprint(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 8) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsFootprint(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 8)) | ((((value & 0x1u32) as u32)) << 8);
+    }
+
+}
+
+impl OverlayTypeClass {
+    #[inline]
+    pub fn get_IsWall(&self) -> u32 {
+        (((self.Bits_IsWall >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsWall(&mut self, value: u32) {
+        self.Bits_IsWall = (self.Bits_IsWall & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsWooden(&self) -> u32 {
+        (((self.Bits_IsWall >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsWooden(&mut self, value: u32) {
+        self.Bits_IsWall = (self.Bits_IsWall & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+}
+
 #[repr(C)]
 #[derive(Copy, Clone, Default)]
 pub struct HouseTypeClass {
@@ -4629,15 +7989,8 @@ pub struct HouseTypeClass {
 #[repr(C)]
 #[derive(Copy, Clone, Default)]
 pub struct TeamTypeClass {
-    pub IsActive: u32,
-    pub IsRoundAbout: u32,
-    pub IsLearning: u32,
-    pub IsSuicide: u32,
-    pub IsAutocreate: u32,
-    pub IsMercenary: u32,
-    pub IsPrebuilt: u32,
-    pub IsReinforcable: u32,
-    pub IsTransient: u32,
+    /// Packed bitfields: IsActive bits 0..1, IsRoundAbout bits 1..2, IsLearning bits 2..3, IsSuicide bits 3..4, IsAutocreate bits 4..5, IsMercenary bits 5..6, IsPrebuilt bits 6..7, IsReinforcable bits 7..8, IsTransient bits 8..9.
+    pub Bits_IsActive: u32,
     pub RecruitPriority: i32,
     pub InitNum: u8,
     pub MaxAllowed: u8,
@@ -4650,6 +8003,99 @@ pub struct TeamTypeClass {
     pub DesiredNum: [u8; 5],
     pub SaveLoadPadding: [u8; 32],
 }
+impl TeamTypeClass {
+    #[inline]
+    pub fn get_IsActive(&self) -> u32 {
+        (((self.Bits_IsActive >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsActive(&mut self, value: u32) {
+        self.Bits_IsActive = (self.Bits_IsActive & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsRoundAbout(&self) -> u32 {
+        (((self.Bits_IsActive >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsRoundAbout(&mut self, value: u32) {
+        self.Bits_IsActive = (self.Bits_IsActive & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsLearning(&self) -> u32 {
+        (((self.Bits_IsActive >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsLearning(&mut self, value: u32) {
+        self.Bits_IsActive = (self.Bits_IsActive & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsSuicide(&self) -> u32 {
+        (((self.Bits_IsActive >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsSuicide(&mut self, value: u32) {
+        self.Bits_IsActive = (self.Bits_IsActive & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+    #[inline]
+    pub fn get_IsAutocreate(&self) -> u32 {
+        (((self.Bits_IsActive >> 4) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsAutocreate(&mut self, value: u32) {
+        self.Bits_IsActive = (self.Bits_IsActive & !((0x1u32) << 4)) | ((((value & 0x1u32) as u32)) << 4);
+    }
+
+    #[inline]
+    pub fn get_IsMercenary(&self) -> u32 {
+        (((self.Bits_IsActive >> 5) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsMercenary(&mut self, value: u32) {
+        self.Bits_IsActive = (self.Bits_IsActive & !((0x1u32) << 5)) | ((((value & 0x1u32) as u32)) << 5);
+    }
+
+    #[inline]
+    pub fn get_IsPrebuilt(&self) -> u32 {
+        (((self.Bits_IsActive >> 6) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsPrebuilt(&mut self, value: u32) {
+        self.Bits_IsActive = (self.Bits_IsActive & !((0x1u32) << 6)) | ((((value & 0x1u32) as u32)) << 6);
+    }
+
+    #[inline]
+    pub fn get_IsReinforcable(&self) -> u32 {
+        (((self.Bits_IsActive >> 7) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsReinforcable(&mut self, value: u32) {
+        self.Bits_IsActive = (self.Bits_IsActive & !((0x1u32) << 7)) | ((((value & 0x1u32) as u32)) << 7);
+    }
+
+    #[inline]
+    pub fn get_IsTransient(&self) -> u32 {
+        (((self.Bits_IsActive >> 8) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsTransient(&mut self, value: u32) {
+        self.Bits_IsActive = (self.Bits_IsActive & !((0x1u32) << 8)) | ((((value & 0x1u32) as u32)) << 8);
+    }
+
+}
+
 #[repr(C)]
 #[derive(Copy, Clone)]
 pub struct UnitTrackerClass {
@@ -4795,11 +8241,25 @@ impl Default for DynamicVectorClass_AircraftClass_ptr_ {
 #[repr(C)]
 #[derive(Copy, Clone, Default)]
 pub struct SidebarClass_SidebarColumn {
-    pub IsToRedraw: u32,
+    /// Packed bitfields: IsToRedraw bits 0..1.
+    pub Bits_IsToRedraw: u32,
 }
 impl SidebarClass_SidebarColumn {
+    #[inline]
+    pub fn get_IsToRedraw(&self) -> u32 {
+        (((self.Bits_IsToRedraw >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsToRedraw(&mut self, value: u32) {
+        self.Bits_IsToRedraw = (self.Bits_IsToRedraw & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+}
+
+impl SidebarClass_SidebarColumn {
     pub unsafe fn Flag_To_Redraw(this: *mut Self) {
-        (*this).IsToRedraw = 1_u32;
+        (*this).set_IsToRedraw( 1_u32);
     }
 }
 #[repr(C)]
@@ -4817,12 +8277,62 @@ pub struct SidebarClass {
     pub ButtonThreeWidth: i32,
     pub ButtonHeight: i32,
     pub Column: [SidebarClass_SidebarColumn; 2],
-    pub IsSidebarActive: u32,
-    pub IsToRedraw: u32,
-    pub IsRepairActive: u32,
-    pub IsUpgradeActive: u32,
-    pub IsDemolishActive: u32,
+    /// Packed bitfields: IsSidebarActive bits 0..1, IsToRedraw bits 1..2, IsRepairActive bits 2..3, IsUpgradeActive bits 3..4, IsDemolishActive bits 4..5.
+    pub Bits_IsSidebarActive: u32,
 }
+impl SidebarClass {
+    #[inline]
+    pub fn get_IsSidebarActive(&self) -> u32 {
+        (((self.Bits_IsSidebarActive >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsSidebarActive(&mut self, value: u32) {
+        self.Bits_IsSidebarActive = (self.Bits_IsSidebarActive & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsToRedraw(&self) -> u32 {
+        (((self.Bits_IsSidebarActive >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsToRedraw(&mut self, value: u32) {
+        self.Bits_IsSidebarActive = (self.Bits_IsSidebarActive & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsRepairActive(&self) -> u32 {
+        (((self.Bits_IsSidebarActive >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsRepairActive(&mut self, value: u32) {
+        self.Bits_IsSidebarActive = (self.Bits_IsSidebarActive & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsUpgradeActive(&self) -> u32 {
+        (((self.Bits_IsSidebarActive >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsUpgradeActive(&mut self, value: u32) {
+        self.Bits_IsSidebarActive = (self.Bits_IsSidebarActive & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+    #[inline]
+    pub fn get_IsDemolishActive(&self) -> u32 {
+        (((self.Bits_IsSidebarActive >> 4) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsDemolishActive(&mut self, value: u32) {
+        self.Bits_IsSidebarActive = (self.Bits_IsSidebarActive & !((0x1u32) << 4)) | ((((value & 0x1u32) as u32)) << 4);
+    }
+
+}
+
 impl Default for SidebarClass {
     fn default() -> Self {
         unsafe {
@@ -4861,14 +8371,8 @@ impl Default for anon_65 {
 #[derive(Copy, Clone)]
 pub struct CellClass {
     pub Zones: [u8; 8],
-    pub IsPlot: u32,
-    pub IsCursorHere: u32,
-    pub IsMapped: u32,
-    pub IsVisible: u32,
-    pub IsTrigger: u32,
-    pub IsWaypoint: u32,
-    pub IsRadarCursor: u32,
-    pub IsFlagged: u32,
+    /// Packed bitfields: IsPlot bits 0..1, IsCursorHere bits 1..2, IsMapped bits 2..3, IsVisible bits 3..4, IsTrigger bits 4..5, IsWaypoint bits 5..6, IsRadarCursor bits 6..7, IsFlagged bits 7..8.
+    pub Bits_IsPlot: u32,
     pub TType: TemplateType,
     pub TIcon: u8,
     pub Overlay: OverlayType,
@@ -4887,6 +8391,89 @@ pub struct CellClass {
     pub CTFFlag: *mut AnimClass,
     pub SaveLoadPadding: [u8; 28],
 }
+impl CellClass {
+    #[inline]
+    pub fn get_IsPlot(&self) -> u32 {
+        (((self.Bits_IsPlot >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsPlot(&mut self, value: u32) {
+        self.Bits_IsPlot = (self.Bits_IsPlot & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsCursorHere(&self) -> u32 {
+        (((self.Bits_IsPlot >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsCursorHere(&mut self, value: u32) {
+        self.Bits_IsPlot = (self.Bits_IsPlot & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsMapped(&self) -> u32 {
+        (((self.Bits_IsPlot >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsMapped(&mut self, value: u32) {
+        self.Bits_IsPlot = (self.Bits_IsPlot & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsVisible(&self) -> u32 {
+        (((self.Bits_IsPlot >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsVisible(&mut self, value: u32) {
+        self.Bits_IsPlot = (self.Bits_IsPlot & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+    #[inline]
+    pub fn get_IsTrigger(&self) -> u32 {
+        (((self.Bits_IsPlot >> 4) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsTrigger(&mut self, value: u32) {
+        self.Bits_IsPlot = (self.Bits_IsPlot & !((0x1u32) << 4)) | ((((value & 0x1u32) as u32)) << 4);
+    }
+
+    #[inline]
+    pub fn get_IsWaypoint(&self) -> u32 {
+        (((self.Bits_IsPlot >> 5) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsWaypoint(&mut self, value: u32) {
+        self.Bits_IsPlot = (self.Bits_IsPlot & !((0x1u32) << 5)) | ((((value & 0x1u32) as u32)) << 5);
+    }
+
+    #[inline]
+    pub fn get_IsRadarCursor(&self) -> u32 {
+        (((self.Bits_IsPlot >> 6) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsRadarCursor(&mut self, value: u32) {
+        self.Bits_IsPlot = (self.Bits_IsPlot & !((0x1u32) << 6)) | ((((value & 0x1u32) as u32)) << 6);
+    }
+
+    #[inline]
+    pub fn get_IsFlagged(&self) -> u32 {
+        (((self.Bits_IsPlot >> 7) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsFlagged(&mut self, value: u32) {
+        self.Bits_IsPlot = (self.Bits_IsPlot & !((0x1u32) << 7)) | ((((value & 0x1u32) as u32)) << 7);
+    }
+
+}
+
 impl CellClass {
     pub unsafe fn Is_Spot_Free(this: *const Self, mut spot_index: i32) -> bool {
         return (!((((*this).Flag.Composite as i32) & ((1) << (spot_index))) != 0));
@@ -4921,12 +8508,61 @@ pub struct RadarClass {
     pub ButtonThreeWidth: i32,
     pub ButtonHeight: i32,
     pub Column: [SidebarClass_SidebarColumn; 2],
-    pub IsSidebarActive: u32,
-    pub IsToRedraw: u32,
-    pub IsRepairActive: u32,
-    pub IsUpgradeActive: u32,
-    pub IsDemolishActive: u32,
+    pub Bits_IsSidebarActive: u32,
 }
+impl RadarClass {
+    #[inline]
+    pub fn get_IsSidebarActive(&self) -> u32 {
+        (((self.Bits_IsSidebarActive >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsSidebarActive(&mut self, value: u32) {
+        self.Bits_IsSidebarActive = (self.Bits_IsSidebarActive & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsToRedraw(&self) -> u32 {
+        (((self.Bits_IsSidebarActive >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsToRedraw(&mut self, value: u32) {
+        self.Bits_IsSidebarActive = (self.Bits_IsSidebarActive & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsRepairActive(&self) -> u32 {
+        (((self.Bits_IsSidebarActive >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsRepairActive(&mut self, value: u32) {
+        self.Bits_IsSidebarActive = (self.Bits_IsSidebarActive & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsUpgradeActive(&self) -> u32 {
+        (((self.Bits_IsSidebarActive >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsUpgradeActive(&mut self, value: u32) {
+        self.Bits_IsSidebarActive = (self.Bits_IsSidebarActive & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+    #[inline]
+    pub fn get_IsDemolishActive(&self) -> u32 {
+        (((self.Bits_IsSidebarActive >> 4) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsDemolishActive(&mut self, value: u32) {
+        self.Bits_IsSidebarActive = (self.Bits_IsSidebarActive & !((0x1u32) << 4)) | ((((value & 0x1u32) as u32)) << 4);
+    }
+
+}
+
 #[repr(C)]
 #[derive(Copy, Clone, Default)]
 pub struct MapClass_LayerList {}
@@ -4953,11 +8589,7 @@ pub struct MapClass {
     pub ButtonThreeWidth: i32,
     pub ButtonHeight: i32,
     pub Column: [SidebarClass_SidebarColumn; 2],
-    pub IsSidebarActive: u32,
-    pub IsToRedraw: u32,
-    pub IsRepairActive: u32,
-    pub IsUpgradeActive: u32,
-    pub IsDemolishActive: u32,
+    pub Bits_IsSidebarActive: u32,
     pub UnitShadow: *const c_void,
     pub UnitShadowAir: *const c_void,
     pub TacPixelX: i32,
@@ -4975,18 +8607,103 @@ pub struct MapClass {
     pub TiberiumSpread: [i16; 50],
     pub TiberiumSpreadCount: i32,
     pub TiberiumScan: i16,
-    pub IsForwardScan: u32,
+    pub Bits_IsForwardScan: u32,
     pub PendingObjectPtr: *mut TechnoClass,
     pub PendingObject: *const TechnoTypeClass,
     pub PendingHouse: HousesType,
-    pub IsTargettingMode: u32,
-    pub IsSellMode: u32,
+    pub Bits_IsTargettingMode: u32,
     pub FadingLight: [u8; 256],
     pub FadingShade: u8,
     pub Layer: [MapClass_LayerList; 8],
     pub Cells: [CellClass; 4096],
     pub SaveLoadPadding: [u8; 1024],
 }
+impl MapClass {
+    #[inline]
+    pub fn get_IsSidebarActive(&self) -> u32 {
+        (((self.Bits_IsSidebarActive >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsSidebarActive(&mut self, value: u32) {
+        self.Bits_IsSidebarActive = (self.Bits_IsSidebarActive & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsToRedraw(&self) -> u32 {
+        (((self.Bits_IsSidebarActive >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsToRedraw(&mut self, value: u32) {
+        self.Bits_IsSidebarActive = (self.Bits_IsSidebarActive & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsRepairActive(&self) -> u32 {
+        (((self.Bits_IsSidebarActive >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsRepairActive(&mut self, value: u32) {
+        self.Bits_IsSidebarActive = (self.Bits_IsSidebarActive & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsUpgradeActive(&self) -> u32 {
+        (((self.Bits_IsSidebarActive >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsUpgradeActive(&mut self, value: u32) {
+        self.Bits_IsSidebarActive = (self.Bits_IsSidebarActive & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+    #[inline]
+    pub fn get_IsDemolishActive(&self) -> u32 {
+        (((self.Bits_IsSidebarActive >> 4) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsDemolishActive(&mut self, value: u32) {
+        self.Bits_IsSidebarActive = (self.Bits_IsSidebarActive & !((0x1u32) << 4)) | ((((value & 0x1u32) as u32)) << 4);
+    }
+
+}
+
+impl MapClass {
+    #[inline]
+    pub fn get_IsForwardScan(&self) -> u32 {
+        (((self.Bits_IsForwardScan >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsForwardScan(&mut self, value: u32) {
+        self.Bits_IsForwardScan = (self.Bits_IsForwardScan & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsTargettingMode(&self) -> u32 {
+        (((self.Bits_IsTargettingMode >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsTargettingMode(&mut self, value: u32) {
+        self.Bits_IsTargettingMode = (self.Bits_IsTargettingMode & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsSellMode(&self) -> u32 {
+        (((self.Bits_IsTargettingMode >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsSellMode(&mut self, value: u32) {
+        self.Bits_IsTargettingMode = (self.Bits_IsTargettingMode & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+}
+
 impl MapClass {
     pub unsafe fn operator_index_2(this: *mut Self, mut cell: i16) -> *mut CellClass {
         return &mut ((*this).Cells[(cell as u16) as usize]);
@@ -5030,11 +8747,52 @@ pub struct DifficultyClass {
     pub BuildSpeedBias: f32,
     pub RepairDelay: f32,
     pub BuildDelay: f32,
-    pub IsBuildSlowdown: u32,
-    pub IsWallDestroyer: u32,
-    pub IsWoodDestroyer: u32,
-    pub IsContentScan: u32,
+    /// Packed bitfields: IsBuildSlowdown bits 0..1, IsWallDestroyer bits 1..2, IsWoodDestroyer bits 2..3, IsContentScan bits 3..4.
+    pub Bits_IsBuildSlowdown: u32,
 }
+impl DifficultyClass {
+    #[inline]
+    pub fn get_IsBuildSlowdown(&self) -> u32 {
+        (((self.Bits_IsBuildSlowdown >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsBuildSlowdown(&mut self, value: u32) {
+        self.Bits_IsBuildSlowdown = (self.Bits_IsBuildSlowdown & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsWallDestroyer(&self) -> u32 {
+        (((self.Bits_IsBuildSlowdown >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsWallDestroyer(&mut self, value: u32) {
+        self.Bits_IsBuildSlowdown = (self.Bits_IsBuildSlowdown & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsWoodDestroyer(&self) -> u32 {
+        (((self.Bits_IsBuildSlowdown >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsWoodDestroyer(&mut self, value: u32) {
+        self.Bits_IsBuildSlowdown = (self.Bits_IsBuildSlowdown & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsContentScan(&self) -> u32 {
+        (((self.Bits_IsBuildSlowdown >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsContentScan(&mut self, value: u32) {
+        self.Bits_IsBuildSlowdown = (self.Bits_IsBuildSlowdown & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+}
+
 impl Default for DifficultyClass {
     fn default() -> Self {
         unsafe {
@@ -5052,11 +8810,43 @@ pub struct WarheadTypeClass {
     pub ID: i32,
     pub Modifier: [i32; 16],
     pub SpreadFactor: i32,
-    pub IsWallDestroyer: u32,
-    pub IsWoodDestroyer: u32,
-    pub IsHE: u32,
+    /// Packed bitfields: IsWallDestroyer bits 0..1, IsWoodDestroyer bits 1..2, IsHE bits 2..3.
+    pub Bits_IsWallDestroyer: u32,
     pub Damage: i32,
 }
+impl WarheadTypeClass {
+    #[inline]
+    pub fn get_IsWallDestroyer(&self) -> u32 {
+        (((self.Bits_IsWallDestroyer >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsWallDestroyer(&mut self, value: u32) {
+        self.Bits_IsWallDestroyer = (self.Bits_IsWallDestroyer & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsWoodDestroyer(&self) -> u32 {
+        (((self.Bits_IsWallDestroyer >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsWoodDestroyer(&mut self, value: u32) {
+        self.Bits_IsWallDestroyer = (self.Bits_IsWallDestroyer & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsHE(&self) -> u32 {
+        (((self.Bits_IsWallDestroyer >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsHE(&mut self, value: u32) {
+        self.Bits_IsWallDestroyer = (self.Bits_IsWallDestroyer & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+}
+
 impl Default for WarheadTypeClass {
     fn default() -> Self {
         unsafe {
@@ -5077,14 +8867,46 @@ pub struct WeaponTypeClass {
     pub ROF: i32,
     pub Bullet: *const BulletTypeClass,
     pub WarheadPtr: *const WarheadTypeClass,
-    pub IsSupressed: u32,
-    pub IsTurboBoosted: u32,
-    pub IsElectric: u32,
+    /// Packed bitfields: IsSupressed bits 0..1, IsTurboBoosted bits 1..2, IsElectric bits 2..3.
+    pub Bits_IsSupressed: u32,
     pub MaxSpeed: i32,
     pub Anim: AnimType,
     pub Sound: i32,
     pub Burst: i32,
 }
+impl WeaponTypeClass {
+    #[inline]
+    pub fn get_IsSupressed(&self) -> u32 {
+        (((self.Bits_IsSupressed >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsSupressed(&mut self, value: u32) {
+        self.Bits_IsSupressed = (self.Bits_IsSupressed & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsTurboBoosted(&self) -> u32 {
+        (((self.Bits_IsSupressed >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsTurboBoosted(&mut self, value: u32) {
+        self.Bits_IsSupressed = (self.Bits_IsSupressed & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsElectric(&self) -> u32 {
+        (((self.Bits_IsSupressed >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsElectric(&mut self, value: u32) {
+        self.Bits_IsSupressed = (self.Bits_IsSupressed & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+}
+
 impl Default for WeaponTypeClass {
     fn default() -> Self {
         unsafe {
@@ -5108,11 +8930,8 @@ pub struct HouseClass {
     pub ID: i32,
     pub ActLike: HousesType,
     pub Enemy: HousesType,
-    pub IsHuman: u32,
-    pub IsPlayerControl: u32,
-    pub IsDiscovered: u32,
-    pub IsActive: u32,
-    pub IsQueuedMovementToggle: u32,
+    /// Packed bitfields: IsHuman bits 0..1, IsPlayerControl bits 1..2, IsDiscovered bits 2..3, IsActive bits 3..4, IsQueuedMovementToggle bits 4..5.
+    pub Bits_IsHuman: u32,
     pub FirepowerBias: fixed,
     pub GroundspeedBias: fixed,
     pub AirspeedBias: fixed,
@@ -5139,6 +8958,59 @@ pub struct HouseClass {
     pub Drain: i32,
     pub Control: HouseClass_HouseControl,
 }
+impl HouseClass {
+    #[inline]
+    pub fn get_IsHuman(&self) -> u32 {
+        (((self.Bits_IsHuman >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsHuman(&mut self, value: u32) {
+        self.Bits_IsHuman = (self.Bits_IsHuman & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsPlayerControl(&self) -> u32 {
+        (((self.Bits_IsHuman >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsPlayerControl(&mut self, value: u32) {
+        self.Bits_IsHuman = (self.Bits_IsHuman & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsDiscovered(&self) -> u32 {
+        (((self.Bits_IsHuman >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsDiscovered(&mut self, value: u32) {
+        self.Bits_IsHuman = (self.Bits_IsHuman & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsActive(&self) -> u32 {
+        (((self.Bits_IsHuman >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsActive(&mut self, value: u32) {
+        self.Bits_IsHuman = (self.Bits_IsHuman & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+    #[inline]
+    pub fn get_IsQueuedMovementToggle(&self) -> u32 {
+        (((self.Bits_IsHuman >> 4) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsQueuedMovementToggle(&mut self, value: u32) {
+        self.Bits_IsHuman = (self.Bits_IsHuman & !((0x1u32) << 4)) | ((((value & 0x1u32) as u32)) << 4);
+    }
+
+}
+
 impl Default for HouseClass {
     fn default() -> Self {
         unsafe {
@@ -5360,11 +9232,52 @@ pub struct GameOptionsClass {}
 #[repr(C)]
 #[derive(Copy, Clone)]
 pub struct SpecialClass {
-    pub IsJurassic: u32,
-    pub IsCaptureTheFlag: u32,
-    pub IsVisceroids: u32,
-    pub IsEarlyWin: u32,
+    /// Packed bitfields: IsJurassic bits 0..1, IsCaptureTheFlag bits 1..2, IsVisceroids bits 2..3, IsEarlyWin bits 3..4.
+    pub Bits_IsJurassic: u32,
 }
+impl SpecialClass {
+    #[inline]
+    pub fn get_IsJurassic(&self) -> u32 {
+        (((self.Bits_IsJurassic >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsJurassic(&mut self, value: u32) {
+        self.Bits_IsJurassic = (self.Bits_IsJurassic & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsCaptureTheFlag(&self) -> u32 {
+        (((self.Bits_IsJurassic >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsCaptureTheFlag(&mut self, value: u32) {
+        self.Bits_IsJurassic = (self.Bits_IsJurassic & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsVisceroids(&self) -> u32 {
+        (((self.Bits_IsJurassic >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsVisceroids(&mut self, value: u32) {
+        self.Bits_IsJurassic = (self.Bits_IsJurassic & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsEarlyWin(&self) -> u32 {
+        (((self.Bits_IsJurassic >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsEarlyWin(&mut self, value: u32) {
+        self.Bits_IsJurassic = (self.Bits_IsJurassic & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+}
+
 impl Default for SpecialClass {
     fn default() -> Self {
         unsafe {
@@ -5490,22 +9403,17 @@ impl OverlayTypeClass {
 
 pub struct TechnoClass {
     pub Coord: u32,
-    pub IsActive: u32,
-    pub IsRecentlyCreated: u32,
+    pub Bits_IsActive: u32,
     pub SaveLoadPadding: [u8; 8],
     pub RTTI: RTTIType,
     pub Id: i32,
     pub StoredType: *const ObjectTypeClass,
-    pub IsDown: u32,
-    pub IsToDamage: u32,
-    pub IsToDisplay: u32,
-    pub IsInLimbo: u32,
-    pub IsSelected: u32,
+    pub Bits_IsDown: u32,
     pub IsSelectedMask: u32,
-    pub IsFalling: u32,
+    pub Bits_IsFalling: u32,
     pub Riser: i32,
     pub Height: i32,
-    pub IsAnimAttached: u32,
+    pub Bits_IsAnimAttached: u32,
     pub Next: *mut ObjectClass,
     pub Trigger: CCPtr_TriggerClass_,
     pub Strength: i16,
@@ -5520,31 +9428,18 @@ pub struct TechnoClass {
     pub Timer_MissionClass: CDTimerClass_FrameTimerClass_,
     pub Quantity: u8,
     pub CargoHold: *mut FootClass,
-    pub FlashCount: u32,
-    pub IsBlushing: u32,
+    pub Bits_FlashCount: u32,
     pub FlashCountPerPlayer: [u32; 20],
     pub Control: StageClass,
     pub Stages: u8,
     pub State: anon_57,
-    pub IsToRedraw: u32,
+    pub Bits_IsToRedraw: u32,
     pub LastMessage: RadioMessageType,
     pub Radio: *mut RadioClass,
     pub LastMessage_TechnoClass: RadioMessageType,
     pub Radio_TechnoClass: *mut RadioClass,
     pub Crew: CrewClass,
-    pub IsUseless: u32,
-    pub IsTickedOff: u32,
-    pub IsCloakable: u32,
-    pub IsLeader: u32,
-    pub IsALoaner: u32,
-    pub IsLocked: u32,
-    pub IsInRecoilState: u32,
-    pub IsTethered: u32,
-    pub IsOwnedByPlayer: u32,
-    pub IsDiscoveredByPlayer: u32,
-    pub IsDiscoveredByComputer: u32,
-    pub IsALemon: u32,
-    pub IsSecondShot: u32,
+    pub Bits: u32,
     pub ArmorBias: fixed,
     pub FirepowerBias: fixed,
     pub IdleTimer: CDTimerClass_FrameTimerClass_,
@@ -5568,6 +9463,271 @@ pub struct TechnoClass {
     pub SaveLoadPadding_TechnoClass: [u8; 16],
 }
 impl TechnoClass {
+    #[inline]
+    pub fn get_IsActive(&self) -> u32 {
+        (((self.Bits_IsActive >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsActive(&mut self, value: u32) {
+        self.Bits_IsActive = (self.Bits_IsActive & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsRecentlyCreated(&self) -> u32 {
+        (((self.Bits_IsActive >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsRecentlyCreated(&mut self, value: u32) {
+        self.Bits_IsActive = (self.Bits_IsActive & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+}
+
+impl TechnoClass {
+    #[inline]
+    pub fn get_IsDown(&self) -> u32 {
+        (((self.Bits_IsDown >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsDown(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsToDamage(&self) -> u32 {
+        (((self.Bits_IsDown >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsToDamage(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsToDisplay(&self) -> u32 {
+        (((self.Bits_IsDown >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsToDisplay(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsInLimbo(&self) -> u32 {
+        (((self.Bits_IsDown >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsInLimbo(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+    #[inline]
+    pub fn get_IsSelected(&self) -> u32 {
+        (((self.Bits_IsDown >> 4) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsSelected(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 4)) | ((((value & 0x1u32) as u32)) << 4);
+    }
+
+    #[inline]
+    pub fn get_IsFalling(&self) -> u32 {
+        (((self.Bits_IsFalling >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsFalling(&mut self, value: u32) {
+        self.Bits_IsFalling = (self.Bits_IsFalling & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsAnimAttached(&self) -> u32 {
+        (((self.Bits_IsAnimAttached >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsAnimAttached(&mut self, value: u32) {
+        self.Bits_IsAnimAttached = (self.Bits_IsAnimAttached & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+}
+
+impl TechnoClass {
+    #[inline]
+    pub fn get_FlashCount(&self) -> u32 {
+        (((self.Bits_FlashCount >> 0) & 0x7fu32) as u32)
+    }
+
+    #[inline]
+    pub fn set_FlashCount(&mut self, value: u32) {
+        self.Bits_FlashCount = (self.Bits_FlashCount & !((0x7fu32) << 0)) | ((((value & 0x7fu32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsBlushing(&self) -> u32 {
+        (((self.Bits_FlashCount >> 7) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsBlushing(&mut self, value: u32) {
+        self.Bits_FlashCount = (self.Bits_FlashCount & !((0x1u32) << 7)) | ((((value & 0x1u32) as u32)) << 7);
+    }
+
+}
+
+impl TechnoClass {
+    #[inline]
+    pub fn get_IsToRedraw(&self) -> u32 {
+        (((self.Bits_IsToRedraw >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsToRedraw(&mut self, value: u32) {
+        self.Bits_IsToRedraw = (self.Bits_IsToRedraw & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+}
+
+impl TechnoClass {
+    #[inline]
+    pub fn get_IsUseless(&self) -> u32 {
+        (((self.Bits >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsUseless(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsTickedOff(&self) -> u32 {
+        (((self.Bits >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsTickedOff(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsCloakable(&self) -> u32 {
+        (((self.Bits >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsCloakable(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsLeader(&self) -> u32 {
+        (((self.Bits >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsLeader(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+    #[inline]
+    pub fn get_IsALoaner(&self) -> u32 {
+        (((self.Bits >> 4) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsALoaner(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 4)) | ((((value & 0x1u32) as u32)) << 4);
+    }
+
+    #[inline]
+    pub fn get_IsLocked(&self) -> u32 {
+        (((self.Bits >> 5) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsLocked(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 5)) | ((((value & 0x1u32) as u32)) << 5);
+    }
+
+    #[inline]
+    pub fn get_IsInRecoilState(&self) -> u32 {
+        (((self.Bits >> 6) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsInRecoilState(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 6)) | ((((value & 0x1u32) as u32)) << 6);
+    }
+
+    #[inline]
+    pub fn get_IsTethered(&self) -> u32 {
+        (((self.Bits >> 7) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsTethered(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 7)) | ((((value & 0x1u32) as u32)) << 7);
+    }
+
+    #[inline]
+    pub fn get_IsOwnedByPlayer(&self) -> u32 {
+        (((self.Bits >> 8) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsOwnedByPlayer(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 8)) | ((((value & 0x1u32) as u32)) << 8);
+    }
+
+    #[inline]
+    pub fn get_IsDiscoveredByPlayer(&self) -> u32 {
+        (((self.Bits >> 9) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsDiscoveredByPlayer(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 9)) | ((((value & 0x1u32) as u32)) << 9);
+    }
+
+    #[inline]
+    pub fn get_IsDiscoveredByComputer(&self) -> u32 {
+        (((self.Bits >> 10) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsDiscoveredByComputer(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 10)) | ((((value & 0x1u32) as u32)) << 10);
+    }
+
+    #[inline]
+    pub fn get_IsALemon(&self) -> u32 {
+        (((self.Bits >> 11) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsALemon(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 11)) | ((((value & 0x1u32) as u32)) << 11);
+    }
+
+    #[inline]
+    pub fn get_IsSecondShot(&self) -> u32 {
+        (((self.Bits >> 12) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsSecondShot(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 12)) | ((((value & 0x1u32) as u32)) << 12);
+    }
+
+}
+
+impl TechnoClass {
 pub unsafe fn construct_2(
         this: *mut Self,
         mut rtti: RTTIType,
@@ -5575,19 +9735,19 @@ pub unsafe fn construct_2(
         mut house: HousesType,
     ) {
 
-        (&raw mut (*this).IsUseless).write((false as u32));
-        (&raw mut (*this).IsTickedOff).write((false as u32));
-        (&raw mut (*this).IsCloakable).write((false as u32));
-        (&raw mut (*this).IsLeader).write((false as u32));
-        (&raw mut (*this).IsALoaner).write((false as u32));
-        (&raw mut (*this).IsLocked).write((false as u32));
-        (&raw mut (*this).IsInRecoilState).write((false as u32));
-        (&raw mut (*this).IsTethered).write((false as u32));
-        (&raw mut (*this).IsOwnedByPlayer).write((false as u32));
-        (&raw mut (*this).IsDiscoveredByPlayer).write((false as u32));
-        (&raw mut (*this).IsDiscoveredByComputer).write((false as u32));
-        (&raw mut (*this).IsALemon).write((false as u32));
-        (&raw mut (*this).IsSecondShot).write((true as u32));
+        (*this).set_IsUseless((false as u32));
+        (*this).set_IsTickedOff((false as u32));
+        (*this).set_IsCloakable((false as u32));
+        (*this).set_IsLeader((false as u32));
+        (*this).set_IsALoaner((false as u32));
+        (*this).set_IsLocked((false as u32));
+        (*this).set_IsInRecoilState((false as u32));
+        (*this).set_IsTethered((false as u32));
+        (*this).set_IsOwnedByPlayer((false as u32));
+        (*this).set_IsDiscoveredByPlayer((false as u32));
+        (*this).set_IsDiscoveredByComputer((false as u32));
+        (*this).set_IsALemon((false as u32));
+        (*this).set_IsSecondShot((true as u32));
         fixed::construct_1(&raw mut (*this).ArmorBias, 1);
         fixed::construct_1(&raw mut (*this).FirepowerBias, 1);
         CDTimerClass_FrameTimerClass_::construct_1(&raw mut (*this).IdleTimer, 0_u32);
@@ -5616,31 +9776,31 @@ pub unsafe fn construct_2(
         if (((*std::cell::LazyCell::force_mut(&mut *&raw mut Session_92)).Type as i32)
             == (GameEnum_GAME_NORMAL as i32))
         {
-            (*this).IsOwnedByPlayer = ((unsafe {
+            (*this).set_IsOwnedByPlayer( ((unsafe {
                 let _lvalue: *mut HouseClass =
                     (*std::cell::LazyCell::force_mut(&mut *&raw mut PlayerPtr_88));
                 operator_eq_54(_lvalue, &(*this).House)
-            }) as u32);
+            }) as u32));
         } else {
-            (*this).IsOwnedByPlayer =
-                (*(unsafe { CCPtr_HouseClass_::operator_arrow(&raw const (*this).House) })).IsHuman;
+            (*this).set_IsOwnedByPlayer(
+                (*(unsafe { CCPtr_HouseClass_::operator_arrow(&raw const (*this).House) })).get_IsHuman());
         }
     }
 pub unsafe fn construct_1(this: *mut Self, mut x: *const NoInitClass) {
         CrewClass::construct_1(&raw mut (*this).Crew, x);
-        (&raw mut (*this).IsUseless).write(0_u32);
-        (&raw mut (*this).IsTickedOff).write(0_u32);
-        (&raw mut (*this).IsCloakable).write(0_u32);
-        (&raw mut (*this).IsLeader).write(0_u32);
-        (&raw mut (*this).IsALoaner).write(0_u32);
-        (&raw mut (*this).IsLocked).write(0_u32);
-        (&raw mut (*this).IsInRecoilState).write(0_u32);
-        (&raw mut (*this).IsTethered).write(0_u32);
-        (&raw mut (*this).IsOwnedByPlayer).write(0_u32);
-        (&raw mut (*this).IsDiscoveredByPlayer).write(0_u32);
-        (&raw mut (*this).IsDiscoveredByComputer).write(0_u32);
-        (&raw mut (*this).IsALemon).write(0_u32);
-        (&raw mut (*this).IsSecondShot).write(0_u32);
+        (*this).set_IsUseless(0_u32);
+        (*this).set_IsTickedOff(0_u32);
+        (*this).set_IsCloakable(0_u32);
+        (*this).set_IsLeader(0_u32);
+        (*this).set_IsALoaner(0_u32);
+        (*this).set_IsLocked(0_u32);
+        (*this).set_IsInRecoilState(0_u32);
+        (*this).set_IsTethered(0_u32);
+        (*this).set_IsOwnedByPlayer(0_u32);
+        (*this).set_IsDiscoveredByPlayer(0_u32);
+        (*this).set_IsDiscoveredByComputer(0_u32);
+        (*this).set_IsALemon(0_u32);
+        (*this).set_IsSecondShot(0_u32);
 
 
         CDTimerClass_FrameTimerClass_::construct_2(&raw mut (*this).IdleTimer, x);
@@ -5679,7 +9839,7 @@ pub unsafe fn Is_Players_Army(this: *const Self) -> bool {
         if (((*this).Strength as i32) <= (0)) {
             return (false);
         }
-        if ((*this).IsInLimbo != 0) || (!((*this).IsLocked != 0)) {
+        if ((*this).get_IsInLimbo() != 0) || (!((*this).get_IsLocked() != 0)) {
             return (false);
         }
         if (((unsafe { AbstractClass::What_Am_I(this as *mut AbstractClass) }) as i32) == (RTTIType_RTTI_BUILDING as i32))
@@ -5689,11 +9849,10 @@ pub unsafe fn Is_Players_Army(this: *const Self) -> bool {
         if !(unsafe { TechnoClass::Is_Discovered_By_Player(this as *mut TechnoClass, std::ptr::null_mut()) }) {
             return (false);
         }
-        if !((*(unsafe { TechnoClass::Techno_Type_Class(this as *mut TechnoClass) })).IsSelectable != 0) {
+        if !((*(unsafe { TechnoClass::Techno_Type_Class(this as *mut TechnoClass) })).get_IsSelectable() != 0) {
             return (false);
         }
-        if !((*(unsafe { CCPtr_HouseClass_::operator_arrow(&raw const (*this).House) }))
-            .IsPlayerControl
+        if !((*(unsafe { CCPtr_HouseClass_::operator_arrow(&raw const (*this).House) })).get_IsPlayerControl()
             != 0)
         {
             return (false);
@@ -5798,7 +9957,7 @@ pub unsafe fn What_Weapon_Should_I_Use(this: *const Self, mut target: u16) -> i3
         return (0);
     }
 pub unsafe fn How_Many_Survivors(this: *const Self) -> i32 {
-        if ((*(unsafe { TechnoClass::Techno_Type_Class(this as *mut TechnoClass) })).IsCrew != 0) {
+        if ((*(unsafe { TechnoClass::Techno_Type_Class(this as *mut TechnoClass) })).get_IsCrew() != 0) {
             return (1);
         }
         return (0);
@@ -5829,7 +9988,7 @@ pub unsafe fn Is_Allowed_To_Recloak(this: *const Self) -> bool {
         return (true);
     }
 pub unsafe fn Fire_Data(this: *const Self, mut which: i32) -> FireDataType {
-        assert!(((*this).IsActive != 0));
+        assert!(((*this).get_IsActive() != 0));
         let mut tclass: *const TechnoTypeClass =
             (unsafe { TechnoClass::Techno_Type_Class(this as *mut TechnoClass) }).cast_const();
         let mut dist: i32 = 0;
@@ -5850,7 +10009,7 @@ pub unsafe fn Fire_Data(this: *const Self, mut which: i32) -> FireDataType {
         };
     }
 pub unsafe fn Fire_Coord(this: *const Self, mut which: i32) -> u32 {
-        assert!(((*this).IsActive != 0));
+        assert!(((*this).get_IsActive() != 0));
         let mut dir: DirType = (unsafe { TechnoClass::Turret_Facing(this as *mut TechnoClass) });
         let mut tclass: *const TechnoTypeClass =
             (unsafe { TechnoClass::Techno_Type_Class(this as *mut TechnoClass) }).cast_const();
@@ -5869,7 +10028,7 @@ pub unsafe fn Fire_Coord(this: *const Self, mut which: i32) -> u32 {
             Coord_Move_46(_coord, DirType_DIR_N, _distance)
         });
         coord = (unsafe { Coord_Move_46(coord, DirType_DIR_E, (*tclass).HorizontalOffset) });
-        if ((*this).IsSecondShot != 0) {
+        if ((*this).get_IsSecondShot() != 0) {
             coord = (unsafe {
                 Coord_Move_46(
                     coord,
@@ -5890,7 +10049,7 @@ pub unsafe fn Fire_Coord(this: *const Self, mut which: i32) -> u32 {
         return (coord);
     }
 pub unsafe fn Debug_Dump(this: *const Self, mut mono: *mut MonoClass) {
-        assert!(((*this).IsActive != 0));
+        assert!(((*this).get_IsActive() != 0));
         (unsafe { MonoClass::Set_Cursor(&raw mut (*mono), 10, 7) });
         (unsafe {
             MonoClass::Printf(
@@ -6009,7 +10168,7 @@ pub unsafe fn Debug_Dump(this: *const Self, mut mono: *mut MonoClass) {
                 15,
                 12,
                 1,
-                (if ((*this).IsUseless != 0) {
+                (if ((*this).get_IsUseless() != 0) {
                     MonoClass_MonoAttribs_INVERSE
                 } else {
                     MonoClass_MonoAttribs_NORMAL
@@ -6023,7 +10182,7 @@ pub unsafe fn Debug_Dump(this: *const Self, mut mono: *mut MonoClass) {
                 16,
                 12,
                 1,
-                (if ((*this).IsTickedOff != 0) {
+                (if ((*this).get_IsTickedOff() != 0) {
                     MonoClass_MonoAttribs_INVERSE
                 } else {
                     MonoClass_MonoAttribs_NORMAL
@@ -6037,7 +10196,7 @@ pub unsafe fn Debug_Dump(this: *const Self, mut mono: *mut MonoClass) {
                 17,
                 12,
                 1,
-                (if ((*this).IsCloakable != 0) {
+                (if ((*this).get_IsCloakable() != 0) {
                     MonoClass_MonoAttribs_INVERSE
                 } else {
                     MonoClass_MonoAttribs_NORMAL
@@ -6051,7 +10210,7 @@ pub unsafe fn Debug_Dump(this: *const Self, mut mono: *mut MonoClass) {
                 13,
                 12,
                 1,
-                (if ((*this).IsLeader != 0) {
+                (if ((*this).get_IsLeader() != 0) {
                     MonoClass_MonoAttribs_INVERSE
                 } else {
                     MonoClass_MonoAttribs_NORMAL
@@ -6065,7 +10224,7 @@ pub unsafe fn Debug_Dump(this: *const Self, mut mono: *mut MonoClass) {
                 14,
                 12,
                 1,
-                (if ((*this).IsALoaner != 0) {
+                (if ((*this).get_IsALoaner() != 0) {
                     MonoClass_MonoAttribs_INVERSE
                 } else {
                     MonoClass_MonoAttribs_NORMAL
@@ -6079,7 +10238,7 @@ pub unsafe fn Debug_Dump(this: *const Self, mut mono: *mut MonoClass) {
                 15,
                 12,
                 1,
-                (if ((*this).IsLocked != 0) {
+                (if ((*this).get_IsLocked() != 0) {
                     MonoClass_MonoAttribs_INVERSE
                 } else {
                     MonoClass_MonoAttribs_NORMAL
@@ -6093,7 +10252,7 @@ pub unsafe fn Debug_Dump(this: *const Self, mut mono: *mut MonoClass) {
                 16,
                 12,
                 1,
-                (if ((*this).IsInRecoilState != 0) {
+                (if ((*this).get_IsInRecoilState() != 0) {
                     MonoClass_MonoAttribs_INVERSE
                 } else {
                     MonoClass_MonoAttribs_NORMAL
@@ -6107,7 +10266,7 @@ pub unsafe fn Debug_Dump(this: *const Self, mut mono: *mut MonoClass) {
                 17,
                 12,
                 1,
-                (if ((*this).IsTethered != 0) {
+                (if ((*this).get_IsTethered() != 0) {
                     MonoClass_MonoAttribs_INVERSE
                 } else {
                     MonoClass_MonoAttribs_NORMAL
@@ -6121,7 +10280,7 @@ pub unsafe fn Debug_Dump(this: *const Self, mut mono: *mut MonoClass) {
                 13,
                 12,
                 1,
-                (if ((*this).IsOwnedByPlayer != 0) {
+                (if ((*this).get_IsOwnedByPlayer() != 0) {
                     MonoClass_MonoAttribs_INVERSE
                 } else {
                     MonoClass_MonoAttribs_NORMAL
@@ -6135,7 +10294,7 @@ pub unsafe fn Debug_Dump(this: *const Self, mut mono: *mut MonoClass) {
                 14,
                 12,
                 1,
-                (if ((*this).IsDiscoveredByPlayer != 0) {
+                (if ((*this).get_IsDiscoveredByPlayer() != 0) {
                     MonoClass_MonoAttribs_INVERSE
                 } else {
                     MonoClass_MonoAttribs_NORMAL
@@ -6149,7 +10308,7 @@ pub unsafe fn Debug_Dump(this: *const Self, mut mono: *mut MonoClass) {
                 15,
                 12,
                 1,
-                (if ((*this).IsDiscoveredByComputer != 0) {
+                (if ((*this).get_IsDiscoveredByComputer() != 0) {
                     MonoClass_MonoAttribs_INVERSE
                 } else {
                     MonoClass_MonoAttribs_NORMAL
@@ -6163,7 +10322,7 @@ pub unsafe fn Debug_Dump(this: *const Self, mut mono: *mut MonoClass) {
                 16,
                 12,
                 1,
-                (if ((*this).IsALemon != 0) {
+                (if ((*this).get_IsALemon() != 0) {
                     MonoClass_MonoAttribs_INVERSE
                 } else {
                     MonoClass_MonoAttribs_NORMAL
@@ -6229,21 +10388,21 @@ pub unsafe fn Is_Visible_On_Radar(this: *const Self) -> bool {
         return (false);
     }
 pub unsafe fn Revealed(this: *mut Self, mut house: *mut HouseClass) -> bool {
-        assert!(((*this).IsActive != 0));
+        assert!(((*this).get_IsActive() != 0));
         if (house).is_null() {
             return false;
         }
         if (unsafe { TechnoClass::Is_Discovered_By_Player((this).cast_const(), house) }) {
             return false;
         }
-        if (((*house).IsHuman as i32) == (false as i32)) {
-            if ((*this).IsDiscoveredByComputer != 0) {
+        if (((*house).get_IsHuman() as i32) == (false as i32)) {
+            if ((*this).get_IsDiscoveredByComputer() != 0) {
                 return false;
             }
-            (*this).IsDiscoveredByComputer = (true as u32);
+            (*this).set_IsDiscoveredByComputer( (true as u32));
         }
         if (unsafe { RadioClass::Revealed(this as *mut RadioClass, house) }) {
-            if (!((*house).IsHuman != 0))
+            if (!((*house).get_IsHuman() != 0))
                 && (((*this).Mission as i32) == (MissionType_MISSION_AMBUSH as i32))
             {
                 (unsafe { MissionClass::Assign_Mission(this as *mut MissionClass, MissionType_MISSION_HUNT) });
@@ -6252,8 +10411,8 @@ pub unsafe fn Revealed(this: *mut Self, mut house: *mut HouseClass) -> bool {
                 == (GameEnum_GAME_NORMAL as i32))
             {
                 if ((house) == (*std::cell::LazyCell::force_mut(&mut *&raw mut PlayerPtr_88))) {
-                    (*this).IsDiscoveredByPlayer = (true as u32);
-                    if !((*this).IsOwnedByPlayer != 0) {
+                    (*this).set_IsDiscoveredByPlayer( (true as u32));
+                    if !((*this).get_IsOwnedByPlayer() != 0) {
                         if (!((*std::cell::LazyCell::force_mut(&mut *&raw mut ScenarioInit_90))
                             != 0))
                             && (unsafe {
@@ -6275,26 +10434,25 @@ pub unsafe fn Revealed(this: *mut Self, mut house: *mut HouseClass) -> bool {
                         }
                         (*(unsafe {
                             CCPtr_HouseClass_::operator_arrow(&raw const (*this).House)
-                        }))
-                        .IsDiscovered = (true as u32);
-                        if ((*house).IsHuman != 0) {
+                        })).set_IsDiscovered( (true as u32));
+                        if ((*house).get_IsHuman() != 0) {
                             (unsafe { TechnoClass::Set_Discovered_By_Player(this as *mut TechnoClass, house) });
                         } else {
-                            (*this).IsDiscoveredByComputer = (true as u32);
+                            (*this).set_IsDiscoveredByComputer( (true as u32));
                         }
                     } else {
-                        if ((*house).IsHuman != 0) {
+                        if ((*house).get_IsHuman() != 0) {
                             (unsafe { TechnoClass::Set_Discovered_By_Player(this as *mut TechnoClass, house) });
                         } else {
-                            (*this).IsDiscoveredByComputer = (true as u32);
+                            (*this).set_IsDiscoveredByComputer( (true as u32));
                         }
                         (unsafe { TechnoClass::Look(this as *mut TechnoClass, false) });
                     }
                 } else {
-                    (*this).IsDiscoveredByComputer = (true as u32);
+                    (*this).set_IsDiscoveredByComputer( (true as u32));
                 }
             } else {
-                if ((*house).IsHuman != 0) {
+                if ((*house).get_IsHuman() != 0) {
                     (unsafe { TechnoClass::Set_Discovered_By_Player(this as *mut TechnoClass, house) });
                 }
                 (unsafe { TechnoClass::Look(this as *mut TechnoClass, false) });
@@ -6304,22 +10462,22 @@ pub unsafe fn Revealed(this: *mut Self, mut house: *mut HouseClass) -> bool {
         return (false);
     }
 pub unsafe fn Hidden(this: *mut Self) {
-        assert!(((*this).IsActive != 0));
+        assert!(((*this).get_IsActive() != 0));
         if !(unsafe {
             TechnoClass::Is_Discovered_By_Player((this).cast_const(), std::ptr::null_mut())
         }) {
             return;
         }
-        if !((*(unsafe { CCPtr_HouseClass_::operator_arrow(&raw const (*this).House) })).IsHuman
+        if !((*(unsafe { CCPtr_HouseClass_::operator_arrow(&raw const (*this).House) })).get_IsHuman()
             != 0)
         {
             (unsafe { TechnoClass::Clear_Discovered_By_Players(this as *mut TechnoClass) });
         }
     }
 pub unsafe fn Mark(this: *mut Self, mut mark: MarkType) -> bool {
-        assert!(((*this).IsActive != 0));
+        assert!(((*this).get_IsActive() != 0));
         if (unsafe { RadioClass::Mark(this as *mut RadioClass, mark) }) {
-            if ((*this).IsTethered != 0) {
+            if ((*this).get_IsTethered() != 0) {
                 (unsafe { RadioClass::Transmit_Message_17(this as *mut RadioClass, RadioMessageType_RADIO_REDRAW) });
             }
             return (true);
@@ -6332,7 +10490,7 @@ pub unsafe fn Receive_Message(
         mut message: RadioMessageType,
         param: *mut i32,
     ) -> RadioMessageType {
-        assert!(((*this).IsActive != 0));
+        assert!(((*this).get_IsActive() != 0));
         'switch: {
             match { (message as i32) } {
                 __v if __v == (RadioMessageType_RADIO_ATTACK_THIS as i32) => {
@@ -6347,8 +10505,8 @@ pub unsafe fn Receive_Message(
                     break 'switch;
                 }
                 __v if __v == (RadioMessageType_RADIO_TETHER as i32) => {
-                    if !((*this).IsTethered != 0) {
-                        (*this).IsTethered = (true as u32);
+                    if !((*this).get_IsTethered() != 0) {
+                        (*this).set_IsTethered( (true as u32));
                         (unsafe {
                             RadioClass::Transmit_Message_16(this as *mut RadioClass,
                                 RadioMessageType_RADIO_TETHER,
@@ -6360,8 +10518,8 @@ pub unsafe fn Receive_Message(
                     break 'switch;
                 }
                 __v if __v == (RadioMessageType_RADIO_UNTETHER as i32) => {
-                    if ((*this).IsTethered != 0) {
-                        (*this).IsTethered = (false as u32);
+                    if ((*this).get_IsTethered() != 0) {
+                        (*this).set_IsTethered( (false as u32));
                         (unsafe {
                             RadioClass::Transmit_Message_16(this as *mut RadioClass,
                                 RadioMessageType_RADIO_UNTETHER,
@@ -6507,11 +10665,11 @@ pub unsafe fn Receive_Message(
         return (unsafe { RadioClass::Receive_Message(this as *mut RadioClass, from, message, param) });
     }
 pub unsafe fn Per_Cell_Process(this: *mut Self, mut why: PCPType) {
-        assert!(((*this).IsActive != 0));
+        assert!(((*this).get_IsActive() != 0));
         if ((why as i32) == (PCPType_PCP_END as i32)) {
             let mut cell: i16 =
                 (unsafe { Coord_Cell_67((unsafe { ObjectClass::Center_Coord(this as *mut ObjectClass) })) });
-            if (!((*this).IsLocked != 0))
+            if (!((*this).get_IsLocked() != 0))
                 && (unsafe {
                     MapClass::In_Radar_17(
                         &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut Map_86)),
@@ -6519,7 +10677,7 @@ pub unsafe fn Per_Cell_Process(this: *mut Self, mut why: PCPType) {
                     )
                 })
             {
-                (*this).IsLocked = (true as u32);
+                (*this).set_IsLocked( (true as u32));
             }
             if (!(unsafe {
                 TechnoClass::Is_Discovered_By_Player((this).cast_const(), std::ptr::null_mut())
@@ -6543,7 +10701,7 @@ pub unsafe fn Per_Cell_Process(this: *mut Self, mut why: PCPType) {
         }
     }
 pub unsafe fn Draw_It(this: *const Self, mut x: i32, mut y: i32, mut window: WindowNumberType) {
-        assert!(((*this).IsActive != 0));
+        assert!(((*this).get_IsActive() != 0));
         (unsafe { DoorClass::Clear_Redraw_Flag(&raw mut (*(this as *mut DoorClass))) });
         if (((*this).ElectricZapDelay) >= (0)) && ((*this).ElectricZapTarget != 0) {
             (unsafe {
@@ -6777,7 +10935,7 @@ pub unsafe fn Draw_It(this: *const Self, mut x: i32, mut y: i32, mut window: Win
         }
     }
 pub unsafe fn Unlimbo(this: *mut Self, mut coord: u32, mut dir: DirType) -> bool {
-        assert!(((*this).IsActive != 0));
+        assert!(((*this).get_IsActive() != 0));
         if (unsafe { ObjectClass::Unlimbo_33(this as *mut ObjectClass, coord, dir) }) {
             (*this).PrimaryFacing = {
                 let mut __v: FacingClass = std::mem::zeroed();
@@ -6786,12 +10944,12 @@ pub unsafe fn Unlimbo(this: *mut Self, mut coord: u32, mut dir: DirType) -> bool
             };
             (unsafe { TechnoClass::Enter_Idle_Mode(this as *mut TechnoClass, true) });
             (unsafe { MissionClass::Commence(this as *mut MissionClass) });
-            (*this).IsLocked = ((unsafe {
+            (*this).set_IsLocked( ((unsafe {
                 MapClass::In_Radar_17(
                     &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut Map_86)),
                     (unsafe { Coord_Cell_67(coord) }),
                 )
-            }) as u32);
+            }) as u32));
             return (true);
         }
         return (false);
@@ -6802,8 +10960,8 @@ pub unsafe fn In_Range_56(
         mut which: i32,
         mut reciprocal_check: bool,
     ) -> bool {
-        assert!(((*this).IsActive != 0));
-        if ((*this).IsLocked != 0) && (unsafe { Target_Legal_157(target) }) {
+        assert!(((*this).get_IsActive() != 0));
+        if ((*this).get_IsLocked() != 0) && (unsafe { Target_Legal_157(target) }) {
             let mut range: i32 = (unsafe { TechnoClass::Weapon_Range(this as *mut TechnoClass, which) });
             let mut building: *const BuildingClass =
                 (unsafe { As_Building_162(target) }).cast_const();
@@ -6864,8 +11022,8 @@ pub unsafe fn In_Range_57(
         mut which: i32,
         mut reciprocal_check: bool,
     ) -> bool {
-        assert!(((*this).IsActive != 0));
-        if ((*this).IsLocked != 0) && (!(target).is_null()) {
+        assert!(((*this).get_IsActive() != 0));
+        if ((*this).get_IsLocked() != 0) && (!(target).is_null()) {
             let mut range: i32 = (unsafe { TechnoClass::Weapon_Range(this as *mut TechnoClass, which) });
             if (((unsafe { AbstractClass::What_Am_I(&raw const (*(target as *const AbstractClass))) }) as i32)
                 == (RTTIType_RTTI_BUILDING as i32))
@@ -6923,16 +11081,15 @@ pub unsafe fn In_Range_57(
         return (false);
     }
 pub unsafe fn In_Range_55(this: *const Self, mut coord: u32, mut which: i32) -> bool {
-        assert!(((*this).IsActive != 0));
-        return (((*this).IsLocked != 0)
+        assert!(((*this).get_IsActive() != 0));
+        return (((*this).get_IsLocked() != 0)
             && ((unsafe {
                 Distance_163((unsafe { TechnoClass::Fire_Coord(this as *mut TechnoClass, which) }), coord)
             }) <= (unsafe { TechnoClass::Weapon_Range(this as *mut TechnoClass, which) })));
     }
 pub unsafe fn Area_Modify(this: *const Self, __return: *mut fixed, mut cell: i16) {
         if (((*(unsafe { TechnoClass::Techno_Type_Class(this as *mut TechnoClass) })).PrimaryWeapon).is_null())
-            || (!((*(*(unsafe { TechnoClass::Techno_Type_Class(this as *mut TechnoClass) })).PrimaryWeapon)
-                .IsSupressed
+            || (!((*(*(unsafe { TechnoClass::Techno_Type_Class(this as *mut TechnoClass) })).PrimaryWeapon).get_IsSupressed()
                 != 0))
         {
             __return.write({
@@ -7190,10 +11347,10 @@ pub unsafe fn Evaluate_Object(
         mut value: *mut i32,
         mut zone: i32,
     ) -> bool {
-        assert!(((*this).IsActive != 0));
+        assert!(((*this).get_IsActive() != 0));
         assert!(!((object).is_null()));
         (unsafe { BStart_70(0) });
-        if ((object).is_null()) || ((*object).IsInLimbo != 0) {
+        if ((object).is_null()) || ((*object).get_IsInLimbo() != 0) {
             (unsafe { BEnd_71(0) });
             return (false);
         }
@@ -7264,7 +11421,7 @@ pub unsafe fn Evaluate_Object(
                 return (false);
             }
         }
-        if (((!((*object).IsOwnedByPlayer != 0)) && (!((*object).IsDiscoveredByPlayer != 0)))
+        if (((!((*object).get_IsOwnedByPlayer() != 0)) && (!((*object).get_IsDiscoveredByPlayer() != 0)))
             && (((*std::cell::LazyCell::force_mut(&mut *&raw mut Session_92)).Type as i32)
                 == (GameEnum_GAME_NORMAL as i32)))
             && (((unsafe { AbstractClass::What_Am_I(&raw const (*(object as *const AbstractClass))) }) as i32)
@@ -7280,7 +11437,7 @@ pub unsafe fn Evaluate_Object(
         }
         let mut tclass: *const TechnoTypeClass =
             (unsafe { TechnoClass::Techno_Type_Class(&raw const (*(object as *const TechnoClass))) }).cast_const();
-        if !((*tclass).IsLegalTarget != 0) {
+        if !((*tclass).get_IsLegalTarget() != 0) {
             (unsafe { BEnd_71(0) });
             return (false);
         }
@@ -7290,7 +11447,7 @@ pub unsafe fn Evaluate_Object(
         {
             if (((unsafe { AbstractClass::What_Am_I(this as *mut AbstractClass) }) as i32)
                 == (RTTIType_RTTI_INFANTRY as i32))
-                && ((*(*(this as *mut InfantryClass)).Class).IsDog != 0)
+                && ((*(*(this as *mut InfantryClass)).Class).get_IsDog() != 0)
             {
             } else {
                 (unsafe { BEnd_71(0) });
@@ -7355,13 +11512,11 @@ pub unsafe fn Evaluate_Object(
             || (!(unsafe {
                 CCPtr_TeamClass_::Is_Valid(&raw const (*(this as *mut FootClass)).Team)
             })))
-            && (((*(unsafe { CCPtr_HouseClass_::operator_arrow(&raw const (*this).House) }))
-                .IsHuman
+            && (((*(unsafe { CCPtr_HouseClass_::operator_arrow(&raw const (*this).House) })).get_IsHuman()
                 != 0)
                 || (((*(unsafe {
                     CCPtr_HouseClass_::operator_arrow(&raw const (*this).House)
-                }))
-                .IsPlayerControl
+                })).get_IsPlayerControl()
                     != 0)
                     && (((*std::cell::LazyCell::force_mut(&mut *&raw mut Session_92)).Type
                         as i32)
@@ -7372,10 +11527,9 @@ pub unsafe fn Evaluate_Object(
             (unsafe { BEnd_71(0) });
             return (false);
         }
-        if ((((*(unsafe { CCPtr_HouseClass_::operator_arrow(&raw const (*this).House) })).IsHuman
+        if ((((*(unsafe { CCPtr_HouseClass_::operator_arrow(&raw const (*this).House) })).get_IsHuman()
             != 0)
-            || (((*(unsafe { CCPtr_HouseClass_::operator_arrow(&raw const (*this).House) }))
-                .IsPlayerControl
+            || (((*(unsafe { CCPtr_HouseClass_::operator_arrow(&raw const (*this).House) })).get_IsPlayerControl()
                 != 0)
                 && (((*std::cell::LazyCell::force_mut(&mut *&raw mut Session_92)).Type as i32)
                     == (GameEnum_GAME_NORMAL as i32))))
@@ -7399,7 +11553,7 @@ pub unsafe fn Evaluate_Object(
             'switch: {
                 match { (otype as i32) } {
                     __v if __v == (RTTIType_RTTI_UNIT as i32) => {
-                        if !((*(tclass as *const UnitTypeClass)).IsToHarvest != 0) {
+                        if !((*(tclass as *const UnitTypeClass)).get_IsToHarvest() != 0) {
                             (unsafe { BEnd_71(0) });
                             return (false);
                         }
@@ -7561,7 +11715,7 @@ pub unsafe fn Evaluate_Cell(
         mut value: *mut i32,
         mut zone: i32,
     ) -> bool {
-        assert!(((*this).IsActive != 0));
+        assert!(((*this).get_IsActive() != 0));
         (unsafe { BStart_70(1) });
         (*object) = std::ptr::null();
         (*value) = 0;
@@ -7658,7 +11812,7 @@ pub unsafe fn Evaluate_Just_Cell(this: *const Self, mut cell: i16) -> i32 {
         if (((unsafe { AbstractClass::What_Am_I(this as *mut AbstractClass) }) as i32) == (RTTIType_RTTI_VESSEL as i32)) {
             return (0);
         }
-        if ((*(unsafe { CCPtr_HouseClass_::operator_arrow(&raw const (*this).House) })).IsHuman
+        if ((*(unsafe { CCPtr_HouseClass_::operator_arrow(&raw const (*this).House) })).get_IsHuman()
             != 0)
         {
             (unsafe { BEnd_71(2) });
@@ -7668,8 +11822,7 @@ pub unsafe fn Evaluate_Just_Cell(this: *const Self, mut cell: i16) -> i32 {
             CCPtr_HouseClass_::operator_arrow(&raw const (*this).House)
         }))
         .Difficulty)
-            as usize]
-            .IsWallDestroyer
+            as usize].get_IsWallDestroyer()
             != 0)
         {
             (unsafe { BEnd_71(2) });
@@ -7683,7 +11836,7 @@ pub unsafe fn Evaluate_Just_Cell(this: *const Self, mut cell: i16) -> i32 {
         })) as *mut CellClass)
             .cast_const();
         if (((*cellptr).Overlay as i32) == (OverlayType_OVERLAY_NONE as i32))
-            || (!((*(unsafe { OverlayTypeClass::As_Reference((*cellptr).Overlay) })).IsWall != 0))
+            || (!((*(unsafe { OverlayTypeClass::As_Reference((*cellptr).Overlay) })).get_IsWall() != 0))
         {
             (unsafe { BEnd_71(2) });
             return (0);
@@ -7705,12 +11858,12 @@ pub unsafe fn Evaluate_Just_Cell(this: *const Self, mut cell: i16) -> i32 {
             return (0);
         }
         if (!(((*(*ttype).PrimaryWeapon).Bullet).is_null()))
-            && (!((*(*(*ttype).PrimaryWeapon).Bullet).IsAntiGround != 0))
+            && (!((*(*(*ttype).PrimaryWeapon).Bullet).get_IsAntiGround() != 0))
         {
             (unsafe { BEnd_71(2) });
             return (0);
         }
-        if !((*(*(*ttype).PrimaryWeapon).WarheadPtr).IsWallDestroyer != 0) {
+        if !((*(*(*ttype).PrimaryWeapon).WarheadPtr).get_IsWallDestroyer() != 0) {
             (unsafe { BEnd_71(2) });
             return (0);
         }
@@ -7736,7 +11889,7 @@ pub unsafe fn Is_Cloaked_72(
         mut check_invisible: bool,
     ) -> bool {
         let is_invisible: bool = (check_invisible)
-            && ((*(unsafe { TechnoClass::Techno_Type_Class(this as *mut TechnoClass) })).IsInvisible != 0);
+            && ((*(unsafe { TechnoClass::Techno_Type_Class(this as *mut TechnoClass) })).get_IsInvisible() != 0);
         return (!(unsafe {
             HouseClass::Is_Ally_7(
                 &raw const (*(unsafe {
@@ -7753,7 +11906,7 @@ pub unsafe fn Is_Cloaked_73(
         mut check_invisible: bool,
     ) -> bool {
         let is_invisible: bool = (check_invisible)
-            && ((*(unsafe { TechnoClass::Techno_Type_Class(this as *mut TechnoClass) })).IsInvisible != 0);
+            && ((*(unsafe { TechnoClass::Techno_Type_Class(this as *mut TechnoClass) })).get_IsInvisible() != 0);
         return (!(unsafe {
             HouseClass::Is_Ally_4(
                 &raw const (*(unsafe {
@@ -7770,7 +11923,7 @@ pub unsafe fn Is_Cloaked_74(
         mut check_invisible: bool,
     ) -> bool {
         let is_invisible: bool = (check_invisible)
-            && ((*(unsafe { TechnoClass::Techno_Type_Class(this as *mut TechnoClass) })).IsInvisible != 0);
+            && ((*(unsafe { TechnoClass::Techno_Type_Class(this as *mut TechnoClass) })).get_IsInvisible() != 0);
         return (!(unsafe {
             HouseClass::Is_Ally_6(
                 &raw const (*(unsafe {
@@ -7782,7 +11935,7 @@ pub unsafe fn Is_Cloaked_74(
         })) && ((((*this).Cloak as i32) == (CloakType_CLOAKED as i32)) || (is_invisible));
     }
 pub unsafe fn Greatest_Threat(this: *const Self, mut method: ThreatType) -> u16 {
-        assert!(((*this).IsActive != 0));
+        assert!(((*this).get_IsActive() != 0));
         (unsafe { BStart_70(3) });
         let mut bestobject: *const ObjectClass = std::ptr::null();
         let mut bestval: i32 = -1_i32;
@@ -7810,7 +11963,7 @@ pub unsafe fn Greatest_Threat(this: *const Self, mut method: ThreatType) -> u16 
         }
         if (((unsafe { AbstractClass::What_Am_I(this as *mut AbstractClass) }) as i32) == (RTTIType_RTTI_INFANTRY as i32))
         {
-            if ((*(*(this as *mut InfantryClass)).Class).IsDog != 0)
+            if ((*(*(this as *mut InfantryClass)).Class).get_IsDog() != 0)
                 || ((unsafe { TechnoClass::Combat_Damage(this as *mut TechnoClass, -1_i32) }) < (0))
             {
                 method = (unsafe {
@@ -8380,8 +12533,8 @@ pub unsafe fn Greatest_Threat(this: *const Self, mut method: ThreatType) -> u16 
         return (0_u16);
     }
 pub unsafe fn Clicked_As_Target(this: *mut Self, mut house: HousesType, mut count: i32) {
-        assert!(((*this).IsActive != 0));
-        (*this).FlashCount = (count as u32);
+        assert!(((*this).get_IsActive() != 0));
+        (*this).set_FlashCount( (count as u32));
         if ((house as i32) < (HousesType_HOUSE_COUNT as i32)) {
             (*this).FlashCountPerPlayer[(house) as usize] = (count as u32);
         } else {
@@ -8397,9 +12550,9 @@ pub unsafe fn Clicked_As_Target(this: *mut Self, mut house: HousesType, mut coun
         }
     }
 pub unsafe fn AI(this: *mut Self) {
-        assert!(((*this).IsActive != 0));
-        if ((*this).IsInRecoilState != 0) {
-            (*this).IsInRecoilState = (false as u32);
+        assert!(((*this).get_IsActive() != 0));
+        if ((*this).get_IsInRecoilState() != 0) {
+            (*this).set_IsInRecoilState( (false as u32));
             (unsafe { TechnoClass::Mark(this as *mut TechnoClass, MarkType_MARK_CHANGE_REDRAW) });
         }
         if (unsafe { ObjectClass::Is_Selected_By_Player(this as *mut ObjectClass) }) {
@@ -8421,7 +12574,7 @@ pub unsafe fn AI(this: *mut Self) {
         }
         (unsafe { CargoClass::AI(this as *mut CargoClass) });
         (unsafe { DoorClass::AI(this as *mut DoorClass) });
-        if (!((*this).IsActive != 0))
+        if (!((*this).get_IsActive() != 0))
             || ((((*this).Height) > (0))
                 && (((unsafe { AbstractClass::What_Am_I(this as *mut AbstractClass) }) as i32)
                     != (RTTIType_RTTI_AIRCRAFT as i32)))
@@ -8429,7 +12582,7 @@ pub unsafe fn AI(this: *mut Self) {
             return;
         }
         (unsafe { DoorClass::AI(this as *mut DoorClass) });
-        if (((*(unsafe { TechnoClass::Techno_Type_Class((this).cast_const()) })).IsSelfHealing
+        if (((*(unsafe { TechnoClass::Techno_Type_Class((this).cast_const()) })).get_IsSelfHealing()
             != 0)
             && (((*std::cell::LazyCell::force_mut(&mut *&raw mut Frame_53))
                 % (((*std::cell::LazyCell::force_mut(&mut *&raw mut Rule_91)).RepairRate)
@@ -8449,8 +12602,7 @@ pub unsafe fn AI(this: *mut Self) {
             (unsafe { TechnoClass::Mark(this as *mut TechnoClass, MarkType_MARK_CHANGE) });
         }
         (unsafe { TechnoClass::Cloaking_AI(this as *mut TechnoClass) });
-        if (((!((*(unsafe { CCPtr_HouseClass_::operator_arrow(&raw const (*this).House) }))
-            .IsHuman
+        if (((!((*(unsafe { CCPtr_HouseClass_::operator_arrow(&raw const (*this).House) })).get_IsHuman()
             != 0))
             && (!(unsafe { As_Techno_165((*this).TarCom) }).is_null()))
             && (unsafe {
@@ -8521,7 +12673,7 @@ pub unsafe fn AI(this: *mut Self) {
         }
     }
 pub unsafe fn Cloaking_AI(this: *mut Self) {
-        if ((*this).IsCloakable != 0) {
+        if ((*this).get_IsCloakable() != 0) {
             if (((*this).Cloak as i32) == (CloakType_UNCLOAKED as i32)) {
                 (unsafe { StageClass::Graphic_Logic(&raw mut (*this).CloakingDevice) });
                 if (unsafe { TechnoClass::Is_Ready_To_Cloak((this).cast_const()) }) {
@@ -8661,8 +12813,7 @@ pub unsafe fn Cloaking_AI(this: *mut Self) {
                                                 CCPtr_HouseClass_::operator_arrow(
                                                     &raw const (*this).House,
                                                 )
-                                            }))
-                                            .IsHuman
+                                            })).get_IsHuman()
                                                 != 0))
                                         {
                                             (unsafe { ObjectClass::Scatter_28(this as *mut ObjectClass, 0_u32, true) });
@@ -8690,7 +12841,7 @@ pub unsafe fn Is_Ready_To_Cloak(this: *const Self) -> bool {
         {
             return (false);
         }
-        if (!((*this).IsCloakable != 0)) || (!(unsafe { TechnoClass::Is_Allowed_To_Recloak(this as *mut TechnoClass) }))
+        if (!((*this).get_IsCloakable() != 0)) || (!(unsafe { TechnoClass::Is_Allowed_To_Recloak(this as *mut TechnoClass) }))
         {
             return (false);
         }
@@ -8716,19 +12867,17 @@ pub unsafe fn Is_Ready_To_Cloak(this: *const Self) -> bool {
         return (true);
     }
 pub unsafe fn Select(this: *mut Self, mut allow_mixed: bool) -> bool {
-        assert!(((*this).IsActive != 0));
+        assert!(((*this).get_IsActive() != 0));
         if ((!(unsafe {
             TechnoClass::Is_Discovered_By_Player((this).cast_const(), std::ptr::null_mut())
-        })) && (!((*(unsafe { CCPtr_HouseClass_::operator_arrow(&raw const (*this).House) }))
-            .IsPlayerControl
+        })) && (!((*(unsafe { CCPtr_HouseClass_::operator_arrow(&raw const (*this).House) })).get_IsPlayerControl()
             != 0)))
             && (!(*std::cell::LazyCell::force_mut(&mut *&raw mut Debug_Unshroud_49)))
         {
             return (false);
         }
         if (unsafe { RadioClass::Select(this as *mut RadioClass, allow_mixed) }) {
-            if ((*(unsafe { CCPtr_HouseClass_::operator_arrow(&raw const (*this).House) }))
-                .IsPlayerControl
+            if ((*(unsafe { CCPtr_HouseClass_::operator_arrow(&raw const (*this).House) })).get_IsPlayerControl()
                 != 0)
                 && (*std::cell::LazyCell::force_mut(&mut *&raw mut AllowVoice_51))
             {
@@ -8739,7 +12888,7 @@ pub unsafe fn Select(this: *mut Self, mut allow_mixed: bool) -> bool {
         return (false);
     }
 pub unsafe fn Can_Fire(this: *const Self, mut target: u16, mut which: i32) -> FireErrorType {
-        assert!(((*this).IsActive != 0));
+        assert!(((*this).get_IsActive() != 0));
         if !(unsafe { Target_Legal_157(target) }) {
             return (FireErrorType_FIRE_ILLEGAL);
         }
@@ -8756,7 +12905,7 @@ pub unsafe fn Can_Fire(this: *const Self, mut target: u16, mut which: i32) -> Fi
         {
             return (FireErrorType_FIRE_CANT);
         }
-        if ((*this).IsFalling != 0) {
+        if ((*this).get_IsFalling() != 0) {
             return (FireErrorType_FIRE_CANT);
         }
         let mut weapon: *const WeaponTypeClass = (if ((which) == (0)) {
@@ -8770,7 +12919,7 @@ pub unsafe fn Can_Fire(this: *const Self, mut target: u16, mut which: i32) -> Fi
         if (((!((object).is_null()))
             && (((unsafe { AbstractClass::What_Am_I(&raw const (*(object as *const AbstractClass))) }) as i32)
                 == (RTTIType_RTTI_AIRCRAFT as i32)))
-            && (!((*(*weapon).Bullet).IsAntiAircraft != 0)))
+            && (!((*(*weapon).Bullet).get_IsAntiAircraft() != 0)))
             && (((*(object as *mut AircraftClass)).Height) > (0))
         {
             return (FireErrorType_FIRE_CANT);
@@ -8786,11 +12935,11 @@ pub unsafe fn Can_Fire(this: *const Self, mut target: u16, mut which: i32) -> Fi
                         VesselClass::to_VesselType(&raw const (*(object as *mut VesselClass)))
                     }) as i32)
                         != (VesselType_VESSEL_MISSILESUB as i32)))))
-            && (!((*(*weapon).Bullet).IsAntiGround != 0))
+            && (!((*(*weapon).Bullet).get_IsAntiGround() != 0))
         {
             return (FireErrorType_FIRE_CANT);
         }
-        if (unsafe { Is_Target_Cell_169(target) }) && (!((*(*weapon).Bullet).IsAntiGround != 0)) {
+        if (unsafe { Is_Target_Cell_169(target) }) && (!((*(*weapon).Bullet).get_IsAntiGround() != 0)) {
             return (FireErrorType_FIRE_CANT);
         }
         if ((unsafe { CDTimerClass_FrameTimerClass_::to_u32(&raw const (*this).Arm) }) != (0_u32)) {
@@ -8805,7 +12954,7 @@ pub unsafe fn Can_Fire(this: *const Self, mut target: u16, mut which: i32) -> Fi
         if (((*this).Cloak as i32) != (CloakType_UNCLOAKED as i32)) {
             if (((unsafe { AbstractClass::What_Am_I(this as *mut AbstractClass) }) as i32)
                 == (RTTIType_RTTI_INFANTRY as i32))
-                && ((*(*(this as *mut InfantryClass)).Class).IsCivilian != 0)
+                && ((*(*(this as *mut InfantryClass)).Class).get_IsCivilian() != 0)
             {
                 return (FireErrorType_FIRE_OK);
             }
@@ -8814,7 +12963,7 @@ pub unsafe fn Can_Fire(this: *const Self, mut target: u16, mut which: i32) -> Fi
         return (FireErrorType_FIRE_OK);
     }
 pub unsafe fn Stun(this: *mut Self) {
-        assert!(((*this).IsActive != 0));
+        assert!(((*this).get_IsActive() != 0));
         (unsafe { TechnoClass::Assign_Target(this as *mut TechnoClass, (0_u16)) });
         (unsafe { TechnoClass::Assign_Destination(this as *mut TechnoClass, (0_u16)) });
         (unsafe { RadioClass::Transmit_Message_17(this as *mut RadioClass, RadioMessageType_RADIO_OVER_OUT) });
@@ -8822,7 +12971,7 @@ pub unsafe fn Stun(this: *mut Self) {
         (unsafe { Unselect_All_Players_170() });
     }
 pub unsafe fn Assign_Target(this: *mut Self, mut target: u16) {
-        assert!(((*this).IsActive != 0));
+        assert!(((*this).get_IsActive() != 0));
         if ((target as i32) == ((*this).TarCom as i32)) {
             return;
         }
@@ -8834,7 +12983,7 @@ pub unsafe fn Assign_Target(this: *mut Self, mut target: u16) {
             } else {
                 let mut object: *mut ObjectClass = (unsafe { As_Object_159(target) });
                 if (!((object).is_null()))
-                    && ((((*object).IsActive as i32) == (false as i32))
+                    && ((((*object).get_IsActive() as i32) == (false as i32))
                         || (((*object).Strength as i32) == (0)))
                 {
                     target = (0_u16);
@@ -8844,7 +12993,7 @@ pub unsafe fn Assign_Target(this: *mut Self, mut target: u16) {
         (*this).TarCom = target;
     }
 pub unsafe fn Rearm_Delay(this: *const Self, mut second: bool, mut which: i32) -> i32 {
-        assert!(((*this).IsActive != 0));
+        assert!(((*this).get_IsActive() != 0));
         if (((unsafe { AbstractClass::What_Am_I(this as *mut AbstractClass) }) as i32) == (RTTIType_RTTI_BUILDING as i32))
             && (((*this).Ammo) > (1))
         {
@@ -8887,7 +13036,7 @@ pub unsafe fn Electric_Zap(
         }
         if (((unsafe { AbstractClass::What_Am_I(this as *mut AbstractClass) }) as i32) == (RTTIType_RTTI_BUILDING as i32))
         {
-            (*(this as *mut BuildingClass)).IsCharging = (false as u32);
+            (*(this as *mut BuildingClass)).set_IsCharging( (false as u32));
         }
         let mut gonnadraw: bool = false;
         if ((*std::cell::LazyCell::force_mut(&mut *&raw mut SpecialDialog_73)) == (0)) {
@@ -9012,7 +13161,7 @@ pub unsafe fn Electric_Zap(
         return (gonnadraw);
     }
 pub unsafe fn Fire_At(this: *mut Self, mut target: u16, mut which: i32) -> *mut BulletClass {
-        assert!(((*this).IsActive != 0));
+        assert!(((*this).get_IsActive() != 0));
         let mut bullet: *mut BulletClass = std::ptr::null_mut();
         let mut dir: DirType = 0_u8;
         let mut target_coord: u32 = 0_u32;
@@ -9042,9 +13191,9 @@ pub unsafe fn Fire_At(this: *mut Self, mut target: u16, mut which: i32) -> *mut 
             target_coord = (unsafe { As_Coord_164(target) });
         }
         fire_coord = (unsafe { TechnoClass::Fire_Coord((this).cast_const(), which) });
-        if (((*btype).ROT) != (0)) || ((*btype).IsDropping != 0) {
+        if (((*btype).ROT) != (0)) || ((*btype).get_IsDropping() != 0) {
             dir = (unsafe { TechnoClass::Fire_Direction((this).cast_const()) });
-            if ((*btype).IsDropping != 0) {
+            if ((*btype).get_IsDropping() != 0) {
                 fire_coord = (unsafe { ObjectClass::Center_Coord(this as *mut ObjectClass) });
             }
         } else {
@@ -9064,7 +13213,7 @@ pub unsafe fn Fire_At(this: *mut Self, mut target: u16, mut which: i32) -> *mut 
             });
         }
         let mut firespeed: i32 = (*weapon).MaxSpeed;
-        if ((*weapon).IsTurboBoosted != 0) && (unsafe { Is_Target_Aircraft_180(target) }) {
+        if ((*weapon).get_IsTurboBoosted() != 0) && (unsafe { Is_Target_Aircraft_180(target) }) {
             firespeed *= (*std::cell::LazyCell::force_mut(&mut *&raw mut Rule_91)).TurboBoost;
         }
         bullet = {
@@ -9082,9 +13231,9 @@ pub unsafe fn Fire_At(this: *mut Self, mut target: u16, mut which: i32) -> *mut 
         };
         if !((bullet).is_null()) {
             if (unsafe { ObjectClass::Is_Foot(this as *mut ObjectClass) })
-                && ((*(this as *const FootClass)).IsDriving != 0)
+                && ((*(this as *const FootClass)).get_IsDriving() != 0)
             {
-                (*bullet).IsInaccurate = (true as u32);
+                (*bullet).set_IsInaccurate( (true as u32));
             }
             if (unsafe { ObjectClass::Unlimbo_33(&raw mut (*(bullet as *mut ObjectClass)), fire_coord, dir) }) {
             } else {
@@ -9095,19 +13244,19 @@ pub unsafe fn Fire_At(this: *mut Self, mut target: u16, mut which: i32) -> *mut 
                     }
                 };
             }
-            if ((*tclass).IsTurretEquipped != 0) {
-                (*this).IsInRecoilState = (true as u32);
+            if ((*tclass).get_IsTurretEquipped() != 0) {
+                (*this).set_IsInRecoilState( (true as u32));
                 (unsafe { TechnoClass::Mark(this as *mut TechnoClass, MarkType_MARK_CHANGE_REDRAW) });
             }
             (unsafe {
                 let _set: u32 = ((unsafe {
-                    let _second: bool = ((*this).IsSecondShot != 0);
+                    let _second: bool = ((*this).get_IsSecondShot() != 0);
                     TechnoClass::Rearm_Delay((this).cast_const(), _second, which)
                 }) as u32);
                 CDTimerClass_FrameTimerClass_::operator_assign_6(&raw mut (*this).Arm, _set)
             });
             if (unsafe { TechnoTypeClass::Is_Two_Shooter(&raw const (*tclass)) }) {
-                (*this).IsSecondShot = ((((*this).IsSecondShot as i32) == (false as i32)) as u32);
+                (*this).set_IsSecondShot( ((((*this).get_IsSecondShot() as i32) == (false as i32)) as u32));
             }
             let mut a: AnimType = (*weapon).Anim;
             'switch: {
@@ -9155,7 +13304,7 @@ pub unsafe fn Fire_At(this: *mut Self, mut target: u16, mut which: i32) -> *mut 
                     (unsafe { AnimClass::Attach_To(&raw mut (*anim), this) });
                 }
             }
-            if ((*weapon).IsElectric != 0) {
+            if ((*weapon).get_IsElectric() != 0) {
                 (*this).ElectricZapDelay = 3;
                 (*this).ElectricZapTarget = target_coord;
                 (*this).ElectricZapWhich = which;
@@ -9169,7 +13318,7 @@ pub unsafe fn Fire_At(this: *mut Self, mut target: u16, mut which: i32) -> *mut 
                     && (((unsafe { AbstractClass::What_Am_I(this as *mut AbstractClass) }) as i32)
                         == (RTTIType_RTTI_BUILDING as i32))
                 {
-                    (*(this as *mut BuildingClass)).IsCharged = (false as u32);
+                    (*(this as *mut BuildingClass)).set_IsCharged( (false as u32));
                 }
                 let mut tech: *mut TechnoClass = (unsafe { As_Techno_165(target) });
                 if !((tech).is_null()) {
@@ -9192,7 +13341,7 @@ pub unsafe fn Fire_At(this: *mut Self, mut target: u16, mut which: i32) -> *mut 
             if !(obj).is_null() {
                 let mut tgt_owner: HousesType = (unsafe { (*obj).Owner() });
                 let mut player: *mut HouseClass = (unsafe { HouseClass::As_Pointer(tgt_owner) });
-                if (!((player).is_null())) && ((*player).IsHuman != 0) {
+                if (!((player).is_null())) && ((*player).get_IsHuman() != 0) {
                     if ((!(unsafe {
                         TechnoClass::Is_Owned_By_Player((this).cast_const(), player)
                     })) && (!(unsafe {
@@ -9234,7 +13383,7 @@ pub unsafe fn Fire_At(this: *mut Self, mut target: u16, mut which: i32) -> *mut 
                     }
                 }
             }
-            if ((*weapon).IsElectric != 0) {
+            if ((*weapon).get_IsElectric() != 0) {
                 (unsafe { BulletClass::AI(&raw mut (*bullet)) });
             }
         }
@@ -9246,7 +13395,7 @@ pub unsafe fn Player_Assign_Mission(
         mut target: u16,
         mut destination: u16,
     ) {
-        assert!(((*this).IsActive != 0));
+        assert!(((*this).get_IsActive() != 0));
         if (*std::cell::LazyCell::force_mut(&mut *&raw mut AllowVoice_51)) {
             if ((mission as i32) == (MissionType_MISSION_ATTACK as i32)) {
                 (unsafe { TechnoClass::Response_Attack(this as *mut TechnoClass) });
@@ -9290,8 +13439,7 @@ pub unsafe fn Player_Assign_Mission(
                     operator_eq_54(_lvalue, &(*this).House)
                 }) {
                     if ((mission as i32) == (MissionType_MISSION_MOVE as i32))
-                        && ((*(*std::cell::LazyCell::force_mut(&mut *&raw mut PlayerPtr_88)))
-                            .IsQueuedMovementToggle
+                        && ((*(*std::cell::LazyCell::force_mut(&mut *&raw mut PlayerPtr_88))).get_IsQueuedMovementToggle()
                             != 0)
                     {
                         mission = MissionType_MISSION_QMOVE;
@@ -9309,7 +13457,7 @@ pub unsafe fn Player_Assign_Mission(
         }
     }
 pub unsafe fn What_Action_20(this: *const Self, mut object: *const ObjectClass) -> ActionType {
-        assert!(((*this).IsActive != 0));
+        assert!(((*this).get_IsActive() != 0));
         if !((object).is_null()) {
             if (((object) == (this as *const ObjectClass))
                 && ((unsafe {
@@ -9319,8 +13467,7 @@ pub unsafe fn What_Action_20(this: *const Self, mut object: *const ObjectClass) 
                         )),
                     )
                 }) == (1)))
-                && ((*(unsafe { CCPtr_HouseClass_::operator_arrow(&raw const (*this).House) }))
-                    .IsPlayerControl
+                && ((*(unsafe { CCPtr_HouseClass_::operator_arrow(&raw const (*this).House) })).get_IsPlayerControl()
                     != 0)
             {
                 return (ActionType_ACTION_SELF);
@@ -9328,8 +13475,7 @@ pub unsafe fn What_Action_20(this: *const Self, mut object: *const ObjectClass) 
             let mut altdown: bool = (unsafe { DLL_Export_Get_Input_Key_State_186(1) });
             let mut ctrldown: bool = (unsafe { DLL_Export_Get_Input_Key_State_186(2) });
             let mut shiftdown: bool = (unsafe { DLL_Export_Get_Input_Key_State_186(3) });
-            if ((((*(unsafe { CCPtr_HouseClass_::operator_arrow(&raw const (*this).House) }))
-                .IsPlayerControl
+            if ((((*(unsafe { CCPtr_HouseClass_::operator_arrow(&raw const (*this).House) })).get_IsPlayerControl()
                 != 0)
                 && (ctrldown))
                 && (altdown))
@@ -9338,8 +13484,7 @@ pub unsafe fn What_Action_20(this: *const Self, mut object: *const ObjectClass) 
                 return (ActionType_ACTION_GUARD_AREA);
             }
             if altdown {
-                if ((*(unsafe { CCPtr_HouseClass_::operator_arrow(&raw const (*this).House) }))
-                    .IsPlayerControl
+                if ((*(unsafe { CCPtr_HouseClass_::operator_arrow(&raw const (*this).House) })).get_IsPlayerControl()
                     != 0)
                     && (unsafe { TechnoClass::Can_Player_Move(this as *mut TechnoClass) })
                 {
@@ -9347,7 +13492,7 @@ pub unsafe fn What_Action_20(this: *const Self, mut object: *const ObjectClass) 
                 }
             }
             let mut is_a_loaner: bool = (unsafe { ObjectClass::Is_Techno(&raw const (*(object as *const ObjectClass))) })
-                && ((*(object as *mut TechnoClass)).IsALoaner != 0);
+                && ((*(object as *mut TechnoClass)).get_IsALoaner() != 0);
             if shiftdown {
                 if !(is_a_loaner) {
                     return (ActionType_ACTION_TOGGLE_SELECT);
@@ -9357,7 +13502,7 @@ pub unsafe fn What_Action_20(this: *const Self, mut object: *const ObjectClass) 
                 (unsafe { TechnoClass::Techno_Type_Class(this as *mut TechnoClass) }).cast_const();
             if (((unsafe { TechnoClass::Is_Weapon_Equipped(this as *mut TechnoClass) })
                 && (!(((*(*ttype).PrimaryWeapon).Bullet).is_null())))
-                && ((*(*(*ttype).PrimaryWeapon).Bullet).IsSubSurface != 0))
+                && ((*(*(*ttype).PrimaryWeapon).Bullet).get_IsSubSurface() != 0))
                 && (((unsafe {
                     CellClass::Land_Type(
                         &raw const (*(unsafe {
@@ -9371,8 +13516,7 @@ pub unsafe fn What_Action_20(this: *const Self, mut object: *const ObjectClass) 
                     != (LandType_LAND_WATER as i32))
             {
             } else {
-                if (((*(unsafe { CCPtr_HouseClass_::operator_arrow(&raw const (*this).House) }))
-                    .IsPlayerControl
+                if (((*(unsafe { CCPtr_HouseClass_::operator_arrow(&raw const (*this).House) })).get_IsPlayerControl()
                     != 0)
                     && ((ctrldown)
                         || (!(unsafe {
@@ -9385,8 +13529,7 @@ pub unsafe fn What_Action_20(this: *const Self, mut object: *const ObjectClass) 
                             )
                         }))))
                     && (((ctrldown)
-                        || ((*(unsafe { ObjectClass::Class_Of(&raw const (*(object as *const ObjectClass))) }))
-                            .IsLegalTarget
+                        || ((*(unsafe { ObjectClass::Class_Of(&raw const (*(object as *const ObjectClass))) })).get_IsLegalTarget()
                             != 0))
                         || (((*std::cell::LazyCell::force_mut(&mut *&raw mut Rule_91))
                             .IsTreeTarget)
@@ -9397,8 +13540,8 @@ pub unsafe fn What_Action_20(this: *const Self, mut object: *const ObjectClass) 
                     if (unsafe { TechnoClass::Is_Weapon_Equipped(this as *mut TechnoClass) })
                         || ((((unsafe { AbstractClass::What_Am_I(this as *mut AbstractClass) }) as i32)
                             == (RTTIType_RTTI_INFANTRY as i32))
-                            && (((*(ttype as *const InfantryTypeClass)).IsBomber != 0)
-                                || ((*(ttype as *const InfantryTypeClass)).IsCapture != 0)))
+                            && (((*(ttype as *const InfantryTypeClass)).get_IsBomber() != 0)
+                                || ((*(ttype as *const InfantryTypeClass)).get_IsCapture() != 0)))
                     {
                         let mut primary: i32 = (unsafe {
                             TechnoClass::What_Weapon_Should_I_Use(this as *mut TechnoClass,
@@ -9413,7 +13556,7 @@ pub unsafe fn What_Action_20(this: *const Self, mut object: *const ObjectClass) 
                         if ((((unsafe { AbstractClass::What_Am_I(&raw const (*(object as *const AbstractClass))) }) as i32)
                             != (RTTIType_RTTI_AIRCRAFT as i32))
                             || ((!((weapon).is_null()))
-                                && ((*(*weapon).Bullet).IsAntiAircraft != 0)))
+                                && ((*(*weapon).Bullet).get_IsAntiAircraft() != 0)))
                             || ((unsafe { ObjectClass::Is_Techno(&raw const (*(object as *const ObjectClass))) })
                                 && (((*(object as *mut TechnoClass)).Height) == (0)))
                         {
@@ -9427,7 +13570,7 @@ pub unsafe fn What_Action_20(this: *const Self, mut object: *const ObjectClass) 
                                 }) || ((((((unsafe { AbstractClass::What_Am_I(this as *mut AbstractClass) })
                                     as i32)
                                     == (RTTIType_RTTI_INFANTRY as i32))
-                                    && ((*(*(this as *mut InfantryClass)).Class).IsCapture != 0))
+                                    && ((*(*(this as *mut InfantryClass)).Class).get_IsCapture() != 0))
                                     && (((unsafe { AbstractClass::What_Am_I(&raw const (*(object as *const AbstractClass))) })
                                         as i32)
                                         == (RTTIType_RTTI_BUILDING as i32)))
@@ -9447,15 +13590,14 @@ pub unsafe fn What_Action_20(this: *const Self, mut object: *const ObjectClass) 
                 }
             }
             if ((!(unsafe { TechnoClass::Is_Weapon_Equipped(this as *mut TechnoClass) }))
-                || (!((*(unsafe { CCPtr_HouseClass_::operator_arrow(&raw const (*this).House) }))
-                    .IsPlayerControl
+                || (!((*(unsafe { CCPtr_HouseClass_::operator_arrow(&raw const (*this).House) })).get_IsPlayerControl()
                     != 0)))
                 || (((unsafe { (*object).Owner() }) as i32)
                     == ((unsafe { (*this).Owner() }) as i32))
             {
                 if (((!(is_a_loaner))
                     || (!(unsafe { TechnoClass::Is_Owned_By_Player(this as *mut TechnoClass, std::ptr::null_mut()) })))
-                    && ((*(unsafe { ObjectClass::Class_Of(&raw const (*(object as *const ObjectClass))) })).IsSelectable
+                    && ((*(unsafe { ObjectClass::Class_Of(&raw const (*(object as *const ObjectClass))) })).get_IsSelectable()
                         != 0))
                     && ((!(unsafe { ObjectClass::Is_Selected_By_Player(&raw const (*(object as *const ObjectClass))) }))
                         || ((unsafe {
@@ -9474,7 +13616,7 @@ pub unsafe fn What_Action_20(this: *const Self, mut object: *const ObjectClass) 
         return (ActionType_ACTION_NONE);
     }
 pub unsafe fn What_Action_19(this: *const Self, mut cell: i16) -> ActionType {
-        assert!(((*this).IsActive != 0));
+        assert!(((*this).get_IsActive() != 0));
         let mut cellptr: *const CellClass = (&mut (*(unsafe {
             MapClass::operator_index_2(
                 &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut Map_86)),
@@ -9493,15 +13635,14 @@ pub unsafe fn What_Action_19(this: *const Self, mut cell: i16) -> ActionType {
         if (((unsafe { AbstractClass::What_Am_I(this as *mut AbstractClass) }) as i32) == (RTTIType_RTTI_VESSEL as i32)) {
             let mut weapon: *const WeaponTypeClass =
                 (*(*(this as *mut VesselClass)).Class).PrimaryWeapon;
-            if (!(weapon).is_null()) && ((*(*weapon).Bullet).IsSubSurface != 0) {
+            if (!(weapon).is_null()) && ((*(*weapon).Bullet).get_IsSubSurface() != 0) {
                 ctrldown = false;
             }
         }
         if (((*cellptr).Overlay as i32) != (OverlayType_OVERLAY_NONE as i32)) {
             optr = (unsafe { OverlayTypeClass::As_Reference((*cellptr).Overlay) });
         }
-        if (((((*(unsafe { CCPtr_HouseClass_::operator_arrow(&raw const (*this).House) }))
-            .IsPlayerControl
+        if (((((*(unsafe { CCPtr_HouseClass_::operator_arrow(&raw const (*this).House) })).get_IsPlayerControl()
             != 0)
             && (ctrldown))
             && (altdown))
@@ -9510,18 +13651,17 @@ pub unsafe fn What_Action_19(this: *const Self, mut cell: i16) -> ActionType {
         {
             return (ActionType_ACTION_GUARD_AREA);
         }
-        if (((*(unsafe { CCPtr_HouseClass_::operator_arrow(&raw const (*this).House) }))
-            .IsPlayerControl
+        if (((*(unsafe { CCPtr_HouseClass_::operator_arrow(&raw const (*this).House) })).get_IsPlayerControl()
             != 0)
             && (!(((*(unsafe { TechnoClass::Techno_Type_Class(this as *mut TechnoClass) })).PrimaryWeapon).is_null())))
-            && ((ctrldown) || ((!(optr).is_null()) && ((*optr).IsLegalTarget != 0)))
+            && ((ctrldown) || ((!(optr).is_null()) && ((*optr).get_IsLegalTarget() != 0)))
         {
             let mut whead: *const WarheadTypeClass =
                 (*(*(unsafe { TechnoClass::Techno_Type_Class(this as *mut TechnoClass) })).PrimaryWeapon).WarheadPtr;
             if ((optr).is_null())
-                || (((*optr).IsWall != 0)
-                    && (((*whead).IsWallDestroyer != 0)
-                        || (((*whead).IsWoodDestroyer != 0) && ((*optr).IsWooden != 0))))
+                || (((*optr).get_IsWall() != 0)
+                    && (((*whead).get_IsWallDestroyer() != 0)
+                        || (((*whead).get_IsWoodDestroyer() != 0) && ((*optr).get_IsWooden() != 0))))
             {
                 let mut primary: i32 = (unsafe {
                     TechnoClass::What_Weapon_Should_I_Use(this as *mut TechnoClass, (unsafe { As_Target_166(cell) }))
@@ -9539,8 +13679,7 @@ pub unsafe fn What_Action_19(this: *const Self, mut cell: i16) -> ActionType {
                 }
             }
         }
-        if ((*(unsafe { CCPtr_HouseClass_::operator_arrow(&raw const (*this).House) }))
-            .IsPlayerControl
+        if ((*(unsafe { CCPtr_HouseClass_::operator_arrow(&raw const (*this).House) })).get_IsPlayerControl()
             != 0)
             && (unsafe { TechnoClass::Can_Player_Move(this as *mut TechnoClass) })
         {
@@ -9555,15 +13694,13 @@ pub unsafe fn What_Action_19(this: *const Self, mut cell: i16) -> ActionType {
         return (ActionType_ACTION_NONE);
     }
 pub unsafe fn Can_Player_Move(this: *const Self) -> bool {
-        assert!(((*this).IsActive != 0));
-        return (((*(unsafe { CCPtr_HouseClass_::operator_arrow(&raw const (*this).House) }))
-            .IsPlayerControl)
+        assert!(((*this).get_IsActive() != 0));
+        return (((*(unsafe { CCPtr_HouseClass_::operator_arrow(&raw const (*this).House) })).get_IsPlayerControl())
             != 0);
     }
 pub unsafe fn Can_Player_Fire(this: *const Self) -> bool {
-        assert!(((*this).IsActive != 0));
-        if (((*(unsafe { CCPtr_HouseClass_::operator_arrow(&raw const (*this).House) }))
-            .IsPlayerControl
+        assert!(((*this).get_IsActive() != 0));
+        if (((*(unsafe { CCPtr_HouseClass_::operator_arrow(&raw const (*this).House) })).get_IsPlayerControl()
             != 0)
             && (unsafe { ObjectClass::Is_Techno(this as *mut ObjectClass) }))
             && (!(((*(unsafe { TechnoClass::Techno_Type_Class(this as *mut TechnoClass) })).PrimaryWeapon).is_null()))
@@ -9573,21 +13710,21 @@ pub unsafe fn Can_Player_Fire(this: *const Self) -> bool {
         return (false);
     }
 pub unsafe fn Is_Weapon_Equipped(this: *const Self) -> bool {
-        assert!(((*this).IsActive != 0));
+        assert!(((*this).get_IsActive() != 0));
         return (!(((*(unsafe { TechnoClass::Techno_Type_Class(this as *mut TechnoClass) })).PrimaryWeapon).is_null()));
     }
 pub unsafe fn Can_Repair(this: *const Self) -> bool {
-        assert!(((*this).IsActive != 0));
+        assert!(((*this).get_IsActive() != 0));
         if (((unsafe { AbstractClass::What_Am_I(this as *mut AbstractClass) }) as i32) != (RTTIType_RTTI_BUILDING as i32))
         {
             return (false);
         }
-        return (((*(unsafe { TechnoClass::Techno_Type_Class(this as *mut TechnoClass) })).IsRepairable != 0)
+        return (((*(unsafe { TechnoClass::Techno_Type_Class(this as *mut TechnoClass) })).get_IsRepairable() != 0)
             && (((*this).Strength as i32)
                 != ((*(unsafe { ObjectClass::Class_Of(this as *mut ObjectClass) })).MaxStrength as i32)));
     }
 pub unsafe fn Weapon_Range(this: *const Self, mut which: i32) -> i32 {
-        assert!(((*this).IsActive != 0));
+        assert!(((*this).get_IsActive() != 0));
         assert!(((which as u32) < (2_u32)));
         let mut weapon: *const WeaponTypeClass = std::ptr::null();
         let ttype: *const TechnoTypeClass = &(*(unsafe { TechnoClass::Techno_Type_Class(this as *mut TechnoClass) }));
@@ -9615,13 +13752,13 @@ pub unsafe fn Override_Mission(
         mut tarcom: u16,
         mut navcom: u16,
     ) {
-        assert!(((*this).IsActive != 0));
+        assert!(((*this).get_IsActive() != 0));
         (*this).SuspendedTarCom = (*this).TarCom;
         (unsafe { RadioClass::Override_Mission(this as *mut RadioClass, mission, tarcom, navcom) });
         (unsafe { TechnoClass::Assign_Target(this as *mut TechnoClass, tarcom) });
     }
 pub unsafe fn Restore_Mission(this: *mut Self) -> bool {
-        assert!(((*this).IsActive != 0));
+        assert!(((*this).get_IsActive() != 0));
         if (unsafe { RadioClass::Restore_Mission(this as *mut RadioClass) }) {
             (unsafe {
                 let _target: u16 = (*this).SuspendedTarCom;
@@ -9632,7 +13769,7 @@ pub unsafe fn Restore_Mission(this: *mut Self) -> bool {
         return (false);
     }
 pub unsafe fn Renovate(this: *mut Self) {
-        assert!(((*this).IsActive != 0));
+        assert!(((*this).get_IsActive() != 0));
         (unsafe { TechnoClass::Mark(this as *mut TechnoClass, MarkType_MARK_CHANGE) });
         (*this).Strength = ((*(unsafe { TechnoClass::Techno_Type_Class((this).cast_const()) }))
             .MaxStrength as i16);
@@ -9642,7 +13779,7 @@ pub unsafe fn Renovate(this: *mut Self) {
         }
     }
 pub unsafe fn Captured(this: *mut Self, mut newowner: *mut HouseClass) -> bool {
-        assert!(((*this).IsActive != 0));
+        assert!(((*this).get_IsActive() != 0));
         if (unsafe {
             let _lvalue: *mut HouseClass = newowner;
             operator_ne_55(_lvalue, &(*this).House)
@@ -9697,12 +13834,12 @@ pub unsafe fn Captured(this: *mut Self, mut newowner: *mut HouseClass) -> bool {
                 .WhoLastHurtMe = (*(*newowner).Class).House;
             (unsafe { ObjectClass::Detach_All(this as *mut ObjectClass, false) });
             (unsafe { CCPtr_HouseClass_::operator_assign_12(&raw mut (*this).House, newowner) });
-            (*this).IsOwnedByPlayer = ((unsafe {
+            (*this).set_IsOwnedByPlayer( ((unsafe {
                 CCPtr_HouseClass_::operator_eq_10(
                     &raw const (*this).House,
                     (*std::cell::LazyCell::force_mut(&mut *&raw mut PlayerPtr_88)),
                 )
-            }) as u32);
+            }) as u32));
             return (true);
         }
         return (false);
@@ -9715,7 +13852,7 @@ pub unsafe fn Take_Damage(
         mut source: *mut TechnoClass,
         mut forced: bool,
     ) -> ResultType {
-        assert!(((*this).IsActive != 0));
+        assert!(((*this).get_IsActive() != 0));
         let mut result: ResultType = ResultType_RESULT_NONE;
         if (!(forced)) && ((*damage) > (0)) {
             (*damage) = (unsafe {
@@ -9744,8 +13881,7 @@ pub unsafe fn Take_Damage(
                         RadioClass::Transmit_Message_17(this as *mut RadioClass, RadioMessageType_RADIO_OVER_OUT)
                     });
                     (unsafe { TechnoClass::Stun(this as *mut TechnoClass) });
-                    if ((*(unsafe { TechnoClass::Techno_Type_Class((this).cast_const()) }))
-                        .IsExploding
+                    if ((*(unsafe { TechnoClass::Techno_Type_Class((this).cast_const()) })).get_IsExploding()
                         != 0)
                     {
                         let mut wh: WarheadType = WarheadType_WARHEAD_HE;
@@ -9828,8 +13964,7 @@ pub unsafe fn Take_Damage(
                             (*std::cell::LazyCell::force_mut(&mut *&raw mut Scen_93)).FadeTimer =
                                 10;
                         }
-                        if (((*std::cell::LazyCell::force_mut(&mut *&raw mut Map_86))
-                            .IsTargettingMode as i32)
+                        if (((*std::cell::LazyCell::force_mut(&mut *&raw mut Map_86)).get_IsTargettingMode() as i32)
                             == (1))
                         {
                             let mut input: i32 = 4;
@@ -9850,8 +13985,7 @@ pub unsafe fn Take_Damage(
                         == (GameEnum_GAME_NORMAL as i32))
                         && (!((*(unsafe {
                             CCPtr_HouseClass_::operator_arrow(&raw const (*this).House)
-                        }))
-                        .IsHuman
+                        })).get_IsHuman()
                             != 0)))
                         && (!(source).is_null()))
                         && (!(unsafe {
@@ -9860,8 +13994,7 @@ pub unsafe fn Take_Damage(
                         .is_null()))
                         && ((*(unsafe {
                             CCPtr_HouseClass_::operator_arrow(&raw const (*source).House)
-                        }))
-                        .IsHuman
+                        })).get_IsHuman()
                             != 0)
                     {
                         let mut object_type: *const TechnoTypeClass =
@@ -9905,7 +14038,7 @@ pub unsafe fn Take_Damage(
                             )
                         }))
                     {
-                        (*this).IsTickedOff = (true as u32);
+                        (*this).set_IsTickedOff( (true as u32));
                     }
                     (unsafe { TechnoClass::Do_Shimmer(this as *mut TechnoClass) });
                     break 'switch;
@@ -9915,7 +14048,7 @@ pub unsafe fn Take_Damage(
         return (result);
     }
 pub unsafe fn Record_The_Kill(this: *mut Self, mut source: *mut TechnoClass) {
-        assert!(((*this).IsActive != 0));
+        assert!(((*this).get_IsActive() != 0));
         let mut total_recorded: i32 = 0;
         let mut points: i32 =
             (*(unsafe { TechnoClass::Techno_Type_Class((this).cast_const()) })).Points;
@@ -9966,14 +14099,14 @@ pub unsafe fn Record_The_Kill(this: *mut Self, mut source: *mut TechnoClass) {
             (*(unsafe { CCPtr_HouseClass_::operator_arrow(&raw const (*source).House) }))
                 .PointTotal += points;
         }
-        if (((*this).IsOwnedByPlayer != 0)
-            && (((*std::cell::LazyCell::force_mut(&mut *&raw mut Map_86)).IsTargettingMode as i32)
+        if (((*this).get_IsOwnedByPlayer() != 0)
+            && (((*std::cell::LazyCell::force_mut(&mut *&raw mut Map_86)).get_IsTargettingMode() as i32)
                 == (1)))
             && (((*(unsafe { CCPtr_HouseClass_::operator_arrow(&raw const (*this).House) }))
                 .UnitToTeleport as i32)
                 == ((unsafe { ObjectClass::As_Target(this as *mut ObjectClass) }) as i32))
         {
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut Map_86)).IsTargettingMode = 0_u32;
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut Map_86)).set_IsTargettingMode( 0_u32);
         }
         match ((unsafe { AbstractClass::What_Am_I(this as *mut AbstractClass,) }) as i32) {
                 __v if __v == (RTTIType_RTTI_BUILDING as i32) => {
@@ -10146,7 +14279,7 @@ pub unsafe fn Nearby_Location(
         mut techno: *const TechnoClass,
         mut locationmod: i32,
     ) -> i16 {
-        assert!(((*this).IsActive != 0));
+        assert!(((*this).get_IsActive() != 0));
         let mut speed: SpeedType = (*(unsafe { TechnoClass::Techno_Type_Class(this as *mut TechnoClass) })).Speed;
         if ((speed as i32) == (SpeedType_SPEED_WINGED as i32)) {
             speed = SpeedType_SPEED_TRACK;
@@ -10182,8 +14315,8 @@ pub unsafe fn Nearby_Location(
         }) as i16);
     }
 pub unsafe fn Do_Uncloak(this: *mut Self) {
-        assert!(((*this).IsActive != 0));
-        if ((*this).IsCloakable != 0)
+        assert!(((*this).get_IsActive() != 0));
+        if ((*this).get_IsCloakable() != 0)
             && ((((*this).Cloak as i32) == (CloakType_CLOAKED as i32))
                 || (((*this).Cloak as i32) == (CloakType_CLOAKING as i32)))
         {
@@ -10208,8 +14341,8 @@ pub unsafe fn Do_Uncloak(this: *mut Self) {
         }
     }
 pub unsafe fn Do_Cloak(this: *mut Self) {
-        assert!(((*this).IsActive != 0));
-        if ((*this).IsCloakable != 0)
+        assert!(((*this).get_IsActive() != 0));
+        if ((*this).get_IsCloakable() != 0)
             && ((((*this).Cloak as i32) == (CloakType_UNCLOAKED as i32))
                 || (((*this).Cloak as i32) == (CloakType_UNCLOAKING as i32)))
         {
@@ -10235,12 +14368,12 @@ pub unsafe fn Do_Cloak(this: *mut Self) {
         }
     }
 pub unsafe fn Do_Shimmer(this: *mut Self) {
-        assert!(((*this).IsActive != 0));
+        assert!(((*this).get_IsActive() != 0));
         (unsafe { TechnoClass::Do_Uncloak(this as *mut TechnoClass) });
     }
 pub unsafe fn Visual_Character(this: *const Self, mut raw_: bool) -> VisualType {
-        assert!(((*this).IsActive != 0));
-        if ((*(unsafe { TechnoClass::Techno_Type_Class(this as *mut TechnoClass) })).IsInvisible != 0) {
+        assert!(((*this).get_IsActive() != 0));
+        if ((*(unsafe { TechnoClass::Techno_Type_Class(this as *mut TechnoClass) })).get_IsInvisible() != 0) {
             if (((*std::cell::LazyCell::force_mut(&mut *&raw mut Session_92)).Type as i32)
                 != (GameEnum_GAME_NORMAL as i32))
                 || (unsafe { TechnoClass::Is_Owned_By_Player(this as *mut TechnoClass, std::ptr::null_mut()) })
@@ -10310,7 +14443,7 @@ pub unsafe fn Techno_Draw_Object(
         mut rotation: DirType,
         mut scale: i32,
     ) {
-        assert!(((*this).IsActive != 0));
+        assert!(((*this).get_IsActive() != 0));
         if ((rotation as i32) != (DirType_DIR_N as i32)) || ((scale) != (256)) {
             (unsafe { Disable_Uncompressed_Shapes_190() });
         }
@@ -10326,7 +14459,7 @@ pub unsafe fn Techno_Draw_Object(
             if (((unsafe { AbstractClass::What_Am_I(this as *mut AbstractClass) }) as i32)
                 == (RTTIType_RTTI_INFANTRY as i32))
             {
-                if !((*this).IsOwnedByPlayer != 0) {
+                if !((*this).get_IsOwnedByPlayer() != 0) {
                     if (unsafe {
                         InfantryClass::operator_eq(
                             &raw const (*(this as *mut InfantryClass)),
@@ -10343,7 +14476,7 @@ pub unsafe fn Techno_Draw_Object(
                         });
                     }
                 }
-                if ((*(*(this as *mut InfantryClass)).Class).IsRemapOverride != 0) {
+                if ((*(*(this as *mut InfantryClass)).Class).get_IsRemapOverride() != 0) {
                     remap = (*(*(this as *mut InfantryClass)).Class).OverrideRemap;
                 }
             }
@@ -10453,7 +14586,7 @@ pub unsafe fn Techno_Draw_Object_Virtual(
         mut scale: i32,
         mut shape_name: *const c_char,
     ) {
-        assert!(((*this).IsActive != 0));
+        assert!(((*this).get_IsActive() != 0));
         if ((shape_name).is_null()) || (((*shape_name) as i32) == (0)) {
             (unsafe {
                 TechnoClass::Techno_Draw_Object(this as *mut TechnoClass, shapefile, shapenum, x, y, window, rotation, scale,
@@ -10473,7 +14606,7 @@ pub unsafe fn Techno_Draw_Object_Virtual(
             if (((unsafe { AbstractClass::What_Am_I(this as *mut AbstractClass) }) as i32)
                 == (RTTIType_RTTI_INFANTRY as i32))
             {
-                if !((*this).IsOwnedByPlayer != 0) {
+                if !((*this).get_IsOwnedByPlayer() != 0) {
                     if (unsafe {
                         InfantryClass::operator_eq(
                             &raw const (*(this as *mut InfantryClass)),
@@ -10490,7 +14623,7 @@ pub unsafe fn Techno_Draw_Object_Virtual(
                         });
                     }
                 }
-                if ((*(*(this as *mut InfantryClass)).Class).IsRemapOverride != 0) {
+                if ((*(*(this as *mut InfantryClass)).Class).get_IsRemapOverride() != 0) {
                     remap = (*(*(this as *mut InfantryClass)).Class).OverrideRemap;
                 }
             }
@@ -10593,10 +14726,10 @@ pub unsafe fn Techno_Draw_Object_Virtual(
         }
     }
 pub unsafe fn Remap_Table(this: *const Self) -> *const c_void {
-        assert!(((*this).IsActive != 0));
-        if ((*(unsafe { TechnoClass::Techno_Type_Class(this as *mut TechnoClass) })).IsRemappable != 0) {
+        assert!(((*this).get_IsActive() != 0));
+        if ((*(unsafe { TechnoClass::Techno_Type_Class(this as *mut TechnoClass) })).get_IsRemappable() != 0) {
             return (unsafe {
-                let _blushing: bool = ((*this).IsBlushing != 0);
+                let _blushing: bool = ((*this).get_IsBlushing() != 0);
                 let _remap: RemapType = (*(unsafe { TechnoClass::Techno_Type_Class(this as *mut TechnoClass) })).Remap;
                 HouseClass::Remap_Table_13(
                     &raw const (*(unsafe {
@@ -10613,7 +14746,7 @@ pub unsafe fn Remap_Table(this: *const Self) -> *const c_void {
             .RemapTable);
     }
 pub unsafe fn Detach(this: *mut Self, mut target: u16, mut all: bool) {
-        assert!(((*this).IsActive != 0));
+        assert!(((*this).get_IsActive() != 0));
         (unsafe { RadioClass::Detach(this as *mut RadioClass, target, all) });
         if (((*this).SuspendedMission as i32) != (MissionType_MISSION_NONE as i32))
             && (((*this).SuspendedTarCom as i32) == (target as i32))
@@ -10637,7 +14770,7 @@ pub unsafe fn Detach(this: *mut Self, mut target: u16, mut all: bool) {
         }
     }
 pub unsafe fn Kill_Cargo(this: *mut Self, mut source: *mut TechnoClass) {
-        assert!(((*this).IsActive != 0));
+        assert!(((*this).get_IsActive() != 0));
         'loop_: while (unsafe { CargoClass::Is_Something_Attached(this as *mut CargoClass) }) {
             let mut foot: *mut FootClass = (unsafe { CargoClass::Detach_Object(this as *mut CargoClass) });
             if !((foot).is_null()) {
@@ -10653,8 +14786,8 @@ pub unsafe fn Kill_Cargo(this: *mut Self, mut source: *mut TechnoClass) {
         }
     }
 pub unsafe fn Crew_Type(this: *const Self) -> InfantryType {
-        assert!(((*this).IsActive != 0));
-        if !((*(unsafe { TechnoClass::Techno_Type_Class(this as *mut TechnoClass) })).IsCrew != 0) {
+        assert!(((*this).get_IsActive() != 0));
+        if !((*(unsafe { TechnoClass::Techno_Type_Class(this as *mut TechnoClass) })).get_IsCrew() != 0) {
             return (InfantryType_INFANTRY_NONE);
         }
         let mut infantry: InfantryType = InfantryType_INFANTRY_E1;
@@ -10678,14 +14811,13 @@ pub unsafe fn Crew_Type(this: *const Self) -> InfantryType {
         return (infantry);
     }
 pub unsafe fn Value(this: *const Self) -> i32 {
-        assert!(((*this).IsActive != 0));
+        assert!(((*this).get_IsActive() != 0));
         let mut value: i32 = 0;
         if ((*std::cell::LazyCell::force_mut(&mut *&raw mut Rule_91)).Diff[((*(unsafe {
             CCPtr_HouseClass_::operator_arrow(&raw const (*this).House)
         }))
         .Difficulty)
-            as usize]
-            .IsContentScan
+            as usize].get_IsContentScan()
             != 0)
             || (((*(unsafe { CCPtr_HouseClass_::operator_arrow(&raw const (*this).House) })).IQ)
                 >= ((*std::cell::LazyCell::force_mut(&mut *&raw mut Rule_91)).IQContentScan))
@@ -10703,7 +14835,7 @@ pub unsafe fn Value(this: *const Self) -> i32 {
             + (value));
     }
 pub unsafe fn Threat_Range(this: *const Self, mut control: i32) -> i32 {
-        assert!(((*this).IsActive != 0));
+        assert!(((*this).get_IsActive() != 0));
         if ((control) == (-1_i32)) {
             return (-1_i32);
         }
@@ -10746,7 +14878,7 @@ pub unsafe fn Is_In_Same_Zone(this: *const Self, mut cell: i16) -> bool {
             .Zones[(zone) as usize] as i32));
     }
 pub unsafe fn Base_Is_Attacked(this: *mut Self, mut enemy: *const TechnoClass) {
-        assert!(((*this).IsActive != 0));
+        assert!(((*this).get_IsActive() != 0));
         let mut defender: [*mut FootClass; 6] = [std::ptr::null_mut(); 6];
         {
             let mut __tmp_37 = { (defender.as_mut_ptr() as *mut c_void) };
@@ -10790,7 +14922,7 @@ pub unsafe fn Base_Is_Attacked(this: *mut Self, mut enemy: *const TechnoClass) {
                     (enemy as *const ObjectClass),
                 )
             }))
-            || ((*(unsafe { CCPtr_HouseClass_::operator_arrow(&raw const (*this).House) })).IsHuman
+            || ((*(unsafe { CCPtr_HouseClass_::operator_arrow(&raw const (*this).House) })).get_IsHuman()
                 != 0)
         {
             return;
@@ -10810,7 +14942,7 @@ pub unsafe fn Base_Is_Attacked(this: *mut Self, mut enemy: *const TechnoClass) {
         {
             return;
         }
-        if ((*(unsafe { TechnoClass::Techno_Type_Class((this).cast_const()) })).IsInsignificant
+        if ((*(unsafe { TechnoClass::Techno_Type_Class((this).cast_const()) })).get_IsInsignificant()
             != 0)
         {
             return;
@@ -11147,7 +15279,7 @@ pub unsafe fn Is_Allowed_To_Retaliate(
             return (false);
         }
         if (((unsafe { AbstractClass::What_Am_I(this as *mut AbstractClass) }) as i32) == (RTTIType_RTTI_AIRCRAFT as i32))
-            && ((*(*(this as *mut AircraftClass)).Class).IsFixedWing != 0)
+            && ((*(*(this as *mut AircraftClass)).Class).get_IsFixedWing() != 0)
         {
             return (false);
         }
@@ -11180,33 +15312,31 @@ pub unsafe fn Is_Allowed_To_Retaliate(
         }
         if (((unsafe { AbstractClass::What_Am_I(&raw const (*(source as *const AbstractClass))) }) as i32)
             == (RTTIType_RTTI_INFANTRY as i32))
-            && ((*(*(source as *mut InfantryClass)).Class).IsDog != 0)
+            && ((*(*(source as *mut InfantryClass)).Class).get_IsDog() != 0)
         {
             return (false);
         }
         if (((unsafe { AbstractClass::What_Am_I(&raw const (*(source as *const AbstractClass))) }) as i32)
             == (RTTIType_RTTI_AIRCRAFT as i32))
-            && (!((*(*(*ttype).PrimaryWeapon).Bullet).IsAntiAircraft != 0))
+            && (!((*(*(*ttype).PrimaryWeapon).Bullet).get_IsAntiAircraft() != 0))
         {
             return (false);
         }
-        if (((((*(unsafe { CCPtr_HouseClass_::operator_arrow(&raw const (*this).House) }))
-            .IsHuman
+        if (((((*(unsafe { CCPtr_HouseClass_::operator_arrow(&raw const (*this).House) })).get_IsHuman()
             != 0)
             || ((((*std::cell::LazyCell::force_mut(&mut *&raw mut Session_92)).Type as i32)
                 == (GameEnum_GAME_NORMAL as i32))
-                && ((*(unsafe { CCPtr_HouseClass_::operator_arrow(&raw const (*this).House) }))
-                    .IsPlayerControl
+                && ((*(unsafe { CCPtr_HouseClass_::operator_arrow(&raw const (*this).House) })).get_IsPlayerControl()
                     != 0)))
             && (((unsafe { AbstractClass::What_Am_I(&raw const (*(source as *const AbstractClass))) }) as i32)
                 == (RTTIType_RTTI_BUILDING as i32)))
             && (((unsafe { AbstractClass::What_Am_I(this as *mut AbstractClass) }) as i32)
                 == (RTTIType_RTTI_INFANTRY as i32)))
-            && ((*(ttype as *const InfantryTypeClass)).IsBomber != 0)
+            && ((*(ttype as *const InfantryTypeClass)).get_IsBomber() != 0)
         {
             return (false);
         }
-        if (((*(unsafe { CCPtr_HouseClass_::operator_arrow(&raw const (*this).House) })).IsHuman
+        if (((*(unsafe { CCPtr_HouseClass_::operator_arrow(&raw const (*this).House) })).get_IsHuman()
             != 0)
             && (!((*std::cell::LazyCell::force_mut(&mut *&raw mut Rule_91)).IsSmartDefense)))
             && (((((unsafe { AbstractClass::What_Am_I(this as *mut AbstractClass) }) as i32)
@@ -11225,13 +15355,12 @@ pub unsafe fn Is_Allowed_To_Retaliate(
             && ((*(*(unsafe {
                 CCPtr_TeamClass_::operator_arrow(&raw const (*(this as *mut FootClass)).Team)
             }))
-            .Class)
-                .IsSuicide
+            .Class).get_IsSuicide()
                 != 0)
         {
             return (false);
         }
-        if (!((*(unsafe { CCPtr_HouseClass_::operator_arrow(&raw const (*this).House) })).IsHuman
+        if (!((*(unsafe { CCPtr_HouseClass_::operator_arrow(&raw const (*this).House) })).get_IsHuman()
             != 0))
             && (unsafe { Percent_Chance_168(50) })
         {
@@ -11309,17 +15438,17 @@ pub unsafe fn Is_Allowed_To_Retaliate(
         return (true);
     }
 pub unsafe fn Get_Ownable(this: *const Self) -> i32 {
-        assert!(((*this).IsActive != 0));
+        assert!(((*this).get_IsActive() != 0));
         return (unsafe {
             TechnoTypeClass::Get_Ownable(&raw const (*(unsafe { ObjectClass::Class_Of(this as *mut ObjectClass) } as *const TechnoTypeClass)))
         });
     }
 pub unsafe fn Risk(this: *const Self) -> i32 {
-        assert!(((*this).IsActive != 0));
+        assert!(((*this).get_IsActive() != 0));
         return ((*(unsafe { TechnoClass::Techno_Type_Class(this as *mut TechnoClass) })).Risk);
     }
 pub unsafe fn Tiberium_Load(this: *const Self, __return: *mut fixed) {
-        assert!(((*this).IsActive != 0));
+        assert!(((*this).get_IsActive() != 0));
         __return.write({
             let mut __v: fixed = std::mem::zeroed();
             fixed::construct_1(&raw mut __v, (0));
@@ -11332,29 +15461,29 @@ pub unsafe fn Desired_Load_Dir(
         mut _a0: *mut ObjectClass,
         moveto: *mut i16,
     ) -> DirType {
-        assert!(((*this).IsActive != 0));
+        assert!(((*this).get_IsActive() != 0));
         (*moveto) = 0_i16;
         return (DirType_DIR_N);
     }
 pub unsafe fn Pip_Count(this: *const Self) -> i32 {
-        assert!(((*this).IsActive != 0));
+        assert!(((*this).get_IsActive() != 0));
         return (0);
     }
 pub unsafe fn Fire_Direction(this: *const Self) -> DirType {
-        assert!(((*this).IsActive != 0));
+        assert!(((*this).get_IsActive() != 0));
         return (unsafe { TechnoClass::Turret_Facing(this as *mut TechnoClass) });
     }
 pub unsafe fn Response_Select(this: *mut Self) {
-        assert!(((*this).IsActive != 0));
+        assert!(((*this).get_IsActive() != 0));
     }
 pub unsafe fn Response_Move(this: *mut Self) {
-        assert!(((*this).IsActive != 0));
+        assert!(((*this).get_IsActive() != 0));
     }
 pub unsafe fn Response_Attack(this: *mut Self) {
-        assert!(((*this).IsActive != 0));
+        assert!(((*this).get_IsActive() != 0));
     }
 pub unsafe fn Target_Something_Nearby(this: *mut Self, mut threat: ThreatType) -> bool {
-        assert!(((*this).IsActive != 0));
+        assert!(((*this).get_IsActive() != 0));
         threat = (unsafe {
             let _a: ThreatType = threat;
             operator_bitand_3(
@@ -11390,19 +15519,19 @@ pub unsafe fn Target_Something_Nearby(this: *mut Self, mut threat: ThreatType) -
         return (unsafe { Target_Legal_157((*this).TarCom) });
     }
 pub unsafe fn Exit_Object(this: *mut Self, mut _a0: *mut TechnoClass) -> i32 {
-        assert!(((*this).IsActive != 0));
+        assert!(((*this).get_IsActive() != 0));
         return (0);
     }
 pub unsafe fn Is_Ready_To_Random_Animate(this: *const Self) -> bool {
-        assert!(((*this).IsActive != 0));
+        assert!(((*this).get_IsActive() != 0));
         return ((unsafe { CDTimerClass_FrameTimerClass_::to_u32(&raw const (*this).IdleTimer) })
             == (0_u32));
     }
 pub unsafe fn Assign_Destination(this: *mut Self, mut _a0: u16) {
-        assert!(((*this).IsActive != 0));
+        assert!(((*this).get_IsActive() != 0));
     }
 pub unsafe fn Enter_Idle_Mode(this: *mut Self, mut _a0: bool) {
-        assert!(((*this).IsActive != 0));
+        assert!(((*this).get_IsActive() != 0));
     }
 pub unsafe fn Draw_Pips(
         this: *const Self,
@@ -11410,7 +15539,7 @@ pub unsafe fn Draw_Pips(
         mut y: i32,
         mut window: WindowNumberType,
     ) {
-        assert!(((*this).IsActive != 0));
+        assert!(((*this).get_IsActive() != 0));
         let mut carrying_passengers: bool = ((unsafe {
             TechnoTypeClass::Max_Passengers(
                 &raw const (*(unsafe { TechnoClass::Techno_Type_Class(this as *mut TechnoClass) }).cast_const()),
@@ -11592,7 +15721,7 @@ pub unsafe fn Draw_Pips(
             } else {
                 let mut building: bool = false;
                 let mut pip: i32 = (PipEnum_PIP_FULL as i32);
-                if (!((*this).IsOwnedByPlayer != 0))
+                if (!((*this).get_IsOwnedByPlayer() != 0))
                     && (((unsafe { AbstractClass::What_Am_I(this as *mut AbstractClass) }) as i32)
                         == (RTTIType_RTTI_BUILDING as i32))
                 {
@@ -11707,7 +15836,7 @@ pub unsafe fn Draw_Pips(
                 )
             });
         }
-        if ((*this).IsLeader != 0) && ((window as i32) != (WindowNumberType_WINDOW_VIRTUAL as i32))
+        if ((*this).get_IsLeader() != 0) && ((window as i32) != (WindowNumberType_WINDOW_VIRTUAL as i32))
         {
             let mut prishape: PipEnum = PipEnum_PIP_PRIMARY;
             if (((unsafe { AbstractClass::What_Am_I(this as *mut AbstractClass) }) as i32)
@@ -11774,8 +15903,8 @@ pub unsafe fn Draw_Pips(
                 & (((1)
                     << (((*(*(*std::cell::LazyCell::force_mut(&mut *&raw mut PlayerPtr_88))).Class)
                         .House) as i32)) as u32)) as i32);
-            if ((*(*(this as *mut BuildingClass)).Class).IsFake != 0) {
-                if (spiedby != 0) || ((*this).IsOwnedByPlayer != 0) {
+            if ((*(*(this as *mut BuildingClass)).Class).get_IsFake() != 0) {
+                if (spiedby != 0) || ((*this).get_IsOwnedByPlayer() != 0) {
                     (unsafe {
                         CC_Draw_Shape_197(
                             (*std::cell::LazyCell::force_mut(&mut *&raw mut PipShapes_60)),
@@ -11835,7 +15964,7 @@ pub unsafe fn Find_Docking_Bay(
         mut b: StructType,
         mut friendly: bool,
     ) -> *mut BuildingClass {
-        assert!(((*this).IsActive != 0));
+        assert!(((*this).get_IsActive() != 0));
         let mut best: *mut BuildingClass = std::ptr::null_mut();
         if ((unsafe {
             HouseClass::Get_Quantity(
@@ -11887,7 +16016,7 @@ pub unsafe fn Find_Docking_Bay(
                                     ((*building).House.Ptr) == ((*_rvalue).Ptr)
                                 })
                             }))
-                            && (!((*building).IsInLimbo != 0)))
+                            && (!((*building).get_IsInLimbo() != 0)))
                             && (unsafe { BuildingClass::operator_eq(&raw const (*building), b) }))
                             && ((((unsafe { AbstractClass::What_Am_I(this as *mut AbstractClass) }) as i32)
                                 == (RTTIType_RTTI_AIRCRAFT as i32))
@@ -11930,7 +16059,7 @@ pub unsafe fn Find_Docking_Bay(
                             if (((bestval) == (-1_i32))
                                 || ((unsafe { ObjectClass::Distance_22(this as *mut ObjectClass, (building as *const TechnoClass)) })
                                     < (bestval)))
-                                || ((*building).IsLeader != 0)
+                                || ((*building).get_IsLeader() != 0)
                             {
                                 best = building;
                                 bestval = (unsafe { ObjectClass::Distance_22(this as *mut ObjectClass, (building as *const TechnoClass)) });
@@ -11944,11 +16073,11 @@ pub unsafe fn Find_Docking_Bay(
         return (best);
     }
 pub unsafe fn Find_Exit_Cell(this: *const Self, mut _a0: *const TechnoClass) -> i16 {
-        assert!(((*this).IsActive != 0));
+        assert!(((*this).get_IsActive() != 0));
         return (unsafe { Coord_Cell_67((unsafe { ObjectClass::Docking_Coord(this as *mut ObjectClass) })) });
     }
 pub unsafe fn Refund_Amount(this: *const Self) -> i32 {
-        assert!(((*this).IsActive != 0));
+        assert!(((*this).get_IsActive() != 0));
         let mut cost: i32 = (unsafe {
             let _lvalue: i32 = (unsafe {
                 TechnoTypeClass::Raw_Cost(
@@ -11960,7 +16089,7 @@ pub unsafe fn Refund_Amount(this: *const Self) -> i32 {
                     .CostBias;
             operator_mul_17(_lvalue, _rvalue)
         });
-        if ((*(unsafe { CCPtr_HouseClass_::operator_arrow(&raw const (*this).House) })).IsHuman
+        if ((*(unsafe { CCPtr_HouseClass_::operator_arrow(&raw const (*this).House) })).get_IsHuman()
             != 0)
         {
             cost = ((cost)
@@ -11969,13 +16098,13 @@ pub unsafe fn Refund_Amount(this: *const Self) -> i32 {
         return (cost);
     }
 pub unsafe fn Anti_Air(this: *const Self) -> i32 {
-        assert!(((*this).IsActive != 0));
+        assert!(((*this).get_IsActive() != 0));
         if (unsafe { TechnoClass::Is_Weapon_Equipped(this as *mut TechnoClass) }) {
             let mut weapon: *const WeaponTypeClass =
                 (*(unsafe { TechnoClass::Techno_Type_Class(this as *mut TechnoClass) })).PrimaryWeapon;
             let mut bullet: *const BulletTypeClass = (*weapon).Bullet;
             let mut warhead: *const WarheadTypeClass = (*weapon).WarheadPtr;
-            if ((*bullet).IsAntiAircraft != 0) {
+            if ((*bullet).get_IsAntiAircraft() != 0) {
                 let mut value: i32 = (((((*weapon).Attack)
                     * ((*warhead).Modifier[(ArmorType_ARMOR_ALUMINUM) as usize]))
                     * ((*weapon).Range))
@@ -11994,10 +16123,9 @@ pub unsafe fn Anti_Air(this: *const Self) -> i32 {
         return (0);
     }
 pub unsafe fn Anti_Armor(this: *const Self) -> i32 {
-        assert!(((*this).IsActive != 0));
+        assert!(((*this).get_IsActive() != 0));
         if (unsafe { TechnoClass::Is_Weapon_Equipped(this as *mut TechnoClass) }) {
-            if !((*(*(*(unsafe { TechnoClass::Techno_Type_Class(this as *mut TechnoClass) })).PrimaryWeapon).Bullet)
-                .IsAntiGround
+            if !((*(*(*(unsafe { TechnoClass::Techno_Type_Class(this as *mut TechnoClass) })).PrimaryWeapon).Bullet).get_IsAntiGround()
                 != 0)
             {
                 return (0);
@@ -12023,7 +16151,7 @@ pub unsafe fn Anti_Armor(this: *const Self) -> i32 {
             }) {
                 value *= 2;
             }
-            if ((*bullet).IsInaccurate != 0) {
+            if ((*bullet).get_IsInaccurate() != 0) {
                 value /= 2;
             }
             return ((value) / (50));
@@ -12031,10 +16159,9 @@ pub unsafe fn Anti_Armor(this: *const Self) -> i32 {
         return (0);
     }
 pub unsafe fn Anti_Infantry(this: *const Self) -> i32 {
-        assert!(((*this).IsActive != 0));
+        assert!(((*this).get_IsActive() != 0));
         if (unsafe { TechnoClass::Is_Weapon_Equipped(this as *mut TechnoClass) }) {
-            if !((*(*(*(unsafe { TechnoClass::Techno_Type_Class(this as *mut TechnoClass) })).PrimaryWeapon).Bullet)
-                .IsAntiGround
+            if !((*(*(*(unsafe { TechnoClass::Techno_Type_Class(this as *mut TechnoClass) })).PrimaryWeapon).Bullet).get_IsAntiGround()
                 != 0)
             {
                 return (0);
@@ -12060,7 +16187,7 @@ pub unsafe fn Anti_Infantry(this: *const Self) -> i32 {
             }) {
                 value *= 2;
             }
-            if ((*bullet).IsInaccurate != 0) {
+            if ((*bullet).get_IsInaccurate() != 0) {
                 value /= 2;
             }
             return ((value) / (50));
@@ -12068,8 +16195,8 @@ pub unsafe fn Anti_Infantry(this: *const Self) -> i32 {
         return (0);
     }
 pub unsafe fn Look(this: *mut Self, mut incremental: bool) {
-        assert!(((*this).IsActive != 0));
-        assert!(!((*this).IsInLimbo != 0));
+        assert!(((*this).get_IsActive() != 0));
+        assert!(!((*this).get_IsInLimbo() != 0));
         let mut sight_range: i32 =
             (*(unsafe { TechnoClass::Techno_Type_Class((this).cast_const()) })).SightRange;
         if (sight_range != 0) {
@@ -12120,12 +16247,12 @@ pub unsafe fn Set_Discovered_By_Player(this: *mut Self, mut player: *mut HouseCl
             == (GameEnum_GAME_NORMAL as i32))
             && ((player) == (*std::cell::LazyCell::force_mut(&mut *&raw mut PlayerPtr_88)))
         {
-            (*this).IsDiscoveredByPlayer = (true as u32);
+            (*this).set_IsDiscoveredByPlayer( (true as u32));
         }
     }
 pub unsafe fn Clear_Discovered_By_Players(this: *mut Self) {
         (*this).IsDiscoveredByPlayerMask = 0_u32;
-        (*this).IsDiscoveredByPlayer = (false as u32);
+        (*this).set_IsDiscoveredByPlayer( (false as u32));
     }
 pub unsafe fn Is_Owned_By_Player(this: *const Self, mut player: *mut HouseClass) -> bool {
         if (player).is_null() {
@@ -12152,7 +16279,7 @@ pub unsafe fn Spied_By(this: *const Self) -> u32 {
         return (*this).SpiedBy;
     }
 unsafe fn Owner(&self) -> HousesType {
-        assert!((self.IsActive != 0));
+        assert!((self.get_IsActive() != 0));
         return ((*(*(unsafe { CCPtr_HouseClass_::operator_arrow(&raw const self.House) })).Class)
             .House);
     }
@@ -12166,22 +16293,17 @@ const _: () = assert!(
 
 pub struct FootClass {
     pub Coord: u32,
-    pub IsActive: u32,
-    pub IsRecentlyCreated: u32,
+    pub Bits_IsActive: u32,
     pub SaveLoadPadding: [u8; 8],
     pub RTTI: RTTIType,
     pub Id: i32,
     pub StoredType: *const ObjectTypeClass,
-    pub IsDown: u32,
-    pub IsToDamage: u32,
-    pub IsToDisplay: u32,
-    pub IsInLimbo: u32,
-    pub IsSelected: u32,
+    pub Bits_IsDown: u32,
     pub IsSelectedMask: u32,
-    pub IsFalling: u32,
+    pub Bits_IsFalling: u32,
     pub Riser: i32,
     pub Height: i32,
-    pub IsAnimAttached: u32,
+    pub Bits_IsAnimAttached: u32,
     pub Next: *mut ObjectClass,
     pub Trigger: CCPtr_TriggerClass_,
     pub Strength: i16,
@@ -12196,31 +16318,18 @@ pub struct FootClass {
     pub Timer_MissionClass: CDTimerClass_FrameTimerClass_,
     pub Quantity: u8,
     pub CargoHold: *mut FootClass,
-    pub FlashCount: u32,
-    pub IsBlushing: u32,
+    pub Bits_FlashCount: u32,
     pub FlashCountPerPlayer: [u32; 20],
     pub Control: StageClass,
     pub Stages: u8,
     pub State: anon_57,
-    pub IsToRedraw: u32,
+    pub Bits_IsToRedraw: u32,
     pub LastMessage: RadioMessageType,
     pub Radio: *mut RadioClass,
     pub LastMessage_TechnoClass: RadioMessageType,
     pub Radio_TechnoClass: *mut RadioClass,
     pub Crew: CrewClass,
-    pub IsUseless: u32,
-    pub IsTickedOff: u32,
-    pub IsCloakable: u32,
-    pub IsLeader: u32,
-    pub IsALoaner: u32,
-    pub IsLocked: u32,
-    pub IsInRecoilState: u32,
-    pub IsTethered: u32,
-    pub IsOwnedByPlayer: u32,
-    pub IsDiscoveredByPlayer: u32,
-    pub IsDiscoveredByComputer: u32,
-    pub IsALemon: u32,
-    pub IsSecondShot: u32,
+    pub Bits: u32,
     pub ArmorBias: fixed,
     pub FirepowerBias: fixed,
     pub IdleTimer: CDTimerClass_FrameTimerClass_,
@@ -12242,14 +16351,7 @@ pub struct FootClass {
     pub PurchasePrice: i32,
     pub IsDiscoveredByPlayerMask: u32,
     pub SaveLoadPadding_TechnoClass: [u8; 16],
-    pub IsInitiated: u32,
-    pub IsNewNavCom: u32,
-    pub IsPlanningToLook: u32,
-    pub IsDeploying: u32,
-    pub IsFiring: u32,
-    pub IsRotating: u32,
-    pub IsDriving: u32,
-    pub IsUnloading: u32,
+    pub Bits_IsInitiated: u32,
     pub Speed: u8,
     pub NavCom: u16,
     pub SuspendedNavCom: u16,
@@ -12264,26 +16366,369 @@ pub struct FootClass {
     pub XFormOffset: i32,
     pub SaveLoadPadding_FootClass: [u8; 16],
 }
+impl FootClass {
+    #[inline]
+    pub fn get_IsActive(&self) -> u32 {
+        (((self.Bits_IsActive >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsActive(&mut self, value: u32) {
+        self.Bits_IsActive = (self.Bits_IsActive & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsRecentlyCreated(&self) -> u32 {
+        (((self.Bits_IsActive >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsRecentlyCreated(&mut self, value: u32) {
+        self.Bits_IsActive = (self.Bits_IsActive & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+}
+
+impl FootClass {
+    #[inline]
+    pub fn get_IsDown(&self) -> u32 {
+        (((self.Bits_IsDown >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsDown(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsToDamage(&self) -> u32 {
+        (((self.Bits_IsDown >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsToDamage(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsToDisplay(&self) -> u32 {
+        (((self.Bits_IsDown >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsToDisplay(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsInLimbo(&self) -> u32 {
+        (((self.Bits_IsDown >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsInLimbo(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+    #[inline]
+    pub fn get_IsSelected(&self) -> u32 {
+        (((self.Bits_IsDown >> 4) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsSelected(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 4)) | ((((value & 0x1u32) as u32)) << 4);
+    }
+
+    #[inline]
+    pub fn get_IsFalling(&self) -> u32 {
+        (((self.Bits_IsFalling >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsFalling(&mut self, value: u32) {
+        self.Bits_IsFalling = (self.Bits_IsFalling & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsAnimAttached(&self) -> u32 {
+        (((self.Bits_IsAnimAttached >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsAnimAttached(&mut self, value: u32) {
+        self.Bits_IsAnimAttached = (self.Bits_IsAnimAttached & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+}
+
+impl FootClass {
+    #[inline]
+    pub fn get_FlashCount(&self) -> u32 {
+        (((self.Bits_FlashCount >> 0) & 0x7fu32) as u32)
+    }
+
+    #[inline]
+    pub fn set_FlashCount(&mut self, value: u32) {
+        self.Bits_FlashCount = (self.Bits_FlashCount & !((0x7fu32) << 0)) | ((((value & 0x7fu32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsBlushing(&self) -> u32 {
+        (((self.Bits_FlashCount >> 7) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsBlushing(&mut self, value: u32) {
+        self.Bits_FlashCount = (self.Bits_FlashCount & !((0x1u32) << 7)) | ((((value & 0x1u32) as u32)) << 7);
+    }
+
+}
+
+impl FootClass {
+    #[inline]
+    pub fn get_IsToRedraw(&self) -> u32 {
+        (((self.Bits_IsToRedraw >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsToRedraw(&mut self, value: u32) {
+        self.Bits_IsToRedraw = (self.Bits_IsToRedraw & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+}
+
+impl FootClass {
+    #[inline]
+    pub fn get_IsUseless(&self) -> u32 {
+        (((self.Bits >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsUseless(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsTickedOff(&self) -> u32 {
+        (((self.Bits >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsTickedOff(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsCloakable(&self) -> u32 {
+        (((self.Bits >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsCloakable(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsLeader(&self) -> u32 {
+        (((self.Bits >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsLeader(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+    #[inline]
+    pub fn get_IsALoaner(&self) -> u32 {
+        (((self.Bits >> 4) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsALoaner(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 4)) | ((((value & 0x1u32) as u32)) << 4);
+    }
+
+    #[inline]
+    pub fn get_IsLocked(&self) -> u32 {
+        (((self.Bits >> 5) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsLocked(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 5)) | ((((value & 0x1u32) as u32)) << 5);
+    }
+
+    #[inline]
+    pub fn get_IsInRecoilState(&self) -> u32 {
+        (((self.Bits >> 6) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsInRecoilState(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 6)) | ((((value & 0x1u32) as u32)) << 6);
+    }
+
+    #[inline]
+    pub fn get_IsTethered(&self) -> u32 {
+        (((self.Bits >> 7) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsTethered(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 7)) | ((((value & 0x1u32) as u32)) << 7);
+    }
+
+    #[inline]
+    pub fn get_IsOwnedByPlayer(&self) -> u32 {
+        (((self.Bits >> 8) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsOwnedByPlayer(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 8)) | ((((value & 0x1u32) as u32)) << 8);
+    }
+
+    #[inline]
+    pub fn get_IsDiscoveredByPlayer(&self) -> u32 {
+        (((self.Bits >> 9) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsDiscoveredByPlayer(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 9)) | ((((value & 0x1u32) as u32)) << 9);
+    }
+
+    #[inline]
+    pub fn get_IsDiscoveredByComputer(&self) -> u32 {
+        (((self.Bits >> 10) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsDiscoveredByComputer(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 10)) | ((((value & 0x1u32) as u32)) << 10);
+    }
+
+    #[inline]
+    pub fn get_IsALemon(&self) -> u32 {
+        (((self.Bits >> 11) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsALemon(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 11)) | ((((value & 0x1u32) as u32)) << 11);
+    }
+
+    #[inline]
+    pub fn get_IsSecondShot(&self) -> u32 {
+        (((self.Bits >> 12) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsSecondShot(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 12)) | ((((value & 0x1u32) as u32)) << 12);
+    }
+
+}
+
+impl FootClass {
+    #[inline]
+    pub fn get_IsInitiated(&self) -> u32 {
+        (((self.Bits_IsInitiated >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsInitiated(&mut self, value: u32) {
+        self.Bits_IsInitiated = (self.Bits_IsInitiated & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsNewNavCom(&self) -> u32 {
+        (((self.Bits_IsInitiated >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsNewNavCom(&mut self, value: u32) {
+        self.Bits_IsInitiated = (self.Bits_IsInitiated & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsPlanningToLook(&self) -> u32 {
+        (((self.Bits_IsInitiated >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsPlanningToLook(&mut self, value: u32) {
+        self.Bits_IsInitiated = (self.Bits_IsInitiated & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsDeploying(&self) -> u32 {
+        (((self.Bits_IsInitiated >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsDeploying(&mut self, value: u32) {
+        self.Bits_IsInitiated = (self.Bits_IsInitiated & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+    #[inline]
+    pub fn get_IsFiring(&self) -> u32 {
+        (((self.Bits_IsInitiated >> 4) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsFiring(&mut self, value: u32) {
+        self.Bits_IsInitiated = (self.Bits_IsInitiated & !((0x1u32) << 4)) | ((((value & 0x1u32) as u32)) << 4);
+    }
+
+    #[inline]
+    pub fn get_IsRotating(&self) -> u32 {
+        (((self.Bits_IsInitiated >> 5) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsRotating(&mut self, value: u32) {
+        self.Bits_IsInitiated = (self.Bits_IsInitiated & !((0x1u32) << 5)) | ((((value & 0x1u32) as u32)) << 5);
+    }
+
+    #[inline]
+    pub fn get_IsDriving(&self) -> u32 {
+        (((self.Bits_IsInitiated >> 6) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsDriving(&mut self, value: u32) {
+        self.Bits_IsInitiated = (self.Bits_IsInitiated & !((0x1u32) << 6)) | ((((value & 0x1u32) as u32)) << 6);
+    }
+
+    #[inline]
+    pub fn get_IsUnloading(&self) -> u32 {
+        (((self.Bits_IsInitiated >> 7) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsUnloading(&mut self, value: u32) {
+        self.Bits_IsInitiated = (self.Bits_IsInitiated & !((0x1u32) << 7)) | ((((value & 0x1u32) as u32)) << 7);
+    }
+
+}
+
 #[repr(C)]
 
 pub struct DriveClass {
     pub Coord: u32,
-    pub IsActive: u32,
-    pub IsRecentlyCreated: u32,
+    pub Bits_IsActive: u32,
     pub SaveLoadPadding: [u8; 8],
     pub RTTI: RTTIType,
     pub Id: i32,
     pub StoredType: *const ObjectTypeClass,
-    pub IsDown: u32,
-    pub IsToDamage: u32,
-    pub IsToDisplay: u32,
-    pub IsInLimbo: u32,
-    pub IsSelected: u32,
+    pub Bits_IsDown: u32,
     pub IsSelectedMask: u32,
-    pub IsFalling: u32,
+    pub Bits_IsFalling: u32,
     pub Riser: i32,
     pub Height: i32,
-    pub IsAnimAttached: u32,
+    pub Bits_IsAnimAttached: u32,
     pub Next: *mut ObjectClass,
     pub Trigger: CCPtr_TriggerClass_,
     pub Strength: i16,
@@ -12298,31 +16743,18 @@ pub struct DriveClass {
     pub Timer_MissionClass: CDTimerClass_FrameTimerClass_,
     pub Quantity: u8,
     pub CargoHold: *mut FootClass,
-    pub FlashCount: u32,
-    pub IsBlushing: u32,
+    pub Bits_FlashCount: u32,
     pub FlashCountPerPlayer: [u32; 20],
     pub Control: StageClass,
     pub Stages: u8,
     pub State: anon_57,
-    pub IsToRedraw: u32,
+    pub Bits_IsToRedraw: u32,
     pub LastMessage: RadioMessageType,
     pub Radio: *mut RadioClass,
     pub LastMessage_TechnoClass: RadioMessageType,
     pub Radio_TechnoClass: *mut RadioClass,
     pub Crew: CrewClass,
-    pub IsUseless: u32,
-    pub IsTickedOff: u32,
-    pub IsCloakable: u32,
-    pub IsLeader: u32,
-    pub IsALoaner: u32,
-    pub IsLocked: u32,
-    pub IsInRecoilState: u32,
-    pub IsTethered: u32,
-    pub IsOwnedByPlayer: u32,
-    pub IsDiscoveredByPlayer: u32,
-    pub IsDiscoveredByComputer: u32,
-    pub IsALemon: u32,
-    pub IsSecondShot: u32,
+    pub Bits: u32,
     pub ArmorBias: fixed,
     pub FirepowerBias: fixed,
     pub IdleTimer: CDTimerClass_FrameTimerClass_,
@@ -12344,14 +16776,7 @@ pub struct DriveClass {
     pub PurchasePrice: i32,
     pub IsDiscoveredByPlayerMask: u32,
     pub SaveLoadPadding_TechnoClass: [u8; 16],
-    pub IsInitiated: u32,
-    pub IsNewNavCom: u32,
-    pub IsPlanningToLook: u32,
-    pub IsDeploying: u32,
-    pub IsFiring: u32,
-    pub IsRotating: u32,
-    pub IsDriving: u32,
-    pub IsUnloading: u32,
+    pub Bits_IsInitiated: u32,
     pub Speed: u8,
     pub NavCom: u16,
     pub SuspendedNavCom: u16,
@@ -12369,14 +16794,402 @@ pub struct DriveClass {
     pub SimLeptonX: i16,
     pub SimLeptonY: i16,
     pub Tiberium: u8,
-    pub IsHarvesting: u32,
-    pub IsReturning: u32,
-    pub IsTurretLockedDown: u32,
-    pub IsOnShortTrack: u32,
+    pub Bits_IsHarvesting: u32,
     pub SpeedAccum: u8,
     pub TrackNumber: c_char,
     pub TrackIndex: c_char,
 }
+impl DriveClass {
+    #[inline]
+    pub fn get_IsActive(&self) -> u32 {
+        (((self.Bits_IsActive >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsActive(&mut self, value: u32) {
+        self.Bits_IsActive = (self.Bits_IsActive & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsRecentlyCreated(&self) -> u32 {
+        (((self.Bits_IsActive >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsRecentlyCreated(&mut self, value: u32) {
+        self.Bits_IsActive = (self.Bits_IsActive & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+}
+
+impl DriveClass {
+    #[inline]
+    pub fn get_IsDown(&self) -> u32 {
+        (((self.Bits_IsDown >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsDown(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsToDamage(&self) -> u32 {
+        (((self.Bits_IsDown >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsToDamage(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsToDisplay(&self) -> u32 {
+        (((self.Bits_IsDown >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsToDisplay(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsInLimbo(&self) -> u32 {
+        (((self.Bits_IsDown >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsInLimbo(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+    #[inline]
+    pub fn get_IsSelected(&self) -> u32 {
+        (((self.Bits_IsDown >> 4) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsSelected(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 4)) | ((((value & 0x1u32) as u32)) << 4);
+    }
+
+    #[inline]
+    pub fn get_IsFalling(&self) -> u32 {
+        (((self.Bits_IsFalling >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsFalling(&mut self, value: u32) {
+        self.Bits_IsFalling = (self.Bits_IsFalling & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsAnimAttached(&self) -> u32 {
+        (((self.Bits_IsAnimAttached >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsAnimAttached(&mut self, value: u32) {
+        self.Bits_IsAnimAttached = (self.Bits_IsAnimAttached & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+}
+
+impl DriveClass {
+    #[inline]
+    pub fn get_FlashCount(&self) -> u32 {
+        (((self.Bits_FlashCount >> 0) & 0x7fu32) as u32)
+    }
+
+    #[inline]
+    pub fn set_FlashCount(&mut self, value: u32) {
+        self.Bits_FlashCount = (self.Bits_FlashCount & !((0x7fu32) << 0)) | ((((value & 0x7fu32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsBlushing(&self) -> u32 {
+        (((self.Bits_FlashCount >> 7) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsBlushing(&mut self, value: u32) {
+        self.Bits_FlashCount = (self.Bits_FlashCount & !((0x1u32) << 7)) | ((((value & 0x1u32) as u32)) << 7);
+    }
+
+}
+
+impl DriveClass {
+    #[inline]
+    pub fn get_IsToRedraw(&self) -> u32 {
+        (((self.Bits_IsToRedraw >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsToRedraw(&mut self, value: u32) {
+        self.Bits_IsToRedraw = (self.Bits_IsToRedraw & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+}
+
+impl DriveClass {
+    #[inline]
+    pub fn get_IsUseless(&self) -> u32 {
+        (((self.Bits >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsUseless(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsTickedOff(&self) -> u32 {
+        (((self.Bits >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsTickedOff(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsCloakable(&self) -> u32 {
+        (((self.Bits >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsCloakable(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsLeader(&self) -> u32 {
+        (((self.Bits >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsLeader(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+    #[inline]
+    pub fn get_IsALoaner(&self) -> u32 {
+        (((self.Bits >> 4) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsALoaner(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 4)) | ((((value & 0x1u32) as u32)) << 4);
+    }
+
+    #[inline]
+    pub fn get_IsLocked(&self) -> u32 {
+        (((self.Bits >> 5) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsLocked(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 5)) | ((((value & 0x1u32) as u32)) << 5);
+    }
+
+    #[inline]
+    pub fn get_IsInRecoilState(&self) -> u32 {
+        (((self.Bits >> 6) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsInRecoilState(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 6)) | ((((value & 0x1u32) as u32)) << 6);
+    }
+
+    #[inline]
+    pub fn get_IsTethered(&self) -> u32 {
+        (((self.Bits >> 7) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsTethered(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 7)) | ((((value & 0x1u32) as u32)) << 7);
+    }
+
+    #[inline]
+    pub fn get_IsOwnedByPlayer(&self) -> u32 {
+        (((self.Bits >> 8) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsOwnedByPlayer(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 8)) | ((((value & 0x1u32) as u32)) << 8);
+    }
+
+    #[inline]
+    pub fn get_IsDiscoveredByPlayer(&self) -> u32 {
+        (((self.Bits >> 9) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsDiscoveredByPlayer(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 9)) | ((((value & 0x1u32) as u32)) << 9);
+    }
+
+    #[inline]
+    pub fn get_IsDiscoveredByComputer(&self) -> u32 {
+        (((self.Bits >> 10) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsDiscoveredByComputer(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 10)) | ((((value & 0x1u32) as u32)) << 10);
+    }
+
+    #[inline]
+    pub fn get_IsALemon(&self) -> u32 {
+        (((self.Bits >> 11) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsALemon(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 11)) | ((((value & 0x1u32) as u32)) << 11);
+    }
+
+    #[inline]
+    pub fn get_IsSecondShot(&self) -> u32 {
+        (((self.Bits >> 12) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsSecondShot(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 12)) | ((((value & 0x1u32) as u32)) << 12);
+    }
+
+}
+
+impl DriveClass {
+    #[inline]
+    pub fn get_IsInitiated(&self) -> u32 {
+        (((self.Bits_IsInitiated >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsInitiated(&mut self, value: u32) {
+        self.Bits_IsInitiated = (self.Bits_IsInitiated & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsNewNavCom(&self) -> u32 {
+        (((self.Bits_IsInitiated >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsNewNavCom(&mut self, value: u32) {
+        self.Bits_IsInitiated = (self.Bits_IsInitiated & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsPlanningToLook(&self) -> u32 {
+        (((self.Bits_IsInitiated >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsPlanningToLook(&mut self, value: u32) {
+        self.Bits_IsInitiated = (self.Bits_IsInitiated & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsDeploying(&self) -> u32 {
+        (((self.Bits_IsInitiated >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsDeploying(&mut self, value: u32) {
+        self.Bits_IsInitiated = (self.Bits_IsInitiated & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+    #[inline]
+    pub fn get_IsFiring(&self) -> u32 {
+        (((self.Bits_IsInitiated >> 4) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsFiring(&mut self, value: u32) {
+        self.Bits_IsInitiated = (self.Bits_IsInitiated & !((0x1u32) << 4)) | ((((value & 0x1u32) as u32)) << 4);
+    }
+
+    #[inline]
+    pub fn get_IsRotating(&self) -> u32 {
+        (((self.Bits_IsInitiated >> 5) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsRotating(&mut self, value: u32) {
+        self.Bits_IsInitiated = (self.Bits_IsInitiated & !((0x1u32) << 5)) | ((((value & 0x1u32) as u32)) << 5);
+    }
+
+    #[inline]
+    pub fn get_IsDriving(&self) -> u32 {
+        (((self.Bits_IsInitiated >> 6) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsDriving(&mut self, value: u32) {
+        self.Bits_IsInitiated = (self.Bits_IsInitiated & !((0x1u32) << 6)) | ((((value & 0x1u32) as u32)) << 6);
+    }
+
+    #[inline]
+    pub fn get_IsUnloading(&self) -> u32 {
+        (((self.Bits_IsInitiated >> 7) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsUnloading(&mut self, value: u32) {
+        self.Bits_IsInitiated = (self.Bits_IsInitiated & !((0x1u32) << 7)) | ((((value & 0x1u32) as u32)) << 7);
+    }
+
+}
+
+impl DriveClass {
+    #[inline]
+    pub fn get_IsHarvesting(&self) -> u32 {
+        (((self.Bits_IsHarvesting >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsHarvesting(&mut self, value: u32) {
+        self.Bits_IsHarvesting = (self.Bits_IsHarvesting & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsReturning(&self) -> u32 {
+        (((self.Bits_IsHarvesting >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsReturning(&mut self, value: u32) {
+        self.Bits_IsHarvesting = (self.Bits_IsHarvesting & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsTurretLockedDown(&self) -> u32 {
+        (((self.Bits_IsHarvesting >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsTurretLockedDown(&mut self, value: u32) {
+        self.Bits_IsHarvesting = (self.Bits_IsHarvesting & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsOnShortTrack(&self) -> u32 {
+        (((self.Bits_IsHarvesting >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsOnShortTrack(&mut self, value: u32) {
+        self.Bits_IsHarvesting = (self.Bits_IsHarvesting & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+}
+
 impl Default for DriveClass {
     fn default() -> Self {
         unsafe {
@@ -12392,22 +17205,17 @@ impl Default for DriveClass {
 
 pub struct TurretClass {
     pub Coord: u32,
-    pub IsActive: u32,
-    pub IsRecentlyCreated: u32,
+    pub Bits_IsActive: u32,
     pub SaveLoadPadding: [u8; 8],
     pub RTTI: RTTIType,
     pub Id: i32,
     pub StoredType: *const ObjectTypeClass,
-    pub IsDown: u32,
-    pub IsToDamage: u32,
-    pub IsToDisplay: u32,
-    pub IsInLimbo: u32,
-    pub IsSelected: u32,
+    pub Bits_IsDown: u32,
     pub IsSelectedMask: u32,
-    pub IsFalling: u32,
+    pub Bits_IsFalling: u32,
     pub Riser: i32,
     pub Height: i32,
-    pub IsAnimAttached: u32,
+    pub Bits_IsAnimAttached: u32,
     pub Next: *mut ObjectClass,
     pub Trigger: CCPtr_TriggerClass_,
     pub Strength: i16,
@@ -12422,31 +17230,18 @@ pub struct TurretClass {
     pub Timer_MissionClass: CDTimerClass_FrameTimerClass_,
     pub Quantity: u8,
     pub CargoHold: *mut FootClass,
-    pub FlashCount: u32,
-    pub IsBlushing: u32,
+    pub Bits_FlashCount: u32,
     pub FlashCountPerPlayer: [u32; 20],
     pub Control: StageClass,
     pub Stages: u8,
     pub State: anon_57,
-    pub IsToRedraw: u32,
+    pub Bits_IsToRedraw: u32,
     pub LastMessage: RadioMessageType,
     pub Radio: *mut RadioClass,
     pub LastMessage_TechnoClass: RadioMessageType,
     pub Radio_TechnoClass: *mut RadioClass,
     pub Crew: CrewClass,
-    pub IsUseless: u32,
-    pub IsTickedOff: u32,
-    pub IsCloakable: u32,
-    pub IsLeader: u32,
-    pub IsALoaner: u32,
-    pub IsLocked: u32,
-    pub IsInRecoilState: u32,
-    pub IsTethered: u32,
-    pub IsOwnedByPlayer: u32,
-    pub IsDiscoveredByPlayer: u32,
-    pub IsDiscoveredByComputer: u32,
-    pub IsALemon: u32,
-    pub IsSecondShot: u32,
+    pub Bits: u32,
     pub ArmorBias: fixed,
     pub FirepowerBias: fixed,
     pub IdleTimer: CDTimerClass_FrameTimerClass_,
@@ -12468,14 +17263,7 @@ pub struct TurretClass {
     pub PurchasePrice: i32,
     pub IsDiscoveredByPlayerMask: u32,
     pub SaveLoadPadding_TechnoClass: [u8; 16],
-    pub IsInitiated: u32,
-    pub IsNewNavCom: u32,
-    pub IsPlanningToLook: u32,
-    pub IsDeploying: u32,
-    pub IsFiring: u32,
-    pub IsRotating: u32,
-    pub IsDriving: u32,
-    pub IsUnloading: u32,
+    pub Bits_IsInitiated: u32,
     pub Speed: u8,
     pub NavCom: u16,
     pub SuspendedNavCom: u16,
@@ -12493,36 +17281,419 @@ pub struct TurretClass {
     pub SimLeptonX: i16,
     pub SimLeptonY: i16,
     pub Tiberium: u8,
-    pub IsHarvesting: u32,
-    pub IsReturning: u32,
-    pub IsTurretLockedDown: u32,
-    pub IsOnShortTrack: u32,
+    pub Bits_IsHarvesting: u32,
     pub SpeedAccum: u8,
     pub TrackNumber: c_char,
     pub TrackIndex: c_char,
     pub Reload: TCountDownTimerClass,
     pub SecondaryFacing: FacingClass,
 }
+impl TurretClass {
+    #[inline]
+    pub fn get_IsActive(&self) -> u32 {
+        (((self.Bits_IsActive >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsActive(&mut self, value: u32) {
+        self.Bits_IsActive = (self.Bits_IsActive & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsRecentlyCreated(&self) -> u32 {
+        (((self.Bits_IsActive >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsRecentlyCreated(&mut self, value: u32) {
+        self.Bits_IsActive = (self.Bits_IsActive & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+}
+
+impl TurretClass {
+    #[inline]
+    pub fn get_IsDown(&self) -> u32 {
+        (((self.Bits_IsDown >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsDown(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsToDamage(&self) -> u32 {
+        (((self.Bits_IsDown >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsToDamage(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsToDisplay(&self) -> u32 {
+        (((self.Bits_IsDown >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsToDisplay(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsInLimbo(&self) -> u32 {
+        (((self.Bits_IsDown >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsInLimbo(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+    #[inline]
+    pub fn get_IsSelected(&self) -> u32 {
+        (((self.Bits_IsDown >> 4) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsSelected(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 4)) | ((((value & 0x1u32) as u32)) << 4);
+    }
+
+    #[inline]
+    pub fn get_IsFalling(&self) -> u32 {
+        (((self.Bits_IsFalling >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsFalling(&mut self, value: u32) {
+        self.Bits_IsFalling = (self.Bits_IsFalling & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsAnimAttached(&self) -> u32 {
+        (((self.Bits_IsAnimAttached >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsAnimAttached(&mut self, value: u32) {
+        self.Bits_IsAnimAttached = (self.Bits_IsAnimAttached & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+}
+
+impl TurretClass {
+    #[inline]
+    pub fn get_FlashCount(&self) -> u32 {
+        (((self.Bits_FlashCount >> 0) & 0x7fu32) as u32)
+    }
+
+    #[inline]
+    pub fn set_FlashCount(&mut self, value: u32) {
+        self.Bits_FlashCount = (self.Bits_FlashCount & !((0x7fu32) << 0)) | ((((value & 0x7fu32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsBlushing(&self) -> u32 {
+        (((self.Bits_FlashCount >> 7) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsBlushing(&mut self, value: u32) {
+        self.Bits_FlashCount = (self.Bits_FlashCount & !((0x1u32) << 7)) | ((((value & 0x1u32) as u32)) << 7);
+    }
+
+}
+
+impl TurretClass {
+    #[inline]
+    pub fn get_IsToRedraw(&self) -> u32 {
+        (((self.Bits_IsToRedraw >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsToRedraw(&mut self, value: u32) {
+        self.Bits_IsToRedraw = (self.Bits_IsToRedraw & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+}
+
+impl TurretClass {
+    #[inline]
+    pub fn get_IsUseless(&self) -> u32 {
+        (((self.Bits >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsUseless(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsTickedOff(&self) -> u32 {
+        (((self.Bits >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsTickedOff(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsCloakable(&self) -> u32 {
+        (((self.Bits >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsCloakable(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsLeader(&self) -> u32 {
+        (((self.Bits >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsLeader(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+    #[inline]
+    pub fn get_IsALoaner(&self) -> u32 {
+        (((self.Bits >> 4) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsALoaner(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 4)) | ((((value & 0x1u32) as u32)) << 4);
+    }
+
+    #[inline]
+    pub fn get_IsLocked(&self) -> u32 {
+        (((self.Bits >> 5) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsLocked(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 5)) | ((((value & 0x1u32) as u32)) << 5);
+    }
+
+    #[inline]
+    pub fn get_IsInRecoilState(&self) -> u32 {
+        (((self.Bits >> 6) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsInRecoilState(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 6)) | ((((value & 0x1u32) as u32)) << 6);
+    }
+
+    #[inline]
+    pub fn get_IsTethered(&self) -> u32 {
+        (((self.Bits >> 7) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsTethered(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 7)) | ((((value & 0x1u32) as u32)) << 7);
+    }
+
+    #[inline]
+    pub fn get_IsOwnedByPlayer(&self) -> u32 {
+        (((self.Bits >> 8) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsOwnedByPlayer(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 8)) | ((((value & 0x1u32) as u32)) << 8);
+    }
+
+    #[inline]
+    pub fn get_IsDiscoveredByPlayer(&self) -> u32 {
+        (((self.Bits >> 9) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsDiscoveredByPlayer(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 9)) | ((((value & 0x1u32) as u32)) << 9);
+    }
+
+    #[inline]
+    pub fn get_IsDiscoveredByComputer(&self) -> u32 {
+        (((self.Bits >> 10) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsDiscoveredByComputer(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 10)) | ((((value & 0x1u32) as u32)) << 10);
+    }
+
+    #[inline]
+    pub fn get_IsALemon(&self) -> u32 {
+        (((self.Bits >> 11) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsALemon(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 11)) | ((((value & 0x1u32) as u32)) << 11);
+    }
+
+    #[inline]
+    pub fn get_IsSecondShot(&self) -> u32 {
+        (((self.Bits >> 12) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsSecondShot(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 12)) | ((((value & 0x1u32) as u32)) << 12);
+    }
+
+}
+
+impl TurretClass {
+    #[inline]
+    pub fn get_IsInitiated(&self) -> u32 {
+        (((self.Bits_IsInitiated >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsInitiated(&mut self, value: u32) {
+        self.Bits_IsInitiated = (self.Bits_IsInitiated & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsNewNavCom(&self) -> u32 {
+        (((self.Bits_IsInitiated >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsNewNavCom(&mut self, value: u32) {
+        self.Bits_IsInitiated = (self.Bits_IsInitiated & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsPlanningToLook(&self) -> u32 {
+        (((self.Bits_IsInitiated >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsPlanningToLook(&mut self, value: u32) {
+        self.Bits_IsInitiated = (self.Bits_IsInitiated & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsDeploying(&self) -> u32 {
+        (((self.Bits_IsInitiated >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsDeploying(&mut self, value: u32) {
+        self.Bits_IsInitiated = (self.Bits_IsInitiated & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+    #[inline]
+    pub fn get_IsFiring(&self) -> u32 {
+        (((self.Bits_IsInitiated >> 4) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsFiring(&mut self, value: u32) {
+        self.Bits_IsInitiated = (self.Bits_IsInitiated & !((0x1u32) << 4)) | ((((value & 0x1u32) as u32)) << 4);
+    }
+
+    #[inline]
+    pub fn get_IsRotating(&self) -> u32 {
+        (((self.Bits_IsInitiated >> 5) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsRotating(&mut self, value: u32) {
+        self.Bits_IsInitiated = (self.Bits_IsInitiated & !((0x1u32) << 5)) | ((((value & 0x1u32) as u32)) << 5);
+    }
+
+    #[inline]
+    pub fn get_IsDriving(&self) -> u32 {
+        (((self.Bits_IsInitiated >> 6) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsDriving(&mut self, value: u32) {
+        self.Bits_IsInitiated = (self.Bits_IsInitiated & !((0x1u32) << 6)) | ((((value & 0x1u32) as u32)) << 6);
+    }
+
+    #[inline]
+    pub fn get_IsUnloading(&self) -> u32 {
+        (((self.Bits_IsInitiated >> 7) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsUnloading(&mut self, value: u32) {
+        self.Bits_IsInitiated = (self.Bits_IsInitiated & !((0x1u32) << 7)) | ((((value & 0x1u32) as u32)) << 7);
+    }
+
+}
+
+impl TurretClass {
+    #[inline]
+    pub fn get_IsHarvesting(&self) -> u32 {
+        (((self.Bits_IsHarvesting >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsHarvesting(&mut self, value: u32) {
+        self.Bits_IsHarvesting = (self.Bits_IsHarvesting & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsReturning(&self) -> u32 {
+        (((self.Bits_IsHarvesting >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsReturning(&mut self, value: u32) {
+        self.Bits_IsHarvesting = (self.Bits_IsHarvesting & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsTurretLockedDown(&self) -> u32 {
+        (((self.Bits_IsHarvesting >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsTurretLockedDown(&mut self, value: u32) {
+        self.Bits_IsHarvesting = (self.Bits_IsHarvesting & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsOnShortTrack(&self) -> u32 {
+        (((self.Bits_IsHarvesting >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsOnShortTrack(&mut self, value: u32) {
+        self.Bits_IsHarvesting = (self.Bits_IsHarvesting & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+}
+
 #[repr(C)]
 #[derive(Default)]
 pub struct TarComClass {
     pub Coord: u32,
-    pub IsActive: u32,
-    pub IsRecentlyCreated: u32,
+    pub Bits_IsActive: u32,
     pub SaveLoadPadding: [u8; 8],
     pub RTTI: RTTIType,
     pub Id: i32,
     pub StoredType: *const ObjectTypeClass,
-    pub IsDown: u32,
-    pub IsToDamage: u32,
-    pub IsToDisplay: u32,
-    pub IsInLimbo: u32,
-    pub IsSelected: u32,
+    pub Bits_IsDown: u32,
     pub IsSelectedMask: u32,
-    pub IsFalling: u32,
+    pub Bits_IsFalling: u32,
     pub Riser: i32,
     pub Height: i32,
-    pub IsAnimAttached: u32,
+    pub Bits_IsAnimAttached: u32,
     pub Next: *mut ObjectClass,
     pub Trigger: CCPtr_TriggerClass_,
     pub Strength: i16,
@@ -12537,31 +17708,18 @@ pub struct TarComClass {
     pub Timer_MissionClass: CDTimerClass_FrameTimerClass_,
     pub Quantity: u8,
     pub CargoHold: *mut FootClass,
-    pub FlashCount: u32,
-    pub IsBlushing: u32,
+    pub Bits_FlashCount: u32,
     pub FlashCountPerPlayer: [u32; 20],
     pub Control: StageClass,
     pub Stages: u8,
     pub State: anon_57,
-    pub IsToRedraw: u32,
+    pub Bits_IsToRedraw: u32,
     pub LastMessage: RadioMessageType,
     pub Radio: *mut RadioClass,
     pub LastMessage_TechnoClass: RadioMessageType,
     pub Radio_TechnoClass: *mut RadioClass,
     pub Crew: CrewClass,
-    pub IsUseless: u32,
-    pub IsTickedOff: u32,
-    pub IsCloakable: u32,
-    pub IsLeader: u32,
-    pub IsALoaner: u32,
-    pub IsLocked: u32,
-    pub IsInRecoilState: u32,
-    pub IsTethered: u32,
-    pub IsOwnedByPlayer: u32,
-    pub IsDiscoveredByPlayer: u32,
-    pub IsDiscoveredByComputer: u32,
-    pub IsALemon: u32,
-    pub IsSecondShot: u32,
+    pub Bits: u32,
     pub ArmorBias: fixed,
     pub FirepowerBias: fixed,
     pub IdleTimer: CDTimerClass_FrameTimerClass_,
@@ -12583,14 +17741,7 @@ pub struct TarComClass {
     pub PurchasePrice: i32,
     pub IsDiscoveredByPlayerMask: u32,
     pub SaveLoadPadding_TechnoClass: [u8; 16],
-    pub IsInitiated: u32,
-    pub IsNewNavCom: u32,
-    pub IsPlanningToLook: u32,
-    pub IsDeploying: u32,
-    pub IsFiring: u32,
-    pub IsRotating: u32,
-    pub IsDriving: u32,
-    pub IsUnloading: u32,
+    pub Bits_IsInitiated: u32,
     pub Speed: u8,
     pub NavCom: u16,
     pub SuspendedNavCom: u16,
@@ -12608,36 +17759,419 @@ pub struct TarComClass {
     pub SimLeptonX: i16,
     pub SimLeptonY: i16,
     pub Tiberium: u8,
-    pub IsHarvesting: u32,
-    pub IsReturning: u32,
-    pub IsTurretLockedDown: u32,
-    pub IsOnShortTrack: u32,
+    pub Bits_IsHarvesting: u32,
     pub SpeedAccum: u8,
     pub TrackNumber: c_char,
     pub TrackIndex: c_char,
     pub Reload: TCountDownTimerClass,
     pub SecondaryFacing: FacingClass,
 }
+impl TarComClass {
+    #[inline]
+    pub fn get_IsActive(&self) -> u32 {
+        (((self.Bits_IsActive >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsActive(&mut self, value: u32) {
+        self.Bits_IsActive = (self.Bits_IsActive & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsRecentlyCreated(&self) -> u32 {
+        (((self.Bits_IsActive >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsRecentlyCreated(&mut self, value: u32) {
+        self.Bits_IsActive = (self.Bits_IsActive & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+}
+
+impl TarComClass {
+    #[inline]
+    pub fn get_IsDown(&self) -> u32 {
+        (((self.Bits_IsDown >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsDown(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsToDamage(&self) -> u32 {
+        (((self.Bits_IsDown >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsToDamage(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsToDisplay(&self) -> u32 {
+        (((self.Bits_IsDown >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsToDisplay(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsInLimbo(&self) -> u32 {
+        (((self.Bits_IsDown >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsInLimbo(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+    #[inline]
+    pub fn get_IsSelected(&self) -> u32 {
+        (((self.Bits_IsDown >> 4) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsSelected(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 4)) | ((((value & 0x1u32) as u32)) << 4);
+    }
+
+    #[inline]
+    pub fn get_IsFalling(&self) -> u32 {
+        (((self.Bits_IsFalling >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsFalling(&mut self, value: u32) {
+        self.Bits_IsFalling = (self.Bits_IsFalling & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsAnimAttached(&self) -> u32 {
+        (((self.Bits_IsAnimAttached >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsAnimAttached(&mut self, value: u32) {
+        self.Bits_IsAnimAttached = (self.Bits_IsAnimAttached & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+}
+
+impl TarComClass {
+    #[inline]
+    pub fn get_FlashCount(&self) -> u32 {
+        (((self.Bits_FlashCount >> 0) & 0x7fu32) as u32)
+    }
+
+    #[inline]
+    pub fn set_FlashCount(&mut self, value: u32) {
+        self.Bits_FlashCount = (self.Bits_FlashCount & !((0x7fu32) << 0)) | ((((value & 0x7fu32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsBlushing(&self) -> u32 {
+        (((self.Bits_FlashCount >> 7) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsBlushing(&mut self, value: u32) {
+        self.Bits_FlashCount = (self.Bits_FlashCount & !((0x1u32) << 7)) | ((((value & 0x1u32) as u32)) << 7);
+    }
+
+}
+
+impl TarComClass {
+    #[inline]
+    pub fn get_IsToRedraw(&self) -> u32 {
+        (((self.Bits_IsToRedraw >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsToRedraw(&mut self, value: u32) {
+        self.Bits_IsToRedraw = (self.Bits_IsToRedraw & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+}
+
+impl TarComClass {
+    #[inline]
+    pub fn get_IsUseless(&self) -> u32 {
+        (((self.Bits >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsUseless(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsTickedOff(&self) -> u32 {
+        (((self.Bits >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsTickedOff(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsCloakable(&self) -> u32 {
+        (((self.Bits >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsCloakable(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsLeader(&self) -> u32 {
+        (((self.Bits >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsLeader(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+    #[inline]
+    pub fn get_IsALoaner(&self) -> u32 {
+        (((self.Bits >> 4) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsALoaner(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 4)) | ((((value & 0x1u32) as u32)) << 4);
+    }
+
+    #[inline]
+    pub fn get_IsLocked(&self) -> u32 {
+        (((self.Bits >> 5) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsLocked(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 5)) | ((((value & 0x1u32) as u32)) << 5);
+    }
+
+    #[inline]
+    pub fn get_IsInRecoilState(&self) -> u32 {
+        (((self.Bits >> 6) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsInRecoilState(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 6)) | ((((value & 0x1u32) as u32)) << 6);
+    }
+
+    #[inline]
+    pub fn get_IsTethered(&self) -> u32 {
+        (((self.Bits >> 7) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsTethered(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 7)) | ((((value & 0x1u32) as u32)) << 7);
+    }
+
+    #[inline]
+    pub fn get_IsOwnedByPlayer(&self) -> u32 {
+        (((self.Bits >> 8) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsOwnedByPlayer(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 8)) | ((((value & 0x1u32) as u32)) << 8);
+    }
+
+    #[inline]
+    pub fn get_IsDiscoveredByPlayer(&self) -> u32 {
+        (((self.Bits >> 9) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsDiscoveredByPlayer(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 9)) | ((((value & 0x1u32) as u32)) << 9);
+    }
+
+    #[inline]
+    pub fn get_IsDiscoveredByComputer(&self) -> u32 {
+        (((self.Bits >> 10) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsDiscoveredByComputer(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 10)) | ((((value & 0x1u32) as u32)) << 10);
+    }
+
+    #[inline]
+    pub fn get_IsALemon(&self) -> u32 {
+        (((self.Bits >> 11) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsALemon(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 11)) | ((((value & 0x1u32) as u32)) << 11);
+    }
+
+    #[inline]
+    pub fn get_IsSecondShot(&self) -> u32 {
+        (((self.Bits >> 12) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsSecondShot(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 12)) | ((((value & 0x1u32) as u32)) << 12);
+    }
+
+}
+
+impl TarComClass {
+    #[inline]
+    pub fn get_IsInitiated(&self) -> u32 {
+        (((self.Bits_IsInitiated >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsInitiated(&mut self, value: u32) {
+        self.Bits_IsInitiated = (self.Bits_IsInitiated & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsNewNavCom(&self) -> u32 {
+        (((self.Bits_IsInitiated >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsNewNavCom(&mut self, value: u32) {
+        self.Bits_IsInitiated = (self.Bits_IsInitiated & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsPlanningToLook(&self) -> u32 {
+        (((self.Bits_IsInitiated >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsPlanningToLook(&mut self, value: u32) {
+        self.Bits_IsInitiated = (self.Bits_IsInitiated & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsDeploying(&self) -> u32 {
+        (((self.Bits_IsInitiated >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsDeploying(&mut self, value: u32) {
+        self.Bits_IsInitiated = (self.Bits_IsInitiated & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+    #[inline]
+    pub fn get_IsFiring(&self) -> u32 {
+        (((self.Bits_IsInitiated >> 4) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsFiring(&mut self, value: u32) {
+        self.Bits_IsInitiated = (self.Bits_IsInitiated & !((0x1u32) << 4)) | ((((value & 0x1u32) as u32)) << 4);
+    }
+
+    #[inline]
+    pub fn get_IsRotating(&self) -> u32 {
+        (((self.Bits_IsInitiated >> 5) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsRotating(&mut self, value: u32) {
+        self.Bits_IsInitiated = (self.Bits_IsInitiated & !((0x1u32) << 5)) | ((((value & 0x1u32) as u32)) << 5);
+    }
+
+    #[inline]
+    pub fn get_IsDriving(&self) -> u32 {
+        (((self.Bits_IsInitiated >> 6) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsDriving(&mut self, value: u32) {
+        self.Bits_IsInitiated = (self.Bits_IsInitiated & !((0x1u32) << 6)) | ((((value & 0x1u32) as u32)) << 6);
+    }
+
+    #[inline]
+    pub fn get_IsUnloading(&self) -> u32 {
+        (((self.Bits_IsInitiated >> 7) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsUnloading(&mut self, value: u32) {
+        self.Bits_IsInitiated = (self.Bits_IsInitiated & !((0x1u32) << 7)) | ((((value & 0x1u32) as u32)) << 7);
+    }
+
+}
+
+impl TarComClass {
+    #[inline]
+    pub fn get_IsHarvesting(&self) -> u32 {
+        (((self.Bits_IsHarvesting >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsHarvesting(&mut self, value: u32) {
+        self.Bits_IsHarvesting = (self.Bits_IsHarvesting & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsReturning(&self) -> u32 {
+        (((self.Bits_IsHarvesting >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsReturning(&mut self, value: u32) {
+        self.Bits_IsHarvesting = (self.Bits_IsHarvesting & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsTurretLockedDown(&self) -> u32 {
+        (((self.Bits_IsHarvesting >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsTurretLockedDown(&mut self, value: u32) {
+        self.Bits_IsHarvesting = (self.Bits_IsHarvesting & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsOnShortTrack(&self) -> u32 {
+        (((self.Bits_IsHarvesting >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsOnShortTrack(&mut self, value: u32) {
+        self.Bits_IsHarvesting = (self.Bits_IsHarvesting & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+}
+
 #[repr(C)]
 
 pub struct UnitClass {
     pub Coord: u32,
-    pub IsActive: u32,
-    pub IsRecentlyCreated: u32,
+    pub Bits_IsActive: u32,
     pub SaveLoadPadding: [u8; 8],
     pub RTTI: RTTIType,
     pub Id: i32,
     pub StoredType: *const ObjectTypeClass,
-    pub IsDown: u32,
-    pub IsToDamage: u32,
-    pub IsToDisplay: u32,
-    pub IsInLimbo: u32,
-    pub IsSelected: u32,
+    pub Bits_IsDown: u32,
     pub IsSelectedMask: u32,
-    pub IsFalling: u32,
+    pub Bits_IsFalling: u32,
     pub Riser: i32,
     pub Height: i32,
-    pub IsAnimAttached: u32,
+    pub Bits_IsAnimAttached: u32,
     pub Next: *mut ObjectClass,
     pub Trigger: CCPtr_TriggerClass_,
     pub Strength: i16,
@@ -12652,31 +18186,18 @@ pub struct UnitClass {
     pub Timer_MissionClass: CDTimerClass_FrameTimerClass_,
     pub Quantity: u8,
     pub CargoHold: *mut FootClass,
-    pub FlashCount: u32,
-    pub IsBlushing: u32,
+    pub Bits_FlashCount: u32,
     pub FlashCountPerPlayer: [u32; 20],
     pub Control: StageClass,
     pub Stages: u8,
     pub State: anon_57,
-    pub IsToRedraw: u32,
+    pub Bits_IsToRedraw: u32,
     pub LastMessage: RadioMessageType,
     pub Radio: *mut RadioClass,
     pub LastMessage_TechnoClass: RadioMessageType,
     pub Radio_TechnoClass: *mut RadioClass,
     pub Crew: CrewClass,
-    pub IsUseless: u32,
-    pub IsTickedOff: u32,
-    pub IsCloakable: u32,
-    pub IsLeader: u32,
-    pub IsALoaner: u32,
-    pub IsLocked: u32,
-    pub IsInRecoilState: u32,
-    pub IsTethered: u32,
-    pub IsOwnedByPlayer: u32,
-    pub IsDiscoveredByPlayer: u32,
-    pub IsDiscoveredByComputer: u32,
-    pub IsALemon: u32,
-    pub IsSecondShot: u32,
+    pub Bits: u32,
     pub ArmorBias: fixed,
     pub FirepowerBias: fixed,
     pub IdleTimer: CDTimerClass_FrameTimerClass_,
@@ -12698,14 +18219,7 @@ pub struct UnitClass {
     pub PurchasePrice: i32,
     pub IsDiscoveredByPlayerMask: u32,
     pub SaveLoadPadding_TechnoClass: [u8; 16],
-    pub IsInitiated: u32,
-    pub IsNewNavCom: u32,
-    pub IsPlanningToLook: u32,
-    pub IsDeploying: u32,
-    pub IsFiring: u32,
-    pub IsRotating: u32,
-    pub IsDriving: u32,
-    pub IsUnloading: u32,
+    pub Bits_IsInitiated: u32,
     pub Speed: u8,
     pub NavCom: u16,
     pub SuspendedNavCom: u16,
@@ -12723,10 +18237,7 @@ pub struct UnitClass {
     pub SimLeptonX: i16,
     pub SimLeptonY: i16,
     pub Tiberium: u8,
-    pub IsHarvesting: u32,
-    pub IsReturning: u32,
-    pub IsTurretLockedDown: u32,
-    pub IsOnShortTrack: u32,
+    pub Bits_IsHarvesting: u32,
     pub SpeedAccum: u8,
     pub TrackNumber: c_char,
     pub TrackIndex: c_char,
@@ -12740,6 +18251,397 @@ pub struct UnitClass {
     pub Gold: i32,
     pub SaveLoadPadding_UnitClass: [u8; 28],
 }
+impl UnitClass {
+    #[inline]
+    pub fn get_IsActive(&self) -> u32 {
+        (((self.Bits_IsActive >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsActive(&mut self, value: u32) {
+        self.Bits_IsActive = (self.Bits_IsActive & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsRecentlyCreated(&self) -> u32 {
+        (((self.Bits_IsActive >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsRecentlyCreated(&mut self, value: u32) {
+        self.Bits_IsActive = (self.Bits_IsActive & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+}
+
+impl UnitClass {
+    #[inline]
+    pub fn get_IsDown(&self) -> u32 {
+        (((self.Bits_IsDown >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsDown(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsToDamage(&self) -> u32 {
+        (((self.Bits_IsDown >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsToDamage(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsToDisplay(&self) -> u32 {
+        (((self.Bits_IsDown >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsToDisplay(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsInLimbo(&self) -> u32 {
+        (((self.Bits_IsDown >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsInLimbo(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+    #[inline]
+    pub fn get_IsSelected(&self) -> u32 {
+        (((self.Bits_IsDown >> 4) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsSelected(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 4)) | ((((value & 0x1u32) as u32)) << 4);
+    }
+
+    #[inline]
+    pub fn get_IsFalling(&self) -> u32 {
+        (((self.Bits_IsFalling >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsFalling(&mut self, value: u32) {
+        self.Bits_IsFalling = (self.Bits_IsFalling & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsAnimAttached(&self) -> u32 {
+        (((self.Bits_IsAnimAttached >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsAnimAttached(&mut self, value: u32) {
+        self.Bits_IsAnimAttached = (self.Bits_IsAnimAttached & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+}
+
+impl UnitClass {
+    #[inline]
+    pub fn get_FlashCount(&self) -> u32 {
+        (((self.Bits_FlashCount >> 0) & 0x7fu32) as u32)
+    }
+
+    #[inline]
+    pub fn set_FlashCount(&mut self, value: u32) {
+        self.Bits_FlashCount = (self.Bits_FlashCount & !((0x7fu32) << 0)) | ((((value & 0x7fu32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsBlushing(&self) -> u32 {
+        (((self.Bits_FlashCount >> 7) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsBlushing(&mut self, value: u32) {
+        self.Bits_FlashCount = (self.Bits_FlashCount & !((0x1u32) << 7)) | ((((value & 0x1u32) as u32)) << 7);
+    }
+
+}
+
+impl UnitClass {
+    #[inline]
+    pub fn get_IsToRedraw(&self) -> u32 {
+        (((self.Bits_IsToRedraw >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsToRedraw(&mut self, value: u32) {
+        self.Bits_IsToRedraw = (self.Bits_IsToRedraw & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+}
+
+impl UnitClass {
+    #[inline]
+    pub fn get_IsUseless(&self) -> u32 {
+        (((self.Bits >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsUseless(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsTickedOff(&self) -> u32 {
+        (((self.Bits >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsTickedOff(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsCloakable(&self) -> u32 {
+        (((self.Bits >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsCloakable(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsLeader(&self) -> u32 {
+        (((self.Bits >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsLeader(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+    #[inline]
+    pub fn get_IsALoaner(&self) -> u32 {
+        (((self.Bits >> 4) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsALoaner(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 4)) | ((((value & 0x1u32) as u32)) << 4);
+    }
+
+    #[inline]
+    pub fn get_IsLocked(&self) -> u32 {
+        (((self.Bits >> 5) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsLocked(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 5)) | ((((value & 0x1u32) as u32)) << 5);
+    }
+
+    #[inline]
+    pub fn get_IsInRecoilState(&self) -> u32 {
+        (((self.Bits >> 6) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsInRecoilState(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 6)) | ((((value & 0x1u32) as u32)) << 6);
+    }
+
+    #[inline]
+    pub fn get_IsTethered(&self) -> u32 {
+        (((self.Bits >> 7) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsTethered(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 7)) | ((((value & 0x1u32) as u32)) << 7);
+    }
+
+    #[inline]
+    pub fn get_IsOwnedByPlayer(&self) -> u32 {
+        (((self.Bits >> 8) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsOwnedByPlayer(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 8)) | ((((value & 0x1u32) as u32)) << 8);
+    }
+
+    #[inline]
+    pub fn get_IsDiscoveredByPlayer(&self) -> u32 {
+        (((self.Bits >> 9) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsDiscoveredByPlayer(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 9)) | ((((value & 0x1u32) as u32)) << 9);
+    }
+
+    #[inline]
+    pub fn get_IsDiscoveredByComputer(&self) -> u32 {
+        (((self.Bits >> 10) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsDiscoveredByComputer(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 10)) | ((((value & 0x1u32) as u32)) << 10);
+    }
+
+    #[inline]
+    pub fn get_IsALemon(&self) -> u32 {
+        (((self.Bits >> 11) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsALemon(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 11)) | ((((value & 0x1u32) as u32)) << 11);
+    }
+
+    #[inline]
+    pub fn get_IsSecondShot(&self) -> u32 {
+        (((self.Bits >> 12) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsSecondShot(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 12)) | ((((value & 0x1u32) as u32)) << 12);
+    }
+
+}
+
+impl UnitClass {
+    #[inline]
+    pub fn get_IsInitiated(&self) -> u32 {
+        (((self.Bits_IsInitiated >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsInitiated(&mut self, value: u32) {
+        self.Bits_IsInitiated = (self.Bits_IsInitiated & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsNewNavCom(&self) -> u32 {
+        (((self.Bits_IsInitiated >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsNewNavCom(&mut self, value: u32) {
+        self.Bits_IsInitiated = (self.Bits_IsInitiated & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsPlanningToLook(&self) -> u32 {
+        (((self.Bits_IsInitiated >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsPlanningToLook(&mut self, value: u32) {
+        self.Bits_IsInitiated = (self.Bits_IsInitiated & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsDeploying(&self) -> u32 {
+        (((self.Bits_IsInitiated >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsDeploying(&mut self, value: u32) {
+        self.Bits_IsInitiated = (self.Bits_IsInitiated & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+    #[inline]
+    pub fn get_IsFiring(&self) -> u32 {
+        (((self.Bits_IsInitiated >> 4) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsFiring(&mut self, value: u32) {
+        self.Bits_IsInitiated = (self.Bits_IsInitiated & !((0x1u32) << 4)) | ((((value & 0x1u32) as u32)) << 4);
+    }
+
+    #[inline]
+    pub fn get_IsRotating(&self) -> u32 {
+        (((self.Bits_IsInitiated >> 5) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsRotating(&mut self, value: u32) {
+        self.Bits_IsInitiated = (self.Bits_IsInitiated & !((0x1u32) << 5)) | ((((value & 0x1u32) as u32)) << 5);
+    }
+
+    #[inline]
+    pub fn get_IsDriving(&self) -> u32 {
+        (((self.Bits_IsInitiated >> 6) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsDriving(&mut self, value: u32) {
+        self.Bits_IsInitiated = (self.Bits_IsInitiated & !((0x1u32) << 6)) | ((((value & 0x1u32) as u32)) << 6);
+    }
+
+    #[inline]
+    pub fn get_IsUnloading(&self) -> u32 {
+        (((self.Bits_IsInitiated >> 7) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsUnloading(&mut self, value: u32) {
+        self.Bits_IsInitiated = (self.Bits_IsInitiated & !((0x1u32) << 7)) | ((((value & 0x1u32) as u32)) << 7);
+    }
+
+}
+
+impl UnitClass {
+    #[inline]
+    pub fn get_IsHarvesting(&self) -> u32 {
+        (((self.Bits_IsHarvesting >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsHarvesting(&mut self, value: u32) {
+        self.Bits_IsHarvesting = (self.Bits_IsHarvesting & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsReturning(&self) -> u32 {
+        (((self.Bits_IsHarvesting >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsReturning(&mut self, value: u32) {
+        self.Bits_IsHarvesting = (self.Bits_IsHarvesting & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsTurretLockedDown(&self) -> u32 {
+        (((self.Bits_IsHarvesting >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsTurretLockedDown(&mut self, value: u32) {
+        self.Bits_IsHarvesting = (self.Bits_IsHarvesting & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsOnShortTrack(&self) -> u32 {
+        (((self.Bits_IsHarvesting >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsOnShortTrack(&mut self, value: u32) {
+        self.Bits_IsHarvesting = (self.Bits_IsHarvesting & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+}
+
 impl UnitClass {
 pub unsafe fn operator_eq(this: *const Self, mut type_: UnitType) -> bool {
         return ((!((*this).Class).is_null())
@@ -12757,22 +18659,17 @@ pub unsafe fn to_UnitType(this: *const Self) -> UnitType {
 
 pub struct InfantryClass {
     pub Coord: u32,
-    pub IsActive: u32,
-    pub IsRecentlyCreated: u32,
+    pub Bits_IsActive: u32,
     pub SaveLoadPadding: [u8; 8],
     pub RTTI: RTTIType,
     pub Id: i32,
     pub StoredType: *const ObjectTypeClass,
-    pub IsDown: u32,
-    pub IsToDamage: u32,
-    pub IsToDisplay: u32,
-    pub IsInLimbo: u32,
-    pub IsSelected: u32,
+    pub Bits_IsDown: u32,
     pub IsSelectedMask: u32,
-    pub IsFalling: u32,
+    pub Bits_IsFalling: u32,
     pub Riser: i32,
     pub Height: i32,
-    pub IsAnimAttached: u32,
+    pub Bits_IsAnimAttached: u32,
     pub Next: *mut ObjectClass,
     pub Trigger: CCPtr_TriggerClass_,
     pub Strength: i16,
@@ -12787,31 +18684,18 @@ pub struct InfantryClass {
     pub Timer_MissionClass: CDTimerClass_FrameTimerClass_,
     pub Quantity: u8,
     pub CargoHold: *mut FootClass,
-    pub FlashCount: u32,
-    pub IsBlushing: u32,
+    pub Bits_FlashCount: u32,
     pub FlashCountPerPlayer: [u32; 20],
     pub Control: StageClass,
     pub Stages: u8,
     pub State: anon_57,
-    pub IsToRedraw: u32,
+    pub Bits_IsToRedraw: u32,
     pub LastMessage: RadioMessageType,
     pub Radio: *mut RadioClass,
     pub LastMessage_TechnoClass: RadioMessageType,
     pub Radio_TechnoClass: *mut RadioClass,
     pub Crew: CrewClass,
-    pub IsUseless: u32,
-    pub IsTickedOff: u32,
-    pub IsCloakable: u32,
-    pub IsLeader: u32,
-    pub IsALoaner: u32,
-    pub IsLocked: u32,
-    pub IsInRecoilState: u32,
-    pub IsTethered: u32,
-    pub IsOwnedByPlayer: u32,
-    pub IsDiscoveredByPlayer: u32,
-    pub IsDiscoveredByComputer: u32,
-    pub IsALemon: u32,
-    pub IsSecondShot: u32,
+    pub Bits: u32,
     pub ArmorBias: fixed,
     pub FirepowerBias: fixed,
     pub IdleTimer: CDTimerClass_FrameTimerClass_,
@@ -12833,14 +18717,7 @@ pub struct InfantryClass {
     pub PurchasePrice: i32,
     pub IsDiscoveredByPlayerMask: u32,
     pub SaveLoadPadding_TechnoClass: [u8; 16],
-    pub IsInitiated: u32,
-    pub IsNewNavCom: u32,
-    pub IsPlanningToLook: u32,
-    pub IsDeploying: u32,
-    pub IsFiring: u32,
-    pub IsRotating: u32,
-    pub IsDriving: u32,
-    pub IsUnloading: u32,
+    pub Bits_IsInitiated: u32,
     pub Speed: u8,
     pub NavCom: u16,
     pub SuspendedNavCom: u16,
@@ -12857,14 +18734,402 @@ pub struct InfantryClass {
     pub Class: *const InfantryTypeClass,
     pub Doing: DoType,
     pub Comment: TCountDownTimerClass,
-    pub IsTechnician: u32,
-    pub IsStoked: u32,
-    pub IsProne: u32,
-    pub IsBoxing: u32,
+    pub Bits_IsTechnician: u32,
     pub StopDriverFrame: i32,
     pub Fear: u8,
     pub SaveLoadPadding_InfantryClass: [u8; 32],
 }
+impl InfantryClass {
+    #[inline]
+    pub fn get_IsActive(&self) -> u32 {
+        (((self.Bits_IsActive >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsActive(&mut self, value: u32) {
+        self.Bits_IsActive = (self.Bits_IsActive & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsRecentlyCreated(&self) -> u32 {
+        (((self.Bits_IsActive >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsRecentlyCreated(&mut self, value: u32) {
+        self.Bits_IsActive = (self.Bits_IsActive & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+}
+
+impl InfantryClass {
+    #[inline]
+    pub fn get_IsDown(&self) -> u32 {
+        (((self.Bits_IsDown >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsDown(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsToDamage(&self) -> u32 {
+        (((self.Bits_IsDown >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsToDamage(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsToDisplay(&self) -> u32 {
+        (((self.Bits_IsDown >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsToDisplay(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsInLimbo(&self) -> u32 {
+        (((self.Bits_IsDown >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsInLimbo(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+    #[inline]
+    pub fn get_IsSelected(&self) -> u32 {
+        (((self.Bits_IsDown >> 4) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsSelected(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 4)) | ((((value & 0x1u32) as u32)) << 4);
+    }
+
+    #[inline]
+    pub fn get_IsFalling(&self) -> u32 {
+        (((self.Bits_IsFalling >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsFalling(&mut self, value: u32) {
+        self.Bits_IsFalling = (self.Bits_IsFalling & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsAnimAttached(&self) -> u32 {
+        (((self.Bits_IsAnimAttached >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsAnimAttached(&mut self, value: u32) {
+        self.Bits_IsAnimAttached = (self.Bits_IsAnimAttached & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+}
+
+impl InfantryClass {
+    #[inline]
+    pub fn get_FlashCount(&self) -> u32 {
+        (((self.Bits_FlashCount >> 0) & 0x7fu32) as u32)
+    }
+
+    #[inline]
+    pub fn set_FlashCount(&mut self, value: u32) {
+        self.Bits_FlashCount = (self.Bits_FlashCount & !((0x7fu32) << 0)) | ((((value & 0x7fu32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsBlushing(&self) -> u32 {
+        (((self.Bits_FlashCount >> 7) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsBlushing(&mut self, value: u32) {
+        self.Bits_FlashCount = (self.Bits_FlashCount & !((0x1u32) << 7)) | ((((value & 0x1u32) as u32)) << 7);
+    }
+
+}
+
+impl InfantryClass {
+    #[inline]
+    pub fn get_IsToRedraw(&self) -> u32 {
+        (((self.Bits_IsToRedraw >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsToRedraw(&mut self, value: u32) {
+        self.Bits_IsToRedraw = (self.Bits_IsToRedraw & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+}
+
+impl InfantryClass {
+    #[inline]
+    pub fn get_IsUseless(&self) -> u32 {
+        (((self.Bits >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsUseless(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsTickedOff(&self) -> u32 {
+        (((self.Bits >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsTickedOff(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsCloakable(&self) -> u32 {
+        (((self.Bits >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsCloakable(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsLeader(&self) -> u32 {
+        (((self.Bits >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsLeader(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+    #[inline]
+    pub fn get_IsALoaner(&self) -> u32 {
+        (((self.Bits >> 4) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsALoaner(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 4)) | ((((value & 0x1u32) as u32)) << 4);
+    }
+
+    #[inline]
+    pub fn get_IsLocked(&self) -> u32 {
+        (((self.Bits >> 5) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsLocked(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 5)) | ((((value & 0x1u32) as u32)) << 5);
+    }
+
+    #[inline]
+    pub fn get_IsInRecoilState(&self) -> u32 {
+        (((self.Bits >> 6) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsInRecoilState(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 6)) | ((((value & 0x1u32) as u32)) << 6);
+    }
+
+    #[inline]
+    pub fn get_IsTethered(&self) -> u32 {
+        (((self.Bits >> 7) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsTethered(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 7)) | ((((value & 0x1u32) as u32)) << 7);
+    }
+
+    #[inline]
+    pub fn get_IsOwnedByPlayer(&self) -> u32 {
+        (((self.Bits >> 8) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsOwnedByPlayer(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 8)) | ((((value & 0x1u32) as u32)) << 8);
+    }
+
+    #[inline]
+    pub fn get_IsDiscoveredByPlayer(&self) -> u32 {
+        (((self.Bits >> 9) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsDiscoveredByPlayer(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 9)) | ((((value & 0x1u32) as u32)) << 9);
+    }
+
+    #[inline]
+    pub fn get_IsDiscoveredByComputer(&self) -> u32 {
+        (((self.Bits >> 10) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsDiscoveredByComputer(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 10)) | ((((value & 0x1u32) as u32)) << 10);
+    }
+
+    #[inline]
+    pub fn get_IsALemon(&self) -> u32 {
+        (((self.Bits >> 11) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsALemon(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 11)) | ((((value & 0x1u32) as u32)) << 11);
+    }
+
+    #[inline]
+    pub fn get_IsSecondShot(&self) -> u32 {
+        (((self.Bits >> 12) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsSecondShot(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 12)) | ((((value & 0x1u32) as u32)) << 12);
+    }
+
+}
+
+impl InfantryClass {
+    #[inline]
+    pub fn get_IsInitiated(&self) -> u32 {
+        (((self.Bits_IsInitiated >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsInitiated(&mut self, value: u32) {
+        self.Bits_IsInitiated = (self.Bits_IsInitiated & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsNewNavCom(&self) -> u32 {
+        (((self.Bits_IsInitiated >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsNewNavCom(&mut self, value: u32) {
+        self.Bits_IsInitiated = (self.Bits_IsInitiated & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsPlanningToLook(&self) -> u32 {
+        (((self.Bits_IsInitiated >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsPlanningToLook(&mut self, value: u32) {
+        self.Bits_IsInitiated = (self.Bits_IsInitiated & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsDeploying(&self) -> u32 {
+        (((self.Bits_IsInitiated >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsDeploying(&mut self, value: u32) {
+        self.Bits_IsInitiated = (self.Bits_IsInitiated & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+    #[inline]
+    pub fn get_IsFiring(&self) -> u32 {
+        (((self.Bits_IsInitiated >> 4) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsFiring(&mut self, value: u32) {
+        self.Bits_IsInitiated = (self.Bits_IsInitiated & !((0x1u32) << 4)) | ((((value & 0x1u32) as u32)) << 4);
+    }
+
+    #[inline]
+    pub fn get_IsRotating(&self) -> u32 {
+        (((self.Bits_IsInitiated >> 5) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsRotating(&mut self, value: u32) {
+        self.Bits_IsInitiated = (self.Bits_IsInitiated & !((0x1u32) << 5)) | ((((value & 0x1u32) as u32)) << 5);
+    }
+
+    #[inline]
+    pub fn get_IsDriving(&self) -> u32 {
+        (((self.Bits_IsInitiated >> 6) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsDriving(&mut self, value: u32) {
+        self.Bits_IsInitiated = (self.Bits_IsInitiated & !((0x1u32) << 6)) | ((((value & 0x1u32) as u32)) << 6);
+    }
+
+    #[inline]
+    pub fn get_IsUnloading(&self) -> u32 {
+        (((self.Bits_IsInitiated >> 7) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsUnloading(&mut self, value: u32) {
+        self.Bits_IsInitiated = (self.Bits_IsInitiated & !((0x1u32) << 7)) | ((((value & 0x1u32) as u32)) << 7);
+    }
+
+}
+
+impl InfantryClass {
+    #[inline]
+    pub fn get_IsTechnician(&self) -> u32 {
+        (((self.Bits_IsTechnician >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsTechnician(&mut self, value: u32) {
+        self.Bits_IsTechnician = (self.Bits_IsTechnician & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsStoked(&self) -> u32 {
+        (((self.Bits_IsTechnician >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsStoked(&mut self, value: u32) {
+        self.Bits_IsTechnician = (self.Bits_IsTechnician & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsProne(&self) -> u32 {
+        (((self.Bits_IsTechnician >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsProne(&mut self, value: u32) {
+        self.Bits_IsTechnician = (self.Bits_IsTechnician & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsBoxing(&self) -> u32 {
+        (((self.Bits_IsTechnician >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsBoxing(&mut self, value: u32) {
+        self.Bits_IsTechnician = (self.Bits_IsTechnician & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+}
+
 impl InfantryClass {
 pub unsafe fn operator_eq(this: *const Self, mut type_: InfantryType) -> bool {
         return ((!((*this).Class).is_null())
@@ -12882,22 +19147,17 @@ pub unsafe fn to_InfantryType(this: *const Self) -> InfantryType {
 
 pub struct AircraftClass {
     pub Coord: u32,
-    pub IsActive: u32,
-    pub IsRecentlyCreated: u32,
+    pub Bits_IsActive: u32,
     pub SaveLoadPadding: [u8; 8],
     pub RTTI: RTTIType,
     pub Id: i32,
     pub StoredType: *const ObjectTypeClass,
-    pub IsDown: u32,
-    pub IsToDamage: u32,
-    pub IsToDisplay: u32,
-    pub IsInLimbo: u32,
-    pub IsSelected: u32,
+    pub Bits_IsDown: u32,
     pub IsSelectedMask: u32,
-    pub IsFalling: u32,
+    pub Bits_IsFalling: u32,
     pub Riser: i32,
     pub Height: i32,
-    pub IsAnimAttached: u32,
+    pub Bits_IsAnimAttached: u32,
     pub Next: *mut ObjectClass,
     pub Trigger: CCPtr_TriggerClass_,
     pub Strength: i16,
@@ -12912,31 +19172,18 @@ pub struct AircraftClass {
     pub Timer_MissionClass: CDTimerClass_FrameTimerClass_,
     pub Quantity: u8,
     pub CargoHold: *mut FootClass,
-    pub FlashCount: u32,
-    pub IsBlushing: u32,
+    pub Bits_FlashCount: u32,
     pub FlashCountPerPlayer: [u32; 20],
     pub Control: StageClass,
     pub Stages: u8,
     pub State: anon_57,
-    pub IsToRedraw: u32,
+    pub Bits_IsToRedraw: u32,
     pub LastMessage: RadioMessageType,
     pub Radio: *mut RadioClass,
     pub LastMessage_TechnoClass: RadioMessageType,
     pub Radio_TechnoClass: *mut RadioClass,
     pub Crew: CrewClass,
-    pub IsUseless: u32,
-    pub IsTickedOff: u32,
-    pub IsCloakable: u32,
-    pub IsLeader: u32,
-    pub IsALoaner: u32,
-    pub IsLocked: u32,
-    pub IsInRecoilState: u32,
-    pub IsTethered: u32,
-    pub IsOwnedByPlayer: u32,
-    pub IsDiscoveredByPlayer: u32,
-    pub IsDiscoveredByComputer: u32,
-    pub IsALemon: u32,
-    pub IsSecondShot: u32,
+    pub Bits: u32,
     pub ArmorBias: fixed,
     pub FirepowerBias: fixed,
     pub IdleTimer: CDTimerClass_FrameTimerClass_,
@@ -12958,14 +19205,7 @@ pub struct AircraftClass {
     pub PurchasePrice: i32,
     pub IsDiscoveredByPlayerMask: u32,
     pub SaveLoadPadding_TechnoClass: [u8; 16],
-    pub IsInitiated: u32,
-    pub IsNewNavCom: u32,
-    pub IsPlanningToLook: u32,
-    pub IsDeploying: u32,
-    pub IsFiring: u32,
-    pub IsRotating: u32,
-    pub IsDriving: u32,
-    pub IsUnloading: u32,
+    pub Bits_IsInitiated: u32,
     pub Speed: u8,
     pub NavCom: u16,
     pub SuspendedNavCom: u16,
@@ -12981,10 +19221,7 @@ pub struct AircraftClass {
     pub SaveLoadPadding_FootClass: [u8; 16],
     pub Class: *const AircraftTypeClass,
     pub SecondaryFacing: FacingClass,
-    pub IsLanding: u32,
-    pub IsTakingOff: u32,
-    pub IsHoming: u32,
-    pub IsHovering: u32,
+    pub Bits_IsLanding: u32,
     pub Jitter: u8,
     pub Altitude: i32,
     pub SightTimer: TCountDownTimerClass,
@@ -12994,6 +19231,397 @@ pub struct AircraftClass {
     pub SpeedAdd: MPHType,
     pub SaveLoadPadding_AircraftClass: [u8; 28],
 }
+impl AircraftClass {
+    #[inline]
+    pub fn get_IsActive(&self) -> u32 {
+        (((self.Bits_IsActive >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsActive(&mut self, value: u32) {
+        self.Bits_IsActive = (self.Bits_IsActive & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsRecentlyCreated(&self) -> u32 {
+        (((self.Bits_IsActive >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsRecentlyCreated(&mut self, value: u32) {
+        self.Bits_IsActive = (self.Bits_IsActive & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+}
+
+impl AircraftClass {
+    #[inline]
+    pub fn get_IsDown(&self) -> u32 {
+        (((self.Bits_IsDown >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsDown(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsToDamage(&self) -> u32 {
+        (((self.Bits_IsDown >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsToDamage(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsToDisplay(&self) -> u32 {
+        (((self.Bits_IsDown >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsToDisplay(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsInLimbo(&self) -> u32 {
+        (((self.Bits_IsDown >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsInLimbo(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+    #[inline]
+    pub fn get_IsSelected(&self) -> u32 {
+        (((self.Bits_IsDown >> 4) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsSelected(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 4)) | ((((value & 0x1u32) as u32)) << 4);
+    }
+
+    #[inline]
+    pub fn get_IsFalling(&self) -> u32 {
+        (((self.Bits_IsFalling >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsFalling(&mut self, value: u32) {
+        self.Bits_IsFalling = (self.Bits_IsFalling & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsAnimAttached(&self) -> u32 {
+        (((self.Bits_IsAnimAttached >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsAnimAttached(&mut self, value: u32) {
+        self.Bits_IsAnimAttached = (self.Bits_IsAnimAttached & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+}
+
+impl AircraftClass {
+    #[inline]
+    pub fn get_FlashCount(&self) -> u32 {
+        (((self.Bits_FlashCount >> 0) & 0x7fu32) as u32)
+    }
+
+    #[inline]
+    pub fn set_FlashCount(&mut self, value: u32) {
+        self.Bits_FlashCount = (self.Bits_FlashCount & !((0x7fu32) << 0)) | ((((value & 0x7fu32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsBlushing(&self) -> u32 {
+        (((self.Bits_FlashCount >> 7) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsBlushing(&mut self, value: u32) {
+        self.Bits_FlashCount = (self.Bits_FlashCount & !((0x1u32) << 7)) | ((((value & 0x1u32) as u32)) << 7);
+    }
+
+}
+
+impl AircraftClass {
+    #[inline]
+    pub fn get_IsToRedraw(&self) -> u32 {
+        (((self.Bits_IsToRedraw >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsToRedraw(&mut self, value: u32) {
+        self.Bits_IsToRedraw = (self.Bits_IsToRedraw & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+}
+
+impl AircraftClass {
+    #[inline]
+    pub fn get_IsUseless(&self) -> u32 {
+        (((self.Bits >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsUseless(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsTickedOff(&self) -> u32 {
+        (((self.Bits >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsTickedOff(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsCloakable(&self) -> u32 {
+        (((self.Bits >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsCloakable(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsLeader(&self) -> u32 {
+        (((self.Bits >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsLeader(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+    #[inline]
+    pub fn get_IsALoaner(&self) -> u32 {
+        (((self.Bits >> 4) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsALoaner(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 4)) | ((((value & 0x1u32) as u32)) << 4);
+    }
+
+    #[inline]
+    pub fn get_IsLocked(&self) -> u32 {
+        (((self.Bits >> 5) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsLocked(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 5)) | ((((value & 0x1u32) as u32)) << 5);
+    }
+
+    #[inline]
+    pub fn get_IsInRecoilState(&self) -> u32 {
+        (((self.Bits >> 6) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsInRecoilState(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 6)) | ((((value & 0x1u32) as u32)) << 6);
+    }
+
+    #[inline]
+    pub fn get_IsTethered(&self) -> u32 {
+        (((self.Bits >> 7) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsTethered(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 7)) | ((((value & 0x1u32) as u32)) << 7);
+    }
+
+    #[inline]
+    pub fn get_IsOwnedByPlayer(&self) -> u32 {
+        (((self.Bits >> 8) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsOwnedByPlayer(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 8)) | ((((value & 0x1u32) as u32)) << 8);
+    }
+
+    #[inline]
+    pub fn get_IsDiscoveredByPlayer(&self) -> u32 {
+        (((self.Bits >> 9) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsDiscoveredByPlayer(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 9)) | ((((value & 0x1u32) as u32)) << 9);
+    }
+
+    #[inline]
+    pub fn get_IsDiscoveredByComputer(&self) -> u32 {
+        (((self.Bits >> 10) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsDiscoveredByComputer(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 10)) | ((((value & 0x1u32) as u32)) << 10);
+    }
+
+    #[inline]
+    pub fn get_IsALemon(&self) -> u32 {
+        (((self.Bits >> 11) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsALemon(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 11)) | ((((value & 0x1u32) as u32)) << 11);
+    }
+
+    #[inline]
+    pub fn get_IsSecondShot(&self) -> u32 {
+        (((self.Bits >> 12) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsSecondShot(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 12)) | ((((value & 0x1u32) as u32)) << 12);
+    }
+
+}
+
+impl AircraftClass {
+    #[inline]
+    pub fn get_IsInitiated(&self) -> u32 {
+        (((self.Bits_IsInitiated >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsInitiated(&mut self, value: u32) {
+        self.Bits_IsInitiated = (self.Bits_IsInitiated & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsNewNavCom(&self) -> u32 {
+        (((self.Bits_IsInitiated >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsNewNavCom(&mut self, value: u32) {
+        self.Bits_IsInitiated = (self.Bits_IsInitiated & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsPlanningToLook(&self) -> u32 {
+        (((self.Bits_IsInitiated >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsPlanningToLook(&mut self, value: u32) {
+        self.Bits_IsInitiated = (self.Bits_IsInitiated & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsDeploying(&self) -> u32 {
+        (((self.Bits_IsInitiated >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsDeploying(&mut self, value: u32) {
+        self.Bits_IsInitiated = (self.Bits_IsInitiated & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+    #[inline]
+    pub fn get_IsFiring(&self) -> u32 {
+        (((self.Bits_IsInitiated >> 4) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsFiring(&mut self, value: u32) {
+        self.Bits_IsInitiated = (self.Bits_IsInitiated & !((0x1u32) << 4)) | ((((value & 0x1u32) as u32)) << 4);
+    }
+
+    #[inline]
+    pub fn get_IsRotating(&self) -> u32 {
+        (((self.Bits_IsInitiated >> 5) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsRotating(&mut self, value: u32) {
+        self.Bits_IsInitiated = (self.Bits_IsInitiated & !((0x1u32) << 5)) | ((((value & 0x1u32) as u32)) << 5);
+    }
+
+    #[inline]
+    pub fn get_IsDriving(&self) -> u32 {
+        (((self.Bits_IsInitiated >> 6) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsDriving(&mut self, value: u32) {
+        self.Bits_IsInitiated = (self.Bits_IsInitiated & !((0x1u32) << 6)) | ((((value & 0x1u32) as u32)) << 6);
+    }
+
+    #[inline]
+    pub fn get_IsUnloading(&self) -> u32 {
+        (((self.Bits_IsInitiated >> 7) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsUnloading(&mut self, value: u32) {
+        self.Bits_IsInitiated = (self.Bits_IsInitiated & !((0x1u32) << 7)) | ((((value & 0x1u32) as u32)) << 7);
+    }
+
+}
+
+impl AircraftClass {
+    #[inline]
+    pub fn get_IsLanding(&self) -> u32 {
+        (((self.Bits_IsLanding >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsLanding(&mut self, value: u32) {
+        self.Bits_IsLanding = (self.Bits_IsLanding & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsTakingOff(&self) -> u32 {
+        (((self.Bits_IsLanding >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsTakingOff(&mut self, value: u32) {
+        self.Bits_IsLanding = (self.Bits_IsLanding & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsHoming(&self) -> u32 {
+        (((self.Bits_IsLanding >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsHoming(&mut self, value: u32) {
+        self.Bits_IsLanding = (self.Bits_IsLanding & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsHovering(&self) -> u32 {
+        (((self.Bits_IsLanding >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsHovering(&mut self, value: u32) {
+        self.Bits_IsLanding = (self.Bits_IsLanding & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+}
+
 impl AircraftClass {
 pub unsafe fn operator_eq(this: *const Self, mut type_: AircraftType) -> bool {
         return ((!((*this).Class).is_null())
@@ -13011,22 +19639,17 @@ pub unsafe fn to_AircraftType(this: *const Self) -> AircraftType {
 
 pub struct VesselClass {
     pub Coord: u32,
-    pub IsActive: u32,
-    pub IsRecentlyCreated: u32,
+    pub Bits_IsActive: u32,
     pub SaveLoadPadding: [u8; 8],
     pub RTTI: RTTIType,
     pub Id: i32,
     pub StoredType: *const ObjectTypeClass,
-    pub IsDown: u32,
-    pub IsToDamage: u32,
-    pub IsToDisplay: u32,
-    pub IsInLimbo: u32,
-    pub IsSelected: u32,
+    pub Bits_IsDown: u32,
     pub IsSelectedMask: u32,
-    pub IsFalling: u32,
+    pub Bits_IsFalling: u32,
     pub Riser: i32,
     pub Height: i32,
-    pub IsAnimAttached: u32,
+    pub Bits_IsAnimAttached: u32,
     pub Next: *mut ObjectClass,
     pub Trigger: CCPtr_TriggerClass_,
     pub Strength: i16,
@@ -13041,31 +19664,18 @@ pub struct VesselClass {
     pub Timer_MissionClass: CDTimerClass_FrameTimerClass_,
     pub Quantity: u8,
     pub CargoHold: *mut FootClass,
-    pub FlashCount: u32,
-    pub IsBlushing: u32,
+    pub Bits_FlashCount: u32,
     pub FlashCountPerPlayer: [u32; 20],
     pub Control: StageClass,
     pub Stages: u8,
     pub State: anon_57,
-    pub IsToRedraw: u32,
+    pub Bits_IsToRedraw: u32,
     pub LastMessage: RadioMessageType,
     pub Radio: *mut RadioClass,
     pub LastMessage_TechnoClass: RadioMessageType,
     pub Radio_TechnoClass: *mut RadioClass,
     pub Crew: CrewClass,
-    pub IsUseless: u32,
-    pub IsTickedOff: u32,
-    pub IsCloakable: u32,
-    pub IsLeader: u32,
-    pub IsALoaner: u32,
-    pub IsLocked: u32,
-    pub IsInRecoilState: u32,
-    pub IsTethered: u32,
-    pub IsOwnedByPlayer: u32,
-    pub IsDiscoveredByPlayer: u32,
-    pub IsDiscoveredByComputer: u32,
-    pub IsALemon: u32,
-    pub IsSecondShot: u32,
+    pub Bits: u32,
     pub ArmorBias: fixed,
     pub FirepowerBias: fixed,
     pub IdleTimer: CDTimerClass_FrameTimerClass_,
@@ -13087,14 +19697,7 @@ pub struct VesselClass {
     pub PurchasePrice: i32,
     pub IsDiscoveredByPlayerMask: u32,
     pub SaveLoadPadding_TechnoClass: [u8; 16],
-    pub IsInitiated: u32,
-    pub IsNewNavCom: u32,
-    pub IsPlanningToLook: u32,
-    pub IsDeploying: u32,
-    pub IsFiring: u32,
-    pub IsRotating: u32,
-    pub IsDriving: u32,
-    pub IsUnloading: u32,
+    pub Bits_IsInitiated: u32,
     pub Speed: u8,
     pub NavCom: u16,
     pub SuspendedNavCom: u16,
@@ -13111,6 +19714,354 @@ pub struct VesselClass {
     pub Class: *const VesselTypeClass,
     pub SaveLoadPadding_VesselClass: [u8; 16],
 }
+impl VesselClass {
+    #[inline]
+    pub fn get_IsActive(&self) -> u32 {
+        (((self.Bits_IsActive >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsActive(&mut self, value: u32) {
+        self.Bits_IsActive = (self.Bits_IsActive & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsRecentlyCreated(&self) -> u32 {
+        (((self.Bits_IsActive >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsRecentlyCreated(&mut self, value: u32) {
+        self.Bits_IsActive = (self.Bits_IsActive & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+}
+
+impl VesselClass {
+    #[inline]
+    pub fn get_IsDown(&self) -> u32 {
+        (((self.Bits_IsDown >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsDown(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsToDamage(&self) -> u32 {
+        (((self.Bits_IsDown >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsToDamage(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsToDisplay(&self) -> u32 {
+        (((self.Bits_IsDown >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsToDisplay(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsInLimbo(&self) -> u32 {
+        (((self.Bits_IsDown >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsInLimbo(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+    #[inline]
+    pub fn get_IsSelected(&self) -> u32 {
+        (((self.Bits_IsDown >> 4) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsSelected(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 4)) | ((((value & 0x1u32) as u32)) << 4);
+    }
+
+    #[inline]
+    pub fn get_IsFalling(&self) -> u32 {
+        (((self.Bits_IsFalling >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsFalling(&mut self, value: u32) {
+        self.Bits_IsFalling = (self.Bits_IsFalling & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsAnimAttached(&self) -> u32 {
+        (((self.Bits_IsAnimAttached >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsAnimAttached(&mut self, value: u32) {
+        self.Bits_IsAnimAttached = (self.Bits_IsAnimAttached & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+}
+
+impl VesselClass {
+    #[inline]
+    pub fn get_FlashCount(&self) -> u32 {
+        (((self.Bits_FlashCount >> 0) & 0x7fu32) as u32)
+    }
+
+    #[inline]
+    pub fn set_FlashCount(&mut self, value: u32) {
+        self.Bits_FlashCount = (self.Bits_FlashCount & !((0x7fu32) << 0)) | ((((value & 0x7fu32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsBlushing(&self) -> u32 {
+        (((self.Bits_FlashCount >> 7) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsBlushing(&mut self, value: u32) {
+        self.Bits_FlashCount = (self.Bits_FlashCount & !((0x1u32) << 7)) | ((((value & 0x1u32) as u32)) << 7);
+    }
+
+}
+
+impl VesselClass {
+    #[inline]
+    pub fn get_IsToRedraw(&self) -> u32 {
+        (((self.Bits_IsToRedraw >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsToRedraw(&mut self, value: u32) {
+        self.Bits_IsToRedraw = (self.Bits_IsToRedraw & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+}
+
+impl VesselClass {
+    #[inline]
+    pub fn get_IsUseless(&self) -> u32 {
+        (((self.Bits >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsUseless(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsTickedOff(&self) -> u32 {
+        (((self.Bits >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsTickedOff(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsCloakable(&self) -> u32 {
+        (((self.Bits >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsCloakable(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsLeader(&self) -> u32 {
+        (((self.Bits >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsLeader(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+    #[inline]
+    pub fn get_IsALoaner(&self) -> u32 {
+        (((self.Bits >> 4) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsALoaner(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 4)) | ((((value & 0x1u32) as u32)) << 4);
+    }
+
+    #[inline]
+    pub fn get_IsLocked(&self) -> u32 {
+        (((self.Bits >> 5) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsLocked(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 5)) | ((((value & 0x1u32) as u32)) << 5);
+    }
+
+    #[inline]
+    pub fn get_IsInRecoilState(&self) -> u32 {
+        (((self.Bits >> 6) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsInRecoilState(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 6)) | ((((value & 0x1u32) as u32)) << 6);
+    }
+
+    #[inline]
+    pub fn get_IsTethered(&self) -> u32 {
+        (((self.Bits >> 7) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsTethered(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 7)) | ((((value & 0x1u32) as u32)) << 7);
+    }
+
+    #[inline]
+    pub fn get_IsOwnedByPlayer(&self) -> u32 {
+        (((self.Bits >> 8) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsOwnedByPlayer(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 8)) | ((((value & 0x1u32) as u32)) << 8);
+    }
+
+    #[inline]
+    pub fn get_IsDiscoveredByPlayer(&self) -> u32 {
+        (((self.Bits >> 9) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsDiscoveredByPlayer(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 9)) | ((((value & 0x1u32) as u32)) << 9);
+    }
+
+    #[inline]
+    pub fn get_IsDiscoveredByComputer(&self) -> u32 {
+        (((self.Bits >> 10) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsDiscoveredByComputer(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 10)) | ((((value & 0x1u32) as u32)) << 10);
+    }
+
+    #[inline]
+    pub fn get_IsALemon(&self) -> u32 {
+        (((self.Bits >> 11) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsALemon(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 11)) | ((((value & 0x1u32) as u32)) << 11);
+    }
+
+    #[inline]
+    pub fn get_IsSecondShot(&self) -> u32 {
+        (((self.Bits >> 12) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsSecondShot(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 12)) | ((((value & 0x1u32) as u32)) << 12);
+    }
+
+}
+
+impl VesselClass {
+    #[inline]
+    pub fn get_IsInitiated(&self) -> u32 {
+        (((self.Bits_IsInitiated >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsInitiated(&mut self, value: u32) {
+        self.Bits_IsInitiated = (self.Bits_IsInitiated & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsNewNavCom(&self) -> u32 {
+        (((self.Bits_IsInitiated >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsNewNavCom(&mut self, value: u32) {
+        self.Bits_IsInitiated = (self.Bits_IsInitiated & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsPlanningToLook(&self) -> u32 {
+        (((self.Bits_IsInitiated >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsPlanningToLook(&mut self, value: u32) {
+        self.Bits_IsInitiated = (self.Bits_IsInitiated & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsDeploying(&self) -> u32 {
+        (((self.Bits_IsInitiated >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsDeploying(&mut self, value: u32) {
+        self.Bits_IsInitiated = (self.Bits_IsInitiated & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+    #[inline]
+    pub fn get_IsFiring(&self) -> u32 {
+        (((self.Bits_IsInitiated >> 4) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsFiring(&mut self, value: u32) {
+        self.Bits_IsInitiated = (self.Bits_IsInitiated & !((0x1u32) << 4)) | ((((value & 0x1u32) as u32)) << 4);
+    }
+
+    #[inline]
+    pub fn get_IsRotating(&self) -> u32 {
+        (((self.Bits_IsInitiated >> 5) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsRotating(&mut self, value: u32) {
+        self.Bits_IsInitiated = (self.Bits_IsInitiated & !((0x1u32) << 5)) | ((((value & 0x1u32) as u32)) << 5);
+    }
+
+    #[inline]
+    pub fn get_IsDriving(&self) -> u32 {
+        (((self.Bits_IsInitiated >> 6) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsDriving(&mut self, value: u32) {
+        self.Bits_IsInitiated = (self.Bits_IsInitiated & !((0x1u32) << 6)) | ((((value & 0x1u32) as u32)) << 6);
+    }
+
+    #[inline]
+    pub fn get_IsUnloading(&self) -> u32 {
+        (((self.Bits_IsInitiated >> 7) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsUnloading(&mut self, value: u32) {
+        self.Bits_IsInitiated = (self.Bits_IsInitiated & !((0x1u32) << 7)) | ((((value & 0x1u32) as u32)) << 7);
+    }
+
+}
+
 impl VesselClass {
 pub unsafe fn operator_eq(this: *const Self, mut type_: VesselType) -> bool {
         return ((!((*this).Class).is_null())
@@ -13139,22 +20090,17 @@ impl Default for VesselClass {
 
 pub struct BuildingClass {
     pub Coord: u32,
-    pub IsActive: u32,
-    pub IsRecentlyCreated: u32,
+    pub Bits_IsActive: u32,
     pub SaveLoadPadding: [u8; 8],
     pub RTTI: RTTIType,
     pub Id: i32,
     pub StoredType: *const ObjectTypeClass,
-    pub IsDown: u32,
-    pub IsToDamage: u32,
-    pub IsToDisplay: u32,
-    pub IsInLimbo: u32,
-    pub IsSelected: u32,
+    pub Bits_IsDown: u32,
     pub IsSelectedMask: u32,
-    pub IsFalling: u32,
+    pub Bits_IsFalling: u32,
     pub Riser: i32,
     pub Height: i32,
-    pub IsAnimAttached: u32,
+    pub Bits_IsAnimAttached: u32,
     pub Next: *mut ObjectClass,
     pub Trigger: CCPtr_TriggerClass_,
     pub Strength: i16,
@@ -13169,31 +20115,18 @@ pub struct BuildingClass {
     pub Timer_MissionClass: CDTimerClass_FrameTimerClass_,
     pub Quantity: u8,
     pub CargoHold: *mut FootClass,
-    pub FlashCount: u32,
-    pub IsBlushing: u32,
+    pub Bits_FlashCount: u32,
     pub FlashCountPerPlayer: [u32; 20],
     pub Control: StageClass,
     pub Stages: u8,
     pub State: anon_57,
-    pub IsToRedraw: u32,
+    pub Bits_IsToRedraw: u32,
     pub LastMessage: RadioMessageType,
     pub Radio: *mut RadioClass,
     pub LastMessage_TechnoClass: RadioMessageType,
     pub Radio_TechnoClass: *mut RadioClass,
     pub Crew: CrewClass,
-    pub IsUseless: u32,
-    pub IsTickedOff: u32,
-    pub IsCloakable: u32,
-    pub IsLeader: u32,
-    pub IsALoaner: u32,
-    pub IsLocked: u32,
-    pub IsInRecoilState: u32,
-    pub IsTethered: u32,
-    pub IsOwnedByPlayer: u32,
-    pub IsDiscoveredByPlayer: u32,
-    pub IsDiscoveredByComputer: u32,
-    pub IsALemon: u32,
-    pub IsSecondShot: u32,
+    pub Bits: u32,
     pub ArmorBias: fixed,
     pub FirepowerBias: fixed,
     pub IdleTimer: CDTimerClass_FrameTimerClass_,
@@ -13218,14 +20151,7 @@ pub struct BuildingClass {
     pub Class: *const BuildingTypeClass,
     pub Factory: *mut FactoryClass,
     pub ActLike: HousesType,
-    pub IsReadyToCommence: u32,
-    pub IsRepairing: u32,
-    pub IsWrenchVisible: u32,
-    pub IsGoingToBlow: u32,
-    pub IsSurvivorless: u32,
-    pub IsCharging: u32,
-    pub IsCharged: u32,
-    pub IsCaptured: u32,
+    pub Bits_IsReadyToCommence: u32,
     pub CountDown: TCountDownTimerClass,
     pub BState: BStateType,
     pub QueueBState: BStateType,
@@ -13235,6 +20161,354 @@ pub struct BuildingClass {
     pub PlacementDelay: TCountDownTimerClass,
     pub SaveLoadPadding_BuildingClass: [u8; 32],
 }
+impl BuildingClass {
+    #[inline]
+    pub fn get_IsActive(&self) -> u32 {
+        (((self.Bits_IsActive >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsActive(&mut self, value: u32) {
+        self.Bits_IsActive = (self.Bits_IsActive & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsRecentlyCreated(&self) -> u32 {
+        (((self.Bits_IsActive >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsRecentlyCreated(&mut self, value: u32) {
+        self.Bits_IsActive = (self.Bits_IsActive & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+}
+
+impl BuildingClass {
+    #[inline]
+    pub fn get_IsDown(&self) -> u32 {
+        (((self.Bits_IsDown >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsDown(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsToDamage(&self) -> u32 {
+        (((self.Bits_IsDown >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsToDamage(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsToDisplay(&self) -> u32 {
+        (((self.Bits_IsDown >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsToDisplay(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsInLimbo(&self) -> u32 {
+        (((self.Bits_IsDown >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsInLimbo(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+    #[inline]
+    pub fn get_IsSelected(&self) -> u32 {
+        (((self.Bits_IsDown >> 4) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsSelected(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 4)) | ((((value & 0x1u32) as u32)) << 4);
+    }
+
+    #[inline]
+    pub fn get_IsFalling(&self) -> u32 {
+        (((self.Bits_IsFalling >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsFalling(&mut self, value: u32) {
+        self.Bits_IsFalling = (self.Bits_IsFalling & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsAnimAttached(&self) -> u32 {
+        (((self.Bits_IsAnimAttached >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsAnimAttached(&mut self, value: u32) {
+        self.Bits_IsAnimAttached = (self.Bits_IsAnimAttached & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+}
+
+impl BuildingClass {
+    #[inline]
+    pub fn get_FlashCount(&self) -> u32 {
+        (((self.Bits_FlashCount >> 0) & 0x7fu32) as u32)
+    }
+
+    #[inline]
+    pub fn set_FlashCount(&mut self, value: u32) {
+        self.Bits_FlashCount = (self.Bits_FlashCount & !((0x7fu32) << 0)) | ((((value & 0x7fu32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsBlushing(&self) -> u32 {
+        (((self.Bits_FlashCount >> 7) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsBlushing(&mut self, value: u32) {
+        self.Bits_FlashCount = (self.Bits_FlashCount & !((0x1u32) << 7)) | ((((value & 0x1u32) as u32)) << 7);
+    }
+
+}
+
+impl BuildingClass {
+    #[inline]
+    pub fn get_IsToRedraw(&self) -> u32 {
+        (((self.Bits_IsToRedraw >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsToRedraw(&mut self, value: u32) {
+        self.Bits_IsToRedraw = (self.Bits_IsToRedraw & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+}
+
+impl BuildingClass {
+    #[inline]
+    pub fn get_IsUseless(&self) -> u32 {
+        (((self.Bits >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsUseless(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsTickedOff(&self) -> u32 {
+        (((self.Bits >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsTickedOff(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsCloakable(&self) -> u32 {
+        (((self.Bits >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsCloakable(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsLeader(&self) -> u32 {
+        (((self.Bits >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsLeader(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+    #[inline]
+    pub fn get_IsALoaner(&self) -> u32 {
+        (((self.Bits >> 4) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsALoaner(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 4)) | ((((value & 0x1u32) as u32)) << 4);
+    }
+
+    #[inline]
+    pub fn get_IsLocked(&self) -> u32 {
+        (((self.Bits >> 5) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsLocked(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 5)) | ((((value & 0x1u32) as u32)) << 5);
+    }
+
+    #[inline]
+    pub fn get_IsInRecoilState(&self) -> u32 {
+        (((self.Bits >> 6) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsInRecoilState(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 6)) | ((((value & 0x1u32) as u32)) << 6);
+    }
+
+    #[inline]
+    pub fn get_IsTethered(&self) -> u32 {
+        (((self.Bits >> 7) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsTethered(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 7)) | ((((value & 0x1u32) as u32)) << 7);
+    }
+
+    #[inline]
+    pub fn get_IsOwnedByPlayer(&self) -> u32 {
+        (((self.Bits >> 8) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsOwnedByPlayer(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 8)) | ((((value & 0x1u32) as u32)) << 8);
+    }
+
+    #[inline]
+    pub fn get_IsDiscoveredByPlayer(&self) -> u32 {
+        (((self.Bits >> 9) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsDiscoveredByPlayer(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 9)) | ((((value & 0x1u32) as u32)) << 9);
+    }
+
+    #[inline]
+    pub fn get_IsDiscoveredByComputer(&self) -> u32 {
+        (((self.Bits >> 10) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsDiscoveredByComputer(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 10)) | ((((value & 0x1u32) as u32)) << 10);
+    }
+
+    #[inline]
+    pub fn get_IsALemon(&self) -> u32 {
+        (((self.Bits >> 11) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsALemon(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 11)) | ((((value & 0x1u32) as u32)) << 11);
+    }
+
+    #[inline]
+    pub fn get_IsSecondShot(&self) -> u32 {
+        (((self.Bits >> 12) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsSecondShot(&mut self, value: u32) {
+        self.Bits = (self.Bits & !((0x1u32) << 12)) | ((((value & 0x1u32) as u32)) << 12);
+    }
+
+}
+
+impl BuildingClass {
+    #[inline]
+    pub fn get_IsReadyToCommence(&self) -> u32 {
+        (((self.Bits_IsReadyToCommence >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsReadyToCommence(&mut self, value: u32) {
+        self.Bits_IsReadyToCommence = (self.Bits_IsReadyToCommence & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsRepairing(&self) -> u32 {
+        (((self.Bits_IsReadyToCommence >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsRepairing(&mut self, value: u32) {
+        self.Bits_IsReadyToCommence = (self.Bits_IsReadyToCommence & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsWrenchVisible(&self) -> u32 {
+        (((self.Bits_IsReadyToCommence >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsWrenchVisible(&mut self, value: u32) {
+        self.Bits_IsReadyToCommence = (self.Bits_IsReadyToCommence & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsGoingToBlow(&self) -> u32 {
+        (((self.Bits_IsReadyToCommence >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsGoingToBlow(&mut self, value: u32) {
+        self.Bits_IsReadyToCommence = (self.Bits_IsReadyToCommence & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+    #[inline]
+    pub fn get_IsSurvivorless(&self) -> u32 {
+        (((self.Bits_IsReadyToCommence >> 4) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsSurvivorless(&mut self, value: u32) {
+        self.Bits_IsReadyToCommence = (self.Bits_IsReadyToCommence & !((0x1u32) << 4)) | ((((value & 0x1u32) as u32)) << 4);
+    }
+
+    #[inline]
+    pub fn get_IsCharging(&self) -> u32 {
+        (((self.Bits_IsReadyToCommence >> 5) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsCharging(&mut self, value: u32) {
+        self.Bits_IsReadyToCommence = (self.Bits_IsReadyToCommence & !((0x1u32) << 5)) | ((((value & 0x1u32) as u32)) << 5);
+    }
+
+    #[inline]
+    pub fn get_IsCharged(&self) -> u32 {
+        (((self.Bits_IsReadyToCommence >> 6) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsCharged(&mut self, value: u32) {
+        self.Bits_IsReadyToCommence = (self.Bits_IsReadyToCommence & !((0x1u32) << 6)) | ((((value & 0x1u32) as u32)) << 6);
+    }
+
+    #[inline]
+    pub fn get_IsCaptured(&self) -> u32 {
+        (((self.Bits_IsReadyToCommence >> 7) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsCaptured(&mut self, value: u32) {
+        self.Bits_IsReadyToCommence = (self.Bits_IsReadyToCommence & !((0x1u32) << 7)) | ((((value & 0x1u32) as u32)) << 7);
+    }
+
+}
+
 impl BuildingClass {
 pub unsafe fn operator_eq(this: *const Self, mut type_: StructType) -> bool {
         return ((!((*this).Class).is_null())

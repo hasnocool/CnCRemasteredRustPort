@@ -1013,7 +1013,7 @@ impl Drive {
     }
 
     pub fn set_is_active(&mut self, value: u32) {
-        self.inner.IsActive = value;
+        self.inner.set_IsActive(value);
     }
     pub fn set_coord(&mut self, coord: u32) {
         self.inner.Coord = coord;
@@ -1077,26 +1077,26 @@ impl Drive {
     }
     pub fn set_flag(&mut self, which: u32, value: u32) {
         match which {
-            0 => self.inner.IsInitiated = value,
-            1 => self.inner.IsNewNavCom = value,
-            2 => self.inner.IsPlanningToLook = value,
-            3 => self.inner.IsDeploying = value,
-            4 => self.inner.IsFiring = value,
-            5 => self.inner.IsRotating = value,
-            6 => self.inner.IsDriving = value,
-            _ => self.inner.IsUnloading = value,
+            0 => self.inner.set_IsInitiated(value),
+            1 => self.inner.set_IsNewNavCom(value),
+            2 => self.inner.set_IsPlanningToLook(value),
+            3 => self.inner.set_IsDeploying(value),
+            4 => self.inner.set_IsFiring(value),
+            5 => self.inner.set_IsRotating(value),
+            6 => self.inner.set_IsDriving(value),
+            _ => self.inner.set_IsUnloading(value),
         }
     }
     pub fn flag(&self, which: u32) -> u32 {
         match which {
-            0 => self.inner.IsInitiated,
-            1 => self.inner.IsNewNavCom,
-            2 => self.inner.IsPlanningToLook,
-            3 => self.inner.IsDeploying,
-            4 => self.inner.IsFiring,
-            5 => self.inner.IsRotating,
-            6 => self.inner.IsDriving,
-            _ => self.inner.IsUnloading,
+            0 => self.inner.get_IsInitiated(),
+            1 => self.inner.get_IsNewNavCom(),
+            2 => self.inner.get_IsPlanningToLook(),
+            3 => self.inner.get_IsDeploying(),
+            4 => self.inner.get_IsFiring(),
+            5 => self.inner.get_IsRotating(),
+            6 => self.inner.get_IsDriving(),
+            _ => self.inner.get_IsUnloading(),
         }
     }
     pub fn set_primary_facing(&mut self, current: DirType, desired: DirType) {
@@ -1160,18 +1160,18 @@ impl Drive {
 
     pub fn set_drive_flag(&mut self, which: u32, value: u32) {
         match which {
-            0 => self.inner.IsHarvesting = value,
-            1 => self.inner.IsMoebius = value,
-            2 => self.inner.IsTurretLockedDown = value,
-            _ => self.inner.IsOnShortTrack = value,
+            0 => self.inner.set_IsHarvesting(value),
+            1 => self.inner.set_IsMoebius(value),
+            2 => self.inner.set_IsTurretLockedDown(value),
+            _ => self.inner.set_IsOnShortTrack(value),
         }
     }
     pub fn drive_flag(&self, which: u32) -> u32 {
         match which {
-            0 => self.inner.IsHarvesting,
-            1 => self.inner.IsMoebius,
-            2 => self.inner.IsTurretLockedDown,
-            _ => self.inner.IsOnShortTrack,
+            0 => self.inner.get_IsHarvesting(),
+            1 => self.inner.get_IsMoebius(),
+            2 => self.inner.get_IsTurretLockedDown(),
+            _ => self.inner.get_IsOnShortTrack(),
         }
     }
     pub fn set_speed_accum(&mut self, value: i32) {
@@ -1193,10 +1193,10 @@ impl Drive {
         self.inner.TrackIndex
     }
     pub fn set_is_second_shot(&mut self, value: u32) {
-        self.inner.IsSecondShot = value;
+        self.inner.set_IsSecondShot(value);
     }
     pub fn is_second_shot(&self) -> u32 {
-        self.inner.IsSecondShot
+        self.inner.get_IsSecondShot()
     }
 
     pub fn do_turn(&mut self, dir: DirType) {
@@ -1425,7 +1425,7 @@ pub unsafe extern "C" fn cnc_drive_house_set_max_unit(_house: *mut HouseClass, _
 
 #[no_mangle]
 pub unsafe extern "C" fn cnc_drive_house_set_is_human(house: *mut HouseClass, value: u32) {
-    (*house).IsHuman = value;
+    (*house).set_IsHuman(value);
 }
 
 #[no_mangle]
@@ -1886,13 +1886,13 @@ pub fn set_unit_type(
         let table = std::cell::LazyCell::force_mut(&mut *&raw mut generated::UnitTypes_181);
         let u = &mut (*table)[index];
         u.Type = std::mem::transmute(type_);
-        u.IsTwoShooter = is_two_shooter;
-        u.IsCrusher = is_crusher;
-        u.IsTransporter = is_transporter;
+        u.set_IsTwoShooter(is_two_shooter);
+        u.set_IsCrusher(is_crusher);
+        u.set_IsTransporter(is_transporter);
         u.Speed = std::mem::transmute(speed);
         u.MaxStrength = max_strength;
         u.ROT = rot as i32;
-        u.IsPieceOfEight = is_piece_of_eight;
+        u.set_IsPieceOfEight(is_piece_of_eight);
         u.MaxSpeed = std::mem::transmute(max_speed);
     }
 }

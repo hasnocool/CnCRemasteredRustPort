@@ -23,6 +23,7 @@ object model, plus `vortex.h` and `SidebarGlyphx.h`. `HOUSE.H` includes
 
 Usage: prepare_house.py [extracted-dir]
 """
+import json
 import re
 import subprocess
 import sys
@@ -306,6 +307,33 @@ def main() -> int:
     assert_closure(root)
     compile_one(root, "house.cpp")
     compile_one(root, "housestub.cpp")
+    # Whole-chain bitfield manifest (shared helper): every ok entry in
+    # the module headers, HouseClass keeps `Bits`, other single-run
+    # structs get Bits_<FirstField> word names. See
+    # tools/bf_patch_helpers.py:write_chain_manifest. HouseClass flag
+    # reads also arrive through derived pointers' House field
+    # (`(*(*unit).House).IsHuman`): declared as chain_roots data.
+    import bf_patch_helpers as _bfh
+    _entries = _bfh.write_chain_manifest(
+        root, "HouseClass",
+        leaf_fields=[(n, 1) for n in (
+            "IsActive", "IsHuman", "WasHuman", "IsPlayerControl",
+            "IsStarted", "IsAlerted", "IsBaseBuilding", "IsDiscovered",
+            "IsMaxedOut", "IsDefeated", "IsToDie", "IsToWin", "IsToLose",
+            "IsCivEvacuated", "IsRecalcNeeded", "IsVisionary",
+            "IsTiberiumShort", "IsSpied", "IsThieved", "DidRepair",
+            "IsGPSActive", "IsBuiltSomething", "IsResigner",
+            "IsGiverUpper", "IsParanoid", "IsToLook",
+            "IsQueuedMovementToggle")])
+    for _ent in _entries:
+        if _ent["struct_name"] == "HouseClass":
+            _ent["chain_roots"] = [
+                {"pattern": r"\(\*\(\*\w+\)\.House\)",
+                 "type": "HouseClass"},
+                {"pattern": r"\(\*\(\*\w+\)\.House\)\.Ptr\)",
+                 "type": "HouseClass"},
+            ]
+    (root / "bitfields.json").write_text(json.dumps(_entries, indent=2) + "\n")
     print("prepare_house: prepared %s" % root)
     return 0
 

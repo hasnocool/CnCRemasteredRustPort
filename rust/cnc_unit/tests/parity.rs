@@ -15,9 +15,9 @@ fn new_unit() -> Unit {
     set_type(0, |t| {
         t.Type = UnitType_UNIT_APC;
         t.MaxAmmo = 7;
-        t.IsCloakable = 1;
+        t.set_IsCloakable(1);
         t.MaxStrength = 100;
-        t.IsToHarvest = 0;
+        t.set_IsToHarvest(0);
         t.MaxPassengers = 0;
     });
     unsafe { Unit::new(0, HousesType_HOUSE_GOOD) }
@@ -38,15 +38,15 @@ fn pinned_shipped_values() {
 fn ctor_defaults() {
     let u = new_unit();
     assert_eq!(u.raw.Ammo, 7);
-    assert_eq!(u.raw.IsCloakable, 1);
+    assert_eq!(u.raw.get_IsCloakable(), 1);
     assert_eq!(u.raw.Flagged, HousesType_HOUSE_NONE);
     assert_eq!(u.raw.Strength, 100);
     // Is_Two_Shooter recorder answers false, so the second shot is armed.
-    assert_eq!(u.raw.IsSecondShot, 1);
+    assert_eq!(u.raw.get_IsSecondShot(), 1);
     assert_eq!(u.raw.ShroudBits, 0xFFFF_FFFF);
     assert_eq!(u.raw.Tiberium, 0);
-    assert_eq!(u.raw.Gold, 0);
-    assert_eq!(u.raw.Gems, 0);
+    assert_eq!(u.raw.get_Gold(), 0);
+    assert_eq!(u.raw.get_Gems(), 0);
     assert_eq!(unsafe { UnitClass::to_UnitType(&u.raw) }, UnitType_UNIT_APC);
     assert_eq!(
         unsafe { AbstractClass::What_Am_I(&u.raw as *const UnitClass as *const AbstractClass) },
@@ -91,7 +91,7 @@ fn flag_attach_remove_and_limbo() {
 
     u.raw.Flagged = HousesType_HOUSE_GOOD;
     assert!(unsafe { u.raw.Limbo() });
-    assert_eq!(u.raw.IsInLimbo, 1);
+    assert_eq!(u.raw.get_IsInLimbo(), 1);
     assert_eq!(u.raw.Flagged, HousesType_HOUSE_NONE);
 }
 
@@ -101,7 +101,7 @@ fn mission_early_outs() {
     assert_eq!(unsafe { u.raw.Mission_Harvest() }, 15 * 30);
     // Mission_Move defers to the Foot recorder.
     assert_eq!(unsafe { u.raw.Mission_Move() }, 0);
-    assert_eq!(u.raw.IsHarvesting, 0);
+    assert_eq!(u.raw.get_IsHarvesting(), 0);
 }
 
 fn parity_all() {
