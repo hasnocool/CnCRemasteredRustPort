@@ -33,21 +33,19 @@ What the translation still needs:
 
 Usage: patch_object_td_output.py IN.rs OUT.rs
 """
+import json
 import re
 import sys
 from pathlib import Path
 
 OBJECT_FIELDS = (
     "Coord", "IsActive", "IsRecentlyCreated", "OwnerHouse", "CanEnterResult",
-    "IsDown", "IsToDamage", "IsToDisplay", "IsInLimbo", "IsSelected",
-    "IsSelectedMask", "IsAnimAttached", "Next", "Trigger", "Strength",
-    "SaveLoadPadding", "ClassOf", "TechnoOverride", "LayerOverride",
-    "RTTIOverride",
+    "Bits_IsDown", "IsSelectedMask", "Bits_IsAnimAttached", "Next", "Trigger",
+    "Strength", "SaveLoadPadding", "ClassOf", "TechnoOverride",
+    "LayerOverride", "RTTIOverride",
 )
 OBJECTTYPE_FIELDS = (
-    "IniName", "Name", "IsCrushable", "IsStealthy", "IsSelectable",
-    "IsLegalTarget", "IsInsignificant", "IsImmune", "IsFlammable",
-    "IsSentient", "Armor", "MaxStrength", "ImageData", "RadarIcon",
+    "Bits_IsCrushable", "Armor", "MaxStrength", "ImageData", "RadarIcon",
 )
 
 GLOBAL_ALIASES = (
@@ -99,18 +97,13 @@ RECORDER_ALIASES = (
 )
 
 OBJECT_PREFIX = """    pub Coord: u32,
-    pub IsActive: u32,
-    pub IsRecentlyCreated: u32,
+    pub Bits_IsActive: u32,
     pub AbstractPadding: [u8; 8],
     pub OwnerHouse: HousesType,
     pub CanEnterResult: MoveType,
-    pub IsDown: u32,
-    pub IsToDamage: u32,
-    pub IsToDisplay: u32,
-    pub IsInLimbo: u32,
-    pub IsSelected: u32,
+    pub Bits_IsDown: u32,
     pub IsSelectedMask: u16,
-    pub IsAnimAttached: u32,
+    pub Bits_IsAnimAttached: u32,
     pub Next: *mut ObjectClass,
     pub Trigger: *mut TriggerClass,
     pub Strength: i16,
@@ -123,14 +116,7 @@ OBJECT_PREFIX = """    pub Coord: u32,
 
 OBJECTTYPE_PREFIX = """    pub IniName: [c_char; 9],
     pub Name: i32,
-    pub IsCrushable: u32,
-    pub IsStealthy: u32,
-    pub IsSelectable: u32,
-    pub IsLegalTarget: u32,
-    pub IsInsignificant: u32,
-    pub IsImmune: u32,
-    pub IsFlammable: u32,
-    pub IsSentient: u32,
+    pub Bits_IsCrushable: u32,
     pub Armor: ArmorType,
     pub MaxStrength: u16,
     pub ImageData: *const c_void,
@@ -684,7 +670,7 @@ def publish_and_dispatch(text: str) -> str:
 def restore_prefixes(text: str) -> str:
     # ObjectTypeClass gains its AbstractTypeClass prefix + base-ctor call.
     text = replace_struct_fields(text, "ObjectTypeClass", OBJECTTYPE_PREFIX)
-    anchor = "        (&raw mut (*this).IsCrushable).write(0_u32);"
+    anchor = "        (*this).set_IsCrushable(0_u32);"
     if anchor not in text:
         raise SystemExit("patch_object_td_output: ObjectTypeClass::construct changed")
     text = text.replace(anchor,
@@ -692,11 +678,11 @@ def restore_prefixes(text: str) -> str:
 
     # TechnoTypeClass = ObjectTypeClass prefix + IsLeader.
     text = replace_struct_fields(text, "TechnoTypeClass",
-                                 OBJECTTYPE_PREFIX + "    pub IsLeader: u32,\n")
+                                 OBJECTTYPE_PREFIX + "    pub Bits_IsLeader: u32,\n")
 
     # TechnoClass = ObjectClass prefix + its three recorder fields.
     text = replace_struct_fields(text, "TechnoClass",
-                                 OBJECT_PREFIX + "    pub IsALoaner: u32,\n"
+                                 OBJECT_PREFIX + "    pub Bits_IsALoaner: u32,\n"
                                  "    pub RiskValue: i32,\n"
                                  "    pub TechnoOwnerHouse: HousesType,\n")
 
@@ -818,6 +804,28 @@ def main() -> int:
     text = restore_prefixes(text)
     text = append_raft(text)
     check_shape(text)
+
+    # --- packed bitfield words: duplicate ancestor accessors onto derived
+    # structs, rewrite remaining unpacked accesses, then guard. See
+    # tools/bf_patch_helpers.py (shared with the other derived-class TUs).
+    import bf_patch_helpers as _bfh
+    _manifest = json.loads(
+        (Path(__file__).resolve().parent.parent
+         / "cpp/extracted/object_td/bitfields.json").read_text())
+    # This patch restores by handwritten prefixes, not a BASE graft;
+    # supply the stub chains it materializes for accessor duplication.
+    _object_td_base = {
+        "ObjectClass": "AbstractClass",
+        "TechnoClass": "ObjectClass",
+        "FootClass": "ObjectClass",
+        "ObjectTypeClass": "AbstractTypeClass",
+        "TechnoTypeClass": "ObjectTypeClass",
+    }
+    def _bf_fail(msg):
+        raise SystemExit("patch_object_td_output: " + msg)
+    text = _bfh.apply_bitfield_packing(text, _manifest, _object_td_base, _bf_fail)
+    _bfh.bitfield_guards(text, _manifest, _bf_fail)
+
     Path(sys.argv[2]).write_text(text)
     return 0
 

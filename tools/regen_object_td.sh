@@ -37,7 +37,7 @@ JSON2
 rm -f object_td.raw.rs
 "$cpp2rust" --model=unsafe --dir=. -o object_td.raw.rs
 cd "$root"
-python3 tools/normalize_cpp2rust.py cpp/extracted/object_td/object_td.raw.rs /tmp/cnc_object_td.1.rs
+python3 tools/normalize_cpp2rust.py cpp/extracted/object_td/object_td.raw.rs /tmp/cnc_object_td.1.rs --bitfields cpp/extracted/object_td/bitfields.json
 python3 tools/patch_object_td_output.py /tmp/cnc_object_td.1.rs /tmp/cnc_object_td.2.rs
 cp /tmp/cnc_object_td.2.rs rust/cnc_object_td/src/generated.rs
 mkdir -p rust/cnc_object_td/generated

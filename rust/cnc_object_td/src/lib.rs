@@ -186,37 +186,37 @@ impl ObjectType {
         self.raw.MaxStrength
     }
     pub fn is_sentient(&self) -> u32 {
-        self.raw.IsSentient
+        self.raw.get_IsSentient()
     }
     pub fn is_flammable(&self) -> u32 {
-        self.raw.IsFlammable
+        self.raw.get_IsFlammable()
     }
     pub fn is_crushable(&self) -> u32 {
-        self.raw.IsCrushable
+        self.raw.get_IsCrushable()
     }
     pub fn is_stealthy(&self) -> u32 {
-        self.raw.IsStealthy
+        self.raw.get_IsStealthy()
     }
     pub fn is_selectable(&self) -> u32 {
-        self.raw.IsSelectable
+        self.raw.get_IsSelectable()
     }
     pub fn is_legal_target(&self) -> u32 {
-        self.raw.IsLegalTarget
+        self.raw.get_IsLegalTarget()
     }
     pub fn is_insignificant(&self) -> u32 {
-        self.raw.IsInsignificant
+        self.raw.get_IsInsignificant()
     }
     pub fn is_immune(&self) -> u32 {
-        self.raw.IsImmune
+        self.raw.get_IsImmune()
     }
     pub fn set_is_selectable(&mut self, v: bool) {
-        self.raw.IsSelectable = v as u32;
+        self.raw.set_IsSelectable(v as u32);
     }
     pub fn set_is_immune(&mut self, v: bool) {
-        self.raw.IsImmune = v as u32;
+        self.raw.set_IsImmune(v as u32);
     }
     pub fn set_is_sentient(&mut self, v: bool) {
-        self.raw.IsSentient = v as u32;
+        self.raw.set_IsSentient(v as u32);
     }
     pub fn set_max_strength(&mut self, v: u16) {
         self.raw.MaxStrength = v;
@@ -269,24 +269,24 @@ impl TechnoType {
                 0,
                 0,
             );
-            raw.IsLeader = is_leader as u32;
+            raw.set_IsLeader(is_leader as u32);
             TechnoType { raw }
         }
     }
     pub fn is_leader(&self) -> u32 {
-        self.raw.IsLeader
+        self.raw.get_IsLeader()
     }
     pub fn set_is_leader(&mut self, v: bool) {
-        self.raw.IsLeader = v as u32;
+        self.raw.set_IsLeader(v as u32);
     }
     pub fn set_is_selectable(&mut self, v: bool) {
-        self.raw.IsSelectable = v as u32;
+        self.raw.set_IsSelectable(v as u32);
     }
     pub fn set_is_immune(&mut self, v: bool) {
-        self.raw.IsImmune = v as u32;
+        self.raw.set_IsImmune(v as u32);
     }
     pub fn set_is_sentient(&mut self, v: bool) {
-        self.raw.IsSentient = v as u32;
+        self.raw.set_IsSentient(v as u32);
     }
     pub fn set_max_strength(&mut self, v: u16) {
         self.raw.MaxStrength = v;
@@ -436,34 +436,34 @@ impl GameObject {
         self.raw.Strength = v;
     }
     pub fn is_down(&self) -> u32 {
-        self.raw.IsDown
+        self.raw.get_IsDown()
     }
     pub fn set_is_down(&mut self, v: bool) {
-        self.raw.IsDown = v as u32;
+        self.raw.set_IsDown(v as u32);
     }
     pub fn is_to_damage(&self) -> u32 {
-        self.raw.IsToDamage
+        self.raw.get_IsToDamage()
     }
     pub fn set_is_to_damage(&mut self, v: bool) {
-        self.raw.IsToDamage = v as u32;
+        self.raw.set_IsToDamage(v as u32);
     }
     pub fn is_to_display(&self) -> u32 {
-        self.raw.IsToDisplay
+        self.raw.get_IsToDisplay()
     }
     pub fn set_is_to_display(&mut self, v: bool) {
-        self.raw.IsToDisplay = v as u32;
+        self.raw.set_IsToDisplay(v as u32);
     }
     pub fn is_in_limbo(&self) -> u32 {
-        self.raw.IsInLimbo
+        self.raw.get_IsInLimbo()
     }
     pub fn set_is_in_limbo(&mut self, v: bool) {
-        self.raw.IsInLimbo = v as u32;
+        self.raw.set_IsInLimbo(v as u32);
     }
     pub fn is_selected(&self) -> u32 {
-        self.raw.IsSelected
+        self.raw.get_IsSelected()
     }
     pub fn set_is_selected(&mut self, v: bool) {
-        self.raw.IsSelected = v as u32;
+        self.raw.set_IsSelected(v as u32);
     }
     pub fn is_selected_mask(&self) -> u16 {
         self.raw.IsSelectedMask
@@ -472,16 +472,16 @@ impl GameObject {
         self.raw.IsSelectedMask = v;
     }
     pub fn is_anim_attached(&self) -> u32 {
-        self.raw.IsAnimAttached
+        self.raw.get_IsAnimAttached()
     }
     pub fn set_is_anim_attached(&mut self, v: bool) {
-        self.raw.IsAnimAttached = v as u32;
+        self.raw.set_IsAnimAttached(v as u32);
     }
     pub fn is_active(&self) -> u32 {
-        self.raw.IsActive
+        self.raw.get_IsActive()
     }
     pub fn set_is_active(&mut self, v: bool) {
-        self.raw.IsActive = v as u32;
+        self.raw.set_IsActive(v as u32);
     }
     pub fn owner_house(&self) -> HousesType {
         self.raw.OwnerHouse
@@ -729,7 +729,7 @@ impl GameTechno {
         &raw mut self.raw as *mut ObjectClass
     }
     pub fn set_is_loaner(&mut self, v: bool) {
-        self.raw.IsALoaner = v as u32;
+        self.raw.set_IsALoaner(v as u32);
     }
     pub fn set_risk(&mut self, v: i32) {
         self.raw.RiskValue = v;
@@ -747,16 +747,16 @@ impl GameTechno {
         self.raw.ClassOf = ty;
     }
     pub fn set_is_down(&mut self, v: bool) {
-        self.raw.IsDown = v as u32;
+        self.raw.set_IsDown(v as u32);
     }
     pub fn set_is_active(&mut self, v: bool) {
-        self.raw.IsActive = v as u32;
+        self.raw.set_IsActive(v as u32);
     }
     pub fn set_is_in_limbo(&mut self, v: bool) {
-        self.raw.IsInLimbo = v as u32;
+        self.raw.set_IsInLimbo(v as u32);
     }
     pub fn set_is_to_display(&mut self, v: bool) {
-        self.raw.IsToDisplay = v as u32;
+        self.raw.set_IsToDisplay(v as u32);
     }
     pub fn mark(&mut self, mark: MarkType) -> bool {
         unsafe { ObjectClass::Mark(self.object(), mark) }
@@ -804,16 +804,16 @@ impl GameFoot {
         self.raw.ClassOf = ty;
     }
     pub fn set_is_down(&mut self, v: bool) {
-        self.raw.IsDown = v as u32;
+        self.raw.set_IsDown(v as u32);
     }
     pub fn set_is_to_display(&mut self, v: bool) {
-        self.raw.IsToDisplay = v as u32;
+        self.raw.set_IsToDisplay(v as u32);
     }
     pub fn set_is_selected_mask(&mut self, v: u16) {
         self.raw.IsSelectedMask = v;
     }
     pub fn set_is_in_limbo(&mut self, v: bool) {
-        self.raw.IsInLimbo = v as u32;
+        self.raw.set_IsInLimbo(v as u32);
     }
     pub fn render(&mut self, forced: bool) -> bool {
         unsafe { ObjectClass::Render(self.object(), forced) }

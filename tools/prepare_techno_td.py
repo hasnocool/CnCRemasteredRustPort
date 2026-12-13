@@ -319,6 +319,14 @@ def main() -> int:
     assert_closure(root)
     compile_one(root, "techno.cpp")
     compile_one(root, "technostub.cpp")
+    # Whole-chain bitfield manifest (shared helper): every ok entry in
+    # the module headers, TechnoClass keeps `Bits`, other single-run
+    # structs get Bits_<FirstField> word names. See
+    # tools/bf_patch_helpers.py:write_chain_manifest.
+    import bf_patch_helpers as _bfh
+    _bfh.write_chain_manifest(
+        root, "TechnoClass",
+        leaf_fields=[('IsTickedOff', 1), ('IsCloakable', 1), ('IsLeader', 1), ('IsALoaner', 1), ('IsLocked', 1), ('IsInRecoilState', 1), ('IsTethered', 1), ('IsOwnedByPlayer', 1), ('IsDiscoveredByPlayer', 1), ('IsDiscoveredByComputer', 1), ('IsALemon', 1), ('IsSecondShot', 1)])
     print("prepare_techno_td: prepared %s" % root)
     return 0
 

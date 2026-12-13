@@ -99,7 +99,7 @@ impl ObjectClass {
     }
     pub unsafe fn Unlimbo_4(this: *mut Self, coord: u32) -> bool {
         (*this).Coord = coord;
-        (*this).IsInLimbo = 0;
+        (*this).set_IsInLimbo(0);
         true
     }
     pub unsafe fn Unlimbo_5(this: *mut Self, coord: u32, _dir: DirType) -> bool {
@@ -289,10 +289,10 @@ impl SuperClass {
         impatient: VoxType,
         suspend: VoxType,
     ) {
-        (*this).IsPresent = 0;
-        (*this).IsOneTime = 0;
-        (*this).IsReady = 0;
-        (*this).IsSuspended = 0;
+        (*this).set_IsPresent(0);
+        (*this).set_IsOneTime(0);
+        (*this).set_IsReady(0);
+        (*this).set_IsSuspended(0);
         (*this).OldStage = 0;
         (*this).SuspendTime = 0;
         (*this).VoxRecharge = VoxType_VOX_NONE;
@@ -302,11 +302,11 @@ impl SuperClass {
         (*this).RechargeTime = recharge;
     }
     pub unsafe fn Suspend(this: *mut Self, on: bool) -> bool {
-        (*this).IsSuspended = on as u32;
+        (*this).set_IsSuspended(on as u32);
         on
     }
     pub unsafe fn Enable(this: *mut Self, _onetime: bool, _player: bool, _quiet: bool) -> bool {
-        (*this).IsPresent = 1;
+        (*this).set_IsPresent(1);
         true
     }
     pub unsafe fn Forced_Charge(_this: *mut Self, _player: bool) {}
@@ -314,7 +314,7 @@ impl SuperClass {
         false
     }
     pub unsafe fn Remove(this: *mut Self, _forced: bool) -> bool {
-        (*this).IsPresent = 0;
+        (*this).set_IsPresent(0);
         false
     }
     pub unsafe fn Impatient_Click(_this: *const Self) {}
@@ -350,14 +350,14 @@ impl FactoryClass {
         false
     }
     pub unsafe fn Start(this: *mut Self) -> bool {
-        (*this).IsActive = 1;
+        (*this).set_IsActive(1);
         false
     }
     pub unsafe fn Suspend(_this: *mut Self) -> bool {
         false
     }
     pub unsafe fn Abandon(this: *mut Self) -> bool {
-        (*this).IsActive = 0;
+        (*this).set_IsActive(0);
         false
     }
     pub unsafe fn Completed(_this: *mut Self) -> bool {
@@ -986,7 +986,7 @@ impl TechnoClass {
     }
     pub unsafe fn Kill_Cargo(_this: *mut Self, _source: *mut TechnoClass) {}
     pub unsafe fn Limbo(_this: *mut Self) -> bool {
-        (*_this).IsInLimbo = 1;
+        (*_this).set_IsInLimbo(1);
         true
     }
     pub unsafe fn Mark(_this: *mut Self, _mark: MarkType) {}
@@ -1533,11 +1533,11 @@ pub unsafe extern "C" fn cnc_unit_td_get_coord(unit: *const Unit) -> u32 {
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_unit_td_set_is_tethered(unit: *mut Unit, value: u32) {
-    (*unit).raw.IsTethered = value;
+    (*unit).raw.set_IsTethered(value);
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_unit_td_set_is_in_limbo(unit: *mut Unit, value: u32) {
-    (*unit).raw.IsInLimbo = value;
+    (*unit).raw.set_IsInLimbo(value);
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_unit_td_sort_y(unit: *const Unit) -> u32 {
@@ -1585,7 +1585,7 @@ pub unsafe extern "C" fn cnc_unit_td_get_ammo(unit: *const Unit) -> i32 {
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_unit_td_get_is_cloakable(unit: *const Unit) -> u32 {
-    (*unit).raw.IsCloakable
+    (*unit).raw.get_IsCloakable()
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_unit_td_mission_harvest(unit: *mut Unit) -> i32 {
@@ -1634,17 +1634,17 @@ pub unsafe extern "C" fn cnc_unit_td_set_unittype_maxammo(index: i32, value: i32
 #[no_mangle]
 pub unsafe extern "C" fn cnc_unit_td_set_unittype_is_cloakable(index: i32, value: u32) {
     let types = std::cell::LazyCell::force_mut(&mut *&raw mut UnitTypes_100);
-    types[index as usize].IsCloakable = value;
+    types[index as usize].set_IsCloakable(value);
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_unit_td_set_unittype_is_transporter(index: i32, value: u32) {
     let types = std::cell::LazyCell::force_mut(&mut *&raw mut UnitTypes_100);
-    types[index as usize].IsTransporter = value;
+    types[index as usize].set_IsTransporter(value);
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_unit_td_set_unittype_is_to_harvest(index: i32, value: u32) {
     let types = std::cell::LazyCell::force_mut(&mut *&raw mut UnitTypes_100);
-    types[index as usize].IsToHarvest = value;
+    types[index as usize].set_IsToHarvest(value);
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_unit_td_set_map_bounds(x: i32, y: i32, w: i32, h: i32) {

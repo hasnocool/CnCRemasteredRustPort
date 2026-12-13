@@ -67,8 +67,8 @@ fn type_ctor_fields_and_costs() {
     assert_eq!(raw.Ownable, 5);
     assert_eq!(raw.Name, 777);
     assert_eq!(raw.MaxStrength, 350);
-    assert_eq!(raw.IsTransporter, 0);
-    assert_eq!(raw.IsBuildable, 1);
+    assert_eq!(raw.get_IsTransporter(), 0);
+    assert_eq!(raw.get_IsBuildable(), 1);
     assert_eq!(unsafe { TechnoTypeClass::Cost_Of(raw) }, 600);
     assert_eq!(unsafe { TechnoTypeClass::Raw_Cost(raw) }, 600);
     assert_eq!(unsafe { TechnoTypeClass::Repair_Cost(raw) }, 0);
@@ -137,8 +137,8 @@ fn techno_ctor_defaults_and_queries() {
     assert_eq!(raw.PurchasePrice, 0);
     assert_eq!(raw.Cloak, CloakType_UNCLOAKED);
     assert_eq!(raw.CloakingDevice.Stage, 1);
-    assert_eq!(raw.IsOwnedByPlayer, 1);
-    assert_eq!(raw.IsALemon, 0);
+    assert_eq!(raw.get_IsOwnedByPlayer(), 1);
+    assert_eq!(raw.get_IsALemon(), 0);
     assert!(!raw.House.is_null());
     assert_eq!(unsafe { raw.Owner() }, HousesType_HOUSE_GOOD);
     assert!(unsafe { TechnoClass::Is_Techno(raw) });
@@ -186,7 +186,7 @@ fn cloak_and_discovery() {
         TechnoClass::Clear_Discovered_By_Players(&mut techno.raw);
         assert_eq!(techno.raw.IsDiscoveredByPlayerMask, 0);
         TechnoClass::Set_Discovered_By_Player(&mut techno.raw, player);
-        assert_eq!(techno.raw.IsDiscoveredByPlayer, 1);
+        assert_eq!(techno.raw.get_IsDiscoveredByPlayer(), 1);
         cnc_techno_td_destroy_house(other);
     }
 }

@@ -438,6 +438,28 @@ def apply_bitfield_packing(text, manifest, base_map, fail,
                 continue
         if _plain_owner_at(_m.start(), _m.group(1)):
             continue
+        # Raw-address writes (`(&raw mut (*this).F).write(v);`):
+        # restore-cloned construct sites keep this shape past normalize.
+        _rawm = re.match(r"\)\.write\(", text[_m.end():])
+        _pre = text[max(0, _start - 16):_start]
+        if _rawm and re.search(r"\(\s*&raw mut\s*$", _pre):
+            _astart = _start - (len(_pre) - _pre.rfind("("))
+            _depth = 1
+            _j = _m.end() + _rawm.end()
+            _rstart = _j
+            while _j < len(text) and _depth:
+                if text[_j] == "(":
+                    _depth += 1
+                elif text[_j] == ")":
+                    _depth -= 1
+                _j += 1
+            if _depth == 0 and text[_j:_j + 1] == ";":
+                _rhs = _rewrite_reads(text[_rstart:_j - 1])
+                _out.append(text[_pos:_astart])
+                _out.append("%s.set_%s(%s);" % (_recv_t, _m.group(1), _rhs))
+                _pos = _j + 1
+                continue
+            continue
         # Address-of a plain field (`&raw mut (*this).F`): not a packed
         # access; rewriting the inner read mangles the address-of.
         if re.search(r"&raw (?:mut|const)\s*$",

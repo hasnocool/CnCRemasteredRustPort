@@ -100,7 +100,7 @@ impl ObjectClass {
     }
     pub unsafe fn Unlimbo_4(this: *mut Self, coord: u32) -> bool {
         (*this).Coord = coord;
-        (*this).IsInLimbo = 0;
+        (*this).set_IsInLimbo(0);
         true
     }
     pub unsafe fn Unlimbo_5(this: *mut Self, coord: u32, _dir: DirType) -> bool {
@@ -421,10 +421,10 @@ impl SuperClass {
         impatient: VoxType,
         suspend: VoxType,
     ) {
-        (*this).IsPresent = 0;
-        (*this).IsOneTime = 0;
-        (*this).IsReady = 0;
-        (*this).IsSuspended = 0;
+        (*this).set_IsPresent(0);
+        (*this).set_IsOneTime(0);
+        (*this).set_IsReady(0);
+        (*this).set_IsSuspended(0);
         (*this).OldStage = 0;
         (*this).SuspendTime = 0;
         (*this).VoxRecharge = VoxType_VOX_NONE;
@@ -434,11 +434,11 @@ impl SuperClass {
         (*this).RechargeTime = recharge;
     }
     pub unsafe fn Suspend(this: *mut Self, on: bool) -> bool {
-        (*this).IsSuspended = on as u32;
+        (*this).set_IsSuspended(on as u32);
         on
     }
     pub unsafe fn Enable(this: *mut Self, _onetime: bool, _player: bool, _quiet: bool) -> bool {
-        (*this).IsPresent = 1;
+        (*this).set_IsPresent(1);
         true
     }
     pub unsafe fn Forced_Charge(_this: *mut Self, _player: bool) {}
@@ -446,7 +446,7 @@ impl SuperClass {
         false
     }
     pub unsafe fn Remove(this: *mut Self, _forced: bool) -> bool {
-        (*this).IsPresent = 0;
+        (*this).set_IsPresent(0);
         false
     }
     pub unsafe fn Impatient_Click(_this: *const Self) {}
@@ -482,14 +482,14 @@ impl FactoryClass {
         false
     }
     pub unsafe fn Start(this: *mut Self) -> bool {
-        (*this).IsActive = 1;
+        (*this).set_IsActive(1);
         false
     }
     pub unsafe fn Suspend(_this: *mut Self) -> bool {
         false
     }
     pub unsafe fn Abandon(this: *mut Self) -> bool {
-        (*this).IsActive = 0;
+        (*this).set_IsActive(0);
         false
     }
     pub unsafe fn Completed(_this: *mut Self) -> bool {
@@ -1213,8 +1213,8 @@ pub unsafe extern "C" fn cnc_techno_td_set_house_fields(
     power: i32,
     drain: i32,
 ) {
-    (*house).IsHuman = is_human;
-    (*house).IsActive = is_active;
+    (*house).set_IsHuman(is_human);
+    (*house).set_IsActive(is_active);
     (*house).Difficulty = difficulty as DiffType;
     (*house).IQ = iq;
     (*house).ROFBias = rof_bias;
@@ -1225,7 +1225,7 @@ pub unsafe extern "C" fn cnc_techno_td_set_house_fields(
 #[no_mangle]
 pub unsafe extern "C" fn cnc_techno_td_set_rule_diff(index: i32, slowdown: u32) {
     let rule = std::cell::LazyCell::force_mut(&mut *&raw mut Rule_37);
-    rule.Diff[index as usize].IsBuildSlowdown = slowdown;
+    rule.Diff[index as usize].set_IsBuildSlowdown(slowdown);
     rule.MaxIQ = 4;
 }
 
@@ -1263,15 +1263,15 @@ pub unsafe extern "C" fn cnc_techno_td_get_house_nonnull(techno: *const Techno) 
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_techno_td_get_is_owned_by_player(techno: *const Techno) -> u32 {
-    (*techno).raw.IsOwnedByPlayer
+    (*techno).raw.get_IsOwnedByPlayer()
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_techno_td_get_is_lemon(techno: *const Techno) -> u32 {
-    (*techno).raw.IsALemon
+    (*techno).raw.get_IsALemon()
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_techno_td_get_is_discovered_by_player(techno: *const Techno) -> u32 {
-    (*techno).raw.IsDiscoveredByPlayer
+    (*techno).raw.get_IsDiscoveredByPlayer()
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_techno_td_get_mask(techno: *const Techno) -> u32 {
@@ -1451,11 +1451,11 @@ pub unsafe extern "C" fn cnc_techno_td_get_ownable_field(ty: *const TechnoType) 
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_techno_td_get_is_transporter(ty: *const TechnoType) -> u32 {
-    (*ty).raw.IsTransporter
+    (*ty).raw.get_IsTransporter()
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_techno_td_get_is_buildable(ty: *const TechnoType) -> u32 {
-    (*ty).raw.IsBuildable
+    (*ty).raw.get_IsBuildable()
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_techno_td_get_name(ty: *const TechnoType) -> i32 {

@@ -288,6 +288,14 @@ def main() -> int:
     assert_closure(root)
     compile_one(root, "unit.cpp")
     compile_one(root, "unitstub.cpp")
+    # Whole-chain bitfield manifest (shared helper): every ok entry in
+    # the module headers, UnitClass keeps `Bits`, other single-run
+    # structs get Bits_<FirstField> word names. See
+    # tools/bf_patch_helpers.py:write_chain_manifest.
+    import bf_patch_helpers as _bfh
+    # TD UnitClass declares no flag run (Gold/Gems are plain
+    # members in the TD headers); ancestors still pack.
+    _bfh.write_chain_manifest(root, "UnitClass")
     print("prepare_unit_td: prepared %s" % root)
     return 0
 

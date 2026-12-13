@@ -469,12 +469,35 @@ impl Default for AbstractTypeClass {
 #[derive(Clone)]
 pub struct AbstractClass {
     pub Coord: u32,
-    pub IsActive: u32,
-    pub IsRecentlyCreated: u32,
+    /// Packed bitfields: IsActive bits 0..1, IsRecentlyCreated bits 1..2.
+    pub Bits_IsActive: u32,
     pub SaveLoadPadding: [u8; 8],
     pub OwnerHouse: HousesType,
     pub CanEnterResult: MoveType,
 }
+impl AbstractClass {
+    #[inline]
+    pub fn get_IsActive(&self) -> u32 {
+        (((self.Bits_IsActive >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsActive(&mut self, value: u32) {
+        self.Bits_IsActive = (self.Bits_IsActive & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsRecentlyCreated(&self) -> u32 {
+        (((self.Bits_IsActive >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsRecentlyCreated(&mut self, value: u32) {
+        self.Bits_IsActive = (self.Bits_IsActive & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+}
+
 impl AbstractClass {
     pub unsafe fn Center_Coord(this: *const Self) -> u32 {
         return (*this).Coord;
@@ -487,8 +510,8 @@ impl AbstractClass {
     }
     pub unsafe fn AI(this: *mut Self) {}
     pub unsafe fn Set_Active(this: *mut Self) {
-        (*this).IsActive = (true as u32);
-        (*this).IsRecentlyCreated = (true as u32);
+        (*this).set_IsActive( (true as u32));
+        (*this).set_IsRecentlyCreated( (true as u32));
     }
     pub unsafe fn Recorder_Owner(this: *const Self) -> HousesType {
         return (*this).OwnerHouse;
@@ -499,20 +522,96 @@ impl AbstractClass {
 pub struct ObjectTypeClass {
     pub IniName: [c_char; 9],
     pub Name: i32,
-    pub IsCrushable: u32,
-    pub IsStealthy: u32,
-    pub IsSelectable: u32,
-    pub IsLegalTarget: u32,
-    pub IsInsignificant: u32,
-    pub IsImmune: u32,
-    pub IsFlammable: u32,
-    pub IsSentient: u32,
+    pub Bits_IsCrushable: u32,
     pub Armor: ArmorType,
     pub MaxStrength: u16,
     pub ImageData: *const c_void,
     pub RadarIcon: *const c_void,
 
 }
+impl ObjectTypeClass {
+    #[inline]
+    pub fn get_IsCrushable(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsCrushable(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsStealthy(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsStealthy(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsSelectable(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsSelectable(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsLegalTarget(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsLegalTarget(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+    #[inline]
+    pub fn get_IsInsignificant(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 4) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsInsignificant(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 4)) | ((((value & 0x1u32) as u32)) << 4);
+    }
+
+    #[inline]
+    pub fn get_IsImmune(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 5) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsImmune(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 5)) | ((((value & 0x1u32) as u32)) << 5);
+    }
+
+    #[inline]
+    pub fn get_IsFlammable(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 6) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsFlammable(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 6)) | ((((value & 0x1u32) as u32)) << 6);
+    }
+
+    #[inline]
+    pub fn get_IsSentient(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 7) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsSentient(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 7)) | ((((value & 0x1u32) as u32)) << 7);
+    }
+
+}
+
 impl ObjectTypeClass {
 pub unsafe fn construct(
         this: *mut Self,
@@ -530,26 +629,26 @@ pub unsafe fn construct(
         mut strength: u16,
     ) {
         AbstractTypeClass::construct_1(this as *mut AbstractTypeClass, name, ini);
-        (&raw mut (*this).IsCrushable).write(0_u32);
-        (&raw mut (*this).IsStealthy).write(0_u32);
-        (&raw mut (*this).IsSelectable).write(0_u32);
-        (&raw mut (*this).IsLegalTarget).write(0_u32);
-        (&raw mut (*this).IsInsignificant).write(0_u32);
-        (&raw mut (*this).IsImmune).write(0_u32);
-        (&raw mut (*this).IsFlammable).write(0_u32);
-        (&raw mut (*this).IsSentient).write(0_u32);
+        (*this).set_IsCrushable(0_u32);
+        (*this).set_IsStealthy(0_u32);
+        (*this).set_IsSelectable(0_u32);
+        (*this).set_IsLegalTarget(0_u32);
+        (*this).set_IsInsignificant(0_u32);
+        (*this).set_IsImmune(0_u32);
+        (*this).set_IsFlammable(0_u32);
+        (*this).set_IsSentient(0_u32);
         (&raw mut (*this).Armor).write(0_u8);
         (&raw mut (*this).MaxStrength).write(0_u16);
         (&raw mut (*this).ImageData).write(std::ptr::null());
         (&raw mut (*this).RadarIcon).write(std::ptr::null());
-        (*this).IsSentient = (is_sentient as u32);
-        (*this).IsFlammable = (is_flammable as u32);
-        (*this).IsCrushable = (is_crushable as u32);
-        (*this).IsStealthy = (is_stealthy as u32);
-        (*this).IsSelectable = (is_selectable as u32);
-        (*this).IsLegalTarget = (is_legal_target as u32);
-        (*this).IsInsignificant = (is_insignificant as u32);
-        (*this).IsImmune = (is_immune as u32);
+        (*this).set_IsSentient( (is_sentient as u32));
+        (*this).set_IsFlammable( (is_flammable as u32));
+        (*this).set_IsCrushable( (is_crushable as u32));
+        (*this).set_IsStealthy( (is_stealthy as u32));
+        (*this).set_IsSelectable( (is_selectable as u32));
+        (*this).set_IsLegalTarget( (is_legal_target as u32));
+        (*this).set_IsInsignificant( (is_insignificant as u32));
+        (*this).set_IsImmune( (is_immune as u32));
         (*this).Armor = armor;
         (*this).MaxStrength = strength;
         (*this).ImageData = std::ptr::null();
@@ -602,21 +701,110 @@ pub unsafe fn One_Time() {
 pub struct TechnoTypeClass {
     pub IniName: [c_char; 9],
     pub Name: i32,
-    pub IsCrushable: u32,
-    pub IsStealthy: u32,
-    pub IsSelectable: u32,
-    pub IsLegalTarget: u32,
-    pub IsInsignificant: u32,
-    pub IsImmune: u32,
-    pub IsFlammable: u32,
-    pub IsSentient: u32,
+    pub Bits_IsCrushable: u32,
     pub Armor: ArmorType,
     pub MaxStrength: u16,
     pub ImageData: *const c_void,
     pub RadarIcon: *const c_void,
-    pub IsLeader: u32,
+    pub Bits_IsLeader: u32,
 
 }
+impl TechnoTypeClass {
+    #[inline]
+    pub fn get_IsCrushable(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsCrushable(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsStealthy(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsStealthy(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsSelectable(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsSelectable(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsLegalTarget(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsLegalTarget(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+    #[inline]
+    pub fn get_IsInsignificant(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 4) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsInsignificant(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 4)) | ((((value & 0x1u32) as u32)) << 4);
+    }
+
+    #[inline]
+    pub fn get_IsImmune(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 5) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsImmune(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 5)) | ((((value & 0x1u32) as u32)) << 5);
+    }
+
+    #[inline]
+    pub fn get_IsFlammable(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 6) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsFlammable(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 6)) | ((((value & 0x1u32) as u32)) << 6);
+    }
+
+    #[inline]
+    pub fn get_IsSentient(&self) -> u32 {
+        (((self.Bits_IsCrushable >> 7) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsSentient(&mut self, value: u32) {
+        self.Bits_IsCrushable = (self.Bits_IsCrushable & !((0x1u32) << 7)) | ((((value & 0x1u32) as u32)) << 7);
+    }
+
+}
+
+impl TechnoTypeClass {
+    #[inline]
+    pub fn get_IsLeader(&self) -> u32 {
+        (((self.Bits_IsLeader >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsLeader(&mut self, value: u32) {
+        self.Bits_IsLeader = (self.Bits_IsLeader & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+}
+
 impl Default for TechnoTypeClass {
     fn default() -> Self {
         unsafe {
@@ -1085,18 +1273,13 @@ pub struct FireDataType {
 #[derive(Clone)]
 pub struct ObjectClass {
     pub Coord: u32,
-    pub IsActive: u32,
-    pub IsRecentlyCreated: u32,
+    pub Bits_IsActive: u32,
     pub AbstractPadding: [u8; 8],
     pub OwnerHouse: HousesType,
     pub CanEnterResult: MoveType,
-    pub IsDown: u32,
-    pub IsToDamage: u32,
-    pub IsToDisplay: u32,
-    pub IsInLimbo: u32,
-    pub IsSelected: u32,
+    pub Bits_IsDown: u32,
     pub IsSelectedMask: u16,
-    pub IsAnimAttached: u32,
+    pub Bits_IsAnimAttached: u32,
     pub Next: *mut ObjectClass,
     pub Trigger: *mut TriggerClass,
     pub Strength: i16,
@@ -1107,6 +1290,92 @@ pub struct ObjectClass {
     pub RTTIOverride: i32,
 
 }
+impl ObjectClass {
+    #[inline]
+    pub fn get_IsActive(&self) -> u32 {
+        (((self.Bits_IsActive >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsActive(&mut self, value: u32) {
+        self.Bits_IsActive = (self.Bits_IsActive & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsRecentlyCreated(&self) -> u32 {
+        (((self.Bits_IsActive >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsRecentlyCreated(&mut self, value: u32) {
+        self.Bits_IsActive = (self.Bits_IsActive & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+}
+
+impl ObjectClass {
+    #[inline]
+    pub fn get_IsDown(&self) -> u32 {
+        (((self.Bits_IsDown >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsDown(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsToDamage(&self) -> u32 {
+        (((self.Bits_IsDown >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsToDamage(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsToDisplay(&self) -> u32 {
+        (((self.Bits_IsDown >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsToDisplay(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsInLimbo(&self) -> u32 {
+        (((self.Bits_IsDown >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsInLimbo(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+    #[inline]
+    pub fn get_IsSelected(&self) -> u32 {
+        (((self.Bits_IsDown >> 4) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsSelected(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 4)) | ((((value & 0x1u32) as u32)) << 4);
+    }
+
+    #[inline]
+    pub fn get_IsAnimAttached(&self) -> u32 {
+        (((self.Bits_IsAnimAttached >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsAnimAttached(&mut self, value: u32) {
+        self.Bits_IsAnimAttached = (self.Bits_IsAnimAttached & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+}
+
 impl ObjectClass {
 pub unsafe fn operator_lt(this: *const Self, object: *const ObjectClass) -> i32 {
         return (((unsafe { ObjectClass::Sort_Y(this) })
@@ -1268,7 +1537,7 @@ pub unsafe fn Unselect_All_Players(this: *mut Self) {
         {
             (unsafe { ObjectClass::Mark(this, MarkType_MARK_OVERLAP_UP) });
         }
-        (*this).IsSelected = (false as u32);
+        (*this).set_IsSelected( (false as u32));
         (*this).IsSelectedMask = 0_u16;
         if (((unsafe { (*(this).cast_const()).In_Which_Layer() }) as i32)
             == (LayerType_LAYER_GROUND as i32))
@@ -1293,10 +1562,10 @@ pub unsafe fn Unselect_All_Players_Except_Owner(this: *mut Self) {
         }
         let mut owner_mask: i32 = ((1) << ((unsafe { (*this).Owner() }) as i32));
         if ((((*this).IsSelectedMask as i32) & (owner_mask)) != 0) {
-            (*this).IsSelected = (true as u32);
+            (*this).set_IsSelected( (true as u32));
             (*this).IsSelectedMask = (owner_mask as u16);
         } else {
-            (*this).IsSelected = (false as u32);
+            (*this).set_IsSelected( (false as u32));
             (*this).IsSelectedMask = 0_u16;
         }
         if (((unsafe { (*(this).cast_const()).In_Which_Layer() }) as i32)
@@ -1309,14 +1578,14 @@ pub unsafe fn Select(this: *mut Self, mut allow_mixed: bool) -> bool {
         if (!(*Debug_Map_35_get_mut()))
             && ((unsafe {
                 ObjectClass::Is_Selected_By_Player((this).cast_const(), std::ptr::null_mut())
-            }) || (!((*(unsafe { ObjectClass::Class_Of((this).cast_const()) })).IsSelectable
+            }) || (!((*(unsafe { ObjectClass::Class_Of((this).cast_const()) })).get_IsSelectable()
                 != 0)))
         {
             return (false);
         }
         if ((unsafe { ObjectClass::Can_Player_Move((this).cast_const()) })
             && (unsafe { (*(this).cast_const()).Is_Techno() }))
-            && ((*(this as *mut TechnoClass)).IsALoaner != 0)
+            && ((*(this as *mut TechnoClass)).get_IsALoaner() != 0)
         {
             return (false);
         }
@@ -1373,11 +1642,11 @@ pub unsafe fn Render(this: *mut Self, mut forced: bool) -> bool {
         let mut cell: i16 = (unsafe { Coord_Cell_9(coord) });
         if ((*Debug_Map_35_get_mut())
             || (*Debug_Unshroud_36_get_mut()))
-            || ((((forced) || ((*this).IsToDisplay != 0)) && ((*this).IsDown != 0))
-                && (!((*this).IsInLimbo != 0)))
+            || ((((forced) || ((*this).get_IsToDisplay() != 0)) && ((*this).get_IsDown() != 0))
+                && (!((*this).get_IsInLimbo() != 0)))
         {
-            (*this).IsToDisplay = (false as u32);
-            if ((*Special_29_get_mut()).IsShowPath != 0)
+            (*this).set_IsToDisplay( (false as u32));
+            if ((*Special_29_get_mut()).get_IsShowPath() != 0)
                 && (unsafe {
                     ObjectClass::Is_Selected_By_Player((this).cast_const(), std::ptr::null_mut())
                 })
@@ -1480,7 +1749,7 @@ pub unsafe fn Debug_Dump(this: *const Self, mut mono: *mut MonoClass) {
             MonoClass::Text_Print(
                 &raw mut (*mono),
                 c"X".as_ptr(),
-                ((16) + (if ((*this).IsToDisplay != 0) { 2 } else { 0 })),
+                ((16) + (if ((*this).get_IsToDisplay() != 0) { 2 } else { 0 })),
                 18,
             )
         });
@@ -1488,7 +1757,7 @@ pub unsafe fn Debug_Dump(this: *const Self, mut mono: *mut MonoClass) {
             MonoClass::Text_Print(
                 &raw mut (*mono),
                 c"X".as_ptr(),
-                ((16) + (if ((*this).IsActive != 0) { 2 } else { 0 })),
+                ((16) + (if ((*this).get_IsActive() != 0) { 2 } else { 0 })),
                 3,
             )
         });
@@ -1496,7 +1765,7 @@ pub unsafe fn Debug_Dump(this: *const Self, mut mono: *mut MonoClass) {
             MonoClass::Text_Print(
                 &raw mut (*mono),
                 c"X".as_ptr(),
-                ((16) + (if ((*this).IsInLimbo != 0) { 2 } else { 0 })),
+                ((16) + (if ((*this).get_IsInLimbo() != 0) { 2 } else { 0 })),
                 4,
             )
         });
@@ -1544,8 +1813,8 @@ pub unsafe fn Debug_Dump(this: *const Self, mut mono: *mut MonoClass) {
         });
     }
 pub unsafe fn Mark_For_Redraw(this: *mut Self) {
-        if !((*this).IsToDisplay != 0) {
-            (*this).IsToDisplay = (true as u32);
+        if !((*this).get_IsToDisplay() != 0) {
+            (*this).set_IsToDisplay( (true as u32));
             (unsafe {
                 MapClass::Flag_To_Redraw(
                     &raw mut (*Map_18_get_mut()),
@@ -1556,7 +1825,7 @@ pub unsafe fn Mark_For_Redraw(this: *mut Self) {
     }
 pub unsafe fn Limbo(this: *mut Self) -> bool {
         if (*GameActive_32_get_mut())
-            && (!((*this).IsInLimbo != 0))
+            && (!((*this).get_IsInLimbo() != 0))
         {
             (unsafe { ObjectClass::Unselect_All_Players(this) });
             (unsafe { ObjectClass::Detach_All(this, true) });
@@ -1570,7 +1839,7 @@ pub unsafe fn Limbo(this: *mut Self) -> bool {
                     _layer,
                 )
             });
-            if ((*(unsafe { ObjectClass::Class_Of((this).cast_const()) })).IsSentient != 0) {
+            if ((*(unsafe { ObjectClass::Class_Of((this).cast_const()) })).get_IsSentient() != 0) {
                 (unsafe {
                     LogicClass::Delete(
                         &raw mut (*Logic_19_get_mut()),
@@ -1579,16 +1848,16 @@ pub unsafe fn Limbo(this: *mut Self) -> bool {
                 });
             }
             (unsafe { ObjectClass::Hidden(this) });
-            (*this).IsInLimbo = (true as u32);
-            (*this).IsToDisplay = (false as u32);
+            (*this).set_IsInLimbo( (true as u32));
+            (*this).set_IsToDisplay( (false as u32));
             return (true);
         }
         return (false);
     }
 pub unsafe fn Unlimbo(this: *mut Self, mut coord: u32, mut _a1: DirType) -> bool {
         if ((*GameActive_32_get_mut())
-            && ((*this).IsInLimbo != 0))
-            && (!((*this).IsDown != 0))
+            && ((*this).get_IsInLimbo() != 0))
+            && (!((*this).get_IsDown() != 0))
         {
             if ((*ScenarioInit_33_get_mut()) != 0)
                 || (((unsafe {
@@ -1599,8 +1868,8 @@ pub unsafe fn Unlimbo(this: *mut Self, mut coord: u32, mut _a1: DirType) -> bool
                 }) as i32)
                     == (MoveType_MOVE_OK as i32))
             {
-                (*this).IsInLimbo = (false as u32);
-                (*this).IsToDisplay = (false as u32);
+                (*this).set_IsInLimbo( (false as u32));
+                (*this).set_IsToDisplay( (false as u32));
                 (*this).Coord = (unsafe {
                     AbstractTypeClass::Coord_Fixup(
                         &raw const (*(unsafe { ObjectClass::Class_Of((this).cast_const()) } as *const AbstractTypeClass)),
@@ -1608,7 +1877,7 @@ pub unsafe fn Unlimbo(this: *mut Self, mut coord: u32, mut _a1: DirType) -> bool
                     )
                 });
                 if (unsafe { ObjectClass::Mark(this, MarkType_MARK_DOWN) }) {
-                    if ((*this).IsActive != 0) {
+                    if ((*this).get_IsActive() != 0) {
                         if (((unsafe { (*(this).cast_const()).In_Which_Layer() }) as i32)
                             != (LayerType_LAYER_NONE as i32))
                         {
@@ -1623,7 +1892,7 @@ pub unsafe fn Unlimbo(this: *mut Self, mut coord: u32, mut _a1: DirType) -> bool
                                 )
                             });
                         }
-                        if ((*(unsafe { ObjectClass::Class_Of((this).cast_const()) })).IsSentient
+                        if ((*(unsafe { ObjectClass::Class_Of((this).cast_const()) })).get_IsSentient()
                             != 0)
                         {
                             (unsafe {
@@ -1885,7 +2154,7 @@ pub unsafe fn Take_Damage(
         let mut result: ResultType = ResultType_RESULT_NONE;
         let mut oldstrength: i32 = ((*this).Strength as i32);
         if ((oldstrength != 0) && ((*damage) != 0))
-            && (!((*(unsafe { ObjectClass::Class_Of((this).cast_const()) })).IsImmune != 0))
+            && (!((*(unsafe { ObjectClass::Class_Of((this).cast_const()) })).get_IsImmune() != 0))
         {
             let mut maxstrength: i32 =
                 ((*(unsafe { ObjectClass::Class_Of((this).cast_const()) })).MaxStrength as i32);
@@ -1955,19 +2224,19 @@ pub unsafe fn Mark(this: *mut Self, mut mark: MarkType) -> bool {
         let mut cell: i16 = 0_i16;
         let mut threat: i32 = 0_i32;
         let mut house: HousesType = (0 as c_char);
-        if (!((*this).IsInLimbo != 0)) && ((*this).IsActive != 0) {
+        if (!((*this).get_IsInLimbo() != 0)) && ((*this).get_IsActive() != 0) {
             if ((mark as i32) == (MarkType_MARK_CHANGE as i32)) {
-                if ((*this).IsToDisplay != 0) {
+                if ((*this).get_IsToDisplay() != 0) {
                     return (false);
                 }
-                if (((*this).IsDown as i32) == (true as i32)) {
+                if (((*this).get_IsDown() as i32) == (true as i32)) {
                     (unsafe { ObjectClass::Mark_For_Redraw(this) });
                     return (true);
                 }
                 return (false);
             }
             if ((mark as i32) == (MarkType_MARK_OVERLAP_UP as i32)) {
-                if (((*this).IsDown as i32) == (true as i32)) {
+                if (((*this).get_IsDown() as i32) == (true as i32)) {
                     (unsafe {
                         let _cell: i16 = (unsafe { Coord_Cell_9((*this).Coord) });
                         let _arg1: *mut ObjectClass = this;
@@ -1982,7 +2251,7 @@ pub unsafe fn Mark(this: *mut Self, mut mark: MarkType) -> bool {
                 }
             }
             if ((mark as i32) == (MarkType_MARK_OVERLAP_DOWN as i32)) {
-                if (((*this).IsDown as i32) == (true as i32)) {
+                if (((*this).get_IsDown() as i32) == (true as i32)) {
                     (unsafe {
                         let _cell: i16 = (unsafe { Coord_Cell_9((*this).Coord) });
                         let _arg1: *mut ObjectClass = this;
@@ -2004,7 +2273,7 @@ pub unsafe fn Mark(this: *mut Self, mut mark: MarkType) -> bool {
             } else {
                 tech = std::ptr::null_mut();
             }
-            if ((mark as i32) == (MarkType_MARK_DOWN as i32)) && (!((*this).IsDown != 0)) {
+            if ((mark as i32) == (MarkType_MARK_DOWN as i32)) && (!((*this).get_IsDown() != 0)) {
                 if (!(tech).is_null())
                     && (((*GameToPlay_34_get_mut()) as i32)
                         == (GameType_GAME_NORMAL as i32))
@@ -2022,11 +2291,11 @@ pub unsafe fn Mark(this: *mut Self, mut mark: MarkType) -> bool {
                         )
                     });
                 }
-                (*this).IsDown = (true as u32);
+                (*this).set_IsDown( (true as u32));
                 (unsafe { ObjectClass::Mark_For_Redraw(this) });
                 return (true);
             }
-            if ((mark as i32) == (MarkType_MARK_UP as i32)) && ((*this).IsDown != 0) {
+            if ((mark as i32) == (MarkType_MARK_UP as i32)) && ((*this).get_IsDown() != 0) {
                 if (!(tech).is_null())
                     && (((*GameToPlay_34_get_mut()) as i32)
                         == (GameType_GAME_NORMAL as i32))
@@ -2053,7 +2322,7 @@ pub unsafe fn Mark(this: *mut Self, mut mark: MarkType) -> bool {
                         _arg1,
                     )
                 });
-                (*this).IsDown = (false as u32);
+                (*this).set_IsDown( (false as u32));
                 return (true);
             }
         }
@@ -2074,7 +2343,7 @@ pub unsafe fn Set_Selected_By_Player(this: *mut Self, mut player: *mut HouseClas
             player = (*PlayerPtr_31_get_mut());
         }
         let mut house: HousesType = (*(*player).Class).House;
-        if ((*(unsafe { ObjectClass::Class_Of((this).cast_const()) } as *const TechnoTypeClass)).IsLeader != 0) {
+        if ((*(unsafe { ObjectClass::Class_Of((this).cast_const()) } as *const TechnoTypeClass)).get_IsLeader() != 0) {
             (unsafe {
                 SelectedObjectsType::Add_Head(
                     &raw mut (*CurrentObject_20_get_mut()),
@@ -2097,7 +2366,7 @@ pub unsafe fn Set_Selected_By_Player(this: *mut Self, mut player: *mut HouseClas
             == (GameType_GAME_NORMAL as i32))
             && ((player) == (*PlayerPtr_31_get_mut()))
         {
-            (*this).IsSelected = (true as u32);
+            (*this).set_IsSelected( (true as u32));
         }
     }
 pub unsafe fn Set_Unselected_By_Player(this: *mut Self, mut player: *mut HouseClass) {
@@ -2118,7 +2387,7 @@ pub unsafe fn Set_Unselected_By_Player(this: *mut Self, mut player: *mut HouseCl
             == (GameType_GAME_NORMAL as i32))
             && ((player) == (*PlayerPtr_31_get_mut()))
         {
-            (*this).IsSelected = (false as u32);
+            (*this).set_IsSelected( (false as u32));
         }
     }
 pub unsafe fn Is_Selected_By_Player(this: *const Self, mut player: *mut HouseClass) -> bool {
@@ -2194,18 +2463,13 @@ pub unsafe fn Draw_It(this: *mut Self, mut x: i32, mut y: i32, mut window: Windo
 #[derive(Copy, Clone)]
 pub struct TechnoClass {
     pub Coord: u32,
-    pub IsActive: u32,
-    pub IsRecentlyCreated: u32,
+    pub Bits_IsActive: u32,
     pub AbstractPadding: [u8; 8],
     pub OwnerHouse: HousesType,
     pub CanEnterResult: MoveType,
-    pub IsDown: u32,
-    pub IsToDamage: u32,
-    pub IsToDisplay: u32,
-    pub IsInLimbo: u32,
-    pub IsSelected: u32,
+    pub Bits_IsDown: u32,
     pub IsSelectedMask: u16,
-    pub IsAnimAttached: u32,
+    pub Bits_IsAnimAttached: u32,
     pub Next: *mut ObjectClass,
     pub Trigger: *mut TriggerClass,
     pub Strength: i16,
@@ -2214,11 +2478,110 @@ pub struct TechnoClass {
     pub TechnoOverride: i32,
     pub LayerOverride: i32,
     pub RTTIOverride: i32,
-    pub IsALoaner: u32,
+    pub Bits_IsALoaner: u32,
     pub RiskValue: i32,
     pub TechnoOwnerHouse: HousesType,
 
 }
+impl TechnoClass {
+    #[inline]
+    pub fn get_IsActive(&self) -> u32 {
+        (((self.Bits_IsActive >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsActive(&mut self, value: u32) {
+        self.Bits_IsActive = (self.Bits_IsActive & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsRecentlyCreated(&self) -> u32 {
+        (((self.Bits_IsActive >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsRecentlyCreated(&mut self, value: u32) {
+        self.Bits_IsActive = (self.Bits_IsActive & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+}
+
+impl TechnoClass {
+    #[inline]
+    pub fn get_IsDown(&self) -> u32 {
+        (((self.Bits_IsDown >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsDown(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsToDamage(&self) -> u32 {
+        (((self.Bits_IsDown >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsToDamage(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsToDisplay(&self) -> u32 {
+        (((self.Bits_IsDown >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsToDisplay(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsInLimbo(&self) -> u32 {
+        (((self.Bits_IsDown >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsInLimbo(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+    #[inline]
+    pub fn get_IsSelected(&self) -> u32 {
+        (((self.Bits_IsDown >> 4) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsSelected(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 4)) | ((((value & 0x1u32) as u32)) << 4);
+    }
+
+    #[inline]
+    pub fn get_IsAnimAttached(&self) -> u32 {
+        (((self.Bits_IsAnimAttached >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsAnimAttached(&mut self, value: u32) {
+        self.Bits_IsAnimAttached = (self.Bits_IsAnimAttached & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+}
+
+impl TechnoClass {
+    #[inline]
+    pub fn get_IsALoaner(&self) -> u32 {
+        (((self.Bits_IsALoaner >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsALoaner(&mut self, value: u32) {
+        self.Bits_IsALoaner = (self.Bits_IsALoaner & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+}
+
 impl TechnoClass {
 pub unsafe fn Risk(this: *const Self) -> i32 {
         return ((*this).RiskValue);
@@ -2245,18 +2608,13 @@ impl Default for TechnoClass {
 #[derive(Copy, Clone)]
 pub struct FootClass {
     pub Coord: u32,
-    pub IsActive: u32,
-    pub IsRecentlyCreated: u32,
+    pub Bits_IsActive: u32,
     pub AbstractPadding: [u8; 8],
     pub OwnerHouse: HousesType,
     pub CanEnterResult: MoveType,
-    pub IsDown: u32,
-    pub IsToDamage: u32,
-    pub IsToDisplay: u32,
-    pub IsInLimbo: u32,
-    pub IsSelected: u32,
+    pub Bits_IsDown: u32,
     pub IsSelectedMask: u16,
-    pub IsAnimAttached: u32,
+    pub Bits_IsAnimAttached: u32,
     pub Next: *mut ObjectClass,
     pub Trigger: *mut TriggerClass,
     pub Strength: i16,
@@ -2269,6 +2627,92 @@ pub struct FootClass {
     pub Path: [FacingType; 9],
 
 }
+impl FootClass {
+    #[inline]
+    pub fn get_IsActive(&self) -> u32 {
+        (((self.Bits_IsActive >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsActive(&mut self, value: u32) {
+        self.Bits_IsActive = (self.Bits_IsActive & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsRecentlyCreated(&self) -> u32 {
+        (((self.Bits_IsActive >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsRecentlyCreated(&mut self, value: u32) {
+        self.Bits_IsActive = (self.Bits_IsActive & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+}
+
+impl FootClass {
+    #[inline]
+    pub fn get_IsDown(&self) -> u32 {
+        (((self.Bits_IsDown >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsDown(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+    #[inline]
+    pub fn get_IsToDamage(&self) -> u32 {
+        (((self.Bits_IsDown >> 1) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsToDamage(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 1)) | ((((value & 0x1u32) as u32)) << 1);
+    }
+
+    #[inline]
+    pub fn get_IsToDisplay(&self) -> u32 {
+        (((self.Bits_IsDown >> 2) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsToDisplay(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 2)) | ((((value & 0x1u32) as u32)) << 2);
+    }
+
+    #[inline]
+    pub fn get_IsInLimbo(&self) -> u32 {
+        (((self.Bits_IsDown >> 3) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsInLimbo(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 3)) | ((((value & 0x1u32) as u32)) << 3);
+    }
+
+    #[inline]
+    pub fn get_IsSelected(&self) -> u32 {
+        (((self.Bits_IsDown >> 4) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsSelected(&mut self, value: u32) {
+        self.Bits_IsDown = (self.Bits_IsDown & !((0x1u32) << 4)) | ((((value & 0x1u32) as u32)) << 4);
+    }
+
+    #[inline]
+    pub fn get_IsAnimAttached(&self) -> u32 {
+        (((self.Bits_IsAnimAttached >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsAnimAttached(&mut self, value: u32) {
+        self.Bits_IsAnimAttached = (self.Bits_IsAnimAttached & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+}
+
 impl FootClass {
     pub unsafe fn Head_To_Coord(this: *const Self) -> u32 {
         return ((*this).HeadToCoord);
@@ -2523,8 +2967,22 @@ impl Default for SelectedObjectsType {
 #[repr(C)]
 #[derive(Copy, Clone)]
 pub struct SpecialClass {
-    pub IsShowPath: u32,
+    /// Packed bitfields: IsShowPath bits 0..1.
+    pub Bits_IsShowPath: u32,
 }
+impl SpecialClass {
+    #[inline]
+    pub fn get_IsShowPath(&self) -> u32 {
+        (((self.Bits_IsShowPath >> 0) & 0x1u32) as u32)
+    }
+
+    #[inline]
+    pub fn set_IsShowPath(&mut self, value: u32) {
+        self.Bits_IsShowPath = (self.Bits_IsShowPath & !((0x1u32) << 0)) | ((((value & 0x1u32) as u32)) << 0);
+    }
+
+}
+
 impl Default for SpecialClass {
     fn default() -> Self {
         unsafe {
@@ -4529,20 +4987,20 @@ impl ObjectClass {
     /// dropped. The abstract prefix zeroes, then the shipped values.
     pub unsafe fn construct(this: *mut Self) {
         (*this).Coord = 0;
-        (*this).IsActive = 0;
-        (*this).IsRecentlyCreated = 0;
+        (*this).set_IsActive( 0);
+        (*this).set_IsRecentlyCreated( 0);
         (*this).AbstractPadding = [0; 8];
         (*this).OwnerHouse = HousesType_HOUSE_NONE;
         (*this).CanEnterResult = MoveType_MOVE_OK;
         (*this).Coord = 0xFFFF_FFFF_u32;
         (*this).Next = std::ptr::null_mut();
         (*this).Trigger = std::ptr::null_mut();
-        (*this).IsToDamage = 0;
-        (*this).IsToDisplay = 0;
-        (*this).IsInLimbo = 1;
-        (*this).IsSelected = 0;
-        (*this).IsDown = 0;
-        (*this).IsAnimAttached = 0;
+        (*this).set_IsToDamage( 0);
+        (*this).set_IsToDisplay( 0);
+        (*this).set_IsInLimbo( 1);
+        (*this).set_IsSelected( 0);
+        (*this).set_IsDown( 0);
+        (*this).set_IsAnimAttached( 0);
         (*this).Strength = 255;
         (*this).IsSelectedMask = 0;
         (*this).ClassOf = std::ptr::null();
