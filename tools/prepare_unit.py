@@ -273,6 +273,15 @@ def main() -> int:
     assert_closure(root)
     compile_one(root, "unit.cpp")
     compile_one(root, "unitstub.cpp")
+    # Whole-chain bitfield manifest (shared helper): every ok entry in
+    # the module headers, UnitClass keeps `Bits`, other single-run
+    # structs get Bits_<FirstField> word names. See
+    # tools/bf_patch_helpers.py:write_chain_manifest.
+    import bf_patch_helpers as _bfh
+    _bfh.write_chain_manifest(
+        root, "UnitClass",
+        leaf_fields=[("IsDumping", 1), ("Gold", 5), ("Gems", 5),
+                     ("IsToScatter", 1)])
     print("prepare_unit: prepared %s" % root)
     return 0
 

@@ -143,7 +143,7 @@ impl ObjectClass {
         std::ptr::write(__return, std::mem::zeroed());
     }
     pub unsafe fn Is_Selected_By_Player(this: *const Self) -> bool {
-        (*this).IsSelected != 0
+        (*this).get_IsSelected() != 0
     }
     pub unsafe fn Mark(_this: *const Self, _mark: MarkType) -> bool {
         false
@@ -152,7 +152,7 @@ impl ObjectClass {
         0
     }
     pub unsafe fn Limbo(this: *mut Self) -> bool {
-        (*this).IsInLimbo = 1;
+        (*this).set_IsInLimbo(1);
         true
     }
     pub unsafe fn Distance_1(_this: *const Self, _other: *const AbstractClass) -> i32 {
@@ -374,7 +374,7 @@ impl FootClass {
     }
     pub unsafe fn Unlimbo(this: *mut Self, coord: u32, _dir: DirType) -> bool {
         (*this).Coord = coord;
-        (*this).IsInLimbo = 0;
+        (*this).set_IsInLimbo(0);
         true
     }
     pub unsafe fn Assign_Destination(_this: *mut Self, _destination: u16) {}
@@ -467,7 +467,7 @@ impl DriveClass {
     pub unsafe fn Debug_Dump(_this: *const Self, _mono: *mut MonoClass) {}
     pub unsafe fn Do_Turn(_this: *mut Self, _dir: DirType) {}
     pub unsafe fn Limbo(this: *mut Self) -> bool {
-        (*this).IsInLimbo = 1;
+        (*this).set_IsInLimbo(1);
         true
     }
     pub unsafe fn Mark_Track(_this: *mut Self, _coord: u32, _mark: MarkType) {}
@@ -836,7 +836,7 @@ impl CCINIClass {
 
 impl SuperClass {
     pub unsafe fn Enable(this: *mut Self, _onetime: bool, _player: bool, _quiet: bool) -> bool {
-        (*this).IsPresent = 1;
+        (*this).set_IsPresent(1);
         true
     }
 }
@@ -1146,7 +1146,7 @@ impl Infantry {
         }
         InfantryClass::construct_3(&mut infantry.raw, type_, house);
         infantry.raw.ID = -1;
-        infantry.raw.IsActive = 1;
+        infantry.raw.set_IsActive(1);
         infantry
     }
 }
@@ -1202,11 +1202,11 @@ pub unsafe extern "C" fn cnc_infantry_get_coord(infantry: *const Infantry) -> u3
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_infantry_set_is_active(infantry: *mut Infantry, value: u32) {
-    (*infantry).raw.IsActive = value;
+    (*infantry).raw.set_IsActive(value);
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_infantry_get_is_in_limbo(infantry: *const Infantry) -> u32 {
-    (*infantry).raw.IsInLimbo
+    (*infantry).raw.get_IsInLimbo()
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_infantry_shape_number(infantry: *const Infantry, window: i32) -> i32 {
@@ -1260,11 +1260,11 @@ pub unsafe extern "C" fn cnc_infantry_get_strength(infantry: *const Infantry) ->
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_infantry_get_is_cloakable(infantry: *const Infantry) -> u32 {
-    (*infantry).raw.IsCloakable
+    (*infantry).raw.get_IsCloakable()
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_infantry_get_is_second_shot(infantry: *const Infantry) -> u32 {
-    (*infantry).raw.IsSecondShot
+    (*infantry).raw.get_IsSecondShot()
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_infantry_get_doing(infantry: *const Infantry) -> i32 {
@@ -1280,11 +1280,11 @@ pub unsafe extern "C" fn cnc_infantry_set_fear(infantry: *mut Infantry, value: i
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_infantry_get_is_prone(infantry: *const Infantry) -> u32 {
-    (*infantry).raw.IsProne
+    (*infantry).raw.get_IsProne()
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_infantry_set_is_technician(infantry: *mut Infantry, value: u32) {
-    (*infantry).raw.IsTechnician = value;
+    (*infantry).raw.set_IsTechnician(value);
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_infantry_read_ini() {
@@ -1309,12 +1309,12 @@ pub unsafe extern "C" fn cnc_infantry_set_infantrytype_max_strength(index: i32, 
 #[no_mangle]
 pub unsafe extern "C" fn cnc_infantry_set_infantrytype_is_cloakable(index: i32, value: u32) {
     let types = std::cell::LazyCell::force_mut(&mut *&raw mut InfantryTypes_186);
-    (*TFixedIHeapClass_InfantryTypeClass_::Ptr_10(types, index)).IsCloakable = value;
+    (*TFixedIHeapClass_InfantryTypeClass_::Ptr_10(types, index)).set_IsCloakable(value);
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_infantry_set_infantrytype_is_two_shooter(index: i32, value: u32) {
     let types = std::cell::LazyCell::force_mut(&mut *&raw mut InfantryTypes_186);
-    (*TFixedIHeapClass_InfantryTypeClass_::Ptr_10(types, index)).IsTwoShooter = value;
+    (*TFixedIHeapClass_InfantryTypeClass_::Ptr_10(types, index)).set_IsTwoShooter(value);
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_infantry_set_do_controls_count(index: i32, todo: i32, count: i32) {

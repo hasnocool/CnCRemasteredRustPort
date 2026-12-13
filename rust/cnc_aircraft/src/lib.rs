@@ -136,7 +136,7 @@ impl ObjectClass {
         std::ptr::write(__return, std::mem::zeroed());
     }
     pub unsafe fn Is_Selected_By_Player(this: *const Self) -> bool {
-        (*this).IsSelected != 0
+        (*this).get_IsSelected() != 0
     }
     pub unsafe fn Mark(_this: *const Self, _mark: MarkType) -> bool {
         false
@@ -145,7 +145,7 @@ impl ObjectClass {
         0
     }
     pub unsafe fn Limbo(this: *mut Self) -> bool {
-        (*this).IsInLimbo = 1;
+        (*this).set_IsInLimbo(1);
         true
     }
     pub unsafe fn Distance_1(_this: *const Self, _other: *const AbstractClass) -> i32 {
@@ -319,7 +319,7 @@ impl FootClass {
     }
     pub unsafe fn Unlimbo(this: *mut Self, coord: u32, _dir: DirType) -> bool {
         (*this).Coord = coord;
-        (*this).IsInLimbo = 0;
+        (*this).set_IsInLimbo(0);
         true
     }
     pub unsafe fn Assign_Destination(_this: *mut Self, _destination: u16) {}
@@ -384,7 +384,7 @@ impl DriveClass {
     pub unsafe fn Debug_Dump(_this: *const Self, _mono: *mut MonoClass) {}
     pub unsafe fn Do_Turn(_this: *mut Self, _dir: DirType) {}
     pub unsafe fn Limbo(this: *mut Self) -> bool {
-        (*this).IsInLimbo = 1;
+        (*this).set_IsInLimbo(1);
         true
     }
     pub unsafe fn Mark_Track(_this: *mut Self, _coord: u32, _mark: MarkType) {}
@@ -1130,7 +1130,7 @@ impl Aircraft {
         // the shipped constructor copies from `Aircraft.ID(this)`.
         air.raw.ID = -1;
         // Shipped `AircraftClass::operator new` calls `Set_Active`.
-        air.raw.IsActive = 1;
+        air.raw.set_IsActive(1);
         air
     }
 }
@@ -1248,7 +1248,7 @@ pub unsafe extern "C" fn cnc_aircraft_set_aircrafttype_max_strength(index: i32, 
 #[no_mangle]
 pub unsafe extern "C" fn cnc_aircraft_set_aircrafttype_is_fixed_wing(index: i32, value: u32) {
     let types = std::cell::LazyCell::force_mut(&mut *&raw mut AircraftTypes_184);
-    (*TFixedIHeapClass_AircraftTypeClass_::Ptr_10(types, index)).IsFixedWing = value;
+    (*TFixedIHeapClass_AircraftTypeClass_::Ptr_10(types, index)).set_IsFixedWing(value);
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_aircraft_set_aircrafttype_rotation(index: i32, value: i32) {
@@ -1263,7 +1263,7 @@ pub unsafe extern "C" fn cnc_aircraft_set_aircrafttype_sight_range(index: i32, v
 #[no_mangle]
 pub unsafe extern "C" fn cnc_aircraft_set_aircrafttype_is_rotor_equipped(index: i32, value: u32) {
     let types = std::cell::LazyCell::force_mut(&mut *&raw mut AircraftTypes_184);
-    (*TFixedIHeapClass_AircraftTypeClass_::Ptr_10(types, index)).IsRotorEquipped = value;
+    (*TFixedIHeapClass_AircraftTypeClass_::Ptr_10(types, index)).set_IsRotorEquipped(value);
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_aircraft_set_aircrafttype_max_passengers(index: i32, value: i32) {

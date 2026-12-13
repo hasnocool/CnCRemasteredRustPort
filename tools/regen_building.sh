@@ -18,7 +18,7 @@ JSON2
 rm -f building.raw.rs
 "$cpp2rust" --model=unsafe --dir=. -o building.raw.rs
 cd "$root"
-python3 tools/normalize_cpp2rust.py cpp/extracted/building/building.raw.rs /tmp/cnc_building.1.rs
+python3 tools/normalize_cpp2rust.py cpp/extracted/building/building.raw.rs /tmp/cnc_building.1.rs --bitfields cpp/extracted/building/bitfields.json
 python3 tools/patch_building_output.py /tmp/cnc_building.1.rs /tmp/cnc_building.2.rs
 cp /tmp/cnc_building.2.rs rust/cnc_building/src/generated.rs
 # Committed generated.rs is rustfmt-normalized (ae46a18). lib.rs pulls it

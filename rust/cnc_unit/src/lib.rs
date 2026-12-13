@@ -135,7 +135,7 @@ impl ObjectClass {
         std::ptr::write(__return, std::mem::zeroed());
     }
     pub unsafe fn Is_Selected_By_Player(this: *const Self) -> bool {
-        (*this).IsSelected != 0
+        (*this).get_IsSelected() != 0
     }
     pub unsafe fn Mark(_this: *const Self, _mark: MarkType) -> bool {
         false
@@ -144,7 +144,7 @@ impl ObjectClass {
         0
     }
     pub unsafe fn Limbo(this: *mut Self) -> bool {
-        (*this).IsInLimbo = 1;
+        (*this).set_IsInLimbo(1);
         true
     }
     pub unsafe fn Distance_1(_this: *const Self, _other: *const AbstractClass) -> i32 {
@@ -318,7 +318,7 @@ impl FootClass {
     }
     pub unsafe fn Unlimbo(this: *mut Self, coord: u32, _dir: DirType) -> bool {
         (*this).Coord = coord;
-        (*this).IsInLimbo = 0;
+        (*this).set_IsInLimbo(0);
         true
     }
     pub unsafe fn Assign_Destination(_this: *mut Self, _destination: u16) {}
@@ -383,7 +383,7 @@ impl DriveClass {
     pub unsafe fn Debug_Dump(_this: *const Self, _mono: *mut MonoClass) {}
     pub unsafe fn Do_Turn(_this: *mut Self, _dir: DirType) {}
     pub unsafe fn Limbo(this: *mut Self) -> bool {
-        (*this).IsInLimbo = 1;
+        (*this).set_IsInLimbo(1);
         true
     }
     pub unsafe fn Mark_Track(_this: *mut Self, _coord: u32, _mark: MarkType) {}
@@ -874,7 +874,7 @@ impl Unit {
         // the shipped constructor copies from `Units.ID(this)`.
         unit.raw.ID = -1;
         // Shipped `UnitClass::operator new` calls `Set_Active`.
-        unit.raw.IsActive = 1;
+        unit.raw.set_IsActive(1);
         unit
     }
 }
@@ -926,11 +926,11 @@ pub unsafe extern "C" fn cnc_unit_get_coord(unit: *const Unit) -> u32 {
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_unit_set_is_active(unit: *mut Unit, value: u32) {
-    (*unit).raw.IsActive = value;
+    (*unit).raw.set_IsActive(value);
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_unit_get_is_in_limbo(unit: *const Unit) -> u32 {
-    (*unit).raw.IsInLimbo
+    (*unit).raw.get_IsInLimbo()
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_unit_sort_y(unit: *const Unit) -> u32 {
@@ -970,7 +970,7 @@ pub unsafe extern "C" fn cnc_unit_get_ammo(unit: *const Unit) -> i32 {
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_unit_get_is_cloakable(unit: *const Unit) -> u32 {
-    (*unit).raw.IsCloakable
+    (*unit).raw.get_IsCloakable()
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_unit_mission_harvest(unit: *mut Unit) -> i32 {
@@ -1024,12 +1024,12 @@ pub unsafe extern "C" fn cnc_unit_set_unittype_max_strength(index: i32, value: i
 #[no_mangle]
 pub unsafe extern "C" fn cnc_unit_set_unittype_is_cloakable(index: i32, value: u32) {
     let types = std::cell::LazyCell::force_mut(&mut *&raw mut UnitTypes_173);
-    (*TFixedIHeapClass_UnitTypeClass_::Ptr_10(types, index)).IsCloakable = value;
+    (*TFixedIHeapClass_UnitTypeClass_::Ptr_10(types, index)).set_IsCloakable(value);
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_unit_set_unittype_is_to_harvest(index: i32, value: u32) {
     let types = std::cell::LazyCell::force_mut(&mut *&raw mut UnitTypes_173);
-    (*TFixedIHeapClass_UnitTypeClass_::Ptr_10(types, index)).IsToHarvest = value;
+    (*TFixedIHeapClass_UnitTypeClass_::Ptr_10(types, index)).set_IsToHarvest(value);
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_unit_set_unittype_max_passengers(index: i32, value: i32) {

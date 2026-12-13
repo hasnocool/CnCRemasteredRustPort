@@ -177,7 +177,7 @@ impl ObjectClass {
     }
     pub unsafe fn Unlimbo_6(this: *mut Self, coord: u32) -> bool {
         (*this).Coord = coord;
-        (*this).IsInLimbo = 0;
+        (*this).set_IsInLimbo(0);
         true
     }
     pub unsafe fn Unlimbo_7(this: *mut Self, coord: u32, _dir: DirType) -> bool {
@@ -372,7 +372,7 @@ impl HouseClass {
 
 impl FactoryClass {
     pub unsafe fn Abandon(this: *mut Self) -> bool {
-        (*this).IsActive = 0;
+        (*this).set_IsActive(0);
         false
     }
     pub unsafe fn Completed(_this: *mut Self) -> bool {
@@ -391,7 +391,7 @@ impl FactoryClass {
         false
     }
     pub unsafe fn Start(this: *mut Self) -> bool {
-        (*this).IsActive = 1;
+        (*this).set_IsActive(1);
         false
     }
 }
@@ -700,7 +700,7 @@ impl Building {
         // mark active as shipped `operator new`/`Set_Active` does. The
         // generated methods assert both.
         raw.ID = -1;
-        raw.IsActive = 1;
+        raw.set_IsActive(1);
         Building { raw }
     }
     pub fn bare() -> Self {
@@ -770,10 +770,10 @@ pub unsafe extern "C" fn cnc_building_set_building_type(
     slot.Capacity = capacity;
     slot.MaxStrength = max_strength as u16;
     slot.Primary = primary as WeaponType;
-    slot.IsTwoShooter = two_shooter;
+    slot.set_IsTwoShooter(two_shooter);
     slot.MaxAmmo = max_ammo;
     slot.SightRange = sight;
-    slot.IsFactory = is_factory;
+    slot.set_IsFactory(is_factory);
     slot.ToBuild = to_build as RTTIType;
 }
 #[no_mangle]
@@ -842,7 +842,7 @@ pub unsafe extern "C" fn cnc_building_get_actlike(b: *const Building) -> i32 {
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_building_get_is_captured(b: *const Building) -> u32 {
-    (*b).raw.IsCaptured
+    (*b).raw.get_IsCaptured()
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_building_set_scenario_init(v: i32) {

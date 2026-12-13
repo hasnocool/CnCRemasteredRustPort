@@ -313,6 +313,14 @@ def main() -> int:
     assert_closure(root)
     compile_one(root, "aircraft.cpp")
     compile_one(root, "aircraftstub.cpp")
+    # Whole-chain bitfield manifest (shared helper): every ok entry in
+    # the module headers, AircraftClass keeps `Bits`, other single-run
+    # structs get Bits_<FirstField> word names. See
+    # tools/bf_patch_helpers.py:write_chain_manifest.
+    import bf_patch_helpers as _bfh
+    _bfh.write_chain_manifest(
+        root, "AircraftClass",
+        leaf_fields=[('IsLanding', 1), ('IsTakingOff', 1), ('IsHoming', 1), ('IsHovering', 1)])
     print("prepare_aircraft: prepared %s" % root)
     return 0
 

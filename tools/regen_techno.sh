@@ -34,7 +34,7 @@ JSON2
 rm -f techno.raw.rs
 "$cpp2rust" --model=unsafe --dir=. -o techno.raw.rs
 cd "$root"
-python3 tools/normalize_cpp2rust.py cpp/extracted/techno/techno.raw.rs /tmp/cnc_techno.1.rs
+python3 tools/normalize_cpp2rust.py cpp/extracted/techno/techno.raw.rs /tmp/cnc_techno.1.rs --bitfields cpp/extracted/techno/bitfields.json
 python3 tools/patch_techno_output.py /tmp/cnc_techno.1.rs /tmp/cnc_techno.2.rs
 cp /tmp/cnc_techno.2.rs rust/cnc_techno/src/generated.rs
 cp cpp/extracted/techno/techno.raw.rs rust/cnc_techno/generated/techno.raw.rs

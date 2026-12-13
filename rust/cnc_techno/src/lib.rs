@@ -94,7 +94,7 @@ impl ObjectClass {
     }
     pub unsafe fn Unlimbo_4(this: *mut Self, coord: u32) -> bool {
         (*this).Coord = coord;
-        (*this).IsInLimbo = 0;
+        (*this).set_IsInLimbo(0);
         true
     }
     pub unsafe fn Unlimbo_5(this: *mut Self, coord: u32, _dir: DirType) -> bool {
@@ -141,11 +141,11 @@ impl ObjectClass {
         EMPTY_LIST.as_ptr()
     }
     pub unsafe fn Limbo(this: *mut Self) -> bool {
-        (*this).IsInLimbo = 1;
+        (*this).set_IsInLimbo(1);
         true
     }
     pub unsafe fn Is_Selected_By_Player(this: *const Self) -> bool {
-        (*this).IsSelected != 0
+        (*this).get_IsSelected() != 0
     }
     pub unsafe fn Weapon_Range(_this: *const Self, _which: i32) -> i32 {
         0
@@ -1094,7 +1094,7 @@ pub unsafe extern "C" fn cnc_techno_set_strength(p: *mut Techno, v: i16) {
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_techno_get_is_second_shot(p: *const Techno) -> u32 {
-    (*p).raw.IsSecondShot
+    (*p).raw.get_IsSecondShot()
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_techno_get_purchase_price(p: *const Techno) -> i32 {
@@ -1173,7 +1173,7 @@ pub unsafe extern "C" fn cnc_techno_attach_type(p: *mut Techno, t: *const Techno
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_techno_set_type_is_crew(p: *mut TechnoType, v: u32) {
-    (*p).raw.IsCrew = v;
+    (*p).raw.set_IsCrew(v);
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_techno_set_type_max_strength(p: *mut TechnoType, v: u16) {
@@ -1209,11 +1209,11 @@ pub unsafe extern "C" fn cnc_techno_get_armor_bias_raw(p: *const Techno) -> u32 
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_techno_get_is_useless(p: *const Techno) -> u32 {
-    (*p).raw.IsUseless
+    (*p).raw.get_IsUseless()
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_techno_set_is_useless(p: *mut Techno, v: u32) {
-    (*p).raw.IsUseless = v;
+    (*p).raw.set_IsUseless(v);
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_techno_is_players_army(p: *const Techno) -> bool {
@@ -1225,11 +1225,13 @@ pub unsafe extern "C" fn cnc_techno_set_rtti(p: *mut Techno, v: i32) {
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_techno_set_is_locked(p: *mut Techno, v: u32) {
-    (*p).raw.IsLocked = v;
+    (*p).raw.set_IsLocked(v);
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_techno_set_is_in_limbo(p: *mut Techno, v: u32) {
-    (*p).raw.IsInLimbo = v;
+    // IsInLimbo lives on the ObjectClass base flattened at offset 0
+    // of TechnoClass; call its setter through the cast.
+    ObjectClass::set_IsInLimbo(&mut *(&raw mut (*p).raw as *mut ObjectClass), v);
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_techno_set_house_ptr(p: *mut Techno, h: *mut c_void) {

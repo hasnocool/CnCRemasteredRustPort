@@ -2484,6 +2484,20 @@ def _bf_attributed_rewrites(text, name, fields, counts, entry):
             if cr.get("type") in type_names:
                 seg = _bf_rewrite_receiver(seg, cr["pattern"], alt, counts,
                                            recv_is_regex=True)
+        # Manifest-declared target-typed globals (`PlayerPtr_60`):
+        # whole-object receivers through the force_mut static form
+        # (`(*(*std::cell::LazyCell::force_mut(&mut *&raw mut
+        # PlayerPtr_60))).F`); the static is patch-defined, so its type
+        # is declared data, matched numeric-suffix-insensitively.
+        for static_base, ty in (entry.get("target_roots") or {}).items():
+            if ty not in type_names:
+                continue
+            esc = re.escape(static_base)
+            for recv_re in (
+                    r"\(\*\(\*std::cell::LazyCell::force_mut\(&mut \*&raw mut %s(?:_\d+)?\)\)\)" % esc,
+                    r"\(\*%s(?:_\d+)?\)" % esc):
+                seg = _bf_rewrite_receiver(seg, recv_re, alt, counts,
+                                           recv_is_regex=True)
         # Cast receivers: the cast itself declares the type
         # (`(*(object as *mut TechnoClass)).F`).
         for tn in type_names:
@@ -2585,10 +2599,20 @@ def _bf_fold_literal(lit, runs, word_name):
             if not m:
                 continue
             expr = m.group(2).strip()
-            im = re.fullmatch(r"(0x[0-9a-fA-F_]+|\d+)(?:_u32|_u64|_u16|_u8|_i32|_i64)?", expr)
-            if not im:
-                return lit, False
-            val = int(im.group(1).replace("_", ""), 0)
+            # Accept plain integers and the cpp2rust cast spellings
+            # (`(true as u32)`, `(0 as u32)`, `0_u32`).
+            cm = re.fullmatch(r"\(\s*([^()]+?)\s*(?:as\s+\w+)?\s*\)", expr)
+            if cm:
+                expr = cm.group(1).strip()
+            if expr == "true":
+                val = 1
+            elif expr == "false":
+                val = 0
+            else:
+                im = re.fullmatch(r"(0x[0-9a-fA-F_]+|\d+)(?:_u32|_u64|_u16|_u8|_i32|_i64)?", expr)
+                if not im:
+                    return lit, False
+                val = int(im.group(1).replace("_", ""), 0)
             mask = (1 << f["width"]) - 1
             combined |= (val & mask) << f["offset"]
             spans.append(m)
@@ -2613,6 +2637,11 @@ def _bf_fix_literals(text, name, runs, word_name):
     changed = False
     for m in re.finditer(r"\b%s\s*\{" % re.escape(name), text):
         if span and span[0] <= m.start() < span[1]:
+            continue
+        if m.start() < pos:
+            continue
+        # `impl Default for Name {` is an impl header, not a literal.
+        if re.search(r"\bfor\s*$", text[max(0, m.start() - 40):m.start()]):
             continue
         depth = 0
         j = m.end() - 1
@@ -2802,7 +2831,14 @@ def apply_bitfields(text, manifest):
               "raw_write": 0, "raw_read": 0, "chained_nonbitfield_left": 0}
     fails = []
     defer_res = tuple(cr["pattern"]
-                      for e in manifest for cr in (e.get("chain_roots") or []))
+                      for e in manifest for cr in (e.get("chain_roots") or [])) + tuple(
+        pat
+        for e in manifest
+        for _base in (e.get("target_roots") or {})
+        for pat in (
+            r"\(\*\(\*std::cell::LazyCell::force_mut\(&mut \*&raw mut %s(?:_\d+)?\)\)\)"
+            % re.escape(_base),
+            r"\(\*%s(?:_\d+)?\)" % re.escape(_base)))
     for entry in manifest:
         text = _bf_process(text, entry, counts, fails, defer_res=defer_res)
     if fails:

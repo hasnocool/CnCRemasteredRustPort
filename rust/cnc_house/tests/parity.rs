@@ -144,7 +144,7 @@ fn money_spend_refund_harvest() {
     h.Capacity = 1000;
     unsafe { HouseClass::Harvested(h.ptr, 700) };
     assert_eq!(h.Tiberium, 1000);
-    assert_eq!(h.IsMaxedOut, 1);
+    assert_eq!(unsafe { (*h.ptr).get_IsMaxedOut() }, 1);
     assert_eq!(h.HarvestedCredits, 700);
 }
 
@@ -252,7 +252,7 @@ fn flag_to_win_sets_borrowed_timer() {
     unsafe { cnc_house_set_savour_delay(2) };
     let h = new_house(HousesType_HOUSE_GOOD);
     assert!(unsafe { HouseClass::Flag_To_Win(h.ptr) });
-    assert_eq!(h.IsToWin, 1);
+    assert_eq!(unsafe { (*h.ptr).get_IsToWin() }, 1);
     // BorrowedTime = TICKS_PER_MINUTE * Rule.SavourDelay = 900 * 2.
     assert_eq!(h.BorrowedTime.DelayTime, 1800);
 }
@@ -355,7 +355,7 @@ fn can_build_and_read_ini() {
     // Level gate only applies to a human house (TechLevel = 5 < 9):
     // the shipped body returns true for !IsHuman && GAME_NORMAL.
     let mut human = new_house(HousesType_HOUSE_GOOD);
-    human.IsHuman = 1;
+    human.set_IsHuman(1);
     human.Control.TechLevel = 5;
     assert!(!unsafe {
         HouseClass::Can_Build_61(human.ptr.cast_const(), ty, HousesType_HOUSE_GOOD)
@@ -409,8 +409,8 @@ fn superweapon_slots_constructed() {
     for i in 0..8 {
         let s = &h.SuperWeapon[i];
         assert_eq!(s.RechargeTime, 900 * (i as i32 + 1), "slot {i}");
-        assert_eq!(s.IsPowered, powered[i], "slot {i}");
-        assert_eq!(s.IsPresent, 0, "slot {i}");
+        assert_eq!(s.get_IsPowered(), powered[i], "slot {i}");
+        assert_eq!(s.get_IsPresent(), 0, "slot {i}");
         assert_eq!(s.VoxCharging, charging[i], "slot {i}");
         assert_eq!(s.VoxImpatient, VoxType_VOX_NONE, "slot {i}");
         assert_eq!(s.VoxSuspend, suspend[i], "slot {i}");
@@ -418,7 +418,7 @@ fn superweapon_slots_constructed() {
     // Spy mission's ready voice is the one non-trivial ready argument;
     // the stub recorder stores VOX_NONE in VoxRecharge for every slot.
     assert_eq!(
-        h.SuperWeapon[SpecialWeaponType_SPC_SPY_MISSION as usize].IsPowered,
+        h.SuperWeapon[SpecialWeaponType_SPC_SPY_MISSION as usize].get_IsPowered(),
         0
     );
 }

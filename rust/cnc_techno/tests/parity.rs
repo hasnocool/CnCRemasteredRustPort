@@ -6,7 +6,7 @@ use cnc_techno::*;
 fn new_techno() -> Techno {
     let mut t = Techno::new(RTTIType_RTTI_UNIT, 0, HousesType_HOUSE_NONE);
     t.raw.Strength = 100;
-    t.raw.IsLocked = 1;
+    t.raw.set_IsLocked(1);
     t
 }
 fn new_type() -> TechnoType {
@@ -59,7 +59,7 @@ fn pinned_shipped_values() {
 fn ctor_defaults() {
     let t = new_techno();
     assert_eq!(t.raw.Ammo, -1);
-    assert_eq!(t.raw.IsSecondShot, 1);
+    assert_eq!(t.raw.get_IsSecondShot(), 1);
     assert_eq!(t.raw.ElectricZapDelay, -1);
     assert_eq!(t.raw.PurchasePrice, 0);
     assert_eq!(unsafe { fixed::Data_Raw(&t.raw.ArmorBias) }, 1);
@@ -73,7 +73,7 @@ fn how_many_survivors_and_combat_damage() {
     attach(&mut t, &_ty);
     // No crew -> 0 survivors; crew -> 1 (TECHNO.CPP How_Many_Survivors).
     assert_eq!(unsafe { TechnoClass::How_Many_Survivors(&t.raw) }, 0);
-    _ty.raw.IsCrew = 1;
+    _ty.raw.set_IsCrew(1);
     assert_eq!(unsafe { TechnoClass::How_Many_Survivors(&t.raw) }, 1);
     // No weapons -> Combat_Damage 0 for primary, secondary and average.
     assert_eq!(unsafe { TechnoClass::Combat_Damage(&t.raw, 0) }, 0);

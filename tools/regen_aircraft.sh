@@ -44,7 +44,7 @@ JSON2
 rm -f aircraft.raw.rs
 "$cpp2rust" --model=unsafe --dir=. -o aircraft.raw.rs
 cd "$root"
-python3 tools/normalize_cpp2rust.py cpp/extracted/aircraft/aircraft.raw.rs /tmp/cnc_aircraft.1.rs
+python3 tools/normalize_cpp2rust.py cpp/extracted/aircraft/aircraft.raw.rs /tmp/cnc_aircraft.1.rs --bitfields cpp/extracted/aircraft/bitfields.json
 python3 tools/patch_aircraft_output.py /tmp/cnc_aircraft.1.rs /tmp/cnc_aircraft.2.rs
 cp /tmp/cnc_aircraft.2.rs rust/cnc_aircraft/src/generated.rs
 cp cpp/extracted/aircraft/aircraft.raw.rs rust/cnc_aircraft/generated/aircraft.raw.rs

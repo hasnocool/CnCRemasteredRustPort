@@ -63,15 +63,15 @@ fn ctor_and_queries() {
     assert_eq!(b.raw.Strength, 400);
     assert_eq!(b.raw.Ammo, 0);
     assert_eq!(b.raw.ActLike, HousesType_HOUSE_GOOD);
-    assert_eq!(b.raw.IsCaptured, 0);
-    assert_eq!(b.raw.IsAllowedToSell, 1);
-    assert_eq!(b.raw.IsSecondShot, 1);
+    assert_eq!(b.raw.get_IsCaptured(), 0);
+    assert_eq!(b.raw.get_IsAllowedToSell(), 1);
+    assert_eq!(b.raw.get_IsSecondShot(), 1);
     assert_eq!(b.raw.BState, BStateType_BSTATE_NONE);
 
     // RA ctor has no TD-style captured-house flip: ActLike follows the house.
     let w = Building::new(StructType_STRUCT_WEAP, HousesType_HOUSE_BAD);
     assert_eq!(w.raw.ActLike, HousesType_HOUSE_BAD);
-    assert_eq!(w.raw.IsCaptured, 0);
+    assert_eq!(w.raw.get_IsCaptured(), 0);
 
     // Power_Output scales by LastStrength/MaxStrength (ctor zeroes it).
     let mut p = Building::new(StructType_STRUCT_POWER, HousesType_HOUSE_GOOD);
@@ -107,11 +107,11 @@ fn ctor_and_queries() {
 
     // Can_Capture flips with IsCaptureable; restore the slot afterwards.
     unsafe {
-        (*type_slot(StructType_STRUCT_WEAP)).IsCaptureable = 1;
+        (*type_slot(StructType_STRUCT_WEAP)).set_IsCaptureable(1);
     }
     assert!(unsafe { b.raw.Can_Capture() });
     unsafe {
-        (*type_slot(StructType_STRUCT_WEAP)).IsCaptureable = 0;
+        (*type_slot(StructType_STRUCT_WEAP)).set_IsCaptureable(0);
         (*type_slot(StructType_STRUCT_WEAP)).FoundationFace = 0;
     }
 

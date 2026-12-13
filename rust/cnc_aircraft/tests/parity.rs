@@ -49,7 +49,7 @@ fn ctor_defaults() {
         t.Type = AircraftType_AIRCRAFT_HIND;
         t.MaxAmmo = 6;
         t.MaxStrength = 100;
-        t.IsFixedWing = 0;
+        t.set_IsFixedWing(0);
         t.MaxPassengers = 0;
     });
     let air = new_air(AircraftType_AIRCRAFT_HIND, HousesType_HOUSE_GOOD);
@@ -57,7 +57,7 @@ fn ctor_defaults() {
     assert_eq!(air.raw.Height, 256); // FLIGHT_LEVEL (OBJECT.H)
     assert_eq!(air.raw.Strength, 100);
     assert!(!air.raw.Passenger);
-    assert_eq!(air.raw.IsSecondShot, 1);
+    assert_eq!(air.raw.get_IsSecondShot(), 1);
     assert_eq!(
         unsafe { AircraftClass::to_AircraftType(&air.raw) },
         AircraftType_AIRCRAFT_HIND
@@ -95,18 +95,18 @@ fn coords_sort_and_target() {
 fn layer_and_pose() {
     set_type_field(6, |t| {
         t.Type = AircraftType_AIRCRAFT_HIND;
-        t.IsFixedWing = 0;
+        t.set_IsFixedWing(0);
     });
     let air = new_air(AircraftType_AIRCRAFT_HIND, HousesType_HOUSE_GOOD);
     assert_eq!(unsafe { air.raw.In_Which_Layer() }, LayerType_LAYER_GROUND);
-    set_type_field(6, |t| t.IsFixedWing = 1);
+    set_type_field(6, |t| t.set_IsFixedWing(1));
     assert_eq!(unsafe { air.raw.In_Which_Layer() }, LayerType_LAYER_TOP);
-    set_type_field(6, |t| t.IsFixedWing = 0);
+    set_type_field(6, |t| t.set_IsFixedWing(0));
     assert_eq!(unsafe { AircraftClass::Pose_Dir(&air.raw) }, DirType_DIR_NE);
-    set_type_field(6, |t| t.IsFixedWing = 1);
+    set_type_field(6, |t| t.set_IsFixedWing(1));
     assert_eq!(unsafe { AircraftClass::Pose_Dir(&air.raw) }, DirType_DIR_E);
     set_type_field(6, |t| {
-        t.IsFixedWing = 0;
+        t.set_IsFixedWing(0);
         t.Type = AircraftType_AIRCRAFT_TRANSPORT;
     });
     assert_eq!(unsafe { AircraftClass::Pose_Dir(&air.raw) }, DirType_DIR_N);
@@ -146,7 +146,7 @@ fn shape_number_recorder() {
 fn mission_retreat_cases() {
     set_type_field(6, |t| {
         t.Type = AircraftType_AIRCRAFT_HIND;
-        t.IsFixedWing = 0;
+        t.set_IsFixedWing(0);
     });
     let mut air = new_air(AircraftType_AIRCRAFT_HIND, HousesType_HOUSE_GOOD);
     air.raw.Height = 0;
@@ -157,10 +157,10 @@ fn mission_retreat_cases() {
     assert_eq!(air.raw.Height, 0);
     assert_eq!(air.raw.Status, 0);
     // Fixed-wing case climbs one lepton per call and returns 3.
-    set_type_field(6, |t| t.IsFixedWing = 1);
+    set_type_field(6, |t| t.set_IsFixedWing(1));
     assert_eq!(unsafe { air.raw.Mission_Retreat() }, 3);
     assert_eq!(air.raw.Height, 1);
-    set_type_field(6, |t| t.IsFixedWing = 0);
+    set_type_field(6, |t| t.set_IsFixedWing(0));
 }
 
 #[test]

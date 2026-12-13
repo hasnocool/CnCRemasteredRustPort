@@ -17,9 +17,9 @@ fn new_infantry() -> Infantry {
     set_type(0, |t| {
         t.Type = InfantryType_INFANTRY_E1;
         t.MaxAmmo = 7;
-        t.IsCloakable = 1;
+        t.set_IsCloakable(1);
         t.MaxStrength = 100;
-        t.IsTwoShooter = 0;
+        t.set_IsTwoShooter(0);
         for dc in t.DoControls.iter_mut() {
             *dc = unsafe { std::mem::zeroed() };
         }
@@ -47,16 +47,16 @@ fn pinned_shipped_values() {
 fn ctor_defaults() {
     let u = new_infantry();
     assert_eq!(u.raw.Ammo, 7);
-    assert_eq!(u.raw.IsCloakable, 1);
+    assert_eq!(u.raw.get_IsCloakable(), 1);
     assert_eq!(u.raw.Strength, 100);
     // Is_Two_Shooter recorder answers false, so the second shot is armed.
-    assert_eq!(u.raw.IsSecondShot, 1);
+    assert_eq!(u.raw.get_IsSecondShot(), 1);
     assert_eq!(u.raw.Doing, DoType_DO_NOTHING);
     assert_eq!(u.raw.Fear, FearType_FEAR_NONE);
     assert_eq!(u.raw.StopDriverFrame, -1);
     assert_eq!(u.raw.LookCell, 0);
-    assert_eq!(u.raw.IsProne, 0);
-    assert_eq!(u.raw.IsTechnician, 0);
+    assert_eq!(u.raw.get_IsProne(), 0);
+    assert_eq!(u.raw.get_IsTechnician(), 0);
     assert_eq!(
         unsafe { InfantryClass::to_InfantryType(&u.raw) },
         InfantryType_INFANTRY_E1
@@ -82,9 +82,9 @@ fn full_name_and_mission_attack() {
     // Not a technician and not a spy: falls through to the type
     // recorder Full_Name (0).
     assert_eq!(unsafe { u.raw.Full_Name() }, 0);
-    u.raw.IsTechnician = 1;
+    u.raw.set_IsTechnician(1);
     assert_eq!(unsafe { u.raw.Full_Name() }, 306);
-    u.raw.IsTechnician = 0;
+    u.raw.set_IsTechnician(0);
     // Neither bomber nor capture: defers to the Foot recorder (0).
     assert_eq!(unsafe { u.raw.Mission_Attack() }, 0);
 }
@@ -96,7 +96,7 @@ fn do_action_and_limbo() {
     set_type(0, |t| t.DoControls[DoType_DO_LIE_DOWN as usize].Count = 3);
     assert!(unsafe { u.raw.Do_Action(DoType_DO_LIE_DOWN, false) });
     assert_eq!(u.raw.Doing, DoType_DO_LIE_DOWN);
-    assert_eq!(u.raw.IsProne, 1);
+    assert_eq!(u.raw.get_IsProne(), 1);
 
     // Limbo pulls in Stop_Driver -> Can_Enter_Cell, whose debug frame
     // exceeds the default test-thread stack; run it on a large stack.
@@ -106,7 +106,7 @@ fn do_action_and_limbo() {
         .spawn(move || {
             let raw = raw_ptr as *mut InfantryClass;
             let result = unsafe { (*raw).Limbo() };
-            (result, unsafe { (*raw).IsInLimbo })
+            (result, unsafe { (*raw).get_IsInLimbo() })
         })
         .unwrap()
         .join()

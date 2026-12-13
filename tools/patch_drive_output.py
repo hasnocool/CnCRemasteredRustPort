@@ -15,6 +15,7 @@ Asserts the generated shape, then:
 
 Usage: patch_drive_output.py IN.rs OUT.rs
 """
+import json
 import re
 import sys
 from pathlib import Path
@@ -346,24 +347,43 @@ def main():
         r"crate::\1(")
 
     # --- publish FootClass methods ---
-    start = text.index("impl FootClass {")
-    end = text.index("\nimpl ", start + 1)
-    block = text[start:end]
-    block2 = re.sub(r"\n(    |)unsafe fn ", r"\npub unsafe fn ", block)
-    block2 = block2.replace("\nunsafe fn ", "\npub unsafe fn ")
-    block2 = block2.replace("(&raw mut (*this).SaveLoadPadding).write([0_u8; 16]);",
-                            "(&raw mut (*this).SaveLoadPadding_FootClass).write([0_u8; 16]);")
-    block2 = re.sub(r"\n(    |)unsafe fn construct_1", r"\npub unsafe fn construct_1", block2)
-    if "pub unsafe fn Mission_Move" not in block2 and "pub unsafe fn Mission_Move" not in text[start:end]:
-        pass
-    text = text[:start] + block2 + text[end:]
+    # Normalize inserts the bitfield accessor impl right after the
+    # struct, so the methods live in a LATER `impl FootClass` block:
+    # publish every block (the foot_td trap).
+    _spans = []
+    _pos = 0
+    while True:
+        try:
+            _s0 = text.index("impl FootClass {", _pos)
+        except ValueError:
+            break
+        _e0 = text.index("\nimpl ", _s0 + 1) if "\nimpl " in text[_s0 + 1:] else len(text)
+        _spans.append((_s0, _e0))
+        _pos = _e0
+    for _s0, _e0 in reversed(_spans):
+        block = text[_s0:_e0]
+        block2 = re.sub(r"\n(    |)unsafe fn ", r"\npub unsafe fn ", block)
+        block2 = block2.replace("\nunsafe fn ", "\npub unsafe fn ")
+        block2 = block2.replace("(&raw mut (*this).SaveLoadPadding).write([0_u8; 16]);",
+                                "(&raw mut (*this).SaveLoadPadding_FootClass).write([0_u8; 16]);")
+        block2 = re.sub(r"\n(    |)unsafe fn construct_1", r"\npub unsafe fn construct_1", block2)
+        text = text[:_s0] + block2 + text[_e0:]
 
-    # --- publish DriveClass methods ---
-    _ds = text.index("impl DriveClass {")
-    _de = text.index("\nimpl ", _ds + 10) if "\nimpl " in text[_ds + 10:] else len(text)
-    _dblock = re.sub(r"\n(    |)unsafe fn ", r"\npub unsafe fn ", text[_ds:_de])
-    _dblock = _dblock.replace("\nunsafe fn ", "\npub unsafe fn ")
-    text = text[:_ds] + _dblock + text[_de:]
+    # --- publish DriveClass methods (every impl block; see above) ---
+    _spans = []
+    _pos = 0
+    while True:
+        try:
+            _s0 = text.index("impl DriveClass {", _pos)
+        except ValueError:
+            break
+        _e0 = text.index("\nimpl ", _s0 + 1) if "\nimpl " in text[_s0 + 1:] else len(text)
+        _spans.append((_s0, _e0))
+        _pos = _e0
+    for _s0, _e0 in reversed(_spans):
+        _dblock = re.sub(r"\n(    |)unsafe fn ", r"\npub unsafe fn ", text[_s0:_e0])
+        _dblock = _dblock.replace("\nunsafe fn ", "\npub unsafe fn ")
+        text = text[:_s0] + _dblock + text[_e0:]
 
     sub(r"#\[derive\(Clone\)\]\npub struct TCountDownTimerClass",
         "#[derive(Copy, Clone, Default)]\npub struct TCountDownTimerClass")
@@ -394,11 +414,20 @@ def main():
         _impl = "impl %s {" % _cls
         if _impl not in text:
             continue
-        _s = text.index(_impl)
-        _e = text.index("\nimpl ", _s + 10) if "\nimpl " in text[_s + 10:] else len(text)
-        _block = text[_s:_e].replace("(&raw mut (*this).SaveLoadPadding).write([0_u8; 16]);",
-                                      "(&raw mut (*this).SaveLoadPadding_%s).write([0_u8; 16]);" % _cls)
-        text = text[:_s] + _block + text[_e:]
+        _spans = []
+        _pos = 0
+        while True:
+            try:
+                _s0 = text.index(_impl, _pos)
+            except ValueError:
+                break
+            _e0 = text.index("\nimpl ", _s0 + 10) if "\nimpl " in text[_s0 + 10:] else len(text)
+            _spans.append((_s0, _e0))
+            _pos = _e0
+        for _s0, _e0 in reversed(_spans):
+            _block = text[_s0:_e0].replace("(&raw mut (*this).SaveLoadPadding).write([0_u8; 16]);",
+                                          "(&raw mut (*this).SaveLoadPadding_%s).write([0_u8; 16]);" % _cls)
+            text = text[:_s0] + _block + text[_e0:]
     sub(r"(?<![\w:])(As_Building_104|As_Cell_105|As_Target_103|Dir_Facing_99|Facing_Dir_213|Sim_Random_Pick_92|Sound_Effect_212|Sound_Effect_93|Target_Legal_97)\(",
         r"crate::\1(")
 
@@ -508,6 +537,17 @@ def main():
             fail("stray %s route remains" % bad)
     if text.count("{") != text.count("}"):
         fail("braces do not balance")
+
+
+    # --- packed bitfield words: duplicate ancestor accessors onto derived
+    # structs, rewrite remaining unpacked accesses, then guard. See
+    # tools/bf_patch_helpers.py (shared with the other derived-class TUs).
+    import bf_patch_helpers as _bfh
+    _manifest = json.loads(
+        (Path(__file__).resolve().parent.parent
+         / "cpp/extracted/drive/bitfields.json").read_text())
+    text = _bfh.apply_bitfield_packing(text, _manifest, BASE, fail)
+    _bfh.bitfield_guards(text, _manifest, fail)
 
     Path(sys.argv[2]).write_text(text)
     print("patch_drive_output: wrote %s" % sys.argv[2])
