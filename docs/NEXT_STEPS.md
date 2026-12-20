@@ -103,9 +103,12 @@ python3 tools/gen_todo.py                                  # must exit 0 (no cou
 | C1. LCW compressor | Port `LCWCOMP.ASM` algorithm; extend `rust/cnc_lcw` (currently decode-only, see `rust/cnc_lcw/src/lib.rs:5`) | — | Round-trip property test vs decoder over corpus; differential vs original compressor output on same input |
 | C2. XOR delta generation | `REDALERT/WIN32LIB/DrawMisc.cpp` `Apply_XOR_Delta` (and `2KEYFRAM.CPP`); `cnc_shape` covers only `Set_Shape_Buffer` from `Shape.cpp` | C1 | Generated deltas byte-identical to originals for sampled shape sets |
 | C3. MEG + TGA support | MEG format (sibling `cnc-asset-tools/crates/meg` as reference); **do not merge C# `Utility/CRC.cs` CRC32 into `cnc_crc`** — different algorithms (shape audit §7) | — | MEG archives readable/writable; TGA preview renders |
-| C4. Frame compositor | Assemble palette + shapes + text into a frame (basis for in-game rendering and editor preview) | C1–C3 | Renders a title/menu frame from real assets matching original screenshot within tolerance |
+| C4. Frame compositor | Assemble palette + shapes + text into an RGBA frame buffer in memory (basis for in-game rendering and editor preview); CPU-side, bit-exact with the original 8-bit palettized blitters | C1–C3 | Renders a title/menu frame from real assets matching original screenshot within tolerance |
+| C5. wgpu presentation | `wgpu` surface in `cnc_launcher` (eframe/egui built on the `wgpu` renderer): present the C4 frame, integer nearest-neighbor scaling to the window, screenshot capture path | C4 | Launcher window shows the composed frame; screenshot mode captures the same buffer the C4 tests compare |
 
-**Verification:** `cargo test -p cnc_lcw -p cnc_shape -p cnc_palette --manifest-path rust/Cargo.toml`; visual diff harness (screenshot compare) for C4.
+**Rendering backend decision (2026-12-19): wgpu.** The compositor stays CPU-side and bit-exact with the original 8-bit blitters (the `WIN32LIB` DDRAW path); wgpu only presents the finished frame (surface, scaling, screenshots, egui UI). Blitting on the GPU would abandon frame parity for no measured need (repo rule §9.3: no silent behavior drops).
+
+**Verification:** `cargo test -p cnc_lcw -p cnc_shape -p cnc_palette --manifest-path rust/Cargo.toml`; visual diff harness (screenshot compare) for C4; `cargo run -p cnc_launcher --manifest-path rust/Cargo.toml` shows the composed frame in the wgpu surface for C5.
 
 ### Phase D — Editor behavior port
 
@@ -115,7 +118,7 @@ python3 tools/gen_todo.py                                  # must exit 0 (no cou
 |---|---|---|---|
 | D1. Map I/O parity | `CnCTDRAMapEditor` `MobiusEditor` model/INI/BIN/MPR writers vs sibling `cnc-asset-tools/crates/map` | — | Round-trip: load shipped map, save, byte-compare against original where deterministic; documented deltas otherwise |
 | D2. Tileset/theater access | `TILESETS.XML`, MEG assets, `cnc-asset-tools/crates/tileset` | C3 | Editor can list and render theater tilesets from user-supplied assets |
-| D3. Minimal interactive editor | egui app reusing launcher shell patterns (`rust/cnc_launcher/src/app.rs`) | D1, D2, C4 | Open map, paint cells, place objects, save; TD and RA theaters |
+| D3. Minimal interactive editor | egui app on the wgpu renderer (C5), reusing launcher shell patterns (`rust/cnc_launcher/src/app.rs`) | D1, D2, C5 | Open map, paint cells, place objects, save; TD and RA theaters |
 
 **Verification:** `cargo test -p <map crates>`; manual editor session on a shipped original map.
 
@@ -195,4 +198,4 @@ python3 tools/gen_todo.py                                  # must exit 0 (no cou
 
 ## 9. First milestone
 
-**"Launcher that opens a real map."** Launcher (Phase B) + map I/O parity (D1) + tileset access (D2): user points the launcher at their original game install, picks RA or TD, opens a shipped original map, and sees it rendered (cells, terrain, objects) with the correct theater palette. No gameplay yet — but it exercises asset provenance, map format parity, palette/shape decoding, and the launcher host seam end to end, all verifiable against the original files the user already owns. Explicitly **not** a parity claim: the runtime is still not playable, and this milestone does not pretend otherwise.
+**"Launcher that opens a real map."** Launcher (Phase B) + map I/O parity (D1) + tileset access (D2): user points the launcher at their original game install, picks RA or TD, opens a shipped original map, and sees it rendered (cells, terrain, objects) through the C5 wgpu surface with the correct theater palette. No gameplay yet — but it exercises asset provenance, map format parity, palette/shape decoding, and the launcher host seam end to end, all verifiable against the original files the user already owns. Explicitly **not** a parity claim: the runtime is still not playable, and this milestone does not pretend otherwise.

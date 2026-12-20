@@ -296,14 +296,14 @@ Port C# editor asset I/O to Rust using sibling cnc-asset-tools:
 | Utility/WWCompression (LCW compress) | New crate or extend cnc-lcw | LCWCOMP.ASM source | P2 if editor needed |
 | Utility/WWCompression (XOR delta) | New crate | Apply side exists in cnc_drawmisc_w32 | P2 if editor needed |
 
-**Recommendation:** Do NOT force 1:1 C# pixel port. Port the **behavior** (formats, plugins, previews) using Rust crates + egui.
+**Recommendation:** Do NOT force 1:1 C# pixel port. Port the **behavior** (formats, plugins, previews) using Rust crates + egui on a wgpu renderer (`NEXT_STEPS.md` C4/C5).
 
 ### Phase 5: Launcher Integration (Already Started)
 
 The launcher host wiring (started but interrupted) should:
 
 1. Use `cnc-map` from sibling tooling for scenario discovery
-2. Add map rendering using `cnc-tileset` + `cnc-imaging`
+2. Add map rendering using `cnc-tileset` + `cnc-imaging`, presented via the wgpu surface (`NEXT_STEPS.md` C4/C5)
 3. Wire to `cnc_dllinterface` when Phase 3 completes for actual game spawn
 
 ---
