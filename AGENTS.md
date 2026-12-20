@@ -199,6 +199,16 @@ If this file conflicts with a direct user instruction, user instruction wins.
 10. Tests broken by an intended behavior change MUST be updated to the new
     behavior or deleted if they pinned the old mutable contract. MUST NOT
     re-pin old behavior to make the suite green.
+11. UI/visual verification of the launcher, editor, or game windows uses
+    `scripts/screenshot_window.sh` (Hyprland: hyprctl + grim + magick;
+    pattern arg matches window title/class, `-l` lists, `-a` captures all).
+    It is a manual/agent verification tool — `scripts/ci-local.sh` does not
+    run it (no display in CI). Captures land in `tools/shots/`, gitignored
+    (§3.3); cite the image path as evidence and state the pixel size that
+    proves what was captured. MUST NOT commit captures. MUST launch the
+    binary first (`cargo run -p cnc_launcher`) and quote the capture against
+    the window geometry `hyprctl clients` reports; a capture of nothing is
+    not evidence.
 
 ## 7. Subagents and parallel work
 

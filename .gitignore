@@ -91,3 +91,4 @@ cpp/extracted/*/bitfields.json
 
 # local agent scratch (not repo truth)
 artifact-inventory.md
+tools/shots/
