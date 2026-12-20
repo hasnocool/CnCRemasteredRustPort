@@ -23,6 +23,9 @@
 //! instead of faking success. A user-supplied C&C Remastered install
 //! for scenario maps is not wired in yet.
 
+pub mod render;
+pub mod templates;
+
 /// Which game the launcher is hosting menus for.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Game {

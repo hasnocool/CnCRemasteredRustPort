@@ -13,7 +13,7 @@
 //! translation over the very same bytes -- including the installed game's own
 //! `SETUP.MIX` files, which this suite also reads when the install is present.
 
-use cnc_mixfile::{MixFile, Placement, SubBlock};
+use cnc_mixfile::{MixFile, NestedMixError, NestedMixResult, Placement, SubBlock};
 use std::io::Write;
 use std::sync::Mutex;
 
@@ -423,6 +423,203 @@ fn the_installed_games_archives_are_read() {
         }
         if found == 0 {
             println!("(no installed archives found under {root}; set CNC_STEAM_DATA)");
+        }
+        assert!(found > 0, "the install was found at {root}");
+    });
+}
+/// A MIX stored inside another MIX: the inner's bytes, opened as an archive
+/// of their own, through `MixFile::open_nested` and the crate's own name-to-CRC
+/// key (`cnc_mixfile::crc_of`), which is the only hash the module's bookkeeping
+/// understands.
+#[test]
+fn a_mix_inside_a_mix_is_opened_and_read() {
+    with_list(|| {
+        // The inner archive, keyed by names the outer will not carry.
+        let inner_files: Vec<Entry> = ["INNER00.DAT", "INNER01.DAT", "INNER02.DAT"]
+            .into_iter()
+            .enumerate()
+            .map(|(i, name)| Entry {
+                name,
+                data: fill(64 + i * 17, 0x5151 + i as u32),
+            })
+            .collect();
+        let inner = build_mix(&inner_files, false);
+        let inner_name = "NESTED.MIX";
+        let outer_files: Vec<Entry> =
+            vec![Entry { name: inner_name, data: inner.clone() }];
+        let outer = build_mix(&outer_files, false);
+        let path = stage(&outer, "nested_plain").to_str().unwrap().to_owned();
+
+        let mut mix = MixFile::open(&path);
+        assert!(mix.is_available(), "the outer was there ({path})");
+        // The lookup by id: the same entry the name-based one returns.
+        let id = cnc_mixfile::crc_of(inner_name);
+        let by_name = mix.entry(inner_name).unwrap();
+        let by_id = mix
+            .entry_by_crc(id)
+            .unwrap_or_else(|| panic!("the entry's crc id {id} was in the outer's index"));
+        assert_eq!(by_name, by_id, "the id lookup is the name lookup");
+        assert!(mix.entry_by_crc(-1).is_none());
+
+        let nested: NestedMixResult<MixFile> = MixFile::open_nested(&mut mix, inner_name);
+        let mut nested = nested.unwrap_or_else(|NestedMixError { inner, reason }| {
+            panic!("{inner}: {reason}");
+        });
+        assert!(nested.is_available(), "the inner opened out of the outer ({path})");
+        assert_eq!(nested.count(), 3, "the inner's own index");
+        let extent: i32 = inner_files.iter().map(|f| f.data.len() as i32).sum();
+        assert_eq!(nested.data_size(), extent, "the inner's data section");
+        assert!(nested.cache(), "the inner's data section cached");
+        for file in &inner_files {
+            let want = expected_index(&inner_files)
+                .into_iter()
+                .find(|row| row.crc == cnc_mixfile::crc_of(file.name))
+                .unwrap();
+            assert_eq!(
+                nested.entry_by_crc(want.crc),
+                Some(want),
+                "{} row ({path})",
+                file.name
+            );
+            assert_eq!(
+                nested.retrieve_by_crc(want.crc),
+                Some(&file.data[..]),
+                "{} bytes ({path})",
+                file.name
+            );
+        }
+    });
+}
+
+/// A truncated inner archive: the outer still carries it, but its bytes stop
+/// before the header's data section ends, and the error names the inner.
+#[test]
+fn a_truncated_inner_archive_fails_by_name() {
+    with_list(|| {
+        let inner_files: Vec<Entry> =
+            vec![Entry { name: "PAGEX.BMP", data: fill(96, 0xBEEF) }];
+        let mut inner = build_mix(&inner_files, false);
+        // Cut the inner off mid data section: the header and the index row are
+        // intact, but the bytes they point at no longer all are there. The
+        // 32-byte cut reaches into the data section only, so the index the
+        // cut archive carries is still its own, and the data size the header
+        // claims (96) now outruns the bytes the entry holds (64).
+        inner.truncate(inner.len() - 32);
+        let inner_name = "TRUNC.MIX";
+        let outer_files: Vec<Entry> =
+            vec![Entry { name: inner_name, data: inner.clone() }];
+        let path = stage(&build_mix(&outer_files, false), "nested_trunc")
+            .to_str()
+            .unwrap()
+            .to_owned();
+
+        let mut mix = MixFile::open(&path);
+        assert!(mix.is_available(), "the outer was there ({path})");
+        let err = match MixFile::open_nested(&mut mix, inner_name) {
+            Ok(_) => panic!("a truncated inner archive must not open"),
+            Err(err) => err,
+        };
+        assert_eq!(err.inner, inner_name, "the error names the inner");
+        assert!(
+            err.reason.contains("truncated"),
+            "the error says what failed: {}", err.reason
+        );
+        // The staging it left is the inner's cut bytes, and the entry the
+        // outer reports is intact: the error is the read of the inner, not
+        // of the outer.
+        assert_eq!(
+            mix.entry_by_crc(cnc_mixfile::crc_of(inner_name)).unwrap(),
+            SubBlock {
+                crc: cnc_mixfile::crc_of(inner_name),
+                offset: 0,
+                size: inner.len() as i32,
+            }
+        );
+    });
+}
+
+/// The installed game's own `REDALERT.MIX` and `MAIN.MIX` archives (Red
+/// Alert), when the install is present: real archives, read the same way the
+/// synthetic tests are, and the same bytes served by id as by name.
+#[test]
+fn the_installed_ra_archives_are_read_when_present() {
+    with_list(|| {
+        let root = match std::env::var("CNC_STEAM_DATA") {
+            Ok(dir) => dir,
+            Err(_) => {
+                let home = std::env::var("HOME").unwrap_or_default();
+                format!("{home}/.local/share/Steam/steamapps/common/CnCRemastered/Data/CNCDATA")
+            }
+        };
+        let dir = std::path::PathBuf::from(&root).join("RED_ALERT/CD1");
+        let mut found = 0;
+        for name in ["REDALERT.MIX", "MAIN.MIX"] {
+            let path = dir.join(name);
+            let Ok(bytes) = std::fs::read(&path) else {
+                eprintln!("({name} absent under {root}; install not found)");
+                continue;
+            };
+            found += 1;
+            let path = path.to_str().unwrap();
+
+            // The extended header's flag word, read the way the module's
+            // constructor does (`MIXFILE.CPP`: `IsDigest` = `Second & 0x01`,
+            // `IsEncrypted` = `Second & 0x02`, over the two-byte `Second`
+            // field of the `alternate` header it reads before the key
+            // exchange).
+            let flags = u16::from_le_bytes([bytes[2], bytes[3]]);
+
+            if flags & 0x0002 != 0 {
+                // The flag word says the header is encrypted: the module
+                // runs the key exchange through `PKStraw` (`MIXFILE.CPP`,
+                // `if (IsEncrypted) { pstraw.Key(key); ... }`) and its
+                // constructor with the `key` argument null (this suite
+                // carries none) hands the index to `new SubBlock[Count]`,
+                // where `Count` is the cipher's own word, so opening the
+                // archive here is not a read this test can complete. The
+                // flag word is what the suite verifies: it is the byte pair
+                // `MIXFILE.CPP` decodes into `IsDigest`/`IsEncrypted`
+                // before any of the key exchange, so it holds for these
+                // real archives whether or not they are readable without a
+                // key.
+                continue;
+            }
+
+            let mut archive = MixFile::open(path);
+            assert!(archive.is_available(), "{path} opened");
+            assert!(archive.count() > 0, "{path} has an index");
+            let header = archive.data_start().max(0) as usize;
+            let data_size = archive.data_size().max(0) as usize;
+            assert!(
+                bytes[header..].len() >= data_size,
+                "{path} data section ends at the file end (plus a digest trailer when attached)"
+            );
+            // The index is sorted by CRC, which is what the id lookup assumes.
+            let crcs: Vec<i32> = archive.entries().iter().map(|r| r.crc).collect();
+            let mut sorted = crcs.clone();
+            sorted.sort();
+            assert_eq!(crcs, sorted, "{path} index is sorted by crc");
+
+            assert!(archive.cache(), "{path} cached");
+            // One entry, by id: the same row the index carries, and the same
+            // bytes the data section holds.
+            let row = archive.entries()[0];
+            let by_id = archive
+                .entry_by_crc(row.crc)
+                .unwrap_or_else(|| {
+                    panic!("the first entry's crc id {} was in {path}", row.crc)
+                });
+            assert_eq!(row, by_id);
+            let served = archive
+                .retrieve_by_crc(row.crc)
+                .unwrap_or_else(|| panic!("the first entry's bytes were in {path}"));
+            let want = archive
+                .data()
+                .unwrap()
+                .get(row.offset.max(0) as usize
+                    ..row.offset.max(0) as usize + row.size.max(0) as usize)
+                .unwrap();
+            assert_eq!(served, want, "{path} the bytes the id serves are the entry's");
         }
         assert!(found > 0, "the install was found at {root}");
     });

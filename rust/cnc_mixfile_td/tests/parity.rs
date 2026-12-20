@@ -19,7 +19,7 @@
 //! and every constructor links itself into it), so the tests serialise.
 
 use cnc_mixfile_td::{
-    cache_named, crc, file_header_size, free_named, offset, sub_block_size, MixFile,
+    cache_named, crc, crc_of, file_header_size, free_named, offset, sub_block_size, MixFile,
 };
 use std::sync::Mutex;
 
@@ -47,12 +47,6 @@ fn fill(len: usize, seed: u32) -> Vec<u8> {
             (state >> 16) as u8
         })
         .collect()
-}
-
-/// `Calculate_CRC` over the upper-cased name, exactly as `Offset` does it.
-fn crc_of(name: &str) -> i32 {
-    let upper = name.to_ascii_uppercase();
-    crc(upper.as_bytes()) as i32
 }
 
 /// The shipped 6-byte header plus index plus data, built here so the expected
@@ -334,5 +328,220 @@ fn a_zero_length_entry_is_still_indexed_and_found() {
 
         drop(mix);
         std::fs::remove_file(path).ok();
+    });
+}
+#[test]
+fn entry_by_crc_finds_the_row_that_offset_found_by_name() {
+    with_list(|| {
+        let files = sample_files();
+        let bytes = build_mix(&files);
+        let path = "/tmp/cnc_mixfile_td_by_crc.mix";
+        write_mix(path, &bytes);
+        let mut mix = MixFile::open(path);
+
+        for name in ["FILE000.BIN", "FILE001.BIN", "ONLY.TXT"] {
+            let (_, block_offset, size) =
+                mix.entry_by_crc(crc_of(name)).expect("the name's CRC row is in the index");
+            let found = offset(name).expect("the name is in the archive");
+            assert_eq!(found.size, size);
+            // Uncached: Offset reports the offset from the archive's start.
+            assert_eq!(found.offset, block_offset + mix.data_start());
+        }
+
+        assert!(mix.cache());
+        let data = mix.cached_data().expect("the archive is cached");
+        for name in ["FILE000.BIN", "ONLY.TXT"] {
+            let (_, block_offset, size) =
+                mix.entry_by_crc(crc_of(name)).expect("the row is still there");
+            let got = mix
+                .retrieve_by_crc(crc_of(name))
+                .expect("the bytes are in the cached section");
+            assert_eq!(
+                got,
+                &data[block_offset as usize..(block_offset + size) as usize]
+            );
+            let expected: Vec<u8> = files
+                .iter()
+                .filter(|file| file.name == name)
+                .flat_map(|file| file.data.clone())
+                .collect();
+            assert_eq!(got, expected.as_slice());
+        }
+
+        // An id no name hashes to: the row is not in the table.
+        assert!(mix.entry_by_crc(0x71_23_45_67).is_none(), "an absent CRC has no row");
+
+        drop(mix);
+        std::fs::remove_file(path).ok();
+    });
+}
+
+#[test]
+fn open_nested_reads_the_inner_entries_out_of_the_outer() {
+    with_list(|| {
+        // The inner archive, by its own bytes.
+        let inner_files = vec![
+            Entry {
+                name: "IN_A.BIN",
+                data: fill(11, 0xA1),
+            },
+            Entry {
+                name: "IN_B.BIN",
+                data: fill(23, 0xB2),
+            },
+        ];
+        let inner_bytes = build_mix(&inner_files);
+
+        // The outer archive holds the inner MIX as one of its entries.
+        let outer_files = vec![
+            Entry {
+                name: "OUTER.BIN",
+                data: fill(40, 0x10),
+            },
+            Entry {
+                name: "INNER.MIX",
+                data: inner_bytes.clone(),
+            },
+        ];
+        let outer_path = "/tmp/cnc_mixfile_td_nested_outer.mix";
+        write_mix(outer_path, &build_mix(&outer_files));
+        let mut outer = MixFile::open(outer_path);
+        assert!(outer.is_linked());
+
+        let mut inner = MixFile::open_nested(&mut outer, "INNER.MIX").expect("the inner MIX opens");
+        assert!(inner.is_linked(), "the inner archive links into the list");
+        assert_eq!(inner.count(), 2);
+        assert_eq!(inner.data_size(), 34);
+        assert_eq!(inner.entry_by_crc(crc_of("IN_A.BIN")).unwrap().2, 11);
+
+        // The inner's entries are its own, not the outer's.
+        assert!(inner.entries().iter().any(|(c, _, _)| *c == crc_of("IN_A.BIN")));
+        assert!(inner.entries().iter().any(|(c, _, _)| *c == crc_of("IN_B.BIN")));
+
+        // Inner bytes resolve through the inner's own cached section.
+        assert!(inner.cache());
+        let data = inner.cached_data().expect("the inner is cached");
+        assert_eq!(data.len(), 34);
+        let a = inner.retrieve_by_crc(crc_of("IN_A.BIN")).expect("IN_A.BIN's bytes");
+        assert_eq!(a, inner_files[0].data.as_slice());
+
+        drop(inner);
+        drop(outer);
+        std::fs::remove_file(outer_path).ok();
+    });
+}
+
+#[test]
+fn a_missing_inner_name_is_a_named_error() {
+    with_list(|| {
+        let outer_files = vec![Entry {
+            name: "OUTER.BIN",
+            data: fill(4, 0x04),
+        }];
+        let outer_path = "/tmp/cnc_mixfile_td_nested_missing.mix";
+        write_mix(outer_path, &build_mix(&outer_files));
+        let mut outer = MixFile::open(outer_path);
+
+        let err = match MixFile::open_nested(&mut outer, "NOT-IN-HERE.MIX") {
+            Ok(unwanted) => {
+                drop(unwanted);
+                panic!("the outer has no entry with that CRC");
+            }
+            Err(err) => err,
+        };
+        assert_eq!(err.inner, "NOT-IN-HERE.MIX");
+        assert_eq!(
+            err.reason, "not an entry of the outer archive",
+            "the lookup itself failed before any bytes moved"
+        );
+
+        drop(outer);
+        std::fs::remove_file(outer_path).ok();
+    });
+}
+
+#[test]
+fn a_truncated_inner_mix_is_an_error_naming_it() {
+    with_list(|| {
+        let inner_files = vec![
+            Entry {
+                name: "IN_A.BIN",
+                data: fill(20, 0xA1),
+            },
+            Entry {
+                name: "IN_B.BIN",
+                data: fill(20, 0xB2),
+            },
+        ];
+        let inner_bytes = build_mix(&inner_files);
+        // Cut the stored blob: the header still claims 40 bytes of data
+        // section, the entry only holds fewer.
+        let truncated = inner_bytes[..inner_bytes.len() - 7].to_vec();
+        assert!(truncated.len() >= 6 + 2 * 12, "the header and index survive the cut");
+
+        let outer_files = vec![Entry {
+            name: "TRUNC.MIX",
+            data: truncated,
+        }];
+        let outer_path = "/tmp/cnc_mixfile_td_nested_trunc.mix";
+        write_mix(outer_path, &build_mix(&outer_files));
+        let mut outer = MixFile::open(outer_path);
+
+        let err = match MixFile::open_nested(&mut outer, "TRUNC.MIX") {
+            Ok(unwanted) => {
+                drop(unwanted);
+                panic!("the truncated inner archive refused to open, so the error is missing");
+            }
+            Err(err) => err,
+        };
+        assert_eq!(err.inner, "TRUNC.MIX");
+        assert!(
+            err.reason.contains("truncated"),
+            "the error names the truncation: {}",
+            err.reason
+        );
+
+        drop(outer);
+        std::fs::remove_file(outer_path).ok();
+    });
+}
+
+/// The installed game's legacy archives, when present: their header, index
+/// and data section parse, and the CRC-keyed lookups agree with the name-
+/// keyed ones. Skipped (with a note) when the Steam install is not there.
+#[test]
+fn the_installed_general_mix_parses_and_resolves_by_crc() {
+    with_list(|| {
+        let path = std::path::Path::new(
+            "/home/hyperion/.local/share/Steam/steamapps/common/CnCRemastered/Data/CNCDATA/TIBERIAN_DAWN/CD1/GENERAL.MIX",
+        );
+        if !path.exists() {
+            eprintln!("note: {} not present; real-archive test skipped", path.display());
+            return;
+        }
+
+        let mut mix = MixFile::open(path.to_str().expect("the path is ASCII"));
+        assert!(mix.is_linked(), "the installed archive links into the list");
+        assert!(mix.count() > 0, "the installed archive has entries");
+
+        assert!(mix.cache());
+        let data = mix.cached_data().expect("the installed archive caches");
+        assert_eq!(data.len(), mix.data_size() as usize);
+
+        // The data section sits where the shipped arithmetic says it does.
+        let data_start = mix.data_start() as usize;
+        assert!(data_start + data.len() <= std::fs::metadata(path).unwrap().len() as usize);
+
+        // CRC-keyed and name-keyed lookups agree on a sample of the index.
+        let rows = mix.entries();
+        let sample: Vec<_> = rows.chunks(4).filter(|c| !c.is_empty()).map(|c| c[0]).collect();
+        for &(crc, block_offset, size) in &sample {
+            let row = mix.entry_by_crc(crc).expect("the row is in its own index");
+            assert_eq!(row, (crc, block_offset, size));
+            let got = mix.retrieve_by_crc(crc).expect("the bytes are cached");
+            assert_eq!(got, &data[block_offset as usize..(block_offset + size) as usize]);
+        }
+
+        drop(mix);
     });
 }

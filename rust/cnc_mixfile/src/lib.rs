@@ -120,6 +120,28 @@ pub const MixFileFlag_Encrypted: u8 = 0x02;
 #[allow(non_upper_case_globals)]
 pub const MixFileFlag_Allocated: u8 = 0x04;
 
+/// Why a nested archive would not open: the inner's name, as it was looked up
+/// in the outer, and what failed.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct NestedMixError {
+    /// The inner's name as it was looked up in the outer.
+    pub inner: String,
+    /// What failed.
+    pub reason: String,
+}
+
+impl std::fmt::Display for NestedMixError {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}: {}", self.inner, self.reason)
+    }
+}
+
+impl std::error::Error for NestedMixError {}
+
+/// Opening a nested archive: one entry's bytes, opened as an archive of their
+/// own.
+pub type NestedMixResult<T> = Result<T, NestedMixError>;
+
 /// One embedded file's index entry (`MixFileClass::SubBlock`).
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct SubBlock {
@@ -267,6 +289,103 @@ impl MixFile {
         let start = row.offset.max(0) as usize;
         let end = start.checked_add(row.size.max(0) as usize)?;
         data.get(start..end)
+    }
+    /// `Offset`, keyed by the CRC id instead of the name: the index row whose
+    /// CRC is `crc`, for when only the id is known (the name that would have
+    /// hashed to it is not at hand). The search is the module's own one --
+    /// the binary search `Offset` runs over the index (which its `bsearch`
+    /// requires be sorted by CRC) -- over the id a name would have hashed to,
+    /// which `crc_of` computes the way the module does.
+    pub fn entry_by_crc(&self, crc: i32) -> Option<SubBlock> {
+        let rows = self.entries();
+        let i = rows.binary_search_by_key(&crc, |row| row.crc).ok()?;
+        rows.get(i).copied()
+    }
+
+    /// `Retrieve`, keyed by the CRC id: the bytes of the entry whose CRC is
+    /// `crc`, out of the cached data section (so `Cache` must have run).
+    pub fn retrieve_by_crc(&self, crc: i32) -> Option<&[u8]> {
+        let row = self.entry_by_crc(crc)?;
+        let data = self.data()?;
+        let start = row.offset.max(0) as usize;
+        let end = start.checked_add(row.size.max(0) as usize)?;
+        data.get(start..end)
+    }
+
+    /// Open a MIX that is stored inside another MIX: read `inner_name`'s bytes
+    /// out of `outer` and open them as an archive of their own.
+    ///
+    /// The original's file layer does this by resolving `inner_name` through
+    /// the outer archive and handing its bytes to the constructor (the module
+    ///'s constructor reads an archive through a file object -- `MIXFILE.CPP`,
+    /// `T file(filename);` and the `FileStraw`); this is the same over a
+    /// private temporary file, because the module opens archives by filename
+    /// and its `Cache` re-reads the file by that name, which is why the
+    /// temporary is left in place until the returned archive is dropped.
+    ///
+    /// A truncated inner archive -- whose header still claims a data section
+    /// the entry's bytes do not hold -- is an error that names it.
+    pub fn open_nested(outer: &mut MixFile, inner_name: &str) -> NestedMixResult<MixFile> {
+        let row = outer.entry_by_crc(crc_of(inner_name)).ok_or_else(|| NestedMixError {
+            inner: inner_name.to_owned(),
+            reason: "not an entry of the outer archive".to_owned(),
+        })?;
+        if !outer.cache() {
+            return Err(NestedMixError {
+                inner: inner_name.to_owned(),
+                reason: "the outer archive's data section could not be cached".to_owned(),
+            });
+        }
+        let Some(data) = outer.data() else {
+            return Err(NestedMixError {
+                inner: inner_name.to_owned(),
+                reason: "the outer archive's data section is not cached".to_owned(),
+            });
+        };
+        let start = row.offset.max(0) as usize;
+        let end = match start.checked_add(row.size.max(0) as usize) {
+            Some(end) => end,
+            None => {
+                return Err(NestedMixError {
+                    inner: inner_name.to_owned(),
+                    reason: "the entry's offsets overflow".to_owned(),
+                })
+            }
+        };
+        let blob = match data.get(start..end) {
+            Some(blob) => blob,
+            None => {
+                return Err(NestedMixError {
+                    inner: inner_name.to_owned(),
+                    reason: "the entry's offsets run past the cached data section".to_owned(),
+                })
+            }
+        };
+        let path = nested_stage_path(crc_of(inner_name));
+        if let Err(io) = std::fs::write(&path, blob) {
+            return Err(NestedMixError {
+                inner: inner_name.to_owned(),
+                reason: format!("the inner archive could not be staged: {io}"),
+            });
+        }
+        let file = MixFile::open(path.to_str().expect("the staged path is ASCII"));
+        if !file.is_available() {
+            return Err(NestedMixError {
+                inner: inner_name.to_owned(),
+                reason: "the inner archive's header is not readable".to_owned(),
+            });
+        }
+        let extent = file.data_start().max(0) as usize + file.data_size().max(0) as usize;
+        if extent > blob.len() {
+            return Err(NestedMixError {
+                inner: inner_name.to_owned(),
+                reason: format!(
+                    "the inner archive's data section runs {extent} bytes but the entry holds {} (truncated)",
+                    blob.len()
+                ),
+            });
+        }
+        Ok(file)
     }
 
     /// `Cache`: load the whole data section into memory (or into a supplied
@@ -493,8 +612,10 @@ pub unsafe extern "C" fn cnc_mixfile_offset(
 }
 
 /// `Calculate_CRC`, the hash `Offset` keys every entry by, over the crate that
-/// carries that engine.
-fn crc_of(filename: &str) -> i32 {
+/// carries that engine. Public because the crate's `crc`-keyed API
+/// (`MixFile::entry_by_crc`, `MixFile::retrieve_by_crc`) hands its ids back
+/// out to callers and the nested-archive staging is keyed by the same one.
+pub fn crc_of(filename: &str) -> i32 {
     let mut upper = filename.as_bytes().to_vec();
     for byte in upper.iter_mut() {
         *byte = byte.to_ascii_uppercase();
@@ -525,6 +646,12 @@ fn locate(filename: &str) -> Option<Placement> {
     }
 }
 
+/// Where a nested archive's staged bytes live: one file per CRC id, so two
+/// nested opens of the same inner never clobber each other's staging while
+/// both are open.
+fn nested_stage_path(crc: i32) -> std::path::PathBuf {
+    std::env::temp_dir().join(format!("cnc_mixfile_nested_{crc:08x}.mix"))
+}
 fn nul_terminated(text: &str) -> *mut c_char {
     let mut bytes = text.as_bytes().to_vec();
     bytes.push(0);

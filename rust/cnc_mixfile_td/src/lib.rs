@@ -123,6 +123,28 @@ pub struct Placement {
     pub cached: i32,
 }
 
+/// Why a nested archive would not open: the inner's name, as it was looked up
+/// in the outer, and what failed.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct NestedMixError {
+    /// The inner's name as it was looked up in the outer.
+    pub inner: String,
+    /// What failed.
+    pub reason: String,
+}
+
+impl std::fmt::Display for NestedMixError {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}: {}", self.inner, self.reason)
+    }
+}
+
+impl std::error::Error for NestedMixError {}
+
+/// Opening a nested archive: one entry's bytes, opened as an archive of their
+/// own.
+pub type NestedMixResult<T> = Result<T, NestedMixError>;
+
 /// A MIX archive: its index, and (after `cache`) its data.
 pub struct MixFile {
     raw: Box<generated::MixFileClass>,
@@ -233,6 +255,124 @@ impl MixFile {
             _ => -1,
         }
     }
+
+    /// Where the data section begins, from the start of the archive file:
+    /// the 6-byte header plus the index table.
+    pub fn data_start(&self) -> i32 {
+        sub_block_size() * self.raw.Count + file_header_size()
+    }
+
+    /// The index row whose CRC is `crc`, for when only the id is known (the
+    /// name that would have hashed to it is not at hand). The index is the
+    /// shipped CRC-sorted table, so the lookup is the shipped `bsearch`
+    /// order.
+    pub fn entry_by_crc(&self, crc: i32) -> Option<(i32, i32, i32)> {
+        let rows = self.entries();
+        let i = rows.binary_search_by_key(&crc, |row| row.0).ok()?;
+        rows.get(i).copied()
+    }
+
+    /// The bytes of the entry whose CRC is `crc`, out of the cached data
+    /// section (so `cache` must have run).
+    pub fn retrieve_by_crc(&self, crc: i32) -> Option<&[u8]> {
+        let row = self.entry_by_crc(crc)?;
+        let data = self.cached_data()?;
+        let start = row.1.max(0) as usize;
+        let end = start.checked_add(row.2.max(0) as usize)?;
+        data.get(start..end)
+    }
+
+    /// Open a MIX that is stored inside another MIX: read `inner_name`'s bytes
+    /// out of `outer` and open them as an archive of their own.
+    ///
+    /// The original's file layer does this by resolving `inner_name` through
+    /// the outer archive and handing its bytes to the constructor (the
+    /// module's constructor reads an archive through a file object --
+    /// `MIXFILE.CPP`, `MixFileClass(filename)`); this is the same over a
+    /// private temporary file, because the module opens archives by filename
+    /// and its `Cache` re-reads the file by that name, which is why the
+    /// temporary is left in place until the returned archive is dropped.
+    ///
+    /// A truncated inner archive -- whose header still claims a data section
+    /// the entry's bytes do not hold -- is an error that names it.
+    pub fn open_nested(outer: &mut Self, inner_name: &str) -> NestedMixResult<Self> {
+        let row = outer.entry_by_crc(crc_of(inner_name)).ok_or_else(|| NestedMixError {
+            inner: inner_name.to_owned(),
+            reason: "not an entry of the outer archive".to_owned(),
+        })?;
+        if !outer.cache() {
+            return Err(NestedMixError {
+                inner: inner_name.to_owned(),
+                reason: "the outer archive's data section could not be cached".to_owned(),
+            });
+        }
+        let Some(data) = outer.cached_data() else {
+            return Err(NestedMixError {
+                inner: inner_name.to_owned(),
+                reason: "the outer archive's data section is not cached".to_owned(),
+            });
+        };
+        let start = row.1.max(0) as usize;
+        let end = match start.checked_add(row.2.max(0) as usize) {
+            Some(end) => end,
+            None => {
+                return Err(NestedMixError {
+                    inner: inner_name.to_owned(),
+                    reason: "the entry's offsets overflow".to_owned(),
+                })
+            }
+        };
+        let blob = match data.get(start..end) {
+            Some(blob) => blob,
+            None => {
+                return Err(NestedMixError {
+                    inner: inner_name.to_owned(),
+                    reason: "the entry's offsets run past the cached data section".to_owned(),
+                })
+            }
+        };
+        let path = nested_stage_path(crc_of(inner_name));
+        if let Err(io) = std::fs::write(&path, blob) {
+            return Err(NestedMixError {
+                inner: inner_name.to_owned(),
+                reason: format!("the inner archive could not be staged: {io}"),
+            });
+        }
+        let file = Self::open(path.to_str().expect("the staged path is ASCII"));
+        if !file.is_linked() {
+            return Err(NestedMixError {
+                inner: inner_name.to_owned(),
+                reason: "the inner archive's header is not readable".to_owned(),
+            });
+        }
+        let extent = file.data_start().max(0) as usize + file.data_size().max(0) as usize;
+        if extent > blob.len() {
+            return Err(NestedMixError {
+                inner: inner_name.to_owned(),
+                reason: format!(
+                    "the inner archive's data section runs {extent} bytes but the entry holds {} (truncated)",
+                    blob.len()
+                ),
+            });
+        }
+        Ok(file)
+    }
+}
+
+/// The staged-file name of a nested open, keyed by the inner's name CRC so
+/// nested opens of the same inner never clobber each other's staging while
+/// both are open.
+fn nested_stage_path(crc: i32) -> std::path::PathBuf {
+    std::env::temp_dir().join(format!("cnc_mixfile_td_nested_{crc:08x}.mix"))
+}
+
+/// `Offset`'s name hash: the CRC over the upper-cased name, exactly as the
+/// shipped `Offset` computes it before its `bsearch`. Public because the
+/// crate's CRC-keyed API hands its ids back out to callers and the
+/// nested-archive staging is keyed by the same one.
+pub fn crc_of(name: &str) -> i32 {
+    let upper = name.to_ascii_uppercase();
+    crc(upper.as_bytes()) as i32
 }
 
 /// `Calculate_CRC`: the hash `Offset` keys every index entry by.
