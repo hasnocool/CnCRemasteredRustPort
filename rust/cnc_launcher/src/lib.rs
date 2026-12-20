@@ -20,10 +20,8 @@
 //! Actions that would launch the actual game host go through the
 //! [`GameHost`] seam (`set_host`); without a host, or for actions the
 //! host does not implement, they record an honest status message
-//! instead of faking success. [`host::InstallHost`] backs the seam
-//! with a user-supplied C&C Remastered install for scenario maps.
-
-pub mod host;
+//! instead of faking success. A user-supplied C&C Remastered install
+//! for scenario maps is not wired in yet.
 
 /// Which game the launcher is hosting menus for.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

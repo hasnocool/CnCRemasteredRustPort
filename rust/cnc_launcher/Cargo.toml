@@ -15,8 +15,14 @@ name = "cnc_launcher"
 path = "src/main.rs"
 
 [dependencies]
-eframe = "0.29"
+# wgpu renderer (plan decision 2026-12-19): glow stack dropped.
+eframe = { version = "0.29", default-features = false, features = [
+    "accesskit",
+    "default_fonts",
+    "web_screen_reader",
+    "wgpu",
+    "wayland",
+    "x11",
+] }
 cnc_dllinterface = { path = "../cnc_dllinterface" }
 cnc_dllinterface_td = { path = "../cnc_dllinterface_td" }
-cnc-map = { path = "../../../cnc-asset-tools/crates/map" }
-cnc-mix = { path = "../../../cnc-asset-tools/crates/mix" }

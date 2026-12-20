@@ -46,6 +46,7 @@ fn main() -> eframe::Result<()> {
         .unwrap_or_else(|| "C&C Launcher".to_string());
 
     let options = eframe::NativeOptions {
+        renderer: eframe::Renderer::Wgpu,
         viewport: eframe::egui::ViewportBuilder::default()
             .with_inner_size([800.0, 600.0])
             .with_min_inner_size([640.0, 480.0])
