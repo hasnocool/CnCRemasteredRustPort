@@ -26,3 +26,9 @@ eframe = { version = "0.29", default-features = false, features = [
 ] }
 cnc_dllinterface = { path = "../cnc_dllinterface" }
 cnc_dllinterface_td = { path = "../cnc_dllinterface_td" }
+# Map-to-RGBA render path (Wave R0.1): sibling readers from the
+# cnc-asset-tools workspace (vendor-free chains: map->lcw,
+# tileset->imaging).
+cnc-map = { path = "../../../../cnc-asset-tools/crates/map" }
+cnc-tileset = { path = "../../../../cnc-asset-tools/crates/tileset" }
+cnc_mixfile_td = { path = "../cnc_mixfile_td" }
