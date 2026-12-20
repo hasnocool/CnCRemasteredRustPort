@@ -47,6 +47,25 @@ If this file conflicts with a direct user instruction, user instruction wins.
     without explicit instruction: `local/`, `measure_units/`, `.omo/`,
     `.autohand/`, `.harn/`, `skills/`.
     MUST put new documentation under `docs/` only (§5.6).
+12. MUST consult the repo skills under `skills/cnc/` before session work:
+    - `session-bootstrap` — startup read order (Boulder, ledger, branch),
+      worktree placement + the four-`../` depth gotcha, vendored-crate
+      collision trap, game-asset ground truth (incl. RA archive encryption).
+    - `worker-brief-contract` — worker brief contents, DoneClaim /
+      AdversarialVerify JSON shapes, artifact paths, yield requirement.
+    - `visual-qa` — capture + vision-verify loop; operational companion to
+      §6.11.
+    - `model-routing` — agnes tier behavior, 429 backoff + serialization
+      discipline, silent-end diagnosis.
+    - `remastered-modding-manual` — distilled facts from the community
+      field manual (archive flag combos incl. plaintext-with-flags RA
+      archives, RA Blowfish key chain, TD iconset header difference, HD vs
+      classic pipeline split). Secondary ground truth: vendor source
+      outranks it; cite the page when a fact comes from here.
+    The installed (tracked) copies live in
+    `.agents/plugins/cnc-dev-skills/skills/`. `skills/cnc/` is the single
+    authoring surface: update there, re-copy into the plugin, verify with
+    `diff -q` — never edit the two independently.
 
 ## 2. Git discipline
 
