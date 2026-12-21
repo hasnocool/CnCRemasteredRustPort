@@ -34,6 +34,13 @@ pub const POW_WIDTH_PX: f32 = 16.0;
 pub const STRIP_WIDTH_PX: f32 = 64.0;
 /// Max visible cameo slots per column.
 pub const MAX_VISIBLE: usize = 4;
+/// Vendor `SCROLL_RATE=8` px/frame (hires: 8 * factor = 16).
+pub const SCROLL_RATE: i32 = 16;
+/// Vendor `OBJECT_HEIGHT=24` px (hires: 24 * factor = 48).
+pub const OBJECT_HEIGHT_PX: i32 = 48;
+/// Hires `BUTTON_WIDTH=16`, `BUTTON_HEIGHT=12` (hires: 32x24).
+pub const STRIP_BUTTON_WIDTH_PX: f32 = 32.0;
+pub const STRIP_BUTTON_HEIGHT_PX: f32 = 24.0;
 
 /// Sidebar panel spec: geometry + asset-name resolution.
 #[derive(Debug, Clone, PartialEq)]
@@ -124,15 +131,286 @@ const SIDEBAR_ASSETS: &[(&str, Option<&str>)] = &[
     (HIRES_HPOWER, None),
 ];
 
+/// Button state per vendor `ShapeButtonClass`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ButtonState {
+    Unpressed,
+    Pressed,
+    Disabled,
+}
+
+/// One sidebar button (REPAIR=101 / UPGRADE=103 / ZOOM=105).
+/// IsToggleType + IsSticky + ReflectButtonState per vendor.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct ButtonStateStruct {
+    pub state: ButtonState,
+    pub enabled: bool,
+}
+
+impl Default for ButtonStateStruct {
+    fn default() -> Self {
+        Self {
+            state: ButtonState::Unpressed,
+            enabled: true,
+        }
+    }
+}
+
+/// Which of the 3 sidebar buttons.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum SidebarButton {
+    Repair,
+    Upgrade,
+    Zoom,
+}
+
+impl SidebarButton {
+    pub const IDS: [SidebarButton; 3] = [
+        SidebarButton::Repair,
+        SidebarButton::Upgrade,
+        SidebarButton::Zoom,
+    ];
+
+    pub fn asset_name(self) -> &'static str {
+        match self {
+            SidebarButton::Repair => HIRES_HREPAIR,
+            SidebarButton::Upgrade => HIRES_HSELL,
+            SidebarButton::Zoom => HIRES_HMAP,
+        }
+    }
+
+    /// Vendor x offset from SideX (hires).
+    pub fn x_offset(self) -> f32 {
+        match self {
+            SidebarButton::Repair => 4.0,
+            SidebarButton::Upgrade => 57.0,
+            SidebarButton::Zoom => 110.0,
+        }
+    }
+
+    /// Frame index for the current state. HREPAIR/HSELL: 0 unpressed,
+    /// 1 pressed, disabled = dimmed frame 0. HMAP: 0 unpressed, 1 pressed,
+    /// 2 disabled.
+    pub fn frame_for(self, state: ButtonState) -> usize {
+        match self {
+            SidebarButton::Zoom => match state {
+                ButtonState::Unpressed => 0,
+                ButtonState::Pressed => 1,
+                ButtonState::Disabled => 2,
+            },
+            _ => match state {
+                ButtonState::Unpressed | ButtonState::Disabled => 0,
+                ButtonState::Pressed => 1,
+            },
+        }
+    }
+
+    /// True when the button has a distinct disabled frame (HMAP).
+    pub fn has_disabled_frame(self) -> bool {
+        matches!(self, SidebarButton::Zoom)
+    }
+}
+
+/// Button rect computation. Vendor: Repair.X = SideX+4, Upgrade.X = SideX+57,
+/// Zoom.X = SideX+110, Y = SideY, width = 49, height = 16.
+pub fn button_rect(side_x: f32, side_y: f32, btn: SidebarButton) -> Rect {
+    Rect::from_min_size(
+        Pos2::new(side_x + btn.x_offset(), side_y),
+        Vec2::new(49.0, 16.0),
+    )
+}
+
+/// Per-column scroll state (vendor StripClass).
+/// `top_index` = index of topmost visible slot; `scroller` = queued
+/// scroll direction (positive = down, negative = up); `sliding` =
+/// current pixel slide offset (0..ObjectHeight); `is_scrolling_down`
+/// and `is_scrolling` mirror the vendor flags.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct ScrollState {
+    pub top_index: i32,
+    pub scroller: i32,
+    pub sliding: i32,
+    pub is_scrolling_down: bool,
+    pub is_scrolling: bool,
+}
+
+impl Default for ScrollState {
+    fn default() -> Self {
+        Self {
+            top_index: 0,
+            scroller: 0,
+            sliding: 0,
+            is_scrolling_down: false,
+            is_scrolling: false,
+        }
+    }
+}
+
+/// Static power-bar state (vendor PowerClass). No simulation;
+/// static levels only.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct PowerState {
+    pub power_height: i32,
+    pub drain_height: i32,
+    pub power_bounce: i32,
+    pub drain_bounce: i32,
+    pub power_dir: i32,
+    pub drain_dir: i32,
+}
+
+impl Default for PowerState {
+    fn default() -> Self {
+        Self {
+            power_height: 0,
+            drain_height: 0,
+            power_bounce: 0,
+            drain_bounce: 0,
+            power_dir: 0,
+            drain_dir: 0,
+        }
+    }
+}
+
 /// Sidebar paint state: spec + lazily registered egui textures.
 /// Textures are uploaded once on first paint (mirrors the map
 /// texture in app.rs); misses are simply absent keys.
-#[derive(Default)]
 pub struct SidebarState {
     pub spec: SidebarSpec,
     textures: HashMap<String, egui::TextureHandle>,
     dims: HashMap<String, (usize, usize)>,
     loaded: bool,
+    /// Button state machine: REPAIR/UPGRADE/ZOOM.
+    pub buttons: [ButtonStateStruct; 3],
+    /// Sidebar visibility (Tab toggles via Activate(-1)).
+    pub visible: bool,
+    /// Per-column scroll state (Column[0] buildings, Column[1] units).
+    pub scroll: [ScrollState; 2],
+    /// Static power-bar state.
+    pub power: PowerState,
+}
+
+impl Default for SidebarState {
+    fn default() -> Self {
+        Self {
+            spec: SidebarSpec::default(),
+            textures: HashMap::new(),
+            dims: HashMap::new(),
+            loaded: false,
+            buttons: [ButtonStateStruct::default(), ButtonStateStruct::default(), ButtonStateStruct::default()],
+            visible: true,
+            scroll: [ScrollState::default(), ScrollState::default()],
+            power: PowerState::default(),
+        }
+    }
+}
+
+impl SidebarState {
+    pub fn button(&self, btn: SidebarButton) -> &ButtonStateStruct {
+        &self.buttons[btn as usize]
+    }
+
+    pub fn button_mut(&mut self, btn: SidebarButton) -> &mut ButtonStateStruct {
+        &mut self.buttons[btn as usize]
+    }
+
+    /// Toggle a button on click. IsToggleType + IsSticky + ReflectButtonState.
+    /// No-op when disabled.
+    pub fn toggle_button(&mut self, btn: SidebarButton) {
+        let b = &mut self.buttons[btn as usize];
+        if !b.enabled {
+            return;
+        }
+        b.state = match b.state {
+            ButtonState::Unpressed => ButtonState::Pressed,
+            ButtonState::Pressed => ButtonState::Unpressed,
+            ButtonState::Disabled => ButtonState::Unpressed,
+        };
+    }
+
+    /// Enable/disable via Activate_* (control -1 toggle / 0 off / 1 on).
+    /// control -1 toggles enabled state; 0 disables; 1 enables.
+    pub fn activate_button(&mut self, btn: SidebarButton, control: i32) {
+        let b = &mut self.buttons[btn as usize];
+        let new_enabled = match control {
+            -1 => !b.enabled,
+            0 => false,
+            1 => true,
+            _ => b.enabled,
+        };
+        if new_enabled == b.enabled {
+            return;
+        }
+        b.enabled = new_enabled;
+        if !new_enabled {
+            b.state = ButtonState::Disabled;
+        } else {
+            b.state = ButtonState::Unpressed;
+        }
+    }
+
+    /// Tab key: toggle sidebar visibility (Activate(-1)).
+    pub fn toggle_visibility(&mut self) {
+        self.visible = !self.visible;
+    }
+
+    /// Scroll a column up (true) or down (false). Returns true if the
+    /// scroll was queued. Mirrors vendor `StripClass::Scroll`.
+    pub fn scroll_column(&mut self, column: usize, up: bool) -> bool {
+        let s = &mut self.scroll[column];
+        if up {
+            s.scroller -= 1;
+        } else {
+            s.scroller += 1;
+        }
+        true
+    }
+
+    /// Scroll both columns up/down (KN_UP/KN_DOWN).
+    pub fn scroll_both(&mut self, up: bool) {
+        self.scroll_column(0, up);
+        self.scroll_column(1, up);
+    }
+
+    /// Advance scroll state one frame. Mirrors vendor AI scroll logic:
+    /// queued scroller drives IsScrolling/TopIndex/Slid; smooth scroll
+    /// via SCROLL_RATE=8 px/frame. No buildables (blank slots) so
+    /// scroller is always cleared — but the state machine is wired.
+    pub fn tick_scroll(&mut self) {
+        for column in 0..2 {
+            let s = &mut self.scroll[column];
+            if !s.is_scrolling && s.scroller != 0 {
+                // No buildables in blank state: clear the queue.
+                s.scroller = 0;
+            }
+            if s.is_scrolling {
+                if s.is_scrolling_down {
+                    s.sliding -= SCROLL_RATE;
+                    if s.sliding <= 0 {
+                        s.is_scrolling = false;
+                        s.sliding = 0;
+                        s.top_index += 1;
+                    }
+                } else {
+                    s.sliding += SCROLL_RATE;
+                    if s.sliding >= OBJECT_HEIGHT_PX {
+                        s.is_scrolling = false;
+                        s.sliding = 0;
+                    }
+                }
+            }
+        }
+    }
+
+    /// Advance power-bar state one frame. No sim: static levels only,
+    /// bounces stay at 0. Kept for API parity.
+    pub fn tick_power(&mut self) {
+        // Static levels: no animation, no bounce.
+    }
+
+    /// Scroll button click (STRIPUP/STRIPDN).
+    pub fn click_strip_button(&mut self, column: usize, up: bool) {
+        self.scroll_column(column, up);
+    }
 }
 
 /// One SHP frame -> RGBA image through the theater palette.
@@ -205,15 +483,53 @@ impl SidebarState {
             let Ok(shape) = cnc_shp::decode(&blob) else {
                 continue;
             };
-            let Some(image) = shape_frame_to_image(&shape, 0, palette) else {
-                continue;
+            // Register every frame for button assets (frame 0 + pressed + disabled)
+            // and for the power bar (frames 0/1 unfilled, 2+c/3+c filled).
+            let is_button = matches!(hires, HIRES_HREPAIR | HIRES_HSELL | HIRES_HMAP);
+            let is_pwrbar = matches!(hires, HIRES_PWRBAR);
+            let frames_to_register: Vec<usize> = if is_button || is_pwrbar {
+                (0..shape.frames.len()).collect()
+            } else {
+                vec![0]
             };
-            let tex_name = format!("sidebar_{}", src_name.to_ascii_lowercase());
-            let handle = ctx.load_texture(tex_name, image, opts.clone());
-            self.dims
-                .insert(hires.to_string(), (shape.width as usize, shape.height as usize));
-            self.textures.insert(hires.to_string(), handle);
+            for &frame_idx in &frames_to_register {
+                let Some(image) = shape_frame_to_image(&shape, frame_idx, palette) else {
+                    continue;
+                };
+                let tex_name = if is_button || is_pwrbar {
+                    format!("sidebar_{}_f{}", src_name.to_ascii_lowercase(), frame_idx)
+                } else {
+                    format!("sidebar_{}", src_name.to_ascii_lowercase())
+                };
+                let handle = ctx.load_texture(tex_name, image, opts.clone());
+                if frame_idx == 0 {
+                    self.dims
+                        .insert(hires.to_string(), (shape.width as usize, shape.height as usize));
+                }
+                if is_button || is_pwrbar {
+                    self.textures.insert(
+                        format!("{}_f{}", hires, frame_idx),
+                        handle,
+                    );
+                } else {
+                    self.textures.insert(hires.to_string(), handle);
+                }
+            }
         }
+    }
+
+    /// Draw a specific frame of a multi-frame asset (e.g. PWRBAR).
+    fn draw_asset_frame(&self, painter: &Painter, key: &str, frame: usize, pos: Pos2) {
+        let tex_key = format!("{}_f{}", key, frame);
+        let (Some(tex), Some(&(w, h))) = (self.textures.get(&tex_key), self.dims.get(key)) else {
+            return;
+        };
+        if w == 0 || h == 0 {
+            return;
+        }
+        let rect = Rect::from_min_size(pos, Vec2::new(w as f32, h as f32));
+        let uv = Rect::from_min_max(Pos2::ZERO, Pos2::new(1.0, 1.0));
+        painter.image(tex.id(), rect, uv, Color32::WHITE);
     }
 
     fn draw_asset(&self, painter: &Painter, key: &str, pos: Pos2) {
@@ -226,6 +542,27 @@ impl SidebarState {
         let rect = Rect::from_min_size(pos, Vec2::new(w as f32, h as f32));
         let uv = Rect::from_min_max(Pos2::ZERO, Pos2::new(1.0, 1.0));
         painter.image(tex.id(), rect, uv, Color32::WHITE);
+    }
+
+    fn draw_button_frame(&self, painter: &Painter, btn: SidebarButton, pos: Pos2, frame: usize, dimmed: bool) {
+        let key = format!("{}_f{}", btn.asset_name(), frame);
+        let Some(tex) = self.textures.get(&key) else {
+            return;
+        };
+        let Some(&(w, h)) = self.dims.get(btn.asset_name()) else {
+            return;
+        };
+        if w == 0 || h == 0 {
+            return;
+        }
+        let rect = Rect::from_min_size(pos, Vec2::new(w as f32, h as f32));
+        let uv = Rect::from_min_max(Pos2::ZERO, Pos2::new(1.0, 1.0));
+        let color = if dimmed {
+            Color32::from_rgba_unmultiplied(255, 255, 255, 128)
+        } else {
+            Color32::WHITE
+        };
+        painter.image(tex.id(), rect, uv, color);
     }
 
     /// True when the power-bar SHP probed a hit in UPDATEC/CONQUER.
@@ -248,6 +585,9 @@ pub fn paint_sidebar(
     game: Game,
     game_dir: &Path,
 ) {
+    if !state.visible {
+        return;
+    }
     state.ensure_loaded(ctx, palette, game, game_dir);
     let origin = rect.min;
     // Panel backplates: HSIDE1 (top, 118px) then HSIDE2 below it.
@@ -257,23 +597,32 @@ pub fn paint_sidebar(
         HIRES_HSIDE2,
         Pos2::new(origin.x, origin.y + 118.0),
     );
-    // Repair/Sell/Map buttons frame 0 (vendor x offsets from SideX).
-    state.draw_asset(painter, HIRES_HREPAIR, Pos2::new(origin.x + 4.0, origin.y));
-    state.draw_asset(painter, HIRES_HSELL, Pos2::new(origin.x + 57.0, origin.y));
-    state.draw_asset(painter, HIRES_HMAP, Pos2::new(origin.x + 110.0, origin.y));
-    // Power bar: static frame only when PWRBAR.SHP/HPOWER.SHP probed.
+    // Repair/Upgrade/Zoom buttons: frame per state.
+    for btn in SidebarButton::IDS {
+        let b = state.button(btn);
+        let frame = btn.frame_for(b.state);
+        let dimmed = b.state == ButtonState::Disabled && !btn.has_disabled_frame();
+        state.draw_button_frame(painter, btn, Pos2::new(origin.x + btn.x_offset(), origin.y), frame, dimmed);
+    }
+    // Power bar: draw unfilled section (frames 0/1) + filled section
+    // (frame 2+0) + drain threshold marker (HPOWER frame 0). Static
+    // levels: power_height=0, drain_height=0. PWRBAR missing = empty track.
+    let pow_x = origin.x + POW_WIDTH_PX;
+    let pow_y = origin.y + TOP_HEIGHT_PX;
+    let pow_height = (rect.bottom() - pow_y).max(0.0);
+    let bottom = pow_y + pow_height - 1.0;
     if state.textures.contains_key(HIRES_PWRBAR) {
-        state.draw_asset(
-            painter,
-            HIRES_PWRBAR,
-            Pos2::new(origin.x + POW_WIDTH_PX, origin.y + TOP_HEIGHT_PX),
-        );
-    } else if state.textures.contains_key(HIRES_HPOWER) {
-        state.draw_asset(
-            painter,
-            HIRES_HPOWER,
-            Pos2::new(origin.x + POW_WIDTH_PX, origin.y + TOP_HEIGHT_PX),
-        );
+        // Unfilled section (frame 0).
+        state.draw_asset_frame(painter, HIRES_PWRBAR, 0, Pos2::new(pow_x, pow_y));
+        // Filled section (frame 2 = color 0, green).
+        if state.power.power_height > 0 {
+            state.draw_asset_frame(painter, HIRES_PWRBAR, 2, Pos2::new(pow_x, bottom - state.power.power_height as f32));
+        }
+    }
+    // Drain threshold marker (HPOWER frame 0) at drain threshold.
+    if state.textures.contains_key(HIRES_HPOWER) {
+        let marker_y = bottom - state.power.drain_height as f32 + 1.0;
+        state.draw_asset(painter, HIRES_HPOWER, Pos2::new(pow_x, marker_y));
     }
     // Cameo strips: blank 2x4 slots on HSTRIP backplates + scroll buttons.
     let (col0, col1) = column_x(origin.x, rect.width());

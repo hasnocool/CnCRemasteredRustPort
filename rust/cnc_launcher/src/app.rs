@@ -756,6 +756,14 @@ impl LauncherApp {
             let game = map_screen.game;
             let game_dir = map_screen.game_dir.clone();
             let sidebar_state = map_screen.sidebar();
+            if sidebar_state.visible {
+                // Background gadget swallows clicks (Help_Text NONE, normal mouse).
+                let _bg = ui.interact(
+                    sidebar_rect,
+                    ui.id().with("sidebar_background"),
+                    egui::Sense::click(),
+                );
+            }
             sidebar::paint_sidebar(
                 ctx,
                 ui.painter(),
@@ -765,6 +773,49 @@ impl LauncherApp {
                 game,
                 &game_dir,
             );
+            if sidebar_state.visible {
+                for btn in sidebar::SidebarButton::IDS {
+                    let rect = sidebar::button_rect(sidebar_rect.min.x, sidebar_rect.min.y, btn);
+                    let resp = ui.interact(
+                        rect,
+                        ui.id().with(format!("sidebar_button_{:?}", btn)),
+                        egui::Sense::click(),
+                    );
+                    if resp.clicked() {
+                        sidebar_state.toggle_button(btn);
+                    }
+                }
+                // Strip scroll buttons (STRIPUP/STRIPDN).
+                let (col0, col1) = sidebar::column_x(sidebar_rect.min.x, sidebar_rect.width());
+                let col_y = sidebar_rect.min.y + sidebar::TOP_HEIGHT_PX + 1.0;
+                let btn_y = col_y + 192.0;
+                for (col_idx, col_x) in [col0, col1].iter().enumerate() {
+                    let up_rect = Rect::from_min_size(
+                        Pos2::new(*col_x, btn_y),
+                        Vec2::new(sidebar::STRIP_BUTTON_WIDTH_PX, sidebar::STRIP_BUTTON_HEIGHT_PX),
+                    );
+                    let up_resp = ui.interact(
+                        up_rect,
+                        ui.id().with(format!("sidebar_strip_up_{col_idx}")),
+                        egui::Sense::click(),
+                    );
+                    if up_resp.clicked() {
+                        sidebar_state.click_strip_button(col_idx, true);
+                    }
+                    let dn_rect = Rect::from_min_size(
+                        Pos2::new(*col_x + 32.0, btn_y),
+                        Vec2::new(sidebar::STRIP_BUTTON_WIDTH_PX, sidebar::STRIP_BUTTON_HEIGHT_PX),
+                    );
+                    let dn_resp = ui.interact(
+                        dn_rect,
+                        ui.id().with(format!("sidebar_strip_dn_{col_idx}")),
+                        egui::Sense::click(),
+                    );
+                    if dn_resp.clicked() {
+                        sidebar_state.click_strip_button(col_idx, false);
+                    }
+                }
+            }
         }
 
         self.paint_version(ui);
@@ -805,6 +856,29 @@ impl eframe::App for LauncherApp {
         }
         if ctx.input(|i| i.key_pressed(egui::Key::Escape)) {
             self.launcher.back();
+        }
+        // Tab toggles sidebar visibility (Activate(-1)).
+        if ctx.input(|i| i.key_pressed(egui::Key::Tab)) {
+            if let Some(Ok(map_screen)) = &mut self.map {
+                map_screen.sidebar().toggle_visibility();
+            }
+        }
+        // KN_UP/KN_DOWN scroll both sidebar columns.
+        if ctx.input(|i| i.key_pressed(egui::Key::ArrowUp)) {
+            if let Some(Ok(map_screen)) = &mut self.map {
+                map_screen.sidebar().scroll_both(true);
+            }
+        }
+        if ctx.input(|i| i.key_pressed(egui::Key::ArrowDown)) {
+            if let Some(Ok(map_screen)) = &mut self.map {
+                map_screen.sidebar().scroll_both(false);
+            }
+        }
+        // Tick scroll/power state machines each frame.
+        if let Some(Ok(map_screen)) = &mut self.map {
+            let sb = map_screen.sidebar();
+            sb.tick_scroll();
+            sb.tick_power();
         }
         self.launcher.tick();
 
