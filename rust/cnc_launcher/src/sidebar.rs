@@ -106,6 +106,9 @@ pub const HIRES_HSTRIPUP: &str = "HSTRIPUP.SHP";
 pub const HIRES_HSTRIPDN: &str = "HSTRIPDN.SHP";
 pub const HIRES_HPOWER: &str = "HPOWER.SHP";
 pub const HIRES_PWRBAR: &str = "PWRBAR.SHP";
+pub const HIRES_IONICON: &str = "IONICNH.SHP";
+pub const HIRES_ATOMICON: &str = "ATOMICNH.SHP";
+pub const HIRES_BOMBICON: &str = "BOMBICNH.SHP";
 
 /// Base (320x200) fallback asset names (CONQUER.MIX). Spec §3.
 pub const BASE_STRIP: &str = "STRIP.SHP";
@@ -129,6 +132,9 @@ const SIDEBAR_ASSETS: &[(&str, Option<&str>)] = &[
     (HIRES_HSTRIPDN, Some(BASE_STRIPDN)),
     (HIRES_PWRBAR, None),
     (HIRES_HPOWER, None),
+    (HIRES_IONICON, Some(BASE_IONICON)),
+    (HIRES_ATOMICON, Some(BASE_ATOMICON)),
+    (HIRES_BOMBICON, Some(BASE_BOMBICON)),
 ];
 
 /// Button state per vendor `ShapeButtonClass`.
@@ -634,6 +640,17 @@ pub fn paint_sidebar(
         state.draw_asset(painter, HIRES_HSTRIPUP, Pos2::new(col_x, btn_y));
         state.draw_asset(painter, HIRES_HSTRIPDN, Pos2::new(col_x + 32.0, btn_y));
     }
+    // Special-weapon icons (static, no sim): Column[0] buildings = ION,
+    // Column[1] units = ATOM/BOMB. Drawn at the top of each strip.
+    let special_icons = [HIRES_IONICON, HIRES_ATOMICON, HIRES_BOMBICON];
+    let col_icons: [&[usize]; 2] = [&[0], &[1, 2]];
+    for (col_idx, col_x) in [col0, col1].iter().enumerate() {
+        for &icon_idx in col_icons[col_idx] {
+            let icon = special_icons[icon_idx];
+            let icon_y = col_y + 4.0 + (icon_idx as f32 * 24.0);
+            state.draw_asset(painter, icon, Pos2::new(col_x + 16.0, icon_y));
+        }
+    }
 }
 
 #[cfg(test)]
@@ -679,6 +696,22 @@ mod tests {
     /// HPOWER.SHP in UPDATEC.MIX / CONQUER.MIX? Prints HIT/MISS per
     /// name; both ways pass (miss = empty power track, hit = static
     /// frame painted). Gated on the install being present.
+    #[test]
+    fn probe_special_icons() {
+        let install = std::path::Path::new("/home/hyperion/.local/share/Steam/steamapps/common/CnCRemastered");
+        if !install.exists() { println!("absent"); return; }
+        let mut opened = Vec::new();
+        for name in ["UPDATEC.MIX", "CONQUER.MIX"] {
+            if let Ok(mix) = crate::objects::open_data_mix(install, Game::TiberianDawn, name) { opened.push((name, mix)); }
+        }
+        for shp in ["IONICON.SHP","ATOMICON.SHP","BOMBICON.SHP","IONICNH.SHP","ATOMICNH.SHP","BOMBICNH.SHP"] {
+            match crate::objects::probe_mixes(&opened, shp) {
+                Ok((n, b)) => println!("HIT {shp} in {n} ({} bytes)", b.len()),
+                Err(t) => println!("MISS {shp}: {}", t.join("; ")),
+            }
+        }
+    }
+
     #[test]
     fn probe_pwrbar() {
         let install = std::path::Path::new(
