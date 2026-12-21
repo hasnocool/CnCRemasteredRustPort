@@ -29,6 +29,9 @@ cnc_dllinterface_td = { path = "../cnc_dllinterface_td" }
 # Map-to-RGBA render path (Wave R0.1): sibling readers from the
 # cnc-asset-tools workspace (vendor-free chains: map->lcw,
 # tileset->imaging).
-cnc-map = { path = "../../../cnc-asset-tools/crates/map" }
-cnc-tileset = { path = "../../../cnc-asset-tools/crates/tileset" }
+cnc-map = { path = "../../../../cnc-asset-tools/crates/map" }
+cnc-tileset = { path = "../../../../cnc-asset-tools/crates/tileset" }
+# cnc-shp: vendor-free chain (shp->lcw, imaging) — same vendor-free
+# sibling chain as map/tileset. Worktree depth: FOUR ../ segments.
+cnc-shp = { path = "../../../../cnc-asset-tools/crates/shp" }
 cnc_mixfile_td = { path = "../cnc_mixfile_td" }

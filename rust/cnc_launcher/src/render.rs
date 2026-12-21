@@ -32,6 +32,32 @@ use cnc_mixfile_td::MixFile;
 use std::collections::HashMap;
 use std::path::Path;
 
+/// One object in the merged ground-layer pass: a resolved structure,
+/// unit, or infantry. Sorted by (cy asc, cx asc) per the vendor's
+/// `LayerClass::Sort` (`displaystub.cpp:401-413`).
+enum MergedObject<'a> {
+    Structure(&'a crate::objects::ResolvedStructure),
+    Unit(&'a crate::units::ResolvedUnit),
+    Infantry(&'a crate::infantry::ResolvedInfantry),
+}
+
+impl<'a> MergedObject<'a> {
+    fn cx(&self) -> u32 {
+        match self {
+            MergedObject::Structure(s) => s.cx,
+            MergedObject::Unit(u) => u.cx,
+            MergedObject::Infantry(i) => i.cx,
+        }
+    }
+    fn cy(&self) -> u32 {
+        match self {
+            MergedObject::Structure(s) => s.cy,
+            MergedObject::Unit(u) => u.cy,
+            MergedObject::Infantry(i) => i.cy,
+        }
+    }
+}
+
 /// One rendered map frame: tightly packed RGBA8, rows top-down.
 ///
 /// `blobs_decoded` is the number of distinct theater tileset blobs the
@@ -107,6 +133,8 @@ pub fn render_map_rgba(game: Game, scenario: &Path, game_dir: &Path) -> Result<M
     // Lazy blob cache: blob name (ini_name + theater suffix) -> decoded
     // tileset. Only templates actually referenced by map cells decode.
     let mut cache: HashMap<String, cnc_tileset::Tileset> = HashMap::new();
+    let objects = crate::scenario::load_scenario_objects(scenario)
+        .map_err(|e| format!("scenario {}: {e}", scenario.display()))?;
     compose(
         width,
         height,
@@ -120,6 +148,7 @@ pub fn render_map_rgba(game: Game, scenario: &Path, game_dir: &Path) -> Result<M
         grid_w,
         &mut cache,
         &palette,
+        &objects,
     )
 }
 
@@ -157,7 +186,7 @@ fn scenario_cells(map_file: &cnc_map::MapFile, scenario: &Path) -> Result<Vec<u1
 
 /// Locate and decode the theater palette (256 x RGB, 6-bit DOS values)
 /// from the install's loose `.PAL` files.
-fn load_palette(game: Game, game_dir: &Path, theater: &str) -> Result<[u8; 768], String> {
+pub(crate) fn load_palette(game: Game, game_dir: &Path, theater: &str) -> Result<[u8; 768], String> {
     let data_root = match game {
         Game::RedAlert => "RED_ALERT",
         Game::TiberianDawn => "TIBERIAN_DAWN",
@@ -432,6 +461,7 @@ fn compose(
     grid_w: u32,
     cache: &mut HashMap<String, cnc_tileset::Tileset>,
     palette: &[u8; 768],
+    objects: &crate::scenario::ScenarioObjects,
 ) -> Result<MapFrame, String> {
     let data_root = match game {
         Game::RedAlert => "RED_ALERT",
@@ -511,6 +541,136 @@ fn compose(
             )?;
         }
     }
+
+    // Objects draw over terrain in ONE merged ground-layer pass, sorted
+    // by (cy asc, cx asc) — the vendor's `LayerClass::Sort`
+    // (`displaystub.cpp:401-413`, `Coord_Y(a) > Coord_Y(b) ||
+    // (Coord_Y(a) == Coord_Y(b) && Coord_X(a) > Coord_X(b))`). TD only
+    // this wave; RA rendering is blocked on the Blowfish key lane, and
+    // its structure SHPs live in encrypted mixes.
+    if game == Game::TiberianDawn {
+        let (structures, mut structure_warnings) =
+            crate::objects::resolve_structures(objects, grid_w, theater);
+        let (units, mut unit_warnings) = crate::units::resolve_units(objects, grid_w);
+        let (infantry, mut infantry_warnings) =
+            crate::infantry::resolve_infantry(objects, grid_w);
+
+        let mut merged: Vec<MergedObject> = Vec::new();
+        for st in &structures {
+            merged.push(MergedObject::Structure(st));
+        }
+        for u in &units {
+            merged.push(MergedObject::Unit(u));
+        }
+        for i in &infantry {
+            merged.push(MergedObject::Infantry(i));
+        }
+        // Vendor `LayerClass::Sort`: ascending by center Y, then center X.
+        merged.sort_by(|a, b| (a.cy(), a.cx()).cmp(&(b.cy(), b.cx())));
+
+        let opened = crate::objects::open_all_mixes(
+            game_dir,
+            game,
+            theater,
+            &["CONQUER.MIX", "GENERAL.MIX", "CCLOCAL.MIX", "UPDATEC.MIX", "LOCAL.MIX"],
+        )?;
+        let mut shape_cache: HashMap<String, cnc_shp::Shape> = HashMap::new();
+        let mut structure_hits: Vec<(String, &'static str)> = Vec::new();
+        let mut unit_hits: Vec<(String, &'static str)> = Vec::new();
+        let mut infantry_hits: Vec<(String, &'static str)> = Vec::new();
+        for obj in &merged {
+            match obj {
+                MergedObject::Structure(st) => {
+                    match crate::objects::draw_one_structure(
+                        &mut rgba,
+                        out_w,
+                        out_h,
+                        st,
+                        &opened,
+                        &mut shape_cache,
+                        palette,
+                    )? {
+                        Some(mix_name) => structure_hits.push((st.shp_name.clone(), mix_name)),
+                        None => structure_warnings.push(
+                            crate::objects::StructureWarning::MissingShape {
+                                index: st.index,
+                                shp: st.shp_name.clone(),
+                            },
+                        ),
+                    }
+                }
+                MergedObject::Unit(u) => {
+                    match crate::units::draw_one_unit(
+                        &mut rgba,
+                        out_w,
+                        out_h,
+                        u,
+                        &opened,
+                        &mut shape_cache,
+                        palette,
+                    )? {
+                        Some(mix_name) => unit_hits.push((u.shp_name.clone(), mix_name)),
+                        None => unit_warnings.push(
+                            crate::units::UnitWarning::MissingShape {
+                                index: u.index,
+                                shp: u.shp_name.clone(),
+                            },
+                        ),
+                    }
+                }
+                MergedObject::Infantry(i) => {
+                    match crate::infantry::draw_one_infantry(
+                        &mut rgba,
+                        out_w,
+                        out_h,
+                        i,
+                        &opened,
+                        &mut shape_cache,
+                        palette,
+                    )? {
+                        Some(mix_name) => infantry_hits.push((i.shp_name.clone(), mix_name)),
+                        None => infantry_warnings.push(
+                            crate::infantry::InfantryWarning::MissingShape {
+                                index: i.index,
+                                shp: i.shp_name.clone(),
+                            },
+                        ),
+                    }
+                }
+            }
+        }
+        for w in &structure_warnings {
+            eprintln!("structure warning: {w:?}");
+        }
+        for w in &unit_warnings {
+            eprintln!("unit warning: {w:?}");
+        }
+        for w in &infantry_warnings {
+            eprintln!("infantry warning: {w:?}");
+        }
+        if !structure_hits.is_empty() {
+            let mut rows: Vec<_> = structure_hits.iter().collect();
+            rows.sort();
+            for (shp, mix) in rows {
+                eprintln!("structure mix hit: {shp} <- {mix}");
+            }
+        }
+        if !unit_hits.is_empty() {
+            let mut rows: Vec<_> = unit_hits.iter().collect();
+            rows.sort();
+            for (shp, mix) in rows {
+                eprintln!("unit mix hit: {shp} <- {mix}");
+            }
+        }
+        if !infantry_hits.is_empty() {
+            let mut rows: Vec<_> = infantry_hits.iter().collect();
+            rows.sort();
+            for (shp, mix) in rows {
+                eprintln!("infantry mix hit: {shp} <- {mix}");
+            }
+        }
+    }
+
     Ok(MapFrame {
         width: out_w,
         height: out_h,
@@ -521,7 +681,7 @@ fn compose(
 
 /// Expand 6-bit DOS palette components to 8-bit (`v << 2`, the classic
 /// low-bit replication `v | v >> 6` collapses to the same high bits).
-fn palette_rgb(palette: &[u8; 768], index: u8) -> (u8, u8, u8) {
+pub(crate) fn palette_rgb(palette: &[u8; 768], index: u8) -> (u8, u8, u8) {
     let o = index as usize * 3;
     let scale = |v: u8| v << 2 | v >> 6;
     (
@@ -535,6 +695,50 @@ fn palette_rgb(palette: &[u8; 768], index: u8) -> (u8, u8, u8) {
 mod tests {
     use super::*;
     use std::path::PathBuf;
+
+    #[test]
+    fn merged_object_sort_is_cy_then_cx_ascending() {
+        // Vendor `LayerClass::Sort` (displaystub.cpp:401-413): ascending
+        // by center Y, then center X.
+        let st = crate::objects::ResolvedStructure {
+            index: 0,
+            shp_name: "A".into(),
+            cx: 5,
+            cy: 3,
+            size: crate::objects::BSize::S11,
+            remap: crate::objects::RemapDecision::Identity,
+        };
+        let st2 = crate::objects::ResolvedStructure {
+            index: 1,
+            shp_name: "B".into(),
+            cx: 2,
+            cy: 3,
+            size: crate::objects::BSize::S11,
+            remap: crate::objects::RemapDecision::Identity,
+        };
+        let st3 = crate::objects::ResolvedStructure {
+            index: 2,
+            shp_name: "C".into(),
+            cx: 9,
+            cy: 1,
+            size: crate::objects::BSize::S11,
+            remap: crate::objects::RemapDecision::Identity,
+        };
+        let mut merged = vec![
+            MergedObject::Structure(&st),
+            MergedObject::Structure(&st2),
+            MergedObject::Structure(&st3),
+        ];
+        merged.sort_by(|a, b| (a.cy(), a.cx()).cmp(&(b.cy(), b.cx())));
+        let order: Vec<&str> = merged
+            .iter()
+            .map(|m| match m {
+                MergedObject::Structure(s) => s.shp_name.as_str(),
+                _ => unreachable!(),
+            })
+            .collect();
+        assert_eq!(order, vec!["C", "B", "A"]);
+    }
 
     const INI: &str = "\
 [Basic]\n\

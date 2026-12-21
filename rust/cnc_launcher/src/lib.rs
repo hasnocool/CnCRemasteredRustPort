@@ -23,7 +23,12 @@
 //! instead of faking success. A user-supplied C&C Remastered install
 //! for scenario maps is not wired in yet.
 
+pub mod infantry;
+pub mod objects;
+pub mod units;
 pub mod render;
+pub mod sidebar;
+pub mod scenario;
 pub mod templates;
 
 /// Which game the launcher is hosting menus for.

@@ -14,7 +14,7 @@
 mod app;
 
 use app::{LauncherApp, MapConfig};
-use cnc_launcher::Launcher;
+use cnc_launcher::{Game, Launcher};
 use std::path::PathBuf;
 
 /// Steam C&C Remastered install, used as the default game dir when
@@ -119,10 +119,28 @@ fn main() -> eframe::Result<()> {
         }),
         None => Launcher::new(),
     };
-    let title = launcher
-        .current_game()
-        .map(|g| g.window_title().to_string())
-        .unwrap_or_else(|| "C&C Launcher".to_string());
+    let title = match &map_config.map {
+        Some(map) => match cnc_map::load(map) {
+            Ok(map_file) => {
+                let game = if map_file.bin_cells.is_some() {
+                    Game::TiberianDawn
+                } else if map_file.map_pack.is_some() {
+                    Game::RedAlert
+                } else {
+                    Game::TiberianDawn
+                };
+                game.window_title().to_string()
+            }
+            Err(_) => launcher
+                .current_game()
+                .map(|g| g.window_title().to_string())
+                .unwrap_or_else(|| "C&C Launcher".to_string()),
+        },
+        None => launcher
+            .current_game()
+            .map(|g| g.window_title().to_string())
+            .unwrap_or_else(|| "C&C Launcher".to_string()),
+    };
 
     let options = eframe::NativeOptions {
         renderer: eframe::Renderer::Wgpu,
