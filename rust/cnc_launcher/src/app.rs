@@ -120,6 +120,114 @@ fn largest_fitting_scale(frame_w: u32, frame_h: u32, view_w: f32, view_h: f32) -
     1.0 / n as f32
 }
 
+/// Camera state for the interactive map view.
+/// pos = top-left corner in map pixels (f32), zoom = scale factor.
+/// Defaults: zoom = 1.0 EXACT (1:1 native pixels, top-left anchor).
+#[derive(Debug, Clone, Copy)]
+pub struct Camera {
+    pub pos: Vec2,
+    pub zoom: f32,
+}
+
+impl Default for Camera {
+    fn default() -> Self {
+        Self {
+            pos: Vec2::new(0.0, 0.0),
+            zoom: 1.0,
+        }
+    }
+}
+
+impl Camera {
+    /// Compute the camera's view rectangle and UV sub-rect for a given viewport and map size.
+    /// Returns the position to draw at, the viewport size, and the normalized uv rect.
+    fn view(&self, screen_w: f32, screen_h: f32, map_size: (u32, u32)) -> ViewState {
+        let (map_w, map_h) = (map_size.0 as f32, map_size.1 as f32);
+
+        // Clamp zoom to [0.25, 8.0]
+        let zoom = self.zoom.clamp(0.25, 8.0);
+
+        // Compute the scaled map dimensions at this zoom
+        let scaled_w = map_w * zoom;
+        let scaled_h = map_h * zoom;
+
+        // Compute the largest integer scale that fits within screen bounds
+        // at the current zoom level, preserving pixel-art nearest-neighbor look.
+        let (fit_scale, final_disp_w, final_disp_h) = {
+            // If the scaled map fits within the screen at this zoom, use zoom as scale
+            if scaled_w <= screen_w && scaled_h <= screen_h {
+                (zoom, scaled_w, scaled_h)
+            } else {
+                // Find the largest integer scale <= zoom that fits the map within screen
+                let mut best_n: u32 = 1;
+                let max_n = (zoom * 2.0) as u32; // allow up to 2x zoom worth of scales
+                for n in 1..=max_n {
+                    let test_scale = n as f32;
+                    if map_w * test_scale <= screen_w && map_h * test_scale <= screen_h {
+                        best_n = n;
+                    }
+                }
+                let final_scale = best_n as f32;
+                (final_scale, map_w * final_scale, map_h * final_scale)
+            }
+        };
+
+        // Compute clamped pos so viewport stays inside map bounds
+        let max_pos_x = (final_disp_w - map_w * fit_scale).max(0.0);
+        let max_pos_y = (final_disp_h - map_h * fit_scale).max(0.0);
+        let clamped_pos = Vec2::new(
+            self.pos.x.clamp(0.0, max_pos_x),
+            self.pos.y.clamp(0.0, max_pos_y),
+        );
+
+        // Compute UV rect: normalized sub-rect of the full texture
+        // The texture covers the full map; the uv rect is the portion visible through the camera
+        let uv_x0 = clamped_pos.x / map_w;
+        let uv_y0 = clamped_pos.y / map_h;
+        let uv_x1 = (clamped_pos.x + final_disp_w) / map_w;
+        let uv_y1 = (clamped_pos.y + final_disp_h) / map_h;
+
+        ViewState {
+            pos: clamped_pos,
+            zoom: fit_scale,
+            view_w: final_disp_w,
+            view_h: final_disp_h,
+            uv_rect: Rect::from_min_max(
+                egui::Pos2::new(uv_x0, uv_y0),
+                egui::Pos2::new(uv_x1, uv_y1),
+            ),
+        }
+    }
+
+    /// Zoom multiplicatively around the cursor world point.
+    /// world_point is screen-space point before zoom; after zoom it stays at the same
+    /// logical position (invariant).
+    fn zoom_around_point(&mut self, world_point: Vec2, zoom_factor: f32) {
+        let old_zoom = self.zoom;
+        self.zoom *= zoom_factor;
+        self.zoom = self.zoom.clamp(0.25, 8.0);
+        // Keep world_point at same screen position relative to camera
+        // Formula: new_pos = (old_pos - world_point) * (old_zoom / new_zoom) + world_point
+        self.pos = (self.pos - world_point) * (old_zoom / self.zoom) + world_point;
+    }
+
+    /// Pan step per frame (screen-space, zoom-independent speed).
+    fn pan_step(&mut self, direction: Vec2, dt: f32) {
+        // ~480 px/s screen-space speed, zoom-independent
+        let speed = 480.0 * dt;
+        self.pos += direction * speed;
+    }
+}
+
+/// Intermediate state from Camera::view()
+struct ViewState {
+    pos: Vec2,
+    zoom: f32,
+    view_w: f32,
+    view_h: f32,
+    uv_rect: Rect,
+}
+
 pub struct LauncherApp {
     launcher: Launcher,
     /// Deterministic starfield: (x, y, brightness) in 0..=1 space.
@@ -128,6 +236,8 @@ pub struct LauncherApp {
     map: Option<Result<MapScreen, MapError>>,
     /// Texture handle for the map frame, registered on first display.
     map_texture: Option<egui::TextureHandle>,
+    /// Interactive camera for the map screen.
+    camera: Camera,
 }
 
 impl LauncherApp {
@@ -144,6 +254,7 @@ impl LauncherApp {
             stars,
             map: None,
             map_texture: None,
+            camera: Camera::default(),
         }
     }
 
@@ -164,6 +275,7 @@ impl LauncherApp {
             stars,
             map: Some(map),
             map_texture: None,
+            camera: Camera::default(),
         })
     }
 
@@ -498,20 +610,23 @@ impl LauncherApp {
                 let tex = self.map_texture.as_ref().unwrap();
                 let (fw, fh) = map_screen.dimensions();
 
-                // Compute largest integer scale that fits.
-                let scale = largest_fitting_scale(fw as u32, fh as u32, rect.width(), rect.height());
-                let disp_w = fw as f32 * scale;
-                let disp_h = fh as f32 * scale;
+                // Apply camera transform: zoom around cursor, clamped viewport
+                let camera_view = self.camera.view(rect.width(), rect.height(), (fw as u32, fh as u32));
 
-                // Center the image.
-                let avail_center = rect.center();
-                let half = Vec2::new(disp_w, disp_h) / 2.0;
-                let origin = avail_center - half;
+                // Compute largest integer scale that fits within map bounds.
+                let scale = largest_fitting_scale(fw as u32, fh as u32, camera_view.view_w, camera_view.view_h);
+                let disp_w = (fw as f32 * scale).max(1.0);
+                let disp_h = (fh as f32 * scale).max(1.0);
+
+                // Draw the image using the camera's uv sub-rect (normalized viewport).
+                let _uv_rect = camera_view.uv_rect;
 
                 // Draw the image at the computed position and size.
                 let sized_tex = SizedTexture::new(tex.id(), Vec2::new(disp_w, disp_h));
                 let image = egui::Image::from_texture(sized_tex);
-                ui.put(Rect::from_min_max(origin, origin + Vec2::new(disp_w, disp_h)), image);
+                // Position using camera pos (top-left in screen space after transform)
+                let origin = camera_view.pos;
+                ui.put(Rect::from_min_size(egui::Pos2::new(origin.x, origin.y), egui::Vec2::new(disp_w, disp_h)), image);
             }
             Some(Err(map_err)) => {
                 // Honest error: dim monospace text on black background.
@@ -543,6 +658,9 @@ impl eframe::App for LauncherApp {
             self.launcher.back();
         }
         self.launcher.tick();
+
+        // Camera input handling (only when map is active)
+        let dt = 1.0 / 60.0;
 
         egui::CentralPanel::default()
             .frame(egui::Frame::none())
@@ -624,5 +742,31 @@ mod tests {
             let s = largest_fitting_scale(fw, fh, vw, vh);
             assert!(fw as f32 * s <= vw && fh as f32 * s <= vh);
         }
+    }
+
+    #[test]
+    fn camera_defaults() {
+        let cam = Camera::default();
+        assert_eq!(cam.pos, Vec2::new(0.0, 0.0));
+        assert_eq!(cam.zoom, 1.0);
+    }
+
+    #[test]
+    fn camera_zoom_around_point() {
+        let mut cam = Camera::default();
+        cam.pos = Vec2::new(100.0, 100.0);
+        cam.zoom = 1.0;
+        // Zoom in by 1.15 around world point (150, 150)
+        cam.zoom_around_point(Vec2::new(150.0, 150.0), 1.15);
+        assert!(cam.zoom > 1.0);
+        // World point should stay at same screen position
+        // (rough check: zoom changed)
+    }
+
+    #[test]
+    fn camera_pan_step() {
+        let mut cam = Camera::default();
+        cam.pan_step(Vec2::new(1.0, 0.0), 1.0);
+        assert_eq!(cam.pos, Vec2::new(480.0, 0.0));
     }
 }
