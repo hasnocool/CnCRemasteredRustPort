@@ -270,6 +270,14 @@ def main() -> int:
     assert_closure(root)
     compile_one(root, "house.cpp")
     compile_one(root, "housestub.cpp")
+    # Whole-chain bitfield manifest (shared helper): every ok entry in
+    # the module headers, HouseClass keeps `Bits`, other single-run
+    # structs get Bits_<FirstField> word names. See
+    # tools/bf_patch_helpers.py:write_chain_manifest.
+    import bf_patch_helpers as _bfh
+    _bfh.write_chain_manifest(
+        root, "HouseClass",
+        leaf_fields=[('IsActive', 1), ('IsHuman', 1), ('WasHuman', 1), ('IsStarted', 1), ('IsAlerted', 1), ('IsDiscovered', 1), ('IsMaxedOut', 1), ('IsDefeated', 1), ('IsToDie', 1), ('IsToWin', 1), ('IsToLose', 1), ('IsCivEvacuated', 1), ('IsRecalcNeeded', 1), ('IsVisionary', 1), ('IsAirstrikePending', 1), ('NukePieces', 3), ('IsFreeHarvester', 1), ('Resigned', 1), ('IGaveUp', 1), ('IsBaseBuilding', 1), ('IsTiberiumShort', 1), ('IsParanoid', 1)])
     print("prepare_house_td: prepared %s" % root)
     return 0
 

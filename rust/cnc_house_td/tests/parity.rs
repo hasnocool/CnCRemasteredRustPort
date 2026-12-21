@@ -78,7 +78,7 @@ fn money_spend_refund_harvest() {
     h.raw.Capacity = 1000;
     unsafe { HouseClass::Harvested(&mut h.raw, 700) };
     assert_eq!(h.raw.Tiberium, 1000);
-    assert_eq!(h.raw.IsMaxedOut, 1);
+    assert_eq!(h.raw.get_IsMaxedOut(), 1);
     assert_eq!(h.raw.HarvestedCredits, 700);
 }
 
@@ -166,7 +166,7 @@ fn handicap_applies_rule_diff() {
 fn flag_to_win_sets_borrowed_timer() {
     let mut h = new_house(HousesType_HOUSE_GOOD);
     assert!(unsafe { HouseClass::Flag_To_Win(&mut h.raw) });
-    assert_eq!(h.raw.IsToWin, 1);
+    assert_eq!(h.raw.get_IsToWin(), 1);
     // IsV107 is false in the fixture: TICKS_PER_SECOND * 1.
     assert_eq!(h.raw.BorrowedTime.DelayTime, 15);
 }
@@ -260,7 +260,7 @@ fn can_build_and_read_ini() {
     // the shipped body returns true for !IsHuman && GAME_NORMAL, so flip
     // the fixture to a human house to reach the level test.
     let mut human = new_house(HousesType_HOUSE_GOOD);
-    human.raw.IsHuman = 1;
+    human.raw.set_IsHuman(1);
     assert!(!unsafe {
         HouseClass::Can_Build_32(
             &human.raw,
@@ -270,7 +270,7 @@ fn can_build_and_read_ini() {
     });
     unsafe {
         let table = std::cell::LazyCell::force_mut(&mut BuildingTypes_71);
-        table[StructType_STRUCT_REFINERY as usize].IsBuildable = 0;
+        table[StructType_STRUCT_REFINERY as usize].set_IsBuildable(0);
     }
     assert!(!unsafe {
         HouseClass::Can_Build_32(&h.raw, StructType_STRUCT_REFINERY, HousesType_HOUSE_GOOD)

@@ -44,7 +44,7 @@ JSON2
 rm -f infantry_td.raw.rs
 "$cpp2rust" --model=unsafe --dir=. -o infantry_td.raw.rs
 cd "$root"
-python3 tools/normalize_cpp2rust.py cpp/extracted/infantry_td/infantry_td.raw.rs /tmp/cnc_infantry_td.1.rs
+python3 tools/normalize_cpp2rust.py cpp/extracted/infantry_td/infantry_td.raw.rs /tmp/cnc_infantry_td.1.rs --bitfields cpp/extracted/infantry_td/bitfields.json
 python3 tools/patch_infantry_td_output.py /tmp/cnc_infantry_td.1.rs /tmp/cnc_infantry_td.2.rs
 cp /tmp/cnc_infantry_td.2.rs rust/cnc_infantry_td/src/generated.rs
 cp cpp/extracted/infantry_td/infantry_td.raw.rs rust/cnc_infantry_td/generated/infantry_td.raw.rs

@@ -278,6 +278,14 @@ def main() -> int:
     assert_closure(root)
     compile_one(root, "building.cpp")
     compile_one(root, "buildingstub.cpp")
+    # Whole-chain bitfield manifest (shared helper): every ok entry in
+    # the module headers, BuildingClass keeps `Bits`, other single-run
+    # structs get Bits_<FirstField> word names. See
+    # tools/bf_patch_helpers.py:write_chain_manifest.
+    import bf_patch_helpers as _bfh
+    _bfh.write_chain_manifest(
+        root, "BuildingClass",
+        leaf_fields=[('IsReadyToCommence', 1), ('IsRepairing', 1), ('IsWrenchVisible', 1), ('IsGoingToBlow', 1), ('IsSurvivorless', 1), ('IsCharging', 1), ('IsCharged', 1), ('IsCaptured', 1)])
     print("prepare_building_td: prepared %s" % root)
     return 0
 

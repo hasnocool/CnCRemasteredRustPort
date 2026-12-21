@@ -87,14 +87,14 @@ fn ctor_defaults_and_captured() {
     assert_eq!(b.raw.Strength, 400);
     assert_eq!(b.raw.Ammo, 0);
     assert_eq!(b.raw.ActLike, HousesType_HOUSE_GOOD);
-    assert_eq!(b.raw.IsCaptured, 0);
+    assert_eq!(b.raw.get_IsCaptured(), 0);
     // Captured-house flips for HAND/AIRSTRIP (Nod) and WEAP/BARRACKS (GDI).
     let h = Building::new(StructType_STRUCT_HAND, HousesType_HOUSE_GOOD);
     assert_eq!(h.raw.ActLike, HousesType_HOUSE_BAD);
-    assert_eq!(h.raw.IsCaptured, 1);
+    assert_eq!(h.raw.get_IsCaptured(), 1);
     let w = Building::new(StructType_STRUCT_WEAP, HousesType_HOUSE_BAD);
     assert_eq!(w.raw.ActLike, HousesType_HOUSE_GOOD);
-    assert_eq!(w.raw.IsCaptured, 1);
+    assert_eq!(w.raw.get_IsCaptured(), 1);
 }
 
 #[test]

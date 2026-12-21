@@ -27,7 +27,7 @@ JSON2
 rm -f drive.raw.rs
 "$cpp2rust" --model=unsafe --dir=. -o drive.raw.rs
 cd "$root"
-python3 tools/normalize_cpp2rust.py cpp/extracted/drive_td/drive.raw.rs /tmp/cnc_drive_td.1.rs
+python3 tools/normalize_cpp2rust.py cpp/extracted/drive_td/drive.raw.rs /tmp/cnc_drive_td.1.rs --bitfields cpp/extracted/drive_td/bitfields.json
 python3 tools/patch_drive_td_output.py /tmp/cnc_drive_td.1.rs /tmp/cnc_drive_td.2.rs
 cp /tmp/cnc_drive_td.2.rs rust/cnc_drive_td/src/generated.rs
 cp cpp/extracted/drive_td/drive.raw.rs rust/cnc_drive_td/generated/drive.raw.rs

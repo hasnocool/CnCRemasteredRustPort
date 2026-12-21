@@ -106,7 +106,7 @@ impl ObjectClass {
     }
     pub unsafe fn Unlimbo_4(this: *mut Self, coord: u32) -> bool {
         (*this).Coord = coord;
-        (*this).IsInLimbo = 0;
+        (*this).set_IsInLimbo(0);
         true
     }
     pub unsafe fn Unlimbo_5(this: *mut Self, coord: u32, _dir: DirType) -> bool {
@@ -296,10 +296,10 @@ impl SuperClass {
         impatient: VoxType,
         suspend: VoxType,
     ) {
-        (*this).IsPresent = 0;
-        (*this).IsOneTime = 0;
-        (*this).IsReady = 0;
-        (*this).IsSuspended = 0;
+        (*this).set_IsPresent(0);
+        (*this).set_IsOneTime(0);
+        (*this).set_IsReady(0);
+        (*this).set_IsSuspended(0);
         (*this).OldStage = 0;
         (*this).SuspendTime = 0;
         (*this).VoxRecharge = VoxType_VOX_NONE;
@@ -309,11 +309,11 @@ impl SuperClass {
         (*this).RechargeTime = recharge;
     }
     pub unsafe fn Suspend(this: *mut Self, on: bool) -> bool {
-        (*this).IsSuspended = on as u32;
+        (*this).set_IsSuspended(on as u32);
         on
     }
     pub unsafe fn Enable(this: *mut Self, _onetime: bool, _player: bool, _quiet: bool) -> bool {
-        (*this).IsPresent = 1;
+        (*this).set_IsPresent(1);
         true
     }
     pub unsafe fn Forced_Charge(_this: *mut Self, _player: bool) {}
@@ -321,7 +321,7 @@ impl SuperClass {
         false
     }
     pub unsafe fn Remove(this: *mut Self, _forced: bool) -> bool {
-        (*this).IsPresent = 0;
+        (*this).set_IsPresent(0);
         false
     }
     pub unsafe fn Impatient_Click(_this: *const Self) {}
@@ -357,14 +357,14 @@ impl FactoryClass {
         false
     }
     pub unsafe fn Start(this: *mut Self) -> bool {
-        (*this).IsActive = 1;
+        (*this).set_IsActive(1);
         false
     }
     pub unsafe fn Suspend(_this: *mut Self) -> bool {
         false
     }
     pub unsafe fn Abandon(this: *mut Self) -> bool {
-        (*this).IsActive = 0;
+        (*this).set_IsActive(0);
         false
     }
     pub unsafe fn Completed(_this: *mut Self) -> bool {
@@ -906,7 +906,7 @@ impl TechnoClass {
     }
     pub unsafe fn Kill_Cargo(_this: *mut Self, _source: *mut TechnoClass) {}
     pub unsafe fn Limbo(_this: *mut Self) -> bool {
-        (*_this).IsInLimbo = 1;
+        (*_this).set_IsInLimbo(1);
         true
     }
     pub unsafe fn Mark(_this: *mut Self, _mark: MarkType) {}
@@ -1365,7 +1365,7 @@ impl ObjectClass {
     }
     pub unsafe fn Unlimbo_10(_this: *mut Self, coord: u32, _dir: DirType) -> bool {
         (*_this).Coord = coord;
-        (*_this).IsInLimbo = 0;
+        (*_this).set_IsInLimbo(0);
         true
     }
 }
@@ -1569,11 +1569,11 @@ pub unsafe extern "C" fn cnc_infantry_td_get_coord(inf: *const Infantry) -> u32 
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_infantry_td_set_is_in_limbo(inf: *mut Infantry, value: u32) {
-    (*inf).raw.IsInLimbo = value;
+    (*inf).raw.set_IsInLimbo(value);
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_infantry_td_get_is_in_limbo(inf: *const Infantry) -> u32 {
-    (*inf).raw.IsInLimbo
+    (*inf).raw.get_IsInLimbo()
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_infantry_td_set_doing(inf: *mut Infantry, value: i32) {
@@ -1593,23 +1593,23 @@ pub unsafe extern "C" fn cnc_infantry_td_get_fear(inf: *const Infantry) -> i32 {
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_infantry_td_set_is_technician(inf: *mut Infantry, value: u32) {
-    (*inf).raw.IsTechnician = value;
+    (*inf).raw.set_IsTechnician(value);
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_infantry_td_set_is_prone(inf: *mut Infantry, value: u32) {
-    (*inf).raw.IsProne = value;
+    (*inf).raw.set_IsProne(value);
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_infantry_td_get_is_prone(inf: *const Infantry) -> u32 {
-    (*inf).raw.IsProne
+    (*inf).raw.get_IsProne()
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_infantry_td_set_is_boxing(inf: *mut Infantry, value: u32) {
-    (*inf).raw.IsBoxing = value;
+    (*inf).raw.set_IsBoxing(value);
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_infantry_td_get_is_boxing(inf: *const Infantry) -> u32 {
-    (*inf).raw.IsBoxing
+    (*inf).raw.get_IsBoxing()
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_infantry_td_get_strength(inf: *const Infantry) -> i32 {
@@ -1621,7 +1621,7 @@ pub unsafe extern "C" fn cnc_infantry_td_get_ammo(inf: *const Infantry) -> i32 {
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_infantry_td_get_is_second_shot(inf: *const Infantry) -> u32 {
-    (*inf).raw.IsSecondShot
+    (*inf).raw.get_IsSecondShot()
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_infantry_td_get_kills(inf: *const Infantry) -> i32 {
@@ -1705,17 +1705,17 @@ pub unsafe extern "C" fn cnc_infantry_td_set_infantrytype_max_ammo(index: i32, v
 #[no_mangle]
 pub unsafe extern "C" fn cnc_infantry_td_set_infantrytype_is_two_shooter(index: i32, value: u32) {
     let types = std::cell::LazyCell::force_mut(&mut *&raw mut InfantryTypes_103);
-    types[(index as usize).min(19)].IsTwoShooter = value;
+    types[(index as usize).min(19)].set_IsTwoShooter(value);
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_infantry_td_set_infantrytype_is_civilian(index: i32, value: u32) {
     let types = std::cell::LazyCell::force_mut(&mut *&raw mut InfantryTypes_103);
-    types[(index as usize).min(19)].IsCivilian = value;
+    types[(index as usize).min(19)].set_IsCivilian(value);
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_infantry_td_set_infantrytype_is_capture(index: i32, value: u32) {
     let types = std::cell::LazyCell::force_mut(&mut *&raw mut InfantryTypes_103);
-    types[(index as usize).min(19)].IsCapture = value;
+    types[(index as usize).min(19)].set_IsCapture(value);
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_infantry_td_set_infantrytype_primary(index: i32, value: i32) {
@@ -1749,7 +1749,7 @@ pub unsafe extern "C" fn cnc_infantry_td_set_cell_occupier(cell: i16, inf: *mut 
 
 #[no_mangle]
 pub unsafe extern "C" fn cnc_infantry_td_get_is_stoked(inf: *const Infantry) -> u32 {
-    (*inf).raw.IsStoked
+    (*inf).raw.get_IsStoked()
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_infantry_td_get_cell_flag_composite(cell: i16) -> i32 {

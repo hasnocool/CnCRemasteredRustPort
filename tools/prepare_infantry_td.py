@@ -281,6 +281,14 @@ def main() -> int:
     assert_closure(root)
     compile_one(root, "infantry.cpp")
     compile_one(root, "infantrystub.cpp")
+    # Whole-chain bitfield manifest (shared helper): every ok entry in
+    # the module headers, InfantryClass keeps `Bits`, other single-run
+    # structs get Bits_<FirstField> word names. See
+    # tools/bf_patch_helpers.py:write_chain_manifest.
+    import bf_patch_helpers as _bfh
+    _bfh.write_chain_manifest(
+        root, "InfantryClass",
+        leaf_fields=[('IsTechnician', 1), ('IsStoked', 1), ('IsProne', 1), ('IsBoxing', 1)])
     print("prepare_infantry_td: prepared %s" % root)
     return 0
 

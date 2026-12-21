@@ -99,7 +99,7 @@ impl ObjectClass {
     }
     pub unsafe fn Unlimbo_4(this: *mut Self, coord: u32) -> bool {
         (*this).Coord = coord;
-        (*this).IsInLimbo = 0;
+        (*this).set_IsInLimbo(0);
         true
     }
     pub unsafe fn Unlimbo_5(this: *mut Self, coord: u32, _dir: DirType) -> bool {
@@ -312,10 +312,10 @@ impl SuperClass {
         impatient: VoxType,
         suspend: VoxType,
     ) {
-        (*this).IsPresent = 0;
-        (*this).IsOneTime = 0;
-        (*this).IsReady = 0;
-        (*this).IsSuspended = 0;
+        (*this).set_IsPresent(0);
+        (*this).set_IsOneTime(0);
+        (*this).set_IsReady(0);
+        (*this).set_IsSuspended(0);
         (*this).OldStage = 0;
         (*this).SuspendTime = 0;
         (*this).VoxRecharge = VoxType_VOX_NONE;
@@ -325,11 +325,11 @@ impl SuperClass {
         (*this).RechargeTime = recharge;
     }
     pub unsafe fn Suspend(this: *mut Self, on: bool) -> bool {
-        (*this).IsSuspended = on as u32;
+        (*this).set_IsSuspended(on as u32);
         on
     }
     pub unsafe fn Enable(this: *mut Self, _onetime: bool, _player: bool, _quiet: bool) -> bool {
-        (*this).IsPresent = 1;
+        (*this).set_IsPresent(1);
         true
     }
     pub unsafe fn Forced_Charge(_this: *mut Self, _player: bool) {}
@@ -337,7 +337,7 @@ impl SuperClass {
         false
     }
     pub unsafe fn Remove(this: *mut Self, _forced: bool) -> bool {
-        (*this).IsPresent = 0;
+        (*this).set_IsPresent(0);
         false
     }
     pub unsafe fn Impatient_Click(_this: *const Self) {}
@@ -373,14 +373,14 @@ impl FactoryClass {
         false
     }
     pub unsafe fn Start(this: *mut Self) -> bool {
-        (*this).IsActive = 1;
+        (*this).set_IsActive(1);
         false
     }
     pub unsafe fn Suspend(_this: *mut Self) -> bool {
         false
     }
     pub unsafe fn Abandon(this: *mut Self) -> bool {
-        (*this).IsActive = 0;
+        (*this).set_IsActive(0);
         false
     }
     pub unsafe fn Completed(_this: *mut Self) -> bool {
@@ -924,7 +924,7 @@ pub unsafe extern "C" fn cnc_house_td_get_drain(house: *const House) -> i32 {
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_house_td_set_is_human(house: *mut House, value: u32) {
-    (*house).raw.IsHuman = value;
+    (*house).raw.set_IsHuman(value);
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_house_td_set_bquantity(house: *mut House, index: i32, value: i32) {
@@ -958,7 +958,7 @@ pub unsafe extern "C" fn cnc_house_td_get_bias(house: *const House, index: i32) 
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_house_td_get_is_to_win(house: *const House) -> u32 {
-    (*house).raw.IsToWin
+    (*house).raw.get_IsToWin()
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_house_td_get_borrowed_delay(house: *const House) -> i64 {
@@ -1167,7 +1167,7 @@ pub unsafe extern "C" fn cnc_house_td_set_building_type(
     e.Level = level as u8;
     e.Cost = cost;
     e.Pre = pre as i32;
-    e.IsBuildable = buildable as u32;
+    e.set_IsBuildable(buildable as u32);
     e.Scenario = scenario as u8;
     e.Ownable = ownable as u16;
 }

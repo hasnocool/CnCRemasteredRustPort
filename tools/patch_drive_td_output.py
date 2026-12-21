@@ -15,6 +15,7 @@ Asserts the generated shape, then:
 
 Usage: patch_drive_td_output.py IN.rs OUT.rs
 """
+import json
 import re
 import sys
 from pathlib import Path
@@ -358,6 +359,19 @@ def main():
             fail("stray %s route remains" % bad)
     if text.count("{") != text.count("}"):
         fail("braces do not balance")
+
+
+    # --- packed bitfield words: duplicate ancestor accessors onto derived
+    # structs, rewrite remaining unpacked accesses, then guard. See
+    # tools/bf_patch_helpers.py (shared with the other derived-class TUs).
+    import bf_patch_helpers as _bfh
+    _manifest = json.loads(
+        (Path(__file__).resolve().parent.parent
+         / "cpp/extracted/drive_td/bitfields.json").read_text())
+    text = _bfh.apply_bitfield_packing(
+        text, _manifest, BASE, fail,
+        extra_ancestors={"TechnoClass": list(TECHNO_EXTRA_BASES)})
+    _bfh.bitfield_guards(text, _manifest, fail)
 
     Path(sys.argv[2]).write_text(text)
     print("patch_drive_td_output: wrote %s" % sys.argv[2])

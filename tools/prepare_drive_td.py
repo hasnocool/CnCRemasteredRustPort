@@ -526,6 +526,14 @@ def main() -> int:
     assert_shipped(root)
     compile_one(root, "drive.cpp")
     compile_one(root, "drivestub.cpp")
+    # Whole-chain bitfield manifest (shared helper): every ok entry in
+    # the module headers, DriveClass keeps `Bits`, other single-run
+    # structs get Bits_<FirstField> word names. See
+    # tools/bf_patch_helpers.py:write_chain_manifest.
+    import bf_patch_helpers as _bfh
+    _bfh.write_chain_manifest(
+        root, "DriveClass",
+        leaf_fields=[('IsHarvesting', 1), ('IsReturning', 1), ('IsTurretLockedDown', 1), ('IsOnShortTrack', 1)])
     text = preprocess(root)
     for name in CLOSURE:
         if name not in text:

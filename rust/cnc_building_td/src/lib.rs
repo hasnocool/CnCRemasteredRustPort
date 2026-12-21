@@ -98,10 +98,10 @@ owner_none!(TeamClass);
 
 impl AbstractClass {
     pub unsafe fn Delete_This(this: *mut Self) {
-        (*this).IsActive = 0;
+        (*this).set_IsActive(0);
     }
     pub unsafe fn Set_Active(this: *mut Self) {
-        (*this).IsActive = 1;
+        (*this).set_IsActive(1);
     }
 }
 
@@ -114,7 +114,7 @@ impl ObjectClass {
     }
     pub unsafe fn Unlimbo_4(this: *mut Self, coord: u32) -> bool {
         (*this).Coord = coord;
-        (*this).IsInLimbo = 0;
+        (*this).set_IsInLimbo(0);
         true
     }
     pub unsafe fn Unlimbo_5(this: *mut Self, coord: u32, _dir: DirType) -> bool {
@@ -301,7 +301,7 @@ impl TechnoClass {
         0
     }
     pub unsafe fn Limbo(this: *mut Self) -> bool {
-        (*this).IsInLimbo = 1;
+        (*this).set_IsInLimbo(1);
         true
     }
     pub unsafe fn Docking_Coord(this: *const Self) -> u32 {
@@ -438,7 +438,7 @@ impl SmudgeClass {
 
 impl FactoryClass {
     pub unsafe fn Abandon(this: *mut Self) -> bool {
-        (*this).IsActive = 0;
+        (*this).set_IsActive(0);
         false
     }
     pub unsafe fn Completed(_this: *mut Self) -> bool {
@@ -457,7 +457,7 @@ impl FactoryClass {
         (*this).SpecialItem
     }
     pub unsafe fn Start(this: *mut Self) -> bool {
-        (*this).IsActive = 1;
+        (*this).set_IsActive(1);
         false
     }
     pub unsafe fn Suspend(_this: *mut Self) -> bool {
@@ -1014,7 +1014,7 @@ pub unsafe extern "C" fn cnc_building_td_get_actlike(b: *const Building) -> i32 
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_building_td_get_is_captured(b: *const Building) -> u32 {
-    (*b).raw.IsCaptured
+    (*b).raw.get_IsCaptured()
 }
 #[no_mangle]
 pub unsafe extern "C" fn cnc_building_td_validate(b: *const Building) -> i32 {

@@ -44,7 +44,7 @@ JSON2
 rm -f house_td.raw.rs
 "$cpp2rust" --model=unsafe --dir=. -o house_td.raw.rs
 cd "$root"
-python3 tools/normalize_cpp2rust.py cpp/extracted/house_td/house_td.raw.rs /tmp/cnc_house_td.1.rs
+python3 tools/normalize_cpp2rust.py cpp/extracted/house_td/house_td.raw.rs /tmp/cnc_house_td.1.rs --bitfields cpp/extracted/house_td/bitfields.json
 python3 tools/patch_house_td_output.py /tmp/cnc_house_td.1.rs /tmp/cnc_house_td.2.rs
 cp /tmp/cnc_house_td.2.rs rust/cnc_house_td/src/generated.rs
 cp cpp/extracted/house_td/house_td.raw.rs rust/cnc_house_td/generated/house_td.raw.rs
