@@ -17,6 +17,7 @@ use cnc_launcher::{
 };
 use cnc_launcher::render::MapFrame;
 use cnc_launcher::sidebar::{self, SidebarState};
+use cnc_launcher::menu::GameOptionsClass;
 use eframe::egui::{self, Align2, Color32, FontId, Pos2, Rect, RichText, Stroke, Vec2};
 use std::path::{Path, PathBuf};
 
@@ -287,6 +288,8 @@ pub struct LauncherApp {
     map_texture: Option<egui::TextureHandle>,
     /// Interactive map camera (todo 8). Menu flow ignores it.
     camera: Camera,
+    /// In-game options dialog (goptions_td port). Openable via Esc on the map screen.
+    options: GameOptionsClass,
 }
 
 impl LauncherApp {
@@ -304,6 +307,7 @@ impl LauncherApp {
             map: None,
             map_texture: None,
             camera: Camera::default(),
+            options: GameOptionsClass::default(),
         }
     }
 
@@ -325,6 +329,7 @@ impl LauncherApp {
             map: Some(map),
             map_texture: None,
             camera: camera_from_env(),
+            options: GameOptionsClass::default(),
         })
     }
 
@@ -855,7 +860,25 @@ impl eframe::App for LauncherApp {
             return;
         }
         if ctx.input(|i| i.key_pressed(egui::Key::Escape)) {
-            self.launcher.back();
+            if self.options.open {
+                self.options.esc();
+            } else if self.map.is_some() {
+                self.options.open();
+            } else {
+                self.launcher.back();
+            }
+        }
+        // Options dialog keyboard nav (map screen only).
+        if self.options.open {
+            if ctx.input(|i| i.key_pressed(egui::Key::ArrowUp)) {
+                self.options.nav_up();
+            }
+            if ctx.input(|i| i.key_pressed(egui::Key::ArrowDown)) {
+                self.options.nav_down();
+            }
+            if ctx.input(|i| i.key_pressed(egui::Key::Enter)) {
+                let _ = self.options.activate();
+            }
         }
         // Tab toggles sidebar visibility (Activate(-1)).
         if ctx.input(|i| i.key_pressed(egui::Key::Tab)) {
@@ -864,14 +887,16 @@ impl eframe::App for LauncherApp {
             }
         }
         // KN_UP/KN_DOWN scroll both sidebar columns.
-        if ctx.input(|i| i.key_pressed(egui::Key::ArrowUp)) {
-            if let Some(Ok(map_screen)) = &mut self.map {
-                map_screen.sidebar().scroll_both(true);
+        if !self.options.open {
+            if ctx.input(|i| i.key_pressed(egui::Key::ArrowUp)) {
+                if let Some(Ok(map_screen)) = &mut self.map {
+                    map_screen.sidebar().scroll_both(true);
+                }
             }
-        }
-        if ctx.input(|i| i.key_pressed(egui::Key::ArrowDown)) {
-            if let Some(Ok(map_screen)) = &mut self.map {
-                map_screen.sidebar().scroll_both(false);
+            if ctx.input(|i| i.key_pressed(egui::Key::ArrowDown)) {
+                if let Some(Ok(map_screen)) = &mut self.map {
+                    map_screen.sidebar().scroll_both(false);
+                }
             }
         }
         // Tick scroll/power state machines each frame.
@@ -888,6 +913,12 @@ impl eframe::App for LauncherApp {
                 // Map screen takes precedence over menu flow.
                 if self.map.is_some() {
                     self.paint_map_screen(ctx, ui);
+                    if self.options.open {
+                        let screen = ui.max_rect();
+                        if let Some(btn) = self.options.paint(ui, screen) {
+                            let _ = self.options.click(btn);
+                        }
+                    }
                     return;
                 }
 
