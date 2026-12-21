@@ -62,6 +62,10 @@ If this file conflicts with a direct user instruction, user instruction wins.
       archives, RA Blowfish key chain, TD iconset header difference, HD vs
       classic pipeline split). Secondary ground truth: vendor source
       outranks it; cite the page when a fact comes from here.
+    - `launcher-rendering` — how `rust/cnc_launcher` renders classic TD
+      terrain today (wgpu/egui surface, 216-row template registry, theater
+      MIX blob resolution, palette, fit-to-window scaling) plus the traps
+      from the wgpu switch. Read before any launcher render work.
     The installed (tracked) copies live in
     `.agents/plugins/cnc-dev-skills/skills/`. `skills/cnc/` is the single
     authoring surface: update there, re-copy into the plugin, verify with

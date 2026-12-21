@@ -2,7 +2,7 @@
   "name": "cnc-dev-skills",
   "displayName": "CnC Migration Dev Skills",
   "version": "1.0.0",
-  "description": "Operational skills for CnCRemasteredRustMigration: session bootstrap (state files, worktree depth, collision trap, asset ground truth incl. RA archive encryption + TD template registry), visual QA capture/vision-verify loop, worker brief and completion contract, subagent model routing and Agnes 429 discipline, and a distillation of the remastered-modding-field-manual (archive flag combos, RA key chain, TD iconset header difference, HD vs classic pipeline).",
+  "description": "Operational skills for CnCRemasteredRustMigration: session bootstrap (state files, worktree depth, collision trap, asset ground truth incl. RA archive encryption + TD template registry), visual QA capture/vision-verify loop, launcher rendering (wgpu/egui surface, 216-row template registry, theater MIX blob resolution, fit-to-window scaling), worker brief and completion contract, subagent model routing and Agnes 429 discipline, and a distillation of the remastered-modding-field-manual (archive flag combos, RA key chain, TD iconset header difference, HD vs classic pipeline).",
   "suggestedPrompts": [
     "Bootstrap a session on this repo and tell me where the last run stopped",
     "Render a shipped TD scenario and vision-verify the captured frame 1:1",

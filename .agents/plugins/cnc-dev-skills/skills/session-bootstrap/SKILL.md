@@ -23,6 +23,12 @@ Workspace crates use sibling path deps `../../../cnc-asset-tools/...`. Worktrees
 
 A worktree under `/tmp` or `~/` silently breaks every sibling dep.
 
+Landing nuance: the four-`../` fix is WORKTREE-ONLY. Main-repo Cargo.toml
+sibling lines carry three `../`; when a wave lands, revert the touched
+sibling-dep lines to main-repo depth or the next main-checkout build breaks
+(every wave worktree re-introduces this — adjust at merge time, never
+before).
+
 Depth gotcha (cost a worker a fix): a wave worktree at
 `cnc/CnCRemasteredRustMigration-wt/<wave>/` sits ONE level deeper than the
 repo, so from `rust/<crate>/` the sibling deps need FOUR `../` segments
@@ -43,6 +49,8 @@ correction entry, never edit history.
 `cnc-asset-tools/crates/mix` depends on `crates/vendor/cnc_{blwstraw,crc,pkstraw}` (added 2026-12-14). The workspace owns same-name same-version crates, so ANY dependency chain reaching `vendor/` makes the whole workspace unresolvable — symptom: `cargo check` fails on any untouched crate with a lockfile collision error.
 
 Rules: verify a sibling crate's `[dependencies]` chain is vendor-free before adding it (safe today: `map`→`lcw`, `tileset`→`imaging(png)`, `meg`→`miniz_oxide`). Fix = remove the dead dep that pulls it; never bump versions; never edit the sibling repo.
+- A DEAD DECLARED DEP is enough: `cnc_launcher` declared `cnc-map`/`cnc-mix` with zero `use` sites and still triggered the collision. Any `[dependencies]` entry with no imports is a removal candidate.
+- A committed lib may never have compiled (`pub mod host;` pointing at a file that exists in no commit). Scoped-check a crate before building on it.
 
 ## Build/test scoping
 
