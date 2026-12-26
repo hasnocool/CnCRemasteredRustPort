@@ -941,10 +941,10 @@ pub unsafe extern "C" fn cnc_building_td_set_building_type(
     slot.Capacity = capacity;
     slot.MaxStrength = max_strength as u16;
     slot.Primary = primary as WeaponType;
-    slot.IsTwoShooter = two_shooter;
+    slot.set_IsTwoShooter(two_shooter);
     slot.MaxAmmo = max_ammo;
     slot.SightRange = sight;
-    slot.IsFactory = is_factory;
+    slot.set_IsFactory(is_factory);
     slot.ToBuild = to_build as RTTIType;
     slot.OccupyList = slot.OccupyList;
 }

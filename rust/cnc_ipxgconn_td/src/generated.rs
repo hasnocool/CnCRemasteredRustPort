@@ -1731,4 +1731,43 @@ pub unsafe fn Set_Bridge(this: *mut Self, mut bridge: *mut u8) {
                 __tmp_7
             };
             if ((unsafe {
-                let _dest_network: *mut u8 = (*th
+                let _dest_network: *mut u8 = (*this).BridgeNet.as_mut_ptr();
+                let _dest_node: *mut u8 = (*this).BridgeNode.as_mut_ptr();
+                let _bridge_address: *mut u8 = (*this).BridgeNode.as_mut_ptr();
+                IPX_Get_Local_Target_5(
+                    _dest_network,
+                    _dest_node,
+                    (*Socket_18_get_mut()),
+                    _bridge_address,
+                )
+            }) == (0))
+            {
+                (*this).IsBridge = 1;
+            } else {
+                (*this).IsBridge = 0;
+            }
+        }
+    }
+}
+
+pub unsafe fn __cpp2rust_init_globals() {
+    *Socket_18_get();
+    *ConnectionNum_19_get();
+    *ListenECB_21_get();
+    *ListenHeader_22_get();
+    *ListenBuf_23_get();
+    *SendECB_24_get();
+    *SendHeader_25_get();
+    *SendBuf_26_get();
+    *Handler_27_get();
+    *Configured_28_get();
+    *SocketOpen_29_get();
+    *Listening_30_get();
+    *PacketLen_20_get();
+}
+
+/// `TCPIP.H:177`'s global connection manager. The module only calls its two
+/// members and the class carries no state, so the translation forms it here;
+/// the C++ extraction's `ipxgconnstub.cpp` supplies the same empty object.
+#[allow(non_upper_case_globals)]
+pub static mut WINSOCK: TcpipManagerClass = TcpipManagerClass {};

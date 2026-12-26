@@ -1,6 +1,6 @@
 # CnC 1:1 Migration Reviewer Plugin
 
-Workspace Antigravity plugin providing a specialized high-accuracy reviewer agent and runbook skill for `CnCRemasteredRustMigration`.
+Workspace plugin providing a specialized high-accuracy reviewer agent and runbook skill for `CnCRemasteredRustMigration`.
 
 ## Included Components
 

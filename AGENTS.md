@@ -344,3 +344,29 @@ If this file conflicts with a direct user instruction, user instruction wins.
    weakening the comparison (looser tolerance, skipped cases, deleted
    assertions) without documenting the C++ evidence for the change in the
    owning audit doc (§5.4).
+
+## 13. Delegation, Fan-Out, Model Routing, Rate Limits, Review, Benchmarks, and Changelog
+
+### 13.1 Delegation and fan-out
+The orchestrator decomposes every task into independent lanes and fans work out to subagents. Subagents may fan their work out further using their own `tasks`. Batch independent lanes; sequence only genuine dependencies; never create duplicate lanes; preserve designer intent. No stubs, placeholders, TODOs, or silent scope narrowing.
+
+### 13.2 Model routing
+Worker subagents run `nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b` or `nvidia/nvidia/nemotron-3.5-lightning-30b-a3b`. Advisors and small agents run `nvidia/thinkingmachines/inkling-2-mini` or `nvidia/thinkingmachines/inkling-2-small`.
+
+### 13.3 Rate limits
+Cap cumulative agents and API calls across all providers; in `~/.omp/agent/config.yml`, `task.maxConcurrency: 4` bounds concurrent task agents. Never exceed known provider rates. On 429, back off and serialize. `nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b` is allowlisted in `perCallModelAllow` for task spawning.
+
+### 13.4 Council/judge review
+A councillor/reviewer/judge must review and critique work at the end of every task. The councillor, reviewer, verifier, auditor, and security-reviewer roles exist per the orchestration roster; use them before reporting done.
+
+### 13.5 Benchmarks and traces
+Do not rely on developers' advertised RAM figures. Benchmark total proportional memory (PSS) across all browser processes with identical pages, identical conditions, and extensions disabled. Benchmark and track traces and profile timings for every action function process and everything measurable. Keep all metrics, traces, and benchmarks in `BENCHMARKS.md` with dated history over time to track results, growth, or digression.
+
+### 13.6 Code change discipline
+Make code changes only when there is a specific need. Keep all existing code unless explicitly asked to do something different. For efficiency and speed, do not make changes without measurable speed benefits; roll back changes that do not. Make deliberate, specific changes; keep code optimized, organized, and clean. No bloat or unwanted comments unless specifically asked.
+
+### 13.7 Changelog and versioning
+Document all code changes in `CHANGELOG.md` using semantic versioning, with date-time stamps. Newest entry or version at the top; push older entries down on each update.
+
+### 13.8 NEXT_TASK.md
+NEXT_TASK.md is a priority to maintain. Keep it current as the single source of what to do next; update it as work completes and new work is identified.

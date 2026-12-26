@@ -3384,4 +3384,1352 @@ pub unsafe fn Team_Members(this: *mut Self, mut house: HousesType) -> i32 {
                 (anon_71_D_OK_H as i32)
             );
         let mut cancelbtn: TextButtonClass = std::mem::zeroed();
-    TextButtonClass::construct_1(&raw mut cancel
+    TextButtonClass::construct_1(&raw mut cancelbtn,
+                (anon_72_BUTTON_CANCEL as i32),
+                101,
+                ((((1) | (4)) | (8)) | (16)),
+                (anon_71_D_CANCEL_X as i32),
+                (anon_71_D_CANCEL_Y as i32),
+                (anon_71_D_CANCEL_W as i32),
+                (anon_71_D_CANCEL_H as i32)
+            );
+        teamclass = Box::leak(
+            (0..((((20) + (5)) + (22)) as usize))
+                .map(|_| std::ptr::null::<TechnoTypeClass>())
+                .collect::<Box<[*const TechnoTypeClass]>>(),
+        ).as_mut_ptr();
+        teamcount = ({ let mut __v: ::std::vec::Vec<i32> = ::std::vec::from_elem(0_i32, (0..((((20) + (5)) + (22)) as usize)).count()); let __p = __v.as_mut_ptr(); ::std::mem::forget(__v); __p });
+        i = 0;
+        i_id = 0;
+        'loop_: while ((i_id) < (20)) {
+            'for_body: {
+                if (unsafe {
+                    MapEditClass::Verify_House(
+                        this,
+                        house,
+                        (unsafe { InfantryTypeClass::As_Reference(i_id) }) as *const ObjectTypeClass,
+                    )
+                }) {
+                    (*teamclass.offset((i) as isize)) =
+                        (unsafe { InfantryTypeClass::As_Reference(i_id) });
+                    i.postfix_inc();
+                }
+            }
+            i_id.postfix_inc();
+        }
+        a_id = 0;
+        'loop_: while ((a_id) < (5)) {
+            'for_body: {
+                if (unsafe {
+                    MapEditClass::Verify_House(
+                        this,
+                        house,
+                        (unsafe { AircraftTypeClass::As_Reference(a_id) }) as *const ObjectTypeClass,
+                    )
+                }) {
+                    (*teamclass.offset((i) as isize)) =
+                        (unsafe { AircraftTypeClass::As_Reference(a_id) });
+                    i.postfix_inc();
+                }
+            }
+            a_id.postfix_inc();
+        }
+        u_id = 0;
+        'loop_: while ((u_id) < (22)) {
+            'for_body: {
+                if (unsafe {
+                    MapEditClass::Verify_House(
+                        this,
+                        house,
+                        (unsafe { UnitTypeClass::As_Reference(u_id) }) as *const ObjectTypeClass,
+                    )
+                }) {
+                    (*teamclass.offset((i) as isize)) =
+                        (unsafe { UnitTypeClass::As_Reference(u_id) });
+                    i.postfix_inc();
+                }
+            }
+            u_id.postfix_inc();
+        }
+        maxclasses = i;
+        j = 0;
+        'loop_: while ((j) < (maxclasses)) {
+            'for_body: {
+                (*teamcount.offset((j) as isize)) = 0;
+            }
+            j.postfix_inc();
+        }
+        i = 0;
+        'loop_: while ((i) < ((*(*this).CurTeam).ClassCount)) {
+            'for_body: {
+                j = 0;
+                'loop__7: while ((j) < (maxclasses)) {
+                    'for_body_5: {
+                        if (((*(*this).CurTeam).Class[(i) as usize])
+                            == (*teamclass.offset((j) as isize)))
+                        {
+                            (*teamcount.offset((j) as isize)) =
+                                (*(*this).CurTeam).DesiredNum[(i) as usize];
+                            break 'loop__7;
+                        }
+                    }
+                    j.postfix_inc();
+                }
+            }
+            i.postfix_inc();
+        }
+        numclasses = (*(*this).CurTeam).ClassCount;
+        numcols = (((anon_71_D_DIALOG_W as i32) - (16)) / (anon_71_D_PICTURE_W as i32));
+        numrows = ((((maxclasses) + (numcols)) - (1)) / (numcols));
+        dlg_h = (((((((((anon_71_D_MARGIN as i32) + (anon_71_D_TXT6_H as i32))
+            + (anon_71_D_MARGIN as i32))
+            + ((numrows) * (anon_71_D_ROW_H as i32)))
+            + (anon_71_D_MARGIN as i32))
+            + (anon_71_D_TXT6_H as i32))
+            + (anon_71_D_MARGIN as i32))
+            + (anon_71_D_OK_H as i32))
+            + (anon_71_D_MARGIN as i32));
+        if ((dlg_h) > (400)) {
+            dlg_h = 400;
+        }
+        dlg_y = (((400) - (dlg_h)) / (2));
+        dlg_picture_top = ((((dlg_y) + (anon_71_D_MARGIN as i32)) + (anon_71_D_TXT6_H as i32))
+            + (anon_71_D_MARGIN as i32));
+        msg_y = ((((((dlg_y) + (anon_71_D_MARGIN as i32)) + (anon_71_D_TXT6_H as i32))
+            + (anon_71_D_MARGIN as i32))
+            + ((numrows) * (anon_71_D_ROW_H as i32)))
+            + (anon_71_D_MARGIN as i32));
+        okbtn.Y = ((((dlg_y) + (dlg_h)) - (anon_71_D_MARGIN as i32)) - (anon_71_D_OK_H as i32));
+        cancelbtn.Y =
+            ((((dlg_y) + (dlg_h)) - (anon_71_D_MARGIN as i32)) - (anon_71_D_CANCEL_H as i32));
+        (unsafe {
+            Set_Logic_Page((*SeenBuff_8_get_mut()))
+        });
+        if ((((((house as i32) != (HousesType_HOUSE_GOOD as i32))
+            && ((house as i32) != (HousesType_HOUSE_BAD as i32)))
+            && ((house as i32) != (HousesType_HOUSE_MULTI1 as i32)))
+            && ((house as i32) != (HousesType_HOUSE_MULTI2 as i32)))
+            && ((house as i32) != (HousesType_HOUSE_MULTI3 as i32)))
+            && ((house as i32) != (HousesType_HOUSE_MULTI4 as i32))
+        {
+            if (((*ScenPlayer_0_get_mut()) as i32)
+                == (ScenarioPlayerType_SCEN_PLAYER_MPLAYER as i32))
+            {
+                house = HousesType_HOUSE_MULTI1;
+            } else {
+                house = HousesType_HOUSE_GOOD;
+            }
+        }
+        commands = (&raw mut okbtn as *mut GadgetClass);
+        (unsafe { GadgetClass::Add_Tail(&raw mut cancelbtn as *mut GadgetClass, &mut (*commands)) });
+        display = RedrawType_REDRAW_ALL;
+        process = true;
+        'loop_: while process {
+            if (*AllSurfaces_11_get_mut()).SurfacesRestored {
+                (*AllSurfaces_11_get_mut()).SurfacesRestored =
+                    false;
+                display = RedrawType_REDRAW_ALL;
+            }
+            (unsafe { Call_Back() });
+            if (display != 0) {
+                (unsafe { Hide_Mouse() });
+                if ((display as i32) >= (RedrawType_REDRAW_BACKGROUND as i32)) {
+                    (unsafe {
+                        Dialog_Box(
+                            (anon_71_D_DIALOG_X as i32),
+                            dlg_y,
+                            (anon_71_D_DIALOG_W as i32),
+                            dlg_h,
+                        )
+                    });
+                    (unsafe {
+                        Draw_Caption(
+                            0,
+                            (anon_71_D_DIALOG_X as i32),
+                            dlg_y,
+                            (anon_71_D_DIALOG_W as i32),
+                        )
+                    });
+                    (unsafe {
+                        Fancy_Text_Print_31(
+                            c"Team Members".as_ptr(),
+                            (anon_71_D_DIALOG_CX as i32),
+                            ((dlg_y) + (anon_71_D_MARGIN as i32)),
+                            (*CC_GREEN_1_get_mut()),
+                            0,
+                            ((((1) | (4)) | (8)) | (16)),
+                        )
+                    });
+                    i = 0;
+                    'loop__8: while ((i) < (maxclasses)) {
+                        'for_body: {
+                            (unsafe {
+                                let _ptr: *const TechnoTypeClass =
+                                    (*teamclass.offset((i) as isize));
+                                let _index: i32 = i;
+                                let _quant: i32 = (*teamcount.offset((i) as isize));
+                                MapEditClass::Draw_Member(
+                                    this,
+                                    _ptr,
+                                    _index,
+                                    _quant,
+                                    house,
+                                    ((anon_71_D_DIALOG_X as i32) + (16)),
+                                    dlg_picture_top,
+                                )
+                            });
+                        }
+                        i.postfix_inc();
+                    }
+                    if ((curclass as u32) < (maxclasses as u32)) {
+                        (unsafe {
+                            Fancy_Text_Print_30(
+                                (unsafe {
+                                    ObjectTypeClass::Full_Name(
+                                        (&raw const (*(*teamclass.offset((curclass) as isize))) as *const ObjectTypeClass),
+                                    )
+                                }),
+                                ((anon_71_D_DIALOG_X as i32) + ((anon_71_D_DIALOG_W as i32) / (2))),
+                                msg_y,
+                                (*CC_TAN_2_get_mut()),
+                                0,
+                                ((((1) | (4)) | (8)) | (16)),
+                            )
+                        });
+                    }
+                }
+                if ((display as i32) >= (RedrawType_REDRAW_BUTTONS as i32)) {
+                    (unsafe { GadgetClass::Draw_All(&raw mut (*commands)) });
+                }
+                (unsafe { Show_Mouse() });
+                display = RedrawType_REDRAW_NONE;
+            }
+            input = (unsafe { GadgetClass::Input(&raw mut (*commands)) });
+            'switch: {
+                match { input } {
+                    __v if __v == (513) => {
+                        if ((curclass) >= (0)) && ((curclass) < (maxclasses)) {
+                            lheld = 1;
+                            tindex = 2;
+                            heldtime = 0;
+                        }
+                        break 'switch;
+                    }
+                    __v if __v == (514) => {
+                        if ((curclass) >= (0)) && ((curclass) < (maxclasses)) {
+                            rheld = 1;
+                            tindex = 2;
+                            heldtime = 0;
+                        }
+                        break 'switch;
+                    }
+                    __v if __v == ((513) | (16384)) => {
+                        lheld = 0;
+                        break 'switch;
+                    }
+                    __v if __v == ((514) | (16384)) => {
+                        rheld = 0;
+                        break 'switch;
+                    }
+                    __v if __v == ((anon_72_BUTTON_OK as i32) | (32768)) => {
+                        process = false;
+                        break 'switch;
+                    }
+                    __v if __v == ((anon_72_BUTTON_CANCEL as i32) | (32768)) => {
+                        cancel = true;
+                        process = false;
+                        break 'switch;
+                    }
+                    _ => {
+                        i = (((((unsafe { Get_Mouse_X() }) - (16))
+                            - (anon_71_D_DIALOG_X as i32))
+                            / (anon_71_D_PICTURE_W as i32))
+                            + ((((unsafe { Get_Mouse_Y() }) - (dlg_picture_top))
+                                / (anon_71_D_ROW_H as i32))
+                                * (numcols)));
+                        if ((i) != (curclass)) {
+                            curclass = i;
+                            (unsafe { Hide_Mouse() });
+                            (unsafe {
+                                let _y1: i32 = msg_y;
+                                let _y2: i32 = ((msg_y) + (anon_71_D_TXT6_H as i32));
+                                GraphicViewPortClass::Fill_Rect(
+                                    &raw mut (*(*LogicPage_7_get_mut())),
+                                    ((anon_71_D_DIALOG_X as i32) + (8)),
+                                    _y1,
+                                    (((anon_71_D_DIALOG_X as i32) + (anon_71_D_DIALOG_W as i32))
+                                        - (9)),
+                                    _y2,
+                                    0,
+                                )
+                            });
+                            if ((curclass as u32) < (maxclasses as u32)) {
+                                (unsafe {
+                                    Fancy_Text_Print_30(
+                                        (unsafe {
+                                            ObjectTypeClass::Full_Name(
+                                                (&raw const (*(*teamclass
+                                                    .offset((curclass) as isize))) as *const ObjectTypeClass),
+                                            )
+                                        }),
+                                        ((anon_71_D_DIALOG_X as i32)
+                                            + ((anon_71_D_DIALOG_W as i32) / (2))),
+                                        msg_y,
+                                        (*CC_GREEN_1_get_mut()),
+                                        0,
+                                        ((((1) | (4)) | (8)) | (16)),
+                                    )
+                                });
+                            }
+                            lheld = 0;
+                            rheld = 0;
+                            (unsafe { Show_Mouse() });
+                        }
+                        break 'switch;
+                    }
+                }
+            };
+            if (lheld != 0) {
+                if (((unsafe {
+                    TickCountClass::Time(
+                        &raw mut (*TickCount_10_get_mut()),
+                    )
+                }) - (heldtime))
+                    > (tdelay[(tindex) as usize]))
+                {
+                    heldtime = (unsafe {
+                        TickCountClass::Time(
+                            &raw mut (*TickCount_10_get_mut()),
+                        )
+                    });
+                    if (tindex != 0) {
+                        tindex.postfix_dec();
+                    }
+                    if ((*teamcount.offset((curclass) as isize)) == (0)) {
+                        if ((numclasses)
+                            == (TeamTypeClass_TeamTypeClassEnums_MAX_TEAM_CLASSCOUNT as i32))
+                        {
+                            continue 'loop_;
+                        }
+                        numclasses.postfix_inc();
+                    }
+                    (*teamcount.offset((curclass) as isize)).postfix_inc();
+                    (unsafe {
+                        let _ptr: *const TechnoTypeClass = (*teamclass.offset((curclass) as isize));
+                        let _index: i32 = curclass;
+                        let _quant: i32 = (*teamcount.offset((curclass) as isize));
+                        MapEditClass::Draw_Member(
+                            this,
+                            _ptr,
+                            _index,
+                            _quant,
+                            house,
+                            ((anon_71_D_DIALOG_X as i32) + (16)),
+                            dlg_picture_top,
+                        )
+                    });
+                }
+            } else {
+                if (rheld != 0) {
+                    if (((unsafe {
+                        TickCountClass::Time(
+                            &raw mut (*TickCount_10_get_mut()),
+                        )
+                    }) - (heldtime))
+                        > (tdelay[(tindex) as usize]))
+                    {
+                        if (tindex != 0) {
+                            tindex.postfix_dec();
+                        }
+                        heldtime = (unsafe {
+                            TickCountClass::Time(
+                                &raw mut (*TickCount_10_get_mut()),
+                            )
+                        });
+                        if ((*teamcount.offset((curclass) as isize)) > (0)) {
+                            (*teamcount.offset((curclass) as isize)).postfix_dec();
+                            if ((*teamcount.offset((curclass) as isize)) == (0)) {
+                                numclasses.postfix_dec();
+                            }
+                        }
+                        (unsafe {
+                            let _ptr: *const TechnoTypeClass =
+                                (*teamclass.offset((curclass) as isize));
+                            let _index: i32 = curclass;
+                            let _quant: i32 = (*teamcount.offset((curclass) as isize));
+                            MapEditClass::Draw_Member(
+                                this,
+                                _ptr,
+                                _index,
+                                _quant,
+                                house,
+                                ((anon_71_D_DIALOG_X as i32) + (16)),
+                                dlg_picture_top,
+                            )
+                        });
+                    }
+                }
+            }
+        }
+        if !(cancel) {
+            (*(*this).CurTeam).ClassCount = numclasses;
+            i = 0;
+            j = 0;
+            'loop_: while ((j) < (maxclasses)) {
+                'for_body: {
+                    if ((*teamcount.offset((j) as isize)) > (0)) {
+                        (*(*this).CurTeam).DesiredNum[(i) as usize] =
+                            (*teamcount.offset((j) as isize));
+                        (*(*this).CurTeam).Class[(i) as usize] = (*teamclass.offset((j) as isize));
+                        i.postfix_inc();
+                    }
+                }
+                j.postfix_inc();
+            }
+        }
+        (unsafe {
+            GraphicBufferClass::Clear(
+                &raw mut (*HiddenPage_6_get_mut()),
+            )
+        });
+        (unsafe { Flag_To_Redraw(true) });
+        (unsafe { MouseClass::Render(this as *mut MouseClass) });
+        {
+            let mut __p = teamclass;
+            if !__p.is_null() {
+                ::std::mem::drop(Box::from_raw(::std::slice::from_raw_parts_mut(
+                    __p,
+                    cnc_malloc_usable_size(__p as *mut c_void)
+                        / ::std::mem::size_of::<*const TechnoTypeClass>(),
+                )))
+            }
+        };
+        {
+            let mut __p = teamcount;
+            if !__p.is_null() {
+                ::std::mem::drop(Box::from_raw(::std::slice::from_raw_parts_mut(
+                    __p,
+                    cnc_malloc_usable_size(__p as *mut c_void)
+                        / ::std::mem::size_of::<i32>(),
+                )))
+            }
+        };
+        if cancel {
+            return (-1_i32);
+        }
+        return (0);
+    }
+pub unsafe fn Draw_Member(
+        this: *mut Self,
+        mut ptr: *const TechnoTypeClass,
+        mut index: i32,
+        mut quant: i32,
+        mut house: HousesType,
+        mut pic_x: i32,
+        mut pic_y: i32,
+    ) {
+        let mut numcols: i32 =
+            (((anon_71_D_DIALOG_W as i32) - (32)) / (anon_71_D_PICTURE_W as i32));
+        let mut col: i32 = ((index) % (numcols));
+        let mut row: i32 = ((index) / (numcols));
+        let mut x: i32 = ((pic_x) + ((col) * (anon_71_D_PICTURE_W as i32)));
+        let mut y: i32 = ((pic_y) + ((row) * (anon_71_D_ROW_H as i32)));
+        (*WindowList_12_get_mut())[(7) as usize]
+            [(0) as usize] = 0;
+        (*WindowList_12_get_mut())[(7) as usize]
+            [(1) as usize] = 0;
+        (*WindowList_12_get_mut())[(7) as usize]
+            [(2) as usize] = ((640) / (8));
+        (*WindowList_12_get_mut())[(7) as usize]
+            [(3) as usize] = 400;
+        (unsafe { Change_Window(7) });
+        (unsafe { Hide_Mouse() });
+        (unsafe {
+            Draw_Box(
+                x,
+                y,
+                (anon_71_D_PICTURE_W as i32),
+                (anon_71_D_PICTURE_H as i32),
+                1,
+                true,
+            )
+        });
+        (unsafe {
+            TechnoTypeClass::Display(
+                &raw const (*ptr),
+                ((x) + ((anon_71_D_PICTURE_W as i32) / (2))),
+                ((y) + ((anon_71_D_PICTURE_H as i32) / (2))),
+                7,
+                house,
+            )
+        });
+        if ((quant) > (0)) {
+            (unsafe {
+                Fancy_Text_Print_32(
+                    c"%d".as_ptr(),
+                    ((x) + (1)),
+                    (((y) + (anon_71_D_PICTURE_H as i32)) - (16)),
+                    (*CC_GREEN_1_get_mut()),
+                    0,
+                    (((4) | (8)) | (32)),
+                    quant,
+                )
+            });
+        }
+        (unsafe { Show_Mouse() });
+    }
+pub unsafe fn Build_Mission_List(
+        this: *mut Self,
+        mut missioncount: i32,
+        mut missions: *mut TeamMissionTag,
+        mut missionbuf: *mut [c_char; 20],
+        mut list: *mut ListClass,
+    ) {
+        'loop_: while ((unsafe { ListClass::Count(&raw mut (*list)) }) != 0) {
+            (unsafe {
+                let _item: *const c_char =
+                    (unsafe { ListClass::Get_Item(&raw mut (*list), 0) });
+                ListClass::Remove_Item(&raw mut (*list), _item)
+            });
+        }
+        {
+            let mut i: i32 = 0;
+            'loop_: while ((i) < (missioncount)) {
+                'for_body: {
+                    if (((*missions.offset((i) as isize)).Mission as i32)
+                        == (TeamMissionType_TMISSION_MOVE as i32))
+                        || (((*missions.offset((i) as isize)).Mission as i32)
+                            == (TeamMissionType_TMISSION_UNLOAD as i32))
+                    {
+                        (unsafe {
+                            cnc_sprintf(
+                                (*missionbuf.offset((i) as isize)).as_mut_ptr(),
+                                c"%s\t%c".as_ptr(),
+                                Box::new([
+                                    CrtArg::Str((unsafe { TeamTypeClass::Name_From_Mission(
+                                            (*missions.offset((i) as isize)).Mission,
+                                        ) })),
+                                    (((*missions.offset((i) as isize)).Argument)
+                                        + (('A' as c_char) as i32))
+                                        .into(),
+                                ]),
+                            )
+                        });
+                    } else {
+                        (unsafe {
+                            cnc_sprintf(
+                                (*missionbuf.offset((i) as isize)).as_mut_ptr(),
+                                c"%s\t%d".as_ptr(),
+                                Box::new([
+                                    CrtArg::Str((unsafe { TeamTypeClass::Name_From_Mission(
+                                            (*missions.offset((i) as isize)).Mission,
+                                        ) })),
+                                    ((*missions.offset((i) as isize)).Argument).into(),
+                                ]),
+                            )
+                        });
+                    }
+                    (unsafe {
+                        ListClass::Add_Item(
+                            &raw mut (*list),
+                            ((*missionbuf.offset((i) as isize)).as_mut_ptr()).cast_const(),
+                        )
+                    });
+                }
+                i.postfix_inc();
+            }
+        }
+    }
+}
+
+pub unsafe fn CNC_MAPEDTM_TD_Record_Get() -> *mut MapedtmTdStubRecord {
+    return (&raw mut (*record_4_get_mut())
+        as *mut MapedtmTdStubRecord);
+}
+pub unsafe fn CNC_MAPEDTM_TD_Record_Reset() {
+    {
+        let mut byte_0 = ((&raw mut (*record_4_get_mut())
+            as *mut MapedtmTdStubRecord) as *mut c_void) as *mut u8;
+        for offset in 0..::std::mem::size_of::<MapedtmTdStubRecord>() {
+            *byte_0.offset(offset as isize) = 0 as u8;
+        }
+        ((&raw mut (*record_4_get_mut())
+            as *mut MapedtmTdStubRecord) as *mut c_void)
+    };
+    {
+        let mut byte_0 = ((*TeamTable_15_get_mut()).as_mut_ptr()
+            as *mut c_void) as *mut u8;
+        for offset in 0..::std::mem::size_of::<[TeamTypeClass; 64]>() {
+            *byte_0.offset(offset as isize) = 0 as u8;
+        }
+        ((*TeamTable_15_get_mut()).as_mut_ptr()
+            as *mut c_void)
+    };
+    {
+        let mut byte_0 = ((*TypeTable_16_get_mut()).as_mut_ptr()
+            as *mut c_void) as *mut u8;
+        for offset in 0..::std::mem::size_of::<[TechnoTypeClass; 64]>() {
+            *byte_0.offset(offset as isize) = 0 as u8;
+        }
+        ((*TypeTable_16_get_mut()).as_mut_ptr()
+            as *mut c_void)
+    };
+    {
+        let mut byte_0 = ((*HouseTable_17_get_mut()).as_mut_ptr()
+            as *mut c_void) as *mut u8;
+        for offset in 0..::std::mem::size_of::<[HouseTypeClass; 16]>() {
+            *byte_0.offset(offset as isize) = 0 as u8;
+        }
+        ((*HouseTable_17_get_mut()).as_mut_ptr()
+            as *mut c_void)
+    };
+    {
+        let mut byte_0 =
+            ((&raw mut (*KeyboardInstance_18_get_mut())
+                as *mut KeyboardClass) as *mut c_void) as *mut u8;
+        for offset in 0..::std::mem::size_of::<KeyboardClass>() {
+            *byte_0.offset(offset as isize) = 0 as u8;
+        }
+        ((&raw mut (*KeyboardInstance_18_get_mut())
+            as *mut KeyboardClass) as *mut c_void)
+    };
+    {
+        let mut byte_0 = ((*WindowList_12_get_mut()).as_mut_ptr()
+            as *mut c_void) as *mut u8;
+        for offset in 0..::std::mem::size_of::<[[i32; 4]; 16]>() {
+            *byte_0.offset(offset as isize) = 0 as u8;
+        }
+        ((*WindowList_12_get_mut()).as_mut_ptr()
+            as *mut c_void)
+    };
+    {
+        let mut i: i32 = 0;
+        'loop_: while ((i) < (64)) {
+            'for_body: {
+                (*TeamTable_15_get_mut())[(i) as usize]
+                    .IsActive = true;
+                (*TeamTable_15_get_mut())[(i) as usize]
+                    .RecruitPriority = 7;
+                (*TeamTable_15_get_mut())[(i) as usize]
+                    .IsPrebuilt = true;
+                (*TeamTable_15_get_mut())[(i) as usize]
+                    .IsReinforcable = true;
+                (*TeamTable_15_get_mut())[(i) as usize]
+                    .House = HousesType_HOUSE_NONE;
+            }
+            i.postfix_inc();
+        }
+    }
+    {
+        let mut i: i32 = 0;
+        'loop_: while ((i) < (64)) {
+            'for_body: {
+                (*TypeTable_16_get_mut())[(i) as usize].Idx =
+                    i;
+            }
+            i.postfix_inc();
+        }
+    }
+    {
+        let mut suffixes: [*const c_char; 12] = [
+            c"".as_ptr(),
+            c"GDI".as_ptr(),
+            c"NOD".as_ptr(),
+            c"NEU".as_ptr(),
+            c"JP".as_ptr(),
+            c"M1".as_ptr(),
+            c"M2".as_ptr(),
+            c"M3".as_ptr(),
+            c"M4".as_ptr(),
+            c"M5".as_ptr(),
+            c"M6".as_ptr(),
+            c"".as_ptr(),
+        ];
+        {
+            let mut i: i32 = 0;
+            'loop_: while ((i) < (12)) {
+                'for_body: {
+                    (unsafe {
+                        cnc_sprintf((*HouseTable_17_get_mut())
+                                [(i) as usize]
+                                .Suffix
+                                .as_mut_ptr() as *mut c_char, c"%s".as_ptr(), Box::new([CrtArg::Str((suffixes[(i) as usize]))]))
+                    });
+                }
+                i.postfix_inc();
+            }
+        }
+    }
+    (*TeamTypes_3_get_mut()).Count_ = 0;
+    {
+        let mut i: i32 = 0;
+        'loop_: while ((i) < (64)) {
+            'for_body: {
+                (*TeamTypes_3_get_mut()).Items[(i) as usize] =
+                    std::ptr::null_mut();
+            }
+            i.postfix_inc();
+        }
+    }
+    (*WinW_13_get_mut()) = 640;
+    (*WinH_14_get_mut()) = 400;
+    (*record_4_get_mut()).TickValue = 0_i64;
+    (*record_4_get_mut()).VerifyHouseResult = 1;
+    (*record_4_get_mut()).TeamListIndex = -1_i32;
+    (*record_4_get_mut()).Mission1Index = -1_i32;
+    (*record_4_get_mut()).Mission2Index = -1_i32;
+    (*record_4_get_mut()).LastRemoveIdx = -1_i32;
+    (*AllSurfaces_11_get_mut()).SurfacesRestored = false;
+    (*ScenPlayer_0_get_mut()) =
+        ScenarioPlayerType_SCEN_PLAYER_GDI;
+}
+pub unsafe fn CNC_MAPEDTM_TD_NewFails_Set(mut value: i32) {
+    (*record_4_get_mut()).NewTeamFails = value;
+}
+pub unsafe fn CNC_MAPEDTM_TD_Input_Set(mut index: i32, mut keynum: i32) {
+    if ((index) >= (0)) && ((index) < (32)) {
+        (*record_4_get_mut()).InputSeq[(index) as usize] =
+            keynum;
+        if (((index) + (1))
+            > ((*record_4_get_mut()).InputSeqLen))
+        {
+            (*record_4_get_mut()).InputSeqLen =
+                ((index) + (1));
+        }
+    }
+}
+pub unsafe fn CNC_MAPEDTM_TD_Input_Clear() {
+    (*record_4_get_mut()).InputSeqLen = 0;
+    (*record_4_get_mut()).InputPos = 0;
+}
+pub unsafe fn CNC_MAPEDTM_TD_Tick_Set(mut value: i32) {
+    (*record_4_get_mut()).TickValue = (value as i64);
+}
+pub unsafe fn CNC_MAPEDTM_TD_Mouse_Set(mut x: i32, mut y: i32) {
+    (*KeyboardInstance_18_get_mut()).MouseQX = x;
+    (*KeyboardInstance_18_get_mut()).MouseQY = y;
+}
+pub unsafe fn CNC_MAPEDTM_TD_Win_Set(mut w: i32, mut h: i32) {
+    (*WinW_13_get_mut()) = w;
+    (*WinH_14_get_mut()) = h;
+}
+pub unsafe fn CNC_MAPEDTM_TD_VerifyHouse_Set(mut result: i32) {
+    (*record_4_get_mut()).VerifyHouseResult = result;
+}
+pub unsafe fn CNC_MAPEDTM_TD_ListIndex_Set(mut which: i32, mut idx: i32) {
+    if ((which) == (0)) {
+        (*record_4_get_mut()).TeamListIndex = idx;
+    } else if ((which) == (1)) {
+        (*record_4_get_mut()).Mission1Index = idx;
+    } else if ((which) == (2)) {
+        (*record_4_get_mut()).Mission2Index = idx;
+    }
+}
+pub unsafe fn CNC_MAPEDTM_TD_Surfaces_Set(mut value: i32) {
+    (*AllSurfaces_11_get_mut()).SurfacesRestored =
+        ((value) != (0));
+}
+pub unsafe fn CNC_MAPEDTM_TD_ScenPlayer_Set(mut value: i32) {
+    (*ScenPlayer_0_get_mut()) =
+        ((value) as ScenarioPlayerType);
+}
+pub unsafe fn team_register(mut idx: i32) {
+    if (((idx) + (1)) > ((*TeamTypes_3_get_mut()).Count_)) {
+        (*TeamTypes_3_get_mut()).Count_ = ((idx) + (1));
+        (*TeamTypes_3_get_mut()).Items[(idx) as usize] =
+            (&mut (*TeamTable_15_get_mut())[(idx) as usize]
+                as *mut TeamTypeClass);
+    }
+}
+pub unsafe fn CNC_MAPEDTM_TD_Team_Set(mut idx: i32, mut field: i32, mut value: i64) {
+    let mut t: *mut TeamTypeClass =
+        (&mut (*TeamTable_15_get_mut())[(idx) as usize]
+            as *mut TeamTypeClass);
+    'switch: {
+        match { field } {
+            __v if __v == 0 => {
+                (*t).IsActive = ((value) != (0_i64));
+                break 'switch;
+            }
+            __v if __v == 1 => {
+                (*t).ClassCount = (value as i32);
+                break 'switch;
+            }
+            __v if __v == 2 => {
+                (*t).Class[(0) as usize] =
+                    (&mut (*TypeTable_16_get_mut())
+                        [(value) as usize] as *mut TechnoTypeClass)
+                        .cast_const();
+                break 'switch;
+            }
+            __v if __v == 3 => {
+                (*t).DesiredNum[(0) as usize] = (value as i32);
+                break 'switch;
+            }
+            __v if __v == 4 => {
+                (*t).Class[(1) as usize] =
+                    (&mut (*TypeTable_16_get_mut())
+                        [(value) as usize] as *mut TechnoTypeClass)
+                        .cast_const();
+                break 'switch;
+            }
+            __v if __v == 5 => {
+                (*t).DesiredNum[(1) as usize] = (value as i32);
+                break 'switch;
+            }
+            __v if __v == 6 => {
+                (*t).Class[(2) as usize] =
+                    (&mut (*TypeTable_16_get_mut())
+                        [(value) as usize] as *mut TechnoTypeClass)
+                        .cast_const();
+                break 'switch;
+            }
+            __v if __v == 7 => {
+                (*t).DesiredNum[(2) as usize] = (value as i32);
+                break 'switch;
+            }
+            __v if __v == 8 => {
+                (*t).Class[(3) as usize] =
+                    (&mut (*TypeTable_16_get_mut())
+                        [(value) as usize] as *mut TechnoTypeClass)
+                        .cast_const();
+                break 'switch;
+            }
+            __v if __v == 9 => {
+                (*t).DesiredNum[(3) as usize] = (value as i32);
+                break 'switch;
+            }
+            __v if __v == 10 => {
+                (*t).Class[(4) as usize] =
+                    (&mut (*TypeTable_16_get_mut())
+                        [(value) as usize] as *mut TechnoTypeClass)
+                        .cast_const();
+                break 'switch;
+            }
+            __v if __v == 11 => {
+                (*t).DesiredNum[(4) as usize] = (value as i32);
+                break 'switch;
+            }
+            __v if __v == 12 => {
+                (*t).RecruitPriority = (value as i32);
+                break 'switch;
+            }
+            __v if __v == 13 => {
+                (*t).MaxAllowed = (value as i32);
+                break 'switch;
+            }
+            __v if __v == 14 => {
+                (*t).InitNum = (value as i32);
+                break 'switch;
+            }
+            __v if __v == 15 => {
+                (*t).Fear = (value as i32);
+                break 'switch;
+            }
+            __v if __v == 16 => {
+                (*t).House = ((value) as HousesType);
+                break 'switch;
+            }
+            __v if __v == 17 => {
+                (*t).MissionCount = (value as i32);
+                break 'switch;
+            }
+            __v if __v == 18 => {
+                (*t).IsRoundAbout = ((value) != (0_i64));
+                break 'switch;
+            }
+            __v if __v == 19 => {
+                (*t).IsLearning = ((value) != (0_i64));
+                break 'switch;
+            }
+            __v if __v == 20 => {
+                (*t).IsSuicide = ((value) != (0_i64));
+                break 'switch;
+            }
+            __v if __v == 21 => {
+                (*t).IsAutocreate = ((value) != (0_i64));
+                break 'switch;
+            }
+            __v if __v == 22 => {
+                (*t).IsMercenary = ((value) != (0_i64));
+                break 'switch;
+            }
+            __v if __v == 23 => {
+                (*t).IsPrebuilt = ((value) != (0_i64));
+                break 'switch;
+            }
+            __v if __v == 24 => {
+                (*t).IsReinforcable = ((value) != (0_i64));
+                break 'switch;
+            }
+            _ => {
+                let mut mi: i32 = (((field) - (25)) / (2));
+                if ((mi) >= (0)) && ((mi) < (20)) {
+                    if ((((field) - (25)) % (2)) == (0)) {
+                        (*t).MissionList[(mi) as usize].Mission = ((value) as TeamMissionType);
+                    } else {
+                        (*t).MissionList[(mi) as usize].Argument = (value as i32);
+                    }
+                }
+                break 'switch;
+            }
+        }
+    };
+    (unsafe { team_register(idx) });
+}
+pub unsafe fn CNC_MAPEDTM_TD_TeamName_Set(mut idx: i32, mut name: *const c_char) {
+    if !(name).is_null() {
+        (unsafe {
+            cnc_sprintf((*TeamTable_15_get_mut())[(idx) as usize]
+                    .IniName
+                    .as_mut_ptr() as *mut c_char, c"%s".as_ptr(), Box::new([CrtArg::Str((name))]))
+        });
+    }
+    (unsafe { team_register(idx) });
+}
+pub unsafe fn CNC_MAPEDTM_TD_Team_Get(mut idx: i32, mut field: i32) -> i64 {
+    let mut t: *mut TeamTypeClass =
+        (&mut (*TeamTable_15_get_mut())[(idx) as usize]
+            as *mut TeamTypeClass);
+    'switch: {
+        match { field } {
+            __v if __v == 0 => {
+                return (if (*t).IsActive { 1 } else { 0 } as i64);
+            }
+            __v if __v == 1 => {
+                return ((*t).ClassCount as i64);
+            }
+            __v if __v == 2 => {
+                return (if !((*t).Class[(0) as usize]).is_null() {
+                    (*(*t).Class[(0) as usize]).Idx
+                } else {
+                    -1_i32
+                } as i64);
+            }
+            __v if __v == 3 => {
+                return ((*t).DesiredNum[(0) as usize] as i64);
+            }
+            __v if __v == 4 => {
+                return (if !((*t).Class[(1) as usize]).is_null() {
+                    (*(*t).Class[(1) as usize]).Idx
+                } else {
+                    -1_i32
+                } as i64);
+            }
+            __v if __v == 5 => {
+                return ((*t).DesiredNum[(1) as usize] as i64);
+            }
+            __v if __v == 6 => {
+                return (if !((*t).Class[(2) as usize]).is_null() {
+                    (*(*t).Class[(2) as usize]).Idx
+                } else {
+                    -1_i32
+                } as i64);
+            }
+            __v if __v == 7 => {
+                return ((*t).DesiredNum[(2) as usize] as i64);
+            }
+            __v if __v == 8 => {
+                return (if !((*t).Class[(3) as usize]).is_null() {
+                    (*(*t).Class[(3) as usize]).Idx
+                } else {
+                    -1_i32
+                } as i64);
+            }
+            __v if __v == 9 => {
+                return ((*t).DesiredNum[(3) as usize] as i64);
+            }
+            __v if __v == 10 => {
+                return (if !((*t).Class[(4) as usize]).is_null() {
+                    (*(*t).Class[(4) as usize]).Idx
+                } else {
+                    -1_i32
+                } as i64);
+            }
+            __v if __v == 11 => {
+                return ((*t).DesiredNum[(4) as usize] as i64);
+            }
+            __v if __v == 12 => {
+                return ((*t).RecruitPriority as i64);
+            }
+            __v if __v == 13 => {
+                return ((*t).MaxAllowed as i64);
+            }
+            __v if __v == 14 => {
+                return ((*t).InitNum as i64);
+            }
+            __v if __v == 15 => {
+                return ((*t).Fear as i64);
+            }
+            __v if __v == 16 => {
+                return (((*t).House as i32) as i64);
+            }
+            __v if __v == 17 => {
+                return ((*t).MissionCount as i64);
+            }
+            __v if __v == 18 => {
+                return (if (*t).IsRoundAbout { 1 } else { 0 } as i64);
+            }
+            __v if __v == 19 => {
+                return (if (*t).IsLearning { 1 } else { 0 } as i64);
+            }
+            __v if __v == 20 => {
+                return (if (*t).IsSuicide { 1 } else { 0 } as i64);
+            }
+            __v if __v == 21 => {
+                return (if (*t).IsAutocreate { 1 } else { 0 } as i64);
+            }
+            __v if __v == 22 => {
+                return (if (*t).IsMercenary { 1 } else { 0 } as i64);
+            }
+            __v if __v == 23 => {
+                return (if (*t).IsPrebuilt { 1 } else { 0 } as i64);
+            }
+            __v if __v == 24 => {
+                return (if (*t).IsReinforcable { 1 } else { 0 } as i64);
+            }
+            _ => {
+                let mut mi: i32 = (((field) - (25)) / (2));
+                if ((mi) >= (0)) && ((mi) < (20)) {
+                    if ((((field) - (25)) % (2)) == (0)) {
+                        return (((*t).MissionList[(mi) as usize].Mission as i32) as i64);
+                    }
+                    return ((*t).MissionList[(mi) as usize].Argument as i64);
+                }
+                return 0_i64;
+            }
+        }
+    };
+    panic!("ub: non-void function does not return a value")
+}
+pub unsafe fn CNC_MAPEDTM_TD_Team_Ptr(mut idx: i32) -> *mut TeamTypeClass {
+    return (&mut (*TeamTable_15_get_mut())[(idx) as usize]
+        as *mut TeamTypeClass);
+}
+pub unsafe fn CNC_MAPEDTM_TD_TypeName_Set(mut global_idx: i32, mut name: *const c_char) {
+    if ((!(name).is_null()) && ((global_idx) >= (0))) && ((global_idx) < (64)) {
+        (unsafe {
+            cnc_sprintf((*TypeTable_16_get_mut())
+                    [(global_idx) as usize]
+                    .IniName
+                    .as_mut_ptr() as *mut c_char, c"%s".as_ptr(), Box::new([CrtArg::Str((name))]))
+        });
+        (*TypeTable_16_get_mut())[(global_idx) as usize]
+            .Name = global_idx;
+    }
+}
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+const _: () = assert!(
+    ((::std::mem::size_of::<i32>()) == (4_usize)),
+    "sizeof(cnc_long) == 4"
+);
+
+pub type anon_61 = u32;
+pub const anon_61_D_DIALOG_W: anon_61 = 528;
+pub const anon_61_D_DIALOG_H: anon_61 = 290;
+pub const anon_61_D_DIALOG_X: anon_61 = 56;
+pub const anon_61_D_DIALOG_Y: anon_61 = 55;
+pub const anon_61_D_DIALOG_CX: anon_61 = 320;
+pub const anon_61_D_TXT8_H: anon_61 = 22;
+pub const anon_61_D_MARGIN: anon_61 = 14;
+pub const anon_61_D_LIST_W: anon_61 = 500;
+pub const anon_61_D_LIST_H: anon_61 = 208;
+pub const anon_61_D_LIST_X: anon_61 = 70;
+pub const anon_61_D_LIST_Y: anon_61 = 91;
+pub const anon_61_D_EDIT_W: anon_61 = 90;
+pub const anon_61_D_EDIT_H: anon_61 = 18;
+pub const anon_61_D_EDIT_X: anon_61 = 77;
+pub const anon_61_D_EDIT_Y: anon_61 = 313;
+pub const anon_61_D_NEW_W: anon_61 = 90;
+pub const anon_61_D_NEW_H: anon_61 = 18;
+pub const anon_61_D_NEW_X: anon_61 = 209;
+pub const anon_61_D_NEW_Y: anon_61 = 313;
+pub const anon_61_D_DELETE_W: anon_61 = 90;
+pub const anon_61_D_DELETE_H: anon_61 = 18;
+pub const anon_61_D_DELETE_X: anon_61 = 341;
+pub const anon_61_D_DELETE_Y: anon_61 = 313;
+pub const anon_61_D_OK_W: anon_61 = 90;
+pub const anon_61_D_OK_H: anon_61 = 18;
+pub const anon_61_D_OK_X: anon_61 = 473;
+pub const anon_61_D_OK_Y: anon_61 = 313;
+pub const anon_61_TEAMTXT_LEN: anon_61 = 43;
+pub type anon_62 = u32;
+pub const anon_62_TEAM_LIST: anon_62 = 100;
+pub const anon_62_BUTTON_EDIT: anon_62 = 101;
+pub const anon_62_BUTTON_NEW: anon_62 = 102;
+pub const anon_62_BUTTON_DELETE: anon_62 = 103;
+pub const anon_62_BUTTON_OK: anon_62 = 104;
+pub type RedrawType = u32;
+pub const RedrawType_REDRAW_NONE: RedrawType = 0;
+pub const RedrawType_REDRAW_BUTTONS: RedrawType = 1;
+pub const RedrawType_REDRAW_BACKGROUND: RedrawType = 2;
+pub const RedrawType_REDRAW_ALL: RedrawType = 2;
+/// `Send + Sync` wrapper for a lowered C++ static's value. See
+/// `fix_static_lazy_cells`.
+#[allow(non_camel_case_types)]
+struct tabs_63_SyncCell<T>(T);
+impl<T> std::ops::Deref for tabs_63_SyncCell<T> {
+    type Target = T;
+    fn deref(&self) -> &T { &self.0 }
+}
+unsafe impl<T> Sync for tabs_63_SyncCell<T> {}
+unsafe impl<T> Send for tabs_63_SyncCell<T> {}
+
+unsafe fn __static_init_tabs_63() -> tabs_63_SyncCell<[i32; 2]> {
+    tabs_63_SyncCell(unsafe {  [120, 180]
+    })
+}
+
+/// The static, initialised exactly once.
+pub static tabs_63: std::sync::OnceLock<tabs_63_SyncCell<[i32; 2]>> = std::sync::OnceLock::new();
+
+/// Accessor: hands out `&T` so every read site keeps its shape.
+#[allow(non_snake_case)]
+pub unsafe fn tabs_63_get() -> &'static [i32; 2] {
+    &tabs_63.get_or_init(|| unsafe { __static_init_tabs_63() }).0
+}
+
+/// `&mut` accessor for the sites cpp2rust lowered through
+/// `LazyCell::force_mut`. See the note on the cast in
+/// `fix_static_lazy_cells`.
+#[allow(non_snake_case)]
+pub unsafe fn tabs_63_get_mut() -> &'static mut [i32; 2] {
+    let cell = tabs_63.get_or_init(|| unsafe { __static_init_tabs_63() });
+    &mut (*(cell as *const tabs_63_SyncCell<[i32; 2]> as *mut tabs_63_SyncCell<[i32; 2]>)).0
+}
+
+pub type anon_67 = u32;
+pub const anon_67_D_DIALOG_W: anon_67 = 516;
+pub const anon_67_D_DIALOG_H: anon_67 = 376;
+pub const anon_67_D_DIALOG_X: anon_67 = 62;
+pub const anon_67_D_DIALOG_Y: anon_67 = 12;
+pub const anon_67_D_DIALOG_CX: anon_67 = 320;
+pub const anon_67_D_TXT8_H: anon_67 = 22;
+pub const anon_67_D_MARGIN: anon_67 = 14;
+pub const anon_67_D_NAME_W: anon_67 = 120;
+pub const anon_67_D_NAME_H: anon_67 = 18;
+pub const anon_67_D_NAME_X: anon_67 = 176;
+pub const anon_67_D_NAME_Y: anon_67 = 48;
+pub const anon_67_D_PRIORITY_W: anon_67 = 120;
+pub const anon_67_D_PRIORITY_H: anon_67 = 18;
+pub const anon_67_D_PRIORITY_X: anon_67 = 176;
+pub const anon_67_D_PRIORITY_Y: anon_67 = 66;
+pub const anon_67_D_MAXNUM_W: anon_67 = 120;
+pub const anon_67_D_MAXNUM_H: anon_67 = 18;
+pub const anon_67_D_MAXNUM_X: anon_67 = 176;
+pub const anon_67_D_MAXNUM_Y: anon_67 = 84;
+pub const anon_67_D_INITNUM_W: anon_67 = 120;
+pub const anon_67_D_INITNUM_H: anon_67 = 18;
+pub const anon_67_D_INITNUM_X: anon_67 = 176;
+pub const anon_67_D_INITNUM_Y: anon_67 = 102;
+pub const anon_67_D_FEAR_W: anon_67 = 120;
+pub const anon_67_D_FEAR_H: anon_67 = 18;
+pub const anon_67_D_FEAR_X: anon_67 = 176;
+pub const anon_67_D_FEAR_Y: anon_67 = 120;
+pub const anon_67_D_GDI_W: anon_67 = 100;
+pub const anon_67_D_GDI_H: anon_67 = 18;
+pub const anon_67_D_GDI_X: anon_67 = 310;
+pub const anon_67_D_GDI_Y: anon_67 = 75;
+pub const anon_67_D_NOD_W: anon_67 = 100;
+pub const anon_67_D_NOD_H: anon_67 = 18;
+pub const anon_67_D_NOD_X: anon_67 = 310;
+pub const anon_67_D_NOD_Y: anon_67 = 93;
+pub const anon_67_D_NEU_W: anon_67 = 100;
+pub const anon_67_D_NEU_H: anon_67 = 18;
+pub const anon_67_D_NEU_X: anon_67 = 310;
+pub const anon_67_D_NEU_Y: anon_67 = 111;
+pub const anon_67_D_MULTI1_W: anon_67 = 50;
+pub const anon_67_D_MULTI1_H: anon_67 = 18;
+pub const anon_67_D_MULTI1_X: anon_67 = 310;
+pub const anon_67_D_MULTI1_Y: anon_67 = 75;
+pub const anon_67_D_MULTI2_W: anon_67 = 50;
+pub const anon_67_D_MULTI2_H: anon_67 = 18;
+pub const anon_67_D_MULTI2_X: anon_67 = 360;
+pub const anon_67_D_MULTI2_Y: anon_67 = 75;
+pub const anon_67_D_MULTI3_W: anon_67 = 50;
+pub const anon_67_D_MULTI3_H: anon_67 = 18;
+pub const anon_67_D_MULTI3_X: anon_67 = 310;
+pub const anon_67_D_MULTI3_Y: anon_67 = 93;
+pub const anon_67_D_MULTI4_W: anon_67 = 50;
+pub const anon_67_D_MULTI4_H: anon_67 = 18;
+pub const anon_67_D_MULTI4_X: anon_67 = 360;
+pub const anon_67_D_MULTI4_Y: anon_67 = 93;
+pub const anon_67_D_ROUNDABOUT_W: anon_67 = 130;
+pub const anon_67_D_ROUNDABOUT_H: anon_67 = 18;
+pub const anon_67_D_ROUNDABOUT_X: anon_67 = 434;
+pub const anon_67_D_ROUNDABOUT_Y: anon_67 = 38;
+pub const anon_67_D_LEARNING_W: anon_67 = 130;
+pub const anon_67_D_LEARNING_H: anon_67 = 18;
+pub const anon_67_D_LEARNING_X: anon_67 = 434;
+pub const anon_67_D_LEARNING_Y: anon_67 = 56;
+pub const anon_67_D_SUICIDE_W: anon_67 = 130;
+pub const anon_67_D_SUICIDE_H: anon_67 = 18;
+pub const anon_67_D_SUICIDE_X: anon_67 = 434;
+pub const anon_67_D_SUICIDE_Y: anon_67 = 74;
+pub const anon_67_D_AUTOCREATE_W: anon_67 = 130;
+pub const anon_67_D_AUTOCREATE_H: anon_67 = 18;
+pub const anon_67_D_AUTOCREATE_X: anon_67 = 434;
+pub const anon_67_D_AUTOCREATE_Y: anon_67 = 92;
+pub const anon_67_D_MERCENARY_W: anon_67 = 130;
+pub const anon_67_D_MERCENARY_H: anon_67 = 18;
+pub const anon_67_D_MERCENARY_X: anon_67 = 434;
+pub const anon_67_D_MERCENARY_Y: anon_67 = 110;
+pub const anon_67_D_PREBUILT_W: anon_67 = 130;
+pub const anon_67_D_PREBUILT_H: anon_67 = 18;
+pub const anon_67_D_PREBUILT_X: anon_67 = 434;
+pub const anon_67_D_PREBUILT_Y: anon_67 = 128;
+pub const anon_67_D_REINFORCE_W: anon_67 = 130;
+pub const anon_67_D_REINFORCE_H: anon_67 = 18;
+pub const anon_67_D_REINFORCE_X: anon_67 = 434;
+pub const anon_67_D_REINFORCE_Y: anon_67 = 146;
+pub const anon_67_D_MISSION1_W: anon_67 = 180;
+pub const anon_67_D_MISSION1_H: anon_67 = 128;
+pub const anon_67_D_MISSION1_X: anon_67 = 76;
+pub const anon_67_D_MISSION1_Y: anon_67 = 178;
+pub const anon_67_D_MISSION2_W: anon_67 = 180;
+pub const anon_67_D_MISSION2_H: anon_67 = 128;
+pub const anon_67_D_MISSION2_X: anon_67 = 384;
+pub const anon_67_D_MISSION2_Y: anon_67 = 178;
+pub const anon_67_D_ADD_W: anon_67 = 100;
+pub const anon_67_D_ADD_H: anon_67 = 18;
+pub const anon_67_D_ADD_X: anon_67 = 270;
+pub const anon_67_D_ADD_Y: anon_67 = 196;
+pub const anon_67_D_INSERT_W: anon_67 = 100;
+pub const anon_67_D_INSERT_H: anon_67 = 18;
+pub const anon_67_D_INSERT_X: anon_67 = 270;
+pub const anon_67_D_INSERT_Y: anon_67 = 214;
+pub const anon_67_D_DEL_W: anon_67 = 100;
+pub const anon_67_D_DEL_H: anon_67 = 18;
+pub const anon_67_D_DEL_X: anon_67 = 270;
+pub const anon_67_D_DEL_Y: anon_67 = 232;
+pub const anon_67_D_ARG_W: anon_67 = 100;
+pub const anon_67_D_ARG_H: anon_67 = 18;
+pub const anon_67_D_ARG_X: anon_67 = 270;
+pub const anon_67_D_ARG_Y: anon_67 = 250;
+pub const anon_67_D_MEMBERS_W: anon_67 = 100;
+pub const anon_67_D_MEMBERS_H: anon_67 = 18;
+pub const anon_67_D_MEMBERS_X: anon_67 = 98;
+pub const anon_67_D_MEMBERS_Y: anon_67 = 356;
+pub const anon_67_D_CANCEL_W: anon_67 = 100;
+pub const anon_67_D_CANCEL_H: anon_67 = 18;
+pub const anon_67_D_CANCEL_X: anon_67 = 270;
+pub const anon_67_D_CANCEL_Y: anon_67 = 356;
+pub const anon_67_D_OK_W: anon_67 = 100;
+pub const anon_67_D_OK_H: anon_67 = 18;
+pub const anon_67_D_OK_X: anon_67 = 442;
+pub const anon_67_D_OK_Y: anon_67 = 356;
+pub type anon_68 = u32;
+pub const anon_68_BUTTON_NAME: anon_68 = 100;
+pub const anon_68_BUTTON_RECRUIT: anon_68 = 101;
+pub const anon_68_BUTTON_MAXNUM: anon_68 = 102;
+pub const anon_68_BUTTON_INITNUM: anon_68 = 103;
+pub const anon_68_BUTTON_FEAR: anon_68 = 104;
+pub const anon_68_BUTTON_GDI: anon_68 = 105;
+pub const anon_68_BUTTON_NOD: anon_68 = 106;
+pub const anon_68_BUTTON_NEU: anon_68 = 107;
+pub const anon_68_BUTTON_JP: anon_68 = 108;
+pub const anon_68_BUTTON_MULTI1: anon_68 = 109;
+pub const anon_68_BUTTON_MULTI2: anon_68 = 110;
+pub const anon_68_BUTTON_MULTI3: anon_68 = 111;
+pub const anon_68_BUTTON_MULTI4: anon_68 = 112;
+pub const anon_68_BUTTON_MULTI5: anon_68 = 113;
+pub const anon_68_BUTTON_MULTI6: anon_68 = 114;
+pub const anon_68_BUTTON_ROUNDABOUT: anon_68 = 115;
+pub const anon_68_BUTTON_LEARNING: anon_68 = 116;
+pub const anon_68_BUTTON_SUICIDE: anon_68 = 117;
+pub const anon_68_BUTTON_AUTO: anon_68 = 118;
+pub const anon_68_BUTTON_MERCENARY: anon_68 = 119;
+pub const anon_68_BUTTON_PREBUILT: anon_68 = 120;
+pub const anon_68_BUTTON_REINFORCE: anon_68 = 121;
+pub const anon_68_BUTTON_MISSION1: anon_68 = 122;
+pub const anon_68_BUTTON_MISSION2: anon_68 = 123;
+pub const anon_68_BUTTON_ADD: anon_68 = 124;
+pub const anon_68_BUTTON_INSERT: anon_68 = 125;
+pub const anon_68_BUTTON_DEL: anon_68 = 126;
+pub const anon_68_BUTTON_ARG: anon_68 = 127;
+pub const anon_68_BUTTON_MEMBERS: anon_68 = 128;
+pub const anon_68_BUTTON_OK: anon_68 = 129;
+pub const anon_68_BUTTON_CANCEL: anon_68 = 130;
+/// `Send + Sync` wrapper for a lowered C++ static's value. See
+/// `fix_static_lazy_cells`.
+#[allow(non_camel_case_types)]
+struct tabs_69_SyncCell<T>(T);
+impl<T> std::ops::Deref for tabs_69_SyncCell<T> {
+    type Target = T;
+    fn deref(&self) -> &T { &self.0 }
+}
+unsafe impl<T> Sync for tabs_69_SyncCell<T> {}
+unsafe impl<T> Send for tabs_69_SyncCell<T> {}
+
+unsafe fn __static_init_tabs_69() -> tabs_69_SyncCell<[i32; 2]> {
+    tabs_69_SyncCell(unsafe {  [130, 180]
+    })
+}
+
+/// The static, initialised exactly once.
+pub static tabs_69: std::sync::OnceLock<tabs_69_SyncCell<[i32; 2]>> = std::sync::OnceLock::new();
+
+/// Accessor: hands out `&T` so every read site keeps its shape.
+#[allow(non_snake_case)]
+pub unsafe fn tabs_69_get() -> &'static [i32; 2] {
+    &tabs_69.get_or_init(|| unsafe { __static_init_tabs_69() }).0
+}
+
+/// `&mut` accessor for the sites cpp2rust lowered through
+/// `LazyCell::force_mut`. See the note on the cast in
+/// `fix_static_lazy_cells`.
+#[allow(non_snake_case)]
+pub unsafe fn tabs_69_get_mut() -> &'static mut [i32; 2] {
+    let cell = tabs_69.get_or_init(|| unsafe { __static_init_tabs_69() });
+    &mut (*(cell as *const tabs_69_SyncCell<[i32; 2]> as *mut tabs_69_SyncCell<[i32; 2]>)).0
+}
+pub type anon_71 = u32;
+pub const anon_71_D_DIALOG_W: anon_71 = 608;
+pub const anon_71_D_DIALOG_X: anon_71 = 16;
+pub const anon_71_D_DIALOG_CX: anon_71 = 320;
+pub const anon_71_D_TXT6_H: anon_71 = 14;
+pub const anon_71_D_MARGIN: anon_71 = 14;
+pub const anon_71_D_PICTURE_W: anon_71 = 64;
+pub const anon_71_D_PICTURE_H: anon_71 = 48;
+pub const anon_71_D_ROW_H: anon_71 = 54;
+pub const anon_71_D_OK_W: anon_71 = 100;
+pub const anon_71_D_OK_H: anon_71 = 18;
+pub const anon_71_D_OK_X: anon_71 = 210;
+pub const anon_71_D_OK_Y: anon_71 = 0;
+pub const anon_71_D_CANCEL_W: anon_71 = 100;
+pub const anon_71_D_CANCEL_H: anon_71 = 18;
+pub const anon_71_D_CANCEL_X: anon_71 = 330;
+pub const anon_71_D_CANCEL_Y: anon_71 = 0;
+
+pub type anon_72 = u32;
+pub const anon_72_BUTTON_OK: anon_72 = 100;
+pub const anon_72_BUTTON_CANCEL: anon_72 = 101;
+
+pub unsafe fn __cpp2rust_init_globals() {
+    *record_4_get();
+    *TeamTable_15_get();
+    *TypeTable_16_get();
+    *HouseTable_17_get();
+    *KeyboardInstance_18_get();
+    *LogicPageInstance_19_get();
+    *messageBox_20_get();
+    *GreenInstance_21_get();
+    *TanInstance_22_get();
+    *SeenBuffStorage_23_get();
+    *TeamTypes_3_get();
+    *HiddenPage_6_get();
+    *LogicPage_7_get();
+    *SeenBuff_8_get();
+    *Keyboard_9_get();
+    *CC_GREEN_1_get();
+    *CC_TAN_2_get();
+    *TickCount_10_get();
+    *AllSurfaces_11_get();
+    *ScenPlayer_0_get();
+    *WindowList_12_get();
+    *WinW_13_get();
+    *WinH_14_get();
+}

@@ -24,6 +24,7 @@
 //! for scenario maps is not wired in yet.
 
 pub mod render;
+pub mod selection;
 pub mod templates;
 
 /// Which game the launcher is hosting menus for.

@@ -4650,4 +4650,211 @@ pub unsafe fn TXT_WOL_SLOWUNITBUILD_178_get() -> &'static [c_char; 16] {
 /// `fix_static_lazy_cells`.
 #[allow(non_camel_case_types)]
 struct TXT_WOL_THEGAMEHOST_179_SyncCell<T>(T);
-impl
+impl<T> std::ops::Deref for TXT_WOL_THEGAMEHOST_179_SyncCell<T> {
+    type Target = T;
+    fn deref(&self) -> &T { &self.0 }
+}
+unsafe impl<T> Sync for TXT_WOL_THEGAMEHOST_179_SyncCell<T> {}
+unsafe impl<T> Send for TXT_WOL_THEGAMEHOST_179_SyncCell<T> {}
+
+unsafe fn __static_init_TXT_WOL_THEGAMEHOST_179() -> TXT_WOL_THEGAMEHOST_179_SyncCell<[c_char; 14]> {
+    TXT_WOL_THEGAMEHOST_179_SyncCell(unsafe {  std::mem::transmute(*b"The game host\0")
+    })
+}
+
+/// The static, initialised exactly once.
+pub static TXT_WOL_THEGAMEHOST_179: std::sync::OnceLock<TXT_WOL_THEGAMEHOST_179_SyncCell<[c_char; 14]>> = std::sync::OnceLock::new();
+
+/// Accessor: hands out `&T` so every read site keeps its shape.
+#[allow(non_snake_case)]
+pub unsafe fn TXT_WOL_THEGAMEHOST_179_get() -> &'static [c_char; 14] {
+    &TXT_WOL_THEGAMEHOST_179.get_or_init(|| unsafe { __static_init_TXT_WOL_THEGAMEHOST_179() }).0
+}
+
+/// `Send + Sync` wrapper for a lowered C++ static's value. See
+/// `fix_static_lazy_cells`.
+#[allow(non_camel_case_types)]
+struct TXT_WOL_TTIP_RANKRA_180_SyncCell<T>(T);
+impl<T> std::ops::Deref for TXT_WOL_TTIP_RANKRA_180_SyncCell<T> {
+    type Target = T;
+    fn deref(&self) -> &T { &self.0 }
+}
+unsafe impl<T> Sync for TXT_WOL_TTIP_RANKRA_180_SyncCell<T> {}
+unsafe impl<T> Send for TXT_WOL_TTIP_RANKRA_180_SyncCell<T> {}
+
+unsafe fn __static_init_TXT_WOL_TTIP_RANKRA_180() -> TXT_WOL_TTIP_RANKRA_180_SyncCell<[c_char; 33]> {
+    TXT_WOL_TTIP_RANKRA_180_SyncCell(unsafe {
+        std::mem::transmute(*b" Show Red Alert ladder rankings \0")
+
+    })
+}
+
+/// The static, initialised exactly once.
+pub static TXT_WOL_TTIP_RANKRA_180: std::sync::OnceLock<TXT_WOL_TTIP_RANKRA_180_SyncCell<[c_char; 33]>> = std::sync::OnceLock::new();
+
+/// Accessor: hands out `&T` so every read site keeps its shape.
+#[allow(non_snake_case)]
+pub unsafe fn TXT_WOL_TTIP_RANKRA_180_get() -> &'static [c_char; 33] {
+    &TXT_WOL_TTIP_RANKRA_180.get_or_init(|| unsafe { __static_init_TXT_WOL_TTIP_RANKRA_180() }).0
+}
+
+/// `Send + Sync` wrapper for a lowered C++ static's value. See
+/// `fix_static_lazy_cells`.
+#[allow(non_camel_case_types)]
+struct TXT_WOL_TTIP_RANKAM_181_SyncCell<T>(T);
+impl<T> std::ops::Deref for TXT_WOL_TTIP_RANKAM_181_SyncCell<T> {
+    type Target = T;
+    fn deref(&self) -> &T { &self.0 }
+}
+unsafe impl<T> Sync for TXT_WOL_TTIP_RANKAM_181_SyncCell<T> {}
+unsafe impl<T> Send for TXT_WOL_TTIP_RANKAM_181_SyncCell<T> {}
+
+unsafe fn __static_init_TXT_WOL_TTIP_RANKAM_181() -> TXT_WOL_TTIP_RANKAM_181_SyncCell<[c_char; 33]> {
+    TXT_WOL_TTIP_RANKAM_181_SyncCell(unsafe {
+        std::mem::transmute(*b" Show Aftermath ladder rankings \0")
+
+    })
+}
+
+/// The static, initialised exactly once.
+pub static TXT_WOL_TTIP_RANKAM_181: std::sync::OnceLock<TXT_WOL_TTIP_RANKAM_181_SyncCell<[c_char; 33]>> = std::sync::OnceLock::new();
+
+/// Accessor: hands out `&T` so every read site keeps its shape.
+#[allow(non_snake_case)]
+pub unsafe fn TXT_WOL_TTIP_RANKAM_181_get() -> &'static [c_char; 33] {
+    &TXT_WOL_TTIP_RANKAM_181.get_or_init(|| unsafe { __static_init_TXT_WOL_TTIP_RANKAM_181() }).0
+}
+
+/// `Send + Sync` wrapper for a lowered C++ static's value. See
+/// `fix_static_lazy_cells`.
+#[allow(non_camel_case_types)]
+struct TXT_WOL_OPTRANKAM_182_SyncCell<T>(T);
+impl<T> std::ops::Deref for TXT_WOL_OPTRANKAM_182_SyncCell<T> {
+    type Target = T;
+    fn deref(&self) -> &T { &self.0 }
+}
+unsafe impl<T> Sync for TXT_WOL_OPTRANKAM_182_SyncCell<T> {}
+unsafe impl<T> Send for TXT_WOL_OPTRANKAM_182_SyncCell<T> {}
+
+unsafe fn __static_init_TXT_WOL_OPTRANKAM_182() -> TXT_WOL_OPTRANKAM_182_SyncCell<[c_char; 47]> {
+    TXT_WOL_OPTRANKAM_182_SyncCell(unsafe {
+        std::mem::transmute(*b"Show Aftermath rankings (instead of Red Alert)\0")
+
+    })
+}
+
+/// The static, initialised exactly once.
+pub static TXT_WOL_OPTRANKAM_182: std::sync::OnceLock<TXT_WOL_OPTRANKAM_182_SyncCell<[c_char; 47]>> = std::sync::OnceLock::new();
+
+/// Accessor: hands out `&T` so every read site keeps its shape.
+#[allow(non_snake_case)]
+pub unsafe fn TXT_WOL_OPTRANKAM_182_get() -> &'static [c_char; 47] {
+    &TXT_WOL_OPTRANKAM_182.get_or_init(|| unsafe { __static_init_TXT_WOL_OPTRANKAM_182() }).0
+}
+
+/// `Send + Sync` wrapper for a lowered C++ static's value. See
+/// `fix_static_lazy_cells`.
+#[allow(non_camel_case_types)]
+struct TXT_WOL_CANCELMEANSFORFEIT_183_SyncCell<T>(T);
+impl<T> std::ops::Deref for TXT_WOL_CANCELMEANSFORFEIT_183_SyncCell<T> {
+    type Target = T;
+    fn deref(&self) -> &T { &self.0 }
+}
+unsafe impl<T> Sync for TXT_WOL_CANCELMEANSFORFEIT_183_SyncCell<T> {}
+unsafe impl<T> Send for TXT_WOL_CANCELMEANSFORFEIT_183_SyncCell<T> {}
+
+unsafe fn __static_init_TXT_WOL_CANCELMEANSFORFEIT_183() -> TXT_WOL_CANCELMEANSFORFEIT_183_SyncCell<[c_char; 24]> {
+    TXT_WOL_CANCELMEANSFORFEIT_183_SyncCell(unsafe {  std::mem::transmute(*b" (AND FORFEIT THE GAME)\0")
+    })
+}
+
+/// The static, initialised exactly once.
+pub static TXT_WOL_CANCELMEANSFORFEIT_183: std::sync::OnceLock<TXT_WOL_CANCELMEANSFORFEIT_183_SyncCell<[c_char; 24]>> = std::sync::OnceLock::new();
+
+/// Accessor: hands out `&T` so every read site keeps its shape.
+#[allow(non_snake_case)]
+pub unsafe fn TXT_WOL_CANCELMEANSFORFEIT_183_get() -> &'static [c_char; 24] {
+    &TXT_WOL_CANCELMEANSFORFEIT_183.get_or_init(|| unsafe { __static_init_TXT_WOL_CANCELMEANSFORFEIT_183() }).0
+}
+
+/// `Send + Sync` wrapper for a lowered C++ static's value. See
+/// `fix_static_lazy_cells`.
+#[allow(non_camel_case_types)]
+struct TXT_WOL_DLLERROR_GETIE3_184_SyncCell<T>(T);
+impl<T> std::ops::Deref for TXT_WOL_DLLERROR_GETIE3_184_SyncCell<T> {
+    type Target = T;
+    fn deref(&self) -> &T { &self.0 }
+}
+unsafe impl<T> Sync for TXT_WOL_DLLERROR_GETIE3_184_SyncCell<T> {}
+unsafe impl<T> Send for TXT_WOL_DLLERROR_GETIE3_184_SyncCell<T> {}
+
+unsafe fn __static_init_TXT_WOL_DLLERROR_GETIE3_184() -> TXT_WOL_DLLERROR_GETIE3_184_SyncCell<[c_char; 115]> {
+    TXT_WOL_DLLERROR_GETIE3_184_SyncCell(unsafe {
+        std::mem::transmute(*b"Your version of Windows is out of date. Please upgrade to Windows SP1, or install Internet Explorer 3.0 or higher.\0")
+
+    })
+}
+
+/// The static, initialised exactly once.
+pub static TXT_WOL_DLLERROR_GETIE3_184: std::sync::OnceLock<TXT_WOL_DLLERROR_GETIE3_184_SyncCell<[c_char; 115]>> = std::sync::OnceLock::new();
+
+/// Accessor: hands out `&T` so every read site keeps its shape.
+#[allow(non_snake_case)]
+pub unsafe fn TXT_WOL_DLLERROR_GETIE3_184_get() -> &'static [c_char; 115] {
+    &TXT_WOL_DLLERROR_GETIE3_184.get_or_init(|| unsafe { __static_init_TXT_WOL_DLLERROR_GETIE3_184() }).0
+}
+
+/// `Send + Sync` wrapper for a lowered C++ static's value. See
+/// `fix_static_lazy_cells`.
+#[allow(non_camel_case_types)]
+struct TXT_WOL_DLLERROR_CALLUS_185_SyncCell<T>(T);
+impl<T> std::ops::Deref for TXT_WOL_DLLERROR_CALLUS_185_SyncCell<T> {
+    type Target = T;
+    fn deref(&self) -> &T { &self.0 }
+}
+unsafe impl<T> Sync for TXT_WOL_DLLERROR_CALLUS_185_SyncCell<T> {}
+unsafe impl<T> Send for TXT_WOL_DLLERROR_CALLUS_185_SyncCell<T> {}
+
+unsafe fn __static_init_TXT_WOL_DLLERROR_CALLUS_185() -> TXT_WOL_DLLERROR_CALLUS_185_SyncCell<[c_char; 77]> {
+    TXT_WOL_DLLERROR_CALLUS_185_SyncCell(unsafe {
+        std::mem::transmute(
+            *b"An unexpected error has occurred. Please contact Westwood technical support.\0",
+        )
+
+    })
+}
+
+/// The static, initialised exactly once.
+pub static TXT_WOL_DLLERROR_CALLUS_185: std::sync::OnceLock<TXT_WOL_DLLERROR_CALLUS_185_SyncCell<[c_char; 77]>> = std::sync::OnceLock::new();
+
+/// Accessor: hands out `&T` so every read site keeps its shape.
+#[allow(non_snake_case)]
+pub unsafe fn TXT_WOL_DLLERROR_CALLUS_185_get() -> &'static [c_char; 77] {
+    &TXT_WOL_DLLERROR_CALLUS_185.get_or_init(|| unsafe { __static_init_TXT_WOL_DLLERROR_CALLUS_185() }).0
+}
+
+/// `Send + Sync` wrapper for a lowered C++ static's value. See
+/// `fix_static_lazy_cells`.
+#[allow(non_camel_case_types)]
+struct TXT_WOL_PRIVATE_186_SyncCell<T>(T);
+impl<T> std::ops::Deref for TXT_WOL_PRIVATE_186_SyncCell<T> {
+    type Target = T;
+    fn deref(&self) -> &T { &self.0 }
+}
+unsafe impl<T> Sync for TXT_WOL_PRIVATE_186_SyncCell<T> {}
+unsafe impl<T> Send for TXT_WOL_PRIVATE_186_SyncCell<T> {}
+
+unsafe fn __static_init_TXT_WOL_PRIVATE_186() -> TXT_WOL_PRIVATE_186_SyncCell<[c_char; 10]> {
+    TXT_WOL_PRIVATE_186_SyncCell(unsafe {  std::mem::transmute(*b"<private>\0")
+    })
+}
+
+/// The static, initialised exactly once.
+pub static TXT_WOL_PRIVATE_186: std::sync::OnceLock<TXT_WOL_PRIVATE_186_SyncCell<[c_char; 10]>> = std::sync::OnceLock::new();
+
+/// Accessor: hands out `&T` so every read site keeps its shape.
+#[allow(non_snake_case)]
+pub unsafe fn TXT_WOL_PRIVATE_186_get() -> &'static [c_char; 10] {
+    &TXT_WOL_PRIVATE_186.get_or_init(|| unsafe { __static_init_TXT_WOL_PRIVATE_186() }).0
+}
+
